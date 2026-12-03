@@ -1,7 +1,9 @@
 ﻿node_modules/
 dist/
 .DS_Store
+Thumbs.db
+*.log
 docs/
-.kilo/
-AGENTS.md
 tools/
+AGENTS.md
+.kilo/

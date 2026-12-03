@@ -74,12 +74,12 @@ export class Forge {
       this.detail.append(node("p","Choose one lasting use. Neither option happens until you confirm it.","forge-warning"));
       const actions=node("div",undefined,"forge-actions");
       button(actions,"Forge Weapon",()=>this.confirm(index,"weapon"),false).classList.add("forge-choice");
-      button(actions,"Consume Remembrance for Stat Ember (+2 max HP)",()=>this.confirm(index,"ember"),false).classList.add("forge-choice");
+      button(actions,"Consume Remembrance for Stat Ember (+2 max Soul)",()=>this.confirm(index,"ember"),false).classList.add("forge-choice");
       this.detail.append(actions);
     }else if(status===STATUS.waiting){
       this.detail.append(node("p","Defeat this keeper to recover the matching Boss Remembrance.","forge-waiting"));
     }else if(status===STATUS.ember){
-      this.detail.append(node("p","This memory became a permanent +2 maximum HP Stat Ember.","forge-spent"));
+      this.detail.append(node("p","This memory became a permanent +2 maximum Soul Stat Ember.","forge-spent"));
     }else{
       this.detail.append(node("p","This weapon is forged and remains yours. The Remembrance cannot be spent again.","forge-spent"));
     }
@@ -89,7 +89,7 @@ export class Forge {
     const label=choice==="weapon"?"Forge "+weapon.name:"Consume "+memory+" for a Stat Ember";
     const content=this.ui.show("Confirm the Remembrance","forge-confirm");
     content.append(node("p",label+"? This choice permanently spends the Boss Remembrance.","forge-warning"));
-    if(choice==="ember")content.append(node("p","The Stat Ember permanently adds +2 maximum HP. No weapon will be forged from this memory."));
+    if(choice==="ember")content.append(node("p","The Stat Ember permanently adds +2 maximum Soul. No weapon will be forged from this memory."));
     else content.append(node("p","The weapon becomes permanently owned and may be equipped from the Armory."));
     const cancel=button(content,"Keep the Remembrance · Cancel",()=>this.open(this.state));
     cancel.focus({preventScroll:true});

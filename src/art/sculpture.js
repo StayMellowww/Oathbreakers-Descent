@@ -1,3 +1,5 @@
+import { shell, trace } from "./metalwork.js";
+import { addRegalia } from "./regalia.js";
 import { shape, stroke, gradient, random } from "./abbey.js";
 
 const ash=["#292733","#45424d","#68626b","#9b9090"];
@@ -98,18 +100,21 @@ function paladin(c){
   fold(c,[[26,22],[30,20],[34,26],[36,25],[37,28],[31,30]],iron);
   for(const [x,y] of [[13,22],[20,26],[25,15],[30,25]])stroke(c,[[x,y],[x+3,y-2]],"#b4a895",.8);
 }
-function inquisitor(c) {
-  shape(c,[[19,28],[30,35],[28,46],[37,58],[30,55],[29,61],[22,55],[18,63],[16,57],[5,63],[11,45]],"#282634");
-  shape(c,[[14,37],[19,34],[17,48],[7,60]],"#555064");
-  shape(c,[[20,38],[26,36],[24,51],[29,59],[21,55],[17,59]],"#746d79");
-  shape(c,[[6,37],[14,21],[30,1],[28,16],[36,29],[31,36],[22,42]],"#353240");
-  shape(c,[[6,37],[16,21],[30,1],[21,24]],"#817780");
-  shape(c,[[21,24],[28,12],[28,18],[35,28],[24,30]],"#575160");
-  shape(c,[[17,32],[31,28],[30,35],[23,40],[18,38]],"#191821");
-  stroke(c,[[12,33],[19,25],[26,10],[28,4]],"#a49b98",1.3);
-  stroke(c,[[18,34],[23,33]],"#f9e4b0",2);stroke(c,[[27,32],[30,31]],"#ffedc5",1.4);
-  stroke(c,[[15,40],[22,44],[29,39]],"#b3a289",2);
-
+function inquisitor(c,husk=false) {
+  const cloth=husk?["#483d41","#8c796d","#c3b49c"]:["#201c32","#413650","#776481"];
+  // Split surcoat exposes both knees and carries the weight down past the belt.
+  shell(c,"M15 28 Q20 24 27 28 L25 40 Q26 46 29 55 L26 53 L25 54 L21 50 L18 58 L16 50 L10 55 L12 51 L6 57 Q12 46 12 38Z",cloth,7,26,22,37);
+  trace(c,"M16 39 Q17 46 12 54 M21 41 L19 57 M24 42 L25 51",cloth[2],.9);
+  shell(c,"M13 27 Q19 23 29 27 L26 33 L24 41 L16 42 L14 35Z",cloth,13,26,16,16);
+  for(let y=29;y<42;y+=3)trace(c,`M15 ${y} q5 3 11 -2`,husk?cloth[2]:"#646073",1);
+  trace(c,"M15 40 L24 38","#bd986b",1.7);
+  shell(c,husk?"M13 27 Q12 12 21 12 Q29 11 29 21 L27 27 L20 31Z":"M11 28 Q15 20 17 14 L24 1 Q26 11 28 18 L30 23 L27 29 L21 32Z",cloth,12,3,18,28);
+  shell(c,"M16 21 Q21 23 28 19 L27 25 L22 29 L18 26Z",["#111222","#252339","#414055"],16,19,13,10,.8);
+  trace(c,"M17 22 L21 24 M24 23 L28 21","#69dcf5",1.8);
+  trace(c,"M18 22.3 L21 23.5 M25 22.5 L27 21.6","#daffff",.75);
+  trace(c,"M16 24 L21 27 L27 24 M18 27 L22 29 L26 26",husk?"#a59781":"#514856",.85);
+  trace(c,"M12 27 Q18 33 26 28 M13 29 Q20 35 27 29",cloth[2],1);
+  if(!husk)trace(c,"M17 19 L23 5 L22 15",cloth[2],1);
 }
 export function sculptCast(add){
   const bake=(id,w,h,paint)=>add(id,w,h,(_,c)=>{
@@ -128,14 +133,24 @@ export function sculptCast(add){
     }
     c.putImageData(frame,0,0);
   },{emissive:60});
+  addRegalia(bake);
   for(let i=0;i<4;i++)bake(i?"vespera"+i:"vespera",60,64,c=>seraph(c,i),503);
   bake("cassian",48,49,smith,23);
   bake("maelis",39,53,confessor,58);
   bake("roland",43,55,paladin,76);
-  bake("inquisitor",44,66,inquisitor,97);
-  bake("vessel-boot",12,16,c=>{
-    fold(c,[[3,1],[8,1],[7,10],[11,12],[11,14],[2,15],[1,11]],ash);
-    stroke(c,[[3,10],[7,9]],"#a19688",1);
+  for(const husk of [false,true])bake(husk?"linen-husk":"inquisitor",88,132,c=>{
+    c.scale(2,2);inquisitor(c,husk);
+  });
+  bake("vessel-boot",22,52,c=>{
+    shell(c,"M5 1Q10 4 15 1L17 10L13 18L12 25L11 38L14 43L21 46L20 49L6 49L3 46L5 37L4 23L1 13Z",["#302635","#514557","#807179"],2,2,18,47);
+    shell(c,"M3 13L9 8L15 12L13 18L8 23L3 20Z",iron,3,10,12,12);
+    trace(c,"M6 13L10 11L12 14 M7 24L9 27L7 37 M6 41L11 39 M9 43L13 42 M6 46L15 46","#baa68a",1.3);
+  });
+  bake("linen-leg",22,52,c=>{
+    const flax=["#493d40","#8a7969","#c5b59b"];
+    shell(c,"M3 1L15 2L14 12L12 26L10 40L15 45L20 47L19 50L5 50L3 45L5 36L2 18Z",flax,2,1,18,48);
+    for(let y=4;y<43;y+=5)trace(c,`M4 ${y}l8 -3m-8 4 7 2`,flax[0],1.3);
+    trace(c,"M5 47l6 -3 5 3",flax[2],1);
   });
   bake("vessel-arm",16,9,c=>{
     fold(c,[[1,3],[4,1],[8,4],[14,3],[15,6],[7,8],[1,6]],iron);

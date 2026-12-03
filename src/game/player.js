@@ -1,9 +1,10 @@
+import { CONFIG } from "../config.js";
 import { ageGallery } from "./levels/arenas.js";
 import { stepBody, launch, circle, rect } from "../engine/physics.js";
 import { caps } from "../engine/storage.js";
 import { WEAPONS, directedStrike, strikeTarget, makeTechniques, moveTechnique } from "./weapons.js";
 
-import { DASH_TICKS, DASH_STEP, shadowThrust } from "./armory.js";
+import { DASH_TICKS, DASH_STEP, shadowThrust, RELICS } from "./armory.js";
 
 export class Player {
   constructor(state, cue, report) {
@@ -28,6 +29,7 @@ export class Player {
     this.action={kind,length,age:0,id:this.weapon,face:this.b.facing,beats:new Set(),...extra};
   }
   hurt(amount,from,blockable=true) {
+    if(amount<=0)return false;
     const a=this.action;
     if(blockable&&a?.kind==="guard"&&a.age>=4&&a.age<=10&&!a.caught&&Math.sign(from-this.x)===a.face){
       a.caught=true;this.soul=Math.min(caps(this.state).soul,this.soul+4);
@@ -35,13 +37,14 @@ export class Player {
       this.hitStopMs=Math.max(this.hitStopMs,85);this.cue("parry");return "parry";
     }
     if(this.invul||(a?.kind==="dash"&&a.shadow&&a.age>=4&&a.age<=8))return false;
-    this.hp=Math.max(0,this.hp-amount);this.invul=48;this.impact=8;
+    this.hp=Math.max(0,this.hp-1);this.invul=CONFIG.hurtTicks;this.impact=8;
     this.impactX=Math.sign(from-this.x);this.impactY=0;
     this.hitStopMs=Math.max(this.hitStopMs,amount>=8?85:45);
-    this.pushX=2.4*Math.sign(this.x-from);
+    this.pushX=3.6*(Math.sign(this.x-from)||-this.b.facing);this.pushY=-1.25;
     this.start("stagger",8);this.cue("armor");return true;
   }
   hit(target,damage,hitStopMs=45) {
+    if(target?.canTakeHit===false)return;
     target.hp=Math.max(0,target.hp-Math.max(1,Math.round(damage)));target.flash=8;
     this.impact=Math.max(this.impact,hitStopMs>=85?10:6);
     this.impactX=Math.sign((target.x??target.box.x+target.box.w/2)-this.x);
@@ -68,7 +71,7 @@ export class Player {
     const cmd=input.command;
     if(cmd)this.queue={cmd,up:input.up,down:input.down,until:this.tick+6};
     if(this.queue?.until<this.tick)this.queue=null;
-    const dashAvailable=this.tick>=this.dashReady&&!this.dashUsed&&(this.has("wings")||this.has("veil"));
+    const dashAvailable=this.tick>=this.dashReady&&!this.dashUsed&&(this.b.grounded||this.has("wings")||this.has("veil"));
     if(this.action){
       const a=this.action,w=WEAPONS[a.id];
       const recovering=a.kind==="slash"&&a.age>=w.frames[0]+w.frames[1];
@@ -95,7 +98,7 @@ export class Player {
       case "dash":
         if(dashAvailable){
           this.start("dash",DASH_TICKS,{shadow:this.has("veil")});
-          this.dashUsed=true;this.dashReady=this.tick+18;
+          this.dashUsed=true;this.dashReady=this.tick+CONFIG.dashCooldown;
           this.pushX=this.pushY=0;
         } break;
       case "art": if(this.has("censer")){this.start("art",34);this.cue("whip");}break;
@@ -104,6 +107,8 @@ export class Player {
     }
   }
   step(input,room,target) {
+    this.combatMap=room.map;
+    room.map.solids=[...(target?.portcullises??[]),...(target?.hollowFloor?[]:room.bridgeCaps??[])];
     ageGallery(room.map.shelves,this.b);
     this.tick++;this.pogoHitId=null;this.impact=Math.max(0,this.impact-1);this.flare=Math.max(0,this.flare-1);this.invul=Math.max(0,this.invul-1);
     if(this.action?.kind==="focus"&&this.action.age<48&&(!input.focus||input.move))this.action=null;
@@ -124,7 +129,11 @@ export class Player {
     this.travel=this.b.x-previousX;
     if(this.b.grounded&&!dash)this.stride+=Math.abs(this.travel)*.27;
     this.ghosts=this.ghosts.filter(g=>this.tick-g.born<8);
-    if(dash&&a.age%2===1)this.ghosts.push({x:previousX+5,feet:before,face:a.face,born:this.tick,height:24+Math.round(this.wornCount*4/7)});
+    if(dash&&a.shadow&&a.age%2===1){
+      const worn=RELICS.filter(r=>this.has(r.id)).map(r=>r.id);
+      this.ghosts.push({x:previousX+5,feet:before,born:this.tick,b:{grounded:wasGrounded,facing:a.face},
+        action:{kind:"dash",id:a.id,age:a.age,face:a.face},worn});
+    }
     if(this.b.grounded&&input.move&&Math.abs(this.b.x-previousX)>0.01&&this.tick>=this.stepAt){
       this.cue("step");this.stepAt=this.tick+18;
     }
@@ -137,11 +146,11 @@ export class Player {
       const wave=target?.pogoAnchors?.find(p=>cross(p.x,p.y,p.radius)) ??
         (weapon&&cross(weapon.x,weapon.y,weapon.radius)?weapon:null);
       const head=target?.crownAnchor ?? (target&&{x:target.x,y:target.box.y,radius:target.box.w/2});
-      const landed=target?.hp>0&&cross(head.x,head.y,head.radius);
+      const landed=target?.canTakeHit!==false&&target?.hp>0&&cross(head.x,head.y,head.radius);
       if(bell||wave||landed){
         this.b.y=(bell?.y??wave?.y??head.y)-20;launch(this.b,44*(bell?1:w.pogo));this.b.canCut=false;
         if(wave)this.pogoHitId=wave.id;
-        if(this.has("wings")){this.dashUsed=false;this.dashReady=this.tick;}
+        this.dashUsed=false;this.dashReady=this.tick;
         if(landed&&!bell)this.melee(target,a,a.id===2?.9:w.power);
         if(bell)this.cue("bell");else if(wave||landed&&a.id===5)this.cue("kick");
         this.start("recoil",3);
@@ -160,11 +169,11 @@ export class Player {
     if(a?.kind==="technique"&&a.age===w.technique[0]+1)this.effects.push(...makeTechniques(a.id,this.x,this.feet-10,this.feet,a.face,c.power,room.map));
     if(a?.kind==="art"&&a.age===16&&strikeTarget(rect(this.x+(a.face<0?-40:0),this.feet-24,40,24),target,a.id))this.melee(target,a,1.8);
     if(a?.kind==="miracle"&&a.age===10){this.flare=16;if(strikeTarget(circle(this.x,this.feet-12,65),target,a.id))this.hit(target,c.power*1.2,WEAPONS[a.id].hitStopMs);}
-    if(a?.kind==="focus"&&a.age===48){this.soul-=18;this.hp=Math.min(c.hp,this.hp+12);this.cue(this.has("chalice")?"focus":"organ");}
-    if(a?.kind==="focus"&&a.age===54&&this.has("chalice"))this.hp=Math.min(c.hp,this.hp+6);
+    if(a?.kind==="focus"&&a.age===48){this.soul-=18;this.hp=Math.min(c.hp,this.hp+1);this.cue(this.has("chalice")?"focus":"organ");}
+    if(a?.kind==="focus"&&a.age===54&&this.has("chalice"))this.hp=Math.min(c.hp,this.hp+1);
     if(a&&a===this.action&&a.age>=a.length)this.action=null;
     if(this.tick===this.tithe){if(this.has("crown"))this.soul=Math.min(c.soul,this.soul+3);this.tithe=0;}
-    if(this.tick===this.leech)this.hp=Math.min(c.hp,this.hp+3);
+    if(this.tick===this.leech)this.hp=Math.min(c.hp,this.hp+1);
     for(const e of this.effects){
       const shape=moveTechnique(e,this.b,room.map);
       if(strikeTarget(shape,target,e.id)&&!e.hits.has(target)){

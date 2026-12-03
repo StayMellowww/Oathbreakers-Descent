@@ -13,7 +13,7 @@ export const LORE = {
     ],
     [
       "Chalice of Gluttony",
-      "Completed Focus grants a delayed 6 HP echo. Impale for Vorag and lose the echo.",
+      "Completed Focus grants a delayed 1 Mask echo. Impale for Vorag and lose the echo.",
       "The inner lip is marked in spoonfuls. Someone blew on each measure before bringing it to the mouth."
     ],
     [
@@ -55,7 +55,7 @@ export const LORE = {
     ],
     [
       "Lamprey Greatsword",
-      "Heavy cleave, 9 Soul. Technique heals 3 HP after a successful bite.",
+      "Heavy cleave, 9 Soul. Technique heals 1 Mask after a successful bite.",
       "Along the fuller run the little grooves of milk teeth. On feast days Vorag set a place for every one."
     ],
     [

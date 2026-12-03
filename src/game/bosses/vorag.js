@@ -1,3 +1,4 @@
+import { signature } from "./rites.js";
 import { BaseBoss, floorBox, worldFloorBox, worldCircle, tell, attackHit } from "./baseBoss.js";
 import { hitsBox, rect } from "../../engine/physics.js";
 
@@ -137,7 +138,8 @@ export class Vorag extends BaseBoss {
       cue,
       tint: [0.72, 1.12, 0.7, 1],
       bodyWidth: 109,
-      bodyHeight: 77,
+      bodyHeight: 99,
+      rite: signature("gluttony"),
       attacks: [ladle(), gulp(), skullVolley()],
       phaseTwo: [spill(), gulp(), skullVolley(), ladle()],
     });
@@ -147,7 +149,7 @@ export class Vorag extends BaseBoss {
 
   step(player) {
     const result = super.step(player);
-    if (this.defeated) {
+    if (this.defeated || this.state!=="active" || this.currentAttack?.guarded) {
       this.bilePools = [];
       return result;
     }

@@ -1,3 +1,6 @@
+import {chamberNames} from "./game/levels/arenas.js";
+import { RemembranceClaim } from "./game/ui/remembrance.js";
+import { Input, padMenu } from "./engine/input.js";
 import { buildSprites } from "./art/sprites.js";
 import { Cloak } from "./art/vessel.js";
 import { paintRoom } from "./art/courtyard.js";
@@ -7,7 +10,7 @@ import { FixedStep } from "./engine/physics.js";
 import { openCampaign,caps,newCampaign } from "./engine/storage.js";
 import { CONFIG } from "./config.js";
 import { Player } from "./game/player.js";
-import { room,stationAt,WINGS,KEEPERS,canVisit } from "./game/hub.js";
+import { room,stationAt,WINGS,KEEPERS,RING_X,SINS,canVisit } from "./game/hub.js";
 import { ENTRY, THRESHOLD, SANCTUM_REST, DAIS } from "./game/levels/layout.js";
 import { recordVerdict, showVerdict } from "./game/endings.js";
 import { WORLD_WIDTH } from "./game/world.js";
@@ -25,9 +28,8 @@ import {TitleScreen} from "./game/ui/titleScreen.js";
 import { advanceEncounter,createSinBoss,createFinalBoss } from "./game/bosses/index.js";
 
 const $=id=>document.getElementById(id);
-const held=new Set(),edges=new Set(),reduced=matchMedia("(prefers-reduced-motion: reduce)");
-const bindings={KeyJ:"attack",KeyK:"technique",KeyQ:"swap",KeyU:"guard",ShiftLeft:"dash",ShiftRight:"dash",KeyC:"art",KeyM:"miracle"};
-function flush(){held.clear();edges.clear();}
+const input=new Input(),reduced=matchMedia("(prefers-reduced-motion: reduce)");
+function flush(){input.clear();}
 async function start(){
   const store=await openCampaign(),s=store.state,atlas=buildSprites();
   const clock=new FixedStep(),audio=new CathedralAudio(),penance=new Penance(),cloak=new Cloak();
@@ -40,24 +42,25 @@ async function start(){
   const note=message=>{$("notice").textContent=message;noticeUntil=performance.now()+4000;};
   const cue=name=>audio.play(name);
   const p=new Player(s,cue,note);
-  let loc,camera,boss=null,bossRewardSaving=false,saving=false,noticeUntil=0,previousHUD="",jumpHeld=false,soundRequested=false,titleOpen=true;
+  let loc,camera,boss=null,bossRewardSaving=false,saving=false,noticeUntil=0,previousHUD="",titleMenu=null,soundRequested=false,titleOpen=true;
   const ui=new Overlay(dialog,save,()=>{flush();clock.reset();canvas.focus();});
   const speech=new Dialogue(ui,audio,reduced),inventory=new Inventory(ui,atlas,texture,p,reduced);
+  const claim=new RemembranceClaim($("claim-banner"));
   const forge=new Forge(ui,atlas,texture,save);
   let lastFrame=0,ambient=0,cameraLift=0,frameSize="",elapsedTicks=s.elapsedTicks;
   let liftArrival=0;
   dialog.addEventListener("cancel",e=>{if(saving)e.preventDefault();});
-  const blockInput=()=>titleOpen||saving||penance.active||liftArrival>0||!renderer.ready;
+  const blockInput=()=>titleOpen||saving||claim.active||Boolean(boss?.defeated)||penance.active||liftArrival>0||!renderer.ready;
   function title(){
     const el=$("region");
     el.firstElementChild.nextElementSibling.textContent=loc.final?"Abyssal Sanctum":loc.hub?"The Narthex":WINGS[loc.wing];
-    el.querySelector("p").textContent=loc.final?"The Hollow Saint":loc.hub?"Sunken Abbey":KEEPERS[loc.wing]+"’s threshold";
+    el.querySelector("p").textContent=loc.final?"The Hollow Saint":loc.hub?"Sunken Abbey":loc.region.shrine;
     $("place").textContent=loc.final?"Abyssal Sanctum":loc.hub?"The Narthex":WINGS[loc.wing];el.classList.remove("enter");void el.offsetWidth;el.classList.add("enter");
   }
   function enter(wing,spawn){
     loc=room(wing,s);boss=null;bossRewardSaving=false;
     const threshold=loc.final?(s.finalDefeated?DAIS:SANCTUM_REST):THRESHOLD;
-    const checkpoint=loc.hub?400:s.atThreshold?threshold:ENTRY;
+    const checkpoint=loc.hub?(s.kills.length?RING_X:400):s.atThreshold?threshold:ENTRY;
     p.place(spawn??checkpoint);
     p.sync();
     $("boss-banner").hidden=true;
@@ -67,9 +70,10 @@ async function start(){
   function bossTitle(encounter){
     const banner=$("boss-banner");
     banner.querySelector("h2").textContent=encounter.name;
-    banner.querySelector("p").textContent=encounter.title;
+    const subtitle=encounter.title+" / "+chamberNames[loc.final?7:loc.wing];
+    banner.querySelector("p").textContent=subtitle;
     banner.hidden=false;banner.classList.remove("enter");void banner.offsetWidth;banner.classList.add("enter");
-    banner.setAttribute("aria-label",encounter.name+", "+encounter.title);
+    banner.setAttribute("aria-label",encounter.name+", "+subtitle);
     banner.onanimationend=()=>{banner.hidden=true;banner.classList.remove("enter");};
     cue("organ");
   }
@@ -134,7 +138,7 @@ async function start(){
       if(!p.has(r.id))return;
       button(body,r.name,()=>{
         const el=ui.show("Impale "+r.name+"?");
-        el.append(node("p","Permanently lose this gift. "+abilities[i]),node("p","HP cap "+caps(s).hp+" → "+(caps(s).hp-10)+" · Soul cap "+caps(s).soul+" → "+(caps(s).soul-10)+" · Power "+caps(s).power+" → "+(caps(s).power-2)));
+        el.append(node("p","Permanently lose this gift. "+abilities[i]),node("p","Masks "+caps(s).hp+" → "+CONFIG.masksByLoss[s.gates.filter(Boolean).length+1]+" · Soul cap "+caps(s).soul+" → "+(caps(s).soul-10)+" · Power "+caps(s).power+" → "+(caps(s).power-2)));
         button(el,"Impale Relic",()=>save(d=>impale(d,wing,r.id),()=>{
           loc=room(wing,s);
           close();p.action=null;p.queue=null;p.effects=[];p.combo=0;
@@ -177,6 +181,9 @@ async function start(){
         button(el,"Keep the confession",()=>save(d=>{if(!d.pages.includes(i))d.pages.push(i);},()=>{loc=room(loc.wing,s);close();note("Confession added to the ledger.");}));break;
       }
       case "altar":altar();break;
+      case "monument":{
+        const el=ui.show(SINS[loc.wing]+" — Vanquished");card(el,LORE.memories[loc.wing]);break;
+      }
       case "trial":{
         if(loc.final){
           if(!boss&&!s.finalDefeated)boss=createFinalBoss(loc.arena,cue);
@@ -204,14 +211,23 @@ async function start(){
         if(isFinal)d.finalDefeated=true;
         else if(!d.kills.includes(wing))d.kills.push(wing);
       },()=>{
-        boss=null;enter(isFinal?-2:-1,isFinal?DAIS:400);
         cue("bell");
-        if(isFinal)openVerdict();
-        else note(LORE.memories[wing][0]+" acquired. You return to the Narthex.");
+        if(isFinal){enter(-2,DAIS);openVerdict();}
+        else{
+          $("boss-banner").hidden=true;
+          p.action=null;p.queue=null;p.effects=[];p.ghosts=[];p.hitStopMs=0;p.impact=0;p.flare=0;p.invul=0;
+          claim.begin(LORE.memories[wing][0]);
+        }
       }).then(ok=>{if(!ok)bossRewardSaving=false;});
       return;
     }
     advanceEncounter(boss,p,()=>note("The stolen Soul returns to you."));
+    if(loc.final&&boss.state==="transition"&&boss.age===24){
+      cue("clang");p.impact=12;p.impactY=2;note("Hollow Collapse - the sanctuary opens onto the void.");
+    }
+    if(boss.clock===3){
+      cue("clang");p.impact=10;p.impactY=2;
+    }
     if(boss.consumeTitle())bossTitle(boss);
 
   }
@@ -229,9 +245,9 @@ async function start(){
     if(previousHUD===state)return;
     previousHUD=state;
     const pips=$("pips");pips.replaceChildren();
-    for(let n=0;n<cap.hp;n+=10){
+    for(let n=0;n<cap.hp;n++){
       const pip=node("i",undefined,"pip");
-      const fill=Math.min(1,Math.max(0,(p.hp-n)/Math.min(10,cap.hp-n)))*100;
+      const fill=n<p.hp?100:0;
       pip.style.background="linear-gradient(to top,#d5b897 "+fill+"%,#342f38 "+fill+"%)";
       pips.append(pip);
     }
@@ -270,11 +286,8 @@ async function start(){
     elapsedTicks++;
     if(liftArrival){liftArrival--;return;}
     if(penance.active){penance.step();p.tick++;return;}
-    const move=Number(held.has("ArrowRight")||held.has("KeyD"))-Number(held.has("ArrowLeft")||held.has("KeyA"));
-    const jump=held.has("Space"),active=p.active;
-    p.step({move,jump:edges.has("Space"),release:(jumpHeld||edges.has("Space"))&&!jump,up:held.has("ArrowUp")||held.has("KeyW"),
-      down:held.has("ArrowDown")||held.has("KeyS"),focus:held.has("KeyL"),command:bindings[[...edges].reverse().find(code=>bindings[code])]},loc,boss);
-    jumpHeld=jump;edges.clear();bossStep();
+    const active=p.active;
+    p.step(input.sample(),loc,boss);bossStep();
     if(saving)return;
     if(p.hp<=0){
       save(d=>{d.deaths++;d.hp=caps(d).hp;d.soul=caps(d).soul;},()=>{
@@ -289,14 +302,31 @@ async function start(){
   }
   function frame(time){
     if(renderer.ready&&!document.hidden){
+      for(const key of input.poll(time)){
+        if(saving)break;
+        if(titleOpen||dialog.open){
+          padMenu(key,{title:titleOpen?titleMenu:null,dialog,inventory,forge,speech,close});
+          if(!titleOpen&&!dialog.open)break;
+        }else if(!blockInput()){
+          wakeSound();
+          if(key===8||key===9){flush();inventory.open();break;}
+          if(key===1){flush();interact();break;}
+          input.queuePad(key);
+        }
+      }
+      refreshPrompts();
       const dt=Math.min(50,Math.max(0,time-lastFrame));lastFrame=time;
-      if(dialog.open||saving||titleOpen)clock.reset();
+      if(claim.active){
+        clock.reset();
+        if(claim.advance(time)){enter(-1,RING_X);canvas.focus();}
+        else boss.deathProgress=claim.progress;
+      }else if(dialog.open||saving||titleOpen)clock.reset();
       else{
         if(p.hitStopMs>0)p.hitStopMs=Math.max(0,p.hitStopMs-dt);
         clock.advance(time,()=>{if(!saving&&!dialog.open&&p.hitStopMs<=0)tick();});
       }
       ambient+=dt*.06;
-      const aim=speech.active?speech.x-222:p.x-WORLD_WIDTH/2;
+      const aim=speech.active?speech.x-222:(boss?(boss.left+boss.right)/2:p.x)-WORLD_WIDTH/2;
       const ease=reduced.matches?1:1-Math.exp(-dt/(speech.active?265:135));
       camera+=(Math.max(0,Math.min(loc.width-WORLD_WIDTH,aim))-camera)*ease;
       cameraLift+=((speech.active?54:0)-cameraLift)*ease;
@@ -305,10 +335,38 @@ async function start(){
       framePosition();hud();speech.update(dt);inventory.draw(time);
       const site=stationAt(loc,p.x,p.feet),prompt=$("interact");
       prompt.hidden=!site||blockInput()||dialog.open||Boolean(boss&&!boss.defeated&&["trial","return"].includes(site.id));
-      if(site)prompt.textContent="E  ·  "+site.label;
+      if(site)prompt.textContent=(input.device==="keyboard"?"E":input.glyphs[1])+"  ·  "+site.label;
       if(time>noticeUntil)$("notice").textContent="";
     }
+    else if(claim.active)claim.pause();
     requestAnimationFrame(frame);
+  }
+  let promptStamp="";
+  function refreshPrompts(){
+    const stamp=[input.device,titleOpen,titleMenu?.view,ui.generation].join("/");
+    if(stamp===promptStamp)return;
+    promptStamp=stamp;
+    const pad=input.device!=="keyboard",[south,east,west,north,lb,rb,rt,menu]=input.glyphs;
+    $("bag").querySelector("kbd").textContent=pad?menu:"I";
+    if(titleOpen&&titleMenu){
+      titleMenu.padGuide=pad?"D-pad · Select     "+south+" · Confirm     "+east+" · Back":null;
+      titleMenu.refresh();
+    }
+    if(!dialog.open)return;
+    ui.leave.textContent=pad?"["+east+"] Back":inventory.active?"[I / Esc] Return":"[Esc] Leave";
+    const guide=ui.content.querySelector(".key-guide,.forge-guide");
+    if(guide){
+      guide.dataset.keyboard??=guide.textContent;
+      guide.textContent=pad?(inventory.active?lb+" / "+rb+" · Tabs     D-pad · Inspect / slot": "D-pad · Choose a memory or action")+"     "+south+" · Confirm     "+east+" · Back":guide.dataset.keyboard;
+    }
+    ui.content.querySelectorAll(".topics kbd").forEach(el=>{el.hidden=pad;});
+    if(speech.active&&pad){
+      if(!ui.content.querySelector(".pad-topics"))ui.content.append(node("small","D-pad · Topic     "+south+" · Read / select","pad-topics"));
+    }else ui.content.querySelector(".pad-topics")?.remove();
+    const hints=["Stick / D-pad",south,west,north+" / "+lb,rt+" or "+rb+" / "+({ps:"L2",switch:"ZL",xbox:"LT"}[input.device]??"LT"),"L3 / R3","Hold "+north,east+" / "+menu];
+    ui.content.querySelectorAll("dl dt").forEach((el,i)=>{
+      el.dataset.keyboard??=el.textContent;el.textContent=pad?hints[i]:el.dataset.keyboard;
+    });
   }
   function soundLabel(){$("sound").textContent=audio.muted?"♫":"♪";$("sound").title=audio.muted?"Enable sound":"Mute sound";$("sound").setAttribute("aria-label",$("sound").title);}
   function wakeSound(){if(!soundRequested){soundRequested=true;audio.enable().then(soundLabel).catch(()=>note("Audio is unavailable."));}}
@@ -319,8 +377,10 @@ async function start(){
   canvas.onpointerdown=()=>{if(titleOpen)return;canvas.focus();wakeSound();};
   window.addEventListener("keydown",e=>{
     if(e.ctrlKey||e.metaKey||e.altKey)return;
+    input.device="keyboard";
     if(titleOpen)return;
     if(e.code==="KeyF"&&!e.repeat){e.preventDefault();fullscreen();return;}
+    if(e.code==="KeyV"&&!e.repeat){e.preventDefault();$("sound").click();return;}
     if(dialog.open){
       if(e.code==="Escape"){e.preventDefault();if(!saving&&!e.repeat)close();return;}
       if(saving)return;
@@ -337,18 +397,18 @@ async function start(){
       if(e.code==="KeyI")inventory.open();else if(e.code==="KeyE")interact();else help();flush();return;
     }
     if(e.code.startsWith("Arrow")||e.code==="Space")e.preventDefault();
-    if(!e.repeat)edges.add(e.code);held.add(e.code);
+    input.keyboard(e.code,true,e.repeat);
   });
-  window.addEventListener("keyup",e=>held.delete(e.code));
+  window.addEventListener("keyup",e=>input.keyboard(e.code,false));
   window.addEventListener("blur",()=>{flush();clock.reset();});
-  document.addEventListener("visibilitychange",()=>{flush();clock.reset();audio.setPaused(document.hidden);});
+  document.addEventListener("visibilitychange",()=>{flush();clock.reset();claim.pause();audio.setPaused(document.hidden);});
   window.addEventListener("pagehide",()=>{
     if(!saving&&!s.ending&&elapsedTicks>s.elapsedTicks)save(()=>{},undefined,{checkpoint:true});
   });
 function openTitle(){
     const sacrificed=s.gates.filter(Boolean).length,kills=s.kills.length+(s.finalDefeated?1:0);
     const hasSave=s.revision>0||kills>0||sacrificed>0||s.pages.length>0||s.elapsedTicks>0||Boolean(s.ending);
-    const title=new TitleScreen({
+    const title=titleMenu=new TitleScreen({
       root:$("title-screen"),audio,reduced:reduced.matches,isDemo:CONFIG.IS_DEMO,hasSave,
       stats:{kills,sacrificed,total:8},onWake:wakeSound,onToggleMute:()=>$("sound").click(),
       onContinue:()=>{title.close();titleOpen=false;flush();clock.reset();canvas.focus();if(s.ending)openVerdict();},
@@ -358,7 +418,7 @@ function openTitle(){
   }
   async function startNew(title){
     await save(d=>{const rev=d.revision;Object.assign(d,newCampaign());d.revision=rev;},()=>{
-      elapsedTicks=0;previousHUD="";jumpHeld=false;
+      elapsedTicks=0;previousHUD="";
       p.place(400);p.hp=caps(s).hp;p.soul=caps(s).soul;p.active=s.active;p.sync();
       enter(s.wing);title.close();titleOpen=false;flush();clock.reset();canvas.focus();
       note("A new descent begins.");

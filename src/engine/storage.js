@@ -9,13 +9,13 @@ const counter = value => Number.isSafeInteger(value) && value>=0;
 const key = CONFIG.IS_DEMO ? "demo" : "campaign";
 export function newCampaign() {
   return {version:1,revision:0,gates:Array(7).fill(null),kills:[],spent:{},pages:[],presented:[],
-    rolandRedeemed:false,witness:false,finalDefeated:false,slots:[0,null],active:0,wing:-1,hp:100,soul:100,
+    rolandRedeemed:false,witness:false,finalDefeated:false,slots:[0,null],active:0,wing:-1,healthUnit:"mask",hp:CONFIG.masksByLoss[0],soul:100,
     atThreshold:false,passages:[],offeringOrder:[],elapsedTicks:0,deaths:0,legacyTotals:false,ending:null};
 }
 export function owned(s,id) { return id===0 || (Number.isInteger(id)&&id>=1&&id<=7&&s.spent[id-1]==="weapon"); }
 export function caps(s) {
   const loss=s.gates.filter(Boolean).length, embers=Object.values(s.spent).filter(v=>v==="ember").length;
-  return {hp:100-loss*10+2*embers,soul:100-loss*10,power:20-loss*2};
+  return {hp:CONFIG.masksByLoss[loss],soul:100-loss*10+2*embers,power:20-loss*2};
 }
 function validate(s) {
   if(s&&s.version===1&&s.rolandRedeemed===undefined)
@@ -51,6 +51,12 @@ function validate(s) {
     !Number.isInteger(s.revision)||s.revision<0||!Number.isFinite(s.hp)||!Number.isFinite(s.soul))
     throw new Error("The campaign record could not be validated.");
   const c=caps(s);
+  if(s.healthUnit===undefined){
+    const oldCap=100-10*gateIds.length+2*Object.values(s.spent).filter(v=>v==="ember").length;
+    s.hp=Math.ceil(s.hp*c.hp/oldCap);
+    s.healthUnit="mask";
+  }
+  if(s.healthUnit!=="mask"||!Number.isInteger(s.hp))throw new Error("Invalid Mask health.");
   s.hp=Math.max(1,Math.min(c.hp,s.hp));s.soul=Math.max(0,Math.min(c.soul,s.soul));
   return s;
 }

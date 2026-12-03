@@ -10,8 +10,8 @@ export class Cloak {
     }
     const root=this.joints[0];root.x=x;root.y=y;
     for(const p of this.joints.slice(1)){
-      const vx=(p.x-p.px)*.86,vy=(p.y-p.py)*.84;
-      p.px=p.x;p.py=p.y;p.x+=vx-face*.20+Math.sin(tick*.065)*.13;p.y+=vy+.19;
+      const vx=(p.x-p.px)*.73,vy=(p.y-p.py)*.72;
+      p.px=p.x;p.py=p.y;p.x+=vx-face*.075+Math.sin(tick*.033)*.025;p.y+=vy+.29;
     }
     for(let pass=0;pass<4;pass++)for(let i=1;i<count;i++){
       const a=this.joints[i-1],b=this.joints[i],dx=b.x-a.x,dy=b.y-a.y;
@@ -39,9 +39,9 @@ export function drawGhosts(draw,ghosts,tick,camera=0){
   for(const g of ghosts??[]){
     const opacity=.45*(1-(tick-g.born)/8);
     if(opacity<=0)continue;
-    const style={flip:g.face<0,tint:[.54,.66,.98,opacity],angle:.38*g.face};
-    draw("mantle-fold",g.x-camera-5-g.face*7,g.feet-16,{...style,w:12,h:7});
-    draw("inquisitor",g.x-camera-8,g.feet-g.height*.78,{...style,w:17,h:g.height*.78});
+    drawVessel((sprite,x,y,style)=>draw(sprite,x,y,{...style,tint:[.40,.57,.89,opacity],rim:0}),
+      {...g,wornCount:g.worn.length,has:id=>g.worn.includes(id)},{joints:[]},camera,g.born);
+
   }
 }
 
@@ -52,55 +52,93 @@ export function drawVessel(draw,p,cloak,camera,tick){
   const phase=a?.age??0,id=a?.id??p.weapon;
   const weapon=WEAPONS[id];
   const [start,active,recovery]=a?.kind==="technique"?weapon.technique:weapon.frames;
-  const release=Math.max(0,Math.min(1,(phase-start+1)/active));
   const extend=phase<=start?-.28*Math.sin(Math.PI*phase/start):
     Math.max(0,1-(phase-start-active)/recovery);
   const reach=state==="attack"?extend:0;
-  const height=24+Math.round(worn*4/7);
+  const height=worn?39:35;
   const landing=(p.tick??0)-(p.landedAt??-100);
   const settle=p.b.grounded&&landing>=0&&landing<4?(4-landing)*.025:0;
   const scale=({jump:1.10,apex:.92,fall:1.04,heal:.68,parry:.85,dash:.76,hurt:.88}[state]??1)-settle;
   const lean={run:.17,jump:.12,fall:-.09,heal:.22,dash:.46,hurt:-.30,parry:-.12,attack:a?.up?-.19:.21*reach}[state]??0;
-  const lift=state==="idle"?Math.sin(tick*.07)*.55:Math.abs(stride)*1.2;
+  const lift=state==="idle"?Math.sin(tick*.024)*.17:Math.abs(stride)*1.2;
   const head=feet-height*scale-lift;
   const hurt=state==="hurt"&&phase<5?[2,1.6,1.8,1]:[1,1,1,1];
-  // Rotate each fitting around the same hip so the eyes, hood and halo travel together.
+  // Rotate each fitting around the same hip so the worn fittings and hood travel together.
   function part(sprite,dx,y,w,h,more={}){
     const shifted=dx+(feet-y-h/2)*Math.sin(lean);
     draw(sprite,x+(flip?-shifted-w:shifted),y,{w,h,flip,rim:.36,tint:hurt,...more,angle:face*(lean+(more.angle??0))});
   }
-  if(p.has("wings")&&(!p.b.grounded||state==="dash"))part("wings",-17,head+7,34,13,{tint:[.8,.91,1,.75]});
-  for(let i=cloak.joints.length-1;i>=0;i--){
+  const shoulder=head+height*scale*.46,hip=feet-10*scale;
+  if(p.has("veil"))part("worn-shroud",-10.5,shoulder-1,12,height*scale*.51,{angle:-.1-stride*.12});
+  if(p.has("wings")&&state==="apex")part("worn-pinions",-11,shoulder-3,19,8,{angle:-.14});
+  for(let i=(p.has("veil")?cloak.joints.length:0)-1;i>=0;i--){
     const j=cloak.joints[i],root=cloak.joints[0],u=i/Math.max(1,cloak.joints.length-1);
     const spread={dash:7,fall:5,run:3,apex:-2}[state]??0;
     const width=Math.max(2,8-i*.65)+(state==="fall"?u*3:0);
     const foldY=state==="heal"?4:state==="apex"?-3*u:0;
-    draw("mantle-fold",j.x-camera-width/2-face*spread*u,j.y-1+foldY-u*Math.abs(spread)*.65,
+    draw("mantle-fold",x+(j.x-root.x)*.78-width/2-face*(3+spread*u),shoulder+2+(j.y-root.y)*.8+foldY-u*Math.abs(spread)*.65,
       {w:width,h:5,flip,rim:.16,angle:Math.atan2(root.x-j.x,j.y-root.y)});
   }
   for(const sign of [-1,1]){
-    const step=stride*sign;
-    const tuck=state==="apex"?3:state==="jump"&&sign===1?2:0;
-    part("vessel-boot",sign*2-2+step*2.8,feet-5-Math.max(0,step)*1.6-tuck,4.5,5.5,{angle:-step*.5});
+    const step=(a?.kind==="pogo"?.82:stride)*sign;
+    const tuck=a?.kind==="pogo"&&sign>0?6:state==="apex"?3:state==="jump"&&sign===1?2:0;
+    part(worn?"vessel-boot":"linen-leg",sign*2.4-2+step*3.7,feet-13-Math.max(0,step)*1.6-tuck,5.5,13.5,{angle:-step*.5});
   }
-  part("inquisitor",-8,head,16,height*scale-1,{rim:.33});
-  if(worn>=3)part("halo",-7,head-3,14,4);
-  if(worn>=3)part("cuirass",-3,head+height*scale*.6,6,5);
-  if(p.has("crown"))part("crown",-1,head+3,5,3);
-  if(p.has("censer"))part("censer",-11,feet-11,5,9,{angle:Math.sin(tick*.07)*.16+stride*.22});
-  if(p.has("chalice"))part("chalice",0,head+height*scale*.48,4,4);
-  if(p.has("veil"))part("veil",-5,head+height*scale*.4,3,7);
-  if(p.has("lantern"))part("lantern",7,feet-7+Math.sin(tick*.07),4,6);
+  part(worn?"inquisitor":"linen-husk",-10,head,20,height*scale-1,{rim:.33});
+  if(worn>=3||p.has("lantern"))part("cuirass",-4,shoulder,9,8*scale);
+  if(p.has("wings"))part("worn-mantle",-8,shoulder-2,14,6);
+  if(p.has("crown"))part("crown",-3.5,head+height*scale*.16,8,4.5);
+  if(p.has("censer"))part("worn-thurible",-2.6,shoulder+.5,6.2,8);
+  if(p.has("chalice")){
+    part("vessel-arm",.2,hip-1,3.7,1.4);
+    part("chalice",1.5,hip-1,3.6,4.7);
+  }
+  if(p.has("lantern"))part("worn-heart",.4,shoulder+.7,3.8,4.4);
   const pogo=a?.kind==="pogo",up=a?.up;
-  let angle=.55-stride*.16;
-  if(state==="attack")angle=pogo?Math.PI/2:up?-Math.PI/2:id===6?0:-1.05+2*release;
-  if(state==="heal")angle=1.4;
-  const handX=up?2:pogo?0:3+reach*(id===6?6:3);
-  const handY=feet-(state==="heal"?6:up?19:pogo?5:11);
-  part("vessel-arm",handX-5,handY-1,7,3.5,{angle:angle*.7});
-  const length=id===6?18:14,cy=handY+Math.sin(angle)*length*.38;
-  const cx=handX+Math.cos(angle)*length*.38;
-  part("weapon"+id,cx-length/2,cy-4,length,8,{angle:angle-lean});
+  const swing=a?.kind==="slash";
+  const forward=up?-Math.PI/2:0;
+  const progress=Math.max(0,Math.min(1,(phase-start-1)/Math.max(1,active-1)));
+  const rest=state==="heal"?1.35:.74-stride*.22;
+  const first=weapon.angles[0]*Math.PI/180, last=weapon.angles[1]*Math.PI/180;
+  const blend=swing?Math.min(1,phase/start,Math.max(0,(start+active+recovery-phase)/recovery)):0;
+  const aim=rest+(forward+first+(last-first)*progress-rest)*blend;
+  const casting=state==="attack"&&!swing&&!pogo;
+  const angle=pogo?Math.PI/2:casting?forward-.65+1.2*reach:aim;
+  const shoulderX=x+face*(2+(feet-shoulder)*Math.sin(lean));
+  const length=pogo?13:Math.max(10,weapon.range-5);
+  // Grip and tip are measured in normalized atlas coordinates.
+  const tips=[[.98,.17],[.93,.34],[.89,.05],[.97,.27],[.90,.25],[.90,.5],[.97,.5],[.96,.45]];
+  const [gx,gy]=id===0?[.13,.64]:[.13,.54], [tx,ty]=tips[id];
+  const h=length*.46,w=length;
+  const radius=Math.hypot((tx-gx)*w,(ty-gy)*h);
+  const extension=(u)=>id===6&&swing?3+u*7:5;
+  const wrist=(theta,u)=>[shoulderX+face*(Math.cos(theta)*extension(u)+(pogo?-2:0)),
+    (pogo?feet-radius-extension(u):shoulder+4)+Math.sin(theta)*extension(u)];
+  const [hx,hy]=wrist(angle,progress);
+  const line=(sprite,x1,y1,x2,y2,h,tint=hurt)=>{
+    const w=Math.hypot(x2-x1,y2-y1);
+    draw(sprite,(x1+x2-w)/2,(y1+y2-h)/2,{w,h,angle:Math.atan2(y2-y1,x2-x1),tint,rim:.35});
+  };
+  const elbowX=shoulderX-face*1.8,elbowY=shoulder+4;
+  line("vessel-arm",shoulderX,shoulder,elbowX,elbowY,3);
+  line("vessel-arm",elbowX,elbowY,hx,hy,2.6);
+  const rotation=angle-Math.atan2((ty-gy)*h,(tx-gx)*w);
+  const cos=Math.cos(rotation),sin=Math.sin(rotation);
+  const dx=(.5-gx)*w,dy=(.5-gy)*h;
+  draw("weapon"+id,hx+face*(dx*cos-dy*sin)-w/2,hy+dx*sin+dy*cos-h/2,
+    {w,h,angle:face*rotation,flip,tint:hurt,rim:.5});
+  if(swing&&phase>start&&phase<=start+active){
+    const tip=(u)=>{
+      const theta=forward+first+(last-first)*u,[wx,wy]=wrist(theta,u);
+      return [wx+face*radius*Math.cos(theta),wy+radius*Math.sin(theta)];
+    };
+    let previous=tip(Math.max(0,progress-.52));
+    for(let i=1;i<=12;i++){
+      const next=tip(Math.max(0,progress-.52*(1-i/12)));
+      line("grain",...previous,...next,.35+1.25*i/12,[.52,.95,1,i/13]);
+      previous=next;
+    }
+  }
   if(state==="heal"){
     for(let i=0;i<4;i++){
       const progress=((phase+i*12)%48)/48;
@@ -109,5 +147,9 @@ export function drawVessel(draw,p,cloak,camera,tick){
     }
   }
   if(state==="parry"&&a.caught&&phase<=14)part("ward-ring",3,head+4,12,14,{tint:[.84,.93,1,.65]});
-  if(p.has("aegis"))part("aegis",state==="parry"?5:-6,head+(state==="parry"?6:height*scale*.51),state==="parry"?8:5,state==="parry"?12:7);
+  if(p.has("aegis")){
+    const guard=state==="parry",elbow=guard?3:-6;
+    part("vessel-arm",elbow-1,shoulder+2,5,3,{angle:guard?-.75:.62});
+    part("aegis",elbow-2,shoulder+(guard?-3:2),guard?9:6.5,guard?13:9,{angle:guard?.16:-.14});
+  }
 }

@@ -1,3 +1,14 @@
+import {rect} from "../../engine/physics.js";
+
+export const chamberNames=["Malakor's Cinder-Anvil","Aurelia's Gilded Spire","Vorag's Gullet-Vault",
+  "Obediah's Dormitory","Midas-Vane's Hoard Chamber","Syrinx's Shattered Hall","Ignis's Heart-Forge",
+  "Upper Cathedral Sanctuary"];
+
+export function gateBodies({left,right,floor},opening){
+  const bottom=floor+2-132*opening;
+  return [left-8,right].map(x=>rect(x,bottom-320,8,320));
+}
+
 // [left edge, rise, width] in logical pixels. Broken bridges are optional spans.
 const galleries = [
   [[24,32,60],[96,64,50],[161,91,50],[242,64,52],[310,32,52]],

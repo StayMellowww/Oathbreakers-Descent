@@ -27,7 +27,7 @@ export { Malakor, Aurelia, Vorag, Obediah, MidasVane, Syrinx, Ignis, Vespera };
 export function advanceEncounter(boss,player,onSoulReturn=()=>{}){
   const result=boss.step(player);
   for(const force of result.forces){
-    if(force.type==="pull")player.b.x+=Math.sign(force.toward-player.x)*force.amount;
+    if(force.type==="pull")player.combatMap.move(player.b,Math.sign(force.toward-player.x)*force.amount,0);
   }
   for(const hit of result.hits){
     if(hit.effect==="lethargy"){
@@ -44,6 +44,6 @@ export function advanceEncounter(boss,player,onSoulReturn=()=>{}){
     player.soul=Math.min(caps(player.state).soul,player.soul+pickup.soul);
     onSoulReturn();
   }
-  if(!boss.defeated)player.b.x=Math.max(boss.left+2,Math.min(boss.right-player.b.w-2,player.b.x));
+
 }
 

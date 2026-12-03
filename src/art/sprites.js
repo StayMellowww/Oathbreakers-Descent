@@ -90,7 +90,11 @@ export function buildSprites() {
   const diffuse = surface(side, side), relief = new Uint8Array(side * side * 4);
   const edge = new Uint8Array(side * side), regions = {};
   let cursorX = 1, cursorY = 1, rowHeight = 0;
-  function add(id, w, h, draw, options = {}) {
+  const queue=new Map();
+  function add(id,w,h,draw,options={}){
+    queue.set(id,{id,w,h,draw,options});
+  }
+  function bake({id,w,h,draw,options}) {
     if (cursorX + w + 1 > side) { cursorX = 1; cursorY += rowHeight + 2; rowHeight = 0; }
     if (cursorY + h >= side) throw new Error("Procedural atlas overflow");
     const sprite = surface(w, h);
@@ -172,6 +176,8 @@ export function buildSprites() {
   }
   weapons.forEach((draw,i)=>add("weapon"+(i+1),32,22,p=>{p.box(1,10,7,4,"umber");p.box(3,10,3,1,"bronze");draw(p);},{emissive:70}));
   addCombatArt(add);
+  // Pack similarly tall sprites onto the same shelf, including their filter gutters.
+  [...queue.values()].sort((a,b)=>b.h-a.h||b.w-a.w).forEach(bake);
 
   return {
     side, regions, edge,

@@ -1,3 +1,4 @@
+import { signature } from "./rites.js";
 import { BaseBoss, arenaX, floorBox, worldFloorBox, tell, attackHit } from "./baseBoss.js";
 
 const reap = () => ({
@@ -113,7 +114,8 @@ export class Ignis extends BaseBoss {
       cue,
       tint: [1.35, 0.62, 0.33, 1],
       bodyWidth: 44,
-      bodyHeight: 88,
+      bodyHeight: 107,
+      rite: signature("lust"),
       attacks: [procession(), reap()],
       phaseTwo: [kindle(), reap(), procession()],
     });

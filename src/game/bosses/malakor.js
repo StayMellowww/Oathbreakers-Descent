@@ -1,3 +1,4 @@
+import { signature } from "./rites.js";
 import { BaseBoss, arenaMetrics, floorBox, worldFloorBox, tell, attackHit } from "./baseBoss.js";
 import { hitsBox, rect } from "../../engine/physics.js";
 
@@ -136,7 +137,8 @@ export class Malakor extends BaseBoss {
       cue,
       tint: [1.35, 0.48, 0.31, 1],
       bodyWidth: 66,
-      bodyHeight: 88,
+      bodyHeight: 111,
+      rite: signature("wrath"),
       attacks: [hook(false), stamp(), censerSlam()],
       phaseTwo: [furnace(), censerSlam(), hook(false), stamp(), hook(true)],
     });
@@ -151,7 +153,7 @@ export class Malakor extends BaseBoss {
 
   step(player) {
     const result = super.step(player);
-    if (this.defeated) {
+    if (this.defeated || this.state!=="active" || this.currentAttack?.guarded) {
       this.moltenPools = [];
       return result;
     }

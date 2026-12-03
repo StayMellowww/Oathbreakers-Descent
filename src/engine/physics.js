@@ -116,6 +116,7 @@ export class TileMap {
     this.size = size;
     this.cells = new Set();
     this.shelves = [];
+    this.solids = [];
   }
 
   fill(col, row, cols, rows) {
@@ -125,6 +126,7 @@ export class TileMap {
   }
 
   *query(x, y, w, h) {
+    for(const solid of this.solids)if(solid.x<=x+w&&solid.x+solid.w>=x&&solid.y<=y+h&&solid.y+solid.h>=y)yield solid;
     const s = this.size;
     for (let row = Math.floor(y / s); row <= Math.floor((y + h) / s); row++) {
       for (let col = Math.floor(x / s); col <= Math.floor((x + w) / s); col++) {

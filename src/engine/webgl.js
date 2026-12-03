@@ -45,6 +45,13 @@ vec3 linearize(vec3 c) {
 }
 void main() {
   vec4 base = texture(u_diffuse, v_uv);
+  // Negative style values carry the fraction of the effigy already turned to ash.
+  if (v_style.w < 0.0) {
+    vec2 cell = floor(v_uv * vec2(textureSize(u_diffuse, 0)) * 0.5);
+    float grain = fract(sin(dot(cell, vec2(12.9898,78.233))) * 43758.5453);
+    if (grain < -v_style.w) discard;
+    if (grain < -v_style.w + 0.06) base.rgb = vec3(1.0,0.77,0.48);
+  }
   float coverage = v_style.w > 0.5 ? base.a : step(0.5, base.a);
   float opacity = coverage * v_tint.a;
   if (opacity <= 0.0) discard;
@@ -256,7 +263,7 @@ export class Renderer {
     return true;
   }
 
-  draw(id, x, y, { w, h, flip = false, tint = [1,1,1,1], rim = 0, angle = 0 } = {}) {
+  draw(id, x, y, { w, h, flip = false, tint = [1,1,1,1], rim = 0, angle = 0, dissolve = 0 } = {}) {
     const { side, regions } = this.atlas;
     const s = regions[id];
     if (!s) throw new Error("Unknown sprite " + id);
@@ -264,7 +271,7 @@ export class Renderer {
     this.instances.set([
       Math.round(x*2)/2, Math.round(y*2)/2, w ?? s.w, h ?? s.h,
       s.x / side, s.y / side, (s.x + s.w) / side, (s.y + s.h) / side,
-      ...tint, flip ? -1 : 1, rim, angle, s.soft ? 1 : 0,
+      ...tint, flip ? -1 : 1, rim, angle, dissolve>0?-dissolve:(s.soft ? 1 : 0),
     ], this.count++ * FLOATS);
   }
 

@@ -1,3 +1,4 @@
+import { signature } from "./rites.js";
 import { BaseBoss, arenaX, floorBox, worldFloorBox, worldCircle, tell, attackHit } from "./baseBoss.js";
 
 const balance = () => ({
@@ -127,7 +128,8 @@ export class MidasVane extends BaseBoss {
       cue,
       tint: [1.35, 1.13, 0.48, 1],
       bodyWidth: 35,
-      bodyHeight: 88,
+      bodyHeight: 105,
+      rite: signature("greed"),
       attacks: [balance(), foreclose()],
       phaseTwo: [dividend(), balance(), foreclose()],
     });

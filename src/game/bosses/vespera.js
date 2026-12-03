@@ -1,8 +1,9 @@
+import { signature } from "./rites.js";
 import { BaseBoss, floorBox, worldFloorBox, worldCircle, tell, attackHit } from "./baseBoss.js";
 
 const investiture = () => ({
   id: "investiture",
-  name: "Investiture",
+  name: "Holy Lance",
   tell: 36,
   activeTicks: 12,
   recovery: 34,
@@ -51,7 +52,7 @@ const litany = () => ({
 
 const featherBarrage = () => ({
   id: "feather-barrage",
-  name: "Feather Barrage",
+  name: "Radiant Volley",
   tell: 36,
   activeTicks: 42,
   recovery: 32,
@@ -203,6 +204,8 @@ const swordCombo = () => ({
     const index = cuts.findIndex(cut => age >= cut.start && age <= cut.end);
     if (index < 0) return { hazards: [], telegraphs: [] };
     const cut = cuts[index];
+    boss.x=Math.max(boss.left+22,Math.min(boss.right-22,data.targetX+(cut.offset-19)*data.direction*boss.sx));
+    boss.airHeight=Math.max(0,(cut.rise-14)*boss.sy);
     const shape = worldFloorBox(
       boss,
       data.targetX + cut.offset * data.direction * boss.sx,
@@ -232,7 +235,8 @@ export class Vespera extends BaseBoss {
       cue,
       tint: [1, 0.94, 0.9, 1],
       bodyWidth: 42,
-      bodyHeight: 95,
+      bodyHeight: 129,
+      rite: signature("final"),
       attacks: [investiture(), litany(), featherBarrage(), swordCombo(), unmaking()],
       phaseTwo: [petition(), abyssalSurge(), featherBarrage(), swordCombo(), litany(), investiture(), unmaking()],
     });

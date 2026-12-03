@@ -1,3 +1,4 @@
+import { addWingFixtures } from "./wingFixtures.js";
 import { shape,stroke,random,gradient } from "./abbey.js";
 import { patina } from "./sculpture.js";
 
@@ -111,6 +112,7 @@ function sanctuaryBell(c){
   shape(c,[[15,24],[20,24],[19,28],[16,28]],"#d9ba85");
 }
 export function addTerrain(add){
+  addWingFixtures(add);
   for(let i=0;i<4;i++)add("gallery-stone"+i,96,24,(_,c)=>galleryStone(c,i),{emissive:58});
   add("gallery-bell",36,30,(_,c)=>sanctuaryBell(c),{emissive:82});
   add("gallery-chain",8,96,(_,c)=>{

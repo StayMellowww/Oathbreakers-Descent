@@ -2,7 +2,7 @@ import {RELICS} from "../armory.js";
 import {WEAPONS,equipWeapon} from "../weapons.js";
 import {LORE} from "../lore.js";
 import {caps,owned} from "../../engine/storage.js";
-import {KEEPERS} from "../hub.js";
+import {KEEPERS,relicSlain} from "../hub.js";
 import {Cloak,drawVessel} from "../../art/vessel.js";
 import {node,button,abilities} from "./elements.js";
 import {corners} from "./ornaments.js";
@@ -12,14 +12,14 @@ const ARCHETYPES=["Oathblade","Chain-Whip","Dual Blades","Greatsword","Bell-Staf
 function entries(s,tab){
   if(tab===0)return RELICS.map((r,i)=>{
     const gate=s.gates.indexOf(r.id);
-    return {id:i,icon:r.id,title:r.name,archetype:"Sacred Relic",status:gate<0?"Active · Worn":"Impaled · "+KEEPERS[gate],
+    return {id:i,icon:r.id,title:r.name,archetype:"Sacred Relic",status:gate<0?"Active · Worn":(relicSlain(s,r.id)?"Slain · ":"Impaled · ")+KEEPERS[gate],
       lore:LORE.relics[i][2],effect:abilities[i],
-      note:gate<0?"Offering costs 10 maximum HP, 10 maximum Soul and 2 power.":"Impaled at "+KEEPERS[gate]+"'s altar."};
+      note:gate<0?"Offering advances Mask decay and costs 10 maximum Soul and 2 power.":"Impaled at "+KEEPERS[gate]+"'s altar."};
   });
   if(tab===1)return LORE.weapons.map(([title,effect,lore],id)=>({id,title,effect,lore,icon:"weapon"+id,
     archetype:ARCHETYPES[id],status:owned(s,id)?"Owned":"Unforged"}));
   return [...s.pages.map(id=>({id,icon:"testimony",title:LORE.pages[id][0],effect:LORE.pages[id][1],lore:LORE.pages[id][2],status:s.presented.includes(id)?"Presented":"Confession"})),
-    ...s.kills.map(id=>({id,icon:"weapon"+(id+1),title:LORE.memories[id][0],effect:LORE.memories[id][1]+" Or consume for +2 permanent maximum HP.",lore:LORE.memories[id][2],archetype:"Boss Remembrance",status:s.spent[id]==="weapon"?"Forged":s.spent[id]==="ember"?"Consumed":"Remembrance"}))];
+    ...s.kills.map(id=>({id,icon:"weapon"+(id+1),title:LORE.memories[id][0],effect:LORE.memories[id][1]+" Or consume for +2 permanent maximum Soul.",lore:LORE.memories[id][2],archetype:"Boss Remembrance",status:s.spent[id]==="weapon"?"Forged":s.spent[id]==="ember"?"Consumed":"Remembrance"}))];
 }
 export class Inventory {
   constructor(ui,atlas,texture,player,reduced){
@@ -52,7 +52,7 @@ export class Inventory {
     this.canvas=node("canvas");this.canvas.width=640;this.canvas.height=640;this.canvas.setAttribute("role","img");
     this.canvas.setAttribute("aria-label","The Vessel with "+p.wornCount+" worn Relics, standing within seven Reliquary sockets.");
     const c=caps(s);
-    for(const [label,value] of [["Health",p.hp+" / "+c.hp],["Soul",p.soul+" / "+c.soul],["Power",c.power]]){
+    for(const [label,value] of [["Masks",p.hp+" / "+c.hp],["Soul",p.soul+" / "+c.soul],["Power",c.power]]){
       const group=node("span");group.append(node("small",label),node("b",value));stats.append(group);
     }
     figure.append(this.canvas,stats);grid.append(this.list,figure,this.detail);
@@ -173,12 +173,13 @@ export class Inventory {
       else {
         c.strokeStyle="#938177";c.lineWidth=1;c.beginPath();c.moveTo(-4,5);c.lineTo(-1,1);c.lineTo(1,2);c.lineTo(4,-5);c.stroke();
         c.beginPath();c.moveTo(0,-1);c.lineTo(-3,-5);c.stroke();
+        if(relicSlain(p.state,relic.id))this.stamp(c,"slain-seal",-11,-5,22,10);
         c.font="5px system-ui";c.textAlign="center";c.fillStyle="#c1a982";c.fillText(KEEPERS[gate].toUpperCase(),0,rr+7,38);
       }
       c.restore();
     });
 
-    const feet=202,k=4.8,actor={b:{grounded:true,facing:1},x:0,feet:0,weapon:p.weapon,wornCount:p.wornCount,has:id=>p.has(id)};
+    const feet=202,k=4.1,actor={b:{grounded:true,facing:1},x:0,feet:0,weapon:p.weapon,wornCount:p.wornCount,has:id=>p.has(id)};
     this.cloak.step(-2,-12,1,t,p.wornCount);
     c.save();c.translate(cx,feet);c.scale(k,k);
     drawVessel((id,x,y,o)=>{

@@ -1,3 +1,4 @@
+import { signature } from "./rites.js";
 import { BaseBoss, arenaX, floorBox, worldCircle, tell, attackHit } from "./baseBoss.js";
 import { directedStrike } from "../weapons.js";
 import { WEAPONS } from "../armory.js";
@@ -136,7 +137,8 @@ export class Syrinx extends BaseBoss {
       cue,
       tint: [0.62, 0.6, 0.78, 1],
       bodyWidth: 32,
-      bodyHeight: 82,
+      bodyHeight: 110,
+      rite: signature("envy"),
       attacks: [borrow(), exchange()],
       phaseTwo: [afterimage(), exchange(), borrow()],
     });

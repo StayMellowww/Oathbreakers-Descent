@@ -1,3 +1,4 @@
+import { signature } from "./rites.js";
 import { BaseBoss, floorBox, worldFloorBox, tell, attackHit } from "./baseBoss.js";
 
 const quill = () => ({
@@ -159,7 +160,8 @@ export class Aurelia extends BaseBoss {
       cue,
       tint: [1.25, 1.15, 0.78, 1],
       bodyWidth: 38,
-      bodyHeight: 86,
+      bodyHeight: 104,
+      rite: signature("pride"),
       attacks: [dive(false), quill(), lightSpearVolley()],
       phaseTwo: [antiphon(), dive(false), quill(), dive(true), mirage(), lightSpearVolley()],
     });

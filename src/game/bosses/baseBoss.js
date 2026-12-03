@@ -1,3 +1,5 @@
+import {gateBodies} from "../levels/arenas.js";
+import { CONFIG } from "../../config.js";
 import { jointsOf, poseOf, stepTrain } from "./choreography.js";
 import { capsule, rect, hitsBox } from "../../engine/physics.js";
 
@@ -57,7 +59,7 @@ const moveToward = (value, target, step) => value + clamp(target - value, -step,
 
 export class BaseBoss {
   constructor({
-    id, name, title, hp, arena, attacks, phaseTwo = attacks,
+    id, name, title, hp, arena, attacks, rite, phaseTwo = attacks,
     tint = [1, 0.9, 0.78, 1], bodyWidth = 34, bodyHeight = 58,
     staggerThreshold = 24, cue = () => {},
   }) {
@@ -67,8 +69,11 @@ export class BaseBoss {
     this.title = title;
     this.maxHp = hp;
     this._hp = hp;
-    this.phaseOne = attacks;
-    this.phaseTwo = phaseTwo;
+    this.rite=rite;
+    this.crowd=0;
+    const interleave=moves=>moves.flatMap(move=>[move,rite]);
+    this.phaseOne = interleave(attacks);
+    this.phaseTwo = interleave(phaseTwo);
     this.tint = tint;
     this.baseBodyWidth = bodyWidth;
     this.baseBodyHeight = bodyHeight;
@@ -116,6 +121,7 @@ export class BaseBoss {
     this.staggerClock = 90;
     if (next <= 0) {
       this.state = "dead";
+      this.deathProgress=0;
       this.hazards = [];
       this.pogoAnchors = [];
       this.telegraphs = [];
@@ -128,13 +134,25 @@ export class BaseBoss {
       this.beginPhaseTransition();
       return;
     }
-    if (this.stagger >= this.staggerThreshold && this.state !== "intro" && this.state !== "transition") {
+    if (this.stagger >= this.staggerThreshold && this.state === "recovery") {
       this.enterStagger();
     }
   }
 
   get canTakeHit() {
-    return this.state !== "intro" && this.state !== "transition" && this.state !== "dead";
+    return this.state==="recovery"||this.state==="staggered";
+  }
+
+  get hidden(){return this.state==="active"&&this.currentAttack?.guarded;}
+
+  get portcullises(){
+    const drop=Math.min(1,(this.clock+1)/3);
+    const opening=this.defeated?Math.min(1,(this.deathProgress??0)*4):1-drop*drop;
+    return gateBodies(this,opening);
+  }
+
+  get hollowFloor(){
+    return this.id==="final"&&this.phase===2&&(this.state!=="transition"||this.age>=24);
   }
 
   get defeated() { return this.state === "dead"; }
@@ -178,14 +196,12 @@ export class BaseBoss {
     const list = this.attackList();
     if (!list.length) return;
     this.currentAttack = list[this.attackIndex % list.length];
+    if(this.phase===2&&this.id==="final")this.airHeight=26*this.sy;
     this.attackData = this.currentAttack.prepare?.(this, player) ?? {};
-    this.attackTell = Math.max(21, typeof this.currentAttack.tell === "function"
-      ? this.currentAttack.tell(this, this.attackData) : this.currentAttack.tell);
+    this.attackTell=Math.max(this.rite.tell,this.currentAttack.tell??0);
     this.attackActive = typeof this.currentAttack.activeTicks === "function"
       ? this.currentAttack.activeTicks(this, this.attackData) : this.currentAttack.activeTicks;
-    this.attackRecovery = typeof this.currentAttack.recovery === "function"
-      ? this.currentAttack.recovery(this, this.attackData) : this.currentAttack.recovery;
-    this.attackRecovery=Math.max(40,this.attackRecovery);
+    this.attackRecovery=Math.max(this.rite.recovery,this.currentAttack.recovery??0);
     this.hitIds.clear();
     this.state = "tell";
     this.age = 0;
@@ -197,17 +213,10 @@ export class BaseBoss {
   }
 
   enterStagger() {
-    this.state = "staggered";
-    this.age = 0;
-    this.attackIndex++;
-    this.currentAttack = null;
-    this.attackData = null;
-    this.hazards = [];
-    this.pogoAnchors = [];
-    this.telegraphs = [];
-    this.decoys = [];
-    this.stagger = 0;
-    this.staggerClock = 0;
+    // Heavy damage buckles the pose for the remainder of this opening.
+    this.state="staggered";
+    this.stagger=0;
+    this.staggerClock=0;
     this.onStagger();
     this.cue("clang");
   }
@@ -216,9 +225,10 @@ export class BaseBoss {
 
   beginPhaseTransition() {
     this.phase = 2;
+    this.crowd=0;
     this.state = "transition";
     this.age = 0;
-    this.attackIndex = 0;
+    this.attackIndex = this.id==="final"?1:0;
     this.currentAttack = null;
     this.attackData = null;
     this.hazards = [];
@@ -239,6 +249,31 @@ export class BaseBoss {
     this.staggerClock = Math.max(0, this.staggerClock - 1);
     if (!this.staggerClock) this.stagger = Math.max(0, this.stagger - 0.5);
 
+    if (this.state==="disengage"){
+      this.age++;
+      if(this.age===this.rite.tell){
+        const shape=worldCircle(this,this.burstX,this.burstRise,25);
+        this.telegraphs=[];
+        this.hazards=[attackHit(shape,"repulse",1,{color:"ivory"})];
+        if(hitsBox(shape,player.b))result.hits.push({...this.hazards[0],from:this.burstX});
+      }
+      if(this.age>=this.rite.tell){
+        this.x=moveToward(this.x,this.escapeX,8*this.sx);
+        if(this.age>=this.rite.tell+16){this.state="ready";this.age=0;}
+      }
+      return result;
+    }
+    const present=["ready","tell","active","recovery","staggered"].includes(this.state)&&!this.hidden;
+    this.crowd=present&&hitsBox(this.box,player.b)?this.crowd+1:0;
+    if(this.crowd>=CONFIG.crowdTicks){
+      this.crowd=0;this.state="disengage";this.age=0;
+      this.burstX=player.x;this.burstRise=(this.floor-player.feet+10)/this.sy;
+      const dir=this.x<(this.left+this.right)/2?1:-1;
+      this.escapeX=clamp(this.x+dir*96*this.sx,this.left+this.bodyWidth/2,this.right-this.bodyWidth/2);
+      this.telegraphs=[tell(worldCircle(this,this.burstX,this.burstRise,25),"ivory","Break contact")];
+      this.decoys=[];this.pogoAnchors=[];this.shroud=0;this.attackIndex++;
+      this.cue("clang");return result;
+    }
     if (this.state === "intro") {
       this.age++;
       if (this.age >= 60) this.beginAttack(player);
@@ -246,20 +281,10 @@ export class BaseBoss {
     }
     if (this.state === "transition") {
       this.age++;
+      if(this.id==="final")this.airHeight=Math.sin(Math.PI*this.age/48)*125;
       if (this.age >= 48) {
         this.state = "ready";
         this.age = 0;
-      }
-      return result;
-    }
-    if (this.state === "staggered") {
-      this.age++;
-      if (this.age >= 42) {
-        if (this.phase === 1 && this.hp <= this.maxHp * 0.5) this.beginPhaseTransition();
-        else {
-          this.state = "ready";
-          this.age = 0;
-        }
       }
       return result;
     }
@@ -276,8 +301,7 @@ export class BaseBoss {
         this.age = 0;
         this.hazards = [];
         this.pogoAnchors = [];
-      }
-      return result;
+      }else return result;
     }
     // Keep the final contact frame visible (and pogoable) until the next tick.
     if (this.state==="active" && this.age>=this.attackActive) {
@@ -313,18 +337,10 @@ export class BaseBoss {
       }
       return result;
     }
-    if (this.state === "recovery") {
+    if (this.state === "recovery" || this.state==="staggered") {
       this.age++;
-      const direction = Math.sign(player.x - this.x) || this.face;
-      if(this.age>24)this.face = direction;
-      const target = clamp(
-        player.x - direction * 12 * this.sx,
-        this.left + this.bodyWidth / 2,
-        this.right - this.bodyWidth / 2,
-      );
-      if(this.age>24)this.x = moveToward(this.x, target, 2 * this.sx);
-      this.airHeight = moveToward(this.airHeight, 0, 4 * this.sy);
-      if (this.age >= this.attackRecovery) {
+      this.airHeight=this.id==="final"&&this.phase===2?24*this.sy:0;
+      if (this.age > this.attackRecovery) {
         this.attackIndex++;
         if (this.phase === 1 && this.hp <= this.maxHp * 0.5) this.beginPhaseTransition();
         else this.state = "ready";

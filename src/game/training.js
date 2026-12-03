@@ -224,7 +224,10 @@ export class Training {
     this.travel=b.x-previousX;
     if(b.grounded&&!flying){b.dashed=false;this.stride+=Math.abs(this.travel)*.27;}
     this.ghosts=this.ghosts.filter(g=>this.tick-g.born<8);
-    if(flying&&a.frame%2===1)this.ghosts.push({x:previousX+5,feet:previousFeet,face:a.facing,born:this.tick,height:24+Math.round(this.worn.size*4/7)});
+    if(flying&&this.worn.has("veil")&&a.frame%2===1)this.ghosts.push({
+      x:previousX+5,feet:previousFeet,born:this.tick,b:{grounded:b.grounded,facing:a.facing},
+      action:{kind:"dash",id:this.weapon,age:a.frame,face:a.facing},worn:[...this.worn],
+    });
     const feet = b.y+b.h, center = b.x+b.w/2;
     if (feet <= previousFeet) {
       if (b.grounded) { b.safeX = b.x; b.safeY = b.y; }

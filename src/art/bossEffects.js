@@ -1,3 +1,4 @@
+import {shell,trace,jewel} from "./metalwork.js";
 import { drawStrike } from "./combat.js";
 import { WEAPONS } from "../game/armory.js";
 import { shape, stroke } from "./abbey.js";
@@ -11,6 +12,15 @@ export function addBossEffects(add){
       c.fillStyle=col;c.beginPath();c.arc(12,12,r,0,Math.PI*2);c.fill();
     }
     stroke(c,[[9,17],[10,7],[15,10],[11,13],[16,16]],"#ffdfa3",1.7);
+  });
+  bake("lance",64,10,c=>{
+    trace(c,"M1 6L48 5","#d9ae72",2);shape(c,[[41,5],[48,1],[63,4],[48,8]],"#ffe5a1");trace(c,"M44 5L61 4","#ffffe1",1.3);
+  });
+  bake("cage",21,31,c=>{
+    const r=["#252030","#65505a","#be9780"];
+    shell(c,"M4 9L8 5L10 1L14 6L18 9L16 25L10 30L4 25Z",r,3,2,16,26);
+    jewel(c,10,18,5.4,8,"#ff583d","#942140");
+    trace(c,"M4 11L17 10 M5 23L16 24 M8 10L8 24 M13 10L13 24",r[0],1.5);
   });
   bake("bone",27,19,c=>{
     shape(c,[[2,7],[3,4],[8,4],[11,7],[20,9],[23,7],[26,9],[25,13],[26,16],[22,18],[18,14],[9,11],[6,12],[2,11]],"#c8b89b");
@@ -27,6 +37,13 @@ export function addBossEffects(add){
   });
   for(let frame=0;frame<4;frame++){
     const phase=frame*Math.PI/2;
+    bake("acid"+frame,48,32,c=>{
+      const wave=Array.from({length:17},(_,i)=>[i*3,4+Math.sin(i*.8+phase)*1.8]);
+      shape(c,[...wave,[48,32],[0,32]],"#668629");
+      shape(c,[...wave.map(([x,y])=>[x,y+5]),[48,32],[0,32]],"#3f592c");
+      stroke(c,wave,"#c6ee65",2);
+      for(let i=0;i<6;i++)jewel(c,(i*13+frame*2)%46,7+i%3*5,1.6+i%2,1.2,"#b4d557","#5c752c");
+    });
     bake("fire"+frame,32,55,c=>{
       for(let i=0;i<4;i++){
         const x=6+i*6,tip=3+Math.round((1+Math.sin(phase+i*2))*7)+Math.abs(i-1)*4;
@@ -58,6 +75,13 @@ export function drawBossEffects(world,b){
     const tint=[...(colors[color]??colors.ivory),warning?.56+.16*Math.sin(b.clock*.24):.98];
     const put=(name,cx,cy,w,h,angle=0,flip=false)=>world(name,cx-w/2,cy-h/2,{w,h,angle,flip,tint,rim:warning?.42:.85});
     const line=(x,y,ex,ey,width)=>put("boss-cut"+frame,(x+ex)/2,(y+ey)/2,Math.hypot(ex-x,ey-y)+1,width,Math.atan2(ey-y,ex-x));
+    if(s.kind==="capsule"&&(id==="lantern-gaze"||id==="pendulum-arm"||id.startsWith("lance-grid"))){
+      const dx=s.ex-s.x,dy=s.ey-s.y,length=Math.hypot(dx,dy),angle=Math.atan2(dy,dx);
+      const beam=id==="lantern-gaze";
+      world("grain",(s.x+s.ex-length)/2,(s.y+s.ey)/2-s.r,{w:length,h:s.r*2,angle,
+        tint:beam?[1,.08,.13,.94]:id==="pendulum-arm"?[.66,.44,.24,1]:[1,.83,.46,1]});
+      put("grain",(s.x+s.ex)/2,(s.y+s.ey)/2,length,1,angle);return;
+    }
     if(s.kind==="capsule"){line(s.x,s.y,s.ex,s.ey,Math.max(2,s.r*2));return;}
     if(s.kind==="sector"){
       const n=Math.max(3,Math.ceil(Math.abs(s.end-s.start)*5));
@@ -68,6 +92,9 @@ export function drawBossEffects(world,b){
       return;
     }
     if(s.kind==="circle"){
+      if(id==="pendulum-bob"){put("boss-sloth-weapon",s.x,s.y,2.2*s.r,2.4*s.r);return;}
+      if(id.startsWith("bile-mote")){put("ward-ring",s.x,s.y,s.r*2,s.r*2);put("boss-spark",s.x,s.y,s.r,s.r*1.4);return;}
+      if(id.startsWith("flame-spiral")){put("boss-fire"+frame,s.x,s.y,2*s.r,2*s.r);return;}
       if(!warning&&/skull|balance/.test(id)){
         put(id.startsWith("skull")?"boss-bone":"boss-coin",s.x,s.y,s.r*2+1,s.r*2,b.clock*.13);return;
       }
@@ -89,8 +116,28 @@ export function drawBossEffects(world,b){
       }else put("boss-cut"+frame,cx,cy,w,Math.max(3,h),0,b.face<0);
       return;
     }
+    if(id==="mirror-kick-0"||id==="mirror-kick-1"){
+      put("boss-envy-body",cx,cy-h*.3,w,h*1.5,.38,b.face<0);
+      put("boss-cut"+frame,cx,cy,w,h);return;
+    }
+    if(id.startsWith("bile-tide")){
+      put("boss-acid"+frame,cx,cy,w,h);return;
+    }
+    if(id.startsWith("light-spear-ascent")&&b.phase===2){
+      world("grain",x+w*.18,y,{w:w*.64,h,tint:[.50,.81,1,.92]});
+      world("grain",cx-1,y,{w:2,h,tint:[1,.97,.86,1]});
+      put("boss-spark",cx,y,w+3,7);return;
+    }
+    if(id.startsWith("phantom-chain")){for(let k=2;k<h;k+=4)put("boss-link",cx+Math.sin(k)*2,y+k,7,5,k);return;}
+    if(id.startsWith("echo-arrow")){put("boss-lance",cx,cy,w+3,h+2,0,id.endsWith("1")||id.endsWith("3"));return;}
+    if(id.startsWith("falling-debris")){put("gallery-stone1",cx,cy,w,h,b.clock*.11);return;}
+    if(id==="shadow-shroud"){put("boss-envy-silk",cx,cy,w,h,Math.PI);return;}
+    if(id==="beam-wall"){
+      put("boss-feather",cx,cy,h,w,Math.PI/2);
+      put("boss-spark",cx,y+h-3,w+3,6);return;
+    }
     if(id.startsWith("light-spear")){put("boss-feather",cx,cy,h,w,Math.PI/2);return;}
-    if(/quill|feather/.test(id)){put("boss-feather",cx,cy,Math.max(9,w),Math.max(5,h),0,(b.attackData?.direction??b.face)<0);return;}
+    if(/quill|feather/.test(id)){put("boss-feather",cx,cy,Math.max(9,w),Math.max(5,h),0,(b.attackData?.direction??b.attackData?.dir??b.face)<0);return;}
 
     if(/balance|dividend/.test(id)){
       const n=Math.max(1,Math.ceil(h/13));

@@ -1,3 +1,4 @@
+import { signature } from "./rites.js";
 import { BaseBoss, floorBox, worldFloorBox, ringSegments, tell, attackHit } from "./baseBoss.js";
 
 const toll = () => ({
@@ -138,7 +139,8 @@ export class Obediah extends BaseBoss {
       cue,
       tint: [0.78, 0.88, 1.12, 1],
       bodyWidth: 64,
-      bodyHeight: 93,
+      bodyHeight: 122,
+      rite: signature("sloth"),
       attacks: [toll(), kneel(), bellSwing()],
       phaseTwo: [silence(), toll(), lethargy(), bellSwing(), kneel(), toll()],
     });

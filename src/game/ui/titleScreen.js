@@ -195,6 +195,7 @@ export class TitleScreen {
     const items = menuView ? this.menuButtons : this.confirmButtons;
     this.selected = Math.max(0, Math.min(this.selected, items.length - 1));
     items.forEach((b, i) => b.setAttribute("aria-selected", String(i === this.selected && !b.disabled)));
+    if(this.padGuide){this.foot.textContent=this.padGuide;return;}
     this.foot.innerHTML = menuView
       ? "<kbd>↑</kbd> <kbd>↓</kbd> Select &nbsp;·&nbsp; <kbd>Enter</kbd> Confirm" + (this.onToggleMute ? " &nbsp;·&nbsp; <kbd>M</kbd> Mute" : "")
       : "<kbd>←</kbd> <kbd>→</kbd> Choose &nbsp;·&nbsp; <kbd>Enter</kbd> Confirm &nbsp;·&nbsp; <kbd>Esc</kbd> Back";
