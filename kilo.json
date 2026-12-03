@@ -1,0 +1,13 @@
+{
+  "provider": {
+    "lmstudio": {
+      "type": "remote",
+      "baseURL": "http://127.0.0.1:1234/v1",
+      "models": {
+        "qwen3.6-35b-a3b": { "name": "qwen3.6-35b-a3b" },
+        "qwen3.8-9b-distill": { "name": "qwen3.8-9b-distill" }
+      }
+    }
+  },
+  "default_agent": "code"
+}
