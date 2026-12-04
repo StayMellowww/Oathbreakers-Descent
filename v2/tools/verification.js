@@ -53,6 +53,29 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         }
         camera.animate(0, false);
         break;
+      case "rig-full":
+      case "rig-stripped":
+        if (name === "rig-full") player.state.gates = [];
+        player.place(200, 312);
+        for (let i = 0; i < 30; i++) game.step({ move: 0 });
+        break;
+      case "rig-run":
+        player.state.gates = [];
+        player.place(160, 312);
+        for (let i = 0; i < 14; i++) game.step({ move: 1 });
+        break;
+      case "rig-slash":
+        player.state.gates = [];
+        player.place(200, 312);
+        game.step({ move: 0, command: "attack" });
+        for (let i = 0; i < 6; i++) game.step({ move: 0 });
+        break;
+      case "rig-fall":
+        game.enter("shaft");
+        player.state.gates = [];
+        player.place(318, 344);
+        for (let i = 0; i < 120 && !(player.b.vy > 3 && player.feet > 330); i++) game.step({ move: i < 8 ? 1 : 0 });
+        break;
       default: throw new Error(`Unknown stage ${name}`);
     }
     test.drawing = renderer.draw(game);

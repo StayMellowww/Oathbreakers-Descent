@@ -34,3 +34,12 @@
 - The owner approved the 2a locks. Copied the owner Vessel sheets, the owner-route r2 pose and stripped sheets and the r2 Ring crossing into `refs/locked/` with lock notes: fitting set, halo and rim accent, lore, and pose caveats.
 - Generated five Kling 2.5 Turbo Standard clips (idle, run, jump-fall, attack, stripped idle) from single-figure crops of the locked sheets, for $1.05. An independent critic marked all of them use-parts and none needing regeneration. Run start and stop, the jump arc, attack recovery, the slash trail, breathing and the stripped halo are authored in code.
 - Extracted 29 named keyframes and five contact sheets for the rig. [Review](../docs/reviews/m02b-motion.md)
+
+## 2026-12-03 · Milestone 2b Vessel rig
+
+- Replaced the grey-box rectangle Vessel with a code-drawn rig in `src/game/vessel-rig.js`. It has 14 poses, a four-pose run driven by stride, and an Oathblade swing timed to the weapon's frames, with a crescent. Wings, buckler and lantern glow are separate layers that vanish when their Relic is sacrificed. The halo is grey and broken when stripped. Outlines and rim light are generated automatically, and composed poses are cached.
+- Tuning by round:
+  - Round 1 → 2: removed the Hollow Knight-like face (white eyes in a round void, twin thorns) in favour of a brimmed hood with dim eyes. The run went from two distinct poses to four. The rim was limited to cloth.
+  - Round 2 → 3: lifted the halo clear of the hood with seven radial thorns, toned it to lavender, and added a wider cape, a clearer cowl and a front buckler.
+- Fixes caught by the new verifier checks: the sprite sat 1 px into the floor, resting blades cut through the floor, and the halo arc filter dropped pixels.
+- Added `tools/rig-sheet.mjs` (a pose sheet without a browser), rig checks in the verifier, and five rig capture stages. [Review](../docs/reviews/m02b-motion.md#vessel-rig-code)

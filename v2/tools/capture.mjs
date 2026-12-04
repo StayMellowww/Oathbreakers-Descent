@@ -229,6 +229,11 @@ async function capture() {
     ["windup", "Practice target wind-up"],
     ["active", "Practice target active lane"],
     ["target", "Practice target impact"],
+    ["rig-full", "Vessel rig idle with all seven Relics"],
+    ["rig-stripped", "Vessel rig idle with every Relic sacrificed"],
+    ["rig-run", "Vessel rig mid-run"],
+    ["rig-slash", "Vessel rig Oathblade active frame and crescent"],
+    ["rig-fall", "Vessel rig falling into the shaft pit"],
   ];
   const stages = values.scene ? availableStages.filter(([scene]) => values.scene.includes(scene)) : availableStages;
   if (values.scene?.some(scene => !availableStages.some(([id]) => id === scene))) {

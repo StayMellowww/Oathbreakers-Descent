@@ -2,7 +2,7 @@
 
 Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([2b motion](docs/reviews/m02b-motion.md)).
 
-**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. Stills are locked and motion clips are reviewed. Next: the Vessel rig in code, then the lit Reliquary Ring crossing, then a pause for owner review.
+**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. The Vessel rig is built and approved by the critic for owner review. Next: build and light the Reliquary Ring crossing, then pause for owner review.
 
 ## Milestones
 
@@ -23,7 +23,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
 - [ ] 2b · Motion and hub — [motion review](docs/reviews/m02b-motion.md)
   - [x] Locked the owner sheets, the pose sheet, the stripped sheet and the Ring crossing in `refs/locked/` with lock notes.
   - [x] Five Kling clips ($1.05): an independent critic marked all of them use-parts, none needing regeneration. 29 keyframes extracted.
-  - [ ] Vessel rig in code (states, fitting layers, halo, rim light) timed from the keyframe table.
+  - [x] Vessel rig in code (`src/game/vessel-rig.js`): 14 poses, fitting layers, thorned halo, rim light and slash crescent. Three critic rounds; the last cleared it for owner review. Verifier and capture stages added.
   - [ ] Build and light the Reliquary Ring crossing, then pause for owner review.
   - [ ] Rest of the Narthex, NPC dialogue, inventory shell, ambience and UI cues, and the Malakor V1 baseline (after that review).
 - [ ] 3 · One boss

@@ -48,6 +48,7 @@ Run from the repository root:
 - `node v2/tools/serve.mjs` — local server; play at `http://127.0.0.1:4173/v2/`.
 - `node v2/tools/verify-rooms.mjs [--out file]` — room and controller verifier. Replays routes with the production controller and checks room heights, the fixed camera row, landing shake, pogo, V1/V2 parity, coyote and buffer, corner correction, clock and gamepad.
 - `node v2/tools/capture.mjs [--scene id] [--out dir] [--frames n]` — headless Chrome captures at 640×360, 1280×720 and 960×540 (DPR 2), viewport checks, console/WebGL/network logs and a frame-time profile.
+- `node v2/tools/rig-sheet.mjs [--out file] [--scale n]` — renders every Vessel pose, full and stripped, plus the swing, to a PNG without a browser.
 - `v2/tools/compare.html` — side-by-side comparison against locked references.
 
 Fix tools that mislead before trusting them.

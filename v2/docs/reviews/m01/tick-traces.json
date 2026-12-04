@@ -1,4 +1,8 @@
 {
+  "vessel": {
+    "poses": 14,
+    "runPoses": 4
+  },
   "rooms": [
     {
       "id": "chamber",

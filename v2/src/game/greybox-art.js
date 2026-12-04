@@ -1,3 +1,5 @@
+import { VESSEL_PALETTE, drawVessel, vesselFittings, vesselPose } from "./vessel-rig.js";
+
 // The grey box uses the collision data for every solid outline.
 const palette = {
   sky: [0.08, 0.10, 0.15],
@@ -64,13 +66,6 @@ function paintDepth(batch, x, y, width, height) {
     batch.rect(column + 10, top, 18, height - top, palette.middle);
     batch.rect(column + 7, top + 3, 24, 5, palette.middle);
     batch.rect(column + 28, top + 50, 110, 2, palette.recess);
-  }
-}
-
-function pixelLine(rect, x1, y1, x2, y2, size, color) {
-  const steps = Math.max(Math.ceil(Math.abs(x2 - x1)), Math.ceil(Math.abs(y2 - y1)), 1);
-  for (let i = 0; i <= steps; i++) {
-    rect(x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps, size, size, color);
   }
 }
 
@@ -147,47 +142,25 @@ function paintTarget(rect, target) {
   }
 }
 
-function paintVessel(rect, x, feet, body, action, travel, tick, ghost = false) {
-  const facing = action?.face ?? body.facing;
-  const dash = action?.kind === "dash";
-  const run = body.grounded && Math.abs(travel) > 0.1;
-  const stride = run ? Math.round(Math.sin(tick * 0.43) * 3) : 0;
-  const lean = (dash ? 6 : run ? 2 : 0) * facing;
-  const hood = x + lean;
-  const main = ghost ? palette.cloak : palette.linen;
-  const bright = ghost ? palette.cloak : palette.ice;
-  rect(x - 7, feet - 23, 14, 18, palette.dark);
-  rect(x - 5 - facing * (dash ? 5 : 2), feet - 17, 10 + (dash ? 4 : 0), 12, palette.cloak);
-  rect(hood - 6, feet - 27, 12, 13, palette.dark);
-  rect(hood - 4, feet - 27, 8, 2, main);
-  rect(hood - 5, feet - 25, 10, 7, main);
-  rect(hood - 3, feet - 18, 6, 2, main);
-  const eye = hood + (facing > 0 ? 0 : -4);
-  rect(eye - 1, feet - 24, 6, 4, palette.dark);
-  rect(eye, feet - 23, 4, 2, bright);
-  rect(x - 4 + stride, feet - 8, 3, 8, palette.dark);
-  rect(x + 1 - stride, feet - (body.grounded ? 8 : 10), 3, body.grounded ? 8 : 7, palette.dark);
-  rect(x - 4 + stride, feet - 6, 2, 5, ghost ? palette.cloak : palette.steel);
-  rect(x + 1 - stride, feet - (body.grounded ? 6 : 8), 2, 5, ghost ? palette.cloak : palette.steel);
-  if (ghost) return;
-
-  const handX = x + 3 * facing;
-  const handY = feet - 14;
-  const sword = action?.kind === "slash" ? Math.min(action.age / Math.max(action.length * 0.72, 1), 1) : 0;
-  const down = action?.kind === "pogo";
-  const up = action?.up;
-  const angle = down ? Math.PI / 2 : (up ? -1.8 : -0.9) + sword * 1.95;
-  const tipX = handX + Math.cos(angle) * facing * 23;
-  const tipY = handY + Math.sin(angle) * 23;
-  pixelLine(rect, handX, handY, tipX, tipY, 3, palette.dark);
-  pixelLine(rect, handX + facing * 2, handY, tipX, tipY, 1.5, bright);
-  rect(handX - 1, handY - 1, 3, 3, main);
-  if (action?.kind !== "slash" || sword < 0.24 || sword >= 1) return;
-  for (let i = 0; i < 11; i++) {
-    const arc = angle - i * 0.11;
-    const radius = 25 + (i < 4 ? 1 : 0);
-    rect(handX + Math.cos(arc) * facing * radius, handY + Math.sin(arc) * radius,
-      i < 5 ? 4 : 3, i < 5 ? 4 : 2, i < 6 ? bright : palette.portal);
+// The Vessel rig lives in vessel-rig.js. Here: blink while invulnerable and draw the slash crescent.
+function paintVessel(rect, player, tick) {
+  const pose = vesselPose(player, tick);
+  const facing = player.action?.face ?? player.b.facing;
+  if (player.invul > 0 && Math.floor(player.invul / 4) % 2) return;
+  drawVessel(rect, player.x, player.feet, facing, pose, vesselFittings(player));
+  if (!pose.slash) return;
+  // Crescent from the swing start to the blade, fading at its trailing end.
+  const { t, up } = pose.slash;
+  const handX = player.x + facing * 3, handY = player.feet - 10;
+  const start = up ? 0.6 : -65 * Math.PI / 180;
+  const sweep = (up ? -2.4 : 120 * Math.PI / 180) * t;
+  const steps = 14;
+  for (let i = 0; i <= steps; i++) {
+    const k = i / steps, arc = start + sweep * k;
+    const radius = 17 - (1 - k) * 2;
+    const size = k > 0.7 ? 3 : k > 0.35 ? 2 : 1;
+    rect(handX + Math.cos(arc) * facing * radius - size / 2, handY + Math.sin(arc) * radius - size / 2,
+      size, size, k > 0.55 ? VESSEL_PALETTE.r : VESSEL_PALETTE.x);
   }
 }
 
@@ -235,9 +208,10 @@ export function paintGreybox(batch, game, width, height) {
   if (room.returnGuide) paintReturnGuide(rect, room.returnGuide);
   if (room.target?.hp > 0) paintTarget(rect, room.target);
   for (const ghost of player.ghosts ?? []) {
-    paintVessel(rect, ghost.x, ghost.feet, ghost.b, ghost.action, 0, game.tick, true);
+    const fit = { wings: ghost.worn?.includes("wings"), aegis: ghost.worn?.includes("aegis"), lantern: ghost.worn?.includes("lantern") };
+    drawVessel(rect, ghost.x, ghost.feet, ghost.b.facing, { id: "dash", angle: 1.2 }, fit, palette.cloak);
   }
-  paintVessel(rect, player.x, player.feet, player.b, player.action, player.travel ?? 0, game.tick);
+  paintVessel(rect, player, game.tick);
   if (game.debug) {
     for (const tile of room.drawSolids) outline(rect, tile, palette.metal);
     outline(rect, player.b, palette.ice);

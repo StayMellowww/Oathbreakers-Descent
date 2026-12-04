@@ -8,6 +8,7 @@ import { GameClock } from "../src/engine/clock.js";
 import { Input } from "../src/engine/input.js";
 import { TileMap, rect, LEGACY_SCALE } from "../src/engine/physics.js";
 import { Practice } from "../src/game/practice.js";
+import { POSES, VESSEL_PALETTE, drawVessel, vesselFittings, vesselPose } from "../src/game/vessel-rig.js";
 import { TileMap as V1TileMap, rect as v1Rect } from "../../src/engine/physics.js";
 import { newCampaign as v1State } from "../../src/engine/storage.js";
 import { Player as V1Player } from "../../src/game/player.js";
@@ -325,7 +326,39 @@ function roomHeights() {
   });
 }
 
+// Every pose composes; fittings vanish with their Relic; a pose never changes within one tick.
+function vesselRig() {
+  const colours = (pose, fit) => {
+    const seen = new Set(), bounds = { top: 0, bottom: -99 };
+    drawVessel((x, y, w, h, c) => { seen.add(c); bounds.top = Math.min(bounds.top, y); bounds.bottom = Math.max(bounds.bottom, y); }, 0, 0, 1, pose, fit);
+    return { seen, bounds };
+  };
+  const full = { wings: true, aegis: true, lantern: true }, none = { wings: false, aegis: false, lantern: false };
+  for (const id of Object.keys(POSES)) {
+    const pose = { id, angle: POSES[id].arm };
+    const lit = colours(pose, full), bare = colours(pose, none);
+    assert(lit.seen.has(VESSEL_PALETTE.L), `${id}: lantern missing with all Relics`);
+    for (const key of ["L", "w", "i", "x"]) assert(!bare.seen.has(VESSEL_PALETTE[key]), `${id}: ${key} drawn when stripped`);
+    assert(bare.seen.has(VESSEL_PALETTE.z), `${id}: stripped halo missing`);
+    if (POSES[id].ground) assert(lit.bounds.bottom === -1, `${id}: feet must rest on the floor line`);
+  }
+  const game = new Practice();
+  game.player.state.gates = [];
+  const seen = [];
+  for (let i = 0; i < 40; i++) {
+    game.step({ move: 1 });
+    const a = vesselPose(game.player, game.tick), b = vesselPose(game.player, game.tick);
+    assert.deepEqual(a, b, "Pose must be pure for a tick");
+    seen.push(a.id);
+  }
+  const runs = new Set(seen.filter(id => id.startsWith("run")));
+  assert.equal(runs.size, 4, `Run should cycle four poses in 40 ticks, saw ${[...runs]}`);
+  assert.deepEqual(vesselFittings(game.player), { wings: true, aegis: true, lantern: true });
+  return { poses: Object.keys(POSES).length, runPoses: runs.size };
+}
+
 const result = {
+  vessel: vesselRig(),
   rooms: roomHeights(), route: traverse(), pogo: pogo(), scaledComparison: fixedInputs(),
   movementWindows: coyoteAndBuffer(), corners: cornerCorrection(),
   clock: clockAndFeedback(), gamepad: gamepad(),
@@ -335,4 +368,4 @@ if (values.out) {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(result, null, 2) + "\n");
 }
-console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, ${result.scaledComparison.moves.length} V1/V2 input ticks, ${result.corners.length} corner cases, controller input and impact timing.`);
+console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, ${result.scaledComparison.moves.length} V1/V2 input ticks, ${result.corners.length} corner cases, controller input, impact timing and ${result.vessel.poses} Vessel poses.`);
