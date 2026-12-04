@@ -15,7 +15,7 @@
 ## 2. Builder -> Critic Subagent Loop
 For every visual or gameplay feel task, execute at least 2–3 iterative rounds:
 1. **Research & Plan:** Inspect `ARCHITECTURE.md`, `COMBAT_REWORK.md`, and `docs/refs/` before editing code.
-2. **Builder Pass:** Implement WebGL2 shader/atlas improvements, hit-stop, camera recoil, or telegraph animations while keeping zero external libraries and maintaining 3 draw calls / 60fps.
+2. **Builder Pass:** Implement WebGL2 shader/atlas improvements, hit-stop, camera recoil, or telegraph animations with zero external runtime libraries. For V2, use the 60 fps [frame-time budget and hardware floor](v2/docs/PLAN.md#performance-budget). Report draw counts and pass timings.
 3. **Headless Chrome Capture:** Run the existing verification scripts (`node tools/verify-bosses.mjs`, `node tools/verify-processions.mjs`) and capture 960x540 (2x DPR) PNG screenshots of active combat, wind-ups, and darkened-lantern rooms.
 4. **Specialist Critic Pass:** Inspect the captured PNGs side-by-side against `docs/refs/` across four strict metrics:
    - **Silhouette Readability:** Is the Vessel clearly separated from background layers even at 0 Relics / Lantern off?

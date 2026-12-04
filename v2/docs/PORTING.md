@@ -30,7 +30,18 @@ The V1 camera uses 480×270 logical units even though `CONFIG.width/height` desc
 
 Keep 60 Hz, 100 ms coyote, 120 ms jump buffer, 0.5 release cut, dash duration and cooldown of 10 and 39 ticks, hurt immunity of 66 ticks and boss crowd disengagement on tick 73. Review 45/85 ms hit-stop and 2,500 ms Remembrance claim on their respective clocks. Preserve ticks, probabilities, angles, state IDs, HP, Soul and damage.
 
-Boss helpers already map arena-local values with `sx = arena width / 384` and `sy = arena height / 128`. Scale the source arena dimensions and map local motion through those helpers once. Review raw world offsets and mixed-space cases individually, including Aurelia's spear rise, Obediah's ring/bell geometry and Syrinx borrowing the already-scaled player weapon. Compare normalized trajectories and tell/hit frames on fixed inputs before tuning.
+## Room grid and collision
+
+- Use 8×8 logical-pixel tiles. At 640×360, one screen is 80 columns by 45 rows, and a full-height base jump spans eight tiles. A text grid cell at column `c`, row `r` starts at room-local `(8c, 8r)`, with Y increasing downward. Compile occupied cells into solid rectangles and shelf markers into one-way surfaces. Store portal IDs, spawn and anchor offsets, hazards and other cell-relative data in a room sidecar. Give art its own layer.
+- Keep the V1 swept rectangle and one-way collision rules in logical pixels. Moving gates and floors, actor hitboxes and precise arena fixtures use explicit pixel geometry alongside grid solids. Preserve fractional coordinates and separate static solids from moving obstacles so a gate update cannot replace terrain. Rasterization snaps visual positions only.
+- For arena ports, set a new room-local origin and convert floor, bounds and raw dimensions at 4/3. Keep original arena-local units in formulas already using `sx = arena width / 384` and `sy = arena height / 128`. Gallery X offsets and widths already use the arena-width factor. Scale raw rises, shelf thickness, gate sizes and travel, and recess dimensions once. Use sidecar rectangles when a ported edge lands between tiles. Review mixed-space cases such as Aurelia's spear rise, Obediah's ring/bell geometry and Syrinx borrowing the already-scaled player weapon.
+- The V1 sweep has no dedicated jump corner correction. In Milestone 1, add an upward ceiling-corner retry with a starting cap of 3 V2 logical pixels. Try the nearest clear lateral shift first, preferring the movement direction on a tie. Require that the lateral sweep and remaining upward sweep clear solid geometry. Leave the original ceiling contact in effect when no retry clears, and disallow correction through walls, gates or room bounds. Keep the cap in logical pixels and leave grounded, descending, dash and pogo contact rules intact. Test the cap on both ledge sides, at a flat ceiling and beside a closing gate.
+
+## Boss baseline gate
+
+By the Milestone 2b handoff and before any Milestone 3 port work, record Malakor on the unchanged V1 source snapshot. Repeat for Aurelia, Vorag, Obediah, Midas-Vane, Syrinx and Ignis before each Milestone 4 port and for Vespera before her Milestone 5 port. Use the V1 production player, arena and encounter logic.
+
+Record the source revision, fixed 60 Hz input sequence, initial position and equipment, arena bounds, RNG state where applicable, and the first encounter tick. For each attack and phase, save a machine-readable trace of first tell tick, first and last active hitbox ticks, actual contact and damage ticks, and recovery windows. Include per-tick player and boss positions, projectile and moving hazard trajectories, and geometry changes such as gates and final-phase floor fractures where applicable. Capture both an avoidance replay and a deliberate hit where useful. Commit the inputs, traces and replay instructions under `v2/docs/reviews/baselines/`. Check repeatability, then replay V2 with the same input ticks and scaled starting geometry, comparing exact timing and trajectories normalized to arena-local units. Record intended differences and measure their impact before tuning.
 
 ## Progression and persistence
 
@@ -42,3 +53,13 @@ Boss helpers already map arena-local values with `sx = arena width / 384` and `s
 ## Audit evidence
 
 Fresh Node smoke checks on the V1 snapshot measured a 48 px jump with return to floor y216, a 10×20 body, and 60 ticks across one simulated second at both 60 Hz and 144 Hz. All eight boss factories instantiated. The documented `tools/verify-bosses.mjs` and `tools/verify-processions.mjs` are absent and both commands returned `MODULE_NOT_FOUND`. Historical clear and transfer reports in [V1 status](../../docs/STATUS.md) are useful acceptance targets. Fresh encounter clears, zero-Relic traversal, browser rendering and real-device play remain open.
+
+## FAL connection and model rates
+
+FAL MCP account status returned **ready** in the audit and again on December 3, 2026 Eastern time. FAL MCP returned rates for the three candidate endpoints below, cross-checked against their public model pages. Generation and asset upload remain untested in this audit. No job was submitted or charged.
+
+| Candidate endpoint | USD per generation at example settings | Pricing source |
+| --- | --- | --- |
+| `fal-ai/flux-2/flash` | $0.005 for a 1 MP text-to-image output, billed at $0.005 per output MP. | [FLUX.2 Flash](https://fal.ai/models/fal-ai/flux-2/flash) |
+| `fal-ai/flux-2/flash/edit` | $0.010 for one normalized 1 MP input and a 1 MP output, billed at $0.005 per processed MP across inputs and output. Use for anchor-guided stills. | [FLUX.2 Flash Edit](https://fal.ai/models/fal-ai/flux-2/flash/edit) |
+| `fal-ai/kling-video/v2.5-turbo/standard/image-to-video` | $0.21 for one five-second clip at $0.042 per second. | [Kling 2.5 Turbo Standard](https://fal.ai/models/fal-ai/kling-video/v2.5-turbo/standard/image-to-video) |

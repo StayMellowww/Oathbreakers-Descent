@@ -5,3 +5,4 @@
 - Audited the V1 source at `32caf69` on `v2/metroidvania`. Recorded port choices, measurements and blockers in [PORTING](../docs/PORTING.md) and sequencing and acceptance in [PLAN](../docs/PLAN.md).
 - Planned the region routes, vertical rooms, safe returns and ending access in [WORLD](../docs/design/WORLD.md). Opened and fingerprinted the cathedral original and verified FAL readiness. No generation or runtime work in this milestone.
 - Logged [independent audit findings and smoke checks](../docs/reviews/m00-audit.md). The next milestone awaits approval.
+- Revised [PORTING](../docs/PORTING.md) and [PLAN](../docs/PLAN.md) with the 8×8 grid, frame-time budget, 2a/2b approval split, UI and audio schedule, and per-boss V1 replay gate. FAL returned ready and confirmed three candidate endpoint rates. No media jobs or game code changes.
