@@ -1,0 +1,124 @@
+{
+  "batch": "2a owner route (owner concept sheets as design authority)",
+  "date": "2026-12-03",
+  "estimatedTotalUsd": "0.24 (6 x $0.0398 Nano Banana Edit)",
+  "designInputs": [
+    {
+      "file": "../../../../refs/owner-concepts/vessel-sheet-chibi.webp",
+      "sha256": "2d714b4c199cbca97f7073e8cb1cb9151d15d7bf1b156af528f7c1dc9da0c534"
+    },
+    {
+      "file": "../../../../refs/owner-concepts/vessel-sheet-standard.webp",
+      "sha256": "9c16d9a3f39290907e692db6255d98446fc3c347dd360a9d92231e21eaf9f6b8"
+    }
+  ],
+  "promptsNote": "Prompts are in the fal recipes under each request_id and summarised in ../../m02a-references.md.",
+  "groups": [
+    {
+      "files": [
+        "vessel-equipped-a.png",
+        "vessel-equipped-b.png"
+      ],
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f2d-d24f-7b81-ab88-971ee66aac55",
+      "inputs": [
+        "../../../../refs/owner-concepts/vessel-sheet-chibi.webp",
+        "../../../../refs/owner-concepts/vessel-sheet-standard.webp"
+      ],
+      "settings": {
+        "aspect_ratio": "16:9",
+        "num_images": 2,
+        "seed": 2026120331,
+        "output_format": "png"
+      },
+      "outputs": [
+        {
+          "file": "vessel-equipped-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "d8ce64c5dca85cc9ecc76438a0b541862b9d81a891104e0a08f53c68157d06cf"
+        },
+        {
+          "file": "vessel-equipped-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "d7b4fc7be8bddb16f61a7318f8fa2d1aa1a0ddaeb9230fde2f71e440fd9790a6"
+        }
+      ]
+    },
+    {
+      "files": [
+        "vessel-stripped-a.png",
+        "vessel-stripped-b.png"
+      ],
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f2d-d227-7e73-9494-5455ede6e13a",
+      "inputs": [
+        "../../../../refs/owner-concepts/vessel-sheet-chibi.webp"
+      ],
+      "settings": {
+        "aspect_ratio": "16:9",
+        "num_images": 2,
+        "seed": 2026120332,
+        "output_format": "png"
+      },
+      "outputs": [
+        {
+          "file": "vessel-stripped-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "a10327ba91e5f648a66399a16fa894a5aa015759a485b9d4a00825a59aa0a8ac"
+        },
+        {
+          "file": "vessel-stripped-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "a52777b09c44986228e52f26cf9510a31cee5e0847b958e72d1e773d23cc1f8e"
+        }
+      ]
+    },
+    {
+      "files": [
+        "vessel-poses-a.png",
+        "vessel-poses-b.png"
+      ],
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f2d-d308-7461-a7bd-2dbb43994337",
+      "inputs": [
+        "../../../../refs/owner-concepts/vessel-sheet-chibi.webp"
+      ],
+      "settings": {
+        "aspect_ratio": "16:9",
+        "num_images": 2,
+        "seed": 2026120333,
+        "output_format": "png"
+      },
+      "outputs": [
+        {
+          "file": "vessel-poses-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "ee8475b368bcc932da80c645a91e6457789464f380bb21574c7fe0a21bcae291"
+        },
+        {
+          "file": "vessel-poses-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "f1d26ebda7fa0f8f8ccddacd326b97dc1f9e9c785547bc47ee520092e19176ad"
+        }
+      ]
+    }
+  ]
+}

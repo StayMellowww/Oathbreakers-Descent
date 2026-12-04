@@ -1,0 +1,194 @@
+[
+  {
+    "file": "vessel-equipped-a.png",
+    "width": 1344,
+    "height": 768,
+    "meanRgb": [
+      27,
+      27,
+      44
+    ],
+    "meanLuma": 28.2,
+    "contrast": 23.4,
+    "darkShare": 0.891,
+    "warmShare": 0.0029,
+    "cyanShare": 0,
+    "colours15bit": 1405,
+    "framing": 0.93,
+    "hazeLift": 0.89,
+    "hue": [
+      0.012,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.603,
+      0.378,
+      0.003,
+      0.002,
+      0.001
+    ]
+  },
+  {
+    "file": "vessel-equipped-b.png",
+    "width": 1344,
+    "height": 768,
+    "meanRgb": [
+      23,
+      24,
+      39
+    ],
+    "meanLuma": 25.2,
+    "contrast": 18,
+    "darkShare": 0.917,
+    "warmShare": 0.0042,
+    "cyanShare": 0,
+    "colours15bit": 1500,
+    "framing": 0.9,
+    "hazeLift": 0.97,
+    "hue": [
+      0.019,
+      0.001,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.727,
+      0.247,
+      0.003,
+      0.002,
+      0.001
+    ]
+  },
+  {
+    "file": "vessel-poses-a.png",
+    "width": 1344,
+    "height": 768,
+    "meanRgb": [
+      26,
+      26,
+      47
+    ],
+    "meanLuma": 27.6,
+    "contrast": 13,
+    "darkShare": 0.928,
+    "warmShare": 0.0011,
+    "cyanShare": 0,
+    "colours15bit": 1393,
+    "framing": 1.01,
+    "hazeLift": 0.97,
+    "hue": [
+      0.004,
+      0.002,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.552,
+      0.442,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "vessel-poses-b.png",
+    "width": 1344,
+    "height": 768,
+    "meanRgb": [
+      26,
+      26,
+      47
+    ],
+    "meanLuma": 27.4,
+    "contrast": 12.7,
+    "darkShare": 0.926,
+    "warmShare": 0.0011,
+    "cyanShare": 0,
+    "colours15bit": 1330,
+    "framing": 1.05,
+    "hazeLift": 0.98,
+    "hue": [
+      0.003,
+      0.002,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.572,
+      0.422,
+      0,
+      0,
+      0.001
+    ]
+  },
+  {
+    "file": "vessel-stripped-a.png",
+    "width": 1344,
+    "height": 768,
+    "meanRgb": [
+      28,
+      28,
+      50
+    ],
+    "meanLuma": 29.8,
+    "contrast": 13.8,
+    "darkShare": 0.899,
+    "warmShare": 0,
+    "cyanShare": 0,
+    "colours15bit": 549,
+    "framing": 1,
+    "hazeLift": 0.96,
+    "hue": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.452,
+      0.548,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "file": "vessel-stripped-b.png",
+    "width": 1344,
+    "height": 768,
+    "meanRgb": [
+      29,
+      29,
+      51
+    ],
+    "meanLuma": 30.6,
+    "contrast": 13.3,
+    "darkShare": 0.893,
+    "warmShare": 0,
+    "cyanShare": 0,
+    "colours15bit": 563,
+    "framing": 0.99,
+    "hazeLift": 0.99,
+    "hue": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.506,
+      0.494,
+      0,
+      0,
+      0
+    ]
+  }
+]

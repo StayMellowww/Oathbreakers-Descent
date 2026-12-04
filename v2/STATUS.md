@@ -2,7 +2,7 @@
 
 Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest [review](docs/reviews/m01-feel.md).
 
-**Branch:** `v2/metroidvania` · **Current gate:** Milestone 2a stills are ready for review. Locking and the 2b motion budget wait for owner approval.
+**Branch:** `v2/metroidvania` · **Current gate:** Milestone 2a owner-route stills are ready. Locking, the sprite fitting set and the 2b motion budget wait for owner approval.
 
 ## Milestones
 
@@ -17,7 +17,9 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
   - [x] Pilot: Nano Banana Edit chosen for the Vessel, FLUX.2 Flash Edit for environments (independent critic agreed).
   - [x] Shortlist round 1 and critic round 2 corrections. 24 images, ≈ $0.74 total.
   - [x] Added `tools/image-metrics.mjs` (PNG palette and framing metrics, no dependencies).
-  - [ ] Owner: approve locking round-2 `vessel-turn-a` and `ring-b`, choose circlet or halo, decide on the optional ≈ $0.08 stripped-sheet fix, and approve the $1.05 motion budget for 2b.
+  - [x] Owner supplied Vessel concept sheets (`refs/owner-concepts/`). The owner chose chibi in game and standard for portraits.
+  - [x] Owner route: two rounds from the chibi sheet (12 images, $0.48). The critic locks r2 `poses-a` (sprite base) and r2 `stripped-b` with notes, rejects the equipped sheets, and advises no third round. 2a total ≈ $1.22.
+  - [ ] Owner: approve the locks (owner sheets, r2 `poses-a`, r2 `stripped-b`, `ring-b`), the sprite fitting set (wings, buckler and one glow on the sprite, the rest in portraits), the accent and lore defaults, and the $1.05 motion budget for 2b.
 - [ ] 2b · Motion and hub
 - [ ] 3 · One boss
 - [ ] 4 · Regions

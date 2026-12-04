@@ -1,0 +1,114 @@
+{
+  "batch": "2a owner route round 2 (critic corrections)",
+  "date": "2026-12-03",
+  "estimatedTotalUsd": "0.24 (6 x $0.0398 Nano Banana Edit)",
+  "promptsNote": "Critic corrective instructions, in the fal recipes under each request_id.",
+  "groups": [
+    {
+      "files": [
+        "vessel-equipped-a.png",
+        "vessel-equipped-b.png"
+      ],
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f30-c191-7012-8401-985c83beab2a",
+      "inputs": [
+        "../../../../../refs/owner-concepts/vessel-sheet-chibi.webp",
+        "../vessel-equipped-b.png"
+      ],
+      "settings": {
+        "aspect_ratio": "16:9",
+        "num_images": 2,
+        "seed": 2026120341,
+        "output_format": "png"
+      },
+      "outputs": [
+        {
+          "file": "vessel-equipped-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "102a13a7a4ae3a15859fd91e08bf64581c9f0c9a531fc9d0e23ec64b5767270c"
+        },
+        {
+          "file": "vessel-equipped-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "292925f0ba3fa196f29a0d8567754b20aa1f797ca0092eceaf14c477ef724dad"
+        }
+      ]
+    },
+    {
+      "files": [
+        "vessel-stripped-a.png",
+        "vessel-stripped-b.png"
+      ],
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f30-c0ef-7113-9587-53c027575eed",
+      "inputs": [
+        "../vessel-stripped-b.png"
+      ],
+      "settings": {
+        "aspect_ratio": "16:9",
+        "num_images": 2,
+        "seed": 2026120342,
+        "output_format": "png"
+      },
+      "outputs": [
+        {
+          "file": "vessel-stripped-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "16808aedaf893d06516620e859aec690fc5148393e5159560c489507c23aedbf"
+        },
+        {
+          "file": "vessel-stripped-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "221c2d828d846a004c5b18fae888d61cfc78c650beef27d4fb9fc377e8de9e06"
+        }
+      ]
+    },
+    {
+      "files": [
+        "vessel-poses-a.png",
+        "vessel-poses-b.png"
+      ],
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f30-c05b-72c3-b007-0fe864aa15bc",
+      "inputs": [
+        "../vessel-poses-a.png"
+      ],
+      "settings": {
+        "aspect_ratio": "16:9",
+        "num_images": 2,
+        "seed": 2026120343,
+        "output_format": "png"
+      },
+      "outputs": [
+        {
+          "file": "vessel-poses-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "608f73d8bd7ce4b739a1c7e7ff0ff9042cae9c20364a5c652466c4874a9eb3a8"
+        },
+        {
+          "file": "vessel-poses-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "d33ce29855c48648b119d0061d7de1a32b3e3bba1ea570ea79e00e425ec74281"
+        }
+      ]
+    }
+  ]
+}

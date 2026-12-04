@@ -9,7 +9,9 @@ All images are references only and never ship. Every generation used the [cathed
 | [Pilot](m02a/pilot/record.json): two prompts × two models | 4 | $0.100–0.106 |
 | [Shortlist round 1](m02a/shortlist/record.json) | 12 | $0.37 |
 | [Round 2](m02a/round-2/record.json), critic corrections | 8 | $0.27 |
-| **Total 2a so far** | **24** | **≈ $0.74** |
+| [Owner route round 1](m02a/owner-route/record.json), owner chibi sheet as design input | 6 | $0.24 |
+| [Owner route round 2](m02a/owner-route/round-2/record.json), critic corrections | 6 | $0.24 |
+| **Total 2a so far** | **36** | **≈ $1.22** |
 
 Rates rechecked on fal: Nano Banana Edit $0.0398 per image, FLUX.2 Flash Edit $0.005 per processed MP, Kling 2.5 Turbo Standard image-to-video $0.042 per second.
 
@@ -44,16 +46,36 @@ A second independent critic ranked round 1 and blocked every lock: views were mi
 | Vessel key poses | [poses-b](m02a/shortlist/vessel-poses-b.png) | [round-2 poses-b](m02a/round-2/vessel-poses-b.png): idle, run, tucked jump and attack crescent are good. The halo was not replaced, and frame 4 is still not a fall. | Idle, run, jump and attack are usable. The fall comes from motion clips. |
 | Ring crossing | [ring-c](m02a/shortlist/ring-c.png) | [round-2 ring-b](m02a/round-2/ring-b.png): luma 46, dark share 0.50, hue match 0.90 against the anchor. Thin violet rims on standable tops, cyan font, framing chains and pillars. The ring still shows ten sockets. | **Proposed for locking.** Seven sockets are authored in code. |
 
+## 3 · Owner design route
+
+The owner supplied their own Vessel concept sheets ([chibi](../../refs/owner-concepts/vessel-sheet-chibi.webp), [standard](../../refs/owner-concepts/vessel-sheet-standard.webp)). They show a dark hood with a shadowed face and small pale eyes, a thorned halo, a scarf, a tattered violet cloak and strapped armour. The owner chose **chibi in game**, with the standard sheet for portraits. These sheets are now the design authority. They supersede the porcelain-mask turnaround from section 2.
+
+Both rounds used Nano Banana Edit with the chibi sheet, or a still derived from it, as the input. An independent critic reviewed each round against the owner sheet.
+
+| Subject | Round 1 | Round 2 | Verdict |
+| --- | --- | --- | --- |
+| Equipped turnaround, seven fittings | [a](m02a/owner-route/vessel-equipped-a.png) had copied text labels, a duplicate back view and fittings that changed per view. [b](m02a/owner-route/vessel-equipped-b.png) had no side view. | [a](m02a/owner-route/round-2/vessel-equipped-a.png) has no text, a sword in the right hand and small shadowed eyes, but repeats the 3/4 view three times. Each fitting appears in only some views, and the chalice is missing. | **Reject.** Fittings are placed in code. Use the front view of r2 equipped-a only as a placement map. |
+| Stripped turnaround | [b](m02a/owner-route/vessel-stripped-b.png) was closest to the owner design, but had no front sword and no 3/4 back. | [b](m02a/owner-route/round-2/vessel-stripped-b.png) has five views, a diminished silhouette and a gappy halo. The front sword is still missing. | **Lock with notes:** front sword in code, halo dimming and cracks defined in code, side profile from poses. |
+| Key poses, side right | [a](m02a/owner-route/vessel-poses-a.png) was the most faithful, but lost the sword and had no fall. | [a](m02a/owner-route/round-2/vessel-poses-a.png) has the sword and halo in all five poses. Idle, run and attack are strong and on-model. Idle is still 3/4. There are no wings, and there is still no legs-down fall. | **Lock with notes. Canonical sprite base.** Jump and fall are authored in code from the run pose and sold by the motion clips. |
+
+**Critic conclusion:** don't run a third stills round. Both rounds failed in the same two ways: fittings don't stay consistent across views, and there is no true fall pose. Better prompting won't fix a structural limit of the generator.
+
+At 20–28 px sprite height, the critic recommends keeping only the fittings that read: wings (2–3 px), the buckler (a 3–4 px disc) and one warm glow (lantern or censer). Each is a separate layer that disappears when its Relic is sacrificed. The chalice, gold band and veil would appear in portraits and on the pause screen.
+
 ## Decisions for the owner
 
-1. **Lock** round-2 `vessel-turn-a` and round-2 `ring-b` into `refs/locked/`.
-2. **Head-wear:** the stills disagree, with a circlet on the turnaround and a halo on every pose sheet. Pick one for the rig.
-3. **Optional fix round (≈ $0.08):** two Nano Banana edits of round-2 `vessel-stripped-b` to remove the stray sword and the head seam. Poses need no stills round. The fall and in-between frames come from motion clips.
-4. **Motion budget for 2b:** five 5-second Kling 2.5 Turbo Standard clips from the locked stills: idle, run, jump-to-fall, attack and a stripped idle. Estimate 5 × 5 s × $0.042 = **$1.05**.
+1. **Lock** owner-route round-2 `vessel-poses-a` (the canonical sprite base) and round-2 `vessel-stripped-b`, together with your two concept sheets, into `refs/locked/`. Also lock round-2 `ring-b` (from section 2).
+2. **Fittings on the sprite:** wings, buckler and one warm glow on the in-game sprite, with chalice, band and veil in portraits only. The alternative is all seven drawn on the sprite at 1–2 px each.
+3. **Defaults to confirm:**
+   - Hero accent: the pale thorned halo plus a thin lavender rim light.
+   - Lore: V1's stitched linen body sits under the hood.
+4. **Motion budget for 2b:** five 5-second Kling 2.5 Turbo Standard clips from the locked owner-route stills (idle, run, jump-to-fall, attack and stripped idle). 5 × 5 s × $0.042 = **$1.05**.
 
 ## Builder and critic log
 
 - Builder round 1: pilot. Critic A: model selection and per-subject prompt fixes.
 - Builder round 2: shortlist. Critic B: rankings, no locks, corrective instructions.
 - Builder round 3: corrections. The builder reviewed the results against the anchor using the metrics. Critic B's checklist is resolved for the turnaround and the Ring, and open for the stripped sheet and the poses as listed above.
+- Builder round 4 (owner route): two rounds from the owner sheet. Critic C (independent) rejected all of round 1. For round 2 it locked stripped-b and poses-a with notes and rejected the equipped sheets. It advised against a third round.
+- The owner-route metrics in `owner-route/metrics.json` are dominated by the plain navy background. They are recorded for completeness and not used for ranking.
 - Metric caveat: `hueMatch` is unreliable for low-saturation lavender scenes. It scored round-1 Rings at 0.15–0.45, although their mean colour was close to the anchor. Use it alongside mean RGB, luma and dark share.
