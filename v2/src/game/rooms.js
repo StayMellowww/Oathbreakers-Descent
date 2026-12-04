@@ -1,14 +1,19 @@
 import { CONFIG } from "../config.js";
 import { rect, TileMap } from "../engine/physics.js";
-import { chamberGrid, shaftGrid } from "./greybox-grids.js";
+import { chamberGrid, shaftFloorGrid, shaftHeadGrid } from "./greybox-grids.js";
 
 export const ROOM_SEED = 0;
 const size = CONFIG.tileSize;
+export const MAX_ROOM_ROWS = CONFIG.height / size;
+// Stacked rooms share world x. "below" and "above" name the room across the bottom or top edge.
 const layouts = {
   chamber: { name: "Practice Chamber", grid: chamberGrid, link: "shaft", direction: 1 },
   shaft: {
-    name: "Descent Shaft", grid: shaftGrid, link: "chamber", direction: -1,
-    returnGuide: { x: 332, feet: 520 },
+    name: "Shaft Head", grid: shaftHeadGrid, link: "chamber", direction: -1, below: "shaft-floor",
+  },
+  "shaft-floor": {
+    name: "Shaft Floor", grid: shaftFloorGrid, above: "shaft",
+    returnGuide: { x: 188, feet: 328 },
   },
 };
 
@@ -24,11 +29,12 @@ export function buildRoom(id) {
   const rows = layout.grid.trim().split("\n");
   const width = rows[0].length * size;
   const height = rows.length * size;
+  if (rows.length > MAX_ROOM_ROWS) throw new Error(`Room ${id} is ${rows.length} rows tall; the limit is ${MAX_ROOM_ROWS}`);
   const map = new TileMap(size);
   const room = {
     id, name: layout.name, width, height, map, seed: ROOM_SEED,
     drawSolids: [], anchors: [], spikes: [], portals: [], target: null, goal: null,
-    returnGuide: layout.returnGuide,
+    returnGuide: layout.returnGuide, above: layout.above, below: layout.below,
   };
 
   for (const [row, line] of rows.entries()) {
@@ -63,4 +69,12 @@ export function portalAt(room, player) {
   return room.portals.find(portal =>
     Math.abs(portal.feet - player.feet) < 12 && portal.direction * (player.x - portal.center) >= 0
   );
+}
+
+// The whole body must leave the room before it crosses into the stacked neighbour.
+export function verticalExitAt(room, player) {
+  const { b } = player;
+  if (room.below && b.y > room.height) return { destination: room.below, edge: "bottom" };
+  if (room.above && b.y + b.h < 0) return { destination: room.above, edge: "top" };
+  return null;
 }

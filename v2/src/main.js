@@ -20,6 +20,12 @@ const gameplayKeys = new Set([
   "KeyV", "KeyR",
 ]);
 
+const ROOM_LABELS = {
+  chamber: "Practice Chamber · Descent to the right",
+  shaft: "Shaft Head · Drop through the pit · Chamber door on the left",
+  "shaft-floor": "Shaft Floor · Climb the west stair back to the pit",
+};
+
 if (verify) document.documentElement.classList.add("capture");
 
 function start() {
@@ -35,9 +41,7 @@ function start() {
   function renderLabels() {
     if (game.room.id !== shownRoom) {
       shownRoom = game.room.id;
-      roomLabel.textContent = game.room.id === "chamber"
-        ? "Practice Chamber · Descent to the right"
-        : "Descent Shaft · Return through the upper left door";
+      roomLabel.textContent = ROOM_LABELS[game.room.id];
     }
     if (input.device !== shownDevice) {
       shownDevice = input.device;

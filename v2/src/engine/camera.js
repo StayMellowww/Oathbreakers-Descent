@@ -1,5 +1,6 @@
 import { CONFIG } from "../config.js";
 
+export const SHAKE_FALL_START = 96;
 const clamp = (value, max) => Math.max(0, Math.min(value, max));
 
 export class Camera {
@@ -12,14 +13,14 @@ export class Camera {
   strikeX = 0;
   time = 0;
 
+  // Rooms are at most one screen tall, so the camera only scrolls horizontally.
+  // Vertical travel happens through stacked-room transitions.
   follow(room, player, snap = false) {
     const maxX = Math.max(0, room.width - CONFIG.width);
-    const maxY = Math.max(0, room.height - CONFIG.height);
     const x = clamp(player.x - CONFIG.width / 2, maxX);
-    const y = clamp(player.feet - player.b.h / 2 - CONFIG.height / 2, maxY);
     const approach = snap ? 1 : 0.2;
     this.x = Math.abs(this.x - x) < 0.1 ? x : clamp(this.x + (x - this.x) * approach, maxX);
-    this.y = Math.abs(this.y - y) < 0.1 ? y : clamp(this.y + (y - this.y) * approach, maxY);
+    this.y = 0;
   }
 
   reset(room, player) {
@@ -27,8 +28,10 @@ export class Camera {
     this.follow(room, player, true);
   }
 
+  // Only falls clearly beyond a full 64 px jump shake: the ramp starts above 96 px
+  // and reaches the 7 px cap at 320 px.
   land(distance) {
-    const amplitude = Math.max(0, Math.min(7, (distance - 40) / 24));
+    const amplitude = Math.max(0, Math.min(7, (distance - SHAKE_FALL_START) / 32));
     this.landing = Math.max(amplitude, this.landing);
     return amplitude;
   }

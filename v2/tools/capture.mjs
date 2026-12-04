@@ -222,8 +222,10 @@ async function capture() {
   await mkdir(out, { recursive: true });
   const availableStages = [
     ["chamber", "Fixed camera chamber"],
-    ["shaft", "Scrolling shaft"],
-    ["shaft-clamp", "Shaft near camera clamp"],
+    ["shaft-head", "Fixed camera shaft head and pit shelf"],
+    ["shaft", "Horizontally scrolling shaft floor"],
+    ["shaft-clamp", "Shaft floor at the right camera clamp"],
+    ["landing", "Landing shake after the 344 px stacked-room drop"],
     ["windup", "Practice target wind-up"],
     ["active", "Practice target active lane"],
     ["target", "Practice target impact"],

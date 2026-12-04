@@ -1,28 +1,60 @@
-# PROJECT: OATHBREAKER'S DESCENT — Persistent Agent Rules
-- **Title & Concept:** *Oathbreaker's Descent* — A 2D Gothic Pixel-Art Metroidvania + Reverse-Progression Boss Rush (*Hollow Knight* precision combat meets *Sinner: Sacrifice for Redemption*'s level-down mechanic).
-- **Tech Stack:** Pure browser-based HTML5 + Vanilla JS (ES Modules) + Custom WebGL2 2D Renderer + Procedural WebAudio API. Zero external libraries, zero paid asset APIs.
-- **Native Resolution:** Render a 480×270 logical camera into a 960×540 pixel framebuffer. Present at integer scale with letterboxing (2× at 1920×1080). Keep physics, light radii, and pointer coordinates in logical units.
-- **Anti-Softlock Golden Rule:** Every region, hub return path, and boss gate MUST be 100% traversable even when ALL 7 Relics are sacrificed (no double-jump, no air-dash, no light radius, base stats). High-mobility abilities unlock faster shortcuts; base traversal relies on standard jump height, downward sword-pogoing off spikes/lanterns, and environmental switches.
-- **Context Persistence:** Always read `docs/STATUS.md` before writing code, and update `docs/STATUS.md` before ending any turn. Never delete working systems without logging a rollback reason.
-- **Desktop & Demo Dual-Target Ready:** Keep 100% of assets, fonts, and audio offline-bundled (zero external CDNs/fonts) so the project compiles cleanly into a standalone desktop app via **Tauri** or **Electron**.
-- **Modular Storage & Demo Flag:** Isolate all save-data reads/writes inside `src/engine/storage.js` and include a `CONFIG.IS_DEMO` toggle in `src/config.js` to cleanly gate full-game wings for the browser demo.
-# Oathbreaker's Descent — Visual & Gameplay Polish Loop
+# Oathbreaker's Descent V2 — agent rules
 
-## 1. Visual Source of Truth (`docs/refs/`)
-- Store all style anchors, boss silhouettes, biome lighting plates, and combat FX sheets in `docs/refs/`.
-- When `docs/refs/` is missing a sheet for the active biome, boss, or VFX pass, use the `fal` MCP server to generate it first using fast, low-cost image models (e.g., `flux-2/flash` or `flux/schnell`) before modifying rendering code.
-- Enforce palette and contrast discipline: deep obsidian/navy/charcoal stone, cold cyan/ice-blue player & Soul accents, molten amber/crimson hazards, and crisp high-contrast silhouettes against layered parallax backdrops.
-## 2. Builder -> Critic Subagent Loop
-For every visual or gameplay feel task, execute at least 2–3 iterative rounds:
-1. **Research & Plan:** Inspect `ARCHITECTURE.md`, `COMBAT_REWORK.md`, and `docs/refs/` before editing code.
-2. **Builder Pass:** Implement WebGL2 shader/atlas improvements, hit-stop, camera recoil, or telegraph animations with zero external runtime libraries. For V2, use the 60 fps [frame-time budget and hardware floor](v2/docs/PLAN.md#performance-budget). Report draw counts and pass timings.
-3. **Headless Chrome Capture:** Run the existing verification scripts (`node tools/verify-bosses.mjs`, `node tools/verify-processions.mjs`) and capture 960x540 (2x DPR) PNG screenshots of active combat, wind-ups, and darkened-lantern rooms.
-4. **Specialist Critic Pass:** Inspect the captured PNGs side-by-side against `docs/refs/` across four strict metrics:
-   - **Silhouette Readability:** Is the Vessel clearly separated from background layers even at 0 Relics / Lantern off?
-   - **Telegraph Clarity:** Are boss wind-ups, floor fissures, and projectile lanes unmistakably distinct before active frames?
-   - **Combat Juice:** Do crescent slashes, afterimages, hit-stop (45ms/85ms), and camera recoil sell impact?
-   - **Regression Check:** Zero console/WebGL errors and all existing physics/gallery tests pass.
-5. **Revert or Commit:** If a change degrades visual clarity, silhouette contrast, or frame budget, revert it immediately and try a different approach.
+V2 is a from-scratch rebuild on branch `v2/metroidvania`. All new work goes in `v2/`. The root game (`src/`, `tools/`, `docs/`, `index.html`) is V1 and is read-only source material.
 
-## 3. State Tracking
-- Log every completed loop, generated reference file, and visual critic finding in your status checklist so context survives session compactions.
+## Read first, every session and after every context reset
+
+1. [`v2/STATUS.md`](v2/STATUS.md) — current milestone, open items, the next step. Update it before ending any turn.
+2. [`v2/docs/PLAN.md`](v2/docs/PLAN.md) — milestones, engine contracts, performance budget, reference workflow.
+3. [`v2/docs/PORTING.md`](v2/docs/PORTING.md) — what ports from V1 and how it scales.
+4. [`v2/docs/design/WORLD.md`](v2/docs/design/WORLD.md) — story, regions, room map.
+5. [`v2/logs/CHANGELOG.md`](v2/logs/CHANGELOG.md) and the latest file in [`v2/docs/reviews/`](v2/docs/reviews/).
+
+Stop after each milestone, show the result and wait for owner approval. Never start the next milestone without it.
+
+## Concept
+
+A gothic pixel-art metroidvania in the genre of Hollow Knight, benchmarked against Emberwick for rendering, lighting, depth, animation and feel. The twist is reverse progression: the Vessel sacrifices one of seven Relics to open each Keeper's trial. Keep the V1 story, characters, seven Keepers, Vespera, relic sacrifice, forge and weapons, and both endings.
+
+## Engine and resolution
+
+- WebGL2 renderer, vanilla JavaScript ES modules, procedural WebAudio. No external libraries or CDNs in the game. Everything ships offline so it can be packaged with Electron or Tauri.
+- Internal resolution **640×360**, integer upscaled with letterboxing (3× at 1920×1080). Physics, light radii and pointer coordinates stay in logical pixels. Draw assets at 1:1.
+- Fixed 60 Hz simulation. Ported V1 distances, speeds, gravity, hitboxes and boss positions are multiplied by 4/3. Timings in ticks or milliseconds stay unchanged.
+- Rooms are text grids of 8×8 tiles, with collision kept separate from art. **A room is at most 45 rows (360 px) tall.** Wider rooms scroll horizontally.
+- **The camera never moves vertically.** One-screen rooms hold the camera still; wider rooms centre the player horizontally with smoothing and clamps. Vertical travel uses stacked rooms joined by edge transitions that carry the body, velocity and fall apex across. Boss arenas may frame the fight.
+- Landing shake applies only to falls clearly larger than a full jump: it starts above 96 px and caps at 7 px.
+- Keep save reads and writes inside the V2 storage module and gate full-game wings with `CONFIG.IS_DEMO` in [`v2/src/config.js`](v2/src/config.js).
+
+## Anti-softlock rule
+
+Every required route, hub return and boss gate must be traversable with all seven Relics sacrificed, zero starting Soul and the Oathblade: base jump (64 px), sword-pogo off anchors and hazards, and switches. Every required drop has a way back up. Prove it with the room verifier, which drives the real controller.
+
+## Look
+
+Layers: sky, three background depths, play, foreground, near foreground. G-buffer of colour, depth, normal and occluder. Engine lighting: point lights, cast shadows, bounce, light shafts, fog, bloom, with a debug key per pass. Separate drawing code per material (stone, iron, banner cloth, wax, pale flora). A faint light always surrounds the hero; the Lantern relic makes it larger and warmer. Palette: cool indigo stone, warm lanterns, red banners, pale flora, pale hazy distance against dark foreground framing.
+
+## References and FAL
+
+- [`main-ref/`](main-ref/) holds the one source-of-truth image. If it is missing, stop and ask.
+- FAL image and video generation is allowed for references only. Generated media never ships; the title background is the one exception.
+- **State an itemized cost estimate (model, count, settings, subtotal) before any generation batch**, and wait for approval on large batches. Recheck rates first. Generate references only for the milestone in hand.
+- Generate several candidates per subject, copy the chosen original to [`v2/refs/locked/`](v2/refs/locked/) with its source and settings, and derive later images from locked ones.
+
+## Tools
+
+Run from the repository root:
+
+- `node v2/tools/serve.mjs` — local server; play at `http://127.0.0.1:4173/v2/`.
+- `node v2/tools/verify-rooms.mjs [--out file]` — room and controller verifier. Replays routes with the production controller and checks room heights, the fixed camera row, landing shake, pogo, V1/V2 parity, coyote and buffer, corner correction, clock and gamepad.
+- `node v2/tools/capture.mjs [--scene id] [--out dir] [--frames n]` — headless Chrome captures at 640×360, 1280×720 and 960×540 (DPR 2), viewport checks, console/WebGL/network logs and a frame-time profile.
+- `v2/tools/compare.html` — side-by-side comparison against locked references.
+
+Fix tools that mislead before trusting them.
+
+## How to work
+
+- Give each builder its own files (light, palette, controller, rig, creatures, rooms). Critics review work they did not build: style against locked references, motion against clips, performance at 60 fps on the [hardware floor](v2/docs/PLAN.md#performance-budget), play in every room.
+- Run two or three builder and critic rounds per visual or feel task. Revert changes that make things worse and log the reason. Never delete a working system without logging a rollback reason.
+- Log every tuning change in `v2/logs/CHANGELOG.md` and review findings in `v2/docs/reviews/`.
+- Commit `v2/docs/`, `v2/refs/locked/`, `v2/tools/`, `AGENTS.md` and `CLAUDE.md`.

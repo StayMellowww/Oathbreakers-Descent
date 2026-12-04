@@ -14,6 +14,7 @@
 - [x] Verified 14 route checkpoints with zero Relics and zero Soul, the optional bell-pogo ledge, 85 V1/V2 comparison ticks, both hit-stop durations, six corner fixtures and simulated pad controls. [Tick traces](../v2/docs/reviews/m01/tick-traces.json)
 - [x] Logged two independent review rounds and the final marker refinement. Final Chrome archive has 18 captures, six viewport checks, clean browser/WebGL/network logs and 600 GPU samples on RTX 4070 Ti. The legacy V1 verifier files are still absent. No generated references. [Archive](../v2/docs/reviews/m01/manifest.json)
 - [ ] Await owner review and approval before starting Milestone 2a. Iris Xe floor testing, physical controller play and audible output are open.
+- [x] Pre-2a corrections: V2 `AGENTS.md`, `CLAUDE.md`, horizontal-only camera with stacked shaft rooms (max 45 rows), landing shake above 96 px. V2 status now lives in [v2/STATUS.md](../v2/STATUS.md).
 
 ### Visual overhaul production · 2026-12-03
 

@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
-import { Camera } from "../src/engine/camera.js";
+import { Camera, SHAKE_FALL_START } from "../src/engine/camera.js";
+import { MAX_ROOM_ROWS, buildRoom } from "../src/game/rooms.js";
 import { GameClock } from "../src/engine/clock.js";
 import { Input } from "../src/engine/input.js";
 import { TileMap, rect, LEGACY_SCALE } from "../src/engine/physics.js";
@@ -27,12 +28,16 @@ function traverse() {
   const replay = [];
   const checkpoints = [];
   let deepestFall = null;
+  const landings = [];
+  const cameraYs = new Set();
 
   function input(ticks, move = 0, edge = {}) {
     replay.push({ fromTick: game.tick + 1, ticks, move, firstTick: edge });
     for (let i = 0; i < ticks; i++) {
       game.step({ move, ...(i === 0 ? edge : {}) });
+      cameraYs.add(game.camera.y);
       const landing = game.lastLanding;
+      if (landing && landing.tick === game.tick) landings.push(landing);
       if (landing && (!deepestFall || landing.distance > deepestFall.distance)) deepestFall = landing;
     }
   }
@@ -52,6 +57,13 @@ function traverse() {
     input(38);
   }
 
+  function assertStill(label) {
+    const x = game.camera.x;
+    input(20, 1);
+    input(20, -1);
+    assert.equal(game.camera.x, x, `${label} is one screen wide and keeps the camera still`);
+  }
+
   function mark(label, room, feet) {
     const state = tracePosition(game);
     assert.equal(state.room, room, label);
@@ -65,33 +77,49 @@ function traverse() {
 
   mark("Chamber spawn", "chamber", 312);
   input(274, 1);
-  mark("Shaft portal arrival", "shaft", 312);
+  mark("Shaft head portal arrival", "shaft", 312);
+  assertStill("Shaft head");
+  walk(300);
+  input(20);
+  mark("Pit shelf", "shaft", 344);
+  walk(332);
+  input(80);
+  mark("Shaft floor catch", "shaft-floor", 328);
   walk(558);
-  mark("Shaft catch floor", "shaft", 520);
   leap(600);
-  mark("East lower shelf", "shaft", 472);
+  mark("East lower shelf", "shaft-floor", 280);
   leap(620);
-  mark("East upper shelf", "shaft", 432);
+  mark("East upper shelf", "shaft-floor", 240);
   leap(658, 9);
-  mark("East deck", "shaft", 392);
+  mark("East deck", "shaft-floor", 200);
   walk(882);
-  mark("East turnaround marker", "shaft", 392);
+  mark("East turnaround marker", "shaft-floor", 200);
   assert.equal(game.camera.x, 320);
 
   walk(368);
   input(30);
-  mark("West staircase foot", "shaft", 520);
-  assert.equal(game.camera.y, 216);
-  for (const [x, height] of [[368, 480], [330, 432], [318, 384], [276, 344], [232, 312]]) {
-    leap(x, height === 312 ? 8 : 0);
-    mark(`West return y${height}`, "shaft", height);
+  mark("Floor return", "shaft-floor", 328);
+  walk(232);
+  mark("West stair foot", "shaft-floor", 328);
+  for (const [x, height] of [[200, 288], [150, 248], [190, 200], [150, 152], [190, 112], [256, 72], [276, 32]]) {
+    leap(x);
+    mark(`West stair y${height}`, "shaft-floor", height);
   }
+  input(1, 0, { jump: true });
+  input(40);
+  mark("Climb into head pit shelf", "shaft", 344);
+  leap(236);
+  mark("Head ledge return", "shaft", 312);
   input(110, -1);
   mark("Chamber portal return", "chamber", 312);
   assert.equal(game.camera.x, 0);
   assert.equal(game.camera.y, 0);
-  assert(deepestFall.distance >= 100 && deepestFall.shake > 0, "Long falls should rattle the camera");
-  return { replay, checkpoints, deepestFall };
+  assert(deepestFall.distance >= 320 && deepestFall.shake > 0, "The largest drop must still rattle the camera");
+  for (const landing of landings) {
+    if (landing.distance <= SHAKE_FALL_START) assert.equal(landing.shake, 0, `No shake for a ${landing.distance} px fall`);
+  }
+  assert(cameraYs.size === 1 && cameraYs.has(0), "The camera must never move vertically");
+  return { replay, checkpoints, deepestFall, landings: landings.map(({ distance, shake }) => ({ distance, shake })) };
 }
 
 function pogo() {
@@ -154,7 +182,7 @@ function coyoteAndBuffer() {
   function atEdge() {
     const game = new Practice();
     game.enter("shaft");
-    game.player.place(258, 312);
+    game.player.place(322, 344);
     for (let i = 0; i < 4; i++) game.step({ move: 1 });
     assert(!game.player.b.grounded);
     return game;
@@ -250,7 +278,8 @@ function clockAndFeedback() {
   clock.advance(5062, tick);
   assert.equal(ticks, 2);
   const camera = new Camera();
-  assert.equal(camera.land(15), 0);
+  assert.equal(camera.land(64), 0, "A full jump landing does not shake");
+  assert.equal(camera.land(SHAKE_FALL_START), 0, "Shake starts only above 96 px");
   assert(camera.land(140) > 0);
   camera.animate(0, true);
   assert.deepEqual([camera.shakeX, camera.shakeY], [0, 0]);
@@ -288,8 +317,16 @@ function gamepad() {
   return { standardMapping: true, deadZone: true, jumpRelease: true, disconnect: true };
 }
 
+function roomHeights() {
+  return ["chamber", "shaft", "shaft-floor"].map(id => {
+    const room = buildRoom(id);
+    assert(room.height <= MAX_ROOM_ROWS * 8, `${id} exceeds one screen`);
+    return { id, rows: room.height / 8, cols: room.width / 8 };
+  });
+}
+
 const result = {
-  route: traverse(), pogo: pogo(), scaledComparison: fixedInputs(),
+  rooms: roomHeights(), route: traverse(), pogo: pogo(), scaledComparison: fixedInputs(),
   movementWindows: coyoteAndBuffer(), corners: cornerCorrection(),
   clock: clockAndFeedback(), gamepad: gamepad(),
 };
@@ -298,4 +335,4 @@ if (values.out) {
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(result, null, 2) + "\n");
 }
-console.log(`Verified ${result.route.checkpoints.length} traversal checkpoints, pogo ledge, ${result.scaledComparison.moves.length} V1/V2 input ticks, ${result.corners.length} corner cases, controller input and impact timing.`);
+console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, ${result.scaledComparison.moves.length} V1/V2 input ticks, ${result.corners.length} corner cases, controller input and impact timing.`);

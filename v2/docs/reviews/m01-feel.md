@@ -4,7 +4,7 @@
 
 From the repository root, run `node v2/tools/serve.mjs` and open [the practice area](http://127.0.0.1:4173/v2/). Move with A/D or arrows, jump with Space, attack with J, pogo with Down + J while airborne, dash with Shift, toggle sound with V and restart with R. A standard controller uses the stick or D-pad, south face button to jump, west face button to attack and right shoulder/trigger to dash.
 
-The starting Vessel has three Masks, zero Relics, zero Soul and the Oathblade. Try the bell and the practice target in the fixed chamber. Take the right door into the shaft, descend to the catch floor, climb to the far platform, and follow the marked steps back up to the left door.
+The starting Vessel has three Masks, zero Relics, zero Soul and the Oathblade. Try the bell and the practice target in the fixed chamber. Take the right door into the shaft head, drop through the pit to the shaft floor, climb to the far deck, then take the marked west stair back up through the ceiling gap to the pit shelf and the left door.
 
 - `node v2/tools/verify-rooms.mjs --out v2/docs/reviews/m01/tick-traces.json` runs the production controller and room rules without a browser.
 - `node v2/tools/capture.mjs` uses installed headless Chrome and the real browser entry. It exercises the normal entry before staging scenes through the explicit capture entry. Set `--browser` to an alternate Chromium executable if needed. Archived poses that place the Vessel explicitly are marked as staged.
@@ -39,3 +39,13 @@ The Iris Xe performance floor and 60 Hz presentation test remain pending. Simula
 ## Changes to feel
 
 Ported the 4/3 movement constants without gameplay tuning. Chose 0.20 per-tick camera follow independently on each axis. Landing shake starts above a 40 px fall, increases by a pixel of amplitude per additional 24 px and caps at seven pixels. Impact recoil starts at 3.5 px for a light hit and six pixels for a heavy hit. Both effects decay on the presentation clock and honor the system reduced-motion setting. The practice target locks a 30-tick warning, then threatens its marked lane for eight ticks. Its timing, the room geometry and markers are authored for this fixture.
+
+## Pre-2a corrections · 2026-12-03
+
+Owner-requested fixes before Milestone 2a. These supersede the vertical-camera and shake notes above.
+
+- **Camera row is fixed.** `Camera.follow` now scrolls only horizontally and pins y to 0. Rooms are at most 45 rows tall; `buildRoom` throws for taller grids.
+- **The 73-row shaft is now two stacked rooms.** The one-screen *Shaft Head* (80×45) holds the chamber door, the spawn ledge, a pit shelf at y344 and a 64 px drop gap. The *Shaft Floor* (120×45, horizontal scroll) holds the catch floor at y328, the original east shelves and deck shifted up 192 px, and a new seven-shelf west stair to a ceiling gap under the head's pit. Leaving a room's bottom or top edge with the whole body enters the stacked neighbour at the same x, keeping velocity and the fall apex.
+- **Landing shake starts above 96 px**, adds a pixel per 32 px and caps at 7 px (was above 40 px, a pixel per 24 px). A full 64 px jump never shakes.
+- **Verifier.** 20 route checkpoints replayed from the real spawn: chamber → head → pit shelf → drop → floor → east deck and camera clamp at x320 → west stair → upward crossing onto the pit shelf → head ledge → chamber. All 16 route landings at or under 96 px produced no shake. The largest drop, 344 px from the pit shelf across the room edge to the floor, shakes at the 7 px cap. Camera y stayed 0 on every tick. Coyote now steps off the pit shelf edge. [Tick traces](m01/tick-traces.json)
+- **Captures.** Added `shaft-head` and `landing` scenes; `shaft` and `shaft-clamp` now stage the floor room. 24 frames, six viewport checks, zero console, WebGL or network errors. The landing frame shows shakeY 7 after the 344 px drop. Profile on the shaft floor fixture: 600 frames, 6.1/6.2/6.2 ms p50/p95/p99 intervals, p95 0.2 ms CPU, p95 0.23 ms GPU (600 samples), two draw calls, RTX 4070 Ti, Chrome 158. [Round 3 archive](m01/round-3/manifest.json)

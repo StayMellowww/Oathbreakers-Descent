@@ -23,11 +23,22 @@ export function installVerification({ game, renderer, clock, audio, test }) {
     game.debug = false;
     switch (name) {
       case "chamber": break;
+      case "shaft-head":
+        game.enter("shaft");
+        player.place(300, 344);
+        camera.reset(game.room, player);
+        break;
       case "shaft":
       case "shaft-clamp":
-        game.enter("shaft");
-        player.place(name === "shaft" ? 480 : 892, name === "shaft" ? 520 : 392);
+        game.enter("shaft-floor");
+        player.place(name === "shaft" ? 480 : 892, name === "shaft" ? 328 : 200);
         camera.reset(game.room, player);
+        break;
+      case "landing":
+        game.enter("shaft");
+        player.place(318, 344);
+        for (let i = 0; i < 120 && !game.lastLanding; i++) game.step({ move: i < 8 ? 1 : 0 });
+        camera.animate(0, false);
         break;
       case "windup":
       case "active":
@@ -55,7 +66,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       collectErrors();
       const { room, tick, camera, player, target } = game;
       return {
-        room: room.id, tick, seed: room.seed, relics: player.wornCount,
+        room: room.id, tick, seed: room.seed, relics: player.wornCount, landing: game.lastLanding,
         camera: { x: camera.x, y: camera.y, shakeX: camera.shakeX, shakeY: camera.shakeY },
         player: {
           x: player.x, feet: player.feet, health: player.hp, soul: player.soul,

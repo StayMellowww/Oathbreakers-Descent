@@ -14,3 +14,10 @@
 - Added a local server, Chrome capture and comparison tools, and a room verifier that replays the production controller. Verified the full stripped route, pogo, movement and timing fixtures, and browser input and presentation.
 - Completed two builder and reviewer rounds and a final marker refinement. Improved route guidance, Vessel contrast, and the wind-up, active and impact cues. [Review, tuning and evidence](../docs/reviews/m01-feel.md)
 - Stopped at the Milestone 2a approval gate.
+
+## 2026-12-03 · Pre-2a corrections
+
+- Rewrote the root `AGENTS.md` for V2: 640×360, `v2/` paths and tools, FAL allowed for references with cost estimates first, stacked rooms and the fixed camera row. The V1 rules it replaced (480×270, `docs/STATUS.md`, no paid asset APIs) no longer describe active work; V1 history stays in git. Added `CLAUDE.md` pointing to it and `v2/STATUS.md`.
+- Camera: removed vertical follow. Rooms are capped at 45 rows; the 73-row Descent Shaft became the stacked Shaft Head and Shaft Floor with edge transitions that carry velocity and the fall apex.
+- Tuning: landing shake start raised from 40 px to 96 px, ramp from 1 px per 24 px to 1 px per 32 px, cap unchanged at 7 px. Reason: ordinary shelf drops and jump landings were rattling the camera. The largest drop (344 px) still reaches the cap.
+- Verifier, captures, PLAN and WORLD updated to match. [Review](../docs/reviews/m01-feel.md#pre-2a-corrections--2026-12-03)

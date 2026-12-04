@@ -71,6 +71,7 @@
         "tick": 0,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
           "x": 0,
           "y": 0,
@@ -90,71 +91,6 @@
           "tell": false,
           "active": false
         },
-        "drawing": {
-          "frame": 34,
-          "width": 640,
-          "height": 360,
-          "viewport": {
-            "x": 0,
-            "y": 0,
-            "width": 640,
-            "height": 360,
-            "scale": 1
-          },
-          "drawCalls": 2,
-          "passes": [
-            {
-              "name": "geometry",
-              "drawCalls": 1,
-              "cpuMs": 0.19999999552965164
-            },
-            {
-              "name": "present",
-              "drawCalls": 1,
-              "cpuMs": 0
-            }
-          ],
-          "prepCpuMs": 0,
-          "cpuMs": 0.19999999552965164
-        },
-        "graphics": {
-          "vendor": "Google Inc. (NVIDIA)",
-          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
-        },
-        "glErrors": [],
-        "audio": {
-          "state": "running",
-          "muted": false
-        }
-      }
-    },
-    {
-      "scene": "shaft",
-      "label": "Scrolling shaft",
-      "file": "shaft-1x.png",
-      "width": 640,
-      "height": 360,
-      "dpr": 1,
-      "staged": true,
-      "snapshot": {
-        "room": "shaft",
-        "tick": 0,
-        "seed": 0,
-        "relics": 0,
-        "camera": {
-          "x": 160,
-          "y": 216,
-          "shakeX": 0,
-          "shakeY": 0
-        },
-        "player": {
-          "x": 480,
-          "feet": 520,
-          "health": 3,
-          "soul": 0,
-          "action": null
-        },
-        "target": null,
         "drawing": {
           "frame": 42,
           "width": 640,
@@ -194,9 +130,9 @@
       }
     },
     {
-      "scene": "shaft-clamp",
-      "label": "Shaft near camera clamp",
-      "file": "shaft-clamp-1x.png",
+      "scene": "shaft-head",
+      "label": "Fixed camera shaft head and pit shelf",
+      "file": "shaft-head-1x.png",
       "width": 640,
       "height": 360,
       "dpr": 1,
@@ -206,15 +142,16 @@
         "tick": 0,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
-          "x": 320,
-          "y": 198.66666666666669,
+          "x": 0,
+          "y": 0,
           "shakeX": 0,
           "shakeY": 0
         },
         "player": {
-          "x": 892,
-          "feet": 392,
+          "x": 300,
+          "feet": 344,
           "health": 3,
           "soul": 0,
           "action": null
@@ -222,6 +159,208 @@
         "target": null,
         "drawing": {
           "frame": 51,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "drawCalls": 2,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 0,
+          "cpuMs": 0
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "shaft",
+      "label": "Horizontally scrolling shaft floor",
+      "file": "shaft-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "shaft-floor",
+        "tick": 0,
+        "seed": 0,
+        "relics": 0,
+        "landing": null,
+        "camera": {
+          "x": 160,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 480,
+          "feet": 328,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 60,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "drawCalls": 2,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 0.10000000149011612,
+          "cpuMs": 0.10000000149011612
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "shaft-clamp",
+      "label": "Shaft floor at the right camera clamp",
+      "file": "shaft-clamp-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "shaft-floor",
+        "tick": 0,
+        "seed": 0,
+        "relics": 0,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 892,
+          "feet": 200,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 69,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "drawCalls": 2,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 0,
+          "cpuMs": 0
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "landing",
+      "label": "Landing shake after the 344 px stacked-room drop",
+      "file": "landing-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "shaft-floor",
+        "tick": 42,
+        "seed": 0,
+        "relics": 0,
+        "landing": {
+          "tick": 42,
+          "distance": 344,
+          "shake": 7
+        },
+        "camera": {
+          "x": 14,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 7
+        },
+        "player": {
+          "x": 334,
+          "feet": 328,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 78,
           "width": 640,
           "height": 360,
           "viewport": {
@@ -271,6 +410,7 @@
         "tick": 20,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
           "x": 0,
           "y": 0,
@@ -291,7 +431,7 @@
           "active": false
         },
         "drawing": {
-          "frame": 60,
+          "frame": 87,
           "width": 640,
           "height": 360,
           "viewport": {
@@ -306,16 +446,16 @@
             {
               "name": "geometry",
               "drawCalls": 1,
-              "cpuMs": 0.10000000149011612
+              "cpuMs": 0
             },
             {
               "name": "present",
               "drawCalls": 1,
-              "cpuMs": 0
+              "cpuMs": 0.09999999403953552
             }
           ],
-          "prepCpuMs": 0,
-          "cpuMs": 0.10000000149011612
+          "prepCpuMs": 0.10000000149011612,
+          "cpuMs": 0.19999999552965164
         },
         "graphics": {
           "vendor": "Google Inc. (NVIDIA)",
@@ -341,6 +481,7 @@
         "tick": 31,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
           "x": 0,
           "y": 0,
@@ -361,7 +502,7 @@
           "active": true
         },
         "drawing": {
-          "frame": 69,
+          "frame": 97,
           "width": 640,
           "height": 360,
           "viewport": {
@@ -411,6 +552,7 @@
         "tick": 5,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
           "x": 0,
           "y": 0,
@@ -431,7 +573,7 @@
           "active": false
         },
         "drawing": {
-          "frame": 78,
+          "frame": 105,
           "width": 640,
           "height": 360,
           "viewport": {
@@ -481,6 +623,7 @@
         "tick": 0,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
           "x": 0,
           "y": 0,
@@ -501,7 +644,139 @@
           "active": false
         },
         "drawing": {
-          "frame": 89,
+          "frame": 115,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "drawCalls": 2,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 0.10000000149011612,
+          "cpuMs": 0.10000000149011612
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "shaft-head",
+      "label": "Fixed camera shaft head and pit shelf",
+      "file": "shaft-head-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "shaft",
+        "tick": 0,
+        "seed": 0,
+        "relics": 0,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 344,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 124,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "drawCalls": 2,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 0.10000000149011612,
+          "cpuMs": 0.10000000149011612
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "shaft",
+      "label": "Horizontally scrolling shaft floor",
+      "file": "shaft-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "shaft-floor",
+        "tick": 0,
+        "seed": 0,
+        "relics": 0,
+        "landing": null,
+        "camera": {
+          "x": 160,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 480,
+          "feet": 328,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 133,
           "width": 640,
           "height": 360,
           "viewport": {
@@ -539,34 +814,247 @@
       }
     },
     {
-      "scene": "shaft",
-      "label": "Scrolling shaft",
-      "file": "shaft-2x.png",
+      "scene": "shaft-clamp",
+      "label": "Shaft floor at the right camera clamp",
+      "file": "shaft-clamp-2x.png",
       "width": 1280,
       "height": 720,
       "dpr": 2,
       "staged": true,
       "snapshot": {
-        "room": "shaft",
+        "room": "shaft-floor",
         "tick": 0,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
-          "x": 160,
-          "y": 216,
+          "x": 320,
+          "y": 0,
           "shakeX": 0,
           "shakeY": 0
         },
         "player": {
-          "x": 480,
-          "feet": 520,
+          "x": 892,
+          "feet": 200,
           "health": 3,
           "soul": 0,
           "action": null
         },
         "target": null,
         "drawing": {
-          "frame": 98,
+          "frame": 142,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "drawCalls": 2,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000149011612
+            }
+          ],
+          "prepCpuMs": 0,
+          "cpuMs": 0.10000000149011612
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "landing",
+      "label": "Landing shake after the 344 px stacked-room drop",
+      "file": "landing-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "shaft-floor",
+        "tick": 42,
+        "seed": 0,
+        "relics": 0,
+        "landing": {
+          "tick": 42,
+          "distance": 344,
+          "shake": 7
+        },
+        "camera": {
+          "x": 14,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 7
+        },
+        "player": {
+          "x": 334,
+          "feet": 328,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 151,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "drawCalls": 2,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 0,
+          "cpuMs": 0
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "windup",
+      "label": "Practice target wind-up",
+      "file": "windup-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "chamber",
+        "tick": 20,
+        "seed": 0,
+        "relics": 0,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 475,
+          "feet": 312,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": {
+          "hp": 24,
+          "flash": 0,
+          "tell": true,
+          "active": false
+        },
+        "drawing": {
+          "frame": 160,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "drawCalls": 2,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 0,
+          "cpuMs": 0
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "active",
+      "label": "Practice target active lane",
+      "file": "active-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "chamber",
+        "tick": 31,
+        "seed": 0,
+        "relics": 0,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 475,
+          "feet": 312,
+          "health": 2,
+          "soul": 0,
+          "action": "stagger"
+        },
+        "target": {
+          "hp": 24,
+          "flash": 0,
+          "tell": false,
+          "active": true
+        },
+        "drawing": {
+          "frame": 169,
           "width": 640,
           "height": 360,
           "viewport": {
@@ -604,211 +1092,6 @@
       }
     },
     {
-      "scene": "shaft-clamp",
-      "label": "Shaft near camera clamp",
-      "file": "shaft-clamp-2x.png",
-      "width": 1280,
-      "height": 720,
-      "dpr": 2,
-      "staged": true,
-      "snapshot": {
-        "room": "shaft",
-        "tick": 0,
-        "seed": 0,
-        "relics": 0,
-        "camera": {
-          "x": 320,
-          "y": 198.66666666666669,
-          "shakeX": 0,
-          "shakeY": 0
-        },
-        "player": {
-          "x": 892,
-          "feet": 392,
-          "health": 3,
-          "soul": 0,
-          "action": null
-        },
-        "target": null,
-        "drawing": {
-          "frame": 107,
-          "width": 640,
-          "height": 360,
-          "viewport": {
-            "x": 0,
-            "y": 0,
-            "width": 1280,
-            "height": 720,
-            "scale": 2
-          },
-          "drawCalls": 2,
-          "passes": [
-            {
-              "name": "geometry",
-              "drawCalls": 1,
-              "cpuMs": 0
-            },
-            {
-              "name": "present",
-              "drawCalls": 1,
-              "cpuMs": 0
-            }
-          ],
-          "prepCpuMs": 0,
-          "cpuMs": 0.10000000149011612
-        },
-        "graphics": {
-          "vendor": "Google Inc. (NVIDIA)",
-          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
-        },
-        "glErrors": [],
-        "audio": {
-          "state": "running",
-          "muted": false
-        }
-      }
-    },
-    {
-      "scene": "windup",
-      "label": "Practice target wind-up",
-      "file": "windup-2x.png",
-      "width": 1280,
-      "height": 720,
-      "dpr": 2,
-      "staged": true,
-      "snapshot": {
-        "room": "chamber",
-        "tick": 20,
-        "seed": 0,
-        "relics": 0,
-        "camera": {
-          "x": 0,
-          "y": 0,
-          "shakeX": 0,
-          "shakeY": 0
-        },
-        "player": {
-          "x": 475,
-          "feet": 312,
-          "health": 3,
-          "soul": 0,
-          "action": null
-        },
-        "target": {
-          "hp": 24,
-          "flash": 0,
-          "tell": true,
-          "active": false
-        },
-        "drawing": {
-          "frame": 116,
-          "width": 640,
-          "height": 360,
-          "viewport": {
-            "x": 0,
-            "y": 0,
-            "width": 1280,
-            "height": 720,
-            "scale": 2
-          },
-          "drawCalls": 2,
-          "passes": [
-            {
-              "name": "geometry",
-              "drawCalls": 1,
-              "cpuMs": 0.10000000149011612
-            },
-            {
-              "name": "present",
-              "drawCalls": 1,
-              "cpuMs": 0
-            }
-          ],
-          "prepCpuMs": 0,
-          "cpuMs": 0.10000000149011612
-        },
-        "graphics": {
-          "vendor": "Google Inc. (NVIDIA)",
-          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
-        },
-        "glErrors": [],
-        "audio": {
-          "state": "running",
-          "muted": false
-        }
-      }
-    },
-    {
-      "scene": "active",
-      "label": "Practice target active lane",
-      "file": "active-2x.png",
-      "width": 1280,
-      "height": 720,
-      "dpr": 2,
-      "staged": true,
-      "snapshot": {
-        "room": "chamber",
-        "tick": 31,
-        "seed": 0,
-        "relics": 0,
-        "camera": {
-          "x": 0,
-          "y": 0,
-          "shakeX": 0,
-          "shakeY": 0
-        },
-        "player": {
-          "x": 475,
-          "feet": 312,
-          "health": 2,
-          "soul": 0,
-          "action": "stagger"
-        },
-        "target": {
-          "hp": 24,
-          "flash": 0,
-          "tell": false,
-          "active": true
-        },
-        "drawing": {
-          "frame": 125,
-          "width": 640,
-          "height": 360,
-          "viewport": {
-            "x": 0,
-            "y": 0,
-            "width": 1280,
-            "height": 720,
-            "scale": 2
-          },
-          "drawCalls": 2,
-          "passes": [
-            {
-              "name": "geometry",
-              "drawCalls": 1,
-              "cpuMs": 0
-            },
-            {
-              "name": "present",
-              "drawCalls": 1,
-              "cpuMs": 0
-            }
-          ],
-          "prepCpuMs": 0.10000000149011612,
-          "cpuMs": 0.10000000149011612
-        },
-        "graphics": {
-          "vendor": "Google Inc. (NVIDIA)",
-          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
-        },
-        "glErrors": [],
-        "audio": {
-          "state": "running",
-          "muted": false
-        }
-      }
-    },
-    {
       "scene": "target",
       "label": "Practice target impact",
       "file": "target-2x.png",
@@ -821,6 +1104,7 @@
         "tick": 5,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
           "x": 0,
           "y": 0,
@@ -841,7 +1125,7 @@
           "active": false
         },
         "drawing": {
-          "frame": 134,
+          "frame": 178,
           "width": 640,
           "height": 360,
           "viewport": {
@@ -891,6 +1175,7 @@
         "tick": 0,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
           "x": 0,
           "y": 0,
@@ -911,72 +1196,7 @@
           "active": false
         },
         "drawing": {
-          "frame": 145,
-          "width": 640,
-          "height": 360,
-          "viewport": {
-            "x": 160,
-            "y": 90,
-            "width": 640,
-            "height": 360,
-            "scale": 1
-          },
-          "drawCalls": 2,
-          "passes": [
-            {
-              "name": "geometry",
-              "drawCalls": 1,
-              "cpuMs": 0.10000000149011612
-            },
-            {
-              "name": "present",
-              "drawCalls": 1,
-              "cpuMs": 0
-            }
-          ],
-          "prepCpuMs": 0,
-          "cpuMs": 0.10000000149011612
-        },
-        "graphics": {
-          "vendor": "Google Inc. (NVIDIA)",
-          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
-        },
-        "glErrors": [],
-        "audio": {
-          "state": "running",
-          "muted": false
-        }
-      }
-    },
-    {
-      "scene": "shaft",
-      "label": "Scrolling shaft",
-      "file": "shaft-960x540-dpr2.png",
-      "width": 960,
-      "height": 540,
-      "dpr": 2,
-      "staged": true,
-      "snapshot": {
-        "room": "shaft",
-        "tick": 0,
-        "seed": 0,
-        "relics": 0,
-        "camera": {
-          "x": 160,
-          "y": 216,
-          "shakeX": 0,
-          "shakeY": 0
-        },
-        "player": {
-          "x": 480,
-          "feet": 520,
-          "health": 3,
-          "soul": 0,
-          "action": null
-        },
-        "target": null,
-        "drawing": {
-          "frame": 153,
+          "frame": 189,
           "width": 640,
           "height": 360,
           "viewport": {
@@ -1014,9 +1234,9 @@
       }
     },
     {
-      "scene": "shaft-clamp",
-      "label": "Shaft near camera clamp",
-      "file": "shaft-clamp-960x540-dpr2.png",
+      "scene": "shaft-head",
+      "label": "Fixed camera shaft head and pit shelf",
+      "file": "shaft-head-960x540-dpr2.png",
       "width": 960,
       "height": 540,
       "dpr": 2,
@@ -1026,22 +1246,225 @@
         "tick": 0,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
-          "x": 320,
-          "y": 198.66666666666669,
+          "x": 0,
+          "y": 0,
           "shakeX": 0,
           "shakeY": 0
         },
         "player": {
-          "x": 892,
-          "feet": 392,
+          "x": 300,
+          "feet": 344,
           "health": 3,
           "soul": 0,
           "action": null
         },
         "target": null,
         "drawing": {
-          "frame": 162,
+          "frame": 198,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "drawCalls": 2,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            }
+          ],
+          "prepCpuMs": 0,
+          "cpuMs": 0.09999999403953552
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "shaft",
+      "label": "Horizontally scrolling shaft floor",
+      "file": "shaft-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "shaft-floor",
+        "tick": 0,
+        "seed": 0,
+        "relics": 0,
+        "landing": null,
+        "camera": {
+          "x": 160,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 480,
+          "feet": 328,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 207,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "drawCalls": 2,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            }
+          ],
+          "prepCpuMs": 0,
+          "cpuMs": 0.09999999403953552
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "shaft-clamp",
+      "label": "Shaft floor at the right camera clamp",
+      "file": "shaft-clamp-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "shaft-floor",
+        "tick": 0,
+        "seed": 0,
+        "relics": 0,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 892,
+          "feet": 200,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 216,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "drawCalls": 2,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000149011612
+            }
+          ],
+          "prepCpuMs": 0,
+          "cpuMs": 0.10000000149011612
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "landing",
+      "label": "Landing shake after the 344 px stacked-room drop",
+      "file": "landing-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "shaft-floor",
+        "tick": 42,
+        "seed": 0,
+        "relics": 0,
+        "landing": {
+          "tick": 42,
+          "distance": 344,
+          "shake": 7
+        },
+        "camera": {
+          "x": 14,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 7
+        },
+        "player": {
+          "x": 334,
+          "feet": 328,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 225,
           "width": 640,
           "height": 360,
           "viewport": {
@@ -1064,8 +1487,8 @@
               "cpuMs": 0
             }
           ],
-          "prepCpuMs": 0.10000000149011612,
-          "cpuMs": 0.10000000149011612
+          "prepCpuMs": 0,
+          "cpuMs": 0
         },
         "graphics": {
           "vendor": "Google Inc. (NVIDIA)",
@@ -1091,6 +1514,7 @@
         "tick": 20,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
           "x": 0,
           "y": 0,
@@ -1111,7 +1535,7 @@
           "active": false
         },
         "drawing": {
-          "frame": 171,
+          "frame": 233,
           "width": 640,
           "height": 360,
           "viewport": {
@@ -1134,8 +1558,8 @@
               "cpuMs": 0
             }
           ],
-          "prepCpuMs": 0,
-          "cpuMs": 0
+          "prepCpuMs": 0.09999999403953552,
+          "cpuMs": 0.09999999403953552
         },
         "graphics": {
           "vendor": "Google Inc. (NVIDIA)",
@@ -1161,6 +1585,7 @@
         "tick": 31,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
           "x": 0,
           "y": 0,
@@ -1181,7 +1606,7 @@
           "active": true
         },
         "drawing": {
-          "frame": 180,
+          "frame": 242,
           "width": 640,
           "height": 360,
           "viewport": {
@@ -1231,6 +1656,7 @@
         "tick": 5,
         "seed": 0,
         "relics": 0,
+        "landing": null,
         "camera": {
           "x": 0,
           "y": 0,
@@ -1251,7 +1677,7 @@
           "active": false
         },
         "drawing": {
-          "frame": 188,
+          "frame": 251,
           "width": 640,
           "height": 360,
           "viewport": {
@@ -1274,8 +1700,8 @@
               "cpuMs": 0
             }
           ],
-          "prepCpuMs": 0.10000000149011612,
-          "cpuMs": 0.10000000149011612
+          "prepCpuMs": 0,
+          "cpuMs": 0
         },
         "graphics": {
           "vendor": "Google Inc. (NVIDIA)",
@@ -1317,7 +1743,7 @@
         "y": 0
       },
       "drawing": {
-        "frame": 196,
+        "frame": 258,
         "width": 640,
         "height": 360,
         "viewport": {
@@ -1332,7 +1758,7 @@
           {
             "name": "geometry",
             "drawCalls": 1,
-            "cpuMs": 0.09999999403953552
+            "cpuMs": 0
           },
           {
             "name": "present",
@@ -1341,7 +1767,7 @@
           }
         ],
         "prepCpuMs": 0,
-        "cpuMs": 0.09999999403953552
+        "cpuMs": 0
       }
     },
     {
@@ -1361,7 +1787,7 @@
         "y": 0
       },
       "drawing": {
-        "frame": 198,
+        "frame": 260,
         "width": 640,
         "height": 360,
         "viewport": {
@@ -1370,6 +1796,129 @@
           "width": 1280,
           "height": 720,
           "scale": 2
+        },
+        "drawCalls": 2,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.10000000149011612
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 0,
+        "cpuMs": 0.10000000149011612
+      }
+    },
+    {
+      "width": 683,
+      "height": 384,
+      "dpr": 2,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 262,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 43,
+          "y": 24,
+          "width": 1280,
+          "height": 720,
+          "scale": 2
+        },
+        "drawCalls": 2,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.10000000149011612
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 0.10000000149011612,
+        "cpuMs": 0.20000000298023224
+      }
+    },
+    {
+      "width": 1024,
+      "height": 360,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 264,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 192,
+          "y": 0,
+          "width": 640,
+          "height": 360,
+          "scale": 1
+        },
+        "drawCalls": 2,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.10000000149011612
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 0,
+        "cpuMs": 0.10000000149011612
+      }
+    },
+    {
+      "width": 420,
+      "height": 240,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 266,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 2,
+          "width": 420,
+          "height": 236,
+          "scale": 0.65625
         },
         "drawCalls": 2,
         "passes": [
@@ -1389,129 +1938,6 @@
       }
     },
     {
-      "width": 683,
-      "height": 384,
-      "dpr": 2,
-      "center": {
-        "x": 320,
-        "y": 180
-      },
-      "offset": {
-        "x": 128,
-        "y": 270
-      },
-      "corner": null,
-      "drawing": {
-        "frame": 200,
-        "width": 640,
-        "height": 360,
-        "viewport": {
-          "x": 43,
-          "y": 24,
-          "width": 1280,
-          "height": 720,
-          "scale": 2
-        },
-        "drawCalls": 2,
-        "passes": [
-          {
-            "name": "geometry",
-            "drawCalls": 1,
-            "cpuMs": 0
-          },
-          {
-            "name": "present",
-            "drawCalls": 1,
-            "cpuMs": 0
-          }
-        ],
-        "prepCpuMs": 0,
-        "cpuMs": 0
-      }
-    },
-    {
-      "width": 1024,
-      "height": 360,
-      "dpr": 1,
-      "center": {
-        "x": 320,
-        "y": 180
-      },
-      "offset": {
-        "x": 128,
-        "y": 270
-      },
-      "corner": null,
-      "drawing": {
-        "frame": 202,
-        "width": 640,
-        "height": 360,
-        "viewport": {
-          "x": 192,
-          "y": 0,
-          "width": 640,
-          "height": 360,
-          "scale": 1
-        },
-        "drawCalls": 2,
-        "passes": [
-          {
-            "name": "geometry",
-            "drawCalls": 1,
-            "cpuMs": 0
-          },
-          {
-            "name": "present",
-            "drawCalls": 1,
-            "cpuMs": 0
-          }
-        ],
-        "prepCpuMs": 0,
-        "cpuMs": 0
-      }
-    },
-    {
-      "width": 420,
-      "height": 240,
-      "dpr": 1,
-      "center": {
-        "x": 320,
-        "y": 180
-      },
-      "offset": {
-        "x": 128,
-        "y": 270
-      },
-      "corner": null,
-      "drawing": {
-        "frame": 204,
-        "width": 640,
-        "height": 360,
-        "viewport": {
-          "x": 0,
-          "y": 2,
-          "width": 420,
-          "height": 236,
-          "scale": 0.65625
-        },
-        "drawCalls": 2,
-        "passes": [
-          {
-            "name": "geometry",
-            "drawCalls": 1,
-            "cpuMs": 0.09999999403953552
-          },
-          {
-            "name": "present",
-            "drawCalls": 1,
-            "cpuMs": 0
-          }
-        ],
-        "prepCpuMs": 0,
-        "cpuMs": 0.09999999403953552
-      }
-    },
-    {
       "width": 1920,
       "height": 1080,
       "dpr": 1,
@@ -1528,7 +1954,7 @@
         "y": 0
       },
       "drawing": {
-        "frame": 206,
+        "frame": 268,
         "width": 640,
         "height": 360,
         "viewport": {
@@ -1561,14 +1987,14 @@
     "warmupFrames": 60,
     "frameIntervalMs": {
       "p50": 6.099999999999909,
-      "p95": 6.100000000000364,
-      "p99": 6.200000000000273
+      "p95": 6.199999999999818,
+      "p99": 6.200000000000728
     },
     "intervalsAtLeast25Ms": 0,
     "cpuMs": {
       "p50": 0.10000000149011612,
       "p95": 0.20000000298023224,
-      "p99": 0.29999999701976776
+      "p99": 0.20000000298023224
     },
     "simulationMs": {
       "p50": 0,
@@ -1576,9 +2002,9 @@
       "p99": 0.20000000298023224
     },
     "gpuMs": {
-      "p50": 0.033792,
-      "p95": 0.851968,
-      "p99": 1.829888
+      "p50": 0.086016,
+      "p95": 0.19455999999999998,
+      "p99": 0.550912
     },
     "gpuTimingAvailable": true,
     "gpuSampleCount": 600,
@@ -1595,9 +2021,9 @@
           "p99": 0.10000000149011612
         },
         "gpuMs": {
-          "p50": 0.008192,
-          "p95": 0.011264,
-          "p99": 0.011264
+          "p50": 0.018432,
+          "p95": 0.034816,
+          "p99": 0.053248
         }
       },
       {
@@ -1609,9 +2035,9 @@
           "p99": 0.10000000149011612
         },
         "gpuMs": {
-          "p50": 0.024576,
-          "p95": 0.8448,
-          "p99": 1.821696
+          "p50": 0.06656,
+          "p95": 0.178176,
+          "p99": 0.546816
         }
       }
     ]
@@ -1631,12 +2057,12 @@
         "/v2/src/engine/renderer.js",
         "/v2/src/game/practice.js",
         "/v2/src/engine/physics.js",
+        "/v2/src/config.js",
+        "/v2/src/game/greybox-art.js",
         "/v2/src/engine/camera.js",
         "/v2/src/game/armory.js",
         "/v2/src/game/player.js",
         "/v2/src/game/rooms.js",
-        "/v2/src/config.js",
-        "/v2/src/game/greybox-art.js",
         "/v2/src/game/levels/arenas.js",
         "/v2/src/game/progression.js",
         "/v2/src/game/weapons.js",

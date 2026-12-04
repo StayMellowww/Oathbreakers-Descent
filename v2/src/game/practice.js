@@ -2,7 +2,7 @@ import { Camera } from "../engine/camera.js";
 import { hitsBox, rect } from "../engine/physics.js";
 import { RELICS } from "./armory.js";
 import { Player } from "./player.js";
-import { buildRoom, portalAt } from "./rooms.js";
+import { buildRoom, portalAt, verticalExitAt } from "./rooms.js";
 
 function stepTarget(target, player) {
   if (!target) return;
@@ -58,6 +58,17 @@ export class Practice {
     this.lastLanding = null;
   }
 
+  // Carry the body, velocity and fall apex across a stacked-room edge.
+  cross(id, edge) {
+    const from = this.room;
+    this.room = buildRoom(id);
+    this.target = this.room.target;
+    const shift = edge === "bottom" ? -from.height : this.room.height;
+    this.player.b.y += shift;
+    this.fallApex += shift;
+    this.camera.reset(this.room, this.player);
+  }
+
   step(input) {
     const { player, room, target, camera } = this;
     const { grounded, vy } = player.b;
@@ -88,7 +99,9 @@ export class Practice {
       this.reset();
     } else {
       const portal = portalAt(room, player);
+      const edge = portal ? null : verticalExitAt(room, player);
       if (portal) this.enter(portal.destination, true);
+      else if (edge) this.cross(edge.destination, edge.edge);
       else camera.follow(room, player);
     }
     return stop;

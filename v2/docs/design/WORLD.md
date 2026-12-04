@@ -63,10 +63,11 @@ Milestone 3 introduces one type in Wrath. Milestone 4 adds two types per remaini
 
 ## Authoring and traversal rules
 
-- Author each room as a rectangular text grid for solids, shelves, anchors, hazards and markers. Put stable portal destinations and conditions in a sidecar record. Draw walls, floors and fixtures from a separate art layer and material rules. Keep gameplay hit shapes and authored contact points aligned with the visible pixels.
+- Author each room as a rectangular text grid for solids, shelves, anchors, hazards and markers. A room is at most 45 rows (one 360 px screen) tall and any width. The camera scrolls only horizontally.
+- Build vertical spaces (marked ↑ or ↓ in the routes above, such as Slag Stairs, Bell Shaft and Candle Tiers) as stacks of rooms joined at their top and bottom edges. Neighbours in a stack share world x. Leave matching openings in both edges, keep the rest of each edge sealed, and give every upward crossing a ledge or shelf that a base jump reaches on the far side. A drop that crosses an edge still counts its full height for landing shake. Put stable portal destinations and conditions in a sidecar record. Draw walls, floors and fixtures from a separate art layer and material rules. Keep gameplay hit shapes and authored contact points aligned with the visible pixels.
 - Use standard jumps, reachable sword-pogo anchors and environmental switches in both directions. Give every required drop a base-jump or switch route out. Keep rest stations, levers, altar prompts, evidence and exit lips readable with only the faint zero-Relic hero light. Wings and Veil open shortcuts, with optional lateral or vertical fast routes rejoining the public path.
 - Validate routes with the production controller. Cover entrance to altar, paid gate, trial access, hub return and every mandatory evidence route with all seven Relics offered and any still-legal pattern of Keeper victories. A closed gate, a spent fragile shelf and an arena floor fracture each need their own state check. Zero starting Soul and the Oathblade are the traversal baseline.
-- Derive step rise, gap and landing width from measured V2 feel and collision traces. Use margins for human input. The arrows and loops here describe connectivity. The final grid, anchors and collision distances are approved together with each room.
+- Derive step rise, gap and landing width from measured V2 feel and collision traces. Use margins for human input. The arrows and loops here describe connectivity. A vertical arrow can span several stacked rooms. The final grid, anchors and collision distances are approved together with each room.
 
 ## Directions for reference studies
 

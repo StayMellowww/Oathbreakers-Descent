@@ -1,4 +1,21 @@
 {
+  "rooms": [
+    {
+      "id": "chamber",
+      "rows": 45,
+      "cols": 80
+    },
+    {
+      "id": "shaft",
+      "rows": 45,
+      "cols": 80
+    },
+    {
+      "id": "shaft-floor",
+      "rows": 45,
+      "cols": 120
+    }
+  ],
   "route": {
     "replay": [
       {
@@ -9,12 +26,48 @@
       },
       {
         "fromTick": 275,
-        "ticks": 252,
+        "ticks": 20,
         "move": 1,
         "firstTick": {}
       },
       {
-        "fromTick": 527,
+        "fromTick": 295,
+        "ticks": 20,
+        "move": -1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 315,
+        "ticks": 123,
+        "move": 1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 438,
+        "ticks": 20,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 458,
+        "ticks": 16,
+        "move": 1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 474,
+        "ticks": 80,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 554,
+        "ticks": 113,
+        "move": 1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 667,
         "ticks": 21,
         "move": 1,
         "firstTick": {
@@ -22,13 +75,13 @@
         }
       },
       {
-        "fromTick": 548,
+        "fromTick": 688,
         "ticks": 38,
         "move": 0,
         "firstTick": {}
       },
       {
-        "fromTick": 586,
+        "fromTick": 726,
         "ticks": 10,
         "move": 1,
         "firstTick": {
@@ -36,13 +89,13 @@
         }
       },
       {
-        "fromTick": 596,
+        "fromTick": 736,
         "ticks": 38,
         "move": 0,
         "firstTick": {}
       },
       {
-        "fromTick": 634,
+        "fromTick": 774,
         "ticks": 9,
         "move": 0,
         "firstTick": {
@@ -50,37 +103,141 @@
         }
       },
       {
-        "fromTick": 643,
+        "fromTick": 783,
         "ticks": 19,
         "move": 1,
         "firstTick": {}
       },
       {
-        "fromTick": 662,
+        "fromTick": 802,
         "ticks": 38,
         "move": 0,
         "firstTick": {}
       },
       {
-        "fromTick": 700,
+        "fromTick": 840,
         "ticks": 112,
         "move": 1,
         "firstTick": {}
       },
       {
-        "fromTick": 812,
+        "fromTick": 952,
         "ticks": 257,
         "move": -1,
         "firstTick": {}
       },
       {
-        "fromTick": 1069,
+        "fromTick": 1209,
         "ticks": 30,
         "move": 0,
         "firstTick": {}
       },
       {
-        "fromTick": 1099,
+        "fromTick": 1239,
+        "ticks": 68,
+        "move": -1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1307,
+        "ticks": 16,
+        "move": -1,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 1323,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1361,
+        "ticks": 25,
+        "move": -1,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 1386,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1424,
+        "ticks": 20,
+        "move": 1,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 1444,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1482,
+        "ticks": 20,
+        "move": -1,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 1502,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1540,
+        "ticks": 20,
+        "move": 1,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 1560,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1598,
+        "ticks": 33,
+        "move": 1,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 1631,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1669,
+        "ticks": 10,
+        "move": 1,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 1679,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1717,
         "ticks": 1,
         "move": 0,
         "firstTick": {
@@ -88,75 +245,27 @@
         }
       },
       {
-        "fromTick": 1100,
-        "ticks": 38,
+        "fromTick": 1718,
+        "ticks": 40,
         "move": 0,
         "firstTick": {}
       },
       {
-        "fromTick": 1138,
-        "ticks": 19,
+        "fromTick": 1758,
+        "ticks": 20,
         "move": -1,
         "firstTick": {
           "jump": true
         }
       },
       {
-        "fromTick": 1157,
+        "fromTick": 1778,
         "ticks": 38,
         "move": 0,
         "firstTick": {}
       },
       {
-        "fromTick": 1195,
-        "ticks": 6,
-        "move": -1,
-        "firstTick": {
-          "jump": true
-        }
-      },
-      {
-        "fromTick": 1201,
-        "ticks": 38,
-        "move": 0,
-        "firstTick": {}
-      },
-      {
-        "fromTick": 1239,
-        "ticks": 21,
-        "move": -1,
-        "firstTick": {
-          "jump": true
-        }
-      },
-      {
-        "fromTick": 1260,
-        "ticks": 38,
-        "move": 0,
-        "firstTick": {}
-      },
-      {
-        "fromTick": 1298,
-        "ticks": 8,
-        "move": 0,
-        "firstTick": {
-          "jump": true
-        }
-      },
-      {
-        "fromTick": 1306,
-        "ticks": 22,
-        "move": -1,
-        "firstTick": {}
-      },
-      {
-        "fromTick": 1328,
-        "ticks": 38,
-        "move": 0,
-        "firstTick": {}
-      },
-      {
-        "fromTick": 1366,
+        "fromTick": 1816,
         "ticks": 110,
         "move": -1,
         "firstTick": {}
@@ -181,7 +290,7 @@
         }
       },
       {
-        "label": "Shaft portal arrival",
+        "label": "Shaft head portal arrival",
         "tick": 274,
         "room": "shaft",
         "x": 54,
@@ -194,151 +303,15 @@
         "health": 3,
         "camera": {
           "x": 0,
-          "y": 118.66666666666669
+          "y": 0
         }
       },
       {
-        "label": "Shaft catch floor",
-        "tick": 526,
+        "label": "Pit shelf",
+        "tick": 457,
         "room": "shaft",
-        "x": 558,
-        "feet": 520,
-        "vy": 0,
-        "grounded": true,
-        "action": null,
-        "relics": 0,
-        "soul": 0,
-        "health": 3,
-        "camera": {
-          "x": 230.00000000002348,
-          "y": 216
-        }
-      },
-      {
-        "label": "East lower shelf",
-        "tick": 585,
-        "room": "shaft",
-        "x": 600,
-        "feet": 472,
-        "vy": 0,
-        "grounded": true,
-        "action": null,
-        "relics": 0,
-        "soul": 0,
-        "health": 3,
-        "camera": {
-          "x": 280,
-          "y": 216
-        }
-      },
-      {
-        "label": "East upper shelf",
-        "tick": 633,
-        "room": "shaft",
-        "x": 620,
-        "feet": 432,
-        "vy": 0,
-        "grounded": true,
-        "action": null,
-        "relics": 0,
-        "soul": 0,
-        "health": 3,
-        "camera": {
-          "x": 300,
-          "y": 216
-        }
-      },
-      {
-        "label": "East deck",
-        "tick": 699,
-        "room": "shaft",
-        "x": 658,
-        "feet": 392,
-        "vy": 0,
-        "grounded": true,
-        "action": null,
-        "relics": 0,
-        "soul": 0,
-        "health": 3,
-        "camera": {
-          "x": 320,
-          "y": 198.66666666666669
-        }
-      },
-      {
-        "label": "East turnaround marker",
-        "tick": 811,
-        "room": "shaft",
-        "x": 882,
-        "feet": 392,
-        "vy": 0,
-        "grounded": true,
-        "action": null,
-        "relics": 0,
-        "soul": 0,
-        "health": 3,
-        "camera": {
-          "x": 320,
-          "y": 198.66666666666669
-        }
-      },
-      {
-        "label": "West staircase foot",
-        "tick": 1098,
-        "room": "shaft",
-        "x": 368.00000000000006,
-        "feet": 520,
-        "vy": 0,
-        "grounded": true,
-        "action": null,
-        "relics": 0,
-        "soul": 0,
-        "health": 3,
-        "camera": {
-          "x": 48.00000000000006,
-          "y": 216
-        }
-      },
-      {
-        "label": "West return y480",
-        "tick": 1137,
-        "room": "shaft",
-        "x": 368.00000000000006,
-        "feet": 480,
-        "vy": 0,
-        "grounded": true,
-        "action": null,
-        "relics": 0,
-        "soul": 0,
-        "health": 3,
-        "camera": {
-          "x": 48.00000000000006,
-          "y": 216
-        }
-      },
-      {
-        "label": "West return y432",
-        "tick": 1194,
-        "room": "shaft",
-        "x": 330.00000000000006,
-        "feet": 432,
-        "vy": 0,
-        "grounded": true,
-        "action": null,
-        "relics": 0,
-        "soul": 0,
-        "health": 3,
-        "camera": {
-          "x": 10.000000000000057,
-          "y": 216
-        }
-      },
-      {
-        "label": "West return y384",
-        "tick": 1238,
-        "room": "shaft",
-        "x": 318.00000000000006,
-        "feet": 384,
+        "x": 300.00000000000006,
+        "feet": 344,
         "vy": 0,
         "grounded": true,
         "action": null,
@@ -347,12 +320,250 @@
         "health": 3,
         "camera": {
           "x": 0,
-          "y": 190.5821428462363
+          "y": 0
         }
       },
       {
-        "label": "West return y344",
-        "tick": 1297,
+        "label": "Shaft floor catch",
+        "tick": 553,
+        "room": "shaft-floor",
+        "x": 332.00000000000006,
+        "feet": 328,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 12.000000000000057,
+          "y": 0
+        }
+      },
+      {
+        "label": "East lower shelf",
+        "tick": 725,
+        "room": "shaft-floor",
+        "x": 600,
+        "feet": 280,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 280,
+          "y": 0
+        }
+      },
+      {
+        "label": "East upper shelf",
+        "tick": 773,
+        "room": "shaft-floor",
+        "x": 620,
+        "feet": 240,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 300,
+          "y": 0
+        }
+      },
+      {
+        "label": "East deck",
+        "tick": 839,
+        "room": "shaft-floor",
+        "x": 658,
+        "feet": 200,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 320,
+          "y": 0
+        }
+      },
+      {
+        "label": "East turnaround marker",
+        "tick": 951,
+        "room": "shaft-floor",
+        "x": 882,
+        "feet": 200,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 320,
+          "y": 0
+        }
+      },
+      {
+        "label": "Floor return",
+        "tick": 1238,
+        "room": "shaft-floor",
+        "x": 368.00000000000006,
+        "feet": 328,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 48.00000000000006,
+          "y": 0
+        }
+      },
+      {
+        "label": "West stair foot",
+        "tick": 1306,
+        "room": "shaft-floor",
+        "x": 232.00000000000003,
+        "feet": 328,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": "West stair y288",
+        "tick": 1360,
+        "room": "shaft-floor",
+        "x": 200.00000000000003,
+        "feet": 288,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": "West stair y248",
+        "tick": 1423,
+        "room": "shaft-floor",
+        "x": 150.00000000000003,
+        "feet": 248,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": "West stair y200",
+        "tick": 1481,
+        "room": "shaft-floor",
+        "x": 190.00000000000003,
+        "feet": 200,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": "West stair y152",
+        "tick": 1539,
+        "room": "shaft-floor",
+        "x": 150.00000000000003,
+        "feet": 152,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": "West stair y112",
+        "tick": 1597,
+        "room": "shaft-floor",
+        "x": 190.00000000000003,
+        "feet": 112,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": "West stair y72",
+        "tick": 1668,
+        "room": "shaft-floor",
+        "x": 256.00000000000006,
+        "feet": 72,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": "West stair y32",
+        "tick": 1716,
+        "room": "shaft-floor",
+        "x": 276.00000000000006,
+        "feet": 32,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": "Climb into head pit shelf",
+        "tick": 1757,
         "room": "shaft",
         "x": 276.00000000000006,
         "feet": 344,
@@ -364,14 +575,14 @@
         "health": 3,
         "camera": {
           "x": 0,
-          "y": 150.66666666666669
+          "y": 0
         }
       },
       {
-        "label": "West return y312",
-        "tick": 1365,
+        "label": "Head ledge return",
+        "tick": 1815,
         "room": "shaft",
-        "x": 232.00000000000003,
+        "x": 236.00000000000003,
         "feet": 312,
         "vy": 0,
         "grounded": true,
@@ -381,14 +592,14 @@
         "health": 3,
         "camera": {
           "x": 0,
-          "y": 118.66666666666669
+          "y": 0
         }
       },
       {
         "label": "Chamber portal return",
-        "tick": 1475,
+        "tick": 1925,
         "room": "chamber",
-        "x": 586,
+        "x": 590,
         "feet": 312,
         "vy": 0,
         "grounded": true,
@@ -403,10 +614,76 @@
       }
     ],
     "deepestFall": {
-      "tick": 442,
-      "distance": 136,
-      "shake": 4
-    }
+      "tick": 508,
+      "distance": 344,
+      "shake": 7
+    },
+    "landings": [
+      {
+        "distance": 32,
+        "shake": 0
+      },
+      {
+        "distance": 344,
+        "shake": 7
+      },
+      {
+        "distance": 16,
+        "shake": 0
+      },
+      {
+        "distance": 24,
+        "shake": 0
+      },
+      {
+        "distance": 24,
+        "shake": 0
+      },
+      {
+        "distance": 80,
+        "shake": 0
+      },
+      {
+        "distance": 48,
+        "shake": 0
+      },
+      {
+        "distance": 24,
+        "shake": 0
+      },
+      {
+        "distance": 24.00000000000003,
+        "shake": 0
+      },
+      {
+        "distance": 16,
+        "shake": 0
+      },
+      {
+        "distance": 16,
+        "shake": 0
+      },
+      {
+        "distance": 24,
+        "shake": 0
+      },
+      {
+        "distance": 23.999999999999993,
+        "shake": 0
+      },
+      {
+        "distance": 24,
+        "shake": 0
+      },
+      {
+        "distance": 16,
+        "shake": 0
+      },
+      {
+        "distance": 32,
+        "shake": 0
+      }
+    ]
   },
   "pogo": {
     "replay": [
