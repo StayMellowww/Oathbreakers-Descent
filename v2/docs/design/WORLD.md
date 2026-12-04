@@ -6,6 +6,8 @@ The Church made the Vessel so a saint could take an oath on behalf of the dead. 
 
 The Reliquary Ring and resting font occupy the centre of an open cathedral crossing. Cassian's Forge and Maelis's confessional sit on the west walk. Stairs ascend to Vespera's perch and Roland's muster desk. A public stair leads down to the undercroft, where the Abyssal lift waits. The seven arches are split across the gallery, east walk and undercroft. Landings on the return stairs are wide enough to stop and turn. The way to the Ring from each arch remains open while the corresponding trial is undefeated.
 
+In Milestone 2b, build the Ring crossing as a single 640×360 screen with a fixed camera. Match the anchor's tiered platforms, indigo stone, pale distance, dark framing and warm lantern focal points. Present the playable crossing beside the [cathedral anchor](../../refs/locked/README.md) for approval before building the other Narthex rooms.
+
 ```text
                            Choir gallery
                     Vespera · Roland · Pride · Envy
@@ -40,6 +42,24 @@ Read each row from its Narthex arch to its Keeper. Every listed route link suppo
 | 6 · Ruby Sanctum | Votive Aisle → Candle Tiers ↓ → Pyre Altar → Heart-Forge | C5 in the Votive Niche off Candle Tiers. Linen cartway to 2. | Ignis. Layered crimson cloth, white wax, soot and amber wicks. |
 
 Keep stable passage IDs `0-4` (assay flue), `1-3` (rope walk), `2-6` (linen cartway), and `5-5` (silvered corridor). Author persistent latches and distinct portal landings at both ends. The demo includes the Narthex and Wrath only, with the paired full-game passage sealed.
+
+## Regular enemies
+
+Milestone 3 introduces one type in Wrath. Milestone 4 adds two types per remaining wing. These are proposed enemy briefs and placements for the corresponding region review.
+
+| Wing | Proposed enemies and placement |
+| --- | --- |
+| Iron Cinder-Quarry | **Slag Warden**, a riveted ground patrol with a slow, readable sweep. Place the first on the broad Furnace Walk after the entry landing. |
+| Gilded Spire | **Choir Sentinel**, a gold-armoured guard on the broad Choir Landing. **Bell Moth**, a pale flier in a side bay of the Bell Shaft clear of the main climb. |
+| Osseous Maw | **Rib Crawler**, a low bone patrol on Rib Walk. **Cistern Leech**, an ambusher in a lower side channel of Cistern Steps. |
+| Clockwork Cloister | **Clockwork Custodian**, a slow chain-driven ground patrol in Sundial Court. **Bell Moth**, reused near an upper alcove off the Counterweight Stair. |
+| Vault of Gilded Sorrow | **Brass Bailiff**, a shielded patrol along Counting Hall. **Coin Scarab**, a skittering ground enemy on a wide side landing in Hoard Descent. |
+| Mirror-Spire Gardens | **Glass Sentry**, a narrow duelist on Pale Terrace. **Mirror Moth**, a pale flier whose approach is marked by a shimmer in an alcove off Mirror Court. |
+| Ruby Sanctum | **Wax Penitent**, a shambling ground enemy halfway down Votive Aisle. **Censer Moth**, a warm-lit flier over a side platform in Candle Tiers. |
+
+- Create still references for silhouettes, scale and attack tells before implementing each new type. Capture comparisons in the assigned room under its actual lighting. Reuse a locked study and record any regional visual changes for returning types.
+- Place enemies in room data with stable spawn IDs, patrol limits and arrival clearance. Keep portal landings, rest stations, altars, lever approaches and mandatory jump landings clear of immediate attacks. Every required route stays traversable with zero Relics, zero starting Soul and the Oathblade. Enemy spawns cannot serve as required pogo anchors or progression gates.
+- Keep defeated regular enemies cleared when crossing rooms or revisiting the wing during the current life. A checkpoint reset from resting, dying or loading a save resets their spawn state. Recreate them at their authored spawn with normal alert behavior and a safe arrival path. Store Keeper defeats and progression separately from the regular-enemy reset.
 
 ## Authoring and traversal rules
 
