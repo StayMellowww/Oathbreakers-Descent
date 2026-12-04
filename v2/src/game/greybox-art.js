@@ -2,15 +2,16 @@ import { VESSEL_PALETTE, drawVessel, vesselFittings, vesselPose } from "./vessel
 
 // The grey box uses the collision data for every solid outline.
 const palette = {
-  sky: [0.08, 0.10, 0.15],
-  haze: [0.115, 0.14, 0.20],
-  distant: [0.14, 0.17, 0.23],
-  middle: [0.10, 0.125, 0.18],
-  recess: [0.10, 0.12, 0.16],
-  masonry: [0.17, 0.19, 0.24],
-  edge: [0.48, 0.52, 0.58],
-  ledge: [0.34, 0.38, 0.47],
-  dark: [0.045, 0.06, 0.09],
+  // Misty backdrop, darker foreground: the ink-dark Vessel reads by value against the haze.
+  sky: [0.30, 0.32, 0.38],
+  haze: [0.37, 0.39, 0.44],
+  distant: [0.27, 0.29, 0.35],
+  middle: [0.21, 0.23, 0.29],
+  recess: [0.19, 0.21, 0.26],
+  masonry: [0.14, 0.15, 0.19],
+  edge: [0.40, 0.42, 0.47],
+  ledge: [0.26, 0.28, 0.34],
+  dark: [0.06, 0.07, 0.09],
   metal: [0.34, 0.39, 0.45],
   cloak: [0.19, 0.32, 0.42],
   ice: [0.57, 0.91, 0.97],
@@ -160,7 +161,7 @@ function paintVessel(rect, player, tick) {
     const radius = 17 - (1 - k) * 2;
     const size = k > 0.7 ? 3 : k > 0.35 ? 2 : 1;
     rect(handX + Math.cos(arc) * facing * radius - size / 2, handY + Math.sin(arc) * radius - size / 2,
-      size, size, k > 0.55 ? VESSEL_PALETTE.r : VESSEL_PALETTE.x);
+      size, size, k > 0.55 ? VESSEL_PALETTE.S : VESSEL_PALETTE.x);
   }
 }
 

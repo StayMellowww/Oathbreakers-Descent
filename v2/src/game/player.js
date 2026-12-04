@@ -60,6 +60,7 @@ export class Player {
     this.ghosts = [];
     this.travel = 0;
     this.stride = 0;
+    this.stillSince = 0; // cosmetic: drives the Vessel's idle look-around
     this.pushX = 0;
     this.pushY = 0;
   }
@@ -183,6 +184,7 @@ export class Player {
     if(this.b.grounded&&!wasGrounded)this.landedAt=this.tick;
     this.travel=this.b.x-previousX;
     if (this.b.grounded && !dash) this.stride += Math.abs(this.travel) * STRIDE_PER_PIXEL;
+    if (!this.b.grounded || this.action || Math.abs(this.travel) > 0.05) this.stillSince = this.tick;
     this.ghosts=this.ghosts.filter(g=>this.tick-g.born<8);
     if(dash&&a.shadow&&a.age%2===1){
       const worn=RELICS.filter(r=>this.has(r.id)).map(r=>r.id);

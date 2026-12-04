@@ -24,6 +24,9 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
   - [x] Locked the owner sheets, the pose sheet, the stripped sheet and the Ring crossing in `refs/locked/` with lock notes.
   - [x] Five Kling clips ($1.05): an independent critic marked all of them use-parts, none needing regeneration. 29 keyframes extracted.
   - [x] Vessel rig in code (`src/game/vessel-rig.js`): 14 poses, fitting layers, thorned halo, rim light and slash crescent. Three critic rounds; the last cleared it for owner review. Verifier and capture stages added.
+  - [x] Emberwick-style rework after owner feedback: an ink silhouette with no outline, a procedural cape, hood tip and skirt, a 6-pose run, a wind-up pose, quieter accents and a misty greybox backdrop. The critic cleared round 5 for owner review.
+  - [x] Round 6 from owner direction: no skin or hand, a hood void with glowing eyes, blinks, and an idle look-around (side, front and back hood views). The critic cleared it.
+  - [x] Owner approved the round 6 rig (2026-12-03).
   - [ ] Build and light the Reliquary Ring crossing, then pause for owner review.
   - [ ] Rest of the Narthex, NPC dialogue, inventory shell, ambience and UI cues, and the Malakor V1 baseline (after that review).
 - [ ] 3 · One boss
@@ -34,6 +37,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
 
 - Iris Xe hardware-floor performance run, physical controller play and audible output check are still pending from Milestone 1.
 - The vertical transition has no visual fade yet; it cuts on the tick the body leaves the edge.
+- Greybox foreground pillars are nearly as dark as the hero. The lit art pass needs value separation or rim light on them.
 
 ## Verify
 

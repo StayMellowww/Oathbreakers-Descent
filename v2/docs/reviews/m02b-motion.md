@@ -98,7 +98,48 @@ Builder fixes found by the new verifier checks:
   - a 40-tick run shows all four run poses
 - New Chrome capture stages: `rig-full`, `rig-stripped`, `rig-run`, `rig-slash` and `rig-fall` ([captures](m02b/rig/captures/)). There were zero console, WebGL or network errors. Frame interval was p50 6.1 ms and p95 6.2 ms on an RTX 4070 Ti.
 
+### Owner feedback: Emberwick-style rework (rounds 4–5)
+
+The owner judged round 3 low quality next to Emberwick's hero. They then refined it: that hero isn't detailed either, but the animation and outline keep the lack of detail from sticking out. The 640×360 resolution was never the problem; Emberwick's hero is smaller in screen terms than ours.
+
+What changed in [`vessel-rig.js`](../../src/game/vessel-rig.js):
+- **Silhouette first.** The body is a near-black ink shape in three close values with no drawn outline. Only the eyes, halo, blade and fittings carry light, plus a thin cool top light on the hood crown.
+- **Motion.** The cape is a procedural ribbon from the shoulders, with a hood tip and a skirt edge. Velocity bends them (trail backward, lift in the air) and a wave phase moves them every tick: slowly when standing, faster with the stride. The cape never streams straight up. The run has 6 poses with stride 4, lean 2 and an arm swing. A wind-up pose cocks the blade over the shoulder.
+- **Accents.** The halo is smaller (radius 6.5, five thorns). Stripped, it becomes an ash-dark broken ring. The wings are folded and dark with a bone top edge. The buckler is a small disc, and the hilt is cool steel, so the lantern is the only warm light.
+- **Backdrop.** The greybox palette moved to mid-value mist with a darker foreground, so the hero reads by value. This is a greybox stand-in until the lit art pass.
+- **Captures.** The review captures now go to `m02b/rig/captures-r6/`, which leaves the Milestone 1 evidence untouched.
+
+| Round | Critic finding | Change |
+| --- | --- | --- |
+| [4](m02b/rig/rig-sheet-r4.png) | **One more round.** The direction works and it reads at 1×, with low Hollow Knight risk. Noise remained: the chest armour and buckler speckle, a wind-up that showed only a stray tip, a jagged cross where the hood tip and cape met in fall, the wings as a grey smudge, a weak run, and extra warm pixels. | All six fixed, as listed above. |
+| [5](m02b/rig/rig-sheet-r5.png) ([captures](m02b/rig/captures-r6/)) | **Ready for owner review.** All six fixes are confirmed, with nothing else new. One side effect: the wind-up blade crossed the face. | The wind-up blade now skips pixels over the hood and halo, so it sits behind the head. |
+
+### Owner direction: no skin, glowing eyes, look-around (round 6)
+
+The owner asked for the full Emberwick approach. There should be no skin tone, since a hand that is one pixel has no reason to exist. There should be only darkness under the hood with glowing eyes, plus a passive animation of the Vessel turning its head to look around. The aim is a simple character that fits the mood and still animates smoothly.
+
+- **Ink only.** The sword arm and hand are now the same ink as the body. The chest strap is gone, and the guard is dark steel, so the blade comes straight out of the silhouette.
+- **Hood void.** Both eyes glow, with one faint spill pixel each in the void. A blink fills the whole void flat.
+- **Look-around** (`idleLook`, driven by a new cosmetic `player.stillSince`). There are three hood views: side, front toward the camera, and back (the side view mirrored). After about 3 s standing still, each cycle runs:
+  - the eyes slide toward the back, then the front view for 6 ticks
+  - the back view for about 1 s
+  - the eyes slide forward, then the front view again
+  - the side view
+  - a look at the camera for about 0.8 s
+  - the side view again
+  - The cycle repeats every 8 s. A blink comes every 3.2 s, never mid-turn. Every change of view passes through the front view, and the verifier checks this.
+- **Wings.** They are a dark fold with a single bone pixel, so they no longer read as a hand, and they drop 1 px in the back view to clear the brim.
+
+| Round | Critic finding | Change |
+| --- | --- | --- |
+| [6](m02b/rig/rig-sheet-r6.png) ([captures](m02b/rig/captures-r6/)) | **Ready for owner review.** The skin is gone, the void and eyes read at 1×, the 6-tick turn reads, and the back view reads as looking over the shoulder. Hollow Knight risk is low: it is the inverse of a white mask with black eyes. Optional fixes: the wing's bone edge read as a hand, add an eye slide before turns, the blink ring, and the brim and wing clash in the back view. | All four optional fixes applied. |
+
+Row 6 of the sheet shows the look-around: side, eye slide, front, back, eye slide, front, then the two blinks.
+
+Non-blocking: the greybox foreground pillars are nearly as dark as the hero. The lit art pass needs rim light on them or value separation.
+
 ## Next in 2b
 
+0. ~~Owner review of the round 6 rig.~~ Approved 2026-12-03.
 1. Build and light the single-screen Reliquary Ring crossing against `ring-crossing.png` and the anchor. The Lantern glow becomes a real light source there.
 2. Pause for owner review: playable crossing at 640×360, full- and zero-Relic captures, rig frames, debug views and pass timings.

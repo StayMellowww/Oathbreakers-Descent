@@ -352,9 +352,19 @@ function vesselRig() {
     seen.push(a.id);
   }
   const runs = new Set(seen.filter(id => id.startsWith("run")));
-  assert.equal(runs.size, 4, `Run should cycle four poses in 40 ticks, saw ${[...runs]}`);
+  assert.equal(runs.size, 6, `Run should cycle six poses in 40 ticks, saw ${[...runs]}`);
   assert.deepEqual(vesselFittings(game.player), { wings: true, aegis: true, lantern: true });
-  return { poses: Object.keys(POSES).length, runPoses: runs.size };
+  // Idle look-around: standing still cycles side, front, back and back to side, passing through front.
+  const looks = [];
+  for (let i = 0; i < 520; i++) {
+    game.step({ move: 0 });
+    const p = vesselPose(game.player, game.tick);
+    const view = p.look.replace(/Back$|Fwd$/, ""); // eye-slide lead-ins count as their base view
+    if (view !== looks.at(-1)) looks.push(view);
+  }
+  assert.deepEqual(looks.slice(0, 6), ["side", "front", "back", "front", "side", "front"], `Look-around order: ${looks}`);
+  for (let i = 1; i < looks.length; i++) assert(looks[i] === "front" || looks[i - 1] === "front", "Turns must pass through the front view");
+  return { poses: Object.keys(POSES).length, runPoses: runs.size, looks: looks.length };
 }
 
 const result = {

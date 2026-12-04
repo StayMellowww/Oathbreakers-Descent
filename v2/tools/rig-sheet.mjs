@@ -7,16 +7,23 @@ import { POSES, drawVessel } from "../src/game/vessel-rig.js";
 
 const { values } = parseArgs({ options: { out: { type: "string", default: "v2/docs/reviews/m02b/rig/rig-sheet.png" }, scale: { type: "string", default: "6" } } });
 const scale = +values.scale;
-const BG = [0.09, 0.09, 0.16];
+// Misty mid-value backdrop with a dark floor strip, matching the greybox palette.
+const BG = [0.30, 0.32, 0.38], FLOOR = [0.14, 0.15, 0.19];
 const FULL = { wings: true, aegis: true, lantern: true };
 const NONE = { wings: false, aegis: false, lantern: false };
 
-const cell = 40, rows = [];
+const cell = 44, rows = [];
 const ids = Object.keys(POSES);
 rows.push(ids.map(id => ({ id, angle: POSES[id].arm, fit: FULL })));
 rows.push(ids.map(id => ({ id, angle: POSES[id].arm, fit: NONE })));
-const swing = [-2.3, ...[-65, -35, -5, 25, 55].map(d => d * Math.PI / 180)];
-rows.push(swing.map((angle, i) => ({ id: i ? "strike" : "breathe", angle, fit: FULL })));
+const swing = [POSES.windup.arm, ...[-65, -35, -5, 25, 55].map(d => d * Math.PI / 180)];
+rows.push(swing.map((angle, i) => ({ id: i ? "strike" : "windup", angle, fit: FULL })));
+// Motion rows: the run with streaming cape, the idle cape breathing, and the fall with the cape lifted.
+rows.push([0, 1, 2, 3, 4, 5].map(k => ({ id: `run${k}`, angle: POSES[`run${k}`].arm, fit: FULL, trail: 1, phase: k })));
+rows.push([0, 1, 2, 3, 4, 5, 6, 7].map(k => ({ id: "idle", angle: 0.15, fit: FULL, phase: k })));
+// Idle look-around with eye-slide lead-ins, then blinks.
+rows.push([["side"], ["sideBack"], ["front"], ["back"], ["backFwd"], ["front"], ["side", true], ["front", true]].map(([look, blink]) => ({ id: "idle", angle: 0.15, fit: FULL, look, blink })));
+rows.push([-1, -0.5, 0, 0.5, 1].map((lift, k) => ({ id: lift < 0 ? "rise" : lift < 0.5 ? "apex" : "fall", angle: 0, fit: FULL, lift, phase: k * 2 })));
 
 const width = cell * Math.max(...rows.map(r => r.length)), height = cell * rows.length;
 const px = new Uint8Array(width * height * 3);
@@ -28,7 +35,8 @@ const fill = (x, y, w, h, c) => {
 };
 fill(0, 0, width, height, BG);
 rows.forEach((row, r) => row.forEach((p, c) => {
-  drawVessel(fill, c * cell + 18, r * cell + 36, 1, p, p.fit);
+  fill(c * cell, r * cell + 40, cell, 4, FLOOR);
+  drawVessel(fill, c * cell + 20, r * cell + 40, 1, p, p.fit);
 }));
 
 const W = width * scale, H = height * scale;

@@ -43,3 +43,12 @@
   - Round 2 → 3: lifted the halo clear of the hood with seven radial thorns, toned it to lavender, and added a wider cape, a clearer cowl and a front buckler.
 - Fixes caught by the new verifier checks: the sprite sat 1 px into the floor, resting blades cut through the floor, and the halo arc filter dropped pixels.
 - Added `tools/rig-sheet.mjs` (a pose sheet without a browser), rig checks in the verifier, and five rig capture stages. [Review](../docs/reviews/m02b-motion.md#vessel-rig-code)
+
+## 2026-12-03 · 2b Vessel rework (Emberwick feedback)
+
+- Reworked the Vessel as an ink silhouette with no drawn outline. Light stays on the eyes, halo, blade, fittings and a thin top light on the hood.
+- Added a procedural cape ribbon, hood tip and skirt driven by velocity and a wave phase, a 6-pose run and a wind-up pose.
+- Made the halo smaller and an ash-dark broken ring when stripped. Folded the wings and made the lantern the only warm light.
+- Lifted the greybox backdrop to mid-value mist.
+- The critic took two rounds and cleared round 5 for owner review.
+- Round 6, from owner direction: removed skin and the hand, so the arm is ink. The hood is a void with glowing eyes and blinks. Added an idle look-around through side, front and back hood views, driven by a cosmetic `player.stillSince`. The verifier checks the look order. [Review](../docs/reviews/m02b-motion.md#owner-feedback-emberwick-style-rework-rounds-45)
