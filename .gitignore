@@ -3,7 +3,4 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
-docs/
-tools/
-AGENTS.md
 .kilo/
