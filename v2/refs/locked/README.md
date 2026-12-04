@@ -5,3 +5,7 @@
 | Gothic Cathedral of Mist and Light | [Owner-supplied original](../../../main-ref/Gothic%20Cathedral%20of%20Mist%20and%20Light.png) | Primary anchor for depth, framing, lighting and material palette. |
 
 Original dimensions are 1672×941. SHA-256 is `187b3e3aa65a5461663e4454dfadb109add6058b44599d679afd456abb5c8a27`. This record points to the local original in `main-ref/`. Keep the file there when working on this branch. Milestone 0 selected no generated studies.
+
+## Pending 2a candidates (not locked)
+
+Proposed in the [2a review](../../docs/reviews/m02a-references.md), awaiting owner approval: `docs/reviews/m02a/round-2/vessel-turn-a.png` (Vessel turnaround, Nano Banana Edit) and `docs/reviews/m02a/round-2/ring-b.png` (Reliquary Ring crossing, FLUX.2 Flash Edit). They will be copied here with their records once approved.

@@ -1,0 +1,149 @@
+{
+  "batch": "2a round 2 (critic corrections)",
+  "date": "2026-12-03",
+  "estimatedTotalUsd": "0.27 (6 x $0.0398 Nano Banana + ~2 x $0.013 Flash Edit)",
+  "promptsNote": "Prompts are in ../../m02a-references.md and in the fal recipes under each request_id.",
+  "groups": [
+    {
+      "files": [
+        "vessel-turn-a.png",
+        "vessel-turn-b.png"
+      ],
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f24-b5fc-74d0-a3b4-f52507496823",
+      "inputs": [
+        "../shortlist/vessel-turn-a.png"
+      ],
+      "settings": {
+        "aspect_ratio": "16:9",
+        "num_images": 2,
+        "seed": 2026120321
+      },
+      "outputs": [
+        {
+          "file": "vessel-turn-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "5303a5e4ccbdd0ee04ee1d0fae4085ec6bb9346f470d37e1fcba9376b232df6d"
+        },
+        {
+          "file": "vessel-turn-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "34f7a24f67b95517f1c77f1b3fb64f096d0aa7bac8d7ea75e34edeefafb487a0"
+        }
+      ]
+    },
+    {
+      "files": [
+        "vessel-stripped-a.png",
+        "vessel-stripped-b.png"
+      ],
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f24-b62d-79c1-ae56-cd6b059d371a",
+      "inputs": [
+        "../shortlist/vessel-turn-a.png"
+      ],
+      "settings": {
+        "aspect_ratio": "16:9",
+        "num_images": 2,
+        "seed": 2026120322
+      },
+      "outputs": [
+        {
+          "file": "vessel-stripped-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "f5ba21c11da7565356339edd6309a75e689f439a8abbc49530291866c34875b0"
+        },
+        {
+          "file": "vessel-stripped-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "acb51ffb2061f69ef2546bdd9c483e7835bd7656345be1977b8519dfaa5293d9"
+        }
+      ]
+    },
+    {
+      "files": [
+        "vessel-poses-a.png",
+        "vessel-poses-b.png"
+      ],
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f24-b653-7fe2-88a6-6363b87ab5f6",
+      "inputs": [
+        "../shortlist/vessel-poses-b.png",
+        "../shortlist/vessel-turn-a.png"
+      ],
+      "settings": {
+        "aspect_ratio": "16:9",
+        "num_images": 2,
+        "seed": 2026120323
+      },
+      "outputs": [
+        {
+          "file": "vessel-poses-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "545fdc3ce49c76ff905391cd2a83dd50658a943b4d4dc59b08f022adf11f04d1"
+        },
+        {
+          "file": "vessel-poses-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "a0c42fb44a6e9b8736aa781ebfa8cd0094c44118e03b5a62895f91951a6610c9"
+        }
+      ]
+    },
+    {
+      "files": [
+        "ring-a.png",
+        "ring-b.png"
+      ],
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a23f24-b6f7-7b61-9a29-96840825d7b6",
+      "inputs": [
+        "../shortlist/ring-c.png"
+      ],
+      "settings": {
+        "image_size": {
+          "width": 1344,
+          "height": 768
+        },
+        "num_images": 2,
+        "seed": 2026120324,
+        "guidance_scale": 3.5
+      },
+      "outputs": [
+        {
+          "file": "ring-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "4446a7bad47a7c0afad88eba45bcf53d4f61b49cf0480c60b225e51cd0970db1"
+        },
+        {
+          "file": "ring-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "20c4bfe48da5e1ccc08d6ceadf05a735d8fc17d06539a2cae1142e9aacbed504"
+        }
+      ]
+    }
+  ]
+}

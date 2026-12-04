@@ -1,0 +1,101 @@
+[
+  {
+    "file": "anchor: Gothic Cathedral of Mist and Light.png",
+    "width": 1672,
+    "height": 941,
+    "meanRgb": [
+      48,
+      50,
+      71
+    ],
+    "meanLuma": 51.4,
+    "contrast": 48.7,
+    "darkShare": 0.45,
+    "warmShare": 0.0159,
+    "cyanShare": 0,
+    "colours15bit": 2740,
+    "framing": 0.4,
+    "hazeLift": 1.83,
+    "hue": [
+      0.04,
+      0.002,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.805,
+      0.087,
+      0.019,
+      0.02,
+      0.027
+    ],
+    "hueMatch": 1
+  },
+  {
+    "file": "ring-a.png",
+    "width": 1344,
+    "height": 768,
+    "meanRgb": [
+      44,
+      43,
+      75
+    ],
+    "meanLuma": 45.8,
+    "contrast": 34.7,
+    "darkShare": 0.45,
+    "warmShare": 0.0048,
+    "cyanShare": 0.0069,
+    "colours15bit": 2901,
+    "framing": 0.28,
+    "hazeLift": 1.76,
+    "hue": [
+      0.007,
+      0.002,
+      0,
+      0,
+      0,
+      0.008,
+      0.036,
+      0.539,
+      0.356,
+      0.015,
+      0.022,
+      0.015
+    ],
+    "hueMatch": 0.887
+  },
+  {
+    "file": "ring-b.png",
+    "width": 1344,
+    "height": 768,
+    "meanRgb": [
+      45,
+      43,
+      75
+    ],
+    "meanLuma": 46.1,
+    "contrast": 38.4,
+    "darkShare": 0.496,
+    "warmShare": 0.0053,
+    "cyanShare": 0.0015,
+    "colours15bit": 2684,
+    "framing": 0.26,
+    "hazeLift": 1.96,
+    "hue": [
+      0.007,
+      0.001,
+      0,
+      0,
+      0,
+      0.001,
+      0.008,
+      0.564,
+      0.359,
+      0.016,
+      0.025,
+      0.019
+    ],
+    "hueMatch": 0.896
+  }
+]

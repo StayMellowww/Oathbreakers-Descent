@@ -1,0 +1,167 @@
+[
+  {
+    "file": "anchor: Gothic Cathedral of Mist and Light.png",
+    "width": 1672,
+    "height": 941,
+    "meanRgb": [
+      48,
+      50,
+      71
+    ],
+    "meanLuma": 51.4,
+    "contrast": 48.7,
+    "darkShare": 0.45,
+    "warmShare": 0.0159,
+    "cyanShare": 0,
+    "colours15bit": 2740,
+    "framing": 0.4,
+    "hazeLift": 1.83,
+    "hue": [
+      0.04,
+      0.002,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0.805,
+      0.087,
+      0.019,
+      0.02,
+      0.027
+    ],
+    "hueMatch": 1
+  },
+  {
+    "file": "ring-flux2-flash-edit.png",
+    "width": 1344,
+    "height": 768,
+    "meanRgb": [
+      85,
+      92,
+      107
+    ],
+    "meanLuma": 91.2,
+    "contrast": 67.1,
+    "darkShare": 0.227,
+    "warmShare": 0.018,
+    "cyanShare": 0.0006,
+    "colours15bit": 3362,
+    "framing": 0.28,
+    "hazeLift": 1.78,
+    "hue": [
+      0.026,
+      0.005,
+      0,
+      0.003,
+      0.003,
+      0.005,
+      0.311,
+      0.544,
+      0.032,
+      0.005,
+      0.013,
+      0.052
+    ],
+    "hueMatch": 0.867
+  },
+  {
+    "file": "ring-nano-banana-edit.png",
+    "width": 1344,
+    "height": 768,
+    "meanRgb": [
+      48,
+      62,
+      75
+    ],
+    "meanLuma": 59.8,
+    "contrast": 61.7,
+    "darkShare": 0.482,
+    "warmShare": 0.0047,
+    "cyanShare": 0.1285,
+    "colours15bit": 2333,
+    "framing": 0.15,
+    "hazeLift": 2.22,
+    "hue": [
+      0.014,
+      0.001,
+      0,
+      0,
+      0,
+      0.035,
+      0.502,
+      0.41,
+      0.023,
+      0.004,
+      0.004,
+      0.007
+    ],
+    "hueMatch": 0.631
+  },
+  {
+    "file": "vessel-flux2-flash-edit.png",
+    "width": 1344,
+    "height": 768,
+    "meanRgb": [
+      53,
+      50,
+      59
+    ],
+    "meanLuma": 51.2,
+    "contrast": 56,
+    "darkShare": 0.716,
+    "warmShare": 0.0246,
+    "cyanShare": 0.0024,
+    "colours15bit": 3578,
+    "framing": 0.99,
+    "hazeLift": 0.97,
+    "hue": [
+      0.077,
+      0.236,
+      0.004,
+      0,
+      0,
+      0.007,
+      0.008,
+      0.071,
+      0.583,
+      0.002,
+      0.002,
+      0.009
+    ],
+    "hueMatch": 0.216
+  },
+  {
+    "file": "vessel-nano-banana-edit.png",
+    "width": 1344,
+    "height": 768,
+    "meanRgb": [
+      47,
+      48,
+      64
+    ],
+    "meanLuma": 49.1,
+    "contrast": 31.7,
+    "darkShare": 0.002,
+    "warmShare": 0.0062,
+    "cyanShare": 0.0032,
+    "colours15bit": 2690,
+    "framing": 0.96,
+    "hazeLift": 0.88,
+    "hue": [
+      0.018,
+      0.045,
+      0,
+      0,
+      0,
+      0.022,
+      0.004,
+      0.866,
+      0.041,
+      0.001,
+      0.001,
+      0.001
+    ],
+    "hueMatch": 0.995
+  }
+]

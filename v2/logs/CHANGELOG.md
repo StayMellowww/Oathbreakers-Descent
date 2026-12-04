@@ -21,3 +21,9 @@
 - Camera: removed vertical follow. Rooms are capped at 45 rows; the 73-row Descent Shaft became the stacked Shaft Head and Shaft Floor with edge transitions that carry velocity and the fall apex.
 - Tuning: landing shake start raised from 40 px to 96 px, ramp from 1 px per 24 px to 1 px per 32 px, cap unchanged at 7 px. Reason: ordinary shelf drops and jump landings were rattling the camera. The largest drop (344 px) still reaches the cap.
 - Verifier, captures, PLAN and WORLD updated to match. [Review](../docs/reviews/m01-feel.md#pre-2a-corrections--2026-12-03)
+
+## 2026-12-03 · Milestone 2a reference stills
+
+- Ran the matched pilot (FLUX.2 Flash Edit vs Nano Banana Edit, two prompts, the same anchor input). An independent critic confirmed Nano Banana for the Vessel and Flash Edit for environments.
+- Generated a 12-image shortlist and an 8-image correction round from the picked stills. Proposed locks: the round-2 Vessel turnaround and the round-2 Ring crossing. The stripped sheet and poses have documented defects. 24 images in total, ≈ $0.74.
+- Added `tools/image-metrics.mjs` for palette, darkness and framing comparisons against the anchor. [Review](../docs/reviews/m02a-references.md)

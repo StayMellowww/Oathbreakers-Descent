@@ -1,0 +1,180 @@
+{
+  "batch": "2a shortlist round 1",
+  "date": "2026-12-03",
+  "input": {
+    "file": "main-ref/Gothic Cathedral of Mist and Light.png",
+    "sha256": "187b3e3aa65a5461663e4454dfadb109add6058b44599d679afd456abb5c8a27"
+  },
+  "estimatedTotalUsd": "0.37 (8 x $0.0398 Nano Banana + ~4 x $0.013 Flash Edit)",
+  "promptsNote": "Full prompts are kept in the submission recipes on fal under each request_id and summarised in ../../m02a-references.md.",
+  "groups": [
+    {
+      "files": [
+        "vessel-turn-a.png",
+        "vessel-turn-b.png",
+        "vessel-turn-c.png"
+      ],
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f21-143a-7243-aa65-ad54204e88d8",
+      "submission_key": "oath-2a-short-vessel-turn-r1",
+      "settings": {
+        "aspect_ratio": "16:9",
+        "num_images": 3,
+        "seed": 2026120311
+      },
+      "outputs": [
+        {
+          "file": "vessel-turn-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "bb355b9c7c65772630ea5453e8efd820aa2f57c1f33fea9f3ea9f685f7577807"
+        },
+        {
+          "file": "vessel-turn-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "72dcb595fa073698b46d9e09850826fbefee4b0df93142dc591adbc7697f57ed"
+        },
+        {
+          "file": "vessel-turn-c.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "e3225e99802db14cb4b1726e915fad77c7872b8dfc1070ad80c167ad2d7da8b4"
+        }
+      ]
+    },
+    {
+      "files": [
+        "vessel-stripped-a.png",
+        "vessel-stripped-b.png"
+      ],
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f21-14d0-7133-83c9-62968baed706",
+      "submission_key": "oath-2a-short-vessel-stripped-r1",
+      "settings": {
+        "aspect_ratio": "16:9",
+        "num_images": 2,
+        "seed": 2026120312
+      },
+      "outputs": [
+        {
+          "file": "vessel-stripped-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "aa333a56c8f31762765df56ce89c26332d7a7a2b340eaac26ae0ee9bddda64f7"
+        },
+        {
+          "file": "vessel-stripped-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "8c2b605b62ed24e926c381659dc55fc8ffdf5e586c2bf99b3d9ca4cea6e34255"
+        }
+      ]
+    },
+    {
+      "files": [
+        "vessel-poses-a.png",
+        "vessel-poses-b.png",
+        "vessel-poses-c.png"
+      ],
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f21-147c-78f2-a0c9-a17de194fa69",
+      "submission_key": "oath-2a-short-vessel-poses-r1",
+      "settings": {
+        "aspect_ratio": "16:9",
+        "num_images": 3,
+        "seed": 2026120313
+      },
+      "outputs": [
+        {
+          "file": "vessel-poses-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "e68e0a069756df0fadd3cc340ad47b803642cd7f221463865399109eba50bbf2"
+        },
+        {
+          "file": "vessel-poses-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "e4c5b1f582cf7703f01ecb96ec077e646f6f9766ecfea647efeab10ec23f626c"
+        },
+        {
+          "file": "vessel-poses-c.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "6d13a367e2998438979ea5cc2ee0f8894da12730aba896bede70d7c34812a807"
+        }
+      ]
+    },
+    {
+      "files": [
+        "ring-a.png",
+        "ring-b.png",
+        "ring-c.png",
+        "ring-d.png"
+      ],
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a23f21-148a-7372-865a-74360ee45b11",
+      "submission_key": "oath-2a-short-ring-r1",
+      "settings": {
+        "image_size": {
+          "width": 1344,
+          "height": 768
+        },
+        "num_images": 4,
+        "seed": 2026120314,
+        "guidance_scale": 3.5
+      },
+      "outputs": [
+        {
+          "file": "ring-a.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "a65dbd7c8ebb672fa2408c0c7ba272fd96e335f73e2e0eee43f47ffc9f1706d0"
+        },
+        {
+          "file": "ring-b.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "70e584ae77008a21a07454372a500e47fb5b92b91aeb1a68378968472c6df8db"
+        },
+        {
+          "file": "ring-c.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "81e8d530f850935e37af3e708be61b79017672cac846e47df8c8a70fd193926e"
+        },
+        {
+          "file": "ring-d.png",
+          "size": [
+            1344,
+            768
+          ],
+          "sha256": "2d362d69018ef586d07a6e72006476346ecf3c5b24abcdd37db493016c3cbf9f"
+        }
+      ]
+    }
+  ]
+}

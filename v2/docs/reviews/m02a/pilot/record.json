@@ -1,0 +1,95 @@
+{
+  "batch": "2a model pilot",
+  "date": "2026-12-03",
+  "input": {
+    "file": "main-ref/Gothic Cathedral of Mist and Light.png",
+    "sha256": "187b3e3aa65a5461663e4454dfadb109add6058b44599d679afd456abb5c8a27",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "rates": {
+    "fal-ai/flux-2/flash/edit": "$0.005 per processed MP (inputs + output)",
+    "fal-ai/nano-banana/edit": "$0.0398 per image"
+  },
+  "estimatedTotalUsd": "0.100-0.106",
+  "outputs": [
+    {
+      "file": "vessel-flux2-flash-edit.png",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a23f1d-e782-7f61-a490-d78cab90873e",
+      "settings": {
+        "image_size": {
+          "width": 1344,
+          "height": 768
+        },
+        "seed": 2026120301,
+        "guidance_scale": 2.5,
+        "num_images": 1,
+        "output_format": "png"
+      },
+      "prompt": "Using this gothic cathedral painting only for palette, lighting and pixel-art rendering style, create a character turnaround sheet for an original 2D side-scrolling pixel-art game hero called the Vessel. Plain dark indigo backdrop, no environment. Show the same small figure five times in a row at equal scale: front, three-quarter, side profile facing right, back, and a final side view stripped of all equipment. The Vessel is a slender hand-made saint-doll about 40 pixels tall: a body wrapped in pale bone-white linen bandages with visible dark stitch seams, a long stitch running down the chest, a smooth blank porcelain-pale face with two small cold cyan glowing eye slits, a short tattered linen hood. It carries a narrow straight iron sword with a cyan edge. Seven small removable fittings: a brass censer at the left hip with an ember glow, a pair of small folded grey feather wings on the back, a tiny silver chalice on the belt, a round iron buckler on the left forearm, a thin gilded crown circlet, a sheer dark veil over the shoulders, and a small warm amber lantern hanging from the belt. Crisp readable silhouette, limited palette, hard pixel edges, no anti-aliasing, cool indigo shadows with warm amber accents.",
+      "output": [
+        1344,
+        768
+      ],
+      "sha256": "0d1dedde93a349a21976c4b88322c460b8277c300a504e0e92e7d07866a03869"
+    },
+    {
+      "file": "vessel-nano-banana-edit.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f1d-e826-7553-bf25-51be71df003c",
+      "settings": {
+        "aspect_ratio": "16:9",
+        "seed": 2026120301,
+        "num_images": 1,
+        "output_format": "png"
+      },
+      "prompt": "Using this gothic cathedral painting only for palette, lighting and pixel-art rendering style, create a character turnaround sheet for an original 2D side-scrolling pixel-art game hero called the Vessel. Plain dark indigo backdrop, no environment. Show the same small figure five times in a row at equal scale: front, three-quarter, side profile facing right, back, and a final side view stripped of all equipment. The Vessel is a slender hand-made saint-doll about 40 pixels tall: a body wrapped in pale bone-white linen bandages with visible dark stitch seams, a long stitch running down the chest, a smooth blank porcelain-pale face with two small cold cyan glowing eye slits, a short tattered linen hood. It carries a narrow straight iron sword with a cyan edge. Seven small removable fittings: a brass censer at the left hip with an ember glow, a pair of small folded grey feather wings on the back, a tiny silver chalice on the belt, a round iron buckler on the left forearm, a thin gilded crown circlet, a sheer dark veil over the shoulders, and a small warm amber lantern hanging from the belt. Crisp readable silhouette, limited palette, hard pixel edges, no anti-aliasing, cool indigo shadows with warm amber accents.",
+      "output": [
+        1344,
+        768
+      ],
+      "sha256": "98c4474b1b763df0d8406f9d59664b9a4551fe5f993ee814dff3745b06638ec7"
+    },
+    {
+      "file": "ring-flux2-flash-edit.png",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a23f1d-e7d6-76f1-aa89-551bc027d5bd",
+      "settings": {
+        "image_size": {
+          "width": 1344,
+          "height": 768
+        },
+        "seed": 2026120302,
+        "guidance_scale": 2.5,
+        "num_images": 1,
+        "output_format": "png"
+      },
+      "prompt": "Redraw this gothic cathedral as one single screen of a 2D side-view pixel-art platformer, keeping its cool indigo stone, warm lanterns, red banners, pale flora and pale hazy distance. Flat side-on camera, no perspective floor. The scene is the Reliquary Ring crossing: in the centre stands a ring-shaped iron reliquary altar with seven empty sockets around it, beside a low stone resting font with faint cyan water. Tiered stone platforms at three heights step up to the left and right with crisp bright ledge tops and dark undersides, wide enough to stand on. Arched doorways at the far left and far right edges at floor level. Dark stone pillars and hanging chains frame the foreground at both sides, darker than the play area. Behind, layered pale misty arches and tall windows recede into haze. Warm amber lanterns on the platforms create pools of light. No characters. Crisp pixel art, hard edges, limited palette, strong readable platform silhouettes.",
+      "output": [
+        1344,
+        768
+      ],
+      "sha256": "4167226569c4e495f863845581b1632289d775e364c56e57bb5fb45cee79aeee"
+    },
+    {
+      "file": "ring-nano-banana-edit.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a23f1d-e77e-77c3-9719-41b3abfb5c04",
+      "settings": {
+        "aspect_ratio": "16:9",
+        "seed": 2026120302,
+        "num_images": 1,
+        "output_format": "png"
+      },
+      "prompt": "Redraw this gothic cathedral as one single screen of a 2D side-view pixel-art platformer, keeping its cool indigo stone, warm lanterns, red banners, pale flora and pale hazy distance. Flat side-on camera, no perspective floor. The scene is the Reliquary Ring crossing: in the centre stands a ring-shaped iron reliquary altar with seven empty sockets around it, beside a low stone resting font with faint cyan water. Tiered stone platforms at three heights step up to the left and right with crisp bright ledge tops and dark undersides, wide enough to stand on. Arched doorways at the far left and far right edges at floor level. Dark stone pillars and hanging chains frame the foreground at both sides, darker than the play area. Behind, layered pale misty arches and tall windows recede into haze. Warm amber lanterns on the platforms create pools of light. No characters. Crisp pixel art, hard edges, limited palette, strong readable platform silhouettes.",
+      "output": [
+        1344,
+        768
+      ],
+      "sha256": "8fd6645a0b7464eb3f5bab7c4e3fba62b694a0d40ef10c7d78e4eb2af8cb5c34"
+    }
+  ]
+}

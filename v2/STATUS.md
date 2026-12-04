@@ -2,7 +2,7 @@
 
 Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest [review](docs/reviews/m01-feel.md).
 
-**Branch:** `v2/metroidvania` · **Current gate:** Milestone 2a has not started and waits for owner approval.
+**Branch:** `v2/metroidvania` · **Current gate:** Milestone 2a stills are ready for review. Locking and the 2b motion budget wait for owner approval.
 
 ## Milestones
 
@@ -13,13 +13,19 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
   - [x] Camera never moves vertically; rooms are at most 45 rows. The shaft is now the stacked Shaft Head (80×45) and Shaft Floor (120×45) with edge transitions.
   - [x] Landing shake starts above 96 px; the 344 px drop still shakes at the 7 px cap.
   - [x] Verifier passes 20 checkpoints; Chrome capture has 24 frames with zero errors.
-- [ ] 2a · Reference stills — matched FLUX.2 Flash Edit and Nano Banana Edit pilot (estimate $0.0996), then the Vessel and Reliquary Ring shortlist. Do not start without approval.
+- [ ] 2a · Reference stills (2026-12-03) — [review](docs/reviews/m02a-references.md)
+  - [x] Pilot: Nano Banana Edit chosen for the Vessel, FLUX.2 Flash Edit for environments (independent critic agreed).
+  - [x] Shortlist round 1 and critic round 2 corrections. 24 images, ≈ $0.74 total.
+  - [x] Added `tools/image-metrics.mjs` (PNG palette and framing metrics, no dependencies).
+  - [ ] Owner: approve locking round-2 `vessel-turn-a` and `ring-b`, choose circlet or halo, decide on the optional ≈ $0.08 stripped-sheet fix, and approve the $1.05 motion budget for 2b.
 - [ ] 2b · Motion and hub
 - [ ] 3 · One boss
 - [ ] 4 · Regions
 - [ ] 5 · Finish
 
 ## Open items
+
+- Nothing is in `refs/locked/` yet beyond the cathedral anchor; locking happens after owner approval.
 
 - Iris Xe hardware-floor performance run, physical controller play and audible output check are still pending from Milestone 1.
 - The vertical transition has no visual fade yet; it cuts on the tick the body leaves the edge.
