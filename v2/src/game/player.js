@@ -1,0 +1,251 @@
+import { CONFIG } from "../config.js";
+import { ageGallery } from "./levels/arenas.js";
+import { BASE_JUMP, POGO_HEIGHT, scaleLegacy, stepBody, launch, circle, rect } from "../engine/physics.js";
+import { caps } from "./progression.js";
+import { WEAPONS, directedStrike, strikeTarget, makeTechniques, moveTechnique } from "./weapons.js";
+import { DASH_TICKS, DASH_STEP, shadowThrust, RELICS } from "./armory.js";
+
+const BODY_WIDTH = scaleLegacy(10);
+const BODY_HEIGHT = scaleLegacy(20);
+const PUSH_EPSILON = scaleLegacy(.12);
+const POGO_VERTICAL_GRACE = scaleLegacy(1);
+const POGO_SIDE_GRACE = scaleLegacy(6);
+const STRIDE_PER_PIXEL = .27 / scaleLegacy(1);
+const STEP_CUTOFF = scaleLegacy(.01);
+
+export class Player {
+  constructor(state, cue = () => {}, report = () => {}) {
+    this.state = state;
+    this.cue = cue;
+    this.report = report;
+    this.tick = 0;
+    this.place(scaleLegacy(400));
+    this.sync();
+  }
+
+  place(x, feet = scaleLegacy(216)) {
+    this.b = {
+      x: x - BODY_WIDTH / 2,
+      y: feet - BODY_HEIGHT,
+      w: BODY_WIDTH,
+      h: BODY_HEIGHT,
+      vy: 0,
+      gravity: BASE_JUMP / 128,
+      grounded: true,
+      coyote: 0,
+      buffer: 0,
+      facing: 1,
+    };
+    this.effects = [];
+    this.action = null;
+    this.queue = null;
+    this.dashUsed = false;
+    this.invul = 0;
+    this.guardUntil = 0;
+    this.combo = 0;
+    this.chainAt = -200;
+    this.burstUntil = 0;
+    this.tithe = 0;
+    this.leech = 0;
+    this.flare = 0;
+    this.impact = 0;
+    this.impactX = 0;
+    this.impactY = 0;
+    this.hitStopMs = 0;
+    this.stepAt = 0;
+    this.slowUntil = 0;
+    this.pogoHitId = null;
+    this.landedAt = -100;
+    this.dashReady = 0;
+    this.ghosts = [];
+    this.travel = 0;
+    this.stride = 0;
+    this.pushX = 0;
+    this.pushY = 0;
+  }
+
+  sync() {
+    this.hp = this.state.hp;
+    this.soul = this.state.soul;
+    this.active = this.state.active;
+  }
+
+  has(id) { return !this.state.gates.includes(id); }
+  get wornCount() { return 7 - this.state.gates.filter(Boolean).length; }
+  get x() { return this.b.x + this.b.w / 2; }
+  get feet() { return this.b.y + this.b.h; }
+  get centerY() { return this.b.y + this.b.h / 2; }
+  get weapon() { return this.state.slots[this.active] ?? 0; }
+
+  start(kind, length, extra = {}) {
+    this.action = { kind, length, age: 0, id: this.weapon, face: this.b.facing, beats: new Set(), ...extra };
+  }
+  hurt(amount,from,blockable=true) {
+    if(amount<=0)return false;
+    const a=this.action;
+    if(blockable&&a?.kind==="guard"&&a.age>=4&&a.age<=10&&!a.caught&&Math.sign(from-this.x)===a.face){
+      a.caught=true;this.soul=Math.min(caps(this.state).soul,this.soul+4);
+      this.impact=Math.max(this.impact,10);this.impactX=Math.sign(from-this.x);this.impactY=0;
+      this.hitStopMs=Math.max(this.hitStopMs,85);this.cue("parry");return "parry";
+    }
+    if(this.invul||(a?.kind==="dash"&&a.shadow&&a.age>=4&&a.age<=8))return false;
+    this.hp=Math.max(0,this.hp-1);this.invul=CONFIG.hurtTicks;this.impact=8;
+    this.impactX=Math.sign(from-this.x);this.impactY=0;
+    this.hitStopMs=Math.max(this.hitStopMs,amount>=8?85:45);
+    this.pushX=scaleLegacy(3.6)*(Math.sign(this.x-from)||-this.b.facing);this.pushY=scaleLegacy(-1.25);
+    this.start("stagger",8);this.cue("armor");return true;
+  }
+  hit(target,damage,hitStopMs=45) {
+    if(target?.canTakeHit===false)return;
+    target.hp=Math.max(0,target.hp-Math.max(1,Math.round(damage)));target.flash=8;
+    this.impact=Math.max(this.impact,hitStopMs>=85?10:6);
+    this.impactX=Math.sign((target.x??target.box.x+target.box.w/2)-this.x);
+    this.impactY=Math.sign(target.box.y+target.box.h/2-this.centerY);
+    this.hitStopMs=Math.max(this.hitStopMs,hitStopMs);this.cue("clang");
+  }
+  melee(target,a,factor) {
+    if(target?.canTakeHit===false)return;
+    const c=caps(this.state),w=WEAPONS[a.id];
+    this.hit(target,c.power*factor,w.hitStopMs);
+    if(a.paid)return;
+    if(a.kind!=="pogo"){
+      if(a.up)this.pushY=scaleLegacy(1.15);
+      else this.pushX=-a.face*scaleLegacy(1.5);
+    }
+    a.paid=true;this.soul=Math.min(c.soul,this.soul+w.soul);
+    if(this.has("crown")&&!this.tithe)this.tithe=this.tick+12;
+    if(this.has("censer")&&this.tick>=this.burstUntil){
+      this.combo=this.tick-this.chainAt<=120?this.combo+1:1;this.chainAt=this.tick;
+      if(this.combo===3){this.hit(target,c.power*.5);this.flare=9;this.combo=0;this.burstUntil=this.tick+36;}
+    }
+  }
+  command(input) {
+    const cmd=input.command;
+    if(cmd)this.queue={cmd,up:input.up,down:input.down,until:this.tick+6};
+    if(this.queue?.until<this.tick)this.queue=null;
+    const dashAvailable=this.tick>=this.dashReady&&!this.dashUsed&&(this.b.grounded||this.has("wings")||this.has("veil"));
+    if(this.action){
+      const a=this.action,w=WEAPONS[a.id];
+      const recovering=a.kind==="slash"&&a.age>=w.frames[0]+w.frames[1];
+      if(!recovering||!(this.queue?.cmd==="dash"&&dashAvailable||
+        this.queue?.cmd==="swap"&&this.state.slots[1-this.active]!==null))return;
+      this.action=null;
+    }
+    const q=this.queue;this.queue=null;
+    const w=WEAPONS[this.weapon];
+    const duration=frames=>frames.reduce((a,b)=>a+b,0);
+    switch(q?.cmd){
+      case "attack":
+        this.start(q.down&&!this.b.grounded?"pogo":"slash",q.down&&!this.b.grounded?Infinity:duration(w.frames),{up:q.up});
+        this.cue(w.cue);break;
+      case "technique":
+        if(this.soul>=10&&!this.effects.some(e=>e.id===this.weapon&&!e.primary)){
+          this.soul-=10;this.start("technique",duration(w.technique));this.cue(w.cue);
+        } break;
+      case "swap":
+        if(this.state.slots[1-this.active]!==null){
+          this.start("swap",3);this.active=1-this.active;this.cue("swap");
+        } break;
+      case "guard": if(this.has("aegis")&&this.b.grounded&&this.tick>=this.guardUntil){this.start("guard",25);this.guardUntil=this.tick+55;}break;
+      case "dash":
+        if(dashAvailable){
+          this.start("dash",DASH_TICKS,{shadow:this.has("veil")});
+          this.dashUsed=true;this.dashReady=this.tick+CONFIG.dashCooldown;
+          this.pushX=this.pushY=0;
+        } break;
+      case "art": if(this.has("censer")){this.start("art",34);this.cue("whip");}break;
+      case "miracle": if(this.has("lantern")&&this.soul>=12){this.soul-=12;this.start("miracle",30);this.cue("bell");}break;
+      default: if(input.focus&&!input.move&&this.b.grounded&&this.hp<caps(this.state).hp&&this.soul>=18)this.start("focus",60);
+    }
+  }
+  step(input,room,target) {
+    this.combatMap=room.map;
+    room.map.movingSolids = [
+      ...(target?.portcullises ?? []),
+      ...(target?.hollowFloor ? [] : room.bridgeCaps ?? []),
+    ];
+    ageGallery(room.map.shelves,this.b);
+    this.tick++;this.pogoHitId=null;this.impact=Math.max(0,this.impact-1);this.flare=Math.max(0,this.flare-1);this.invul=Math.max(0,this.invul-1);
+    if(this.action?.kind==="focus"&&this.action.age<48&&(!input.focus||input.move))this.action=null;
+    if(!this.action&&input.move)this.b.facing=Math.sign(input.move);
+    this.command(input);
+    const a=this.action;if(a)a.age++;
+    const previousX=this.b.x,wasGrounded=this.b.grounded;
+    const before=this.feet, dash=a?.kind==="dash";
+    const movement=this.tick<this.slowUntil ? .65 : 1;
+    stepBody(this.b,room.map,{move:dash||a?.kind==="focus"?0:input.move*movement*(this.has("crown")?1.12:1),
+      jump:!dash&&input.jump,released:!dash&&input.release,doubleJump:this.has("wings"),suspended:dash,dash:dash?a.face*DASH_STEP:0});
+    if(this.pushX||this.pushY){
+      room.map.move(this.b,this.pushX,this.pushY);
+      this.pushX=Math.abs(this.pushX)>PUSH_EPSILON?this.pushX*.66:0;
+      this.pushY=Math.abs(this.pushY)>PUSH_EPSILON?this.pushY*.66:0;
+    }
+    if(this.b.grounded&&!wasGrounded)this.landedAt=this.tick;
+    this.travel=this.b.x-previousX;
+    if (this.b.grounded && !dash) this.stride += Math.abs(this.travel) * STRIDE_PER_PIXEL;
+    this.ghosts=this.ghosts.filter(g=>this.tick-g.born<8);
+    if(dash&&a.shadow&&a.age%2===1){
+      const worn=RELICS.filter(r=>this.has(r.id)).map(r=>r.id);
+      this.ghosts.push({x:previousX+this.b.w/2,feet:before,born:this.tick,b:{grounded:wasGrounded,facing:a.face},
+        action:{kind:"dash",id:a.id,age:a.age,face:a.face},worn});
+    }
+    if (this.b.grounded && input.move && Math.abs(this.travel) > STEP_CUTOFF && this.tick >= this.stepAt) {
+      this.cue("step");this.stepAt=this.tick+18;
+    }
+    if(this.b.grounded&&!dash)this.dashUsed=false;
+    const c=caps(this.state),w=WEAPONS[a?.id??this.weapon];
+    if(a?.kind==="pogo"&&a.age>=3&&this.feet>=before){
+      const cross = (x, y, halfWidth) => before <= y + POGO_VERTICAL_GRACE &&
+        this.feet >= y - POGO_VERTICAL_GRACE && Math.abs(this.x - x) < halfWidth + POGO_SIDE_GRACE;
+      const bell=room.anchors.find(p=>cross(p.x,p.y,p.radius ?? scaleLegacy(8)));
+      const weapon=target?.weaponAnchor;
+      const wave=target?.pogoAnchors?.find(p=>cross(p.x,p.y,p.radius)) ??
+        (weapon&&cross(weapon.x,weapon.y,weapon.radius)?weapon:null);
+      const head=target?.crownAnchor ?? (target&&{x:target.x ?? target.box.x+target.box.w/2,y:target.box.y,radius:target.box.w/2});
+      const landed=target?.canTakeHit!==false&&target?.hp>0&&cross(head.x,head.y,head.radius);
+      if(bell||wave||landed){
+        this.b.y=(bell?.y??wave?.y??head.y)-this.b.h;launch(this.b,POGO_HEIGHT*(bell?1:w.pogo));this.b.canCut=false;
+        if(wave)this.pogoHitId=wave.id;
+        this.dashUsed=false;this.dashReady=this.tick;
+        if(landed&&!bell)this.melee(target,a,a.id===2?.9:w.power);
+        if(bell)this.cue("bell");else if(wave||landed&&a.id===5)this.cue("kick");
+        this.start("recoil",3);
+      }else if(this.b.grounded)this.start("recoil",6);
+    }
+    if(a?.kind==="slash"){
+      const f=a.age-w.frames[0];
+      if(f===1&&a.id===6)this.effects.push({...shadowThrust(this.x,this.centerY,a.face,c.power,a.up),primary:true});
+      if(f>=1&&f<=w.frames[1]){
+        const beat=a.id===2&&f>=5?1:0;
+        if(!a.beats.has(beat)&&strikeTarget(directedStrike(a.id,f,this.x,this.centerY,a.face,a.up),target,a.id)){
+          a.beats.add(beat);this.melee(target,a,w.power);
+        }
+      }
+    }
+    if(a?.kind==="technique"&&a.age===w.technique[0]+1)this.effects.push(...makeTechniques(a.id,this.x,this.centerY,this.feet,a.face,c.power,room.map));
+    if(a?.kind==="art"&&a.age===16){
+      const width = scaleLegacy(40), height = scaleLegacy(24);
+      const shape = rect(this.x + (a.face < 0 ? -width : 0), this.feet - height, width, height);
+      if(strikeTarget(shape,target,a.id))this.melee(target,a,1.8);
+    }
+    if(a?.kind==="miracle"&&a.age===10){
+      this.flare=16;
+      if(strikeTarget(circle(this.x,this.feet-scaleLegacy(12),scaleLegacy(65)),target,a.id))this.hit(target,c.power*1.2,w.hitStopMs);
+    }
+    if(a?.kind==="focus"&&a.age===48){this.soul-=18;this.hp=Math.min(c.hp,this.hp+1);this.cue(this.has("chalice")?"focus":"organ");}
+    if(a?.kind==="focus"&&a.age===54&&this.has("chalice"))this.hp=Math.min(c.hp,this.hp+1);
+    if(a&&a===this.action&&a.age>=a.length)this.action=null;
+    if(this.tick===this.tithe){if(this.has("crown"))this.soul=Math.min(c.soul,this.soul+3);this.tithe=0;}
+    if(this.tick===this.leech)this.hp=Math.min(c.hp,this.hp+1);
+    for(const e of this.effects){
+      const shape=moveTechnique(e,this.b,room.map);
+      if(strikeTarget(shape,target,e.id)&&!e.hits.has(target)){
+        this.hit(target,e.factor*e.power,WEAPONS[e.id].hitStopMs);e.hits.add(target);
+        if(e.kind==="bite")this.leech=this.tick+12;
+        if(e.kind==="feather"||e.kind==="splinter")e.done=true;
+      }
+      if(e.turn){e.returning=true;e.turn=false;e.hits.clear();}
+    }
+    this.effects=this.effects.filter(e=>!e.done&&e.age<e.life);
+  }
+}

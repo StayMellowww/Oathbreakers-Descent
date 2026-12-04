@@ -4,9 +4,16 @@
 
 - [x] Opened and fingerprinted the owner-supplied cathedral anchor, checked FAL readiness, and completed two independent source reviews on `v2/metroidvania`. [Locked anchor record](../v2/refs/locked/README.md) · [Audit review](../v2/docs/reviews/m00-audit.md)
 - [x] Recorded the port and scaling contracts, proposed world connectivity and acceptance gates. Fresh V1 Node smoke checks passed for base jump, fixed-step cadence and all eight boss factories. Both legacy verification scripts are absent from this checkout. [Porting](../v2/docs/PORTING.md) · [Plan](../v2/docs/PLAN.md) · [World](../v2/docs/design/WORLD.md) · [V2 change log](../v2/logs/CHANGELOG.md)
-- [ ] Await owner approval for Milestone 1. Milestone 0 had no generation, game code changes or playtest claims.
+- [x] Owner approved Milestone 1 after the audit and planning revisions.
 - [x] Revised the V2 audit and plan before Milestone 1. Chose an 8×8 room grid and a hardware-floor frame budget, scheduled UI and audio, split reference stills from motion and hub work, specified pre-port V1 boss baselines, and rechecked FAL readiness and three model rates. [V2 change log](../v2/logs/CHANGELOG.md)
 - [x] Rechecked V1 source and replayed its corner correction. Added the matched FAL edit-model pilot, approval of the single Ring crossing before hub expansion, and the selected regular-enemy plan. [V2 change log](../v2/logs/CHANGELOG.md)
+
+### V2 milestone 1 feel · 2026-12-03
+
+- [x] Built the playable practice chamber and descent shaft, scaled controller, fixed 60 Hz clock, two-axis camera, basic procedural audio and native 640×360 WebGL2 presentation. [Review and play instructions](../v2/docs/reviews/m01-feel.md)
+- [x] Verified 14 route checkpoints with zero Relics and zero Soul, the optional bell-pogo ledge, 85 V1/V2 comparison ticks, both hit-stop durations, six corner fixtures and simulated pad controls. [Tick traces](../v2/docs/reviews/m01/tick-traces.json)
+- [x] Logged two independent review rounds and the final marker refinement. Final Chrome archive has 18 captures, six viewport checks, clean browser/WebGL/network logs and 600 GPU samples on RTX 4070 Ti. The legacy V1 verifier files are still absent. No generated references. [Archive](../v2/docs/reviews/m01/manifest.json)
+- [ ] Await owner review and approval before starting Milestone 2a. Iris Xe floor testing, physical controller play and audible output are open.
 
 ### Visual overhaul production · 2026-12-03
 

@@ -1,0 +1,2853 @@
+{
+  "route": {
+    "replay": [
+      {
+        "fromTick": 1,
+        "ticks": 274,
+        "move": 1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 275,
+        "ticks": 252,
+        "move": 1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 527,
+        "ticks": 21,
+        "move": 1,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 548,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 586,
+        "ticks": 10,
+        "move": 1,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 596,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 634,
+        "ticks": 9,
+        "move": 0,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 643,
+        "ticks": 19,
+        "move": 1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 662,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 700,
+        "ticks": 112,
+        "move": 1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 812,
+        "ticks": 257,
+        "move": -1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1069,
+        "ticks": 30,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1099,
+        "ticks": 1,
+        "move": 0,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 1100,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1138,
+        "ticks": 19,
+        "move": -1,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 1157,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1195,
+        "ticks": 6,
+        "move": -1,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 1201,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1239,
+        "ticks": 21,
+        "move": -1,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 1260,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1298,
+        "ticks": 8,
+        "move": 0,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 1306,
+        "ticks": 22,
+        "move": -1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1328,
+        "ticks": 38,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 1366,
+        "ticks": 110,
+        "move": -1,
+        "firstTick": {}
+      }
+    ],
+    "checkpoints": [
+      {
+        "label": "Chamber spawn",
+        "tick": 0,
+        "room": "chamber",
+        "x": 76,
+        "feet": 312,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      {
+        "label": "Shaft portal arrival",
+        "tick": 274,
+        "room": "shaft",
+        "x": 54,
+        "feet": 312,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 118.66666666666669
+        }
+      },
+      {
+        "label": "Shaft catch floor",
+        "tick": 526,
+        "room": "shaft",
+        "x": 558,
+        "feet": 520,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 230.00000000002348,
+          "y": 216
+        }
+      },
+      {
+        "label": "East lower shelf",
+        "tick": 585,
+        "room": "shaft",
+        "x": 600,
+        "feet": 472,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 280,
+          "y": 216
+        }
+      },
+      {
+        "label": "East upper shelf",
+        "tick": 633,
+        "room": "shaft",
+        "x": 620,
+        "feet": 432,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 300,
+          "y": 216
+        }
+      },
+      {
+        "label": "East deck",
+        "tick": 699,
+        "room": "shaft",
+        "x": 658,
+        "feet": 392,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 320,
+          "y": 198.66666666666669
+        }
+      },
+      {
+        "label": "East turnaround marker",
+        "tick": 811,
+        "room": "shaft",
+        "x": 882,
+        "feet": 392,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 320,
+          "y": 198.66666666666669
+        }
+      },
+      {
+        "label": "West staircase foot",
+        "tick": 1098,
+        "room": "shaft",
+        "x": 368.00000000000006,
+        "feet": 520,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 48.00000000000006,
+          "y": 216
+        }
+      },
+      {
+        "label": "West return y480",
+        "tick": 1137,
+        "room": "shaft",
+        "x": 368.00000000000006,
+        "feet": 480,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 48.00000000000006,
+          "y": 216
+        }
+      },
+      {
+        "label": "West return y432",
+        "tick": 1194,
+        "room": "shaft",
+        "x": 330.00000000000006,
+        "feet": 432,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 10.000000000000057,
+          "y": 216
+        }
+      },
+      {
+        "label": "West return y384",
+        "tick": 1238,
+        "room": "shaft",
+        "x": 318.00000000000006,
+        "feet": 384,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 190.5821428462363
+        }
+      },
+      {
+        "label": "West return y344",
+        "tick": 1297,
+        "room": "shaft",
+        "x": 276.00000000000006,
+        "feet": 344,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 150.66666666666669
+        }
+      },
+      {
+        "label": "West return y312",
+        "tick": 1365,
+        "room": "shaft",
+        "x": 232.00000000000003,
+        "feet": 312,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 118.66666666666669
+        }
+      },
+      {
+        "label": "Chamber portal return",
+        "tick": 1475,
+        "room": "chamber",
+        "x": 586,
+        "feet": 312,
+        "vy": 0,
+        "grounded": true,
+        "action": null,
+        "relics": 0,
+        "soul": 0,
+        "health": 3,
+        "camera": {
+          "x": 0,
+          "y": 0
+        }
+      }
+    ],
+    "deepestFall": {
+      "tick": 442,
+      "distance": 136,
+      "shake": 4
+    }
+  },
+  "pogo": {
+    "replay": [
+      {
+        "fromTick": 1,
+        "ticks": 125,
+        "move": 1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 126,
+        "ticks": 21,
+        "move": 0,
+        "firstTick": {
+          "jump": true
+        }
+      },
+      {
+        "fromTick": 147,
+        "ticks": 8,
+        "move": 0,
+        "firstTick": {
+          "down": true,
+          "command": "attack"
+        }
+      },
+      {
+        "fromTick": 155,
+        "ticks": 3,
+        "move": 0,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 158,
+        "ticks": 10,
+        "move": 1,
+        "firstTick": {}
+      },
+      {
+        "fromTick": 168,
+        "ticks": 16,
+        "move": 0,
+        "firstTick": {}
+      }
+    ],
+    "contact": {
+      "tick": 154,
+      "room": "chamber",
+      "x": 326,
+      "feet": 288,
+      "vy": -7.333333333333333,
+      "grounded": false,
+      "action": "recoil",
+      "relics": 0,
+      "soul": 0,
+      "health": 3,
+      "camera": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    "ledge": {
+      "tick": 183,
+      "room": "chamber",
+      "x": 346,
+      "feet": 232,
+      "vy": 0,
+      "grounded": true,
+      "action": null,
+      "relics": 0,
+      "soul": 0,
+      "health": 3,
+      "camera": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "scaledComparison": {
+    "moves": [
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 57,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 1,
+          "room": "chamber",
+          "x": 76,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 57,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 2,
+          "room": "chamber",
+          "x": 76,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 57,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 3,
+          "room": "chamber",
+          "x": 76,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 57,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 4,
+          "room": "chamber",
+          "x": 76,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 57,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 5,
+          "room": "chamber",
+          "x": 76,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 57,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 6,
+          "room": "chamber",
+          "x": 76,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 57,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 7,
+          "room": "chamber",
+          "x": 76,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 57,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 8,
+          "room": "chamber",
+          "x": 76,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": true,
+          "release": false
+        },
+        "v1": {
+          "x": 58.5,
+          "feet": 210.1875
+        },
+        "v2": {
+          "tick": 9,
+          "room": "chamber",
+          "x": 78,
+          "feet": 304.25,
+          "vy": -7.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 60,
+          "feet": 204.75
+        },
+        "v2": {
+          "tick": 10,
+          "room": "chamber",
+          "x": 80,
+          "feet": 297,
+          "vy": -7,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 61.5,
+          "feet": 199.6875
+        },
+        "v2": {
+          "tick": 11,
+          "room": "chamber",
+          "x": 82,
+          "feet": 290.25,
+          "vy": -6.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 63,
+          "feet": 195
+        },
+        "v2": {
+          "tick": 12,
+          "room": "chamber",
+          "x": 84,
+          "feet": 284,
+          "vy": -6,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 64.5,
+          "feet": 190.6875
+        },
+        "v2": {
+          "tick": 13,
+          "room": "chamber",
+          "x": 86,
+          "feet": 278.25,
+          "vy": -5.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 66,
+          "feet": 186.75
+        },
+        "v2": {
+          "tick": 14,
+          "room": "chamber",
+          "x": 88,
+          "feet": 273,
+          "vy": -5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 67.5,
+          "feet": 183.1875
+        },
+        "v2": {
+          "tick": 15,
+          "room": "chamber",
+          "x": 90,
+          "feet": 268.25,
+          "vy": -4.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 69,
+          "feet": 180
+        },
+        "v2": {
+          "tick": 16,
+          "room": "chamber",
+          "x": 92,
+          "feet": 264,
+          "vy": -4,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 70.5,
+          "feet": 177.1875
+        },
+        "v2": {
+          "tick": 17,
+          "room": "chamber",
+          "x": 94,
+          "feet": 260.25,
+          "vy": -3.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 72,
+          "feet": 174.75
+        },
+        "v2": {
+          "tick": 18,
+          "room": "chamber",
+          "x": 96,
+          "feet": 257,
+          "vy": -3,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 73.5,
+          "feet": 172.6875
+        },
+        "v2": {
+          "tick": 19,
+          "room": "chamber",
+          "x": 98,
+          "feet": 254.24999999999997,
+          "vy": -2.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": -1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 72,
+          "feet": 171
+        },
+        "v2": {
+          "tick": 20,
+          "room": "chamber",
+          "x": 96,
+          "feet": 251.99999999999997,
+          "vy": -2,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": -1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 70.5,
+          "feet": 169.6875
+        },
+        "v2": {
+          "tick": 21,
+          "room": "chamber",
+          "x": 94,
+          "feet": 250.24999999999997,
+          "vy": -1.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": -1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 69,
+          "feet": 168.75
+        },
+        "v2": {
+          "tick": 22,
+          "room": "chamber",
+          "x": 92,
+          "feet": 248.99999999999997,
+          "vy": -1,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": -1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 67.5,
+          "feet": 168.1875
+        },
+        "v2": {
+          "tick": 23,
+          "room": "chamber",
+          "x": 90,
+          "feet": 248.24999999999997,
+          "vy": -0.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": -1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 66,
+          "feet": 168
+        },
+        "v2": {
+          "tick": 24,
+          "room": "chamber",
+          "x": 88,
+          "feet": 247.99999999999997,
+          "vy": 0,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": -1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 64.5,
+          "feet": 168.1875
+        },
+        "v2": {
+          "tick": 25,
+          "room": "chamber",
+          "x": 86,
+          "feet": 248.24999999999997,
+          "vy": 0.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": -1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 63,
+          "feet": 168.75
+        },
+        "v2": {
+          "tick": 26,
+          "room": "chamber",
+          "x": 84,
+          "feet": 248.99999999999997,
+          "vy": 1,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": -1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 61.5,
+          "feet": 169.6875
+        },
+        "v2": {
+          "tick": 27,
+          "room": "chamber",
+          "x": 82,
+          "feet": 250.24999999999997,
+          "vy": 1.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": -1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 60,
+          "feet": 171
+        },
+        "v2": {
+          "tick": 28,
+          "room": "chamber",
+          "x": 80,
+          "feet": 251.99999999999997,
+          "vy": 2,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": -1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 58.5,
+          "feet": 172.6875
+        },
+        "v2": {
+          "tick": 29,
+          "room": "chamber",
+          "x": 78,
+          "feet": 254.24999999999997,
+          "vy": 2.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": -1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 57,
+          "feet": 174.75
+        },
+        "v2": {
+          "tick": 30,
+          "room": "chamber",
+          "x": 76,
+          "feet": 257,
+          "vy": 3,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": -1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 55.5,
+          "feet": 177.1875
+        },
+        "v2": {
+          "tick": 31,
+          "room": "chamber",
+          "x": 74,
+          "feet": 260.25,
+          "vy": 3.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 57,
+          "feet": 180
+        },
+        "v2": {
+          "tick": 32,
+          "room": "chamber",
+          "x": 76,
+          "feet": 264,
+          "vy": 4,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 58.5,
+          "feet": 183.1875
+        },
+        "v2": {
+          "tick": 33,
+          "room": "chamber",
+          "x": 78,
+          "feet": 268.25,
+          "vy": 4.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 60,
+          "feet": 186.75
+        },
+        "v2": {
+          "tick": 34,
+          "room": "chamber",
+          "x": 80,
+          "feet": 273,
+          "vy": 5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 61.5,
+          "feet": 190.6875
+        },
+        "v2": {
+          "tick": 35,
+          "room": "chamber",
+          "x": 82,
+          "feet": 278.25,
+          "vy": 5.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 63,
+          "feet": 195
+        },
+        "v2": {
+          "tick": 36,
+          "room": "chamber",
+          "x": 84,
+          "feet": 284,
+          "vy": 6,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 64.5,
+          "feet": 199.6875
+        },
+        "v2": {
+          "tick": 37,
+          "room": "chamber",
+          "x": 86,
+          "feet": 290.25,
+          "vy": 6.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 66,
+          "feet": 204.75
+        },
+        "v2": {
+          "tick": 38,
+          "room": "chamber",
+          "x": 88,
+          "feet": 297,
+          "vy": 7,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 67.5,
+          "feet": 210.1875
+        },
+        "v2": {
+          "tick": 39,
+          "room": "chamber",
+          "x": 90,
+          "feet": 304.25,
+          "vy": 7.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 69,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 40,
+          "room": "chamber",
+          "x": 92,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 70.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 41,
+          "room": "chamber",
+          "x": 94,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 72,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 42,
+          "room": "chamber",
+          "x": 96,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 73.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 43,
+          "room": "chamber",
+          "x": 98,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": true,
+          "release": false
+        },
+        "v1": {
+          "x": 75,
+          "feet": 210.1875
+        },
+        "v2": {
+          "tick": 44,
+          "room": "chamber",
+          "x": 100,
+          "feet": 304.25,
+          "vy": -7.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 76.5,
+          "feet": 204.75
+        },
+        "v2": {
+          "tick": 45,
+          "room": "chamber",
+          "x": 102,
+          "feet": 297,
+          "vy": -7,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 78,
+          "feet": 199.6875
+        },
+        "v2": {
+          "tick": 46,
+          "room": "chamber",
+          "x": 104,
+          "feet": 290.25,
+          "vy": -6.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 79.5,
+          "feet": 195
+        },
+        "v2": {
+          "tick": 47,
+          "room": "chamber",
+          "x": 106,
+          "feet": 284,
+          "vy": -6,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 81,
+          "feet": 190.6875
+        },
+        "v2": {
+          "tick": 48,
+          "room": "chamber",
+          "x": 108,
+          "feet": 278.25,
+          "vy": -5.5,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": true
+        },
+        "v1": {
+          "x": 82.5,
+          "feet": 188.8125
+        },
+        "v2": {
+          "tick": 49,
+          "room": "chamber",
+          "x": 110,
+          "feet": 275.75,
+          "vy": -2.25,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 84,
+          "feet": 187.3125
+        },
+        "v2": {
+          "tick": 50,
+          "room": "chamber",
+          "x": 112,
+          "feet": 273.75,
+          "vy": -1.75,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 85.5,
+          "feet": 186.1875
+        },
+        "v2": {
+          "tick": 51,
+          "room": "chamber",
+          "x": 114,
+          "feet": 272.25,
+          "vy": -1.25,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 87,
+          "feet": 185.4375
+        },
+        "v2": {
+          "tick": 52,
+          "room": "chamber",
+          "x": 116,
+          "feet": 271.25,
+          "vy": -0.75,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 88.5,
+          "feet": 185.0625
+        },
+        "v2": {
+          "tick": 53,
+          "room": "chamber",
+          "x": 118,
+          "feet": 270.75,
+          "vy": -0.25,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 90,
+          "feet": 185.0625
+        },
+        "v2": {
+          "tick": 54,
+          "room": "chamber",
+          "x": 120,
+          "feet": 270.75,
+          "vy": 0.25,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 91.5,
+          "feet": 185.4375
+        },
+        "v2": {
+          "tick": 55,
+          "room": "chamber",
+          "x": 122,
+          "feet": 271.25,
+          "vy": 0.75,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 93,
+          "feet": 186.1875
+        },
+        "v2": {
+          "tick": 56,
+          "room": "chamber",
+          "x": 124,
+          "feet": 272.25,
+          "vy": 1.25,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 94.5,
+          "feet": 187.3125
+        },
+        "v2": {
+          "tick": 57,
+          "room": "chamber",
+          "x": 126,
+          "feet": 273.75,
+          "vy": 1.75,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 96,
+          "feet": 188.8125
+        },
+        "v2": {
+          "tick": 58,
+          "room": "chamber",
+          "x": 128,
+          "feet": 275.75,
+          "vy": 2.25,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 97.5,
+          "feet": 190.6875
+        },
+        "v2": {
+          "tick": 59,
+          "room": "chamber",
+          "x": 130,
+          "feet": 278.25,
+          "vy": 2.75,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 99,
+          "feet": 192.9375
+        },
+        "v2": {
+          "tick": 60,
+          "room": "chamber",
+          "x": 132,
+          "feet": 281.25,
+          "vy": 3.25,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 100.5,
+          "feet": 195.5625
+        },
+        "v2": {
+          "tick": 61,
+          "room": "chamber",
+          "x": 134,
+          "feet": 284.75,
+          "vy": 3.75,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 102,
+          "feet": 198.5625
+        },
+        "v2": {
+          "tick": 62,
+          "room": "chamber",
+          "x": 135.99999999999997,
+          "feet": 288.75,
+          "vy": 4.25,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 103.5,
+          "feet": 201.9375
+        },
+        "v2": {
+          "tick": 63,
+          "room": "chamber",
+          "x": 137.99999999999997,
+          "feet": 293.25,
+          "vy": 4.75,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 105,
+          "feet": 205.6875
+        },
+        "v2": {
+          "tick": 64,
+          "room": "chamber",
+          "x": 139.99999999999997,
+          "feet": 298.25,
+          "vy": 5.25,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 106.5,
+          "feet": 209.8125
+        },
+        "v2": {
+          "tick": 65,
+          "room": "chamber",
+          "x": 141.99999999999997,
+          "feet": 303.75,
+          "vy": 5.75,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 108,
+          "feet": 214.3125
+        },
+        "v2": {
+          "tick": 66,
+          "room": "chamber",
+          "x": 143.99999999999997,
+          "feet": 309.75,
+          "vy": 6.25,
+          "grounded": false,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 1,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 109.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 67,
+          "room": "chamber",
+          "x": 145.99999999999997,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false,
+          "command": "dash"
+        },
+        "v1": {
+          "x": 121,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 68,
+          "room": "chamber",
+          "x": 161.33333333333331,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": "dash",
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 132.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 69,
+          "room": "chamber",
+          "x": 176.66666666666666,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": "dash",
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 144,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 70,
+          "room": "chamber",
+          "x": 192,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": "dash",
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 155.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 71,
+          "room": "chamber",
+          "x": 207.33333333333334,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": "dash",
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 167,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 72,
+          "room": "chamber",
+          "x": 222.66666666666669,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": "dash",
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 178.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 73,
+          "room": "chamber",
+          "x": 238.00000000000003,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": "dash",
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 190,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 74,
+          "room": "chamber",
+          "x": 253.33333333333337,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": "dash",
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 201.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 75,
+          "room": "chamber",
+          "x": 268.66666666666674,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": "dash",
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 213,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 76,
+          "room": "chamber",
+          "x": 284.00000000000006,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": "dash",
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 224.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 77,
+          "room": "chamber",
+          "x": 299.33333333333337,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 224.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 78,
+          "room": "chamber",
+          "x": 299.33333333333337,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 224.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 79,
+          "room": "chamber",
+          "x": 299.33333333333337,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 224.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 80,
+          "room": "chamber",
+          "x": 299.33333333333337,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 224.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 81,
+          "room": "chamber",
+          "x": 299.33333333333337,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 224.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 82,
+          "room": "chamber",
+          "x": 299.33333333333337,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 224.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 83,
+          "room": "chamber",
+          "x": 299.33333333333337,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 224.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 84,
+          "room": "chamber",
+          "x": 299.33333333333337,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      {
+        "input": {
+          "move": 0,
+          "jump": false,
+          "release": false
+        },
+        "v1": {
+          "x": 224.5,
+          "feet": 216
+        },
+        "v2": {
+          "tick": 85,
+          "room": "chamber",
+          "x": 299.33333333333337,
+          "feet": 312,
+          "vy": 0,
+          "grounded": true,
+          "action": null,
+          "relics": 0,
+          "soul": 0,
+          "health": 3,
+          "camera": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      }
+    ],
+    "fullJumpHeight": 64.00000000000003,
+    "releasedJumpHeight": 41.25
+  },
+  "movementWindows": {
+    "coyoteMs": 100,
+    "bufferMs": 120,
+    "coyoteLaunch": true,
+    "expiredCoyoteRejected": true,
+    "bufferedLaunch": true
+  },
+  "corners": [
+    {
+      "fixture": "Right-first tie",
+      "v1Shift": 2,
+      "v2Shift": 2.6666666666666665,
+      "ceiling": false
+    },
+    {
+      "fixture": "Maximum right shift",
+      "v1Shift": 4,
+      "v2Shift": 5.333333333333333,
+      "ceiling": false
+    },
+    {
+      "fixture": "Maximum left shift",
+      "v1Shift": -4,
+      "v2Shift": -5.333333333333333,
+      "ceiling": false
+    },
+    {
+      "fixture": "Over limit",
+      "v1Shift": 0,
+      "v2Shift": 0,
+      "ceiling": true
+    },
+    {
+      "fixture": "Gate blocks right shift",
+      "v1Shift": -2,
+      "v2Shift": -2.6666666666666665,
+      "ceiling": false
+    },
+    {
+      "fixture": "Flat ceiling",
+      "v1Shift": 0,
+      "v2Shift": 0,
+      "ceiling": true
+    }
+  ],
+  "clock": {
+    "refreshHz": [
+      60,
+      120,
+      144
+    ],
+    "ticksPerSecond": 60,
+    "hitStopMs": [
+      45,
+      85
+    ]
+  },
+  "gamepad": {
+    "standardMapping": true,
+    "deadZone": true,
+    "jumpRelease": true,
+    "disconnect": true
+  }
+}

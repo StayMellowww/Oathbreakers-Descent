@@ -1,0 +1,335 @@
+import assert from "node:assert/strict";
+import { spawn } from "node:child_process";
+import { once } from "node:events";
+import { existsSync } from "node:fs";
+import { mkdir, mkdtemp, readFile, realpath, rm, writeFile } from "node:fs/promises";
+import { cpus, platform, release, tmpdir, totalmem } from "node:os";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { setTimeout as delay } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
+import { parseArgs } from "node:util";
+import { serve } from "./serve.mjs";
+
+const defaultOutput = fileURLToPath(new URL("../docs/reviews/m01/", import.meta.url));
+const { values } = parseArgs({
+  options: {
+    browser: { type: "string" },
+    out: { type: "string", default: defaultOutput },
+    frames: { type: "string", default: "600" },
+    scene: { type: "string", multiple: true },
+    software: { type: "boolean", default: false },
+  },
+});
+const frameCount = Number(values.frames);
+if (!Number.isSafeInteger(frameCount) || frameCount < 0 || frameCount > 1200) throw Error("Use 0 to 1200 profile frames.");
+
+const windowsRoots = [process.env.ProgramFiles, process.env["ProgramFiles(x86)"], process.env.LOCALAPPDATA].filter(Boolean);
+const browserPaths = [
+  ...windowsRoots.flatMap(root => [
+    join(root, "Google", "Chrome", "Application", "chrome.exe"),
+    join(root, "Microsoft", "Edge", "Application", "msedge.exe"),
+  ]),
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge",
+  "/usr/bin/google-chrome",
+  "/usr/bin/chromium",
+  "/usr/bin/microsoft-edge",
+];
+const binary = values.browser ?? browserPaths.find(file => existsSync(file));
+if (!binary) throw Error("Chrome or Edge was not found. Pass its executable with --browser.");
+
+async function browserAddress(profile, child) {
+  for (let i = 0; i < 150; i++) {
+    if (child.exitCode !== null || child.signalCode !== null) break;
+    try {
+      const [port, path] = (await readFile(join(profile, "DevToolsActivePort"), "utf8")).trim().split(/\r?\n/);
+      if (/^\d+$/.test(port) && path?.startsWith("/devtools/browser/")) return `ws://127.0.0.1:${port}${path}`;
+    } catch (error) {
+      if (error.code !== "ENOENT" && error.code !== "EBUSY") throw error;
+    }
+    await delay(100);
+  }
+  throw Error("Browser did not start its debugging socket.");
+}
+
+async function connect(address) {
+  const socket = new WebSocket(address);
+  const opened = Promise.withResolvers();
+  socket.addEventListener("open", opened.resolve, { once: true });
+  socket.addEventListener("error", () => opened.reject(Error("Could not open the local debugging socket.")), { once: true });
+  await opened.promise;
+  const subscribers = new Set();
+  const waiting = new Map();
+  let sequence = 0;
+  socket.addEventListener("close", () => {
+    for (const entry of waiting.values()) {
+      clearTimeout(entry.timer);
+      entry.reject(Error("The debugging socket closed."));
+    }
+    waiting.clear();
+  });
+  socket.addEventListener("message", ({ data }) => {
+    const event = JSON.parse(data);
+    if (!event.id) {
+      for (const subscribe of subscribers) subscribe(event);
+      return;
+    }
+    const entry = waiting.get(event.id);
+    if (!entry) return;
+    clearTimeout(entry.timer);
+    waiting.delete(event.id);
+    if (event.error) entry.reject(Error(`${entry.method}: ${event.error.message}`));
+    else entry.resolve(event.result);
+  });
+  return {
+    socket,
+    subscribers,
+    send(method, params = {}, sessionId, timeout = 30000) {
+      const id = ++sequence;
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          waiting.delete(id);
+          reject(Error(`${method} timed out.`));
+        }, timeout);
+        waiting.set(id, { method, resolve, reject, timer });
+        socket.send(JSON.stringify({ id, method, params, sessionId }));
+      });
+    },
+  };
+}
+
+const tempRoot = await realpath(tmpdir());
+const profile = await mkdtemp(join(tempRoot, "oath-v2-chrome-"));
+const { server, origin } = await serve();
+let child, endpoint;
+let browserStderr = "";
+async function capture() {
+  const args = [
+    "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
+    "--disable-background-networking", "--disable-component-update", "--disable-default-apps",
+    "--no-first-run", "--no-default-browser-check", "--window-size=1920,1080", "about:blank",
+  ];
+  if (values.software) args.unshift("--use-angle=swiftshader", "--enable-unsafe-swiftshader");
+  child = spawn(binary, args, { stdio: ["ignore", "ignore", "pipe"], windowsHide: true });
+  child.stderr.setEncoding("utf8").on("data", chunk => { browserStderr = (browserStderr + chunk).slice(-5000); });
+  const launchFailed = new Promise((_, reject) => child.once("error", reject));
+  endpoint = await connect(await Promise.race([browserAddress(profile, child), launchFailed]));
+
+  const { targetId } = await endpoint.send("Target.createTarget", { url: "about:blank" });
+  const { sessionId } = await endpoint.send("Target.attachToTarget", { targetId, flatten: true });
+  const cdp = (method, params, timeout) => endpoint.send(method, params, sessionId, timeout);
+  const evaluate = async (expression, timeout) => {
+    const response = await cdp("Runtime.evaluate", { expression, awaitPromise: true, returnByValue: true, userGesture: true }, timeout);
+    if (response.exceptionDetails) throw Error(response.exceptionDetails.exception?.description ?? response.exceptionDetails.text);
+    return response.result.value;
+  };
+
+  const consoleErrors = [];
+  const warnings = [];
+  const net = { requests: new Set(), failed: [] };
+  const requestsById = new Map();
+  endpoint.subscribers.add(({ method, params, sessionId: owner }) => {
+    if (owner !== sessionId) return;
+    if (method === "Network.requestWillBeSent") {
+      net.requests.add(params.request.url);
+      requestsById.set(params.requestId, params.request.url);
+    }
+    if (method === "Network.loadingFailed") net.failed.push({ url: requestsById.get(params.requestId), error: params.errorText });
+    if (method === "Network.responseReceived" && params.response.status >= 400) {
+      net.failed.push({ url: params.response.url, status: params.response.status });
+    }
+    if (method === "Runtime.exceptionThrown") consoleErrors.push(params.exceptionDetails.exception?.description ?? params.exceptionDetails.text);
+    if (method === "Runtime.consoleAPICalled") {
+      const message = params.args.map(arg => arg.value ?? arg.description).join(" ");
+      if (params.type === "error" || params.type === "assert") consoleErrors.push(message);
+      if (params.type === "warning") warnings.push(message);
+    }
+    if (method === "Log.entryAdded") {
+      if (params.entry.level === "error") consoleErrors.push(params.entry.text);
+      if (params.entry.level === "warning") warnings.push(params.entry.text);
+    }
+  });
+  await Promise.all(["Page", "Runtime", "Network", "Log"].map(domain => cdp(`${domain}.enable`)));
+
+  const nextFrame = "new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))";
+  const viewport = async (width, height, dpr) => {
+    await cdp("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: dpr, mobile: false });
+    await evaluate(nextFrame);
+  };
+  const navigate = async path => {
+    const loaded = Promise.withResolvers();
+    const seenLoad = event => {
+      if (event.sessionId === sessionId && event.method === "Page.loadEventFired") loaded.resolve();
+    };
+    endpoint.subscribers.add(seenLoad);
+    try {
+      const result = await cdp("Page.navigate", { url: origin + path });
+      if (result.errorText) throw Error(result.errorText);
+      await Promise.race([loaded.promise, delay(7000, null, { ref: false }).then(() => { throw Error(`Page load timed out for ${path}.`); })]);
+    } finally {
+      endpoint.subscribers.delete(seenLoad);
+    }
+  };
+  await viewport(640, 360, 1);
+  await navigate("/v2/");
+  await evaluate(nextFrame);
+  const normalEntry = await evaluate(`({
+    title: document.title,
+    playerCanvas: Boolean(document.querySelector("#game")?.getContext("webgl2")),
+    verifyHook: Boolean(window.__oathM1),
+    errorVisible: !document.querySelector("#error")?.hidden,
+  })`);
+  assert(normalEntry.playerCanvas && !normalEntry.verifyHook && !normalEntry.errorVisible, "Normal game entry failed.");
+  await navigate("/v2/?verify");
+  let ready = false;
+  for (let i = 0; i < 100; i++) {
+    if (await evaluate("Boolean(window.__oathM1)")) {
+      ready = true;
+      break;
+    }
+    await delay(50);
+  }
+  assert(ready, `V2 verification hook unavailable. ${consoleErrors.join("\n")}`);
+  await evaluate(nextFrame);
+
+  const snapshot = () => evaluate("window.__oathM1.snapshot()");
+  const initial = await snapshot();
+  const right = { key: "ArrowRight", code: "ArrowRight", windowsVirtualKeyCode: 39 };
+  await cdp("Input.dispatchKeyEvent", { ...right, type: "keyDown" });
+  await evaluate(`new Promise(resolve => {
+    const start = window.__oathM1.snapshot().tick;
+    const advance = () => {
+      if (window.__oathM1.snapshot().tick >= start + 8) resolve();
+      else requestAnimationFrame(advance);
+    };
+    requestAnimationFrame(advance);
+  })`);
+  await cdp("Input.dispatchKeyEvent", { ...right, type: "keyUp" });
+  const keyboard = { before: initial.player.x, after: (await snapshot()).player.x };
+  assert(keyboard.after > keyboard.before, "The browser ArrowRight input did not move the player.");
+  const audio = { initial: initial.audio.state, afterInput: (await snapshot()).audio.state };
+  const mute = { key: "v", code: "KeyV", windowsVirtualKeyCode: 86 };
+  await cdp("Input.dispatchKeyEvent", { ...mute, type: "keyDown" });
+  await cdp("Input.dispatchKeyEvent", { ...mute, type: "keyUp" });
+  audio.mutedWithKey = (await snapshot()).audio.muted;
+  await cdp("Input.dispatchKeyEvent", { ...mute, type: "keyDown" });
+  await cdp("Input.dispatchKeyEvent", { ...mute, type: "keyUp" });
+  audio.unmutedWithKey = !(await snapshot()).audio.muted;
+  assert(audio.initial === "locked" && audio.afterInput === "running" && audio.mutedWithKey && audio.unmutedWithKey,
+    "Audio unlock or mute input failed.");
+
+  const out = resolve(values.out);
+  await mkdir(out, { recursive: true });
+  const availableStages = [
+    ["chamber", "Fixed camera chamber"],
+    ["shaft", "Scrolling shaft"],
+    ["shaft-clamp", "Shaft near camera clamp"],
+    ["windup", "Practice target wind-up"],
+    ["active", "Practice target active lane"],
+    ["target", "Practice target impact"],
+  ];
+  const stages = values.scene ? availableStages.filter(([scene]) => values.scene.includes(scene)) : availableStages;
+  if (values.scene?.some(scene => !availableStages.some(([id]) => id === scene))) {
+    throw Error(`Use --scene with ${availableStages.map(([id]) => id).join(", ")}.`);
+  }
+  const captures = [];
+  const captureSizes = [
+    { cssWidth: 640, cssHeight: 360, dpr: 1, suffix: "1x" },
+    { cssWidth: 640, cssHeight: 360, dpr: 2, suffix: "2x" },
+    { cssWidth: 480, cssHeight: 270, dpr: 2, suffix: "960x540-dpr2" },
+  ];
+  for (const { cssWidth, cssHeight, dpr, suffix } of captureSizes) {
+    await viewport(cssWidth, cssHeight, dpr);
+    for (const [scene, label] of stages) {
+      await evaluate(`window.__oathM1.stage(${JSON.stringify(scene)})`);
+      await evaluate(nextFrame);
+      const result = await snapshot();
+      const { data } = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+      const image = Buffer.from(data, "base64");
+      const width = image.readUInt32BE(16);
+      const height = image.readUInt32BE(20);
+      assert.deepEqual([width, height], [cssWidth * dpr, cssHeight * dpr]);
+      const file = `${scene}-${suffix}.png`;
+      await writeFile(join(out, file), image);
+      captures.push({ scene, label, file, width, height, dpr, staged: true, snapshot: result });
+    }
+  }
+
+  const viewportChecks = [];
+  const viewFixtures = [
+    { css: [640, 360, 1], backing: [0, 0, 640, 360] },
+    { css: [640, 360, 2], backing: [0, 0, 1280, 720] },
+    { css: [683, 384, 2], backing: [43, 24, 1280, 720] },
+    { css: [1024, 360, 1], backing: [192, 0, 640, 360] },
+    { css: [420, 240, 1], backing: [0, 2, 420, 236] },
+    { css: [1920, 1080, 1], backing: [0, 0, 1920, 1080] },
+  ];
+  for (const { css: [width, height, dpr], backing } of viewFixtures) {
+    await viewport(width, height, dpr);
+    const [x, y, w, h] = backing;
+    const sample = [(x + w / 5) / dpr, (y + h * 0.75) / dpr];
+    const checks = await evaluate(`({
+      center: window.__oathM1.pointer(${width / 2}, ${height / 2}),
+      offset: window.__oathM1.pointer(${sample.join(",")}),
+      corner: window.__oathM1.pointer(0, 0),
+      drawing: window.__oathM1.snapshot().drawing,
+    })`);
+    const actual = checks.drawing.viewport;
+    assert.deepEqual([actual.x, actual.y, actual.width, actual.height], backing);
+    assert(Math.abs(checks.center?.x - 320) <= 1.5 && Math.abs(checks.center?.y - 180) <= 1.5,
+      `Viewport center failed for ${width}×${height} at DPR ${dpr}.`);
+    assert(Math.abs(checks.offset?.x - 128) <= 0.01 && Math.abs(checks.offset?.y - 270) <= 0.01,
+      `Off-center pointer failed for ${width}×${height} at DPR ${dpr}.`);
+    if (x > 0 || y > 0) assert.equal(checks.corner, null, "A letterbox click mapped into the world.");
+    viewportChecks.push({ width, height, dpr, ...checks });
+  }
+
+  await evaluate("window.__oathM1.stage('shaft')");
+  const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount})`, Math.max(30000, frameCount * 110)) : null;
+  const final = await snapshot();
+  const [{ product, userAgent }, { gpu }] = await Promise.all([
+    endpoint.send("Browser.getVersion"), endpoint.send("SystemInfo.getInfo"),
+  ]);
+  const glErrors = [...new Set(captures.flatMap(capture => capture.snapshot.glErrors ?? []).concat(final.glErrors ?? []))];
+  const requests = [...net.requests].filter(url => /^https?:\/\//.test(url));
+  const network = {
+    local: requests.filter(url => new URL(url).origin === origin).map(url => new URL(url).pathname),
+    external: requests.filter(url => new URL(url).origin !== origin),
+    failed: net.failed,
+  };
+  const status = { consoleErrors: [...new Set(consoleErrors)], glErrors, warnings: [...new Set(warnings)], network };
+  const report = {
+    entry: "/v2/?verify", browser: product, userAgent, os: `${platform()} ${release()}`,
+    cpu: cpus()[0]?.model, memoryGiB: Math.round(totalmem() / 1024 ** 3),
+    gpu: { devices: gpu.devices, renderer: gpu.auxAttributes?.glRenderer, requestedSoftware: values.software },
+    normalEntry, captures, keyboard, audio, viewportChecks, profile: profileData, status,
+  };
+  await writeFile(join(out, "manifest.json"), JSON.stringify(report, null, 2) + "\n");
+  console.log(`Captured ${captures.length} frames and ${viewportChecks.length} viewport checks in ${out}.`);
+  const faults = [...status.consoleErrors, ...glErrors, ...network.external, ...network.failed];
+  assert.equal(faults.length, 0, JSON.stringify(status, null, 2));
+}
+
+try {
+  await capture();
+} catch (error) {
+  if (browserStderr) console.error(browserStderr);
+  throw error;
+} finally {
+  if (endpoint?.socket.readyState === WebSocket.OPEN) {
+    await endpoint.send("Browser.close", {}, undefined, 1000).catch(() => {});
+    endpoint.socket.close();
+  }
+  if (child?.pid && child.exitCode === null && child.signalCode === null) {
+    const exited = once(child, "exit");
+    child.kill();
+    await Promise.race([exited, delay(1800)]);
+  }
+  server.closeAllConnections();
+  server.close();
+  const freshProfile = await realpath(profile).catch(() => null);
+  const name = dirname(freshProfile ?? profile) === tempRoot ? relative(tempRoot, freshProfile ?? profile) : "";
+  if (name.startsWith("oath-v2-chrome-") && !isAbsolute(name)) {
+    await rm(freshProfile ?? profile, { recursive: true, force: true, maxRetries: 3 }).catch(error => console.warn(error.message));
+  }
+}

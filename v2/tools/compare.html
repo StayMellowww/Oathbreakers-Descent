@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oathbreaker's Descent · Capture comparison</title>
+  <style>
+    :root { color-scheme: dark; font: 15px system-ui, sans-serif; background: #111521; color: #e1e7ed; }
+    body { max-width: 1320px; margin: auto; padding: 24px; }
+    h1 { margin: 0 0 1rem; font-size: 1.45rem; }
+    form, .images { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    form { margin-bottom: 1rem; }
+    label { display: grid; gap: 0.4rem; align-content: start; }
+    select, button { padding: 0.45rem; font: inherit; background: #252c3b; color: inherit; border: 1px solid #44536a; border-radius: 3px; }
+    .controls { grid-column: 1 / -1; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+    .controls label { display: flex; align-items: center; gap: 0.5rem; }
+    figure { margin: 0; min-width: 0; }
+    canvas { width: 100%; height: auto; display: block; border: 1px solid #44536a; cursor: crosshair; }
+    figcaption, #status { color: #abb9c9; margin-top: 0.5rem; line-height: 1.5; overflow-wrap: anywhere; }
+    a { color: #a8d7ed; }
+    @media (max-width: 680px) { form, .images { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <h1>Capture comparison</h1>
+  <form>
+    <label>Left image<select id="left"></select></label>
+    <label>Right image<select id="right"></select></label>
+    <div class="controls">
+      <label>View <select id="zoom"><option value="1">Full frame</option><option value="2">2× focus</option><option value="4">4× focus</option></select></label>
+      <span>Click either panel to set the shared focus point.</span>
+      <a href="../">Play V2</a>
+      <a href="../docs/reviews/m01/manifest.json">Capture report</a>
+    </div>
+  </form>
+  <div class="images">
+    <figure>
+      <canvas id="left-image" width="640" height="360" aria-label="Left comparison image"></canvas>
+      <figcaption id="left-caption"></figcaption>
+    </figure>
+    <figure>
+      <canvas id="right-image" width="640" height="360" aria-label="Right comparison image"></canvas>
+      <figcaption id="right-caption"></figcaption>
+    </figure>
+  </div>
+  <p id="status" role="status"></p>
+  <script type="module" src="./compare.js"></script>
+</body>
+</html>
