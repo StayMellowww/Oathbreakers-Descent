@@ -28,3 +28,9 @@
 - Generated a 12-image shortlist and an 8-image correction round from the picked stills. Proposed locks: the round-2 Vessel turnaround and the round-2 Ring crossing. The stripped sheet and poses have documented defects. 24 images in total, ≈ $0.74.
 - Added `tools/image-metrics.mjs` for palette, darkness and framing comparisons against the anchor. [Review](../docs/reviews/m02a-references.md)
 - Owner route: the owner supplied chibi and standard Vessel concept sheets and chose chibi in game. Ran two Nano Banana rounds from the chibi sheet, 12 images, $0.48. The independent critic recommends locking round-2 `poses-a` as the sprite base and round-2 `stripped-b` with notes. It rejected the equipped turnarounds because the fittings drift between views. Fittings and the fall pose will be authored in code instead of a third stills round. This supersedes the porcelain-mask turnaround. 2a total ≈ $1.22. [Review](../docs/reviews/m02a-references.md#3--owner-design-route)
+
+## 2026-12-03 · Milestone 2b motion references
+
+- The owner approved the 2a locks. Copied the owner Vessel sheets, the owner-route r2 pose and stripped sheets and the r2 Ring crossing into `refs/locked/` with lock notes: fitting set, halo and rim accent, lore, and pose caveats.
+- Generated five Kling 2.5 Turbo Standard clips (idle, run, jump-fall, attack, stripped idle) from single-figure crops of the locked sheets, for $1.05. An independent critic marked all of them use-parts and none needing regeneration. Run start and stop, the jump arc, attack recovery, the slash trail, breathing and the stripped halo are authored in code.
+- Extracted 29 named keyframes and five contact sheets for the rig. [Review](../docs/reviews/m02b-motion.md)

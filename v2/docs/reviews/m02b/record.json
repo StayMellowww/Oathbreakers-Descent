@@ -1,0 +1,78 @@
+{
+  "batch": "2b motion clips (owner-approved $1.05)",
+  "date": "2026-12-03",
+  "estimatedTotalUsd": "1.05 (5 clips x 5 s x $0.042/s)",
+  "inputsNote": "Single-figure crops from refs/locked, 2x nearest-neighbour, centred on a 1280x720 navy canvas. Prompts are in the fal recipes.",
+  "clips": [
+    {
+      "clip": "clips/idle.mp4",
+      "endpoint": "fal-ai/kling-video/v2.5-turbo/standard/image-to-video",
+      "request_id": "01a23f34-6029-7851-bd56-a5f9610e3fc3",
+      "input": "clip-inputs/idle.png",
+      "inputSha256": "e3c2cf7347ac5bf3bd1c8e3cf73e4eb2248a491465385d1db95a68e2cbb0b132",
+      "cropFrom": "refs/locked/vessel-poses.png crop 240x260+50+240",
+      "settings": {
+        "duration": "5",
+        "cfg_scale": 0.6
+      },
+      "sha256": "fc411a33f438d3e61e8bb02eb0df93d0b00682ec5a381779959aa17d5b835f51",
+      "format": "1280x720, 24 fps, 121 frames, 5.04 s"
+    },
+    {
+      "clip": "clips/run.mp4",
+      "endpoint": "fal-ai/kling-video/v2.5-turbo/standard/image-to-video",
+      "request_id": "01a23f34-5f9c-7b00-85c3-2a97e89c4c81",
+      "input": "clip-inputs/run.png",
+      "inputSha256": "4cc0bda39d678cdad7712a0ceb231aa9b1bce06b6f984ab48ce6354347178b0a",
+      "cropFrom": "refs/locked/vessel-poses.png crop 220x260+290+240",
+      "settings": {
+        "duration": "5",
+        "cfg_scale": 0.6
+      },
+      "sha256": "22ebc3b580bc28149a78438aa287d35ad999bb691b2e830bebcd018c8d076b34",
+      "format": "1280x720, 24 fps, 121 frames, 5.04 s"
+    },
+    {
+      "clip": "clips/jump-fall.mp4",
+      "endpoint": "fal-ai/kling-video/v2.5-turbo/standard/image-to-video",
+      "request_id": "01a23f34-5fc8-7072-b67c-b8805f9ef132",
+      "input": "clip-inputs/run.png",
+      "inputSha256": "4cc0bda39d678cdad7712a0ceb231aa9b1bce06b6f984ab48ce6354347178b0a",
+      "cropFrom": "refs/locked/vessel-poses.png crop 220x260+290+240",
+      "settings": {
+        "duration": "5",
+        "cfg_scale": 0.6
+      },
+      "sha256": "a8ae7dc205426f1f1b3e3df355364da26f851c4843ed770fb4161c205b9fadf4",
+      "format": "1280x720, 24 fps, 121 frames, 5.04 s"
+    },
+    {
+      "clip": "clips/attack.mp4",
+      "endpoint": "fal-ai/kling-video/v2.5-turbo/standard/image-to-video",
+      "request_id": "01a23f34-5fd9-7e53-b8f3-0a1b4697458d",
+      "input": "clip-inputs/attack.png",
+      "inputSha256": "627333e022fecc835c3d9fa65519d356646249a2d3864ff9740ff85fbb35ddd0",
+      "cropFrom": "refs/locked/vessel-poses.png crop 320x260+1010+240",
+      "settings": {
+        "duration": "5",
+        "cfg_scale": 0.6
+      },
+      "sha256": "c02305dbf13ffd6d79dd19a0921406bfd6dcdb5bbc60158b0d93b28c916d2d54",
+      "format": "1280x720, 24 fps, 121 frames, 5.04 s"
+    },
+    {
+      "clip": "clips/stripped-idle.mp4",
+      "endpoint": "fal-ai/kling-video/v2.5-turbo/standard/image-to-video",
+      "request_id": "01a23f34-5f98-7ea1-b530-063334042297",
+      "input": "clip-inputs/stripped-idle.png",
+      "inputSha256": "d9ae14a8a21472ddabab4de2549580676296c23908a29a495ff2a1956473c8b6",
+      "cropFrom": "refs/locked/vessel-stripped.png crop 260x300+270+220",
+      "settings": {
+        "duration": "5",
+        "cfg_scale": 0.6
+      },
+      "sha256": "75acbfd693cd954c808b65666f2429cff8799d3269cc257f229d199960f95100",
+      "format": "1280x720, 24 fps, 121 frames, 5.04 s"
+    }
+  ]
+}

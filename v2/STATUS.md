@@ -1,8 +1,8 @@
 # V2 status
 
-Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest [review](docs/reviews/m01-feel.md).
+Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([2b motion](docs/reviews/m02b-motion.md)).
 
-**Branch:** `v2/metroidvania` · **Current gate:** Milestone 2a owner-route stills are ready. Locking, the sprite fitting set and the 2b motion budget wait for owner approval.
+**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. Stills are locked and motion clips are reviewed. Next: the Vessel rig in code, then the lit Reliquary Ring crossing, then a pause for owner review.
 
 ## Milestones
 
@@ -13,21 +13,24 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
   - [x] Camera never moves vertically; rooms are at most 45 rows. The shaft is now the stacked Shaft Head (80×45) and Shaft Floor (120×45) with edge transitions.
   - [x] Landing shake starts above 96 px; the 344 px drop still shakes at the 7 px cap.
   - [x] Verifier passes 20 checkpoints; Chrome capture has 24 frames with zero errors.
-- [ ] 2a · Reference stills (2026-12-03) — [review](docs/reviews/m02a-references.md)
+- [x] 2a · Reference stills (2026-12-03) — [review](docs/reviews/m02a-references.md)
   - [x] Pilot: Nano Banana Edit chosen for the Vessel, FLUX.2 Flash Edit for environments (independent critic agreed).
   - [x] Shortlist round 1 and critic round 2 corrections. 24 images, ≈ $0.74 total.
   - [x] Added `tools/image-metrics.mjs` (PNG palette and framing metrics, no dependencies).
   - [x] Owner supplied Vessel concept sheets (`refs/owner-concepts/`). The owner chose chibi in game and standard for portraits.
   - [x] Owner route: two rounds from the chibi sheet (12 images, $0.48). The critic locks r2 `poses-a` (sprite base) and r2 `stripped-b` with notes, rejects the equipped sheets, and advises no third round. 2a total ≈ $1.22.
-  - [ ] Owner: approve the locks (owner sheets, r2 `poses-a`, r2 `stripped-b`, `ring-b`), the sprite fitting set (wings, buckler and one glow on the sprite, the rest in portraits), the accent and lore defaults, and the $1.05 motion budget for 2b.
-- [ ] 2b · Motion and hub
+  - [x] Owner approved (2026-12-03): the locks, the sprite fitting set (wings, buckler and one glow; chalice, band and veil in portraits only), the accent and lore defaults, and the $1.05 motion budget.
+- [ ] 2b · Motion and hub — [motion review](docs/reviews/m02b-motion.md)
+  - [x] Locked the owner sheets, the pose sheet, the stripped sheet and the Ring crossing in `refs/locked/` with lock notes.
+  - [x] Five Kling clips ($1.05): an independent critic marked all of them use-parts, none needing regeneration. 29 keyframes extracted.
+  - [ ] Vessel rig in code (states, fitting layers, halo, rim light) timed from the keyframe table.
+  - [ ] Build and light the Reliquary Ring crossing, then pause for owner review.
+  - [ ] Rest of the Narthex, NPC dialogue, inventory shell, ambience and UI cues, and the Malakor V1 baseline (after that review).
 - [ ] 3 · One boss
 - [ ] 4 · Regions
 - [ ] 5 · Finish
 
 ## Open items
-
-- Nothing is in `refs/locked/` yet beyond the cathedral anchor; locking happens after owner approval.
 
 - Iris Xe hardware-floor performance run, physical controller play and audible output check are still pending from Milestone 1.
 - The vertical transition has no visual fade yet; it cuts on the tick the body leaves the edge.

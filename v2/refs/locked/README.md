@@ -1,18 +1,23 @@
 # Locked V2 reference record
 
-| Reference | Source | Use |
-| --- | --- | --- |
-| Gothic Cathedral of Mist and Light | [Owner-supplied original](../../../main-ref/Gothic%20Cathedral%20of%20Mist%20and%20Light.png) | Primary anchor for depth, framing, lighting and material palette. |
+All files here are references only and never ship. Derive later images from these. Provenance, prompts and seeds for generated files are in the linked `record.json`.
 
-Original dimensions are 1672×941. SHA-256 is `187b3e3aa65a5461663e4454dfadb109add6058b44599d679afd456abb5c8a27`. This record points to the local original in `main-ref/`. Keep the file there when working on this branch. Milestone 0 selected no generated studies.
+| Reference | Source | SHA-256 | Use |
+| --- | --- | --- | --- |
+| Gothic Cathedral of Mist and Light | [Owner-supplied original](../../../main-ref/Gothic%20Cathedral%20of%20Mist%20and%20Light.png), 1672×941 | `187b3e3a…8a27` | Primary anchor for depth, framing, lighting and material palette. |
+| [vessel-owner-chibi.webp](vessel-owner-chibi.webp) | Owner concept sheet | `2d714b4c…c534` | **Vessel design authority**, in-game chibi proportions. |
+| [vessel-owner-standard.webp](vessel-owner-standard.webp) | Owner concept sheet | `9c16d9a3…f6b8` | Portraits, dialogue and pause screen. |
+| [vessel-poses.png](vessel-poses.png) | Nano Banana Edit, [owner route r2](../../docs/reviews/m02a/owner-route/round-2/record.json) `poses-a` | `608f73d8…b3a8` | **Canonical sprite base**: idle, run and attack silhouette, cloak mass, sword length. |
+| [vessel-stripped.png](vessel-stripped.png) | Nano Banana Edit, owner route r2 `stripped-b` | `221c2d82…9e06` | Body under the cloak, diminished silhouette, broken halo. |
+| [ring-crossing.png](ring-crossing.png) | FLUX.2 Flash Edit, [2a round 2](../../docs/reviews/m02a/round-2/record.json) `ring-b` | `20c4bfe4…d504` | Reliquary Ring crossing: tiers, lighting, framing. |
 
-## Pending 2a candidates (not locked)
+Locked 2026-12-03 with owner approval. The full hashes are in the source records and in `sha256sum v2/refs/locked/*`.
 
-Proposed in the [2a review](../../docs/reviews/m02a-references.md), awaiting owner approval:
+## Lock notes (owner-approved)
 
-- The owner's concept sheets: `refs/owner-concepts/vessel-sheet-chibi.webp` (in-game design authority) and `vessel-sheet-standard.webp` (portraits).
-- `docs/reviews/m02a/owner-route/round-2/vessel-poses-a.png`: canonical sprite base, locked with notes.
-- `docs/reviews/m02a/owner-route/round-2/vessel-stripped-b.png`: stripped body, locked with notes.
-- `docs/reviews/m02a/round-2/ring-b.png`: Reliquary Ring crossing (FLUX.2 Flash Edit).
-
-The earlier round-2 `vessel-turn-a` (porcelain mask) is superseded by the owner design. Approved files will be copied here with their records.
+- **Sprite fittings:** the sprite carries the wings (2–3 px), the buckler (a 3–4 px disc) and one warm glow (lantern or censer). Each is a separate code layer that disappears when its Relic is sacrificed. The chalice, gold band and veil appear only in portraits and on the pause screen.
+- **Accent:** the pale thorned halo and a thin lavender rim light. When stripped, the halo dims to grey-violet with gaps; the crack pattern is defined in code.
+- **Lore:** V1's stitched linen body sits under the hood.
+- **Poses:** idle in the sheet is 3/4, so take the side profile from run. Jump and fall are authored in code from run and checked against the motion clips. The stripped front view has no sword; add it in code.
+- **Ring:** the still shows ten sockets. The game has seven, authored in code.
+- **Superseded:** the porcelain-mask `vessel-turn-a` from 2a round 2 is not locked.
