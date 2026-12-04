@@ -20,4 +20,5 @@ Locked 2026-12-03 with owner approval. The full hashes are in the source records
 - **Lore:** V1's stitched linen body sits under the hood.
 - **Poses:** idle in the sheet is 3/4, so take the side profile from run. Jump and fall are authored in code from run and checked against the motion clips. The stripped front view has no sword; add it in code.
 - **Ring:** the still shows ten sockets. The game has seven, authored in code.
+- **Superseded for the sprite (2026-12-04):** the owner's simplified concept [`refs/owner-concepts/vessel-simplified.png`](../owner-concepts/vessel-simplified.png) (`15ce2c98…483c`) is now the in-game sprite authority. The sprite carries no wings, buckler or lantern, and shows no sword; the slash is a crescent. Relic loss shows on the halo. `vessel-poses.png` and the fitting notes above still apply to portraits.
 - **Superseded:** the porcelain-mask `vessel-turn-a` from 2a round 2 is not locked.

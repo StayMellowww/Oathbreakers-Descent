@@ -1,15 +1,33 @@
 export const STEP_MS = 1000 / 60;
-export const COYOTE_MS = 100;
-export const BUFFER_MS = 120;
+// Combat geometry and other ported V1 distances stay at V1 × 4/3. The body and its movement follow
+// the measured Emberwick profile instead (docs/reference/emberwick.md).
 export const LEGACY_SCALE = 4 / 3;
 export const scaleLegacy = value => value * LEGACY_SCALE;
-export const BASE_JUMP = scaleLegacy(48);
-export const WINGS_JUMP = scaleLegacy(36);
-export const POGO_HEIGHT = scaleLegacy(44);
-export const RUN_STEP = scaleLegacy(1.5);
-const CORNER_SHIFTS = [1, -1, 2, -2, 3, -3, 4, -4].map(scaleLegacy);
+
+// Movement in px/s and px/s² at 60 Hz, as measured tick by tick. Bodies store px per tick.
+export const MOVE = Object.freeze({
+  runMax: 120, runAccel: 1200, runDecel: 1400, runTurn: 1800, airMult: 0.65,
+  gravity: 900, hangSpeed: 40, maxFall: 300, fastFall: 400,
+  jumpSpeed: 285, jumpCut: 0.45, wingsSpeed: 240, pogoSpeed: 240,
+  dashSpeed: 280, dashExit: 160,
+  coyoteMs: 100, bufferMs: 100, corner: 4, ledgePop: 4,
+});
+export const COYOTE_MS = MOVE.coyoteMs;
+export const BUFFER_MS = MOVE.bufferMs;
+export const perTick = speed => speed / 60;
+const GRAVITY = MOVE.gravity / 3600;
+// Peak height of a launch held to the apex: full gravity down to the hang speed, then half.
+export function riseFor(speed) {
+  const v = perTick(speed), hang = perTick(MOVE.hangSpeed);
+  let vy = -v, y = 0, peak = 0;
+  while (vy < 0) { vy += Math.abs(vy) < hang ? GRAVITY / 2 : GRAVITY; y += vy; peak = Math.min(peak, y); }
+  return -peak;
+}
+export const JUMP_RISE = riseFor(MOVE.jumpSpeed);
+export const WINGS_RISE = riseFor(MOVE.wingsSpeed);
+const CORNER_SHIFTS = [1, -1, 2, -2, 3, -3, 4, -4];
 const CONTACT_EPSILON = 1e-7;
-const FLOOR_PROBE = scaleLegacy(.01);
+const FLOOR_PROBE = .01;
 
 export const rect = (x, y, w, h) => ({ kind: "box", x, y, w, h });
 export const circle = (x, y, r) => ({ kind: "circle", x, y, r });
@@ -185,41 +203,71 @@ export class TileMap {
   }
 }
 
-export function launch(body, height) {
-  body.gravity = height / 128;
-  body.vy = -height / 8;
+export function launch(body, speed) {
+  body.vy = -perTick(speed);
   body.grounded = false;
   body.coyote = 0;
   body.canCut = true;
+  body.holding = true;
 }
 
-export function stepBody(body, map, { move, jump, released, doubleJump, suspended = false, dash = 0 }) {
+const approach = (value, target, step) =>
+  value < target ? Math.min(target, value + step) : Math.max(target, value - step);
+
+// One 60 Hz step. move is the stick (-1..1, scaled by run modifiers). A drive replaces the
+// body's own motion for the tick: {vx} moves level with no gravity (a dash or its freeze).
+export function stepBody(body, map, { move = 0, jump, released, doubleJump, down = false, drive = null }) {
   body.buffer = jump ? BUFFER_MS : Math.max(0, body.buffer - STEP_MS);
   const wasGrounded = body.grounded;
   if (wasGrounded) body.coyote = COYOTE_MS;
-  if (!suspended && body.buffer > 1e-7) {
+  if (!drive && body.buffer > 1e-7) {
     if (body.grounded || body.coyote > 1e-7) {
-      launch(body, BASE_JUMP);
+      launch(body, MOVE.jumpSpeed);
       body.buffer = 0;
     } else if (jump && doubleJump && !body.usedWings) {
-      launch(body, WINGS_JUMP);
+      launch(body, MOVE.wingsSpeed);
       body.usedWings = true;
       body.buffer = 0;
     }
   }
-  if (released && body.canCut && body.vy < 0) {
-    body.vy *= 0.5;
-    body.canCut = false;
+  if (released) {
+    body.holding = false;
+    if (body.canCut && body.vy < 0) { body.vy *= MOVE.jumpCut; body.canCut = false; }
   }
-  const dy = suspended ? 0 : body.vy + body.gravity / 2;
-  if (!suspended) body.vy += body.gravity;
-  const contact = map.move(body, move * RUN_STEP + dash, dy);
+  if (drive) {
+    body.vx = drive.vx;
+    body.vy = 0;
+  } else {
+    const target = move * perTick(MOVE.runMax);
+    const rate = target === 0 ? MOVE.runDecel : body.vx !== 0 && Math.sign(target) !== Math.sign(body.vx) ? MOVE.runTurn : MOVE.runAccel;
+    body.vx = approach(body.vx, target, rate / 3600 * (wasGrounded ? 1 : MOVE.airMult));
+    const hang = body.holding && Math.abs(body.vy) < perTick(MOVE.hangSpeed);
+    body.vy = Math.min(body.vy + (hang ? GRAVITY / 2 : GRAVITY), perTick(down ? MOVE.fastFall : MOVE.maxFall));
+  }
+  const intended = body.vx;
+  const before = body.x;
+  const contact = map.move(body, body.vx, body.vy);
+  // Ledge pop: a body falling against a lip at most 4 px above its feet steps up onto it.
+  if (!contact.grounded && body.vy > 0 && Math.abs(body.x - before - intended) > 1e-6) {
+    for (let lift = 1; lift <= MOVE.ledgePop; lift++) {
+      const probe = { ...body, y: body.y - lift };
+      if (map.embedded(probe)) break;
+      const moved = { ...probe };
+      map.move(moved, intended - (body.x - before), 0);
+      if (Math.abs(moved.x - body.x - (intended - (body.x - before))) < 1e-6) {
+        body.x = moved.x; body.y = probe.y; body.vy = 0;
+        contact.grounded = map.move(body, 0, 0.01).grounded;
+        break;
+      }
+    }
+  }
+  if (Math.abs(body.x - before - intended) > 1e-6 && !drive) body.vx = body.x - before;
   body.grounded = contact.grounded;
   if (!wasGrounded) body.coyote = Math.max(0, body.coyote - STEP_MS);
   if (contact.grounded) {
     body.vy = 0;
-    body.gravity = BASE_JUMP / 128;
     body.usedWings = false;
+    body.holding = false;
   } else if (contact.ceiling) body.vy = 0;
   return contact;
 }

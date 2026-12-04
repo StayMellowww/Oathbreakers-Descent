@@ -1,7 +1,8 @@
-import { WINGS_JUMP, capsule, circle, rect, scaleLegacy as px, sector } from "../engine/physics.js";
+import { WINGS_RISE, capsule, circle, rect, scaleLegacy as px, sector } from "../engine/physics.js";
 
-export const DASH_TICKS = 10;
-export const DASH_STEP = px(11.5);
+// Dash: three freeze ticks, then twelve ticks at the dash speed (docs/reference/emberwick.md).
+export const DASH_FREEZE = 3;
+export const DASH_TICKS = DASH_FREEZE + 12;
 export const LANTERN_RADIUS = px(80);
 // Entities advance on their creation tick. Age 22 is 21 ticks after the thrust.
 export const ECHO_FRAME = 22;
@@ -24,7 +25,7 @@ export const WEAPONS = [
 
 export const RELICS = [
   { id:"censer", name:"Censer of Wrath", loss:"Third-hit ember burst" },
-  { id:"wings", name:"Wings of Pride", loss:`${WINGS_JUMP} px second jump` },
+  { id:"wings", name:"Wings of Pride", loss:`${Math.round(WINGS_RISE)} px second jump` },
   { id:"chalice", name:"Chalice of Gluttony", loss:"+1 Mask Focus echo" },
   { id:"aegis", name:"Aegis of Sloth", loss:"Timed frontal guard" },
   { id:"crown", name:"Gilded Crown of Greed", loss:"Delayed +3 Soul tithe" },

@@ -3,6 +3,8 @@ import { GameClock } from "./engine/clock.js";
 import { Input } from "./engine/input.js";
 import { Renderer } from "./engine/renderer.js";
 import { Practice } from "./game/practice.js";
+import { ROOM_IDS } from "./game/rooms.js";
+import { VIEWS } from "./engine/renderer.js";
 
 const canvas = document.querySelector("#game");
 const error = document.querySelector("#error");
@@ -17,13 +19,15 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const gameplayKeys = new Set([
   "KeyA", "KeyD", "KeyW", "KeyS", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown",
   "Space", "KeyJ", "KeyK", "KeyQ", "KeyU", "KeyC", "KeyM", "KeyL", "ShiftLeft", "ShiftRight",
-  "KeyV", "KeyR",
+  "KeyV", "KeyR", "KeyG",
 ]);
+const startRoom = ROOM_IDS.includes(query.get("room")) ? query.get("room") : "chamber";
 
 const ROOM_LABELS = {
   chamber: "Practice Chamber · Descent to the right",
   shaft: "Shaft Head · Drop through the pit · Chamber door on the left",
   "shaft-floor": "Shaft Floor · Climb the west stair back to the pit",
+  ring: "Reliquary Ring · The walk doors open when the Narthex is built · G cycles debug views",
 };
 
 if (verify) document.documentElement.classList.add("capture");
@@ -33,7 +37,7 @@ function start() {
   const audio = new CathedralAudio();
   const input = new Input();
   const clock = new GameClock();
-  const game = new Practice(cue => audio.play(cue));
+  const game = new Practice(cue => audio.play(cue), startRoom);
   const test = { paused: false, frame: null, drawing: null };
   let audioPending = null;
   let shownRoom, shownDevice, shownHealth;
@@ -91,6 +95,10 @@ function start() {
     event.preventDefault();
     if (event.code === "KeyV") {
       if (!event.repeat) toggleSound();
+      return;
+    }
+    if (event.code === "KeyG") {
+      if (!event.repeat) game.view = VIEWS[(VIEWS.indexOf(game.view ?? "final") + 1) % VIEWS.length];
       return;
     }
     if (event.code === "KeyR") {

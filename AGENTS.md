@@ -14,13 +14,13 @@ Stop after each milestone, show the result and wait for owner approval. Never st
 
 ## Concept
 
-A gothic pixel-art metroidvania in the genre of Hollow Knight, benchmarked against Emberwick for rendering, lighting, depth, animation and feel. The twist is reverse progression: the Vessel sacrifices one of seven Relics to open each Keeper's trial. Keep the V1 story, characters, seven Keepers, Vespera, relic sacrifice, forge and weapons, and both endings.
+A gothic pixel-art metroidvania in the genre of Hollow Knight, benchmarked against Emberwick for rendering, lighting, depth, animation and feel. Since 2026-12-04 the owner has made Emberwick the base for body size, movement and animation method: match the numbers and techniques measured in [`v2/docs/reference/emberwick.md`](v2/docs/reference/emberwick.md), never its code, art, characters, names or levels. The twist is reverse progression: the Vessel sacrifices one of seven Relics to open each Keeper's trial. Keep the V1 story, characters, seven Keepers, Vespera, relic sacrifice, forge and weapons, and both endings.
 
 ## Engine and resolution
 
 - WebGL2 renderer, vanilla JavaScript ES modules, procedural WebAudio. No external libraries or CDNs in the game. Everything ships offline so it can be packaged with Electron or Tauri.
 - Internal resolution **640×360**, integer upscaled with letterboxing (3× at 1920×1080). Physics, light radii and pointer coordinates stay in logical pixels. Draw assets at 1:1.
-- Fixed 60 Hz simulation. Ported V1 distances, speeds, gravity, hitboxes and boss positions are multiplied by 4/3. Timings in ticks or milliseconds stay unchanged.
+- Fixed 60 Hz simulation. The hero body (8×16) and its movement (acceleration, gravity, jump, dash, pogo, coyote and buffer) use the measured Emberwick profile in `MOVE` ([`v2/src/engine/physics.js`](v2/src/engine/physics.js)). Ported V1 combat geometry, enemy and boss sizes and positions, and other distances are multiplied by 4/3. Timings in ticks or milliseconds stay unchanged.
 - Rooms are text grids of 8×8 tiles, with collision kept separate from art. **A room is at most 45 rows (360 px) tall.** Wider rooms scroll horizontally.
 - **The camera never moves vertically.** One-screen rooms hold the camera still; wider rooms centre the player horizontally with smoothing and clamps. Vertical travel uses stacked rooms joined by edge transitions that carry the body, velocity and fall apex across. Boss arenas may frame the fight.
 - Landing shake applies only to falls clearly larger than a full jump: it starts above 96 px and caps at 7 px.
@@ -28,7 +28,7 @@ A gothic pixel-art metroidvania in the genre of Hollow Knight, benchmarked again
 
 ## Anti-softlock rule
 
-Every required route, hub return and boss gate must be traversable with all seven Relics sacrificed, zero starting Soul and the Oathblade: base jump (64 px), sword-pogo off anchors and hazards, and switches. Every required drop has a way back up. Prove it with the room verifier, which drives the real controller.
+Every required route, hub return and boss gate must be traversable with all seven Relics sacrificed, zero starting Soul and the Oathblade: base jump (43 px; route rises are at most 32 px, 40 px only where a room says so), sword-pogo off anchors and hazards (32 px bounce), and switches. Every required drop has a way back up. Prove it with the room verifier, which drives the real controller.
 
 ## Look
 
@@ -47,7 +47,8 @@ Run from the repository root:
 
 - `node v2/tools/serve.mjs` — local server; play at `http://127.0.0.1:4173/v2/`.
 - `node v2/tools/verify-rooms.mjs [--out file]` — room and controller verifier. Replays routes with the production controller and checks room heights, the fixed camera row, landing shake, pogo, V1/V2 parity, coyote and buffer, corner correction, clock and gamepad.
-- `node v2/tools/capture.mjs [--scene id] [--out dir] [--frames n]` — headless Chrome captures at 640×360, 1280×720 and 960×540 (DPR 2), viewport checks, console/WebGL/network logs and a frame-time profile.
+- `node v2/tools/capture.mjs [--scene id] [--out dir] [--frames n] [--profile-scene shaft|ring] [--software]` — headless Chrome captures at 640×360, 1280×720 and 960×540 (DPR 2), viewport checks, console/WebGL/network logs and a frame-time profile with per-pass GPU timings. `--software` runs SwiftShader as a worst-case stand-in, not a hardware sample.
+- Lit rooms: open `v2/?room=ring` to start in the Reliquary Ring. `G` cycles the renderer debug views (final, albedo, normal, depth, occluder, light, bloom).
 - `node v2/tools/rig-sheet.mjs [--out file] [--scale n]` — renders every Vessel pose, full and stripped, plus the swing, to a PNG without a browser.
 - `v2/tools/compare.html` — side-by-side comparison against locked references.
 

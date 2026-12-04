@@ -31,8 +31,9 @@ function stepTarget(target, player) {
 }
 
 export class Practice {
-  constructor(cue = () => {}) {
+  constructor(cue = () => {}, start = "chamber") {
     this.cue = cue;
+    this.start = start;
     this.camera = new Camera();
     this.tick = 0;
     this.reset();
@@ -42,7 +43,7 @@ export class Practice {
     this.player = new Player({
       gates: RELICS.map(relic => relic.id), spent: {}, slots: [0, null], active: 0, hp: 3, soul: 0,
     }, this.cue);
-    this.enter("chamber");
+    this.enter(this.start);
   }
 
   enter(id, fromPortal = false) {

@@ -17,6 +17,7 @@ const { values } = parseArgs({
     out: { type: "string", default: defaultOutput },
     frames: { type: "string", default: "600" },
     scene: { type: "string", multiple: true },
+    "profile-scene": { type: "string", default: "shaft" },
     software: { type: "boolean", default: false },
   },
 });
@@ -233,7 +234,19 @@ async function capture() {
     ["rig-stripped", "Vessel rig idle with every Relic sacrificed"],
     ["rig-run", "Vessel rig mid-run"],
     ["rig-slash", "Vessel rig Oathblade active frame and crescent"],
-    ["rig-fall", "Vessel rig falling into the shaft pit"],
+    ["rig-fall", "Vessel rig falling mid-air in the chamber"],
+    ["ring-full", "Reliquary Ring lit, every Relic worn, sockets empty"],
+    ["ring-zero", "Reliquary Ring lit, every Relic sacrificed into the sockets"],
+    ["ring-tier", "Reliquary Ring from the east loft"],
+    ["ring-terrace", "Vessel on the dark west terrace masonry"],
+    ["ring-terrace-zero", "Stripped Vessel on the terrace, no personal Lantern light"],
+    ["ring-stair", "Vessel on the east stair"],
+    ["ring-albedo", "Ring debug view: albedo"],
+    ["ring-normal", "Ring debug view: normals"],
+    ["ring-depth", "Ring debug view: layer depth"],
+    ["ring-occluder", "Ring debug view: occluders"],
+    ["ring-light", "Ring debug view: light only"],
+    ["ring-bloom", "Ring debug view: bloom and emissive"],
   ];
   const stages = values.scene ? availableStages.filter(([scene]) => values.scene.includes(scene)) : availableStages;
   if (values.scene?.some(scene => !availableStages.some(([id]) => id === scene))) {
@@ -291,8 +304,9 @@ async function capture() {
     viewportChecks.push({ width, height, dpr, ...checks });
   }
 
-  await evaluate("window.__oathM1.stage('shaft')");
-  const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount})`, Math.max(30000, frameCount * 110)) : null;
+  const profileScene = values["profile-scene"] === "ring" ? "ring" : "shaft";
+  await evaluate(`window.__oathM1.stage(${JSON.stringify(profileScene === "ring" ? "ring-full" : "shaft")})`);
+  const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount}, ${JSON.stringify(profileScene)})`, Math.max(30000, frameCount * 110)) : null;
   const final = await snapshot();
   const [{ product, userAgent }, { gpu }] = await Promise.all([
     endpoint.send("Browser.getVersion"), endpoint.send("SystemInfo.getInfo"),

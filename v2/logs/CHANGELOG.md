@@ -52,3 +52,64 @@
 - Lifted the greybox backdrop to mid-value mist.
 - The critic took two rounds and cleared round 5 for owner review.
 - Round 6, from owner direction: removed skin and the hand, so the arm is ink. The hood is a void with glowing eyes and blinks. Added an idle look-around through side, front and back hood views, driven by a cosmetic `player.stillSince`. The verifier checks the look order. [Review](../docs/reviews/m02b-motion.md#owner-feedback-emberwick-style-rework-rounds-45)
+
+## 2026-12-04 · 2b Reliquary Ring crossing
+
+- Rebuilt the renderer as G-buffer, lighting, bloom and present passes:
+  - up to 32 point lights with occluder shadows on background layers
+  - depth fog, haze in-scatter, enveloped light shafts, bottom mist and ordered dither
+  - half-resolution bloom limited to near layers
+  - debug views, cycled with `G`, and per-pass GPU timing
+  - unlit grey-box rooms render byte-identical to before
+- Added material modules (stone, iron, banner cloth, wax, pale flora, arch and spire helpers) and the single-screen Ring crossing at `?room=ring`.
+  - The crossing has west and east routes with 56 px rises and sealed doors to Vespera's perch and Roland's muster.
+  - The Ring has seven sockets that glow with sacrificed Relics, plus a veil.
+  - Lanterns sway and the Vessel carries a personal Lantern light.
+- Added Ring capture stages, a `--profile-scene ring` option and Ring checks in the verifier.
+- The critic took two rounds and cleared round 2 for owner review. [Review](../docs/reviews/m02b-ring.md)
+
+## 2026-12-04 · 2b simplified Vessel (owner concept)
+
+- Stored the owner's simplified concept at `refs/owner-concepts/vessel-simplified.png` and made it the in-game sprite authority (lock note added).
+- Redrew `vessel-rig.js` by hand at about 21 px plus the halo:
+  - a grey-violet hood over a black void with one glowing eye, and a solid floating halo with five spikes
+  - hand-drawn capes and stick legs with a 1 px outline
+  - no sword or fittings drawn
+  - a faint emissive floor on the hood and cape for lit rooms
+- Added `drawVesselEffects`: the crescent slash (with up and down variants), cast sparkles, dash streaks and the focus aura. Wired them into the game.
+- Rebuilt `tools/rig-sheet.mjs` with the concept-frame row and a `--bg mist` option. The verifier now checks the halo swap and the slash and dash effects.
+- The critic took two rounds and cleared round 8. [Review](../docs/reviews/m02b-motion.md#owner-concept-simplified-vessel-rounds-78)
+
+## 2026-12-04 · 2b Emberwick base (round 9)
+
+- Played the public Emberwick demo through its debug handle, tick by tick. Covered idle, run, turn, both jumps, the attacks, dash, flare and heal, a tour of all 15 rooms and clips of 37 enemies. Wrote the study to [docs/reference/emberwick.md](../docs/reference/emberwick.md): numbers, animation method, enemies, landscape and features. Observations only; nothing copied.
+- Movement now follows the measured profile (`MOVE` in `src/engine/physics.js`):
+  - an 8×16 body
+  - acceleration and deceleration, with a turn brake and an air multiplier
+  - half gravity at the apex while jump is held
+  - a 43 px full jump and an 18 px tap
+  - the dash's three-tick freeze and 56 px drive
+  - a 240 px/s pogo and second jump
+  - 100 ms coyote and buffer, 4 px corner correction, a 4 px ledge pop
+  
+  Combat geometry stays at V1 × 4/3. AGENTS.md was updated to match. The movement tables in PORTING and PLAN are superseded.
+- Re-cut the Shaft Floor stair and east steps and the chamber's pogo shelf, and added five Ring step shelves. Route rises are at most 32 px; one 40 px climb is marked in the grid.
+- Rebuilt `vessel-rig.js` as a live rig to the owner's design:
+  - pose targets driving springs
+  - hood point and cape hem lagging in world space
+  - two-bone legs and a planted run
+  - a sculpt and outline raster every frame
+  - rescaled effects
+  
+  Added `tools/rig-motion.mjs`. The verifier checks the run, jump and dash profile, the new route (24 checkpoints), the pogo ledge, the 32 px Ring rises, run phases and spring lag. [Review](../docs/reviews/m02b-motion.md#emberwick-base-body-movement-and-live-rig-round-9-2026-12-04)
+
+## 2026-12-04 · 2b Vessel critic rounds 10–13
+
+- Applied four critic rounds to the live rig:
+  - new rise, fall, wind-up, dash and run poses (run lean ~13°, the cape a drooping wedge)
+  - a 1 px hem lag clamp
+  - a thin 19 px crescent and a lifted up-slash
+  - the focus aura behind the body
+  - the halo rebuilt to the owner concept: a half-ring with seven rays and a gap over the hood, after the owner noted that only one point showed
+- Fixed half-pixel effect coordinates and a knee that could dip below the floor. The fall capture is now taken mid-air in the chamber, and the verifier checks the run's hood-point lag in y.
+- Round 13 is cleared by the critic and approved by the owner (2026-12-04). [Review](../docs/reviews/m02b-motion.md#critic-rounds-913)

@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "v2",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["v2/tools/serve.mjs"],
+      "port": 4173
+    }
+  ]
+}

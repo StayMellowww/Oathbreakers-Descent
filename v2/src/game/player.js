@@ -1,12 +1,13 @@
 import { CONFIG } from "../config.js";
 import { ageGallery } from "./levels/arenas.js";
-import { BASE_JUMP, POGO_HEIGHT, scaleLegacy, stepBody, launch, circle, rect } from "../engine/physics.js";
+import { MOVE, perTick, scaleLegacy, stepBody, launch, circle, rect } from "../engine/physics.js";
 import { caps } from "./progression.js";
 import { WEAPONS, directedStrike, strikeTarget, makeTechniques, moveTechnique } from "./weapons.js";
-import { DASH_TICKS, DASH_STEP, shadowThrust, RELICS } from "./armory.js";
+import { DASH_FREEZE, DASH_TICKS, shadowThrust, RELICS } from "./armory.js";
 
-const BODY_WIDTH = scaleLegacy(10);
-const BODY_HEIGHT = scaleLegacy(20);
+// The Emberwick-sized body: 8×16 (docs/reference/emberwick.md).
+export const BODY_WIDTH = 8;
+export const BODY_HEIGHT = 16;
 const PUSH_EPSILON = scaleLegacy(.12);
 const POGO_VERTICAL_GRACE = scaleLegacy(1);
 const POGO_SIDE_GRACE = scaleLegacy(6);
@@ -29,9 +30,10 @@ export class Player {
       y: feet - BODY_HEIGHT,
       w: BODY_WIDTH,
       h: BODY_HEIGHT,
+      vx: 0,
       vy: 0,
-      gravity: BASE_JUMP / 128,
       grounded: true,
+      holding: false,
       coyote: 0,
       buffer: 0,
       facing: 1,
@@ -89,7 +91,7 @@ export class Player {
       this.impact=Math.max(this.impact,10);this.impactX=Math.sign(from-this.x);this.impactY=0;
       this.hitStopMs=Math.max(this.hitStopMs,85);this.cue("parry");return "parry";
     }
-    if(this.invul||(a?.kind==="dash"&&a.shadow&&a.age>=4&&a.age<=8))return false;
+    if(this.invul||(a?.kind==="dash"&&a.shadow&&a.age>DASH_FREEZE&&a.age<=DASH_FREEZE+7))return false;
     this.hp=Math.max(0,this.hp-1);this.invul=CONFIG.hurtTicks;this.impact=8;
     this.impactX=Math.sign(from-this.x);this.impactY=0;
     this.hitStopMs=Math.max(this.hitStopMs,amount>=8?85:45);
@@ -174,8 +176,10 @@ export class Player {
     const previousX=this.b.x,wasGrounded=this.b.grounded;
     const before=this.feet, dash=a?.kind==="dash";
     const movement=this.tick<this.slowUntil ? .65 : 1;
+    const drive=dash?{vx:a.age<=DASH_FREEZE?0:a.face*perTick(MOVE.dashSpeed)}:null;
     stepBody(this.b,room.map,{move:dash||a?.kind==="focus"?0:input.move*movement*(this.has("crown")?1.12:1),
-      jump:!dash&&input.jump,released:!dash&&input.release,doubleJump:this.has("wings"),suspended:dash,dash:dash?a.face*DASH_STEP:0});
+      jump:!dash&&input.jump,released:input.release,down:input.down,doubleJump:this.has("wings"),drive});
+    if(dash&&a.age>=a.length)this.b.vx=a.face*perTick(MOVE.dashExit);
     if(this.pushX||this.pushY){
       room.map.move(this.b,this.pushX,this.pushY);
       this.pushX=Math.abs(this.pushX)>PUSH_EPSILON?this.pushX*.66:0;
@@ -206,7 +210,7 @@ export class Player {
       const head=target?.crownAnchor ?? (target&&{x:target.x ?? target.box.x+target.box.w/2,y:target.box.y,radius:target.box.w/2});
       const landed=target?.canTakeHit!==false&&target?.hp>0&&cross(head.x,head.y,head.radius);
       if(bell||wave||landed){
-        this.b.y=(bell?.y??wave?.y??head.y)-this.b.h;launch(this.b,POGO_HEIGHT*(bell?1:w.pogo));this.b.canCut=false;
+        this.b.y=(bell?.y??wave?.y??head.y)-this.b.h;launch(this.b,MOVE.pogoSpeed*(bell?1:w.pogo));this.b.canCut=false;this.b.holding=false;
         if(wave)this.pogoHitId=wave.id;
         this.dashUsed=false;this.dashReady=this.tick;
         if(landed&&!bell)this.melee(target,a,a.id===2?.9:w.power);

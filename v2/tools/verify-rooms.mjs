@@ -6,12 +6,10 @@ import { Camera, SHAKE_FALL_START } from "../src/engine/camera.js";
 import { MAX_ROOM_ROWS, buildRoom } from "../src/game/rooms.js";
 import { GameClock } from "../src/engine/clock.js";
 import { Input } from "../src/engine/input.js";
-import { TileMap, rect, LEGACY_SCALE } from "../src/engine/physics.js";
+import { TileMap, rect, MOVE, perTick } from "../src/engine/physics.js";
 import { Practice } from "../src/game/practice.js";
-import { POSES, VESSEL_PALETTE, drawVessel, vesselFittings, vesselPose } from "../src/game/vessel-rig.js";
-import { TileMap as V1TileMap, rect as v1Rect } from "../../src/engine/physics.js";
-import { newCampaign as v1State } from "../../src/engine/storage.js";
-import { Player as V1Player } from "../../src/game/player.js";
+import { POSES, VESSEL_PALETTE, VesselRig, drawVessel, vesselFittings, vesselPose } from "../src/game/vessel-rig.js";
+import { paintGreybox } from "../src/game/greybox-art.js";
 
 const { values } = parseArgs({ options: { out: { type: "string" } } });
 const close = (actual, expected, context) =>
@@ -43,20 +41,34 @@ function traverse() {
     }
   }
 
+  // Closed-loop steering: hold toward x, and let go once the run deceleration would stop on it.
+  const DECEL = MOVE.runDecel / 3600;
+  function steer(x, air) {
+    const { vx } = game.player.b, dx = x - game.player.x;
+    const brake = vx * vx / (2 * DECEL * (air ? MOVE.airMult : 1));
+    if (Math.abs(dx) < 0.75) return 0;
+    return Math.sign(vx) === Math.sign(dx) && Math.abs(dx) <= brake ? 0 : Math.sign(dx);
+  }
   function walk(x) {
-    const dx = x - game.player.x;
-    input(Math.round(Math.abs(dx) / 2), Math.sign(dx));
+    for (let i = 0; i < 600; i++) {
+      const move = game.player.b.grounded ? steer(x, false) : 0;
+      if (!move && game.player.b.grounded && Math.abs(game.player.b.vx) < 1e-6) return;
+      input(1, move);
+    }
+    throw new Error(`walk(${x}) did not settle`);
+  }
+  // Walk toward x, dropping through each fall, until the body stands at the given feet.
+  function descend(x, feet) {
+    for (let i = 0; i < 12 && Math.abs(game.player.feet - feet) > 1e-6; i++) { walk(x); input(60); }
   }
 
-  function leap(x, delay = 0) {
+  function leap(x) {
     assert(game.player.b.grounded, "A route jump must start on a surface");
-    if (delay) input(delay, 0, { jump: true });
-    const dx = x - game.player.x;
-    const distance = Math.round(Math.abs(dx) / 2);
-    if (distance > 0) input(distance, Math.sign(dx), delay ? {} : { jump: true });
-    else if (!delay) input(1, 0, { jump: true });
-    input(38);
+    input(1, steer(x, false), { jump: true });
+    for (let i = 0; i < 160 && !game.player.b.grounded; i++) input(1, steer(x, true));
+    walk(game.player.x);
   }
+  function climb(edge, x) { walk(edge); leap(x); }
 
   function assertStill(label) {
     const x = game.camera.x;
@@ -77,41 +89,46 @@ function traverse() {
   }
 
   mark("Chamber spawn", "chamber", 312);
-  input(274, 1);
+  for (let i = 0; i < 400 && game.room.id === "chamber"; i++) input(1, 1);
+  input(12);
   mark("Shaft head portal arrival", "shaft", 312);
   assertStill("Shaft head");
   walk(300);
   input(20);
   mark("Pit shelf", "shaft", 344);
-  walk(332);
-  input(80);
+  walk(340);
+  input(90);
   mark("Shaft floor catch", "shaft-floor", 328);
   walk(558);
-  leap(600);
-  mark("East lower shelf", "shaft-floor", 280);
+  leap(560);
+  mark("East step y296", "shaft-floor", 296);
   leap(620);
-  mark("East upper shelf", "shaft-floor", 240);
-  leap(658, 9);
+  mark("East step y264", "shaft-floor", 264);
+  climb(590, 570);
+  mark("East step y232", "shaft-floor", 232);
+  climb(604, 660);
   mark("East deck", "shaft-floor", 200);
   walk(882);
   mark("East turnaround marker", "shaft-floor", 200);
   assert.equal(game.camera.x, 320);
 
-  walk(368);
-  input(30);
+  descend(232, 328);
   mark("Floor return", "shaft-floor", 328);
   walk(232);
   mark("West stair foot", "shaft-floor", 328);
-  for (const [x, height] of [[200, 288], [150, 248], [190, 200], [150, 152], [190, 112], [256, 72], [276, 32]]) {
-    leap(x);
+  // The stair zig-zags across the column at x 144, then rises straight up under the ceiling gap.
+  // Its last step stays 24 px below the seam so a jump that pokes into the head room falls back onto it.
+  for (const [edge, x, height] of [[200, 184, 296], [148, 138, 264], [140, 152, 232], [148, 138, 200], [140, 152, 168],
+    [148, 138, 136], [140, 152, 104], [210, 210, 72], [240, 240, 40], [268, 268, 24]]) {
+    climb(edge, x);
     mark(`West stair y${height}`, "shaft-floor", height);
   }
-  input(1, 0, { jump: true });
-  input(40);
+  climb(290, 290);
   mark("Climb into head pit shelf", "shaft", 344);
-  leap(236);
+  climb(262, 236);
   mark("Head ledge return", "shaft", 312);
-  input(110, -1);
+  for (let i = 0; i < 400 && game.room.id === "shaft"; i++) input(1, -1);
+  input(12);
   mark("Chamber portal return", "chamber", 312);
   assert.equal(game.camera.x, 0);
   assert.equal(game.camera.y, 0);
@@ -130,53 +147,60 @@ function pogo() {
     replay.push({ fromTick: game.tick + 1, ticks, move, firstTick: edge });
     for (let i = 0; i < ticks; i++) game.step({ move, ...(i === 0 ? edge : {}) });
   };
-  input(125, 1);
-  input(21, 0, { jump: true });
-  input(8, 0, { down: true, command: "attack" });
+  // The anchor sits over the chamber floor; the shelf beyond it is 48 px up, out of jump reach.
+  while (game.player.x < 316) input(1, 1);
+  input(20, 0);
+  input(1, 0, { jump: true });
+  input(16, 0);
+  input(1, 0, { down: true, command: "attack" });
+  for (let i = 0; i < 40 && game.player.action?.kind !== "recoil"; i++) input(1, 0, { down: true });
   assert.equal(game.player.action?.kind, "recoil");
   const contact = tracePosition(game);
   close(contact.feet, 288, "Static anchor contact");
-  input(3, 0);
-  input(10, 1);
-  input(16, 0);
+  for (let i = 0; i < 60 && !(game.player.b.grounded && game.player.b.vy === 0 && i > 2); i++) input(1, game.player.x < 380 ? 1 : 0);
+  input(20, 0);
   const ledge = tracePosition(game);
-  close(ledge.feet, 232, "Pogo ledge");
+  close(ledge.feet, 264, "Pogo ledge");
   assert(ledge.grounded);
   assert.equal(ledge.relics, 0);
   return { replay, contact, ledge };
 }
 
-function fixedInputs() {
-  const game = new Practice();
-  const previous = v1State();
-  previous.gates = [...game.player.state.gates];
-  previous.hp = 3;
-  previous.soul = 0;
-  const v1 = new V1Player(previous, () => {}, () => {});
-  const legacyRoom = { map: new V1TileMap(), anchors: [] };
-  legacyRoom.map.fill(0, 27, 120, 4);
-  v1.place(game.player.x / LEGACY_SCALE, 216);
-  const moves = [];
-  let apex = 312;
-  for (let i = 0; i < 85; i++) {
-    const actions = { move: i < 8 ? 0 : i < 19 ? 1 : i < 31 ? -1 : i < 67 ? 1 : 0,
-      jump: i === 8 || i === 43, release: i === 48, command: i === 67 ? "dash" : undefined };
-    const fromX = game.player.x;
-    v1.step(actions, legacyRoom);
-    game.step(actions);
-    const current = tracePosition(game);
-    close(current.x, v1.x * LEGACY_SCALE, `V1 scaled X at input ${i}`);
-    close(current.feet - 312, (v1.feet - 216) * LEGACY_SCALE, `V1 scaled Y at input ${i}`);
-    assert.equal(current.grounded, v1.b.grounded);
-    assert.equal(current.action, v1.action?.kind ?? null);
-    if (i === 19) close(current.x - fromX, -2, "Air reversal");
-    apex = Math.min(apex, current.feet);
-    moves.push({ input: actions, v1: { x: v1.x, feet: v1.feet }, v2: current });
-  }
-  close(312 - apex, 64, "Uncut jump height");
-  const earlyRelease = 312 - Math.min(...moves.slice(43, 67).map(item => item.v2.feet));
-  assert(earlyRelease > 30 && earlyRelease < 48, "Early release must shorten the jump");
-  return { moves, fullJumpHeight: 312 - apex, releasedJumpHeight: earlyRelease };
+// The measured Emberwick movement profile (docs/reference/emberwick.md), tick by tick.
+function profile() {
+  const fresh = () => { const g = new Practice(); g.player.place(200, 312); return g; };
+  const vx = [];
+  let game = fresh();
+  for (let i = 0; i < 8; i++) { game.step({ move: 1 }); vx.push(game.player.b.vx); }
+  assert.deepEqual(vx.map(v => +(v * 60).toFixed(3)), [20, 40, 60, 80, 100, 120, 120, 120], "Run ramps to 120 px/s on the 6th tick");
+  const stop = [];
+  for (let i = 0; i < 7; i++) { game.step({ move: 0 }); stop.push(Math.round(game.player.b.vx * 60)); }
+  assert.deepEqual(stop, [97, 73, 50, 27, 3, 0, 0], "Release decays 120 to 0 in 6 ticks");
+  const skid = [];
+  for (let i = 0; i < 8; i++) game.step({ move: 1 });
+  for (let i = 0; i < 6; i++) { game.step({ move: -1 }); skid.push(Math.round(game.player.b.vx * 60)); }
+  assert.deepEqual(skid, [90, 60, 30, 0, -20, -40], "Reversal brakes at 1800 px/s², then ramps");
+  const jump = release => {
+    const g = fresh();
+    let apex = 312, ticks = 0;
+    g.step({ move: 0, jump: true });
+    for (let i = 1; i < 90 && !g.player.b.grounded; i++) {
+      apex = Math.min(apex, g.player.feet); ticks = i;
+      g.step({ move: 0, release: i === release });
+    }
+    return { rise: 312 - apex, air: ticks + 1 };
+  };
+  const full = jump(-1), tap = jump(3);
+  assert(Math.abs(full.rise - 43) <= 1 && Math.abs(full.air - 41) <= 1, `Full jump ${full.rise} px over ${full.air} ticks; measured 43 px over 41`);
+  assert(Math.abs(tap.rise - 18) <= 1.5 && Math.abs(tap.air - 21) <= 1, `Tapped jump ${tap.rise} px over ${tap.air} ticks; measured 18 px over 21`);
+  game = fresh();
+  game.step({ move: 1, command: "dash" });
+  const dash = [];
+  for (let i = 0; i < 18; i++) { dash.push(+game.player.x.toFixed(2)); game.step({ move: 1 }); }
+  const freeze = dash.slice(0, 3).every(x => x === dash[0]);
+  assert(freeze, `Dash must hold still for its freeze ticks: ${dash}`);
+  close(dash[14] - dash[2], 56, "Dash covers 56 px in 12 ticks");
+  return { run: vx, stop, skid, full, tap, dash: dash[14] - dash[2] };
 }
 
 function coyoteAndBuffer() {
@@ -208,7 +232,7 @@ function coyoteAndBuffer() {
     if (buffer.player.b.vy < 0) launched = true;
   }
   assert(launched, "Buffered input must launch after landing");
-  return { coyoteMs: 100, bufferMs: 120, coyoteLaunch: true, expiredCoyoteRejected: true, bufferedLaunch: true };
+  return { coyoteMs: MOVE.coyoteMs, bufferMs: MOVE.bufferMs, coyoteLaunch: true, expiredCoyoteRejected: true, bufferedLaunch: true };
 }
 
 function cornerCorrection() {
@@ -221,21 +245,15 @@ function cornerCorrection() {
     { label: "Flat ceiling", w: 10, solid: [-40, 0, 90, 10], correction: 0, ceiling: true },
   ];
   return fixtures.map(fixture => {
-    const legacy = new V1TileMap();
     const map = new TileMap();
-    const raw = [fixture.solid, ...(fixture.gate ? [fixture.gate] : [])];
-    legacy.solids = raw.map(dimensions => v1Rect(...dimensions));
-    map.solids = [rect(...fixture.solid.map(value => value * LEGACY_SCALE))];
-    if (fixture.gate) map.movingSolids = [rect(...fixture.gate.map(value => value * LEGACY_SCALE))];
-    const a = { x: 0, y: 10, w: fixture.w, h: 4 };
-    const b = Object.fromEntries(Object.entries(a).map(([key, value]) => [key, value * LEGACY_SCALE]));
-    const before = legacy.move(a, 0, -6);
-    const after = map.move(b, 0, -6 * LEGACY_SCALE);
-    assert.deepEqual(after, before, fixture.label);
-    assert.equal(after.ceiling, fixture.ceiling ?? false);
-    close(b.x, fixture.correction * LEGACY_SCALE, fixture.label);
-    close(b.y, a.y * LEGACY_SCALE, fixture.label);
-    return { fixture: fixture.label, v1Shift: a.x, v2Shift: b.x, ceiling: after.ceiling };
+    map.solids = [rect(...fixture.solid)];
+    if (fixture.gate) map.movingSolids = [rect(...fixture.gate)];
+    const body = { x: 0, y: 10, w: fixture.w, h: 4 };
+    const after = map.move(body, 0, -6);
+    assert.equal(after.ceiling, fixture.ceiling ?? false, fixture.label);
+    close(body.x, fixture.correction, fixture.label);
+    close(body.y, fixture.ceiling ? 10 : 4, fixture.label);
+    return { fixture: fixture.label, shift: body.x, ceiling: after.ceiling };
   });
 }
 
@@ -304,16 +322,16 @@ function gamepad() {
   close(game.player.x, start, "Stick dead zone");
   buttons[0].pressed = buttons[15].pressed = true;
   poll(8);
-  close(game.player.x, start + 2, "D-pad movement");
+  close(game.player.x, start + perTick(MOVE.runAccel) / 60, "D-pad movement");
   assert(game.player.b.vy < 0);
   assert.equal(input.device, "xbox");
   buttons[0].pressed = false;
   poll(16);
-  assert(game.player.b.vy > -5, "Pad release should cut the jump");
-  const before = game.player.x;
+  assert(game.player.b.vy > -perTick(MOVE.jumpSpeed) * MOVE.jumpCut, "Pad release should cut the jump");
+  const before = Math.abs(game.player.b.vx);
   current = [];
   poll(24);
-  close(game.player.x, before, "Disconnect neutralizes movement");
+  assert(Math.abs(game.player.b.vx) < before, "Disconnect neutralizes the stick, so the body decelerates");
   assert.equal(input.device, "keyboard");
   return { standardMapping: true, deadZone: true, jumpRelease: true, disconnect: true };
 }
@@ -326,6 +344,48 @@ function roomHeights() {
   });
 }
 
+// Reliquary Ring: one fixed screen, every standing surface reachable by a 32 px rise from one
+// below it, the art returns a bounded lighting record, and the sockets follow the sacrificed Relics.
+function ringCrossing() {
+  const room = buildRoom("ring");
+  assert.equal(room.width, 640, "The Ring crossing is one fixed screen wide");
+  assert(room.height <= MAX_ROOM_ROWS * 8, "The Ring crossing exceeds one screen");
+  const solid = (x, y) => room.map.solid?.(x, y) ?? room.drawSolids.some(t => x >= t.x && x < t.x + t.w && y >= t.y && y < t.y + t.h);
+  const tops = [];
+  for (const t of room.drawSolids) {
+    for (let x = t.x; x < t.x + t.w; x += 8) if (!solid(x + 4, t.y - 4)) tops.push({ x, y: t.y, w: 8 });
+  }
+  for (const shelf of room.map.shelves) tops.push({ x: shelf.x, y: shelf.y, w: shelf.w });
+  // Merge touching tops at one height into continuous surfaces.
+  tops.sort((a, b) => a.y - b.y || a.x - b.x);
+  for (let i = tops.length - 1; i > 0; i--) {
+    const [a, b] = [tops[i - 1], tops[i]];
+    if (a.y === b.y && a.x + a.w >= b.x) { a.w = Math.max(a.w, b.x + b.w - a.x); tops.splice(i, 1); }
+  }
+  const deck = Math.max(...tops.map(t => t.y));
+  const surfaces = tops.filter(t => t.y < deck && t.x > 8 && t.x < 624);
+  for (const s of surfaces) {
+    const below = tops.some(t => t.y > s.y && t.y - s.y <= 32 && t.x <= s.x + s.w + 24 && t.x + t.w >= s.x - 24);
+    assert(below, `Surface at ${s.x},${s.y} has no standing place within a 32 px rise`);
+  }
+  const game = new Practice(() => {}, "ring");
+  const paint = () => {
+    const depths = [];
+    let rects = 0;
+    const batch = { layer() {}, rect(x, y, w, h, c, m) { rects++; if (m?.z !== undefined) depths.push(m.z); } };
+    const lighting = paintGreybox(batch, game, 640, 360);
+    assert(depths.every(z => z >= 0 && z <= 1), "Material depth outside 0..1");
+    return { lighting, rects };
+  };
+  const zero = paint();
+  assert(zero.lighting && zero.lighting.lights.length <= 32, "The Ring must return at most 32 lights");
+  game.player.state.gates = [];
+  const full = paint();
+  assert.equal(zero.lighting.lights.length - full.lighting.lights.length, 7 - 1,
+    "Seven socket lights when every Relic is sacrificed; one personal Lantern light when all are worn");
+  return { rows: room.height / 8, surfaces: surfaces.length, lights: { zero: zero.lighting.lights.length, full: full.lighting.lights.length }, rects: full.rects };
+}
+
 // Every pose composes; fittings vanish with their Relic; a pose never changes within one tick.
 function vesselRig() {
   const colours = (pose, fit) => {
@@ -335,47 +395,68 @@ function vesselRig() {
   };
   const full = { wings: true, aegis: true, lantern: true }, none = { wings: false, aegis: false, lantern: false };
   for (const id of Object.keys(POSES)) {
-    const pose = { id, angle: POSES[id].arm };
+    const pose = { id };
     const lit = colours(pose, full), bare = colours(pose, none);
-    assert(lit.seen.has(VESSEL_PALETTE.L), `${id}: lantern missing with all Relics`);
-    for (const key of ["L", "w", "i", "x"]) assert(!bare.seen.has(VESSEL_PALETTE[key]), `${id}: ${key} drawn when stripped`);
-    assert(bare.seen.has(VESSEL_PALETTE.z), `${id}: stripped halo missing`);
+    assert(lit.seen.has(VESSEL_PALETTE.E) && lit.seen.has(VESSEL_PALETTE.x), `${id}: eye or halo missing`);
+    assert(!bare.seen.has(VESSEL_PALETTE.x) && bare.seen.has(VESSEL_PALETTE.z), `${id}: stripped halo must replace the full halo`);
     if (POSES[id].ground) assert(lit.bounds.bottom === -1, `${id}: feet must rest on the floor line`);
   }
   const game = new Practice();
   game.player.state.gates = [];
-  const seen = [];
+  const phases = new Set();
+  const rig = new VesselRig();
+  let cells = 0, lagged = false;
+  rig.sync(game.player, game.tick); // settle on the idle pose first
   for (let i = 0; i < 40; i++) {
     game.step({ move: 1 });
     const a = vesselPose(game.player, game.tick), b = vesselPose(game.player, game.tick);
     assert.deepEqual(a, b, "Pose must be pure for a tick");
-    seen.push(a.id);
+    if (a.id === "run") phases.add(Math.floor((a.phase / (2 * Math.PI) % 1) * 8));
+    rig.sync(game.player, game.tick);
+    // The hood point and back hem trail the body while it speeds up.
+    // (The run lowers the point, so it lags in y: still above its run target two ticks in.)
+    if (i === 2 && rig.tipY.x < POSES.run.tip[1] - 0.3) lagged = true;
+    rig.draw((x, y, w, h) => {
+      assert([x, y, w, h].every(Number.isFinite), "Rig produced a non-finite rect");
+      cells += w * h;
+    }, game.player, 1, { wings: true, aegis: true, lantern: true });
   }
-  const runs = new Set(seen.filter(id => id.startsWith("run")));
-  assert.equal(runs.size, 6, `Run should cycle six poses in 40 ticks, saw ${[...runs]}`);
+  assert.equal(phases.size, 8, `A 40-tick run should pass every eighth of the stride, saw ${[...phases]}`);
+  assert(lagged, "The hood point must lag behind its run target while the body accelerates");
+  assert(cells / 40 > 80 && cells / 40 < 400, `Rig drew ${cells / 40} cells per frame`);
   assert.deepEqual(vesselFittings(game.player), { wings: true, aegis: true, lantern: true });
   // Idle look-around: standing still cycles side, front, back and back to side, passing through front.
   const looks = [];
   for (let i = 0; i < 520; i++) {
     game.step({ move: 0 });
     const p = vesselPose(game.player, game.tick);
+    if (!p.look) continue; // still settling from the run
     const view = p.look.replace(/Back$|Fwd$/, ""); // eye-slide lead-ins count as their base view
     if (view !== looks.at(-1)) looks.push(view);
   }
   assert.deepEqual(looks.slice(0, 6), ["side", "front", "back", "front", "side", "front"], `Look-around order: ${looks}`);
   for (let i = 1; i < looks.length; i++) assert(looks[i] === "front" || looks[i - 1] === "front", "Turns must pass through the front view");
-  return { poses: Object.keys(POSES).length, runPoses: runs.size, looks: looks.length };
+  // Effects: a slash shows the crescent during its active ticks and a dash shows streaks.
+  const fx = new Practice();
+  fx.player.state.gates = [];
+  fx.step({ move: 0 });
+  fx.step({ move: 0, command: "attack" });
+  const kinds = new Set();
+  for (let i = 0; i < 20; i++) { fx.step({ move: 0 }); const p = vesselPose(fx.player, fx.tick); if (p.fx) kinds.add(p.fx.kind); }
+  fx.step({ move: 1, command: "dash" });
+  for (let i = 0; i < 4; i++) { fx.step({ move: 1 }); const p = vesselPose(fx.player, fx.tick); if (p.fx) kinds.add(p.fx.kind); }
+  assert(kinds.has("crescent") && kinds.has("dash"), `Effects seen: ${[...kinds]}`);
+  return { poses: Object.keys(POSES).length, runPhases: phases.size, looks: looks.length, effects: [...kinds] };
 }
 
 const result = {
-  vessel: vesselRig(),
-  rooms: roomHeights(), route: traverse(), pogo: pogo(), scaledComparison: fixedInputs(),
+  profile: profile(), rooms: roomHeights(), route: traverse(), pogo: pogo(),
   movementWindows: coyoteAndBuffer(), corners: cornerCorrection(),
-  clock: clockAndFeedback(), gamepad: gamepad(),
+  clock: clockAndFeedback(), gamepad: gamepad(), ring: ringCrossing(), vessel: vesselRig(),
 };
 if (values.out) {
   const path = resolve(values.out);
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(result, null, 2) + "\n");
 }
-console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, ${result.scaledComparison.moves.length} V1/V2 input ticks, ${result.corners.length} corner cases, controller input, impact timing and ${result.vessel.poses} Vessel poses.`);
+console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses and the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights).`);

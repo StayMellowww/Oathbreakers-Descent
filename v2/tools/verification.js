@@ -21,6 +21,25 @@ export function installVerification({ game, renderer, clock, audio, test }) {
     game.tick = 0;
     const { player, camera } = game;
     game.debug = false;
+    game.view = "final";
+    if (name.startsWith("ring-")) {
+      // Ring stages: full (every Relic worn, sockets empty), zero (all sacrificed into the Ring),
+      // a high-tier pose, and one capture per renderer debug view.
+      game.enter("ring");
+      if (!name.endsWith("-zero")) player.state.gates = [];
+      const view = name.slice(5);
+      if (["albedo", "normal", "depth", "occluder", "light", "bloom"].includes(view)) game.view = view;
+      if (name === "ring-tier") player.place(560, 112);
+      else if (name.startsWith("ring-terrace")) player.place(64, 224);
+      else if (name === "ring-stair") player.place(472, 248);
+      else player.place(name === "ring-zero" ? 250 : 236, 280);
+      player.b.facing = 1;
+      for (let i = 0; i < 40; i++) game.step({ move: 0 });
+      camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
     switch (name) {
       case "chamber": break;
       case "shaft-head":
@@ -71,10 +90,10 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         for (let i = 0; i < 6; i++) game.step({ move: 0 });
         break;
       case "rig-fall":
-        game.enter("shaft");
+        // Mid-air in the chamber, well clear of the screen edge.
         player.state.gates = [];
-        player.place(318, 344);
-        for (let i = 0; i < 120 && !(player.b.vy > 3 && player.feet > 330); i++) game.step({ move: i < 8 ? 1 : 0 });
+        player.place(200, 200);
+        for (let i = 0; i < 60 && !(player.b.vy > 2.5); i++) game.step({ move: 0 });
         break;
       default: throw new Error(`Unknown stage ${name}`);
     }
@@ -100,13 +119,16 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         audio: { state: audio.context?.state ?? "locked", muted: audio.muted },
       };
     },
-    profile(count) {
+    profile(count, scene = "shaft") {
       if (!Number.isInteger(count) || count < 1 || count > 1200 || test.frame) throw new Error("Invalid profile request");
-      stage("shaft");
+      const ring = scene === "ring";
+      stage(ring ? "ring-full" : "shaft");
       let direction = 1;
+      // The ring run walks the bridge deck between the terrace and the stair, past the Ring and font.
+      const [left, right] = ring ? [140, 390] : [380, 600];
       test.input = () => {
-        if (game.player.x >= 600) direction = -1;
-        if (game.player.x <= 380) direction = 1;
+        if (game.player.x >= right) direction = -1;
+        if (game.player.x <= left) direction = 1;
         return { move: direction };
       };
       test.paused = false;
@@ -129,7 +151,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
           const frameIds = new Set(frames.map(item => item.drawing.frame));
           const timed = gpu.filter(item => frameIds.has(item.frame));
           resolve({
-            frames: count, warmupFrames: warmup, frameIntervalMs: statistics(intervals),
+            scene, frames: count, warmupFrames: warmup, frameIntervalMs: statistics(intervals),
             intervalsAtLeast25Ms: intervals.filter(ms => ms >= 25).length,
             cpuMs: statistics(frames.map(item => item.cpuMs)),
             simulationMs: statistics(frames.map(item => item.simulationMs)),

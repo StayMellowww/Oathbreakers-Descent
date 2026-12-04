@@ -1,4 +1,5 @@
-import { VESSEL_PALETTE, drawVessel, vesselFittings, vesselPose } from "./vessel-rig.js";
+import { paintRing } from "./ring-art.js";
+import { VesselRig, drawVessel, drawVesselEffects, vesselFittings } from "./vessel-rig.js";
 
 // The grey box uses the collision data for every solid outline.
 const palette = {
@@ -143,26 +144,17 @@ function paintTarget(rect, target) {
   }
 }
 
-// The Vessel rig lives in vessel-rig.js. Here: blink while invulnerable and draw the slash crescent.
+// The Vessel rig lives in vessel-rig.js. Here: blink while invulnerable and layer its effects
+// (focus aura behind the body; crescent, sparkles and dash streaks in front).
+// The rig is cosmetic state kept beside the player; it advances its springs once per tick.
 function paintVessel(rect, player, tick) {
-  const pose = vesselPose(player, tick);
+  const rig = player.vesselRig ??= new VesselRig();
+  const pose = rig.sync(player, tick);
   const facing = player.action?.face ?? player.b.facing;
   if (player.invul > 0 && Math.floor(player.invul / 4) % 2) return;
-  drawVessel(rect, player.x, player.feet, facing, pose, vesselFittings(player));
-  if (!pose.slash) return;
-  // Crescent from the swing start to the blade, fading at its trailing end.
-  const { t, up } = pose.slash;
-  const handX = player.x + facing * 3, handY = player.feet - 10;
-  const start = up ? 0.6 : -65 * Math.PI / 180;
-  const sweep = (up ? -2.4 : 120 * Math.PI / 180) * t;
-  const steps = 14;
-  for (let i = 0; i <= steps; i++) {
-    const k = i / steps, arc = start + sweep * k;
-    const radius = 17 - (1 - k) * 2;
-    const size = k > 0.7 ? 3 : k > 0.35 ? 2 : 1;
-    rect(handX + Math.cos(arc) * facing * radius - size / 2, handY + Math.sin(arc) * radius - size / 2,
-      size, size, k > 0.55 ? VESSEL_PALETTE.S : VESSEL_PALETTE.x);
-  }
+  drawVesselEffects(rect, player.x, player.feet, facing, pose.fx, tick, "back");
+  rig.draw(rect, player, facing, vesselFittings(player));
+  drawVesselEffects(rect, player.x, player.feet, facing, pose.fx, tick, "front");
 }
 
 function outline(rect, shape, color) {
@@ -177,11 +169,20 @@ export function paintGreybox(batch, game, width, height) {
   const { room, player, camera } = game;
   const x = camera.x + (camera.shakeX ?? 0);
   const y = camera.y + (camera.shakeY ?? 0);
-  const rect = (left, top, w, h, color) => {
+  const rect = (left, top, w, h, color, material) => {
     const px = Math.round(left - x), py = Math.round(top - y);
     const right = Math.round(left + w - x), bottom = Math.round(top + h - y);
-    if (px < width && py < height && right > 0 && bottom > 0) batch.rect(px, py, right - px, bottom - py, color);
+    if (px < width && py < height && right > 0 && bottom > 0) batch.rect(px, py, right - px, bottom - py, color, material);
   };
+  const paintPlayer = () => {
+    for (const ghost of player.ghosts ?? []) {
+      const fit = { wings: ghost.worn?.includes("wings"), aegis: ghost.worn?.includes("aegis"), lantern: ghost.worn?.includes("lantern") };
+      drawVessel(rect, ghost.x, ghost.feet, ghost.b.facing, { id: "dash" }, fit, palette.cloak);
+    }
+    paintVessel(rect, player, game.tick);
+  };
+  // Lit rooms have their own art module and return a lighting record; the grey box stays unlit.
+  if (room.art === "ring") return paintRing({ batch, rect, game, lips: exposedLips(room), paintPlayer });
   paintDepth(batch, x, y, width, height);
   for (const extent of room.portals ?? []) paintDoor(rect, extent);
   for (const tile of room.drawSolids) {
@@ -208,11 +209,7 @@ export function paintGreybox(batch, game, width, height) {
   if (room.goal) paintGoal(rect, room.goal);
   if (room.returnGuide) paintReturnGuide(rect, room.returnGuide);
   if (room.target?.hp > 0) paintTarget(rect, room.target);
-  for (const ghost of player.ghosts ?? []) {
-    const fit = { wings: ghost.worn?.includes("wings"), aegis: ghost.worn?.includes("aegis"), lantern: ghost.worn?.includes("lantern") };
-    drawVessel(rect, ghost.x, ghost.feet, ghost.b.facing, { id: "dash", angle: 1.2 }, fit, palette.cloak);
-  }
-  paintVessel(rect, player, game.tick);
+  paintPlayer();
   if (game.debug) {
     for (const tile of room.drawSolids) outline(rect, tile, palette.metal);
     outline(rect, player.b, palette.ice);

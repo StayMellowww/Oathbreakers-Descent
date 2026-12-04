@@ -1,334 +1,452 @@
-// The Vessel, drawn in code from the locked owner design (refs/locked/vessel-poses.png).
-// Silhouette first: the body is a near-black ink shape read against the misty backdrop, with no
-// drawn outline. Only the eyes, halo, blade and fittings carry light. Motion carries the quality:
-// a procedural cape, hood tip and skirt follow velocity and a wave phase every tick.
-// Local space faces right: x grows forward, y grows down, feet rest on y = 0.
+// The Vessel, drawn by code every frame from a few spring-driven points, after the methods measured
+// in docs/reference/emberwick.md. The design stays the owner's simplified concept
+// (refs/owner-concepts/vessel-simplified.png): a grey-violet hood over a black void with one
+// glowing eye, a spiked halo floating behind the head, a short cape and two stick legs, about
+// 16 px tall on the 8×16 body. The hood point and the cape hem trail every motion; each leg is two
+// bones; a sculpt pass lights the hood brow and shades the trailing edges; a black outline wraps
+// the body. Local space faces right: x grows forward, y grows down, feet rest on y = 0.
 import { WEAPONS } from "./armory.js";
 
 export const VESSEL_PALETTE = {
-  d: [0.045, 0.04, 0.07],   // ink shadow: back, far side, cape
-  s: [0.075, 0.066, 0.11],  // ink body
-  t: [0.12, 0.11, 0.17],    // top planes of hood and shoulders
-  r: [0.27, 0.25, 0.38],    // thin cool top light along the hood crown
-  c: [0.06, 0.052, 0.09],   // cape and skirt
-  f: [0.02, 0.018, 0.035],  // face void
-  E: [0.86, 0.82, 1.0], e: [0.30, 0.28, 0.44], // glowing eyes and their faint spill in the void
-  a: [0.075, 0.066, 0.11], A: [0.075, 0.066, 0.11], // sword arm and hand: same ink as the body, no skin
-  q: [0.04, 0.036, 0.062], o: [0.075, 0.07, 0.10], p: [0.04, 0.036, 0.06], // far leg, boots
-  S: [0.80, 0.80, 0.88], g: [0.19, 0.19, 0.25],                     // blade, dim steel guard (the lantern is the only warm light)
-  x: [0.78, 0.75, 0.98], z: [0.15, 0.14, 0.21],                     // halo, stripped halo (an ash-dark broken ring)
-  w: [0.11, 0.10, 0.15], W: [0.54, 0.52, 0.60],                     // folded wings, bone top edge
-  i: [0.13, 0.12, 0.17], I: [0.34, 0.33, 0.40],                     // buckler
-  L: [0.93, 0.58, 0.22], Y: [1.0, 0.87, 0.52],                      // lantern
+  k: [0.035, 0.03, 0.05],   // outline
+  v: [0.02, 0.016, 0.035],  // face void
+  H: [0.34, 0.31, 0.40], h: [0.25, 0.23, 0.30], m: [0.17, 0.155, 0.21], // hood light, mid, shade
+  c: [0.33, 0.31, 0.39], n: [0.25, 0.23, 0.30], N: [0.17, 0.155, 0.21],  // cape light, mid, shade
+  b: [0.13, 0.12, 0.17],    // sleeve and legs
+  E: [0.82, 0.72, 0.98],    // the eye
+  x: [0.50, 0.40, 0.70], X: [0.62, 0.53, 0.82], // halo and its crown: always dimmer than the eye
+  z: [0.22, 0.19, 0.30],    // stripped halo: an ash-dark broken ring
 };
+// Light-carrying keys glow in lit rooms. The hood and cape carry a faint emissive floor so they
+// never crush into the void.
+const MATERIAL = { E: { e: 1 }, x: { e: 0.45 }, X: { e: 0.6 }, H: { e: 0.32 }, h: { e: 0.22 }, m: { e: 0.12 }, c: { e: 0.24 }, n: { e: 0.16 }, N: { e: 0.08 } };
+const GLOW = new Set(["x", "X", "z"]);
 
-const W = 52, H = 56, OX = 26, OY = 50;
-const HALO = new Set(["x", "z"]);
-const BLADE = new Set(["S", "g", "a", "A"]);
-const HOODKEYS = new Set(["t", "s"]);
-const LOOKS = ["side", "front", "back", "sideBack", "backFwd"];
-
-// Hood: all ink. Under the brim is a void with two glowing eyes; no face or skin shows.
-// Three views for the idle look-around: side (forward), front (toward the camera) and back.
-const HOOD_SIDE = [
-  ".....tttt.....",
-  "...ttttttts...",
-  "..stttttttts..",
-  ".ssttttttttts.",
-  ".sssttttttttss",
-  "dddsssssddddss",
-  "dddssssdfffffd",
-  "dddsssdffffff.",
-  "ddddssdffEfEf.",
-  "dddddddfffeff.",
-  ".dddddddffffd.",
-  ".ddddddddddd..",
-  "..ddddddddd...",
-];
-const HOOD_FRONT = [
-  "....tttttt....",
-  "...tttttttt...",
-  "..ssttttttss..",
-  ".sssttttttsss.",
-  ".ssssddddssss.",
-  "dsssdffffdsssd",
-  "dssdffffffdssd",
-  "dssdfEffEfdssd",
-  "dddsdeffedsddd",
-  "ddddsddddsdddd",
-  ".dddddddddddd.",
-  ".dddddddddddd.",
-  "..dddddddddd..",
-];
-const HOOD_BACK = HOOD_SIDE.map(row => [...row].reverse().join(""));
-// Before a turn the eyes slide 1 px toward the new direction, then the hood view changes.
-const shiftEyes = (rows, dx) => rows.map(row => {
-  const out = [...row].map(c => (c === "E" || c === "e" ? "f" : c));
-  [...row].forEach((c, x) => { if ((c === "E" || c === "e") && out[x + dx] === "f") out[x + dx] = c; });
-  return out.join("");
-});
-const HOODS = { side: HOOD_SIDE, front: HOOD_FRONT, back: HOOD_BACK, sideBack: shiftEyes(HOOD_SIDE, -1), backFwd: shiftEyes(HOOD_BACK, 1) };
-const COWL = ["..tttttttts...", ".ddddddddddd.."];
-const TORSO = [
-  ".dssstttttss..",
-  "dssssssssssss.",
-  "dsssssssssss..",
-  "dsssssssssss..",
-  "dsssssssssss..",
-  "ddssssssssss..",
-];
-const WINGS = ["..wwW", ".wwww", "wwww.", "w.w.."];
-const BUCKLER = [".ii.", "iIii", ".ii."];
-const LANTERN = [".g", "YL", "LL"];
-
-// Per-pose body layout. legs: [far, near] as [dx, lift]; bob lowers the upper body; lean shifts it
-// forward. trail and lift are the cape's resting wind when the pose is drawn without velocity.
-const run = k => {
-  const p = k / 6 * Math.PI * 2;
-  return {
-    ground: true, bob: k % 3 === 0 ? 1 : 0, lean: 2, arm: 0.28 + 0.15 * Math.cos(p), trail: 0.8, lift: 0,
-    legs: [[Math.round(-4 * Math.cos(p)), Math.max(0, Math.round(3 * Math.sin(p)))],
-      [Math.round(4 * Math.cos(p)), Math.max(0, Math.round(-3 * Math.sin(p)))]],
-  };
+// ---- Pose targets ----
+// Body space before lean and squash. tip: the hood point relative to the hood centre. hem: front,
+// middle and back cape corners as offsets from the resting hem. arm: sleeve angle (0 forward,
+// negative up) or null when tucked under the cape. legs: a foot placement mode. ground: both feet
+// rest on the floor line.
+const REST = {
+  lean: 0, squash: 1, drop: 0, flare: 0, arm: null, legs: "stand", ground: true,
+  tip: [-5.5, -3], hem: [[0, 0], [0, 0], [0, 0]],
 };
-export const POSES = {
-  idle:    { ground: true, bob: 0, lean: 0, legs: [[0, 0], [0, 0]], arm: 0.15, trail: 0, lift: 0 },
-  breathe: { ground: true, bob: 1, lean: 0, legs: [[0, 0], [0, 0]], arm: 0.2, trail: 0, lift: 0 },
-  run0: run(0), run1: run(1), run2: run(2), run3: run(3), run4: run(4), run5: run(5),
-  rise:    { bob: -1, lean: 0, legs: [[-1, 4], [1, 3]], arm: -0.9, trail: 0.2, lift: -0.6 },
-  apex:    { bob: 0, lean: 0, legs: [[-1, 2], [1, 1]], arm: 0.4, trail: 0.2, lift: 0.2 },
-  fall:    { bob: -1, lean: 0, legs: [[-2, 0], [2, 1]], arm: 0, trail: 0.2, lift: 0.9 },
-  land:    { ground: true, bob: 2, lean: 0, legs: [[-3, 0], [3, 0]], arm: 0.18, trail: 0, lift: 0.4 },
-  dash:    { ground: true, bob: 1, lean: 2, legs: [[-3, 1], [2, 0]], arm: 0.25, trail: 1, lift: -0.2 },
-  stagger: { ground: true, bob: 1, lean: -1, legs: [[-1, 0], [1, 1]], arm: 0.25, trail: 0.4, lift: 0.2 },
-  windup:  { ground: true, bob: 1, lean: -2, legs: [[-3, 0], [2, 0]], arm: -1.95, trail: 0.2, lift: 0 },
-  strike:  { ground: true, free: true, bob: 1, lean: 1, legs: [[-3, 0], [3, 0]], arm: 0.2, trail: 0.5, lift: 0 },
-  pogo:    { bob: 0, lean: 0, legs: [[-1, 3], [1, 3]], arm: Math.PI / 2, trail: 0, lift: 0.7 },
-};
+export const POSES = Object.fromEntries(Object.entries({
+  idle: {},
+  // Leaning poses aim the point down-back in body space so it still trails backward once turned.
+  run: { lean: 0.22, tip: [-6, -1], hem: [[-1, -1.5], [-1, -0.5], [-2, 0]], legs: "run", ground: false },
+  skid: { lean: -0.3, tip: [-4.5, -4], hem: [[1.5, 0], [0.5, 0], [1, 0]], legs: "brace" },
+  rise: { lean: 0.15, squash: 1.08, tip: [-5, 1], hem: [[0, 0.5], [0, 1], [-1, 1]], legs: "tuck", ground: false },
+  apex: { tip: [-5.5, -4], hem: [[0.5, -1], [0, -0.5], [-1, -1]], flare: 1, legs: "split", ground: false },
+  fall: { tip: [-5.5, -2], hem: [[0, 0], [0, 0], [-0.5, -0.5]], flare: 1, legs: "dangle", ground: false },
+  land: { squash: 0.8, drop: 1, tip: [-5.5, -2], flare: 1, legs: "crouch" },
+  dashStart: { lean: -0.3, squash: 0.82, drop: 1, tip: [-4.5, -4], legs: "crouch" },
+  dash: { lean: 0.35, squash: 0.92, tip: [-2.5, 5], hem: [[-2, 1], [-2.5, 1], [-2.5, 0.5]], legs: "trail", ground: false },
+  windup: { lean: -0.55, squash: 0.9, drop: 1, tip: [-6, -1], hem: [[1.5, 0], [1, 0], [1, -0.5]], legs: "brace" },
+  strike: { lean: 0.42, drop: 2, tip: [-5.5, 0.5], hem: [[0.5, -0.5], [-0.5, 0], [-1.5, -0.5]], legs: "lunge" },
+  upstrike: { lean: -0.12, squash: 1.06, tip: [-5, -2.5], legs: "stand" },
+  air: { lean: 0.3, tip: [-5.5, 0.5], flare: 1, legs: "split", ground: false },
+  pogo: { squash: 0.95, arm: 1.5, tip: [-4.5, -4.5], hem: [[0, -1], [0, -1], [0, -1.5]], legs: "tuck", ground: false },
+  cast: { lean: 0.06, arm: -0.45, flare: 1, legs: "brace" },
+  focus: { lean: -0.06, drop: 1, squash: 0.92, tip: [-5, -2.5], flare: 1, legs: "crouch" },
+  stagger: { lean: -0.45, squash: 0.9, tip: [-3.5, -4], hem: [[1.5, -1], [1, 0], [1.5, 0]], legs: "brace" },
+}).map(([id, pose]) => [id, { ...REST, ...pose }]));
 
-const ANGLES = 32, TRAILS = 5, LIFTS = 3, PHASES = 8;
-const cache = new Map();
+// Body landmarks (body space, facing right).
+const HIP = [0, -4];
+const NECK = [0.3, -9.6];
+const HOOD = [0.8, -12.3];      // hood centre
+const HOOD_R = 4.1;
+const HEM = [[4.8, -2.4], [0.5, -2.9], [-5.2, -2.6]];
+const BONE = 2.4;               // thigh and shin
+export const RUN_CYCLE = 20;    // px of travel per full stride (two steps)
 
-// Pixel-perfect arc: dense samples, deduplicated, with L-shaped corners removed.
-function arcPixels(cx, cy, radius, from, to) {
-  const points = [];
-  for (let i = 0; i <= 160; i++) {
-    const t = from + (to - from) * i / 160;
-    const p = [Math.round(cx + Math.cos(t) * radius), Math.round(cy + Math.sin(t) * radius), t];
-    const last = points.at(-1);
-    if (!last || last[0] !== p[0] || last[1] !== p[1]) points.push(p);
-  }
-  const kept = [];
-  for (let i = 0; i < points.length; i++) {
-    const a = kept.at(-1), b = points[i + 1];
-    if (a && b && Math.abs(a[0] - b[0]) === 1 && Math.abs(a[1] - b[1]) === 1) continue;
-    kept.push(points[i]);
-  }
-  return kept;
-}
-
-function compose(poseId, angleStep, fit, trailStep, liftStep, phaseStep, look, blink) {
-  const pose = POSES[poseId];
-  const grid = new Array(W * H).fill(null);
-  const put = (x, y, key) => {
-    // Cloth and body never sink below the floor line; only the blade may cross it.
-    if (Math.round(y) >= 0 && !BLADE.has(key)) return;
-    const gx = Math.round(x) + OX, gy = Math.round(y) + OY;
-    if (gx >= 0 && gy >= 0 && gx < W && gy < H) grid[gy * W + gx] = key;
-  };
-  const stamp = (rows, x0, y0) => rows.forEach((row, y) => {
-    for (let x = 0; x < row.length; x++) if (row[x] !== ".") put(x0 + x, y0 + y, row[x]);
+// Feet for a leg mode, body space. Running feet plant and sweep back, then lift forward.
+function feet(mode, phase) {
+  if (mode === "run") return [0, 0.5].map(offset => {
+    const u = ((phase / (2 * Math.PI) + offset) % 1 + 1) % 1;
+    if (u < 0.5) return [3 - 12 * u, 0];
+    const s = (u - 0.5) * 2;
+    return [-3 + 6 * s, -2 * Math.sin(Math.PI * s)];
   });
-  const line = (x1, y1, x2, y2, key) => {
-    const steps = Math.max(Math.abs(x2 - x1), Math.abs(y2 - y1), 1);
-    for (let i = 0; i <= steps; i++) put(x1 + (x2 - x1) * i / steps, y1 + (y2 - y1) * i / steps, key);
-  };
-
-  const trail = trailStep / (TRAILS - 1), lift = liftStep / LIFTS, phase = phaseStep / PHASES * Math.PI * 2;
-  const bob = pose.bob, lean = pose.lean;
-  const torsoX = -7 + lean, torsoY = -12 + bob;
-  const hoodX = -7 + lean, hoodY = torsoY - 13;
-  const broken = !fit.wings && !fit.aegis && !fit.lantern;
-
-  // Halo: a thin thorned arc floating clear of the hood. Stripped, it dims, breaks and loses thorns.
-  const cx = hoodX + 6, cy = hoodY + 1, radius = 6.5, from = Math.PI + 0.5, to = Math.PI * 2 - 0.5;
-  const haloKey = broken ? "z" : "x";
-  for (const [x, y, t] of arcPixels(cx, cy, radius, from, to)) {
-    if (broken && ((t > 4.0 && t < 4.3) || (t > 5.15 && t < 5.4))) continue;
-    put(x, y, haloKey);
-  }
-  for (let j = 0; j < 5; j++) {
-    if (broken && (j === 1 || j === 4)) continue;
-    const t = from + 0.2 + j * (to - from - 0.4) / 4;
-    for (let l = 1; l <= (j === 2 ? 2 : 1); l++) put(cx + Math.cos(t) * (radius + l), cy + Math.sin(t) * (radius + l), haloKey);
-  }
-
-  // Cape: a ribbon from the back of the shoulders, bent by wind (trail backward, lift upward) and a
-  // travelling wave. It tapers and frays at the tip.
-  const dx = -0.3 - 1.6 * trail, dy = Math.max(-0.3, 1 - 1.9 * lift); // streams back, never straight up
-  const base = Math.atan2(dy, dx);
-  const amp = 0.1 + 0.22 * trail + 0.15 * Math.abs(lift);
-  let px = torsoX + 2, py = torsoY + 1;
-  const length = broken ? 8 : 11;
-  for (let i = 0; i <= length; i++) {
-    const k = i / length;
-    const a = base + Math.sin(phase - i * 0.75) * amp * (0.3 + k);
-    const half = (broken ? 2.2 : 2.8) - k * 1.6;
-    const nx = -Math.sin(a), ny = Math.cos(a);
-    for (let o = -half; o <= half; o += 0.5) {
-      if (k > 0.7 && (Math.round(o * 2) + i) % 3 === 0) continue; // fray
-      put(px + nx * o, py + ny * o, "c");
-    }
-    px += Math.cos(a); py += Math.sin(a);
-  }
-
-  // Hood tip: a short point at the back of the hood that flops with the same wind.
-  const tipA = Math.atan2(Math.max(0, 0.5 - 1.2 * lift), -1 - 0.8 * trail) + Math.sin(phase + 1) * 0.15;
-  for (let l = 1; l <= 3; l++) put(hoodX + 1 + Math.cos(tipA) * l, hoodY + 4 + Math.sin(tipA) * l, "d");
-
-  // Sword arm and Oathblade geometry. Raised behind the head, the blade goes behind the hood.
-  const angle = angleStep / ANGLES * Math.PI * 2;
-  const sx = torsoX + 9, sy = torsoY + 2;
-  const hx = sx + Math.cos(angle) * 3, hy = sy + Math.sin(angle) * 3 + 1;
-  let reach = 13;
-  if (pose.ground && !pose.free && Math.sin(angle) > 0) reach = Math.min(reach, (-3 - hy) / Math.sin(angle));
-  const sword = () => {
-    line(sx, sy, hx, hy, "a");
-    put(hx, hy, "A");
-    const nx = -Math.sin(angle), ny = Math.cos(angle);
-    line(hx - nx * 1.5, hy - ny * 1.5, hx + nx * 1.5, hy + ny * 1.5, "g");
-    // Cocked over the shoulder, the blade passes behind the hood: skip pixels that would cross the face.
-    const steps = Math.ceil(reach);
-    for (let i = 2; i <= steps; i++) {
-      const bx = hx + Math.cos(angle) * i, by = hy + Math.sin(angle) * i;
-      const cell = grid[(Math.round(by) + OY) * W + Math.round(bx) + OX];
-      if (poseId === "windup" && cell && !BLADE.has(cell)) continue;
-      put(bx, by, "S");
-    }
-  };
-  const behind = poseId !== "windup" && Math.sin(angle) < -0.3 && Math.cos(angle) < 0.3;
-
-  if (fit.wings) stamp(WINGS, torsoX - 4, torsoY - 5 + (look.startsWith("back") ? 1 : 0)); // clear the mirrored brim
-
-  const leg = ([lx, lift], hip, near) => {
-    const fx = hip + lx, boot = near ? "o" : "p";
-    for (let y = -6; y < -2 - lift; y++) { put(fx, y, near ? "s" : "q"); put(fx + 1, y, near ? "s" : "q"); }
-    put(fx - (near ? 0 : 1), -2 - lift, boot); put(fx, -2 - lift, boot); put(fx + 1, -2 - lift, boot);
-    put(fx + (near ? 2 : 0), -1 - lift, boot); put(fx, -1 - lift, boot); put(fx + 1, -1 - lift, boot);
-  };
-  leg(pose.legs[0], -3, false);
-  stamp(TORSO, torsoX, torsoY);
-
-  // Skirt: the robe's lower edge swings back with the wind and frays when stripped.
-  const sway = Math.round(-trail * 1.5 + Math.sin(phase) * (0.4 + trail * 0.6));
-  stamp(broken ? ["dc.cccd", ".c..c.."] : ["dcccccccd", ".cc.cc.c."], torsoX + 1 + sway, torsoY + 6);
-
-  leg(pose.legs[1], 1, true);
-  if (behind) sword();
-  stamp(blink ? HOODS[look].map(row => row.replace(/[Eef]/g, "d")) : HOODS[look], hoodX, hoodY);
-  stamp(COWL, torsoX, torsoY - 1);
-  if (fit.lantern) stamp(LANTERN, torsoX + 2, torsoY + 4);
-  const shieldOver = Math.sin(angle) > Math.sin(0.3);
-  if (fit.aegis && !shieldOver) stamp(BUCKLER, torsoX + 11, torsoY - 1);
-  if (!behind) sword();
-  if (fit.aegis && shieldOver) stamp(BUCKLER, torsoX + 11, torsoY - 1);
-
-  // Thin cool top light along the hood crown only, never directly under the halo.
-  const out = grid.slice();
-  const crown = hoodY + 4 + OY;
-  for (let y = 1; y < crown; y++) for (let x = 0; x < W; x++) {
-    const i = y * W + x;
-    if (!HOODKEYS.has(grid[i]) || grid[i - W]) continue;
-    if (x > hoodX + OX + 3 && x < hoodX + OX + 10 && y < hoodY + OY + 2) continue;
-    out[i] = "r";
-  }
-
-  const runs = [];
-  for (let y = 0; y < H; y++) {
-    for (let x = 0; x < W;) {
-      const key = out[y * W + x];
-      if (!key) { x++; continue; }
-      let end = x + 1;
-      while (end < W && out[y * W + end] === key) end++;
-      runs.push([x - OX, y - OY, end - x, key]);
-      x = end;
-    }
-  }
-  return runs;
+  return {
+    stand: [[-1.5, 0], [1.5, 0]], brace: [[-2.5, 0], [2, 0]], lunge: [[-3.5, 0], [3, 0]],
+    crouch: [[-2.5, 0], [2.5, 0]], tuck: [[-1, -2.5], [1.5, -2]], split: [[-2.5, -1], [2.5, -1.5]],
+    dangle: [[-2.2, -0.5], [2.2, -0.5]], trail: [[-4, -2], [-2, -1.5]],
+  }[mode];
 }
 
-const clampStep = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
+// ---- Springs ----
+// One damped spring per value, stepped once per 60 Hz tick: f is its frequency in Hz, z its damping.
+const DT = 1 / 60;
+function spring(s, target, f, z) {
+  const w = 2 * Math.PI * f;
+  s.v += (w * w * (target - s.x) - 2 * z * w * s.v) * DT;
+  s.x += s.v * DT;
+}
+const settled = x => ({ x, v: 0 });
+const LOOK_AMOUNT = { side: 1, sideBack: 0.55, front: 0, backFwd: -0.55, back: -1 };
 
-function runsFor(pose, fit) {
-  const def = POSES[pose.id];
-  const step = ((Math.round(pose.angle / (Math.PI * 2) * ANGLES) % ANGLES) + ANGLES) % ANGLES;
-  const trail = clampStep((pose.trail ?? def.trail) * (TRAILS - 1), 0, TRAILS - 1);
-  const lift = clampStep((pose.lift ?? def.lift) * LIFTS, -LIFTS, LIFTS);
-  const phase = (((pose.phase ?? 0) % PHASES) + PHASES) % PHASES;
-  const look = LOOKS.includes(pose.look) ? pose.look : "side", blink = !!pose.blink;
-  const key = `${pose.id}|${step}|${+fit.wings}${+fit.aegis}${+fit.lantern}|${trail}|${lift}|${phase}|${look}|${+blink}`;
-  let runs = cache.get(key);
-  if (!runs) cache.set(key, runs = compose(pose.id, step, fit, trail, lift, phase, look, blink));
-  return runs;
+// Everything the raster needs, with every spring at rest on the pose.
+function stateFor(pose) {
+  const p = POSES[pose.id] ?? POSES.idle;
+  const hem = HEM.map(([x, y], i) => [
+    x + p.hem[i][0] + [1, 0, -1][i] * p.flare,
+    y + p.hem[i][1] + (i === 1 ? 0.5 * p.flare : 0),
+  ]);
+  return {
+    pose, p, lean: p.lean, squash: p.squash, drop: p.drop, arm: p.arm, tip: [...p.tip], hem,
+    look: LOOK_AMOUNT[pose.look] ?? 1, bob: 0, phase: pose.phase ?? 0,
+  };
 }
 
-// Draw at integer feet position. rect(x, y, w, h, rgb) uses world pixels; the boots' last row sits
-// on the floor line (feet - 1).
-export function drawVessel(rect, x, feet, facing, pose, fit, tint = null) {
-  const runs = runsFor(pose, fit);
+// The live rig: springs chase the pose targets once per tick; the cape hem lags in world space.
+export class VesselRig {
+  constructor() { this.tick = null; }
+
+  #snap(player, facing, pose) {
+    const s = stateFor(pose);
+    this.lean = settled(s.lean); this.squash = settled(s.squash); this.drop = settled(s.drop);
+    this.arm = settled(s.arm ?? 0); this.look = settled(s.look); this.bob = settled(0);
+    this.tipX = settled(s.tip[0]); this.tipY = settled(s.tip[1]);
+    this.hem = s.hem.map(([hx, hy]) => ({ x: settled(player.x + facing * hx), y: settled(player.feet + hy) }));
+  }
+
+  // Advance the springs to `tick` (at most 8 ticks of catch-up) and return the tick's pose.
+  sync(player, tick) {
+    if (this.tick === tick) return this.pose;
+    const pose = vesselPose(player, tick);
+    const facing = player.action?.face ?? player.b.facing;
+    const jumped = this.tick === null || tick < this.tick || Math.hypot(player.x - this.x, player.feet - this.feet) > 24;
+    if (jumped) this.#snap(player, facing, pose);
+    const steps = jumped ? 1 : Math.min(8, tick - this.tick);
+    for (let i = 0; i < steps; i++) this.#step(player, facing, pose, tick - steps + 1 + i);
+    Object.assign(this, { tick, pose, x: player.x, feet: player.feet });
+    return pose;
+  }
+
+  #step(player, facing, pose, tick) {
+    const t = stateFor(pose);
+    spring(this.lean, t.lean, 5, 0.55);
+    spring(this.squash, t.squash, 7, 0.35);
+    spring(this.drop, t.drop, 8, 0.7);
+    this.armOut = t.arm !== null;
+    if (this.armOut) spring(this.arm, t.arm, 9, 0.6);
+    spring(this.look, t.look, 6, 1);
+    // The hood point is the slowest part; standing still it drifts so it never sits dead.
+    const drift = pose.id === "idle" ? Math.sin(tick / 70) * 0.8 : 0;
+    spring(this.tipX, t.tip[0] + drift, 3.2, 0.42);
+    spring(this.tipY, t.tip[1] + drift * 0.4, 3.2, 0.42);
+    spring(this.bob, pose.id === "idle" ? Math.sin(tick / 30) * 0.6 : 0, 2.5, 0.6);
+    // Hem corners chase world-space targets: front fastest, back slowest. Sideways they may trail
+    // 4 px; vertically only 1, so a jump flutters the hem without stretching the cape into a tube.
+    [4.5, 3.6, 2.8].forEach((f, i) => {
+      const tx = player.x + facing * t.hem[i][0], ty = player.feet + t.hem[i][1], h = this.hem[i];
+      spring(h.x, tx, f, 0.5);
+      spring(h.y, ty, f + 3, 0.55);
+      h.x.x = tx + Math.max(-4, Math.min(4, h.x.x - tx));
+      h.y.x = ty + Math.max(-1, Math.min(1, h.y.x - ty));
+    });
+  }
+
+  draw(rect, player, facing, fit, tint = null) {
+    const p = POSES[this.pose.id] ?? POSES.idle;
+    paint(rect, player.x, player.feet, facing, {
+      pose: this.pose, p, lean: this.lean.x, squash: this.squash.x, drop: this.drop.x,
+      arm: this.armOut ? this.arm.x : null, tip: [this.tipX.x, this.tipY.x], look: this.look.x, bob: this.bob.x,
+      hem: this.hem.map(h => [(h.x.x - player.x) * facing, h.y.x - player.feet]), phase: this.pose.phase ?? 0,
+    }, fit, tint);
+  }
+}
+
+// ---- Raster ----
+const GW = 48, GH = 40, GX = 24, GY = 32; // key grid and the cell holding the feet centre
+
+// Visit the cells whose centres fall inside a polygon or an ellipse.
+function polygon(pts, visit) {
+  const ys = pts.map(p => p[1]);
+  for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
+    const cy = y + 0.5, xs = [];
+    for (let i = 0; i < pts.length; i++) {
+      const [ax, ay] = pts[i], [bx, by] = pts[(i + 1) % pts.length];
+      if ((ay <= cy) !== (by <= cy)) xs.push(ax + (cy - ay) / (by - ay) * (bx - ax));
+    }
+    xs.sort((a, b) => a - b);
+    for (let i = 0; i + 1 < xs.length; i += 2)
+      for (let x = Math.ceil(xs[i] - 0.5); x + 0.5 <= xs[i + 1]; x++) visit(x, y);
+  }
+}
+function ellipse([cx, cy], rx, ry, visit) {
+  for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++)
+    for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++)
+      if (((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1) visit(x, y);
+}
+function segment([ax, ay], [bx, by], visit) {
+  const n = Math.max(1, Math.ceil(Math.max(Math.abs(bx - ax), Math.abs(by - ay))));
+  for (let i = 0; i <= n; i++) visit(Math.floor(ax + (bx - ax) * i / n), Math.floor(ay + (by - ay) * i / n));
+}
+
+function raster(s, fit) {
+  const grid = new Array(GW * GH).fill(null);
+  const at = (x, y) => (x + GX < 0 || x + GX >= GW || y + GY < 0 || y + GY >= GH) ? -1 : (y + GY) * GW + x + GX;
+  const set = (x, y, key) => { const i = at(x, y); if (i >= 0) grid[i] = key; return i; };
+  const body = new Set(), hood = new Set(), cape = new Set();
+  const part = (key, ...sets) => (x, y) => { const i = set(x, y, key); if (i >= 0) { body.add(i); for (const s of sets) s.add(i); } };
+
+  // Body space → raster space: lean turns the upper body about the hips; squash scales about the
+  // feet and keeps the area.
+  const sq = s.squash, wide = 1 / Math.sqrt(sq), cos = Math.cos(s.lean), sin = Math.sin(s.lean);
+  const upper = ([x, y]) => {
+    const rx = x - HIP[0], ry = y - HIP[1];
+    return [(HIP[0] + rx * cos - ry * sin) * wide, (HIP[1] + rx * sin + ry * cos + s.drop) * sq];
+  };
+  const lower = ([x, y]) => [x * wide, y * sq];
+  const C = upper([HOOD[0], HOOD[1] - s.bob * 0.5]);
+  const hip = lower([HIP[0], HIP[1] + s.drop]);
+
+  // 1. Halo: a floating spiked ring behind the head. Stripped of every Relic, it dims and breaks.
+  const stripped = !fit.wings && !fit.aegis && !fit.lantern;
+  // As in the owner concept: an upper half-ring wider than the hood, its ends level with the brow
+  // and clear of the hood, with seven evenly spread rays (the top one longest).
+  const halo = [C[0] - 0.2, C[1] - 2.5 + s.bob], R = 6.5, from = Math.PI, to = 2 * Math.PI, top = 1.5 * Math.PI;
+  for (let y = -10; y <= 4; y++) for (let x = -10; x <= 10; x++) {
+    const px = Math.round(halo[0]) + x, py = Math.round(halo[1]) + y;
+    const dx = px + 0.5 - halo[0], dy = py + 0.5 - halo[1], d = Math.hypot(dx, dy);
+    const a = (Math.atan2(dy, dx) + 2 * Math.PI) % (2 * Math.PI);
+    if (a < from || a > to || d < R - 0.5 || d > R + 0.5) continue;
+    if (stripped && ((a > 3.75 && a < 4.0) || (a > 5.3 && a < 5.55))) continue;
+    set(px, py, stripped ? "z" : Math.abs(a - top) < 0.45 ? "X" : "x");
+  }
+  [[top, 3], [top - 0.55, 2], [top + 0.55, 2], [top - 1.1, 2], [top + 1.1, 2], [from + 0.03, 1.5], [to - 0.03, 1.5]].forEach(([a, length], i) => {
+    if (stripped && (i === 2 || i === 3 || i === 6)) return;
+    for (let r = R + 1; r <= R + length; r += 1)
+      set(Math.floor(halo[0] + Math.cos(a) * r), Math.floor(halo[1] + Math.sin(a) * r), stripped ? "z" : i === 0 ? "X" : "x");
+  });
+  const haloCells = new Set(grid.flatMap((k, i) => k ? [i] : []));
+
+  // 2. Legs: two bones each, knees bending forward, toes forward.
+  const leg = part("b");
+  feet(s.p.legs, s.phase).forEach(([fx, fy], i) => {
+    const h = [hip[0] + (i ? 0.8 : -0.8), hip[1]];
+    const f = lower([fx, Math.min(fy, -0.5)]);
+    const ang = Math.atan2(f[1] - h[1], f[0] - h[0]);
+    const d = Math.min(Math.hypot(f[0] - h[0], f[1] - h[1]), 2 * BONE * sq - 0.01);
+    const end = [h[0] + Math.cos(ang) * d, h[1] + Math.sin(ang) * d];
+    const bend = Math.sqrt(Math.max(0, (BONE * sq) ** 2 - (d / 2) ** 2));
+    // A wide stance can fold the back knee below the floor; keep it above the floor line.
+    const knee = [(h[0] + end[0]) / 2 + Math.sin(ang) * bend, Math.min(-0.5, (h[1] + end[1]) / 2 - Math.cos(ang) * bend)];
+    segment(h, knee, leg); segment(knee, end, leg);
+    leg(Math.floor(end[0]) + 1, Math.floor(end[1]));
+  });
+
+  // 3. Cape: from the shoulders to the three lagging hem corners.
+  const hem = s.hem.map(([x, y]) => [x * wide, y]);
+  polygon([upper([NECK[0] + 2, NECK[1] + 0.4]), upper([NECK[0] + 3, NECK[1] + 3.5]), ...hem, upper([NECK[0] - 3.9, NECK[1] + 4]), upper([NECK[0] - 2.4, NECK[1] + 0.6])], part("n", cape));
+
+  // 4. Hood: a round cowl with its point trailing behind.
+  const cowl = part("h", hood);
+  ellipse(C, HOOD_R * wide, HOOD_R * sq, cowl);
+  const base1 = upper([HOOD[0] - 0.4, HOOD[1] - 4.1]), base2 = upper([HOOD[0] - 3.9, HOOD[1] - 0.2]);
+  const tip = upper([HOOD[0] + s.tip[0], HOOD[1] + s.tip[1]]);
+  polygon([base1, [(base1[0] + tip[0]) / 2 - 0.2, (base1[1] + tip[1]) / 2 - 1.1], tip, [(base2[0] + tip[0]) / 2 + 0.9, (base2[1] + tip[1]) / 2 + 0.6], base2], cowl);
+  cowl(Math.floor(tip[0]), Math.floor(tip[1]));
+
+  // 5. Void and eye. The void opens where the Vessel looks; looking back it slides to the rear edge.
+  const voidC = [C[0] + 1.7 * s.look * wide, C[1] + 1.1 * sq];
+  ellipse(voidC, 2.3 * wide, 2.5 * sq, (x, y) => { if (hood.has(at(x, y))) set(x, y, "v"); });
+  const ex = Math.round(voidC[0] + 0.6 * s.look - 1), ey = Math.round(voidC[1] - 1.3);
+  if (s.pose.blink) { set(ex, ey + 1, "x"); set(ex + 1, ey + 1, "x"); }
+  else for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) set(ex + dx, ey + dy, "E");
+
+  // 6. Sleeve: a short dark stroke from the front shoulder when an arm is out.
+  if (s.arm !== null) {
+    const from = upper([NECK[0] + 1.6, NECK[1] + 1.6]);
+    segment(from, [from[0] + Math.cos(s.arm) * 4, from[1] + Math.sin(s.arm) * 4], (x, y) => {
+      const i = at(x, y);
+      if (i >= 0 && grid[i] !== "v" && grid[i] !== "E") part("b")(x, y);
+    });
+  }
+
+  // 7. Sculpt: the brow catches the key light; lower and trailing edges fall into shade.
+  const shade = [];
+  for (const i of body) {
+    const x = i % GW - GX, y = Math.floor(i / GW) - GY;
+    if (grid[i] === "h") {
+      const open = (dx, dy) => !hood.has(at(x + dx, y + dy));
+      if (open(0, -1) && x >= C[0] - 1.5) shade.push([i, "H"]);
+      else if (open(0, 1) || (open(-1, 0) && x < C[0] - 1)) shade.push([i, "m"]);
+    } else if (grid[i] === "n") {
+      const open = (dx, dy) => !cape.has(at(x + dx, y + dy));
+      if (open(0, 1) || x < hip[0] - 2.5) shade.push([i, "N"]);
+      else if (open(0, -1) || (open(1, 0) && x > 0)) shade.push([i, "c"]);
+    }
+  }
+  for (const [i, key] of shade) grid[i] = key;
+
+  // 8. Outline: empty cells (or halo cells) touching the body turn black, above the floor line.
+  const ring = [];
+  for (const i of body) {
+    const x = i % GW, y = Math.floor(i / GW);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy, j = ny * GW + nx;
+      if (nx >= 0 && nx < GW && ny >= 0 && ny < GY && !body.has(j) && (!grid[j] || haloCells.has(j))) ring.push(j);
+    }
+  }
+  for (const j of ring) grid[j] = "k";
+  return grid;
+}
+
+function paint(rect, x, feet, facing, state, fit, tint) {
+  const grid = raster(state, fit);
   const ox = Math.round(x), oy = Math.round(feet);
-  for (const [rx, ry, w, key] of runs) {
-    if (tint && (key === "r" || HALO.has(key))) continue;
-    const color = tint ?? VESSEL_PALETTE[key];
-    rect(facing < 0 ? ox - rx - w : ox + rx, oy + ry, w, 1, color);
+  for (let row = 0; row < GH; row++) {
+    let run = null;
+    for (let col = 0; col <= GW; col++) {
+      let key = col < GW ? grid[row * GW + col] : null;
+      if (tint && GLOW.has(key)) key = null;
+      if (run && key === run.key) continue;
+      if (run) {
+        const left = facing > 0 ? ox + run.start - GX : ox - (col - GX);
+        rect(left, oy + row - GY, col - run.start, 1, tint ?? VESSEL_PALETTE[run.key], tint ? undefined : MATERIAL[run.key]);
+      }
+      run = key ? { key, start: col } : null;
+    }
   }
 }
 
-// Pick a pose, sword angle and cloth state from player state. Timings follow docs/reviews/m02b-motion.md.
-// Pure: reads simulation state only, so rendering at any frame rate shows the same pose for a tick.
-// player.stride grows 0.2025 per pixel run; one stride (six poses) spans 46 px, about 23 ticks.
-const STRIDE_PER_POSE = 46 / 6 * 0.2025;
+// Draw a pose with every spring at rest: the rig sheet, the verifier and dash afterimages.
+export function drawVessel(rect, x, feet, facing, pose, fit, tint = null) {
+  paint(rect, x, feet, facing, stateFor(pose), fit, tint);
+}
+
+// ---- Effects: crescent slash, casting sparkles, dash streaks and the focus aura ----
+
+const FX = {
+  edge: [0.80, 0.64, 1.0], bright: [0.58, 0.38, 0.93], deep: [0.36, 0.18, 0.66], dim: [0.24, 0.12, 0.44],
+  aura: [0.28, 0.16, 0.50], auraLit: [0.50, 0.34, 0.86], spark: [0.84, 0.74, 1.0],
+};
+const hash = (a, b) => {
+  let h = (a * 374761393 + b * 668265263) | 0;
+  h = Math.imul(h ^ (h >>> 13), 1274126177);
+  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
+};
+
+// A thin crescent about 19 px tall, centred on the chest from brow to feet, that sweeps open and
+// then thins and dims fast. Its deep violet keeps it apart from the lilac halo.
+function crescent(put, { t, fade = 0, dir = 0 }) {
+  const vertical = dir !== 0;
+  // The up-slash is narrower and lifted clear of the halo so it never sits on the hood like a cap;
+  // the forward slash starts in front of the face, not out of the halo.
+  const R = vertical ? 10 : 12.5, R2 = R - 1.5, back = 2.5, from = vertical ? -1 : -0.85, to = vertical ? 1 : 0.8;
+  const cx = vertical ? 1 : 4, cy = dir < 0 ? -18 : dir > 0 ? -4 : -8.5;
+  // The first active frame already shows a curved third of the arc, never a short bar.
+  const now = from + (to - from) * Math.max(0.4, Math.min(1, t));
+  const cos = Math.cos(-dir), sin = Math.sin(-dir);
+  for (let y = -R - 2; y <= R + 2; y++) for (let x = -R - 2; x <= R + 2; x++) {
+    const lx = x * cos - y * sin, ly = x * sin + y * cos;
+    const d = Math.hypot(lx, ly), inner = Math.hypot(lx + back, ly);
+    if (d > R || inner <= R2) continue;
+    const a = Math.atan2(ly, lx);
+    if (a < from || a > now) continue;
+    const depth = R - d, age = (now - a) / (to - from);
+    if (depth > 3 - fade * 2.5) continue;
+    let color = depth < 1 ? FX.edge : depth < 2.2 ? FX.bright : FX.deep;
+    if (age > 0.55 || fade > 0.5) color = depth < 1 ? FX.bright : FX.deep;
+    if (fade > 0.75) color = FX.dim;
+    put(cx + x, cy + y, color, { e: color === FX.edge ? 1 : color === FX.bright ? 0.8 : 0.45 });
+  }
+}
+
+// Four-point star, `size` 1–3.
+function star(put, x, y, size, color) {
+  put(x, y, color, { e: 1 });
+  for (let i = 1; i <= size; i++) {
+    put(x + i, y, color, { e: 0.9 }); put(x - i, y, color, { e: 0.9 });
+    put(x, y + i, color, { e: 0.9 }); put(x, y - i, color, { e: 0.9 });
+  }
+}
+
+// Draw one layer of effects. `layer` is "back" (the aura behind the body) or "front".
+export function drawVesselEffects(rect, x, feet, facing, fx, tick, layer = "front") {
+  if (!fx) return;
+  const ox = Math.round(x), oy = Math.round(feet);
+  const put = (px, py, color, material) => rect(ox + Math.round(facing < 0 ? -px - 1 : px), oy + Math.round(py), 1, 1, color, material);
+  const span = (px, py, w, color, material) => rect(facing < 0 ? ox - px - w : ox + px, oy + py, w, 1, color, material);
+  if (fx.kind === "aura") {
+    // Four 1 px flame tongues, all behind the body so none crosses the face, each swaying a pixel.
+    const k = Math.min(1, fx.age / 20);
+    [[-7, 0], [7, 1], [-5, 2], [5, 3]].forEach(([col, seed]) => {
+      if (layer !== "back") return;
+      const height = Math.round((11 + hash(seed, Math.floor(tick / 8)) * 7) * k);
+      for (let h = 0; h < height; h++) {
+        const sway = Math.round(Math.sin((tick + seed * 9) / 6 + h / 3) * (h / height) * 1.5);
+        const lit = h > height - 4;
+        put(col + sway, -1 - h, lit ? FX.auraLit : FX.aura, { e: lit ? 0.8 : 0.45 });
+      }
+    });
+    if (layer === "front") for (let i = 0; i < 4; i++) {
+      const side = i % 2 ? 1 : -1, sx = side * (6 + Math.round(hash(i, Math.floor(tick / 6)) * 3)), rise = (tick * 0.5 + i * 7) % 20;
+      put(sx, -2 - Math.round(rise), FX.auraLit, { e: 0.9 });
+    }
+    return;
+  }
+  if (layer !== "front") return;
+  if (fx.kind === "crescent") crescent(put, fx);
+  if (fx.kind === "cast") {
+    star(put, 8, -15, fx.age % 12 < 6 ? 3 : 2, FX.spark);
+    star(put, 6, -9, 1, FX.bright);
+    for (let i = 0; i < 5; i++) {
+      const drift = (fx.age + i * 5) % 12;
+      put(4 + Math.round(hash(i, 3) * 8), -8 - drift, i % 2 ? FX.bright : FX.deep, { e: 0.7 });
+    }
+  }
+  if (fx.kind === "dash") {
+    const grow = Math.min(1, fx.age / 4);
+    [[-13, 10, 0], [-9, 13, 3], [-6, 8, 1], [-3, 11, 4]].forEach(([py, length, offset], i) => {
+      const w = Math.round(length * grow);
+      if (w < 2) return;
+      const start = -6 - offset - w;
+      span(start, py, Math.ceil(w / 2), FX.deep, { e: 0.5 });
+      span(start + Math.ceil(w / 2), py, Math.floor(w / 2), i % 2 ? FX.bright : FX.edge, { e: 0.85 });
+    });
+  }
+}
+
+// ---- Pose selection ----
+// Pure: reads simulation state only, so every frame of a tick shows the same targets.
+// player.stride grows 0.2025 per pixel run; the stride phase turns once per RUN_CYCLE px.
+const STRIDE_PER_PX = 0.2025;
 export function vesselPose(player, tick) {
   const b = player.b, a = player.action;
-  const speed = Math.min(1, Math.abs(player.travel ?? 0) / 2);
-  const air = !b.grounded;
-  const cloth = {
-    trail: air ? speed * 0.7 : speed,
-    lift: air ? Math.max(-1, Math.min(1, (b.vy ?? 0) / 4)) : 0,
-    // The wave runs faster while moving; standing, it breathes slowly.
-    phase: Math.floor(speed > 0.1 ? (player.stride ?? 0) * 1.4 + tick * 0.1 : tick / 9),
-  };
-  const make = (id, angle = POSES[id].arm, extra = {}) => {
-    const def = POSES[id];
-    return { id, angle, trail: Math.max(def.trail * 0.5, cloth.trail), lift: air ? cloth.lift : def.lift, phase: cloth.phase, ...extra };
-  };
+  const make = (id, extra = {}) => ({ id, ...extra });
   if (a?.kind === "slash") {
-    const [wind, active] = WEAPONS[a.id]?.frames ?? [4, 5, 9];
-    const from = -65 * Math.PI / 180, to = 55 * Math.PI / 180;
-    const t = a.age <= wind ? 0 : Math.min(1, (a.age - wind) / active);
-    let angle = a.age <= wind ? POSES.windup.arm : from + (to - from) * t;
-    if (a.up) angle = a.age <= wind ? 0.9 : 0.6 - t * 2.4;
-    const id = b.grounded ? (a.age <= wind ? "windup" : "strike") : "apex";
-    return make(id, angle, { slash: a.age > wind && t < 1 ? { t, up: a.up } : null });
+    const [wind, active, recover] = WEAPONS[a.id]?.frames ?? [4, 5, 9];
+    if (a.age <= wind) return make(b.grounded ? "windup" : "apex");
+    const t = (a.age - wind) / active;
+    const fade = t <= 1 ? 0 : Math.min(1, (a.age - wind - active) / Math.max(1, Math.min(5, recover)));
+    const fx = fade < 1 ? { kind: "crescent", t: Math.min(1, t), fade, dir: a.up ? -Math.PI / 2 : 0 } : null;
+    return make(a.up ? "upstrike" : b.grounded ? "strike" : "air", { fx, slash: t <= 1 ? { t, up: a.up } : null });
   }
-  if (a?.kind === "pogo") return make("pogo");
-  if (a?.kind === "dash") return make("dash", undefined, { trail: 1 });
+  if (a?.kind === "pogo") return make("pogo", { fx: a.age < 10 ? { kind: "crescent", t: Math.min(1, a.age / 3), fade: Math.max(0, (a.age - 5) / 5), dir: Math.PI / 2 } : null });
+  if (a?.kind === "dash") return make(a.age <= 3 ? "dashStart" : "dash", { fx: a.age > 3 ? { kind: "dash", age: a.age - 3 } : null });
   if (a?.kind === "stagger") return make("stagger");
-  if (air) {
-    if (b.vy < -1.5) return make("rise");
-    if (b.vy < 1.5) return make("apex");
-    return make("fall");
+  if (a?.kind === "technique" || a?.kind === "art" || a?.kind === "miracle" || a?.kind === "guard") {
+    return make("cast", { fx: a.kind === "guard" ? null : { kind: "cast", age: a.age } });
   }
-  if (player.tick - player.landedAt < 6) return make("land");
-  if (Math.abs(player.travel ?? 0) > 0.1) return make(`run${Math.floor((player.stride ?? 0) / STRIDE_PER_POSE) % 6}`);
-  const still = player.tick - (player.stillSince ?? player.tick);
-  return make(Math.floor(tick / 60) % 2 ? "breathe" : "idle", undefined, idleLook(still));
+  if (a?.kind === "focus") return make("focus", { fx: { kind: "aura", age: a.age } });
+  if (!b.grounded) return make(b.vy < -1.2 ? "rise" : b.vy < 1.2 ? "apex" : "fall");
+  if (player.tick - player.landedAt < 7) return make("land");
+  if (Math.abs(b.vx ?? 0) > 0.05 && Math.sign(b.vx) !== b.facing) return make("skid");
+  if (Math.abs(player.travel ?? 0) > 0.05) {
+    return make("run", { phase: (player.stride ?? 0) / STRIDE_PER_PX / RUN_CYCLE * 2 * Math.PI });
+  }
+  return make("idle", idleLook(player.tick - (player.stillSince ?? player.tick)));
 }
 
-// Idle look-around, by ticks standing still: after a few seconds the Vessel glances toward the
-// camera on its way to looking back over its shoulder, returns, and later looks out at the camera. A one-tick-wide
-// turn would pop, so every change of view passes through the front view for 6 ticks. Blinks every
-// 3.2 s, never mid-turn.
+// Idle look-around, by ticks standing still: after about 3 s the Vessel glances toward the camera
+// on its way to looking back over its shoulder, returns, and later looks out at the camera. Every
+// change of view passes through the front view, led by a 4-tick eye slide. Blinks every 3.2 s,
+// never mid-turn.
 const LOOK_CYCLE = 480;
 const LOOK_TIMELINE = [[176, "sideBack"], [180, "front"], [186, "back"], [246, "backFwd"], [250, "front"], [256, "side"], [326, "sideBack"], [330, "front"], [380, "side"]];
 export function idleLook(still) {
@@ -340,6 +458,8 @@ export function idleLook(still) {
   return { look, blink: !turning && still % 192 >= 186 };
 }
 
+// Relics worn. The sprite carries no fitting layers in the simplified design; when all three are
+// sacrificed the halo turns to the stripped ring.
 export function vesselFittings(player) {
   return { wings: player.has("wings"), aegis: player.has("aegis"), lantern: player.has("lantern") };
 }

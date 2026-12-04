@@ -1,6 +1,6 @@
 import { CONFIG } from "../config.js";
 import { rect, TileMap } from "../engine/physics.js";
-import { chamberGrid, shaftFloorGrid, shaftHeadGrid } from "./greybox-grids.js";
+import { chamberGrid, ringGrid, shaftFloorGrid, shaftHeadGrid } from "./greybox-grids.js";
 
 export const ROOM_SEED = 0;
 const size = CONFIG.tileSize;
@@ -15,7 +15,10 @@ const layouts = {
     name: "Shaft Floor", grid: shaftFloorGrid, above: "shaft",
     returnGuide: { x: 188, feet: 328 },
   },
+  // Milestone 2b: the lit hub crossing. The walk doors are sealed until the Narthex is built.
+  ring: { name: "Reliquary Ring", grid: ringGrid, art: "ring" },
 };
+export const ROOM_IDS = Object.keys(layouts);
 
 function targetAt(x, feet) {
   return {
@@ -34,7 +37,7 @@ export function buildRoom(id) {
   const room = {
     id, name: layout.name, width, height, map, seed: ROOM_SEED,
     drawSolids: [], anchors: [], spikes: [], portals: [], target: null, goal: null,
-    returnGuide: layout.returnGuide, above: layout.above, below: layout.below,
+    returnGuide: layout.returnGuide, above: layout.above, below: layout.below, art: layout.art ?? null,
   };
 
   for (const [row, line] of rows.entries()) {

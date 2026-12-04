@@ -138,8 +138,98 @@ Row 6 of the sheet shows the look-around: side, eye slide, front, back, eye slid
 
 Non-blocking: the greybox foreground pillars are nearly as dark as the hero. The lit art pass needs rim light on them or value separation.
 
+### Owner concept: simplified Vessel (rounds 7–8)
+
+The owner found round 6 "a little rough around the edges" and supplied a simplified concept: [`refs/owner-concepts/vessel-simplified.png`](../../refs/owner-concepts/vessel-simplified.png) (SHA-256 `15ce2c98…483c`). It shows five frames: idle, a crescent slash, a cast with sparkles, a dash with speed streaks, and an aura. It is now the design authority for the in-game sprite and supersedes the `vessel-poses.png` lock for the sprite.
+
+The concept's hero is about 16 px tall at its own pixel scale. The game's collision box is 13×27 px, so the code version is redrawn by hand at about 21 px plus the halo. That keeps the proportions, with a hood that is about 60% of the height.
+
+What [`vessel-rig.js`](../../src/game/vessel-rig.js) draws now:
+- **Hood.** A grey-violet hood in three values, lit on the top front, over a wide black void under a near-level brim, with one 2×2 glowing eye. The look-around keeps its three hand-drawn views: side, front (one centred eye) and back. The eye slides before each turn, and blinks fill the void.
+- **Halo.** A solid 2 px ring floating clear of the hood, with five spikes: tall on top, two diagonals, one level at the back and a short one at the front. With every Relic sacrificed it becomes an ash-dark ring with two gaps and two missing spikes.
+- **Cape and legs.** Hand-drawn cape stamps: three idle sways, three run shapes, rise, fall and dash, all ending in 2–3 px points. The legs are 1 px sticks with a toe. Every body part gets a 1 px black outline, and the halo and effects have none.
+- **No sword or fittings on the sprite**, matching the concept. The slash is the crescent. The arm shows only for casting and the pogo. The Lantern stays a personal light in lit rooms, not a drawn object.
+- **Effects** (`drawVesselEffects`):
+  - **Crescent slash:** a two-circle moon revealed along the swing, with a bright edge, a violet body and a fade through recovery. The up and down versions are wider so they clear the halo.
+  - **Cast sparkles:** four-point stars and drifting motes for techniques, arts and miracles.
+  - **Dash streaks:** four lavender streaks that grow behind the body.
+  - **Focus aura:** violet flame columns behind and beside the body, with rising sparks.
+- **Lit rooms.** The hood and cape carry a faint emissive floor, so the Ring's lighting never crushes them into the void.
+
+| Round | Critic finding | Change |
+| --- | --- | --- |
+| 7 | **One more round.** The silhouette, cape, halo layout and effects follow the concept. Problems: the void was too small with pillow shading; the halo hugged the hood; the cape had 1 px drips; the arm read as a rod; the up-slash merged with the halo; and the hood crushed to black in the Ring, with two eyes in the front view echoing the Shade. | Hood redrawn with a wide void and top-front light; one eye in the front view; halo moved out and drawn as a solid band; bold cape points; arm only for cast and pogo; wider vertical crescents; emissive floor on the hood and cape. |
+| [8](m02b/rig/rig-sheet-r8.png) ([mist](m02b/rig/rig-sheet-r8-mist.png), [captures](m02b/rig/captures-r8/)) | **Ready for owner review.** All six fixes confirmed. In the Ring the hood and cape separate from the void, though only by about one value step. To watch: the round void can read as one big eyeball at 1×, and the up-slash crescent is about twice the body width, so check it against the weapon's hitbox before combat tuning. | None. These notes go to the owner. |
+
+The sheet's first row repeats the concept's five frames for a side-by-side comparison.
+
+### Emberwick reference measurements (2026-12-04)
+
+The owner asked for data from the public Emberwick demo (`xikhar.github.io/emberwick-demo`). It was run in the desktop app's browser pane, which reports ANGLE on the owner's RTX 4070 Ti. We only measured it; no code or assets were taken.
+
+- **Resolution:** the canvas is 640×360 (`VIEW_W = 640`, `VIEW_H = 360`), the same as ours.
+- **Hero size:** the hitbox is 8×16 px. The hood is a 10-point polygon about 10 px wide, reaching about 16 px from the feet to the top of the hood. Each leg is two 2.4 px segments. Ours is about 21 px plus the halo on a 13×27 hitbox, so the Vessel is about 1.4–1.7× larger against the same screen.
+- **Animation method:** the rig is redrawn every frame, not swapped between drawn poses.
+  - Pose targets drive springs, each point with its own frequency; the trailing edge is slowest.
+  - The cloak hem lags in world space.
+  - The feet are planted with two-segment legs, so there is no foot slide.
+  - The eye glow eases in and out, and the head turn is timed: turn 270 ms, hold 800 ms, return 300 ms.
+  - Squash spreads over two ticks, the drawn position is interpolated between simulation ticks, and dashes leave afterimages.
+  - Light and shade (brow highlight, back-edge rim shadow, spine fold) are computed per frame.
+- **Implication:** our rig snaps between fixed drawn shapes with no in-between frames, so motion pops and the feet slide. Our sprite is also sized to V1's larger hitbox, which makes it coarser than the world around it.
+
+### Emberwick base: body, movement and live rig (round 9, 2026-12-04)
+
+The owner asked to "rewrite whatever you need to match emberwick" and to document a play-through. The study is [docs/reference/emberwick.md](../reference/emberwick.md). Every number in it was measured tick by tick through the demo's debug handle. No Emberwick code or art was copied.
+
+**Body and movement** ([`physics.js`](../../src/engine/physics.js) `MOVE`, [`player.js`](../../src/game/player.js)):
+- The body is 8×16 (was 13.3×26.7).
+- Run: 120 px/s top speed, 1200 acceleration, 1400 deceleration, 1800 turn, 0.65 in the air.
+- Gravity 900, halved under 40 px/s while jump is held. Launch 285, cut ×0.45 on release, fall capped at 300 (400 holding down).
+- Coyote and buffer are both 100 ms; corner correction is 4 px; a 4 px ledge pop added.
+- Dash: 3 freeze ticks, 12 ticks at 280 (56 px), exit at 160, cooldown 21 ticks.
+- Pogo bounce 240 × the weapon's factor; the second jump (Wings) 240.
+- A full jump is now 43 px over 41 ticks and a tapped jump 18 px over 21 ticks, matching the demo. The verifier replaces the V1 parity replay with this profile check.
+- Combat reach stays at V1 × 4/3: the Oathblade's 28 px matches the demo's slash.
+
+**Rooms.** Route rises are now at most 32 px.
+- **Shaft Floor:** the west stair was re-cut into ten steps, plus three east steps to the deck. The last step sits 24 px below the seam, because a jump that pokes into the Shaft Head falls straight back.
+- **Chamber:** the pogo shelf now sits 48 px above the floor, out of jump reach and 24 px above the anchor.
+- **Ring:** five step shelves were added between its 56 px tiers; the tiers and the art did not move. The climb into the head pit is the one 40 px rise.
+
+**Live rig** ([`vessel-rig.js`](../../src/game/vessel-rig.js)): rebuilt to the demo's method, with the owner's design.
+- Each pose is a set of targets: lean, squash, drop, arm, hood point, hem corners and legs.
+- `VesselRig` advances damped springs once per tick: lean 5 Hz, squash 7 Hz at 0.35 damping, hood point 3.2 Hz, eye look 6 Hz.
+- The three cape hem corners chase world-space targets at 4.5, 3.6 and 2.8 Hz. They may trail 4 px sideways and 2 px vertically.
+- Legs are two 2.4 px bones with knees bending forward. The run plants and sweeps the feet over a 20 px stride.
+- Each frame is rasterised into a key grid with a sculpt pass (brow light, lower and trailing shade) and a 1 px outline.
+- The halo floats 2 px clear of a 16 px hood and body.
+- Effects were rescaled; the crescent is about 22 px tall.
+- `drawVessel` still draws any pose at rest, for the sheet, the verifier and dash afterimages.
+- New tool: `tools/rig-motion.mjs` renders the live rig through a scripted sequence.
+
+Evidence:
+- [rig sheet](m02b/rig/rig-sheet-r9.png) ([mist](m02b/rig/rig-sheet-r9-mist.png))
+- [motion strip](m02b/rig/rig-motion-r9.png)
+- captures: superseded by round 10 and removed
+
+Not done: render interpolation. Our camera steps per tick, so interpolating only the hero would make it wobble against the camera; the camera and hero need to be done together.
+
+### Critic rounds 9–13
+
+| Round | Critic | Fixes that followed |
+|---|---|---|
+| [9](m02b/rig/rig-sheet-r9.png) | Needs another round. The rise read as a capsule. The fall legs split into an X and the hem lifted. The halo was too big and bright, and the crescent matched its colour. The hood point and tail read as a nightcap. The run lean was weak. The arm read as a beak, and the dash hood point flipped up. | New pose numbers for rise, fall, dash, wind-up and strike. Arms only on pogo and cast. A smaller, dimmer halo, a deeper violet crescent, and flame-tongue focus aura. The vertical hem lag clamped. |
+| [10](m02b/rig/rig-sheet-r10.png) ([motion](m02b/rig/rig-motion-r10.png)) | Needs another round. The up-slash sat on the hood like a hat. The run read as a crow, and the aura bars caged the face. The dash lay prone. The live fall hem formed a shelf. The halo sat like a crown. The wind-up matched the skid. The fall capture was clipped. | Up-slash lifted. Aura on the back layer only. Dash lean 0.65. Hem lag clamped to 1 px. New wind-up and rise poses. Fall captured mid-air in the chamber. Two tool bugs fixed: half-pixel effect coordinates, and a knee below the floor. |
+| [11](m02b/rig/rig-sheet-r11.png) ([motion](m02b/rig/rig-motion-r11.png)) | Needs another round. The run still leaned 34° like a bird. The halo ends drooped onto the hood. The slash read as a crystal bar. | Run lean ~13°. A thin, 19 px crescent, curved from the first active frame. A wider up-slash with no stem. |
+| 12 ([motion](m02b/rig/rig-motion-r12.png)) | Needs another round. The run cape was a level stick. The halo read as a single-spike hat; the owner noted the same, "only one point in the centre". The dash read as a diving bird. | Halo rebuilt to the concept: an upper half-ring of radius 6.5 with seven rays, a 1–2 px gap over the hood, and four rays when stripped. Run cape droops from the shoulder as a wedge. Dash lean 0.35. |
+| [13](m02b/rig/rig-sheet-r13.png) ([mist](m02b/rig/rig-sheet-r13-mist.png), [motion](m02b/rig/rig-motion-r13.png), [captures](m02b/rig/captures-r13/)) | **Clear for owner review.** All of round 12's items are fixed, and all seven halo rays show in game. | None. Polish for the owner: each halo end makes a small "]" hook where the last ray meets the ring end; the run's single trailing wedge could take two ragged notches; the halo (13 px wide) should not grow. |
+
+Evidence for round 13: 75 browser frames with 0 console and 0 GL errors. The verifier passes.
+
 ## Next in 2b
 
 0. ~~Owner review of the round 6 rig.~~ Approved 2026-12-03.
-1. Build and light the single-screen Reliquary Ring crossing against `ring-crossing.png` and the anchor. The Lantern glow becomes a real light source there.
-2. Pause for owner review: playable crossing at 640×360, full- and zero-Relic captures, rig frames, debug views and pass timings.
+1. Done: the Reliquary Ring crossing is built and lit. See [m02b-ring.md](m02b-ring.md).
+2. ~~Owner review of the Emberwick-base movement and the round 13 Vessel.~~ Approved 2026-12-04.
+3. Pause for owner review: playable crossing at 640×360, full- and zero-Relic captures, rig frames, debug views and pass timings.
