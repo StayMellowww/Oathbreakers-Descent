@@ -49,6 +49,8 @@ export const POSES = Object.fromEntries(Object.entries({
   pogo: { squash: 0.95, arm: 1.5, tip: [-4.5, -4.5], hem: [[0, -1], [0, -1], [0, -1.5]], legs: "tuck", ground: false },
   cast: { lean: 0.06, arm: -0.45, flare: 1, legs: "brace" },
   focus: { lean: -0.06, drop: 1, squash: 0.92, tip: [-5, -2.5], flare: 1, legs: "crouch" },
+  // Wall cling: the back to the wall, braced legs, the cape pushed up by the slide.
+  cling: { lean: -0.2, squash: 0.94, tip: [-4, -5], hem: [[0.5, -1.5], [0, -1.5], [-0.5, -2]], flare: 1, legs: "brace", ground: false },
   stagger: { lean: -0.45, squash: 0.9, tip: [-3.5, -4], hem: [[1.5, -1], [1, 0], [1.5, 0]], legs: "brace" },
 }).map(([id, pose]) => [id, { ...REST, ...pose }]));
 
@@ -434,6 +436,7 @@ export function vesselPose(player, tick) {
     return make("cast", { fx: a.kind === "guard" ? null : { kind: "cast", age: a.age } });
   }
   if (a?.kind === "focus") return make("focus", { fx: { kind: "aura", age: a.age } });
+  if (!b.grounded && b.sliding) return make("cling");
   if (!b.grounded) return make(b.vy < -1.2 ? "rise" : b.vy < 1.2 ? "apex" : "fall");
   if (player.tick - player.landedAt < 7) return make("land");
   if (Math.abs(b.vx ?? 0) > 0.05 && Math.sign(b.vx) !== b.facing) return make("skid");

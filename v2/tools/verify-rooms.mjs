@@ -10,6 +10,7 @@ import { TileMap, rect, MOVE, perTick } from "../src/engine/physics.js";
 import { Practice } from "../src/game/practice.js";
 import { POSES, VESSEL_PALETTE, VesselRig, drawVessel, vesselFittings, vesselPose } from "../src/game/vessel-rig.js";
 import { paintGreybox } from "../src/game/greybox-art.js";
+import { hubRooms, hubRoute, wallJumpProfile } from "./hub-routes.mjs";
 
 const { values } = parseArgs({ options: { out: { type: "string" } } });
 const close = (actual, expected, context) =>
@@ -200,7 +201,20 @@ function profile() {
   const freeze = dash.slice(0, 3).every(x => x === dash[0]);
   assert(freeze, `Dash must hold still for its freeze ticks: ${dash}`);
   close(dash[14] - dash[2], 56, "Dash covers 56 px in 12 ticks");
-  return { run: vx, stop, skid, full, tap, dash: dash[14] - dash[2] };
+  // Air dash with zero Relics: once per airtime, level, refreshed on landing.
+  game = fresh();
+  assert.equal(game.player.wornCount, 0);
+  game.step({ move: 0, jump: true });
+  for (let i = 0; i < 8; i++) game.step({ move: 0 });
+  game.step({ move: 1, command: "dash" });
+  assert.equal(game.player.action?.kind, "dash", "A zero-Relic Vessel dashes in the air");
+  const airFeet = game.player.feet;
+  for (let i = 0; i < 14; i++) game.step({ move: 1 });
+  close(game.player.feet, airFeet, "The air dash stays level");
+  for (let i = 0; i < 30 && game.player.action; i++) game.step({ move: 0 });
+  game.step({ move: 1, command: "dash" });
+  assert.notEqual(game.player.action?.kind, "dash", "Only one air dash per airtime");
+  return { run: vx, stop, skid, full, tap, dash: dash[14] - dash[2], airDash: true };
 }
 
 function coyoteAndBuffer() {
@@ -381,9 +395,36 @@ function ringCrossing() {
   assert(zero.lighting && zero.lighting.lights.length <= 32, "The Ring must return at most 32 lights");
   game.player.state.gates = [];
   const full = paint();
-  assert.equal(zero.lighting.lights.length - full.lighting.lights.length, 7 - 1,
-    "Seven socket lights when every Relic is sacrificed; one personal Lantern light when all are worn");
+  assert.equal(zero.lighting.lights.length - full.lighting.lights.length, 7,
+    "Seven socket lights when every Relic is sacrificed; the Vessel's own light in both states");
+  const own = l => l.lights.find(light => light.personal);
+  assert(own(zero.lighting) && own(full.lighting).radius > own(zero.lighting).radius, "The Lantern enlarges the Vessel's always-on light");
   return { rows: room.height / 8, surfaces: surfaces.length, lights: { zero: zero.lighting.lights.length, full: full.lighting.lights.length }, rects: full.rects };
+}
+
+// Each hub room paints at both camera clamps with at most 32 lights, in-range depths, and a
+// personal Lantern light only while the Lantern is worn.
+function hubArt() {
+  return ["west-walk", "east-walk", "choir-gallery", "undercroft"].map(id => {
+    const game = new Practice(() => {}, id);
+    const counts = [];
+    for (const x of [16, 944]) {
+      game.player.place(x, game.player.feet);
+      game.camera.reset(game.room, game.player);
+      for (const worn of [false, true]) {
+        game.player.state.gates = worn ? [] : ["censer", "wings", "chalice", "aegis", "crown", "veil", "lantern"];
+        let rects = 0;
+        const batch = { layer() {}, rect(x, y, w, h, c, m) { rects++; if (m?.z !== undefined) assert(m.z >= 0 && m.z <= 1, `${id}: depth ${m.z}`); } };
+        const lighting = paintGreybox(batch, game, 640, 360);
+        assert(lighting && lighting.lights.length <= 32, `${id}: at most 32 lights`);
+        const own = lighting.lights.filter(l => l.personal);
+        assert.equal(own.length, 1, `${id}: the Vessel always carries one light`);
+        assert.equal(own[0].radius > 60, worn, `${id}: the Lantern enlarges it only while worn`);
+        counts.push({ cameraX: game.camera.x, worn, rects, lights: lighting.lights.length });
+      }
+    }
+    return { id, counts };
+  });
 }
 
 // Every pose composes; fittings vanish with their Relic; a pose never changes within one tick.
@@ -453,10 +494,11 @@ const result = {
   profile: profile(), rooms: roomHeights(), route: traverse(), pogo: pogo(),
   movementWindows: coyoteAndBuffer(), corners: cornerCorrection(),
   clock: clockAndFeedback(), gamepad: gamepad(), ring: ringCrossing(), vessel: vesselRig(),
+  wallJump: wallJumpProfile(), hubRooms: hubRooms(), hub: hubRoute(), hubArt: hubArt(),
 };
 if (values.out) {
   const path = resolve(values.out);
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(result, null, 2) + "\n");
 }
-console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses and the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights).`);
+console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face) and the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics).`);

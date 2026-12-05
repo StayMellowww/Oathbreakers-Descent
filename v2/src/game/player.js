@@ -126,7 +126,8 @@ export class Player {
     const cmd=input.command;
     if(cmd)this.queue={cmd,up:input.up,down:input.down,until:this.tick+6};
     if(this.queue?.until<this.tick)this.queue=null;
-    const dashAvailable=this.tick>=this.dashReady&&!this.dashUsed&&(this.b.grounded||this.has("wings")||this.has("veil"));
+    // One dash per airtime from the start (abilities are never gated); landing, a wall or a pogo refreshes it.
+    const dashAvailable=this.tick>=this.dashReady&&!this.dashUsed;
     if(this.action){
       const a=this.action,w=WEAPONS[a.id];
       const recovering=a.kind==="slash"&&a.age>=w.frames[0]+w.frames[1];
@@ -180,6 +181,9 @@ export class Player {
     stepBody(this.b,room.map,{move:dash||a?.kind==="focus"?0:input.move*movement*(this.has("crown")?1.12:1),
       jump:!dash&&input.jump,released:input.release,down:input.down,doubleJump:this.has("wings"),drive});
     if(dash&&a.age>=a.length)this.b.vx=a.face*perTick(MOVE.dashExit);
+    // Wall cling faces away from the wall and refreshes the dash; a wall kick faces the way it flies.
+    if(this.b.sliding){this.b.facing=-this.b.sliding;this.dashUsed=false;}
+    if(this.b.kicked){this.b.facing=-this.b.kicked;this.cue("wall");}
     if(this.pushX||this.pushY){
       room.map.move(this.b,this.pushX,this.pushY);
       this.pushX=Math.abs(this.pushX)>PUSH_EPSILON?this.pushX*.66:0;

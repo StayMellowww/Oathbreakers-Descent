@@ -125,9 +125,20 @@ export class CathedralAudio {
       this.tone(124,.04,0,.13,"triangle",this.combat);
     } else if (cue === "jump") {
       this.hiss(340,720,.07,.075);
+    } else if (cue === "door") {
+      this.hiss(260,90,.09,.32);
+      this.tone(73.4,.05,0,.4,"sine",this.combat);
+      this.tone(110,.025,.04,.3,"triangle",this.combat,-4);
+    } else if (cue === "wall") {
+      this.hiss(900,260,.08,.07);
+      this.tone(150,.02,0,.05,"triangle",this.combat);
     } else if (cue === "land") {
       this.hiss(520,110,.10,.12);
       this.tone(94,.04,0,.10,"triangle",this.combat);
+    } else if (cue === "splash") {
+      this.hiss(2400,180,.22,.42);
+      this.hiss(700,90,.12,.6);
+      this.tone(62,.05,0,.5,"sine",this.combat);
     } else if (cue === "organ") {
       for (const [hz, level] of [[110,0.095],[165,0.052],[220,0.038],[330,0.018]]) {
         this.tone(hz, level, 0, 0.85, "triangle", this.combat);

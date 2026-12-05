@@ -1,6 +1,7 @@
 import { CONFIG } from "../config.js";
 import { rect, TileMap } from "../engine/physics.js";
 import { chamberGrid, ringGrid, shaftFloorGrid, shaftHeadGrid } from "./greybox-grids.js";
+import { choirGalleryGrid, eastWalkGrid, undercroftGrid, westWalkGrid } from "./hub-grids.js";
 
 export const ROOM_SEED = 0;
 const size = CONFIG.tileSize;
@@ -15,8 +16,62 @@ const layouts = {
     name: "Shaft Floor", grid: shaftFloorGrid, above: "shaft",
     returnGuide: { x: 188, feet: 328 },
   },
-  // Milestone 2b: the lit hub crossing. The walk doors are sealed until the Narthex is built.
-  ring: { name: "Reliquary Ring", grid: ringGrid, art: "ring" },
+  // Milestone 2b: the lit Narthex. Doors are grid digits. A "walk" door opens when the body walks
+  // through it outward (face is the outward direction); an "enter" door opens on an Up press and
+  // the arrival faces `face`. Each door names the room and door it leads to.
+  ring: {
+    name: "Reliquary Ring", grid: ringGrid, art: "ring",
+    keepClear: [[300, 72], [381, 34], [540, 30]], // the Ring, the font, the Keeper statue
+    doors: {
+      1: { to: "west-walk", door: 1, mode: "walk", face: -1 },
+      2: { to: "east-walk", door: 1, mode: "walk", face: 1 },
+      3: { to: "choir-gallery", door: 1, mode: "enter", face: 1 },
+      4: { to: "choir-gallery", door: 2, mode: "enter", face: -1 },
+      5: { to: "undercroft", door: 1, mode: "enter", face: 1 },
+    },
+  },
+  // West walk: Cassian's forge on the hall floor; Maelis's confessional on the tower balcony,
+  // 144 px up the pier face by wall jumps.
+  "west-walk": {
+    name: "West Walk", grid: westWalkGrid, art: "hub",
+    doors: { 1: { to: "ring", door: 1, mode: "walk", face: 1 } },
+    npcs: [{ id: "cassian", name: "Cassian", station: "forge", x: 600, feet: 296, face: -1 },
+      { id: "maelis", name: "Maelis", station: "confessional", x: 96, feet: 152, face: 1 }],
+    arches: [],
+  },
+  // East walk: Lust's arch on the bridge; Greed's arch on the statue tier's top step, reached up
+  // the mid ledge (56 px) and tier (64 px) faces by wall jumps. Two hanging slabs reach west from
+  // the tier as an optional loop.
+  "east-walk": {
+    name: "East Walk", grid: eastWalkGrid, art: "hub",
+    doors: { 1: { to: "ring", door: 2, mode: "walk", face: -1 } },
+    npcs: [],
+    arches: [{ id: "lust", x: 480, feet: 288 }, { id: "greed", x: 920, feet: 152 }],
+  },
+  // Choir gallery: Pride's tier (west face, wall jumps), then stepping stones over the flooded
+  // basin to Vespera's perch on the lone bridge and on to Envy's tier (east face, wall jumps), and
+  // Roland's muster desk. Two doors lead down to the Ring's upper walks. A fall into the basin
+  // drowns: the Vessel returns to where it last stood, one mask lighter.
+  "choir-gallery": {
+    name: "Choir Gallery", grid: choirGalleryGrid, art: "hub",
+    doors: {
+      1: { to: "ring", door: 3, mode: "enter", face: 1 },
+      2: { to: "ring", door: 4, mode: "enter", face: -1 },
+    },
+    npcs: [{ id: "vespera", name: "Vespera", station: "perch", x: 480, feet: 120, face: -1 },
+      { id: "roland", name: "Roland", station: "desk", x: 872, feet: 288, face: -1 }],
+    arches: [{ id: "pride", x: 160, feet: 160 }, { id: "envy", x: 744, feet: 184 }],
+    pools: [{ x0: 216, x1: 688, line: 300 }],
+  },
+  // Undercroft: the public stair down from the Ring deck, Gluttony's arch on the water bridge,
+  // Sloth's arch on the quay and the Abyssal lift, sealed until the seven Keepers fall.
+  undercroft: {
+    name: "Undercroft", grid: undercroftGrid, art: "hub",
+    doors: { 1: { to: "ring", door: 5, mode: "enter", face: 1 } },
+    npcs: [],
+    arches: [{ id: "gluttony", x: 520, feet: 288 }, { id: "sloth", x: 752, feet: 232 }],
+    lift: { x: 896, feet: 232 },
+  },
 };
 export const ROOM_IDS = Object.keys(layouts);
 
@@ -38,11 +93,17 @@ export function buildRoom(id) {
     id, name: layout.name, width, height, map, seed: ROOM_SEED,
     drawSolids: [], anchors: [], spikes: [], portals: [], target: null, goal: null,
     returnGuide: layout.returnGuide, above: layout.above, below: layout.below, art: layout.art ?? null,
+    doors: [], npcs: (layout.npcs ?? []).map(npc => ({ ...npc })), arches: (layout.arches ?? []).map(a => ({ ...a })),
+    lift: layout.lift ?? null,
+    // Deep water the Vessel drowns in: { x0, x1, line } (world px, line = the surface).
+    pools: layout.pools ?? [],
+    // Props that detail (crystals, carvings, debris) keeps clear of: [x, radius].
+    keepClear: layout.keepClear ?? [],
   };
 
   for (const [row, line] of rows.entries()) {
     if (line.length * size !== width) throw new Error("Inconsistent room grid width");
-    for (const match of line.matchAll(/#+|=+|[ASPTF]/g)) {
+    for (const match of line.matchAll(/#+|=+|[ASPTF1-9]/g)) {
       const [glyph] = match;
       const x = match.index * size;
       const y = row * size;
@@ -62,6 +123,11 @@ export function buildRoom(id) {
         }); break;
         case "T": room.target = targetAt(center, y + size); break;
         case "F": room.goal = { x: center, feet: y + size }; break;
+        default: {
+          const door = layout.doors?.[glyph];
+          if (!door) throw new Error(`Room ${id} has door ${glyph} without a destination`);
+          room.doors.push({ id: Number(glyph), x: center, feet: y + size, ...door });
+        }
       }
     }
   }
@@ -80,4 +146,26 @@ export function verticalExitAt(room, player) {
   if (room.below && b.y > room.height) return { destination: room.below, edge: "bottom" };
   if (room.above && b.y + b.h < 0) return { destination: room.above, edge: "top" };
   return null;
+}
+
+// A walk door opens when a grounded body at its floor crosses it outward; an enter door opens on
+// an Up press within 10 px of it.
+export function doorAt(room, player, upPressed) {
+  if (!player.b.grounded) return null;
+  return room.doors.find(door => Math.abs(door.feet - player.feet) < 2 && (door.mode === "walk"
+    ? door.face * (player.x - door.x) >= 0 && door.face * player.b.vx > 0
+    : upPressed && Math.abs(player.x - door.x) <= 10)) ?? null;
+}
+
+// The pool a body has sunk into: its feet more than 6 px below the surface, centre over the water.
+export function poolAt(room, player) {
+  return room.pools.find(p => player.x > p.x0 && player.x < p.x1 && player.feet > p.line + 6) ?? null;
+}
+
+// Where a body arrives through a door: just inside a walk door, on an enter door's mark.
+export function arrivalAt(room, doorId) {
+  const door = room.doors.find(d => d.id === doorId);
+  if (!door) throw new Error(`Room ${room.id} has no door ${doorId}`);
+  const inward = door.mode === "walk" ? -door.face : door.face;
+  return { x: door.mode === "walk" ? door.x + inward * 20 : door.x, feet: door.feet, facing: inward };
 }

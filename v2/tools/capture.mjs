@@ -247,6 +247,26 @@ async function capture() {
     ["ring-occluder", "Ring debug view: occluders"],
     ["ring-light", "Ring debug view: light only"],
     ["ring-bloom", "Ring debug view: bloom and emissive"],
+    // Narthex hub rooms: the third field is the staged room, x and feet (see verification.js).
+    ["west-forge", "West Walk: Cassian's forge station and the floating slab", "hub:west-walk:560:296"],
+    ["west-balcony", "West Walk: Maelis's confessional balcony and the lancet tower", "hub:west-walk:120:152"],
+    ["west-terrace", "West Walk: the stair terrace by the Ring door", "hub:west-walk:900:224"],
+    ["east-door", "East Walk: the Ring door on the entry terrace", "hub:east-walk:60:224"],
+    ["east-bridge", "East Walk: the water bridge and Lust's arch", "hub:east-walk:380:288"],
+    ["east-tier", "East Walk: the statue tier and Greed's arch", "hub:east-walk:860:152"],
+    ["east-tier-zero", "East Walk: statue tier with every Relic sacrificed", "hub:east-walk:860:152:zero"],
+    ["choir-west", "Choir Gallery: Pride's tier and the door down", "hub:choir-gallery:60:288"],
+    ["choir-basin", "Choir Gallery: the flooded basin from pier stub A", "hub:choir-gallery:260:168"],
+    ["choir-stones", "Choir Gallery: pier stub C between the bridge and Envy's tier", "hub:choir-gallery:644:152"],
+    ["choir-perch", "Choir Gallery: Vespera's perch on the bridge", "hub:choir-gallery:440:120"],
+    ["choir-east", "Choir Gallery: Envy's tier and Roland's desk", "hub:choir-gallery:860:288"],
+    ["under-stair", "Undercroft: the public stair from the Ring", "hub:undercroft:90:200"],
+    ["under-slope", "Undercroft: the Vessel mid-way up the walkable stair", "hub:undercroft:175:240"],
+    ["west-slope", "West Walk: the Vessel mid-way up the walkable stair", "hub:west-walk:760:256"],
+    ["under-quay", "Undercroft: Sloth's arch and the sealed Abyssal lift", "hub:undercroft:720:232"],
+    ["under-zero", "Undercroft bridge with every Relic sacrificed", "hub:undercroft:420:288:zero"],
+    ["under-dark", "Undercroft: the stripped Vessel's own light against the dark quay wall", "hub:undercroft:690:232:zero"],
+    ["under-door", "Undercroft: standing at the stair door shows the Up chevron", "hub:undercroft:36:200"],
   ];
   const stages = values.scene ? availableStages.filter(([scene]) => values.scene.includes(scene)) : availableStages;
   if (values.scene?.some(scene => !availableStages.some(([id]) => id === scene))) {
@@ -260,8 +280,8 @@ async function capture() {
   ];
   for (const { cssWidth, cssHeight, dpr, suffix } of captureSizes) {
     await viewport(cssWidth, cssHeight, dpr);
-    for (const [scene, label] of stages) {
-      await evaluate(`window.__oathM1.stage(${JSON.stringify(scene)})`);
+    for (const [scene, label, staged] of stages) {
+      await evaluate(`window.__oathM1.stage(${JSON.stringify(staged ?? scene)})`);
       await evaluate(nextFrame);
       const result = await snapshot();
       const { data } = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
@@ -304,8 +324,27 @@ async function capture() {
     viewportChecks.push({ width, height, dpr, ...checks });
   }
 
-  const profileScene = values["profile-scene"] === "ring" ? "ring" : "shaft";
-  await evaluate(`window.__oathM1.stage(${JSON.stringify(profileScene === "ring" ? "ring-full" : "shaft")})`);
+  // The great window must stay whole: always in the Ring and the East Walk, and across most of the
+  // Choir's camera sweep, where the bridge's trial arch and the high slab scroll past it.
+  const windowChecks = {};
+  for (const [id, need] of [["ring", 1], ["east-walk", 1], ["choir-gallery", 0.6]]) {
+    const sweep = await evaluate(`window.__oathM1.windowSweep(${JSON.stringify(id)})`);
+    const share = sweep.whole / sweep.views.length;
+    windowChecks[id] = { whole: sweep.whole, views: sweep.views.length, share: Number(share.toFixed(2)), cut: sweep.views.filter(v => !v.whole).map(v => v.camX) };
+    assert(share >= need, `The great window in ${id} is whole in only ${sweep.whole}/${sweep.views.length} views.`);
+  }
+
+  // Every room shows at least one backdrop fall at its key camera, at least 60% visible.
+  const fallChecks = {};
+  for (const id of ["ring", "west-walk", "east-walk", "choir-gallery", "undercroft"]) {
+    const falls = await evaluate(`window.__oathM1.fallVisibility(${JSON.stringify(id)})`);
+    fallChecks[id] = falls;
+    assert(falls.some(f => f.visible >= 0.6), `No backdrop fall in ${id} is 60% visible at its key camera.`);
+  }
+
+  const profileScene = ["ring", "hub"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", shaft: "shaft" }[profileScene];
+  await evaluate(`window.__oathM1.stage(${JSON.stringify(profileStage)})`);
   const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount}, ${JSON.stringify(profileScene)})`, Math.max(30000, frameCount * 110)) : null;
   const final = await snapshot();
   const [{ product, userAgent }, { gpu }] = await Promise.all([
@@ -323,10 +362,12 @@ async function capture() {
     entry: "/v2/?verify", browser: product, userAgent, os: `${platform()} ${release()}`,
     cpu: cpus()[0]?.model, memoryGiB: Math.round(totalmem() / 1024 ** 3),
     gpu: { devices: gpu.devices, renderer: gpu.auxAttributes?.glRenderer, requestedSoftware: values.software },
-    normalEntry, captures, keyboard, audio, viewportChecks, profile: profileData, status,
+    normalEntry, captures, keyboard, audio, viewportChecks, windowChecks, fallChecks, profile: profileData, status,
   };
   await writeFile(join(out, "manifest.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(`Captured ${captures.length} frames and ${viewportChecks.length} viewport checks in ${out}.`);
+  console.log(`Falls visible: ${Object.entries(fallChecks).map(([id, f]) => `${id} ${f.map(v => v.visible).join("/")}`).join(", ")}.`);
+  console.log(`Great window whole: ${Object.entries(windowChecks).map(([id, w]) => `${id} ${w.whole}/${w.views}`).join(", ")}.`);
   const faults = [...status.consoleErrors, ...glErrors, ...network.external, ...network.failed];
   assert.equal(faults.length, 0, JSON.stringify(status, null, 2));
 }

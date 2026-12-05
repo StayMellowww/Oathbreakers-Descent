@@ -2,7 +2,16 @@ import { Camera } from "../engine/camera.js";
 import { hitsBox, rect } from "../engine/physics.js";
 import { RELICS } from "./armory.js";
 import { Player } from "./player.js";
-import { buildRoom, portalAt, verticalExitAt } from "./rooms.js";
+import { arrivalAt, buildRoom, doorAt, poolAt, portalAt, verticalExitAt } from "./rooms.js";
+import { CONFIG } from "../config.js";
+
+// Solid ground or a shelf directly under (x, feet).
+function footing(room, x, feet) {
+  const y = feet + 1;
+  for (const t of room.map.query(x, y, 1, 1)) if (x >= t.x && x < t.x + t.w && y >= t.y && y < t.y + t.h) return true;
+  return room.map.shelves.some(s => x >= s.x && x < s.x + s.w && Math.abs(s.y - feet) < 1);
+}
+const DROWN_LOCK = 18; // ticks of held-still input after a drowning, so a held key cannot walk off again
 
 function stepTarget(target, player) {
   if (!target) return;
@@ -57,6 +66,26 @@ export class Practice {
     this.camera.reset(this.room, this.player);
     this.fallApex = this.player.feet;
     this.lastLanding = null;
+    this.safe = { x: this.player.x, feet: this.player.feet };
+    this.splash = null;
+    this.lock = 0;
+  }
+
+  // Through a door: arrive at the matching door of the destination room.
+  travel(door) {
+    this.room = buildRoom(door.to);
+    this.target = this.room.target;
+    const arrival = arrivalAt(this.room, door.door);
+    this.player.place(arrival.x, arrival.feet);
+    this.player.b.facing = arrival.facing;
+    this.camera.reset(this.room, this.player);
+    this.fallApex = this.player.feet;
+    this.lastLanding = null;
+    this.lastDoor = { tick: this.tick, from: door, to: this.room.id };
+    this.safe = { x: this.player.x, feet: this.player.feet };
+    this.splash = null;
+    this.lock = 0;
+    this.cue("door");
   }
 
   // Carry the body, velocity and fall apex across a stacked-room edge.
@@ -67,7 +96,28 @@ export class Practice {
     const shift = edge === "bottom" ? -from.height : this.room.height;
     this.player.b.y += shift;
     this.fallApex += shift;
+    // The body is mid-air at a seam: a drowning before it lands returns it to the room's spawn.
+    this.safe = this.room.spawn ? { ...this.room.spawn } : { x: this.player.x, feet: this.player.feet };
+    this.splash = null;
     this.camera.reset(this.room, this.player);
+  }
+
+  // Sinking into deep water costs one mask and returns the Vessel to the last place it stood,
+  // briefly invulnerable. The splash is remembered for the art (rings on the surface).
+  drown(pool) {
+    const player = this.player;
+    this.splash = { x: player.x, line: pool.line, tick: this.tick };
+    player.hp = Math.max(0, player.hp - 1);
+    this.cue("splash");
+    if (player.hp <= 0) return;
+    const facing = player.b.facing;
+    player.place(this.safe.x, this.safe.feet);
+    player.b.facing = facing;
+    player.invul = CONFIG.hurtTicks;
+    player.action = null;
+    this.lock = DROWN_LOCK;
+    this.fallApex = player.feet;
+    this.lastDrown = { tick: this.tick, at: { ...this.safe } };
   }
 
   step(input) {
@@ -75,6 +125,13 @@ export class Practice {
     const { grounded, vy } = player.b;
     const feet = player.feet;
     this.tick++;
+    // During the drowning lock the Vessel stands still, but held buttons are still tracked, so a
+    // button held through the lock is not a fresh press when it ends.
+    const locked = this.lock > 0;
+    if (locked) this.lock--;
+    const upPressed = !locked && Boolean(input.up) && !this.upHeld;
+    this.upHeld = Boolean(input.up);
+    if (locked) input = { move: 0 };
     player.step(input, room, target);
     stepTarget(target, player);
 
@@ -85,6 +142,11 @@ export class Practice {
         this.cue("land");
       }
       this.fallApex = player.feet;
+      // The last place the Vessel stood firmly on, ground 8 px either side of its centre (never a
+      // lip edge): where a drowning returns it.
+      if (!poolAt(room, player) && footing(room, player.x - 8, player.feet) && footing(room, player.x + 8, player.feet)) {
+        this.safe = { x: player.x, feet: player.feet };
+      }
     } else {
       if (grounded || (vy >= 0 && player.b.vy < 0)) this.fallApex = feet;
       this.fallApex = Math.min(this.fallApex, player.feet);
@@ -96,12 +158,18 @@ export class Practice {
       player.hitStopMs = 0;
       camera.hit(player.impactX, stop >= 85);
     }
+    const pool = player.hp > 0 ? poolAt(room, player) : null;
+    if (pool) this.drown(pool);
     if (player.hp <= 0) {
       this.reset();
+    } else if (pool) {
+      camera.follow(room, player);
     } else {
       const portal = portalAt(room, player);
-      const edge = portal ? null : verticalExitAt(room, player);
+      const door = portal ? null : doorAt(room, player, upPressed);
+      const edge = portal || door ? null : verticalExitAt(room, player);
       if (portal) this.enter(portal.destination, true);
+      else if (door) this.travel(door);
       else if (edge) this.cross(edge.destination, edge.edge);
       else camera.follow(room, player);
     }

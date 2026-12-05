@@ -1,0 +1,246 @@
+{
+ "batch": "2b descent backdrop concepts, round 1",
+ "date": "2026-12-04",
+ "input": {
+  "file": "main-ref/Gothic Cathedral of Mist and Light.png",
+  "sha256": "187b3e3aa65a5461663e4454dfadb109add6058b44599d679afd456abb5c8a27"
+ },
+ "settings": {
+  "fal-ai/flux-2/flash/edit": {
+   "image_size": [
+    1344,
+    768
+   ],
+   "guidance_scale": 2.5,
+   "num_images": 3,
+   "seeds": "2026120401-05"
+  },
+  "fal-ai/nano-banana/edit": {
+   "aspect_ratio": "16:9",
+   "seeds": "2026120411-15"
+  }
+ },
+ "prompts": "see the review (m02b-hub.md, Descent concepts); shared brief plus a scene line per room",
+ "outputs": [
+  {
+   "file": "ring-flux-a.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4ce0-7783-8576-0780a460b423",
+   "seed": 2026120403,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "53483fb03cc461d964ee2d991bdb147282ed554b7fe7b9a8bb9903424622cf22"
+  },
+  {
+   "file": "ring-flux-b.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4ce0-7783-8576-0780a460b423",
+   "seed": 2026120403,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "20f8368fab49c754b1612387207ace74625f7c53ae055cd4d0a500f3d3ed20da"
+  },
+  {
+   "file": "ring-flux-c.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4ce0-7783-8576-0780a460b423",
+   "seed": 2026120403,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "277f83c534bcd34106bc1c1eb399c6eb0203c110891d845df2c48755846d936f"
+  },
+  {
+   "file": "west-walk-flux-a.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4d4e-76b0-9bc8-b11a64aaede4",
+   "seed": 2026120404,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "d3890f5cb5db146ac6ba47517de98efd99a07551206f31e435c27b83bb19a7ac"
+  },
+  {
+   "file": "west-walk-flux-b.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4d4e-76b0-9bc8-b11a64aaede4",
+   "seed": 2026120404,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "d8776fe7600a9867db96710b17fd40524983a8019d7b08cb8e49ca86aae73703"
+  },
+  {
+   "file": "west-walk-flux-c.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4d4e-76b0-9bc8-b11a64aaede4",
+   "seed": 2026120404,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "462845f420a20cac9a195837775a78918d0d38d4756e43c23e0a58d6886daa07"
+  },
+  {
+   "file": "east-walk-flux-a.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4d4f-7fc2-a953-1396456d61a4",
+   "seed": 2026120405,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "6e14786041a7a132e01d1b5928e3d676ff60bb3292bb8887be2a2e2c160d3ac6"
+  },
+  {
+   "file": "east-walk-flux-b.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4d4f-7fc2-a953-1396456d61a4",
+   "seed": 2026120405,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "33c23e143aff6387dfd2bb1957d433a87ea4ec630e2785d193164df08d95f774"
+  },
+  {
+   "file": "east-walk-flux-c.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4d4f-7fc2-a953-1396456d61a4",
+   "seed": 2026120405,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "ed5bc335eab1e11e21a476db358926020b09297514ba9c41641f0a9c876a2a5e"
+  },
+  {
+   "file": "choir-gallery-flux-a.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4ce2-7770-b0bf-d183c332fcbf",
+   "seed": 2026120406,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "08d7fc94548b36b2ebd9406957a517e802e2fa4aa98980beeb7433189e08791d"
+  },
+  {
+   "file": "choir-gallery-flux-b.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4ce2-7770-b0bf-d183c332fcbf",
+   "seed": 2026120406,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "fdb757197c91bc6713c7e4770a9df2b9fd4e0fd231b8221a70952e3436c7fa6f"
+  },
+  {
+   "file": "choir-gallery-flux-c.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4ce2-7770-b0bf-d183c332fcbf",
+   "seed": 2026120406,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "c79a6ba2fb4b7c9478ccec738f2150d6e494df7b45e381b7db8a1c93d50ea2e7"
+  },
+  {
+   "file": "undercroft-flux-a.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4cfb-7ac0-af38-41eb0b016023",
+   "seed": 2026120407,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "63ebd01da993b6342fa0cc81418efda3d5ad046525bbab26e7933277a6dbc216"
+  },
+  {
+   "file": "undercroft-flux-b.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4cfb-7ac0-af38-41eb0b016023",
+   "seed": 2026120407,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "164d6273dda601bbbc7c7b0221b0ccc58847ec7f4089e8fabeeadd5d68010233"
+  },
+  {
+   "file": "undercroft-flux-c.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2444c-4cfb-7ac0-af38-41eb0b016023",
+   "seed": 2026120407,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "15e1a7aace28d7ab1081e5c6a90d74eb6b02d967183edac0feebde8f6458d34c"
+  },
+  {
+   "file": "ring-nb.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2444c-b78f-7530-9d99-e735bcf49ae6",
+   "seed": null,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "d9d62f2e66fc4c86956da042199cfb605adaa5cbfd8f00c3016689c36e2b943a"
+  },
+  {
+   "file": "west-walk-nb.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2444c-b885-7ac0-b30c-52647f5c136e",
+   "seed": null,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "c10a02d56469615cff4ca5be0553415110bfd9890f62102084a6347eb482c289"
+  },
+  {
+   "file": "east-walk-nb.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2444c-b810-7d31-b4cc-03891e981ec3",
+   "seed": null,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "eb8aa1971acf9fb7a0759a7771f90612dee14dcaabd25a8185556511d8174620"
+  },
+  {
+   "file": "choir-gallery-nb.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2444c-b7b1-7703-aeb8-1198d6e91fa3",
+   "seed": null,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "ceecce2ea5c9986b6e006114c1336a479c35ee06ef50a0e707cc5f5de1109b49"
+  },
+  {
+   "file": "undercroft-nb.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2444c-b808-7371-9c1e-6d9ac3c66a3a",
+   "seed": null,
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "53bb1154ac7f646578675d2251322eb3509e0126c5f6e106902a09e6a074efda"
+  }
+ ]
+}

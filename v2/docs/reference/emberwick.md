@@ -169,7 +169,7 @@ Each enemy has a clear asleep/idle read, a tell (`windup`, `droptell`, `coil`, `
 
 ## What we take as the base
 
-1. **Body and movement:** the 8×16 hitbox and every number in "Movement", applied in our own physics. Combat reach stays at V1 × 4/3, because the Oathblade's 28 px matches Emberwick's 24 px slash from the body edge.
+1. **Body and movement:** the 8×16 hitbox and every number in "Movement", applied in our own physics. Since 2026-12-04 this includes the wall cling and wall jump (slide 50, kick 140 out and 285 up) as a base move. Emberwick gates it behind rootgrip; we do not. Its steering lock was not measured, so ours is a 6-tick lock with a 100 ms wall grace. Combat reach stays at V1 × 4/3, because the Oathblade's 28 px matches Emberwick's 24 px slash from the body edge.
 2. **Animation method:** a code-drawn rig rebuilt every frame from spring-driven points, with planted feet, a lagging hood and cloak, squash, lean, blinks, a look-around and render interpolation. Our Vessel keeps its own design: the grey-violet hood, black void with one violet eye, the spiked halo and the owner's effects.
 3. **Feedback:** hit-stop lengths, recoil, trauma and the brief, bright crescent that fades fast.
 4. **Enemy design rules:** a clear idle, a readable tell, a commit and a vulnerable recovery; light as a mechanic.

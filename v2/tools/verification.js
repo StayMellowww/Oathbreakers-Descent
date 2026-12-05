@@ -1,4 +1,5 @@
 // Imported only by the explicit browser capture entry.
+import { backdropKey, fallRects, greatWindowRect } from "../src/game/hub-backdrop.js";
 function statistics(values) {
   if (values.length === 0) return null;
   const sorted = [...values].sort((a, b) => a - b);
@@ -33,6 +34,19 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       else if (name.startsWith("ring-terrace")) player.place(64, 224);
       else if (name === "ring-stair") player.place(472, 248);
       else player.place(name === "ring-zero" ? 250 : 236, 280);
+      player.b.facing = 1;
+      for (let i = 0; i < 40; i++) game.step({ move: 0 });
+      camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("hub:")) {
+      // Hub stages: hub:<room>:<x>:<feet>[:zero], with every Relic worn unless :zero.
+      const [, id, x, feet, zero] = name.split(":");
+      game.enter(id);
+      if (zero !== "zero") player.state.gates = [];
+      player.place(Number(x), Number(feet));
       player.b.facing = 1;
       for (let i = 0; i < 40; i++) game.step({ move: 0 });
       camera.reset(game.room, player);
@@ -101,8 +115,69 @@ export function installVerification({ game, renderer, clock, audio, test }) {
     collectErrors();
   }
 
+  // The layer depth of every native pixel (0..255, from the G-buffer surface target), row-major
+  // and top-down. Used to check that nothing nearer than the backdrop covers the great window.
+  function depthGrid() {
+    const gl = renderer.gl, { width, height } = renderer.drawing ?? test.drawing ?? { width: 640, height: 360 };
+    const raw = new Uint8Array(width * height * 4);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, renderer.gbuffer.framebuffer);
+    gl.readBuffer(gl.COLOR_ATTACHMENT1);
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, raw);
+    gl.readBuffer(gl.COLOR_ATTACHMENT0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    const out = new Uint8Array(width * height);
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) out[y * width + x] = raw[((height - 1 - y) * width + x) * 4 + 2];
+    return { width, height, depth: out };
+  }
+
   window.__oathM1 = {
     stage,
+    depthGrid,
+    // Stage a hub room with the camera at cam x, and return its depth grid.
+    depthAt(id, camX) {
+      stage(`hub:${id}:${Math.round(camX + 320)}:0`);
+      game.camera.x = camX;
+      test.drawing = renderer.draw(game);
+      return depthGrid();
+    },
+    // Sweep the camera across a room and measure how much of the great window anything nearer
+    // than the backdrop covers. A view counts as whole when at most 8% is covered (chains) and no
+    // band of 3 or more rows is covered across half the window's width (a bridge or slab).
+    windowSweep(id, step = 10) {
+      const views = [];
+      const camXs = id === "ring" ? [0] : Array.from({ length: Math.floor(320 / step) + 1 }, (_, i) => i * step);
+      for (const camX of camXs) {
+        let depth;
+        if (id === "ring") { stage("ring-full"); depth = depthGrid().depth; } else depth = this.depthAt(id, camX).depth;
+        const r = greatWindowRect(id, camX), x0 = Math.round(r.x);
+        let covered = 0, band = 0, run = 0;
+        for (let y = r.y; y < r.y + r.h; y++) {
+          let n = 0;
+          for (let x = x0; x < x0 + r.w; x++) if (depth[y * 640 + x] < 120) n++;
+          covered += n;
+          run = n > r.w / 2 ? run + 1 : 0;
+          band = Math.max(band, run);
+        }
+        const fraction = covered / (r.w * r.h);
+        views.push({ camX, fraction: Number(fraction.toFixed(3)), band, whole: fraction <= 0.08 && band < 3 });
+      }
+      return { id, whole: views.filter(v => v.whole).length, views };
+    },
+    // How much of each backdrop fall is visible (not covered by anything nearer) at the room's key
+    // camera: each fall should read from its spout down, not hide behind play geometry.
+    fallVisibility(id) {
+      const camX = backdropKey(id);
+      let depth;
+      if (id === "ring") { stage("ring-full"); depth = depthGrid().depth; } else depth = this.depthAt(id, camX).depth;
+      return fallRects(id, camX).map(r => {
+        let seen = 0, total = 0;
+        for (let y = Math.max(0, r.y); y < Math.min(360, r.y + r.h); y++) for (let x = Math.max(0, Math.round(r.x)); x < Math.min(640, Math.round(r.x + r.w)); x++) {
+          total++;
+          if (depth[y * 640 + x] >= 120) seen++;
+        }
+        return { x: Math.round(r.x), y: r.y, camX, visible: total ? Number((seen / total).toFixed(2)) : 0 };
+      });
+    },
     pointer: (x, y) => renderer.screenToLogical(x, y),
     snapshot() {
       collectErrors();
@@ -121,11 +196,12 @@ export function installVerification({ game, renderer, clock, audio, test }) {
     },
     profile(count, scene = "shaft") {
       if (!Number.isInteger(count) || count < 1 || count > 1200 || test.frame) throw new Error("Invalid profile request");
-      const ring = scene === "ring";
-      stage(ring ? "ring-full" : "shaft");
+      const ring = scene === "ring", hub = scene === "hub";
+      stage(ring ? "ring-full" : hub ? "hub:choir-gallery:60:288" : "shaft");
       let direction = 1;
       // The ring run walks the bridge deck between the terrace and the stair, past the Ring and font.
-      const [left, right] = ring ? [140, 390] : [380, 600];
+      // The hub run crosses the whole Choir Gallery floor, so the camera scrolls end to end.
+      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : [380, 600];
       test.input = () => {
         if (game.player.x >= right) direction = -1;
         if (game.player.x <= left) direction = 1;

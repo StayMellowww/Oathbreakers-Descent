@@ -1,4 +1,5 @@
 import { paintRing } from "./ring-art.js";
+import { paintHub } from "./hub-art.js";
 import { VesselRig, drawVessel, drawVesselEffects, vesselFittings } from "./vessel-rig.js";
 
 // The grey box uses the collision data for every solid outline.
@@ -179,10 +180,14 @@ export function paintGreybox(batch, game, width, height) {
       const fit = { wings: ghost.worn?.includes("wings"), aegis: ghost.worn?.includes("aegis"), lantern: ghost.worn?.includes("lantern") };
       drawVessel(rect, ghost.x, ghost.feet, ghost.b.facing, { id: "dash" }, fit, palette.cloak);
     }
-    paintVessel(rect, player, game.tick);
+    // Stairs: on the ground the drawn Vessel follows the smoothed surface, so one-tile risers walk
+    // as a slope instead of popping a tile.
+    const ease = player.b.grounded ? room.map.smoothGround(player.x, player.feet) - player.feet : 0;
+    paintVessel(ease ? (l, t, w, h, c, m) => rect(l, t + ease, w, h, c, m) : rect, player, game.tick);
   };
   // Lit rooms have their own art module and return a lighting record; the grey box stays unlit.
   if (room.art === "ring") return paintRing({ batch, rect, game, lips: exposedLips(room), paintPlayer });
+  if (room.art === "hub") return paintHub({ batch, rect, game, lips: exposedLips(room), paintPlayer });
   paintDepth(batch, x, y, width, height);
   for (const extent of room.portals ?? []) paintDoor(rect, extent);
   for (const tile of room.drawSolids) {

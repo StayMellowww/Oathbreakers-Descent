@@ -3,10 +3,18 @@
 // Layers, back to front: sky (z 1), far spires (0.9), mid arcade (0.66), near walls (0.42), water,
 // play solids (0.2, occluding), props, the Vessel (0.15) and dark foreground framing (0.02).
 // Returns the room's lighting record for the renderer.
-import { LANTERN_RADIUS, RELICS } from "./armory.js";
+import { RELICS, heroLight } from "./armory.js";
 import {
-  arch, archSpans, banner, candle, chain, flora, hash, IRON, lantern, masonry, slab, spire, STONE,
+  arch, archSpans, banner, candle, chain, flora, hangingLantern, hash, IRON, lantern, masonry, slab, spire, STONE,
+  swingLantern,
 } from "./materials.js";
+import { door, waterArcade, waterShrine } from "./hub-art.js";
+import { backdropBands, paintBackdrop } from "./hub-backdrop.js";
+import {
+  candleCluster, ceilingMasses, cobwebs, cracksAndChips, crystalClumps, faceMoss, foreFoliage, frostCrust,
+  cacheLayer, hangingMoss, motes, rubble, setDetailView, stainedGlass, wallCrack, wallIvy, waterFor,
+} from "./hub-detail.js";
+import { dressSolids, stairRubble, supportShelves, wallRelief } from "./hub-dressing.js";
 
 const FAR = [0.34, 0.33, 0.52], MID = [0.25, 0.24, 0.40], NEAR = [0.15, 0.14, 0.25], NEAR_DARK = [0.10, 0.095, 0.17];
 const FRAME = [0.035, 0.035, 0.06], WATER = [0.06, 0.07, 0.13];
@@ -21,18 +29,14 @@ export const RELIC_GLOW = {
 // Lanterns: anchor (chain top or post base), body top, and sway phase. kind: chain | post.
 const LANTERNS = [
   { x: 200, top: 0, at: 62, kind: "chain", phase: 0.3 },
-  { x: 332, top: 0, at: 140, kind: "chain", phase: 1.9 },
+  { x: 372, top: 0, at: 140, kind: "chain", phase: 1.9 },
   { x: 424, top: 0, at: 48, kind: "chain", phase: 3.1 },
   { x: 100, top: 168, at: 148, kind: "post", phase: 0 },
   { x: 110, top: 224, at: 202, kind: "post", phase: 0 },
-  { x: 560, top: 128, at: 136, kind: "chain", phase: 4.4 },
+  { x: 545, top: 128, at: 136, kind: "chain", phase: 4.4 },
 ];
 
-function lanternPosition(l, tick) {
-  if (l.kind === "post") return { x: l.x, y: l.at };
-  const len = l.at - l.top;
-  return { x: l.x + Math.round(Math.sin(tick * 0.021 + l.phase) * len * 0.012), y: l.at };
-}
+const lanternPosition = swingLantern;
 
 export function socketPosition(i) {
   const t = -Math.PI / 2 + i * Math.PI * 2 / RING.sockets;
@@ -41,7 +45,7 @@ export function socketPosition(i) {
 }
 
 // A wall from x0..x1, y0..y1 with pointed-arch openings cut through it (only wall pixels are drawn).
-function pierced(rect, x0, x1, y0, y1, openings, color, material) {
+export function pierced(rect, x0, x1, y0, y1, openings, color, material) {
   const spans = openings.map(o => ({ ...o, rows: archSpans(o.w, o.h) }));
   for (let y = y0; y < y1; y++) {
     const holes = [];
@@ -57,13 +61,82 @@ function pierced(rect, x0, x1, y0, y1, openings, color, material) {
     }
     if (from < x1) rect(from, y, x1 - from, 1, color, material);
   }
-  // Tracery: a mullion and a rim on each opening.
   for (const o of spans) {
-    if (o.mullion) rect(o.x + Math.floor(o.w / 2) - 1, o.y + 6, 2, o.h - 6, color, material);
-    if (o.transoms) for (let ty = o.y + 40; ty < o.y + o.h; ty += 30) rect(o.x, ty, o.w, 2, color, { ...material, z: 0.41 });
     if (o.glow) o.rows.forEach((span, j) => {
       if (span && span[1] - span[0] > 2) rect(o.x + span[0] + 1, o.y + j, span[1] - span[0] - 2, 1, o.glow, { ...material, e: o.glowE ?? 0.7 });
     });
+    windowTracery(rect, o, color, material);
+  }
+}
+
+// Open-window tracery after the anchor: windows (mullion) get twin pointed lights on a central
+// column with a capital, a stone head pierced by a quatrefoil oculus, transoms when tall,
+// colonnettes and a sill; small windows get a chamfered frame and sill; arcade arches only the
+// chamfer. Stone is the wall's colour with a lit left edge; openings stay see-through.
+const tone = (c, k) => c.map(v => Math.min(1, v * k));
+export function windowTracery(rect, o, color, material) {
+  const m = { ...material, z: (material?.z ?? 0.42) - 0.01 }, lit = tone(color, 1.7), shade = tone(color, 0.55);
+  o.rows.forEach((sp, j) => {
+    if (!sp) return;
+    rect(o.x + sp[0], o.y + j, 1, 1, lit, m);
+    rect(o.x + sp[1] - 1, o.y + j, 1, 1, shade, m);
+  });
+  const small = o.w < 20 && !o.mullion;
+  if (!o.mullion && !small) return;
+  rect(o.x - 2, o.y + o.h, o.w + 4, 2, lit, m);
+  rect(o.x - 2, o.y + o.h + 2, o.w + 4, 1, shade, m);
+  if (small) {
+    // A trefoil head (two cusps), a shadowed reveal and colonnettes on the jambs.
+    const cy = o.y + Math.round(o.w * 0.6);
+    rect(o.x + 1, cy, 2, 2, color, m); rect(o.x + o.w - 3, cy, 2, 2, color, m);
+    rect(o.x + 1, cy, 2, 1, lit, m);
+    rect(o.x + o.w - 2, o.y + Math.round(o.w * 0.5), 1, o.h - Math.round(o.w * 0.5), shade, m);
+    for (const jx of [o.x - 2, o.x + o.w + 1]) { rect(jx, o.y + Math.round(o.h * 0.35), 1, o.h - Math.round(o.h * 0.35), lit, m); rect(jx - 1, o.y + Math.round(o.h * 0.35), 3, 1, lit, m); }
+    return;
+  }
+  const col = o.w >= 36 ? 4 : 3, hw = Math.floor((o.w - col) / 2);
+  const subH = Math.round(hw * 1.1), spring = o.y + Math.max(Math.round(o.w * 0.62), subH + 12);
+  const sub = archSpans(hw, subH), subTop = spring - sub.length;
+  const ocx = o.x + o.w / 2, ocy = o.y + (subTop - o.y) * 0.55 + 1, R = Math.max(3, Math.min(o.w * 0.2, (subTop - o.y) * 0.42));
+  // The stone head: everything above the springing that is not a sub-arch or the oculus. Each
+  // member is lit on faces toward the upper left and shaded on the others.
+  const isOpen = (u, y) => {
+    const sp = o.rows[y - o.y];
+    if (!sp || u <= sp[0] || u >= sp[1] - 1) return false;
+    if (y >= spring) return true;
+    const r = y >= subTop ? sub[y - subTop] : null;
+    if (r) for (const lx of [0, hw + col]) if (u - lx >= r[0] && u - lx < r[1] && u - lx > 0 && u - lx < hw) return true;
+    const dx = o.x + u + 0.5 - ocx, dy = y + 0.5 - ocy, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+    return d < R * (0.6 + 0.4 * Math.abs(Math.cos(2 * a))) - 1;
+  };
+  for (let y = o.y + 2; y < spring; y++) {
+    const sp = o.rows[y - o.y];
+    if (!sp) continue;
+    let start = -1;
+    for (let u = sp[0] + 1; u <= sp[1] - 1; u++) {
+      const open = u === sp[1] - 1 || isOpen(u, y);
+      if (!open && start < 0) start = u;
+      if (open && start >= 0) { rect(o.x + start, y, u - start, 1, color, m); start = -1; }
+    }
+    for (let u = sp[0] + 1; u < sp[1] - 1; u++) {
+      if (isOpen(u, y)) continue;
+      if (isOpen(u - 1, y) || isOpen(u, y - 1)) rect(o.x + u, y, 1, 1, lit, m);
+      else if (isOpen(u + 1, y) || isOpen(u, y + 1)) rect(o.x + u, y, 1, 1, shade, m);
+    }
+  }
+  // One stone head: a reveal just inside the arch and a hood moulding outside it, jamb to jamb.
+  o.rows.forEach((sp, j) => { if (sp && o.y + j < spring) { rect(o.x + sp[0] + 1, o.y + j, 1, 1, shade, m); rect(o.x + sp[1] - 2, o.y + j, 1, 1, shade, m); } });
+  archSpans(o.w + 4, o.h + 2).forEach((sp, j) => { if (sp && o.y - 2 + j < spring) { rect(o.x - 2 + sp[0], o.y - 2 + j, 1, 1, lit, m); rect(o.x - 3 + sp[1], o.y - 2 + j, 1, 1, lit, m); } });
+  // Central column with a capital and base, transoms, and colonnettes on the jambs.
+  const cx = o.x + hw;
+  rect(cx, spring, col, o.y + o.h - spring, color, m);
+  rect(cx, spring, 1, o.y + o.h - spring, lit, m);
+  rect(cx - 1, spring, col + 2, 2, lit, m);
+  rect(cx - 1, o.y + o.h - 3, col + 2, 3, color, m);
+  if (o.transoms) for (let ty = spring + 34; ty < o.y + o.h - 12; ty += 34) { rect(o.x, ty, o.w, 2, color, m); rect(o.x, ty, o.w, 1, lit, m); }
+  for (const jx of [o.x - 3, o.x + o.w + 1]) {
+    rect(jx, spring - 4, 2, o.y + o.h - spring + 4, lit, m);
+    rect(jx - 1, spring - 4, 4, 2, lit, m);
   }
 }
 
@@ -71,80 +144,59 @@ function sky(rect) {
   rect(0, 0, 640, 360, [0.42, 0.40, 0.62], { z: 1 });
 }
 
-function farLayer(rect) {
-  const m = { z: 0.9 };
-  rect(214, 168, 232, 140, FAR, m);
-  spire(rect, 330, 176, 20, 70, FAR, m);
-  spire(rect, 286, 182, 12, 52, FAR, m);
-  spire(rect, 376, 182, 12, 52, FAR, m);
-  spire(rect, 240, 198, 10, 38, FAR, m);
-  spire(rect, 420, 198, 10, 40, FAR, m);
-  spire(rect, 168, 214, 14, 70, FAR, m);
-  spire(rect, 498, 178, 12, 84, FAR, m);
-  spire(rect, 540, 210, 8, 50, FAR, m);
-  // Rose window ring on the central mass, and flying buttresses.
-  for (let a = 0; a < 48; a++) {
-    const t = a / 48 * Math.PI * 2;
-    rect(Math.round(330 + Math.cos(t) * 13), Math.round(196 + Math.sin(t) * 13), 1, 1, MID, m);
-  }
-  for (let i = 0; i < 26; i++) {
-    rect(214 - i, 168 + i, 2, 1, FAR, m);
-    rect(444 + i, 168 + i, 2, 1, FAR, m);
-  }
-}
-
-// Second distance: a clerestory of lancets, flying buttresses and a faintly lit rose window that
-// fill the pale centre without competing with the play layer.
-function clerestory(rect) {
-  const m = { z: 0.8 };
-  for (let x = 204; x < 460; x += 22) arch(rect, x, 122, 12, 30, MID, m, 2, [0.40, 0.36, 0.58], { z: 0.8, e: 0.12 });
-  for (let x = 204; x < 460; x += 22) rect(x - 2, 152, 16, 3, MID, m); // sill pieces, never a continuous ledge
-  for (const [x0, dir] of [[196, -1], [466, 1]]) {
-    for (let i = 0; i < 40; i++) rect(x0 + dir * i, 152 - Math.round(Math.sqrt(i) * 7), 2, 2, MID, m);
-  }
-  const cx = 330, cy = 92, r = 24;
-  for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
-    const d = Math.hypot(dx, dy);
-    if (d > r + 0.5) continue;
-    const t = Math.atan2(dy, dx);
-    const spoke = Math.abs(Math.sin(t * 6)) < 0.18 && d > 5;
-    const frame = d > r - 2.2 || Math.abs(d - 11) < 0.8 || spoke;
-    rect(cx + dx, cy + dy, 1, 1, frame ? MID : [0.52, 0.42, 0.72], frame ? m : { z: 0.8, e: 0.22 });
-  }
-}
-
-function midLayer(rect) {
-  const m = { z: 0.66 };
-  const bridge = { z: 0.8 }; // far enough back that its rail never reads as a walkable ledge
-  spire(rect, 252, 236, 10, 58, MID, m);
-  spire(rect, 408, 234, 10, 54, MID, m);
-  // Arcade bridge with a balustrade.
-  rect(176, 238, 300, 6, MID, bridge);
-  for (let x = 178; x < 474; x += 6) rect(x, 231, 2, 7, MID, bridge);
-  rect(176, 229, 300, 2, MID, bridge);
-  for (let bay = 176; bay < 476; bay += 50) {
-    rect(bay, 244, 8, 70, MID, bridge);
-    archSpans(42, 18).forEach((span, j) => {
-      if (!span) { rect(bay + 8, 244 + j, 42, 1, MID, bridge); return; }
-      rect(bay + 8, 244 + j, span[0], 1, MID, bridge);
-      rect(bay + 8 + span[1], 244 + j, 42 - span[1], 1, MID, bridge);
-    });
-  }
-  rect(476, 244, 8, 70, MID, bridge);
-}
+// The near walls carry the hub's relief, glass, ivy and cracks (hub-dressing, hub-detail).
+const WEST_WALL = [{ x: 22, y: 34, w: 40, h: 108, mullion: true }, { x: 84, y: 34, w: 40, h: 108, mullion: true }];
+const EAST_WALL = [
+  { x: 484, y: 50, w: 34, h: 100, mullion: true },
+  { x: 540, y: 28, w: 44, h: 80, mullion: true, transoms: true, glow: [0.62, 0.34, 0.20], glowE: 0.14 },
+];
 
 function nearLayer(rect) {
   const m = { z: 0.42 };
-  pierced(rect, 8, 156, 0, 224, [
-    { x: 22, y: 34, w: 40, h: 108, mullion: true },
-    { x: 84, y: 34, w: 40, h: 108, mullion: true },
-  ], NEAR, m);
+  pierced(rect, 8, 156, 0, 224, WEST_WALL, NEAR, m);
+  wallRelief(rect, 8, 156, 0, 224, WEST_WALL, NEAR, 81);
+  stainedGlass(rect, { x: 84, y: 34, w: 40, h: 108, tint: "cool", e: 0.18 });
   rect(150, 0, 6, 224, NEAR_DARK, m);
-  pierced(rect, 470, 632, 0, 224, [
-    { x: 484, y: 50, w: 34, h: 100, mullion: true },
-    { x: 556, y: 30, w: 44, h: 128, mullion: true, transoms: true, glow: [0.62, 0.34, 0.20], glowE: 0.14 },
-  ], NEAR, m);
+  pierced(rect, 470, 632, 0, 224, EAST_WALL, NEAR, m);
+  wallRelief(rect, 470, 632, 0, 224, EAST_WALL, NEAR, 82);
+  stainedGlass(rect, { x: 540, y: 28, w: 44, h: 80, tint: "rose", e: 0.3 });
+  wallIvy(rect, 8, 150, 4, 8, [[22, 40], [84, 40]]);
+  wallIvy(rect, 476, 632, 4, 9, [[484, 34], [540, 44]]);
+  wallCrack(rect, 40, 160, 50, 11);
+  wallCrack(rect, 600, 170, 40, 12);
   rect(470, 0, 6, 224, NEAR_DARK, m);
+  // The Undercroft stair's gatehouse: the deck door (x 164) is cut into its gabled face. It stands
+  // against the west terrace block, so wall fills the space behind the deck, and stays clear of
+  // the Ring.
+  {
+    const x0 = 120, x1 = 208, cx = 164, top = 206;
+    rect(x0, top, x1 - x0, 280 - top, NEAR, m);
+    for (let j = 1; j <= 24; j++) {
+      const half = Math.round((x1 - x0) / 2 - j * 1.55);
+      rect(cx - half, top - j, half * 2, 1, NEAR, m);
+      rect(cx - half, top - j, 2, 1, NEAR_DARK, m);
+      rect(cx + half - 2, top - j, 2, 1, NEAR_DARK, m);
+    }
+    wallRelief(rect, x0, x1, top, 280, [], NEAR, 83);
+    rect(x0, top, x1 - x0, 2, NEAR_DARK, m);
+    rect(x1 - 4, top, 4, 280 - top, NEAR_DARK, m);
+    // Coping: a lit row along both slopes, and a kneeler block where each slope meets the face.
+    const LIT = STONE.lip;
+    for (let j = 1; j <= 25; j++) {
+      const half = Math.round((x1 - x0) / 2 - j * 1.55);
+      rect(cx - half, top - j - 1, 2, 1, LIT, m);
+      rect(cx + half - 2, top - j - 1, 2, 1, LIT, m);
+    }
+    for (const kx of [x0 - 1, x1 - 5]) { rect(kx, top - 4, 6, 4, NEAR_DARK, m); rect(kx, top - 4, 6, 1, LIT, m); }
+    rect(cx - 1, top - 31, 2, 8, NEAR_DARK, m);
+    rect(cx - 3, top - 28, 6, 2, NEAR_DARK, m);
+  }
+  // The right near wall meets the east stair through a rubble heap, not an edge in the air.
+  for (let x = 466; x < 512; x += 2) {
+    const top = 222 - Math.floor(hash(x, 61) * 4) - (x > 500 ? 0 : 0);
+    rect(x, top, 2, 64, NEAR_DARK, m);
+    if (hash(x, 62) > 0.6) rect(x, top - 1, 2, 1, NEAR, m);
+  }
   // Tops of the near walls break into crenellated parapets against the haze.
   for (let x = 8; x < 156; x += 12) rect(x, 0, 6, 4, NEAR_DARK, m);
   // Upper ceiling vault between the walls, mostly lost in the haze.
@@ -154,28 +206,17 @@ function nearLayer(rect) {
   }
 }
 
+// Under the deck: the hub's water arcade, teal under the font, with lantern reflections, waterline
+// crystals and a small lit shrine far back at the waterline.
 function underDeck(rect, tick) {
-  rect(0, 296, 640, 64, WATER, { z: 0.5 });
-  for (let i = 0; i < 26; i++) {
-    const x = Math.round(hash(i, 3) * 620), y = 316 + Math.floor(hash(i, 5) * 40);
-    const w = 3 + Math.floor(hash(i, 7) * 10);
-    const shift = Math.round(Math.sin(tick * 0.02 + i) * 2);
-    rect(x + shift, y, w, 1, x > 300 && x < 460 ? TEAL : [0.22, 0.24, 0.40], { z: 0.5, e: x > 300 && x < 460 ? 0.25 : 0 });
-  }
-  const m = { z: 0.25 };
-  for (let bay = 8; bay < 632; bay += 80) {
-    rect(bay, 296, 12, 44, STONE.base, m);
-    rect(bay, 296, 1, 44, STONE.dark, { ...m, nx: -0.6 });
-    archSpans(68, 22).forEach((span, j) => {
-      if (!span) { rect(bay + 12, 296 + j, 68, 1, STONE.dark, m); return; }
-      rect(bay + 12, 296 + j, span[0], 1, STONE.dark, m);
-      rect(bay + 12 + span[1], 296 + j, 68 - span[1], 1, STONE.dark, m);
-    });
-  }
+  // The water stands high under the deck: the arcade piers stand in it on footings, and the
+  // shrine's arch rises just clear of it.
+  waterArcade(rect, 8, 632, 296, tick, TEAL, LANTERNS, 26, true);
+  waterShrine(rect, 520, 322, tick, 15);
 }
 
 // Merge vertically stacked tile runs into blocks so masonry courses line up.
-function blocks(room) {
+export function blocks(room) {
   const merged = [];
   const open = new Map();
   for (const t of [...room.drawSolids].sort((a, b) => a.y - b.y || a.x - b.x)) {
@@ -187,13 +228,36 @@ function blocks(room) {
   return merged;
 }
 
-function solids(rect, room, lips) {
+export function solids(rect, room, lips) {
   for (const [i, b] of blocks(room).entries()) masonry(rect, b, { lip: false, seed: i });
   for (const lip of lips) {
     rect(lip.x, lip.y, lip.w, 2, STONE.lip, { z: 0.2, o: 1, ny: -0.85 });
     rect(lip.x, lip.y + 2, lip.w, 1, STONE.lipShade, { z: 0.2, o: 1, ny: -0.4 });
   }
   for (const [i, shelf] of room.map.shelves.entries()) slab(rect, shelf, { seed: i });
+}
+
+// A low wrought-iron fence on the deck behind the Ring (owner request): rails, spear-tipped bars
+// every 4 px, and posts with ball finials every 37 px and at the ends. Not walkable.
+function ironFence(rect, x0, x1, feet) {
+  const m = { z: 0.26 }, h = 12;
+  rect(x0, feet - h + 2, x1 - x0, 1, IRON.base, m);
+  rect(x0, feet - 3, x1 - x0, 1, IRON.base, m);
+  for (let x = x0 + 2; x < x1 - 1; x += 4) {
+    rect(x, feet - h + 1, 1, h - 1, IRON.dark, m);
+    rect(x, feet - h, 1, 1, IRON.light, m);
+    rect(x - 1, feet - h + 1, 3, 1, IRON.dark, m);
+  }
+  const posts = [x0];
+  for (let x = x0 + 37; x < x1 - 12; x += 37) posts.push(x);
+  posts.push(x1 - 3);
+  for (const x of posts) {
+    rect(x, feet - h - 2, 3, h + 2, IRON.base, m);
+    rect(x, feet - h - 2, 1, h + 2, IRON.light, m);
+    rect(x - 1, feet - h - 3, 5, 1, IRON.dark, m);
+    rect(x, feet - h - 5, 3, 2, IRON.base, m);
+    rect(x, feet - h - 5, 1, 1, IRON.light, m);
+  }
 }
 
 function ring(rect, filled, tick) {
@@ -277,7 +341,7 @@ function font(rect, tick) {
   }
 }
 
-function statue(rect, x, base) {
+export function statue(rect, x, base) {
   const m = { z: 0.24 };
   rect(x - 10, base - 10, 20, 10, STONE.base, m);
   rect(x - 10, base - 10, 20, 1, STONE.lip, { ...m, ny: -0.85 });
@@ -288,16 +352,6 @@ function statue(rect, x, base) {
   rect(x - 2, base - 50, 4, 4, STATUE_DARK, m);
   rect(x - 9, base - 62, 1, 52, STATUE_DARK, m);
   rect(x - 10, base - 64, 3, 3, STATUE, m);
-}
-
-// Sealed upper doors: Vespera's perch at the end of the hanging walk, Roland's muster on the loft.
-function upperDoors(rect) {
-  const m = { z: 0.24 };
-  arch(rect, 130, 76, 22, 36, STONE.lipShade, m, 2, [0.06, 0.05, 0.08], m);
-  for (let y = 88; y < 112; y += 6) rect(134, y, 14, 1, IRON.base, m);
-  rect(140, 92, 2, 3, [0.62, 0.50, 0.32], m);
-  arch(rect, 602, 76, 22, 36, STONE.lipShade, m, 2, [0.06, 0.05, 0.08], m);
-  for (let x = 606; x < 620; x += 4) rect(x, 84, 1, 28, IRON.base, m);
 }
 
 function doors(rect) {
@@ -317,15 +371,12 @@ function foreground(rect) {
   rect(627, 0, 3, 300, FRAME, m);
   // Undercroft pillars and hanging chains, and edge chains, as near-black framing.
   for (const x of [150, 470]) { rect(x, 300, 16, 60, FRAME, m); rect(x - 3, 300, 22, 4, FRAME, m); }
-  for (const [x, top, bottom] of [[230, 296, 338], [404, 296, 330], [22, 0, 210], [618, 0, 230]]) {
+  for (const [x, top, bottom] of [[230, 296, 338], [404, 296, 330]]) {
     for (let y = top; y < bottom; y += 5) { rect(x - 1, y, 3, 3, FRAME, m); rect(x, y + 3, 1, 2, FRAME, m); }
   }
   for (let x = 0; x < 640; x += 4) {
     const h = 3 + Math.floor(hash(x, 21) * 6) + (hash(x, 22) > 0.85 ? 8 : 0);
     rect(x, 0, 4, h, FRAME, m);
-  }
-  for (const [x0, w] of [[0, 90], [550, 90]]) {
-    for (let x = x0; x < x0 + w; x += 3) rect(x, 344 - Math.floor(hash(x, 31) * 10), 3, 20, FRAME, m);
   }
 }
 
@@ -333,47 +384,57 @@ export function paintRing({ batch, rect, game, lips, paintPlayer }) {
   const { room, player, tick } = game;
   const filled = new Set(player.state.gates);
   sky(rect);
-  farLayer(rect);
-  clerestory(rect);
-  midLayer(rect);
-  nearLayer(rect);
+  // The same layered landscape as the hub rooms (hub-backdrop.js); the camera never scrolls here.
+  setDetailView(0);
+  paintBackdrop(() => rect, room, tick);
+  cacheLayer(rect, room, "ring-near", rect => nearLayer(rect));
   underDeck(rect, tick);
-  solids(rect, room, lips);
+  cacheLayer(rect, room, "ring-solids", rect => solids(rect, room, lips));
+  dressSolids(rect, room, lips);
+  cracksAndChips(rect, room);
+  hangingMoss(rect, room);
+  faceMoss(rect, room);
+  rubble(rect, room);
+  cobwebs(rect, room);
+  stairRubble(rect, room);
+  supportShelves(rect, room, chain, [[8, 156, 224], [470, 632, 224]]);
   doors(rect);
-  upperDoors(rect);
+  // Enter doors: the stairs up to the Choir Gallery from both upper walks, and the public stair
+  // down to the Undercroft from the deck.
+  for (const d of room.doors) {
+    if (d.mode === "enter") door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
+  }
+  ironFence(rect, 226, 374, 280);
   ring(rect, filled, tick);
   veil(rect, filled.size, tick);
   font(rect, tick);
   statue(rect, 540, 224);
-  banner(rect, 92, 0, 12, 70, tick, 0.5);
+  banner(rect, 67, 0, 12, 70, tick, 0.5);
   banner(rect, 440, 0, 12, 76, tick, 2.2);
   banner(rect, 36, 175, 10, 44, tick, 1.1);
   banner(rect, 446, 185, 10, 34, tick, 3.3);
-  chain(rect, 168, 0, 112);
-  chain(rect, 274, 0, 112);
-  banner(rect, 604, 50, 10, 64, tick, 4.0, { z: 0.4 });
-  chain(rect, 62, 0, 120);
-  chain(rect, 612, 0, 150, { z: 0.3 });
-  for (const l of LANTERNS) {
-    const p = lanternPosition(l, tick);
-    if (l.kind === "chain") chain(rect, l.x, l.top, p.y - 2);
-    else rect(l.x - 1, p.y + 10, 2, l.top - p.y - 10, IRON.base, { z: 0.22 });
-    lantern(rect, p.x, p.y);
-  }
-  candle(rect, 526, 224, 5, tick, 1);
-  candle(rect, 551, 224, 7, tick, 2);
-  candle(rect, 557, 224, 4, tick, 3);
-  candle(rect, 122, 224, 6, tick, 4);
-  flora(rect, 8, 224, 112, tick, 1);
-  flora(rect, 120, 280, 230, tick, 2);
-  flora(rect, 498, 224, 90, tick, 3);
-  flora(rect, 16, 168, 180, tick, 4);
-  flora(rect, 402, 168, 90, tick, 7);
-  flora(rect, 514, 112, 84, tick, 5);
-  flora(rect, 160, 112, 110, tick, 6);
+  banner(rect, 524, 40, 10, 64, tick, 4.0, { z: 0.4 });
+  for (const l of LANTERNS) hangingLantern(rect, l, tick);
+  candleCluster(rect, 522, 224, tick, 31, 4);
+  candleCluster(rect, 560, 224, tick, 32, 3);
+  candleCluster(rect, 122, 224, tick, 33, 3);
+  candleCluster(rect, 134, 280, tick, 34, 3);
+  const sparse = { density: 0.24 };
+  flora(rect, 8, 224, 112, tick, 1, sparse);
+  flora(rect, 120, 280, 120, tick, 2, sparse);
+  flora(rect, 498, 224, 90, tick, 3, sparse);
+  flora(rect, 16, 168, 180, tick, 4, sparse);
+  flora(rect, 402, 168, 90, tick, 7, sparse);
+  flora(rect, 514, 112, 84, tick, 5, sparse);
+  flora(rect, 160, 112, 110, tick, 6, sparse);
+  crystalClumps(rect, room, lips, tick);
+  frostCrust(rect, room, lips, tick);
+  motes(rect, 0, 640, 20, 290, tick, 60, 640);
   batch.layer(0.15, 0);
   paintPlayer();
   foreground(rect);
+  ceilingMasses(rect, room, 23, 6, [[270, 350], [530, 592]]);
+  foreFoliage(rect, room, 23, false);
   return lighting(game, filled);
 }
 
@@ -385,7 +446,7 @@ export function lighting(game, filled = new Set(game.player.state.gates)) {
     return { x: p.x, y: p.y + 5, radius: 150, color: WARM, intensity: 2.4 * flicker(i), shadow: true };
   });
   lights.push({ x: 381, y: 262, radius: 100, color: TEAL, intensity: 1.8, shadow: true });
-  lights.push({ x: 578, y: 120, radius: 110, color: [0.95, 0.55, 0.26], intensity: 0.6, shadow: false });
+  lights.push({ x: 578, y: 70, radius: 110, color: [0.95, 0.55, 0.26], intensity: 0.6, shadow: false });
   lights.push({ x: 607, y: 206, radius: 80, color: WARM, intensity: 1.6, shadow: false });
   lights.push({ x: 541, y: 214, radius: 48, color: WARM, intensity: 1.2 * flicker(9), shadow: false });
   RELICS.forEach((relic, i) => {
@@ -393,10 +454,8 @@ export function lighting(game, filled = new Set(game.player.state.gates)) {
     const s = socketPosition(i);
     lights.push({ x: s.x, y: s.y, radius: 44, color: RELIC_GLOW[relic.id], intensity: 1.4, shadow: false });
   });
-  // The Lantern of Lust: a warm personal light while the Relic is worn.
-  if (player.has("lantern")) {
-    lights.push({ x: player.x + (player.b.facing ?? 1) * 4, y: player.feet - 9, radius: LANTERN_RADIUS, color: WARM, intensity: 2.4, shadow: false, personal: true });
-  }
+  // The Vessel's own light: faint and cool, or the Lantern of Lust's warm pool while it is worn.
+  lights.push(heroLight(player));
   return {
     lights,
     ambient: [0.15, 0.15, 0.26],
@@ -404,6 +463,8 @@ export function lighting(game, filled = new Set(game.player.state.gates)) {
     fogFocus: [0.5, 0.36], fogStrength: 0.95,
     shaft: [0.94, 0.34, 15, 0.24],
     mist: 0.55, bloom: 0.9, bloomThreshold: 0.72,
+    ...backdropBands("ring", 0),
+    water: waterFor(0), time: tick / 60,
   };
 }
 

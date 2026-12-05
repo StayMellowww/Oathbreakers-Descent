@@ -1,0 +1,1057 @@
+// The descent backdrops. The Vessel is deep in the chasm where the church sealed away its sins:
+// cathedral spires, aqueducts and arches rise far above and beyond it. Composition and values
+// follow the locked concepts (refs/locked/descent-*.png and their notes); everything is drawn here
+// in code.
+//
+// Five depths sit behind play, far to near:
+//   0  ghost spires (f 0.05): flat silhouettes running off the top, no tracery.
+//   1  massif (f 0.1): the cathedral, with one whole backlit window where a room has one, and the
+//      tower city.
+//   2  aqueducts and cliffs (f 0.22): one level of arch and tracery; falls from visible spouts.
+//   3  near ruins (f 0.38): full detail, with frosted lilac moss, roots, crystal sprigs, rubble and
+//      drains.
+// Each depth gets more of the fog's mauve haze (the lighting pass, through z), and its feet
+// dissolve into its own fog band, drawn by the lighting pass at the depth's mist line (see
+// backdropBands): the owner's layered strips, a pale far skyline stepping down to near-dark ruins,
+// each standing against the fog at the foot of the one behind. Amber appears only in near-ruin lanterns and the great window's dimmed
+// core. Lines are clean: diagonals step by whole pixels at a fixed run, and nothing hangs loose
+// (falls leave spouts, chains end in cages, every span ends in a pier, tower or cliff).
+//
+// Static depths are recorded once per room and replayed for the view (hub-detail.js); only water
+// animates. Light comes from the upper left: rims on left edges and tops. Nothing here is walkable.
+import { archSpans, hash } from "./materials.js";
+import { cacheLayer, viewLeft } from "./hub-detail.js";
+
+const mul = (c, k) => [Math.min(1, c[0] * k), Math.min(1, c[1] * k), Math.min(1, c[2] * k)];
+const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+
+const MOSS = [0.70, 0.66, 0.84], FROST = [0.92, 0.92, 1.0], COOL_GLASS = [0.74, 0.76, 0.98];
+const AMBER = [1.0, 0.68, 0.36], WATER = [0.62, 0.70, 0.92];
+
+// One depth's palette. z sets how much fog the lighting pass mixes in.
+function tone(body, z, f, { near = false, water = null } = {}) {
+  return {
+    f, z, near, m: { z }, body,
+    dark: mul(body, 0.62), deep: mul(body, 0.42), seam: mul(body, 0.8),
+    rim: mul(body, 1.5), light: mul(body, 1.26),
+    moss: mix(body, MOSS, 0.62), frost: mix(body, FROST, 0.8), root: mul(body, 0.58),
+    glow: mix(body, COOL_GLASS, 0.5), lit: mix(body, AMBER, 0.85),
+    water: water ?? mix(body, WATER, 0.5),
+  };
+}
+
+// Value structure behind heavy fog: the lighting pass leaves little of a hazed depth's albedo, so
+// rims and voussoirs carry a little sky-lit emissive and shadows sit slightly nearer (less fog,
+// darker). Applied to every rect drawn with the depth's own material.
+function shaded(L, t, i) {
+  const e = [0.05, 0.08, 0.14, 0.12][i], dz = [0.02, 0.03, 0.05, 0.05][i];
+  const rimM = { z: t.z, e }, lightM = { z: t.z, e: e * 0.55 }, shadeM = { z: t.z - dz }, deepM = { z: t.z - dz * 1.5 };
+  return (x, y, w, h, c, m) => {
+    if (m === t.m) m = c === t.rim ? rimM : c === t.light ? lightM : c === t.dark || c === t.root ? shadeM : c === t.deep ? deepM : m;
+    L(x, y, w, h, c, m);
+  };
+}
+
+// ---- Clean pixel primitives -------------------------------------------------------------------
+
+// One row of pixels u0..u1 (exclusive) at (x + u, y), coloured by pick(u) (null skips), merged into
+// runs of the same colour.
+function row(L, x, y, u0, u1, pick, m) {
+  let start = u0, cur = null, curM = null;
+  for (let u = u0; u <= u1; u++) {
+    const got = u < u1 ? pick(u) : null, c = got?.c ?? got, mm = got?.m ?? m;
+    if (c !== cur || mm !== curM) {
+      if (cur) L(x + start, y, u - start, 1, cur, curM);
+      start = u; cur = c; curM = mm;
+    }
+  }
+}
+
+// A taper (spire, pinnacle, gable) standing on y = base with its centre column at cx. Each step is
+// `run` rows tall and 1 px narrower per side, so both edges are straight pixel diagonals. The width
+// at the foot is 2 × half + 1; the apex is one pixel at base - (half + 1) × run.
+function taper(L, cx, base, half, run, col, m, rim = null) {
+  cx = Math.round(cx);
+  for (let k = 0; k <= half; k++) {
+    const hw = half - k, y = base - (k + 1) * run;
+    L(cx - hw, y, hw * 2 + 1, run, col, m);
+    if (rim && hw > 0) L(cx - hw, y, 1, run, rim, m);
+  }
+  return base - (half + 1) * run;
+}
+
+function spire(L, cx, base, half, run, t, cross = false) {
+  const apex = taper(L, cx, base, half, run, t.body, t.m, t.rim);
+  cx = Math.round(cx);
+  L(cx, apex - 4, 1, 4, t.body, t.m);
+  if (cross) L(cx - 1, apex - 3, 3, 1, t.body, t.m);
+  return apex - 4;
+}
+
+const pinnacle = (L, cx, base, t, run = 4) => spire(L, cx, base, 1, run, t);
+
+// A pointed opening: rows of open spans (null above the apex). Tall enough to close at the apex.
+const pointed = w => archSpans(w, Math.ceil(w * 0.75) + 1);
+
+function lancet(L, x, y, w, h, col, m) {
+  const sp = archSpans(w, h);
+  sp.forEach((s, j) => { if (s) L(x + s[0], y + j, s[1] - s[0], 1, col, m); });
+}
+
+// A lancet window fill: deep, cool-backlit, or (near depths only) amber with a dark lower half.
+function windowFill(L, x, y, w, h, t, kind) {
+  if (kind === "lit") {
+    archSpans(w, h).forEach((s, j) => {
+      if (!s) return;
+      const warm = j < Math.max(6, h * 0.55);
+      L(x + s[0], y + j, s[1] - s[0], 1, warm ? t.lit : t.deep, warm ? { z: t.z, e: 0.35 } : t.m);
+    });
+  } else lancet(L, x, y, w, h, kind === "glow" ? t.glow : t.deep, kind === "glow" ? { z: t.z, e: 0.1 } : t.m);
+  if (w >= 5) L(x + (w >> 1), y + Math.round(w * 0.7), 1, h - Math.round(w * 0.7), t.body, t.m);
+}
+
+// A gothic tower on y = base: stepped buttresses with pinnacles, string courses, paired or single
+// lancets per tier, corner pinnacles and a spire; or a clean stepped break when `broken`.
+function tower(L, cx, base, w, h, t, seed, { half = null, run = 4, tiers = 3, glow = 0.18, lit = 0, broken = false, buttress = true, cross = false } = {}) {
+  cx = Math.round(cx); w |= 1;
+  const hw = w >> 1, x0 = cx - hw, top = base - h;
+  let rightTop = top, cut = 0;
+  if (broken) {
+    // The left shoulder stands highest, then the wall falls away in 3 px steps.
+    const fall = 3 + Math.floor(hash(seed, 1) * 3);
+    for (let s = 0, sx = x0; sx < x0 + w; s++, sx += 3) {
+      const sw = Math.min(3, x0 + w - sx), drop = s * fall + (s && hash(seed, s, 2) > 0.7 ? 2 : 0);
+      L(sx, top + drop, sw, h - drop, t.body, t.m);
+      L(sx, top + drop, sw, 1, t.rim, t.m);
+      rightTop = top + drop;
+    }
+    cut = rightTop - top;
+  } else L(x0, top, w, h, t.body, t.m);
+  L(x0, top + 1, 1, h - 1, t.rim, t.m);
+  L(x0 + w - 1, rightTop + 1, 1, base - rightTop - 1, t.dark, t.m);
+  if (buttress) for (const side of [-1, 1]) {
+    const bh = Math.round(h * 0.58), bx = side < 0 ? x0 - 3 : x0 + w;
+    L(bx, base - bh, 3, bh, t.body, t.m);
+    L(bx, base - bh, 3, 1, t.rim, t.m);
+    L(side < 0 ? bx : bx + 2, base - bh + 1, 1, bh - 1, side < 0 ? t.rim : t.dark, t.m);
+    pinnacle(L, bx + 1, base - bh, t, 3);
+    const lh = Math.round(h * 0.3), lx = side < 0 ? bx - 2 : bx + 3;
+    L(lx, base - lh, 2, lh, t.body, t.m);
+    L(lx, base - lh, 2, 1, t.rim, t.m);
+  }
+  const tierH = Math.floor((h - 8) / tiers);
+  for (let k = 0; k < tiers; k++) {
+    const ty = top + 8 + k * tierH;
+    if (ty < top + cut + 4) continue;
+    L(x0 - 1, ty, w + 2, 1, t.rim, t.m);
+    L(x0, ty + 1, w, 1, t.dark, t.m);
+    const pair = w >= 19, ww = pair ? Math.max(3, Math.round(w * 0.22)) : Math.max(3, Math.round(w * 0.34) | 1);
+    const wh = Math.max(6, tierH - 7), off = Math.max(1, Math.round(w * 0.1));
+    const xs = pair ? [cx - off - ww, cx + off + 1] : [cx - (ww >> 1)];
+    xs.forEach((wx, q) => {
+      const r = hash(seed, k, q + 3);
+      windowFill(L, wx, ty + 4, ww, wh, t, t.near && r < lit ? "lit" : r < glow ? "glow" : "deep");
+    });
+  }
+  if (!broken) {
+    L(x0 - 1, top, w + 2, 2, t.rim, t.m);
+    pinnacle(L, x0, top, t);
+    pinnacle(L, x0 + w - 1, top, t);
+    const sh = half ?? Math.max(1, hw - 2);
+    if (sh) spire(L, cx, top, sh, run, t, cross);
+  }
+}
+
+// A flying buttress from a wall at (x0, y0) down and out to a pier top at x1, falling 1 px every
+// 2 px, with a thickened springing at each end, the pier to `foot`, and a pinnacle.
+function flyer(L, x0, y0, x1, foot, t) {
+  const dir = Math.sign(x1 - x0), n = Math.abs(x1 - x0);
+  for (let i = 0; i <= n; i++) {
+    const u = i / n, y = y0 + (i >> 1), th = 3 + Math.round(6 * (1 - Math.sin(Math.PI * u)) ** 2);
+    L(x0 + dir * i, y, 1, th, t.body, t.m);
+    L(x0 + dir * i, y, 1, 1, t.rim, t.m);
+  }
+  const py = y0 + (n >> 1), px = x1 - 2;
+  L(px, py, 5, foot - py, t.body, t.m);
+  L(px, py, 1, foot - py, t.rim, t.m);
+  L(px + 4, py, 1, foot - py, t.dark, t.m);
+  pinnacle(L, px + 2, py, t, 4);
+}
+
+// The great window, after the locked Choir guide: geometric tracery in a pointed arch. Two
+// sub-arches on a central mullion, each outlined by a dark moulding, hold two or three lancets
+// with true pointed heads and a quatrefoil in their own head. Above them the main head carries a
+// rose: a dark ring with six cusped foils that touch it and taper in to a small centre light. One
+// transom crosses the lancets. Glass is warm at the rose (the dimmed amber core), cooling downward.
+// One or two whole panes are broken out, dark inside, with a pale jagged shard on one side and a
+// crack running into the next pane.
+function greatWindow(L, wx, wy, ww, wh, t) {
+  const stone = mul(t.body, 0.55), edge = mul(t.body, 0.9), mould = mul(t.body, 0.34), wz = { z: t.z - 0.2 };
+  const hole = { c: mul(t.deep, 0.5), m: wz }, shard = { c: mix(t.body, [0.86, 0.88, 1.0], 0.6), m: { z: t.z - 0.25, e: 0.2 } };
+  const warm = [1.0, 0.84, 0.66], cool = [0.62, 0.66, 0.92];
+  const glassAt = k => mix(mix(t.body, cool, 0.6), mix(t.body, warm, 0.92), k);
+  const glass = [0, 1, 2, 3, 4].map(q => ({ c: glassAt(q / 4), m: { z: t.z - 0.25, e: (0.22 + 0.32 * q / 4) * 0.7 } }));
+  const ribbed = glass.map(g => ({ c: mul(g.c, 0.8), m: g.m }));
+  const spans = archSpans(ww, wh), cx = (ww - 1) / 2;
+  const mid = ww >= 40 ? 2 : 1, subW = Math.floor((ww - 4 - mid) / 2), subX = [2, ww - 2 - subW];
+  const subTop = Math.round(ww * 0.42), sub = archSpans(subW, wh - subTop);
+  const per = subW >= 22 ? 3 : 2, lw = Math.floor((subW - 2 - (per - 1)) / per);
+  const lsp = (subW - 2 - lw * per) / Math.max(1, per - 1), lanceX = Array.from({ length: per }, (_, k) => 1 + Math.round(k * (lw + lsp)));
+  // A true lancet head: two arcs of radius lw struck from the opposite springings.
+  const headH = Math.max(2, Math.round(lw * 0.87)), L0 = subTop + Math.round(subW * 0.62) + headH;
+  const inLance = (lu, v) => {
+    if (lu < 0 || lu >= lw || v < L0 - headH) return false;
+    if (v >= L0) return true;
+    const px = lu + 0.5, py = L0 - v - 0.5;
+    return (px - lw) ** 2 + py ** 2 <= lw * lw && px ** 2 + py ** 2 <= lw * lw;
+  };
+  const qr = Math.max(2.5, Math.min(subW * 0.24, (L0 - headH - subTop) * 0.42)), qy = subTop + (L0 - headH - subTop) * 0.58;
+  const rr = Math.min(ww * 0.25, subTop * 0.52), rcy = subTop * 0.52;
+  const transom = L0 + Math.round((wh - L0) * 0.48);
+  const inSub = (sx, su, v) => { const r = v >= subTop ? sub[v - subTop] : null; return su >= 0 && su < subW && !!r && su >= r[0] && su < r[1]; };
+  // Returns a glass level 0..4, -2 for a dark moulding, -1 for plain stone.
+  const lit = (u, v) => {
+    const dx = u + 0.5 - (cx + 0.5), dy = v + 0.5 - rcy, d = Math.hypot(dx, dy);
+    if (d < rr + 0.5) {
+      if (d >= rr - 1) return -2;
+      const rc = Math.max(1.2, rr * 0.2);
+      if (d < rc) return 4;
+      if (d < rc + 1) return -2;
+      // Six cusped foils: each widens outward from the centre light and rounds off at the ring.
+      const n = 6, sector = Math.PI * 2 / n, a = Math.atan2(dy, dx) + Math.PI / 2;
+      const phi = Math.abs(((a % sector) + sector) % sector - sector / 2) / (sector / 2);
+      const k = (d - rc - 1) / (rr - rc - 2);
+      return phi < 0.15 + 0.7 * Math.sin(Math.PI * Math.min(1, k) * 0.62) && k < 0.98 ? 4 : -1;
+    }
+    for (const sx of subX) {
+      const su = u - sx;
+      if (su < 0 || su >= subW || v < subTop - 1) continue;
+      if (!inSub(sx, su, v)) return inSub(sx, su, v + 1) || inSub(sx, su - 1, v) || inSub(sx, su + 1, v) ? -2 : -1;
+      // The sub-arch moulding runs 1 px inside its outline too.
+      if (!inSub(sx, su - 1, v) || !inSub(sx, su + 1, v) || !inSub(sx, su, v - 1)) return -2;
+      // A quatrefoil in the sub-arch head: four round lobes on the axes.
+      const qx = su - (subW - 1) / 2, qv = v - qy, lr = qr * 0.5;
+      if ([[0, -1], [1, 0], [0, 1], [-1, 0]].some(([ax, ay]) => Math.hypot(qx - ax * lr, qv - ay * lr) < lr + 0.2)) return 4;
+      if (v === transom) return -1;
+      for (const lx of lanceX) if (inLance(su - lx, v)) return v < L0 ? 3 : Math.round(Math.max(0, 1 - (v - L0) / (wh - L0) * 0.8) * 3);
+      return -1;
+    }
+    return -1;
+  };
+  // Broken panes: whole cells between mullions and ribs, at most two per window.
+  const band = v => Math.floor((v - L0 - 5) / 9);
+  const lastBand = band(wh - 3);
+  const panes = [{ s: 0, k: per - 1, b: 1 }, { s: 1, k: 0, b: lastBand - 1 }].slice(0, ww >= 50 ? 2 : 1);
+  const paneAt = (u, v) => {
+    if (v <= L0 + 5) return null;
+    for (const [s, sx] of subX.entries()) for (const [k, lx] of lanceX.entries()) {
+      const lu = u - sx - lx;
+      if (lu < 0 || lu >= lw) continue;
+      const p = panes.find(p => p.s === s && p.k === k && p.b === band(v));
+      return p ? { p, lu } : null;
+    }
+    return null;
+  };
+  for (let v = 0; v < wh; v++) {
+    const sp = spans[v];
+    if (!sp) continue;
+    row(L, wx, wy + v, sp[0], sp[1], u => {
+      const inFrame = u - sp[0] < 2 || sp[1] - 1 - u < 2 || v < 2;
+      const q = inFrame ? -1 : lit(u, v);
+      if (q >= 0) {
+        const hit = paneAt(u, v);
+        // The whole cell is dark, with a jagged shard 1-2 px wide down its left side only.
+        if (hit) return hit.lu < (hash(wx, v, 33) > 0.5 ? 2 : 1) ? shard : hole;
+        // A crack from the broken pane's lower right corner, running down-left into the pane below.
+        const o = (v - L0 - 5) % 9, up = o >= 0 && o < 4 ? paneAt(u, v - o - 1) : null;
+        if (up && up.lu === lw - 1 - o) return hole;
+        return v > L0 && (v - L0) % 9 === 4 ? ribbed[q] : glass[q];
+      }
+      if (q === -2) return { c: mould, m: wz };
+      return { c: inFrame && (u === sp[0] || u === sp[1] - 1) ? edge : stone, m: wz };
+    }, wz);
+  }
+  // Hood moulding: the band between an arch 3 px larger all round and the window's own head.
+  const hood = archSpans(ww + 6, wh + 3), springAt = Math.round((wh + 3) * 0.62);
+  for (let j = 0; j < springAt; j++) {
+    const o = hood[j];
+    if (!o) continue;
+    const i = j >= 3 ? spans[j - 3] : null, y = wy - 3 + j;
+    if (!i) { L(wx - 3 + o[0], y, o[1] - o[0], 1, edge, wz); continue; }
+    L(wx - 3 + o[0], y, 3 + i[0] - o[0], 1, edge, wz);
+    L(wx + i[1], y, o[1] - 3 - i[1], 1, edge, wz);
+  }
+  L(wx - 5, wy - 3 + springAt, 3, 2, edge, wz);
+  L(wx + ww + 2, wy - 3 + springAt, 3, 2, edge, wz);
+  L(wx - 3, wy + wh, ww + 6, 3, edge, wz);
+  L(wx - 3, wy + wh + 3, ww + 6, 1, mul(t.body, 0.5), wz);
+}
+
+// A cathedral front: a wall from wallTop to base under a 45-degree gable, the great window (or a
+// row of lancets), a gable cross, string courses, flanking towers whose spires leave the frame, and
+// flying buttresses.
+function facade(L, { cx, w, wallTop, base, win = null, towerTop = -60, flyers = true }, t, seed) {
+  w |= 1;
+  const hw = w >> 1, x0 = cx - hw;
+  L(x0, wallTop, w, base - wallTop, t.body, t.m);
+  L(x0, wallTop, 1, base - wallTop, t.rim, t.m);
+  L(x0 + w - 1, wallTop, 1, base - wallTop, t.dark, t.m);
+  const apex = taper(L, cx, wallTop, hw, 1, t.body, t.m, t.rim);
+  spire(L, cx, apex + 1, 2, 3, t, true);
+  if (win) greatWindow(L, win.x, win.y, win.w, win.h, t);
+  else {
+    const lw = Math.max(5, Math.round(w * 0.12) | 1);
+    for (const q of [-1, 0, 1]) windowFill(L, cx + q * (lw + 4) - (lw >> 1), wallTop + 10, lw, Math.round(lw * 2.6), t, q ? "deep" : "glow");
+  }
+  const below = (win ? win.y + win.h + 10 : wallTop + 40);
+  // String courses: a moulding (lit top, body, shadowed underside) carried on small corbels, so it
+  // reads as part of the wall rather than a loose line of pixels when a lantern lights it.
+  for (let y = below; y < base - 10; y += 34) {
+    L(x0 - 1, y, w + 2, 1, t.light, t.m);
+    L(x0 - 1, y + 1, w + 2, 1, t.body, t.m);
+    L(x0, y + 2, w, 1, t.dark, t.m);
+    for (let x = x0 + 2; x < x0 + w - 3; x += 6) L(x, y + 3, 2, 2, t.dark, t.m);
+  }
+  const tw = Math.round(w * 0.3) | 1;
+  for (const side of [-1, 1]) {
+    const tx = side < 0 ? x0 - (tw >> 1) - 1 : x0 + w + (tw >> 1);
+    tower(L, tx, base, tw, base - towerTop, t, seed + (side < 0 ? 1 : 2), { tiers: 6, run: 5, glow: 0.3, cross: true });
+    if (flyers) flyer(L, tx + side * ((tw >> 1) + 4), wallTop + 30, tx + side * ((tw >> 1) + 34), base, t);
+  }
+}
+
+// ---- Aqueducts and arcades ----------------------------------------------------------------------
+
+// One arched bay: spandrel masonry over a pointed opening `aw` wide with its apex at row 0 of the
+// head, a 2 px voussoir ring (alternating tones at the near depth), a keystone and imposts.
+function archBay(L, ax, y0, aw, t, detail) {
+  const sp = pointed(aw), h = sp.length;
+  const open = (u, j) => u >= 0 && u < aw && (j >= h || (j >= 0 && sp[j] && u >= sp[j][0] && u < sp[j][1]));
+  const ringAt = (u, j) => {
+    for (let dj = -2; dj <= 2; dj++) for (let du = -2; du <= 2; du++) if (open(u + du, j + dj)) return true;
+    return false;
+  };
+  const first = sp.findIndex(s => s), cx = (aw - 1) / 2;
+  for (let j = 0; j < h; j++) {
+    row(L, ax, y0 + j, 0, aw, u => {
+      if (open(u, j)) return null;
+      if (!ringAt(u, j)) return t.body;
+      return Math.floor((Math.atan2(h - j, u - cx) + 0.12) / 0.26) % 2 ? t.light : t.rim;
+    }, t.m);
+  }
+  const kx = ax + Math.floor(cx) - 1, ky = y0 + first - 3;
+  L(kx, ky, aw % 2 ? 3 : 4, 3, t.rim, t.m);
+  const spring = sp.findIndex(s => s && s[0] === 0 && s[1] === aw);
+  const iy = y0 + (spring < 0 ? h : spring) - 1;
+  L(ax - 2, iy, 2, 2, t.rim, t.m);
+  L(ax + aw, iy, 2, 2, t.rim, t.m);
+  return h;
+}
+
+function pierShaft(L, x, top, w, bottom, t, detail, plinth) {
+  L(x, top, w, bottom - top, t.body, t.m);
+  L(x, top, 1, bottom - top, t.rim, t.m);
+  L(x + w - 1, top, 1, bottom - top, t.dark, t.m);
+  if (detail > 1) for (let y = top + 7; y < bottom - 2; y += 8) L(x + 1, y, w - 2, 1, t.seam, t.m);
+  if (plinth && bottom < 360) {
+    L(x - 1, bottom - 8, w + 2, 8, t.body, t.m);
+    L(x - 1, bottom - 8, w + 2, 1, t.rim, t.m);
+    L(x - 2, bottom - 4, w + 4, 4, t.body, t.m);
+    L(x - 2, bottom - 4, w + 4, 1, t.rim, t.m);
+  }
+}
+
+// An aqueduct (or arcade) from x0 to x1: a cornice and channel (or balustrade) on `deck`, an upper
+// tier of half-width arches over a string course, and a lower tier of tall piers down to `ground`.
+// A collapsed span (`gap`) breaks off in clean steps with a hanging half arch; the channel spills
+// at its ends. `spouts` adds outlets under the cornice that falls leave from. Where `ends` is set,
+// each end meets a tower that rises above the deck.
+function aqueduct(L, x0, x1, deck, ground, t, seed, { bay = 44, pier = 8, tiers = 2, gap = null, channel = true, rail = false, spouts = [], ends = [false, false], detail = 1 } = {}) {
+  const inGap = x => gap && x >= gap[0] && x < gap[1];
+  const segs = gap ? [[x0, gap[0]], [gap[1], x1]] : [[x0, x1]];
+  const upper = tiers === 2, ub = bay >> 1, up = Math.max(4, pier - 3);
+  const uh = upper ? pointed(ub - up).length + 6 : 0;
+  const mid = deck + 4 + uh, lowTop = upper ? mid + 3 : deck + 4;
+  // Lower tier.
+  for (let bx = x0; bx < x1; bx += bay) {
+    const pierOk = !inGap(bx) && !inGap(bx + pier - 1);
+    if (pierOk) pierShaft(L, bx, lowTop, pier, ground, t, detail, true);
+    const ax = bx + pier, aw = Math.min(bay - pier, x1 - ax);
+    if (aw < 7) continue;
+    if (inGap(ax) || inGap(ax + aw - 1)) {
+      // A half arch still hanging from the surviving pier, broken off in steps.
+      if (pierOk) {
+        const dir = inGap(ax) ? 1 : -1, px = dir > 0 ? ax : ax + aw;
+        for (let k = 0; k < 4; k++) L(dir > 0 ? px + k * 2 : px - (k + 1) * 2, lowTop, 2, 12 - k * 3, t.body, t.m);
+      }
+      continue;
+    }
+    archBay(L, ax, lowTop, aw, t, detail);
+  }
+  if (upper) {
+    for (let bx = x0; bx < x1; bx += ub) {
+      const px = bx + ((pier - up) >> 1);
+      if (!inGap(px) && !inGap(px + up - 1)) pierShaft(L, px, deck + 4, up, mid, t, detail, false);
+      const ax = px + up, aw = Math.min(ub - up, x1 - ax);
+      if (aw >= 5 && !inGap(ax) && !inGap(ax + aw - 1)) archBay(L, ax, deck + 4, aw, t, detail);
+    }
+    for (const [a, b] of segs) {
+      if (b - a < 2) continue;
+      L(a, mid, b - a, 2, t.body, t.m);
+      L(a, mid, b - a, 1, t.rim, t.m);
+      L(a, mid + 2, b - a, 1, t.dark, t.m);
+    }
+  }
+  for (const [a, b] of segs) {
+    if (b - a < 2) continue;
+    L(a, deck, b - a, 4, t.body, t.m);
+    L(a, deck, b - a, 1, t.rim, t.m);
+    L(a, deck + 3, b - a, 1, t.dark, t.m);
+    if (detail > 1) for (let x = a + 2; x < b - 2; x += 6) L(x, deck + 4, 2, 2, t.body, t.m);
+    if (channel) {
+      L(a, deck - 5, b - a, 5, t.body, t.m);
+      L(a, deck - 5, b - a, 1, t.rim, t.m);
+      L(a + 1, deck - 3, b - a - 2, 1, t.water, { z: t.z, e: 0.16 });
+    } else if (rail) {
+      L(a, deck - 7, b - a, 2, t.body, t.m);
+      L(a, deck - 7, b - a, 1, t.rim, t.m);
+      for (let x = a + 1; x < b - 1; x += 3) L(x, deck - 5, 1, 5, t.body, t.m);
+    }
+  }
+  if (gap) {
+    // Clean stepped breaks at both ends of the collapse, the cornice and channel overhanging.
+    for (const [ex, dir] of [[gap[0], 1], [gap[1], -1]]) {
+      for (let k = 0; k < 3; k++) {
+        const x = dir > 0 ? ex + k * 2 : ex - (k + 1) * 2;
+        L(x, deck - (channel ? 5 : 0) + k * 3, 2, 8 - k * 2, t.body, t.m);
+        L(x, deck - (channel ? 5 : 0) + k * 3, 2, 1, t.rim, t.m);
+      }
+    }
+  }
+  for (const sx of spouts) {
+    // A spout under the cornice: a projecting block with a dark mouth the fall leaves from.
+    L(sx - 5, deck + 4, 11, 4, t.body, t.m);
+    L(sx - 5, deck + 4, 11, 1, t.rim, t.m);
+    L(sx - 4, deck + 7, 9, 1, t.deep, t.m);
+  }
+  ends.forEach((on, k) => {
+    if (!on) return;
+    const ex = k ? x1 + 9 : x0 - 9;
+    tower(L, ex, ground, 21, ground - deck + 40, t, seed + k * 13, { tiers: 4, run: 4, glow: 0.2, lit: 0.3 });
+  });
+}
+
+// ---- Cliffs, chapels, niches and growth ---------------------------------------------------------
+
+// Frosted lilac moss on a ledge top at y from x0 to x1: low lumps, a paler crown, white crystal
+// sprigs standing on the lumps, and short drips under the edge.
+function frostMoss(L, x0, x1, y, t, seed, drips = true) {
+  for (let x = x0; x < x1;) {
+    const w = Math.min(x1 - x, 3 + Math.floor(hash(seed, x, 1) * 9));
+    if (hash(seed, x, 2) > 0.25) {
+      L(x, y - 1, w, 1, t.moss, t.m);
+      if (w > 4) L(x + 1, y - 2, w - 2, 1, mix(t.moss, t.frost, 0.4), t.m);
+      if (hash(seed, x, 3) > 0.62 && w > 3) {
+        const cx = x + 1 + Math.floor(hash(seed, x, 4) * (w - 2)), top = y - (w > 4 ? 2 : 1);
+        L(cx, top - 3, 1, 3, t.frost, { z: t.z, e: 0.22 });
+        L(cx - 1, top - 2, 1, 1, t.frost, { z: t.z, e: 0.18 });
+        L(cx + 1, top - 1, 1, 1, t.frost, { z: t.z, e: 0.18 });
+      }
+      if (drips) for (let i = 0; i < w; i += 2) {
+        const v = hash(seed, x + i, 5);
+        if (v > 0.6) L(x + i, y + 1, 1, 1 + Math.floor((v - 0.6) * 10), t.moss, t.m);
+      }
+    }
+    x += w + 1 + Math.floor(hash(seed, x, 6) * 6);
+  }
+}
+
+// A root hanging from (x, y): 2 px thick for its upper part, stepping sideways 1 px at a time,
+// with a short side root.
+function root(L, x, y, len, t, seed) {
+  let cx = x, j = 0;
+  while (j < len) {
+    const seg = Math.min(len - j, 5 + Math.floor(hash(seed, j, 1) * 7));
+    L(cx, y + j, j < len * 0.45 ? 2 : 1, seg, t.root, t.m);
+    j += seg;
+    cx += hash(seed, j, 2) > 0.5 ? 1 : -1;
+    if (hash(seed, j, 3) > 0.8 && j < len - 6) L(cx + 2, y + j, 1, 3 + Math.floor(hash(seed, j, 4) * 5), t.root, t.m);
+  }
+}
+
+function roots(L, x0, x1, y, maxLen, t, seed) {
+  for (let x = x0; x < x1; x += 3 + Math.floor(hash(seed, x, 7) * 6)) {
+    const v = hash(seed, x, 8);
+    if (v > 0.35) root(L, x, y, Math.round(maxLen * (0.3 + 0.7 * v * v)), t, seed + x);
+  }
+}
+
+// Fallen blocks at a wall foot: stacked rectangles with lit tops.
+function rubble(L, x0, x1, base, t, seed) {
+  for (let x = x0; x < x1;) {
+    const w = 3 + Math.floor(hash(seed, x, 1) * 6), h = 2 + Math.floor(hash(seed, x, 2) * 4);
+    L(x, base - h, w, h, t.body, t.m);
+    L(x, base - h, w, 1, t.rim, t.m);
+    if (w > 4 && hash(seed, x, 3) > 0.5) { L(x + 1, base - h - 2, w - 3, 2, t.body, t.m); L(x + 1, base - h - 2, w - 3, 1, t.rim, t.m); }
+    x += w + Math.floor(hash(seed, x, 4) * 4);
+  }
+}
+
+// A drain or culvert mouth on a wall face where a fall leaves the masonry: a hooded opening with a
+// keystone, a dark throat and a sill the water spills over.
+function drain(L, cx, y, w, t) {
+  const ow = (w + 4) | 1, x = Math.round(cx - ow / 2), h = Math.max(7, Math.round(ow * 0.9));
+  archSpans(ow + 4, h + 3).forEach((s, j) => { if (s) L(x - 2 + s[0], y - h - 3 + j, s[1] - s[0], 1, t.rim, t.m); });
+  archSpans(ow, h).forEach((s, j) => { if (s) L(x + s[0], y - h + j, s[1] - s[0], 1, mul(t.deep, 0.6), t.m); });
+  L(x + (ow >> 1) - 1, y - h - 4, 3, 3, t.rim, t.m);
+  // A thin sill no wider than the hood, so the outlet never reads as a column capital.
+  L(x - 1, y, ow + 2, 1, t.rim, t.m);
+  L(x - 1, y + 1, ow + 2, 1, t.dark, t.m);
+}
+
+// A rock wall of the chasm. `edge` lists [y, x] steps: from each y down to the next, the face stands
+// at x. side -1 puts the rock on the left (face toward +x, in shadow); side 1 on the right (face
+// lit). Ledges that step out get a lit top and frosted moss; overhangs get roots underneath.
+function cliff(L, side, edge, t, seed, { moss = true, rootLen = 30 } = {}) {
+  const far = side < 0 ? -40 : 820;
+  for (let k = 0; k < edge.length; k++) {
+    const [ya, ex] = edge[k], yb = edge[k + 1]?.[0] ?? 360;
+    const a = side < 0 ? far : ex, w = side < 0 ? ex - far : far - ex;
+    L(a, ya, w, yb - ya, t.body, t.m);
+    if (side < 0) L(ex - 2, ya, 2, yb - ya, t.dark, t.m);
+    else L(ex, ya, 1, yb - ya, t.rim, t.m);
+    for (let y = ya + 9; y < yb - 3; y += 11 + Math.floor(hash(seed, y, 1) * 9)) {
+      const len = 8 + Math.floor(hash(seed, y, 2) * 22), from = side < 0 ? ex - 4 - len : ex + 3;
+      L(from, y, len, 1, t.seam, t.m);
+    }
+    const next = edge[k + 1];
+    if (!next) continue;
+    const out = side < 0 ? next[1] > ex : next[1] < ex;
+    const lo = Math.min(ex, next[1]), hi = Math.max(ex, next[1]);
+    if (out) {
+      L(lo, yb, hi - lo, 1, t.rim, t.m);
+      if (moss) frostMoss(L, lo, hi, yb, t, seed + yb);
+    } else if (rootLen) roots(L, lo + 1, hi - 1, yb, rootLen, t, seed + yb);
+  }
+}
+
+// A carved niche in a wall or cliff face: a recess with a moulded surround and sill, empty, with a
+// lantern hanging inside at the near depth.
+function niche(L, cx, base, w, h, t, lantern = false) {
+  w |= 1;
+  const x = cx - (w >> 1);
+  lancet(L, x - 2, base - h - 2, w + 4, h + 2, t.rim, t.m);
+  lancet(L, x, base - h, w, h, t.deep, t.m);
+  L(x - 3, base, w + 6, 2, t.rim, t.m);
+  L(x - 3, base + 2, w + 6, 1, t.dark, t.m);
+  if (lantern) {
+    const top = base - h + Math.round(w * 0.7);
+    L(cx, top, 1, 6, t.dark, t.m);
+    L(cx - 1, top + 6, 3, 1, t.dark, t.m);
+    L(cx - 1, top + 7, 3, 3, t.lit, { z: t.z, e: 0.6 });
+    L(cx - 1, top + 10, 3, 1, t.dark, t.m);
+  }
+}
+
+// A ruined chapel on y = base: a wall with buttressed ends, a gable (whole, or broken in steps),
+// lancets (lit amber only at the near depth), a string course, moss on the ledges and a door.
+function chapel(L, x0, w, base, h, t, seed, { broken = false, windows = 2, lit = 0.4, door = true } = {}) {
+  w |= 1;
+  const cx = x0 + (w >> 1), top = base - h;
+  L(x0, top, w, h, t.body, t.m);
+  L(x0, top, 1, h, t.rim, t.m);
+  L(x0 + w - 1, top, 1, h, t.dark, t.m);
+  if (broken) {
+    for (let s = 0, sx = x0; sx < x0 + (w >> 1); s++, sx += 3) {
+      const sh = 4 + s * 3;
+      L(sx, top - sh, 3, sh, t.body, t.m);
+      L(sx, top - sh, 3, 1, t.rim, t.m);
+    }
+  } else {
+    const apex = taper(L, cx, top, w >> 1, 1, t.body, t.m, t.rim);
+    spire(L, cx, apex + 1, 1, 3, t, true);
+  }
+  L(x0 - 1, top, w + 2, 1, t.rim, t.m);
+  frostMoss(L, x0, x0 + w, top, t, seed + 1);
+  const ww = Math.max(5, Math.round(w / (windows * 2 + 1)) | 1), wh = Math.round(h * 0.42);
+  for (let q = 0; q < windows; q++) {
+    const wx = Math.round(x0 + (w * (q + 1)) / (windows + 1) - ww / 2);
+    windowFill(L, wx, top + 8, ww, wh, t, t.near && hash(seed, q, 2) < lit ? "lit" : hash(seed, q, 3) < 0.3 ? "glow" : "deep");
+  }
+  const sc = top + 8 + wh + 4;
+  L(x0 - 1, sc, w + 2, 1, t.rim, t.m);
+  L(x0, sc + 1, w, 1, t.dark, t.m);
+  if (door) lancet(L, cx - 4, base - 18, 9, 18, t.deep, t.m);
+  for (const bx of [x0 - 4, x0 + w]) {
+    L(bx, top + 6, 4, h - 6, t.body, t.m);
+    L(bx, top + 6, 4, 1, t.rim, t.m);
+    L(bx, top + 7, 1, h - 7, bx < x0 ? t.rim : t.body, t.m);
+  }
+}
+
+// A tree grown in from the ruins: a visible trunk stepping 1 px at a time, flared roots and two
+// forks, under a canopy of five overlapping stepped lumps (back ones first). Each lump has a shaded
+// underside, a frosted crown that follows its outline, a lit band on the upper left and a crystal
+// speck or two; strands of 6-14 px hang from the lowest lumps. No green: dark lilac-grey.
+function tree(L, x, base, h, t, seed) {
+  const leaf = mix(t.dark, [0.34, 0.32, 0.46], 0.3), shade = mix(leaf, t.deep, 0.45);
+  const mid = mix(leaf, t.frost, 0.42), crown = mix(t.frost, [1, 1, 1], 0.2), fm = { z: t.z, e: 0.3 }, litLeaf = mix(leaf, t.frost, 0.24);
+  const th = Math.round(h * 0.6), top = base - th;
+  let tx = x;
+  for (let j = 0; j < th; j += 3) {
+    if (j && hash(seed, j, 1) > 0.65) tx += hash(seed, j, 2) > 0.5 ? 1 : -1;
+    L(tx - 1, base - j - 3, j < th * 0.5 ? 3 : 2, 3, t.root, t.m);
+  }
+  L(x - 4, base - 1, 9, 1, t.root, t.m);
+  L(x - 3, base - 2, 2, 1, t.root, t.m);
+  L(x + 2, base - 2, 2, 1, t.root, t.m);
+  for (const s of [-1, 1]) for (let k = 0; k < 8; k++) L(tx + s * (1 + k), top + 8 - (k >> 1), 1, 2, t.root, t.m);
+  const R = Math.max(7, Math.round(h * 0.17));
+  const lumps = [[-1.15, 0.35, 0.7], [1.1, 0.3, 0.72], [-0.55, -0.45, 0.8], [0.6, -0.4, 0.78], [0, 0.05, 1]];
+  for (const [i, [ux, uy, us]] of lumps.entries()) {
+    const r = Math.round(R * us * (0.9 + 0.2 * hash(seed, i, 3))), ry = Math.max(4, Math.round(r * 1.05));
+    const bx = tx + Math.round(ux * R), by = top + Math.round(uy * R);
+    const halves = [];
+    for (let j = -ry; j <= ry; j++) halves.push(2 * Math.round(Math.sqrt(Math.max(0, 1 - (j / (ry + 0.5)) ** 2)) * r / 2));
+    halves.forEach((half, k) => {
+      if (half <= 0) return;
+      const j = k - ry;
+      L(bx - half, by + j, half * 2 + 1, 1, j > ry * 0.35 ? shade : leaf, t.m);
+      if (j < 0) L(bx - half, by + j, Math.max(1, Math.round(half * 0.9)), 1, litLeaf, t.m);
+    });
+    for (let u = -r; u <= r; u++) {
+      const k = halves.findIndex(hh => hh >= Math.abs(u));
+      if (k < 0) continue;
+      const yy = by - ry + k;
+      // A 2 px frost crown along the top edge only (not down the sides), a lit band under it.
+      const edge = Math.abs(u) < r * 0.7;
+      L(bx + u, yy, 1, edge ? 2 : 1, edge ? crown : mid, edge ? fm : t.m);
+      if (edge && u < r * 0.3) L(bx + u, yy + 2, 1, 1, mid, t.m);
+      if (edge && i >= 2 && hash(seed, i, u + 60) > 0.9) L(bx + u, yy - 1, 1, 1, FOAM, { z: t.z, e: 0.5 });
+    }
+    if (uy > 0.2) {
+      for (let s = 0; s < 2; s++) {
+        const sx = bx + Math.round((hash(seed, i, s + 80) - 0.5) * r * 1.2), len = 6 + Math.floor(hash(seed, i, s + 90) * 9);
+        L(sx, by + ry, 1, len, leaf, t.m);
+        L(sx, by + ry + len, 1, 1, crown, fm);
+      }
+    }
+  }
+}
+
+// A depth's mist line: where its feet dissolve into fog. The fog itself is the lighting pass's
+// band for the depth (backdropBands), so this only records the line while the depth is built.
+let mistSink = null;
+function mist(L, x0, x1, y) { mistSink?.push(y); }
+
+// The farthest depth: colossal tower slabs whose spires run off the top, flat and nearly the fog's
+// colour, with lower flanking spires.
+function ghostSpires(L, t, list) {
+  for (const [cx, w, top] of list) {
+    const hw = w >> 1, sh = Math.max(2, hw - 1), slab = top + (sh + 1) * 6;
+    L(cx - hw, slab, hw * 2 + 1, 360 - slab, t.body, t.m);
+    L(cx - hw, slab, 1, 360 - slab, t.rim, t.m);
+    taper(L, cx, slab, sh, 6, t.body, t.m, t.rim);
+    for (const side of [-1, 1]) {
+      const fx = cx + side * (hw + 5), fy = slab + 40 + ((cx * 7) % 30);
+      L(fx - 3, fy, 7, 360 - fy, t.body, t.m);
+      if (side < 0) L(fx - 3, fy, 1, 360 - fy, t.rim, t.m);
+      taper(L, fx, fy, 3, 5, t.body, t.m, side < 0 ? t.rim : null);
+    }
+  }
+}
+
+// The tower city rising out of the mist below: towers and broken towers with their tops at `top`.
+function towerCity(L, t, seed, list, base = 300) {
+  for (const [i, [x, w, top, broken]] of list.entries()) tower(L, x, base, w, base - top, t, seed + i * 7, { broken: !!broken, tiers: 4, glow: 0.25, run: 3 });
+}
+
+// Long chains from the vault at the aqueduct depth, each ending in a cage or a censer.
+function hangings(L, t, list) {
+  for (const [x, len, kind] of list) {
+    L(x, 0, 1, len, t.dark, t.m);
+    for (let y = 3; y < len; y += 6) L(x - 1, y, 3, 1, t.dark, t.m);
+    if (kind === "cage") {
+      const y = len;
+      L(x - 5, y, 11, 2, t.dark, t.m);
+      archSpans(11, 8).forEach((sp, j) => { if (sp) { L(x - 5 + sp[0], y - 8 + j, 1, 1, t.dark, t.m); L(x - 5 + sp[1] - 1, y - 8 + j, 1, 1, t.dark, t.m); } });
+      for (const bx of [-5, -2, 1, 4]) L(x + bx, y + 2, 1, 16, t.dark, t.m);
+      L(x - 5, y + 18, 11, 2, t.dark, t.m);
+      L(x - 1, y + 20, 3, 3, t.dark, t.m);
+    } else {
+      L(x - 3, len, 1, 4, t.dark, t.m); L(x + 3, len, 1, 4, t.dark, t.m);
+      L(x - 4, len + 4, 9, 2, t.dark, t.m);
+      L(x - 3, len + 6, 7, 1, t.dark, t.m);
+      L(x - 1, len + 7, 3, 1, t.dark, t.m);
+    }
+  }
+}
+
+// ---- Water (animated) -------------------------------------------------------------------------
+
+const FALL = [0.68, 0.70, 0.90], FOAM = [0.92, 0.92, 1.0];
+
+// A waterfall from (x, top) to (x, bottom), in three straight tones: dark edge columns, the body,
+// and one highlight column a third of the way in. Only the streaks move, and only vertically, in
+// fixed columns, so the edges never jog. A foam lip at the spout, a rounded mist puff at the foot,
+// a foam band and spreading ripples.
+function waterfall(L, x, top, bottom, w, tick, z, seed, e = 0.3) {
+  const foam = mix(FALL, FOAM, 0.7), cx = Math.round(x + w / 2), span = bottom - top;
+  L(x, top, w, span, mul(FALL, 0.62), { z, e: e * 0.35 });
+  L(x + 1, top, w - 2, span, mul(FALL, 0.88), { z, e: e * 0.75 });
+  const hx = x + Math.max(1, Math.round(w * 0.33)), hw = w >= 10 ? 2 : 1;
+  L(hx, top, hw, span, mix(FALL, FOAM, 0.12), { z, e: e * 0.9 });
+  // Streaks: fixed columns, each dash its own length, start and speed, so they never line up
+  // like a painted road line. Only their vertical offset moves.
+  const cols = [...new Set([hx, x + w - 3])].filter(c => c > x && c < x + w - 1);
+  cols.forEach((c, i) => {
+    const n = Math.ceil(span / 14);
+    for (let k = 0; k < n; k++) {
+      const len = 3 + Math.floor(hash(seed, i, k) ** 2 * 16), speed = 1.6 + hash(seed, i, k + 30) * 1.2;
+      const y = Math.round((hash(seed, i, k + 9) * span + tick * speed) % span);
+      if (hash(seed, i, k + 50) < 0.3) continue;
+      L(c, top + y, 1, Math.min(len, span - y), FOAM, { z, e: e * 1.3 });
+    }
+  });
+  // White water at the spout: no wider than the fall, in the brightest tone.
+  L(x, top - 2, w, 2, FOAM, { z, e: e * 1.3 });
+  L(x + 1, top, w - 2, 1, foam, { z, e });
+  // The mist cloud at the foot: low, wide (three to four times the fall) and off-centre, built from
+  // 2 px columns whose tops wave, fainter toward the top so it has no hard outline.
+  const W = Math.round(w * 1.8 + 6), shift = Math.round((hash(seed, 7) - 0.5) * w * 1.4);
+  for (let px = -W; px < W; px += 2) {
+    const u = (px - shift) / W;
+    if (Math.abs(u) >= 1) continue;
+    const hgt = Math.round(7 * (1 - Math.abs(u)) ** 0.7 + Math.sin(px * 0.45 + tick * 0.04 + seed) * 1.4);
+    if (hgt < 2) continue;
+    const low = Math.ceil(hgt / 2);
+    L(cx + px, bottom - hgt, 2, hgt - low, mul(FALL, 0.82), { z, e: e * 0.3 });
+    L(cx + px, bottom - low, 2, low, mul(FALL, 0.9), { z, e: e * 0.5 });
+  }
+  // Foam where it lands, and one splash ring spreading on the surface.
+  L(x, bottom - 1, w, 1, FOAM, { z, e });
+  const p = (tick * 0.15) % 21, rr = Math.round(w / 2 + 5 + p), fade = { z, e: e * 0.6 * (1 - p / 21) };
+  L(cx - rr, bottom + 2, 4, 1, foam, fade);
+  L(cx + rr - 4, bottom + 2, 4, 1, foam, fade);
+}
+
+// A still pool or river band with glints drifting along it.
+function riverBed(L, x0, x1, y, t) {
+  L(x0, y, x1 - x0, 360 - y, mul(t.water, 0.55), t.m);
+  L(x0, y, x1 - x0, 1, t.water, { z: t.z, e: 0.1 });
+}
+function river(L, x0, x1, y, tick, t, seed, dir = 1) {
+  const n = Math.ceil((x1 - x0) / 14);
+  for (let k = 0; k < n; k++) {
+    const r = y + 2 + Math.floor(hash(seed, k, 1) * (356 - y));
+    const speed = (0.25 + hash(seed, k, 2) * 0.35) * (1 + (r - y) / 60);
+    const x = x0 + ((hash(seed, k, 3) * (x1 - x0) + dir * tick * speed) % (x1 - x0) + (x1 - x0)) % (x1 - x0);
+    L(Math.round(x), r, 2 + Math.floor(hash(seed, k, 4) * 7), 1, mul(t.water, 1.25), { z: t.z, e: 0.12 });
+  }
+}
+
+// ---- Room compositions ------------------------------------------------------------------------
+
+// Depth palettes and parallax, far to near. Hub rooms scroll 320 px, so a depth at f is drawn over
+// 640 + 320 × f px of layer space. Window rects are layer coordinates on the massif depth.
+// The values step evenly from the pale far spires to the near ruins, as in the owner's layer
+// references (refs/owner-concepts/layers-strips-*.webp): each nearer skyline darker, standing
+// against the fog band at the foot of the one behind it.
+const DEPTH = [
+  { f: 0.05, z: 0.93, k: 0.95 },
+  { f: 0.1, z: 0.82, k: 0.72 },
+  { f: 0.22, z: 0.68, k: 0.48 },
+  { f: 0.38, z: 0.55, k: 0.3 },
+];
+// Each depth's fog band: billow height, opacity, colour scale, billow width scale, graded depth.
+const BAND = [[16, 0.85, 1.0, 1.0, 26], [18, 0.88, 0.88, 0.9, 30], [20, 0.85, 0.76, 0.8, 30], [14, 0.7, 0.64, 0.7, 24]];
+const FEET = new Map();
+// Every rect of depth i carries occluder (i + 1) × 0.08, below the occluder threshold, so the
+// lighting pass knows which band it belongs to.
+const TAGS = [0, 1, 2, 3].map(() => new WeakMap());
+function tagged(L, i) {
+  const o = (i + 1) * 0.08, memo = TAGS[i];
+  return (x, y, w, h, c, m) => {
+    let tm = m && memo.get(m);
+    if (m && !tm) memo.set(m, tm = { ...m, o });
+    L(x, y, w, h, c, tm ?? { z: DEPTH[i].z, o });
+  };
+}
+const BODY = [0.44, 0.43, 0.64];
+
+const RECIPES = {
+  // The Reliquary Ring: one fixed screen; the near walls leave x 160-470 open. The great window
+  // stands high over the Ring between the chains; spouted towers pour falls on both sides of it, and
+  // an arcade crosses under the facade, seen through the Ring.
+  ring: {
+    window: { x: 286, y: 54, w: 69, h: 98 },
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[180, 30, -40], [236, 38, -90], [404, 40, -80], [458, 30, -30], [300, 24, 30], [352, 22, 10]]),
+      L => {
+        facade(L.L, { cx: 320, w: 121, wallTop: 74, base: 300, win: RECIPES.ring.window, towerTop: -80 }, L.t, 201);
+        mist(L.L, 0, 640, 262, mul(L.t.body, 1.05), L.t.z, 23);
+      },
+      L => {
+        const { t } = L;
+        cliff(L.L, -1, [[0, 196], [118, 206], [176, 214], [240, 222]], t, 2101, { rootLen: 24 });
+        cliff(L.L, 1, [[0, 436], [110, 428], [168, 420], [232, 412]], t, 2102, { rootLen: 24 });
+        tower(L.L, 238, 300, 21, 340, t, 2106, { tiers: 7, run: 4, glow: 0.3 });
+        tower(L.L, 402, 300, 21, 340, t, 2107, { tiers: 7, run: 4, glow: 0.3 });
+        drain(L.L, 238, 62, 7, t);
+        drain(L.L, 402, 70, 7, t);
+        aqueduct(L.L, 222, 412, 196, 360, t, 2105, { bay: 38, tiers: 1, channel: false, rail: true });
+        mist(L.L, 0, 640, 292, mul(t.body, 1.15), t.z, 25);
+      },
+    ],
+    hang: [[232, 30, "cage"], [404, 26, "lamp"]],
+    water: [{ depth: 2, falls: [[234, 63, 300, 9], [398, 71, 300, 9]] }],
+  },
+  // West Walk: a two-tier aqueduct high over the walk between towers that rise out of frame, its
+  // middle span collapsed, the channel pouring through the break; the cathedral's lit spire stands
+  // in the gap. Near ruins with a grown-in tree fill the opening left of the forge.
+  "west-walk": {
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[40, 34, -30], [130, 44, -70], [220, 30, 0], [318, 48, -90], [420, 34, -20], [500, 46, -60], [590, 32, -10], [660, 40, -50]]),
+      L => {
+        const { t } = L;
+        facade(L.L, { cx: 480, w: 81, wallTop: 120, base: 300, towerTop: -70 }, t, 31);
+        towerCity(L.L, t, 300, [[70, 23, 120], [140, 19, 160, 1], [220, 25, 104], [290, 19, 150], [600, 23, 116], [660, 19, 150, 1]]);
+        tower(L.L, 372, 300, 27, 330, t, 309, { tiers: 7, run: 6, glow: 0.55, cross: true });
+        mist(L.L, 0, 700, 236, mul(t.body, 1.05), t.z, 3);
+      },
+      L => {
+        const { t } = L;
+        tower(L.L, 250, 360, 27, 420, t, 52, { tiers: 8, run: 5, glow: 0.2 });
+        tower(L.L, 520, 360, 27, 420, t, 53, { tiers: 8, run: 5, glow: 0.2 });
+        aqueduct(L.L, 0, 740, 76, 360, t, 51, { bay: 48, pier: 9, gap: [346, 398], detail: 1 });
+        mist(L.L, 0, 740, 262, mul(t.body, 1.12), t.z, 5);
+      },
+      L => {
+        const { t } = L;
+        chapel(L.L, 168, 61, 300, 118, t, 62, { windows: 2, lit: 0.5 });
+        tree(L.L, 264, 300, 110, t, 66);
+        rubble(L.L, 150, 300, 300, t, 64);
+        roots(L.L, 420, 470, 0, 70, t, 63);
+        cliff(L.L, 1, [[0, 700], [86, 692], [140, 682], [200, 674], [260, 666]], t, 65, { rootLen: 30 });
+        niche(L.L, 722, 180, 13, 30, t, true);
+        mist(L.L, 0, 780, 300, mul(t.body, 1.25), t.z, 7);
+      },
+    ],
+    hang: [[80, 40, "cage"], [600, 34, "lamp"]],
+    water: [{ depth: 2, falls: [[346, 73, 262, 12]] }],
+  },
+  // East Walk: a tall aqueduct on the right with falls from three parapet spouts, a smaller far
+  // aqueduct on the left for recession, the cathedral front with a whole rose window high in the
+  // open sky, and its towers climbing out of frame. Asymmetric: a cliff with an empty lantern niche
+  // on the left of the opening, a broken lower arcade tier and a grown-in tree on the right.
+  "east-walk": {
+    window: { x: 248, y: 74, w: 37, h: 60 },
+    key: 60,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[60, 40, -60], [150, 30, -20], [340, 44, -90], [420, 32, -30], [540, 48, -70], [640, 34, -40]]),
+      L => {
+        const { t } = L;
+        facade(L.L, { cx: 266, w: 63, wallTop: 82, base: 300, win: RECIPES["east-walk"].window, towerTop: -90 }, t, 71);
+        towerCity(L.L, t, 700, [[40, 21, 130], [110, 17, 170, 1], [390, 23, 120], [460, 19, 160, 1], [560, 25, 110], [640, 19, 150]]);
+        aqueduct(L.L, 0, 190, 186, 360, t, 72, { bay: 30, pier: 6, tiers: 1, ends: [false, true] });
+        mist(L.L, 0, 700, 232, mul(t.body, 1.05), t.z, 9);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 380, 760, 92, 360, t, 81, { bay: 46, pier: 9, spouts: [407, 499, 591], ends: [true, false] });
+        mist(L.L, 0, 760, 270, mul(t.body, 1.12), t.z, 11);
+      },
+      L => {
+        const { t } = L;
+        cliff(L.L, -1, [[0, 172], [64, 180], [118, 190], [180, 196], [240, 204]], t, 91, { rootLen: 34 });
+        niche(L.L, 150, 168, 15, 34, t, true);
+        drain(L.L, 186, 236, 6, t);
+        tree(L.L, 238, 302, 104, t, 96);
+        chapel(L.L, 520, 51, 300, 110, t, 92, { broken: true, windows: 2, lit: 0.5 });
+        aqueduct(L.L, 600, 800, 206, 360, t, 93, { bay: 40, pier: 8, tiers: 1, channel: false, rail: true, gap: [680, 730], detail: 2 });
+        frostMoss(L.L, 600, 680, 199, t, 94);
+        frostMoss(L.L, 730, 800, 199, t, 95);
+        riverBed(L.L, 0, 800, 304, t);
+        mist(L.L, 0, 800, 336, mul(t.body, 1.3), t.z, 13);
+      },
+    ],
+    hang: [[200, 44, "lamp"], [330, 56, "cage"]],
+    water: [
+      { depth: 2, falls: [[403, 100, 270, 9], [495, 100, 270, 9], [587, 100, 270, 9]] },
+      { depth: 3, falls: [[183, 237, 304, 7]], river: [0, 800, 304, 1] },
+    ],
+  },
+  // Choir Gallery: the drowned cathedral front, its great window whole above the bridge; arcaded
+  // galleries on the cliffs to either side, each ending in a spouted tower; broken flying-buttress
+  // spans and pier stubs lying in the water at the near depth, one stub grown over by a tree.
+  "choir-gallery": {
+    window: { x: 233, y: 35, w: 55, h: 70 },
+    key: 120,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[40, 40, -70], [130, 30, -20], [470, 44, -90], [560, 32, -40], [660, 46, -60]]),
+      L => {
+        const { t } = L;
+        facade(L.L, { cx: 260, w: 101, wallTop: 52, base: 300, win: RECIPES["choir-gallery"].window, towerTop: -90 }, t, 111);
+        towerCity(L.L, t, 1100, [[60, 21, 140], [130, 17, 176, 1], [500, 23, 130], [580, 19, 170, 1], [660, 23, 120]]);
+        mist(L.L, 0, 720, 244, mul(t.body, 1.05), t.z, 15);
+      },
+      L => {
+        const { t } = L;
+        cliff(L.L, -1, [[0, 54], [130, 62], [200, 70]], t, 121, { rootLen: 26 });
+        aqueduct(L.L, 60, 214, 140, 300, t, 122, { bay: 36, pier: 7, tiers: 1, channel: false, rail: true, ends: [false, true] });
+        cliff(L.L, 1, [[0, 690], [150, 682], [214, 674]], t, 123, { rootLen: 26 });
+        aqueduct(L.L, 456, 680, 168, 300, t, 124, { bay: 36, pier: 7, tiers: 1, channel: false, rail: true, ends: [true, false] });
+        drain(L.L, 223, 150, 7, t);
+        drain(L.L, 447, 166, 7, t);
+        mist(L.L, 0, 760, 278, mul(t.body, 1.12), t.z, 17);
+      },
+      L => {
+        const { t } = L;
+        // Broken flying-buttress spans fallen into the water: each leans from the water up onto a
+        // pier stub, rising 1 px every 2 px, with its arched underside and frosted top.
+        for (const [x, w, dir, s] of [[110, 70, 1, 1], [540, 76, -1, 2], [330, 90, 1, 3]]) {
+          for (let i = 0; i < w; i++) {
+            const u = i / w, yy = 300 - ((dir > 0 ? i : w - i) >> (s === 3 ? 3 : 1));
+            const th = Math.min(300 - yy, 4 + Math.round(6 * (1 - Math.sin(Math.PI * u)) ** 2));
+            L.L(x + i, yy, 1, Math.max(1, th), t.body, t.m);
+            L.L(x + i, yy, 1, 1, t.rim, t.m);
+            if (i % 9 === 4) L.L(x + i, yy + 1, 1, Math.max(1, th - 2), t.seam, t.m);
+            if (hash(130 + s, i, 1) > 0.45) L.L(x + i, yy - 1, 1, 1, t.moss, t.m);
+          }
+        }
+        for (const [x, top, s] of [[176, 262, 1], [250, 270, 2], [420, 272, 3], [534, 260, 4], [700, 256, 5]]) {
+          pierShaft(L.L, x, top, 9, 300, t, 2, false);
+          for (let k = 0; k < 3; k++) L.L(x + k * 3, top - (k === 1 ? 3 : k === 2 ? 1 : 0), 3, 3, t.body, t.m);
+          L.L(x, top - 3, 9, 1, t.rim, t.m);
+          frostMoss(L.L, x, x + 9, top - 3, t, 140 + s, false);
+        }
+        tree(L.L, 704, 253, 90, t, 145);
+        roots(L.L, 300, 420, 0, 60, t, 146);
+        riverBed(L.L, 0, 780, 300, t);
+        mist(L.L, 0, 780, 330, mul(t.body, 1.28), t.z, 19);
+      },
+    ],
+    hang: [[120, 50, "cage"], [600, 40, "lamp"]],
+    water: [{ depth: 2, falls: [[220, 151, 278, 8], [444, 167, 278, 8]] }],
+  },
+  // Undercroft: a rift in the crypt rock opening on the far spires above; crypt fronts carved into
+  // the rift walls, one spilling a fall from under its balcony; a hanging cage; near crypt walls
+  // with long root curtains and frosted ledges; a pale fall from a chapel drain into the teal pool.
+  undercroft: {
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[160, 30, 10], [212, 40, -30], [262, 30, 20], [312, 36, -10], [362, 28, 30]]),
+      L => {
+        const { t } = L;
+        for (const [x, w, top, s] of [[184, 19, 80, 1], [236, 25, 56, 2], [290, 21, 76, 3], [338, 17, 100, 4]]) tower(L.L, x, 260, w, 260 - top, t, 1600 + s, { tiers: 4, run: 4, glow: 0.4 });
+        mist(L.L, 0, 700, 222, mul(t.body, 1.1), t.z, 21);
+      },
+      L => {
+        const { t } = L;
+        cliff(L.L, -1, [[0, 150], [70, 160], [128, 156], [180, 168], [232, 176]], t, 141, { rootLen: 40 });
+        cliff(L.L, 1, [[0, 352], [60, 344], [116, 354], [176, 342], [236, 334]], t, 142, { rootLen: 40 });
+        // Crypt fronts carved into the rift walls: arcaded balconies with a dark doorway.
+        for (const [x, y, n, s] of [[40, 128, 3, 1], [420, 116, 4, 2], [560, 176, 3, 3]]) {
+          L.L(x - 4, y, n * 22 + 6, 4, t.body, t.m);
+          L.L(x - 4, y, n * 22 + 6, 1, t.rim, t.m);
+          for (let k = 0; k < n; k++) {
+            pierShaft(L.L, x + k * 22, y + 4, 5, y + 44, t, 1, false);
+            lancet(L.L, x + k * 22 + 5, y + 6, 17, 38, k === 1 ? t.glow : t.deep, k === 1 ? { z: t.z, e: 0.1 } : t.m);
+          }
+          pierShaft(L.L, x + n * 22, y + 4, 5, y + 44, t, 1, false);
+          L.L(x - 4, y + 44, n * 22 + 14, 3, t.body, t.m);
+          L.L(x - 4, y + 44, n * 22 + 14, 1, t.rim, t.m);
+          frostMoss(L.L, x - 4, x + n * 22 + 10, y + 44, t, 150 + s);
+        }
+        L.L(462, 163, 11, 3, t.body, t.m);
+        L.L(462, 163, 11, 1, t.rim, t.m);
+        L.L(463, 165, 9, 1, t.deep, t.m);
+        mist(L.L, 0, 760, 284, mul(t.body, 1.15), t.z, 23);
+      },
+      L => {
+        const { t } = L;
+        cliff(L.L, -1, [[0, 70], [90, 82], [150, 76], [210, 92]], t, 161, { rootLen: 56 });
+        cliff(L.L, 1, [[0, 700], [80, 688], [140, 696], [196, 680], [250, 672]], t, 162, { rootLen: 56 });
+        roots(L.L, 100, 330, 0, 130, t, 163);
+        roots(L.L, 430, 640, 0, 110, t, 164);
+        chapel(L.L, 470, 61, 300, 92, t, 165, { broken: true, windows: 2, lit: 0.6 });
+        riverBed(L.L, 0, 780, 316, t);
+      },
+    ],
+    hang: [[250, 96, "cage"], [440, 70, "lamp"]],
+    water: [
+      { depth: 2, falls: [[463, 166, 284, 9]] },
+      { depth: 3, falls: [], river: [0, 780, 316, -1] },
+    ],
+    pool: [0.30, 0.50, 0.56],
+  },
+};
+
+// Paint the room's backdrop: each depth from its cache, then its animated water, with the chains
+// after the aqueduct depth.
+export function paintBackdrop(at, room, tick) {
+  const recipe = RECIPES[room.id];
+  if (!recipe) return;
+  const base = room.id === "undercroft" ? [0.22, 0.25, 0.36] : BODY;
+  const feet = FEET.get(room.id) ?? [];
+  FEET.set(room.id, feet);
+  recipe.depths.forEach((build, i) => {
+    const d = DEPTH[i];
+    const t = tone(mul(base, d.k), d.z, d.f, { near: i === 3, water: i === 3 && recipe.pool ? recipe.pool : null });
+    const L = tagged(at(d.f), i);
+    cacheLayer(L, room, `descent${i}`, L => {
+      mistSink = [];
+      build({ L: shaded(L, t, i), t });
+      feet[i] = mistSink[0];
+      mistSink = null;
+    }, d.f);
+    const x0 = viewLeft(d.f) - 20, x1 = x0 + 680;
+    for (const w of recipe.water.filter(w => w.depth === i)) {
+      for (const [k, [x, top, bottom, width]] of (w.falls ?? []).entries()) {
+        if (x + width < x0 || x > x1) continue;
+        waterfall(L, x, top, bottom, width, tick, Math.max(0.5, t.z - 0.16), room.width + k * 7 + i);
+      }
+      if (w.river) river(L, w.river[0], w.river[1], w.river[2], tick, t, room.width + i, w.river[3]);
+    }
+    if (i === 2) {
+      const M = tagged(at(d.f), i);
+      cacheLayer(M, room, "hangings", M => hangings(shaded(M, t, i), t, recipe.hang ?? []), d.f);
+    }
+  });
+}
+
+// The lighting record's fog bands for a room at camera x: one per depth, its line at the depth's
+// mist line (the far spires sit 36 px above the massif's; a near depth without one at 330), plus
+// the heavy cloud in the open sky.
+export function backdropBands(id, camX = 0) {
+  const recipe = RECIPES[id];
+  if (!recipe) return {};
+  const feet = FEET.get(id) ?? [], under = id === "undercroft";
+  const bands = DEPTH.map((d, i) => {
+    const line = feet[i] ?? (i === 0 ? (feet[1] ?? 240) - 36 : 330), [h, a, c, wscale, body] = BAND[i];
+    return { a: [line, h, d.f, a], b: [c, wscale, i + 1 + recipe.depths.length * 0.13, body] };
+  });
+  return {
+    bands, camX,
+    bandColour: under ? [0.26, 0.31, 0.40] : [0.50, 0.49, 0.69],
+    sky: under ? [0.5, 0.02, 0.6, 0.6] : [0.8, 0.02, 0.5, 0.72],
+  };
+}
+
+// The great window's screen rect at camera x (massif depth f 0.1), for the cut-off check.
+export function greatWindowRect(id, camX = 0) {
+  const w = RECIPES[id]?.window;
+  return w && { x: w.x - camX * DEPTH[1].f - 3, y: w.y - 3, w: w.w + 6, h: w.h + 7 };
+}
+
+// Every fall's screen rect at camera x, and the room's key camera, for the visibility check.
+export function fallRects(id, camX = RECIPES[id]?.key ?? 0) {
+  const recipe = RECIPES[id];
+  if (!recipe) return [];
+  return recipe.water.flatMap(w => (w.falls ?? []).map(([x, top, bottom, width]) => ({ x: x - camX * DEPTH[w.depth].f, y: top, w: width, h: bottom - top, camX })));
+}
+export const backdropKey = id => RECIPES[id]?.key ?? 0;
+
+export const BACKDROP_ROOMS = Object.keys(RECIPES);

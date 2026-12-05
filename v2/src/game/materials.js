@@ -79,13 +79,49 @@ export function chain(rect, x, top, bottom, { z = 0.22, o = 0 } = {}) {
   }
 }
 
+// A chain lantern swings as a pendulum about its anchor (x, top): the whole chain tilts with the
+// lantern, longer chains swing slower, and the bottom travels about 3 px either way. Posts stand.
+// l: { x, top, at, kind: "chain" | "post", phase }.
+export function swingLantern(l, tick) {
+  if (l.kind === "post") return { x: l.x, y: l.at };
+  const len = l.at - l.top;
+  const a = Math.sin(tick * 0.18 / Math.sqrt(len) + (l.phase ?? l.x)) * Math.min(0.06, 3 / len);
+  return { x: Math.round(l.x + Math.sin(a) * len), y: Math.round(l.top + Math.cos(a) * len) };
+}
+
+// The chain from (x0, y0) to (x1, y1), links laid along the line so a swinging chain stays joined.
+export function slantChain(rect, x0, y0, x1, y1, { z = 0.22, o = 0 } = {}) {
+  const len = Math.hypot(x1 - x0, y1 - y0) || 1;
+  for (let s = 0, i = 0; s < len; i++) {
+    const x = Math.round(x0 + (x1 - x0) * s / len), y = Math.round(y0 + (y1 - y0) * s / len);
+    if (i % 2) { rect(x, y, 1, 2, IRON.base, { z, o }); s += 2; }
+    else {
+      rect(x - 1, y, 3, 3, IRON.base, { z, o });
+      rect(x - 1, y, 1, 1, IRON.light, { z, o, nx: -0.6 });
+      s += 3;
+    }
+  }
+}
+
+// A lantern on its chain or post, swinging (see swingLantern).
+export function hangingLantern(rect, l, tick) {
+  const p = swingLantern(l, tick);
+  if (l.kind === "chain") slantChain(rect, l.x, l.top, p.x, p.y - 2);
+  else rect(l.x - 1, p.y + 10, 2, l.top - p.y - 10, IRON.base, { z: 0.22 });
+  lantern(rect, p.x, p.y);
+  return p;
+}
+
 // Lantern centred at (x, y) = the top of its cap. Glass glows when lit.
+// Lantern glass sits under its own light, and lighting multiplies albedo by (light + emissive), so
+// the glass albedo is kept dark to stay amber instead of clipping to yellow.
+const LANTERN = { glass: [0.34, 0.12, 0.03], core: [0.44, 0.25, 0.09] };
 export function lantern(rect, x, y, lit = true, { z = 0.22 } = {}) {
-  const glass = lit ? WAX.flame : [0.2, 0.17, 0.15];
+  const glass = lit ? LANTERN.glass : [0.2, 0.17, 0.15];
   rect(x - 1, y - 2, 2, 2, IRON.base, { z });
   rect(x - 4, y, 8, 2, IRON.base, { z, ny: -0.6 });
-  rect(x - 3, y + 2, 6, 8, glass, { z, e: lit ? 0.75 : 0 });
-  if (lit) rect(x - 1, y + 4, 2, 4, WAX.core, { z, e: 1 });
+  rect(x - 3, y + 2, 6, 8, glass, { z, e: lit ? 0.9 : 0 });
+  if (lit) rect(x - 1, y + 4, 2, 4, LANTERN.core, { z, e: 1.2 });
   rect(x - 4, y + 2, 1, 8, IRON.base, { z });
   rect(x + 3, y + 2, 1, 8, IRON.base, { z });
   rect(x - 1, y + 2, 1, 8, IRON.base, { z });
@@ -133,10 +169,10 @@ export function candle(rect, x, y, height, tick, seed = 0, { z = 0.22 } = {}) {
 }
 
 // Pale flora tufts along a ledge top from x to x + w at y, swaying slightly.
-export function flora(rect, x, y, w, tick, seed = 0, { z = 0.21 } = {}) {
+export function flora(rect, x, y, w, tick, seed = 0, { z = 0.21, density = 0.55 } = {}) {
   for (let i = 0; i < w; i += 3) {
     const v = hash(seed, i);
-    if (v < 0.45) continue;
+    if (v < 1 - density) continue;
     const h = 2 + Math.floor(v * 5);
     const lean = Math.round(Math.sin(tick * 0.03 + i * 0.7 + seed) * 0.6);
     rect(x + i, y - h, 1, h - 1, FLORA.stem, { z });

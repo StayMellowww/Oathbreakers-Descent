@@ -9,12 +9,13 @@ import { paintGreybox } from "../game/greybox-art.js";
 //   present   composite lit + bloom per native pixel, or a debug view, nearest upscale
 // Rooms without a lighting record skip the lit work and present their albedo unchanged.
 const { width, height } = CONFIG;
-const floatsPerVertex = 10;
+// One instance per rectangle: x, y, w, h, ink rgb, emissive, normal x/y, depth, occluder.
+const floatsPerRect = 12;
 const MAX_LIGHTS = 32;
 export const VIEWS = ["final", "albedo", "normal", "depth", "occluder", "light", "bloom"];
 
 const geometryVertex = `#version 300 es
-layout(location=0) in vec2 position;
+layout(location=0) in vec4 box;       // x, y, w, h (per instance)
 layout(location=1) in vec3 ink;
 layout(location=2) in vec4 surface;   // emissive, normal x, normal y, depth
 layout(location=3) in float occluder;
@@ -23,6 +24,10 @@ out mediump vec3 pixelInk;
 out mediump vec4 pixelSurface;
 out mediump float pixelOccluder;
 void main() {
+  // Two triangles from the vertex index: corners 0,1,2 and 2,1,3.
+  int k = gl_VertexID < 3 ? gl_VertexID : gl_VertexID - 2;
+  vec2 corner = vec2(float(k & 1), float(k >> 1));
+  vec2 position = box.xy + corner * box.zw;
   vec2 clip = position / resolution * 2.0 - 1.0;
   gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
   pixelInk = ink;
@@ -61,6 +66,16 @@ uniform vec2 fogFocus;
 uniform float fogStrength;
 uniform vec4 shaft;      // direction x, direction y, spacing, strength
 uniform float mist;      // low mist over the bottom of the screen
+// Backdrop fog bands. Each backdrop layer i tags its pixels with occluder (i + 1) × 0.08 (below
+// the occluder threshold), and its feet dissolve into a band of pale fog with a billowed top that
+// scrolls with the layer.
+uniform vec4 bandA[5];   // foot line (top-down px), billow height, parallax factor, opacity
+uniform vec4 bandB[5];   // colour scale, billow width scale, seed, depth of the graded body
+uniform int bandCount;
+uniform vec3 bandColour;
+uniform vec4 sky;        // heavy cloud: strength, parallax factor, darkening, horizon fade
+uniform float camX;
+uniform float time;
 layout(location=0) out vec4 lit;
 layout(location=1) out vec4 lightOut;
 
@@ -77,6 +92,25 @@ float occluded(vec2 from, vec2 to) {
   return 0.0;
 }
 
+// Scalloped cloud tops: the highest of three rows of rounded puffs, each puff its own height.
+float billow(float x, float seed) {
+  float h = 0.0;
+  for (int k = 0; k < 3; k++) {
+    float w = k == 0 ? 46.0 : k == 1 ? 29.0 : 17.0, amp = k == 0 ? 1.0 : k == 1 ? 0.7 : 0.42;
+    float cx = x / w + seed * (0.37 + float(k) * 0.21);
+    float u = fract(cx) * 2.0 - 1.0;
+    float r = 0.5 + 0.5 * fract(sin(floor(cx) * 12.9898 + seed * 7.1 + float(k) * 3.3) * 43758.5453);
+    h = max(h, amp * r * sqrt(max(0.0, 1.0 - u * u)));
+  }
+  return h;
+}
+float vhash(vec2 i) { return fract(sin(dot(i, vec2(127.1, 311.7))) * 43758.5453); }
+float vnoise(vec2 x) {
+  vec2 i = floor(x), f = fract(x);
+  f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(vhash(i), vhash(i + vec2(1.0, 0.0)), f.x), mix(vhash(i + vec2(0.0, 1.0)), vhash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
 void main() {
   ivec2 texel = ivec2(gl_FragCoord.xy);
   vec4 a = texelFetch(albedoTex, texel, 0);
@@ -87,6 +121,7 @@ void main() {
   float depth = s.z;
   vec3 light = ambient * mix(1.0, 0.65, depth);
   vec3 scatter = vec3(0.0); // light scattered by the haze around each source
+  vec3 own = vec3(0.0), ownScatter = vec3(0.0); // the bearer's light, added only where it is dark
   for (int i = 0; i < ${MAX_LIGHTS}; i++) {
     if (i >= count) break;
     vec2 d = lightA[i].xy - p;
@@ -98,11 +133,26 @@ void main() {
     fall *= fall;
     float lambert = max(dot(n, normalize(vec3(d, 20.0))), 0.0);
     float reach = 1.0 - depth * 0.4;
+    // The bearer's own light wraps softly and reaches the wall behind it at full strength, so a
+    // small pool always shows on the background in the dark (as Emberwick's hero light does).
+    if (lightA[i].w > 1.5) { lambert = mix(lambert, 1.0, 0.6); reach = 1.0 + step(0.3, depth) * 0.4; }
     float shadow = 1.0;
     if (lightA[i].w > 0.5 && lightA[i].w < 1.5 && depth > 0.3 && s.a < 0.5) shadow = 1.0 - 0.8 * occluded(p, lightA[i].xy);
+    if (lightA[i].w > 1.5) {
+      own += lightB[i].rgb * lightB[i].w * fall * lambert * reach;
+      ownScatter += lightB[i].rgb * lightB[i].w * pow(fall, 1.5);
+      continue;
+    }
     light += lightB[i].rgb * lightB[i].w * fall * lambert * reach * shadow;
     scatter += lightB[i].rgb * lightB[i].w * pow(fall, 1.5);
   }
+  // The bearer's light fades out wherever other light already reaches, and where the backdrop
+  // itself is pale, so it only shows against dark surroundings.
+  float lit0 = dot(light, vec3(0.3, 0.5, 0.2));
+  float pale = dot(a.rgb, vec3(0.3, 0.5, 0.2));
+  float dark = (1.0 - smoothstep(0.25, 0.7, lit0)) * (1.0 - smoothstep(0.22, 0.4, pale));
+  light += own * dark;
+  scatter += ownScatter * dark;
   vec3 colour = a.rgb * light + a.rgb * a.a;
   vec2 q = p / resolution;
   vec3 fog = mix(fogTop, fogBottom, q.y);
@@ -115,9 +165,40 @@ void main() {
   fog += fogCentre * beam * shaft.w;
   float f = clamp(pow(depth, 2.2) * fogStrength, 0.0, 1.0);
   colour = mix(colour, fog, f);
+  bool skyPixel = depth > 0.95 && s.a < 0.04;
+  // Heavy cloud in the open sky, darkest at the top and thinning toward the horizon, posterised
+  // into three values so it stays pixel art.
+  if (sky.x > 0.0 && skyPixel) {
+    vec2 c = vec2(p.x + camX * sky.y + time * 1.2, p.y);
+    float n = vnoise(c / vec2(84.0, 30.0)) * 0.6 + vnoise(c / vec2(37.0, 15.0) + 7.1) * 0.28 + vnoise(c / vec2(15.0, 7.0) + 3.7) * 0.12;
+    // Mostly the two darker values; the lightest shows only in thin breaks.
+    float mass = clamp((n - 0.2 + (1.0 - smoothstep(0.0, sky.w, q.y)) * 0.42) * 2.4, 0.0, 1.0);
+    mass = max(floor(mass * 3.0 + 0.5) / 3.0, n > 0.3 ? 1.0 / 3.0 : 0.0);
+    colour = mix(colour, colour * sky.z, mass * sky.x);
+  }
+  // The layer's own fog band: pale fog rising from the layer's feet with a billowed top, opaque
+  // below and grading out over the layer above, so each nearer skyline stands against light mist.
+  int bi = s.a > 0.04 && s.a < 0.45 ? int(s.a * 12.5 + 0.5) - 1 : skyPixel ? 0 : -1;
+  if (bi >= 0 && bi < bandCount && depth > 0.46) {
+    vec4 A = bandA[bi], B = bandB[bi];
+    float lx = floor(p.x + camX * A.z) + time * (0.5 + 0.5 * float(bi));
+    float top = A.x - A.y * billow(lx * B.y, B.z);
+    float k = smoothstep(top - 1.5, top + 1.5, p.y) * 0.45 + smoothstep(top, top + B.w, p.y) * 0.55;
+    k = max(k, smoothstep(top - 34.0, top, p.y) * 0.2);
+    // The band is never more than about one value step above the haze where it lies, so it stays
+    // fog in the dark rooms and the darker lower screen instead of glowing like a lit doorway.
+    vec3 bc = min(bandColour * B.x, fog * 1.45 + 0.03);
+    colour = mix(colour, bc, k * A.w);
+  }
   colour += scatter * 0.16 * (0.35 + f);
   colour += fogCentre * beam * shaft.w * 0.18 * (1.0 - f);
-  colour = mix(colour, fogBottom * 1.3, smoothstep(0.72, 1.0, q.y) * mist * (0.4 + depth * 0.6));
+  // Low mist over the bottom of the screen, behind the near-black foreground only, so the graves
+  // and ruins there stand in silhouette against it.
+  colour = mix(colour, fogBottom * 1.3, smoothstep(0.72, 1.0, q.y) * mist * (0.4 + depth * 0.6) * smoothstep(0.03, 0.08, depth));
+  // A violet glow behind the foreground along the bottom, rising toward the frame edge, so the
+  // graves and ruins there stand in silhouette as in the owner's strip.
+  // Play stone takes it at under half strength, so walls and piers stay solid.
+  if (depth >= 0.03 && bandCount > 0) colour = mix(colour, bandColour * 0.78, smoothstep(0.86, 1.0, q.y) * 0.62 * (depth < 0.47 ? 0.4 : 1.0));
   // 4×4 ordered dither keeps the gradients pixel-stepped instead of banded.
   int bayer[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
   float dither = (float(bayer[(texel.y & 3) * 4 + (texel.x & 3)]) / 16.0 - 0.47) / 48.0;
@@ -168,7 +249,38 @@ uniform vec2 resolution;
 uniform int mode;
 uniform int unlit;
 uniform float bloomStrength;
+uniform vec4 water[4];   // x0, x1, surface line (top-down native px), reflection strength
+uniform int waterCount;
+uniform float time;      // seconds, for the ripple
 out vec4 outColor;
+vec3 litAt(ivec2 t) {
+  return texelFetch(litTex, t, 0).rgb + texture(bloomTex, (vec2(t) + 0.5) / resolution).rgb * bloomStrength;
+}
+// Still water mirrors the lit frame above its line, per native pixel so the reflection stays
+// pixel art: each row is shifted by a travelling ripple that grows with depth, some rows break
+// into gaps, and slow flow bands lighten and darken the water itself. Only the water's own
+// pixels take it (anything drawn in front of the water is nearer than depth 0.47).
+vec3 reflectWater(vec3 c, ivec2 texel, float depth, float glint) {
+  float px = float(texel.x), py = resolution.y - 1.0 - float(texel.y);
+  for (int i = 0; i < 4; i++) {
+    if (i >= waterCount) break;
+    vec4 w = water[i];
+    if (px < w.x || px >= w.y || py <= w.z || depth < 0.47) continue;
+    float d = py - w.z;
+    float wob = sin(py * 0.75 + time * 2.3) * (0.4 + d * 0.05) + sin(py * 2.1 - time * 3.4 + px * 0.01) * 0.7;
+    float sy = w.z - d - 1.0;
+    ivec2 src = ivec2(clamp(px + floor(wob + 0.5), 0.0, resolution.x - 1.0), clamp(resolution.y - 1.0 - sy, 0.0, resolution.y - 1.0));
+    vec3 r = litAt(src);
+    float row = fract(sin(floor(py) * 12.9898 + floor(time * 3.0 + px * 0.045) * 78.233) * 43758.5453);
+    float k = w.w * mix(1.0, 0.35, clamp(d / 64.0, 0.0, 1.0)) * (row > 0.86 ? 0.25 : 1.0) * (glint > 0.05 ? 0.4 : 1.0);
+    float flow = sin(px * 0.07 - time * 0.9 + sin(py * 0.45 + time * 0.6) * 2.0);
+    vec3 base = c * (1.0 + (flow > 0.72 ? 0.18 : flow < -0.8 ? -0.12 : 0.0));
+    c = mix(base, r * vec3(0.72, 0.80, 0.98) + base * 0.12, k);
+    // the surface itself: a lit line that breaks up as the ripple passes
+    if (d < 1.0 && sin(px * 0.6 + time * 4.0) > -0.2) c += vec3(0.10, 0.11, 0.16);
+  }
+  return c;
+}
 void main() {
   vec2 local = (gl_FragCoord.xy - view.xy) / view.zw;
   ivec2 texel = ivec2(clamp(floor(local * resolution), vec2(0.0), resolution - 1.0));
@@ -176,7 +288,7 @@ void main() {
   vec4 a = texelFetch(albedoTex, texel, 0);
   vec4 s = texelFetch(surfaceTex, texel, 0);
   vec3 c;
-  if (mode == 0) c = unlit == 1 ? a.rgb : texelFetch(litTex, texel, 0).rgb + texture(bloomTex, snapped).rgb * bloomStrength;
+  if (mode == 0) c = unlit == 1 ? a.rgb : reflectWater(litAt(texel), texel, s.z, a.a);
   else if (mode == 1) c = a.rgb;
   else if (mode == 2) c = vec3(s.xy, 1.0 - length(s.xy * 2.0 - 1.0) * 0.5);
   else if (mode == 3) c = vec3(1.0 - s.z);
@@ -238,7 +350,7 @@ function program(gl, vertex, fragment) {
 // (0 near, 1 far sky) and whether it occludes light. Unset fields use the batch's current layer.
 class RectangleBatch {
   constructor() {
-    this.vertices = new Float32Array(4096 * 6 * floatsPerVertex);
+    this.vertices = new Float32Array(16384 * floatsPerRect);
     this.used = 0;
     this.layer(0.2, 0);
   }
@@ -250,7 +362,7 @@ class RectangleBatch {
 
   rect(x, y, w, h, color, material) {
     if (w <= 0 || h <= 0) return;
-    if (this.used + 6 * floatsPerVertex > this.vertices.length) {
+    if (this.used + floatsPerRect > this.vertices.length) {
       const expanded = new Float32Array(this.vertices.length * 2);
       expanded.set(this.vertices);
       this.vertices = expanded;
@@ -258,14 +370,10 @@ class RectangleBatch {
     const e = material?.e ?? 0, nx = material?.nx ?? 0, ny = material?.ny ?? 0;
     const z = material?.z ?? this.depth, o = material?.o ?? this.occluder;
     const v = this.vertices;
-    const corner = (px, py) => {
-      let i = this.used;
-      v[i++] = px; v[i++] = py; v[i++] = color[0]; v[i++] = color[1]; v[i++] = color[2];
-      v[i++] = e; v[i++] = nx; v[i++] = ny; v[i++] = z; v[i++] = o;
-      this.used = i;
-    };
-    corner(x, y); corner(x + w, y); corner(x, y + h);
-    corner(x, y + h); corner(x + w, y); corner(x + w, y + h);
+    let i = this.used;
+    v[i++] = x; v[i++] = y; v[i++] = w; v[i++] = h; v[i++] = color[0]; v[i++] = color[1]; v[i++] = color[2];
+    v[i++] = e; v[i++] = nx; v[i++] = ny; v[i++] = z; v[i++] = o;
+    this.used = i;
   }
 }
 
@@ -319,10 +427,11 @@ export class Renderer {
     this.buffer = gl.createBuffer();
     gl.bindVertexArray(this.geometryArray);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
-    const stride = floatsPerVertex * 4;
-    [[0, 2, 0], [1, 3, 8], [2, 4, 20], [3, 1, 36]].forEach(([at, size, offset]) => {
+    const stride = floatsPerRect * 4;
+    [[0, 4, 0], [1, 3, 16], [2, 4, 28], [3, 1, 44]].forEach(([at, size, offset]) => {
       gl.enableVertexAttribArray(at);
       gl.vertexAttribPointer(at, size, gl.FLOAT, false, stride, offset);
+      gl.vertexAttribDivisor(at, 1);
     });
     gl.useProgram(this.geometryProgram.id);
     gl.uniform2f(this.geometryProgram.uniforms.resolution, width, height);
@@ -457,7 +566,7 @@ export class Renderer {
       gl.bindVertexArray(this.geometryArray);
       gl.bindBuffer(gl.ARRAY_BUFFER, this.buffer);
       gl.bufferData(gl.ARRAY_BUFFER, this.batch.vertices.subarray(0, this.batch.used), gl.STREAM_DRAW);
-      gl.drawArrays(gl.TRIANGLES, 0, this.batch.used / floatsPerVertex);
+      gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, this.batch.used / floatsPerRect);
     }));
 
     if (lighting) {
@@ -484,6 +593,15 @@ export class Renderer {
         gl.uniform1f(u.fogStrength, lighting.fogStrength ?? 0.9);
         gl.uniform4fv(u.shaft, lighting.shaft ?? [0.6, 0.8, 30, 0]);
         gl.uniform1f(u.mist, lighting.mist ?? 0);
+        const bands = (lighting.bands ?? []).slice(0, 5), A = new Float32Array(20), B = new Float32Array(20);
+        bands.forEach((band, i) => { A.set(band.a, i * 4); B.set(band.b, i * 4); });
+        gl.uniform4fv(u.bandA, A);
+        gl.uniform4fv(u.bandB, B);
+        gl.uniform1i(u.bandCount, bands.length);
+        gl.uniform3fv(u.bandColour, lighting.bandColour ?? [0.6, 0.6, 0.8]);
+        gl.uniform4fv(u.sky, lighting.sky ?? [0, 0, 1, 1]);
+        gl.uniform1f(u.camX, lighting.camX ?? 0);
+        gl.uniform1f(u.time, lighting.time ?? 0);
         this.fullscreen(this.lit);
       }));
       const { uniforms: bu, id: bloomId } = this.bloomProgram;
@@ -525,12 +643,18 @@ export class Renderer {
       gl.uniform1i(pu.mode, lighting || mode <= 4 ? mode : 1);
       gl.uniform1i(pu.unlit, lighting ? 0 : 1);
       gl.uniform1f(pu.bloomStrength, lighting?.bloom ?? 0);
+      const pools = (lighting?.water ?? []).slice(0, 4);
+      const flat = new Float32Array(16);
+      pools.forEach((w, i) => flat.set(w, i * 4));
+      gl.uniform4fv(pu.water, flat);
+      gl.uniform1i(pu.waterCount, pools.length);
+      gl.uniform1f(pu.time, (lighting?.time ?? 0));
       gl.bindVertexArray(this.emptyArray);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }));
     return {
       frame: this.frame, width, height, viewport: this.viewport, view: VIEWS[mode], lit: Boolean(lighting),
-      lights: lighting?.lights.length ?? 0, rects: this.batch.used / floatsPerVertex / 6,
+      lights: lighting?.lights.length ?? 0, rects: this.batch.used / floatsPerRect,
       drawCalls: passes.reduce((sum, pass) => sum + pass.drawCalls, 0),
       passes, prepCpuMs, cpuMs: performance.now() - begin,
     };

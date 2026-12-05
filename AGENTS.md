@@ -28,11 +28,11 @@ A gothic pixel-art metroidvania in the genre of Hollow Knight, benchmarked again
 
 ## Anti-softlock rule
 
-Every required route, hub return and boss gate must be traversable with all seven Relics sacrificed, zero starting Soul and the Oathblade: base jump (43 px; route rises are at most 32 px, 40 px only where a room says so), sword-pogo off anchors and hazards (32 px bounce), and switches. Every required drop has a way back up. Prove it with the room verifier, which drives the real controller.
+Every required route, hub return and boss gate must be traversable with all seven Relics sacrificed, zero starting Soul and the Oathblade: base jump (43 px; jump-only rises are at most 32 px, 40 px only where a room says so), the wall jump (a base move, never a Relic: any solid face can be climbed, about 45 px per kick), sword-pogo off anchors and hazards (32 px bounce), and switches. Since 2026-12-04 the owner wants big tier gaps from the anchor kept and crossed by wall jumps rather than filled with step shelves; name each required wall climb in the room's sidecar comment. Every required drop has a way back up. Prove it with the room verifier, which drives the real controller.
 
 ## Look
 
-Layers: sky, three background depths, play, foreground, near foreground. G-buffer of colour, depth, normal and occluder. Engine lighting: point lights, cast shadows, bounce, light shafts, fog, bloom, with a debug key per pass. Separate drawing code per material (stone, iron, banner cloth, wax, pale flora). A faint light always surrounds the hero; the Lantern relic makes it larger and warmer. Palette: cool indigo stone, warm lanterns, red banners, pale flora, pale hazy distance against dark foreground framing.
+Layers: sky, three background depths, play, foreground, near foreground. G-buffer of colour, depth, normal and occluder. Engine lighting: point lights, cast shadows, bounce, light shafts, fog, bloom, with a debug key per pass. Separate drawing code per material (stone, iron, banner cloth, wax, pale flora). A faint light always surrounds the hero and shows on the wall behind it, but only against dark backdrops (it fades where other light reaches or the surface is pale); the Lantern relic makes it larger and warmer. Every ability (dash, air dash, wall jump) is available from the start; progression only takes power away. Palette: cool indigo stone, warm lanterns, red banners, pale flora, pale hazy distance against dark foreground framing.
 
 ## References and FAL
 
@@ -47,8 +47,10 @@ Run from the repository root:
 
 - `node v2/tools/serve.mjs` — local server; play at `http://127.0.0.1:4173/v2/`.
 - `node v2/tools/verify-rooms.mjs [--out file]` — room and controller verifier. Replays routes with the production controller and checks room heights, the fixed camera row, landing shake, pogo, V1/V2 parity, coyote and buffer, corner correction, clock and gamepad.
-- `node v2/tools/capture.mjs [--scene id] [--out dir] [--frames n] [--profile-scene shaft|ring] [--software]` — headless Chrome captures at 640×360, 1280×720 and 960×540 (DPR 2), viewport checks, console/WebGL/network logs and a frame-time profile with per-pass GPU timings. `--software` runs SwiftShader as a worst-case stand-in, not a hardware sample.
+- `node v2/tools/capture.mjs [--scene id] [--out dir] [--frames n] [--profile-scene shaft|ring|hub] [--software]` — headless Chrome captures at 640×360, 1280×720 and 960×540 (DPR 2), viewport checks, console/WebGL/network logs and a frame-time profile with per-pass GPU timings. `--software` runs SwiftShader as a worst-case stand-in, not a hardware sample.
 - Lit rooms: open `v2/?room=ring` to start in the Reliquary Ring. `G` cycles the renderer debug views (final, albedo, normal, depth, occluder, light, bloom).
+- Hub rooms: open `v2/?room=west-walk` (also `east-walk`, `choir-gallery`, `undercroft`). Walk doors open by walking through; enter doors open with Up.
+- `node v2/tools/hub-grids.mjs v2/src/game/hub-grids.js` — rebuilds the hub text grids from their rectangle source. Edit the source there, not the generated grids.
 - `node v2/tools/rig-sheet.mjs [--out file] [--scale n]` — renders every Vessel pose, full and stripped, plus the swing, to a PNG without a browser.
 - `v2/tools/compare.html` — side-by-side comparison against locked references.
 

@@ -27,7 +27,11 @@ const ROOM_LABELS = {
   chamber: "Practice Chamber · Descent to the right",
   shaft: "Shaft Head · Drop through the pit · Chamber door on the left",
   "shaft-floor": "Shaft Floor · Climb the west stair back to the pit",
-  ring: "Reliquary Ring · The walk doors open when the Narthex is built · G cycles debug views",
+  ring: "Reliquary Ring · Walk doors west and east · Up at the stairs: Choir Gallery above, Undercroft below · G cycles debug views",
+  "west-walk": "West Walk · Cassian's forge · Maelis on the balcony: wall-jump the pier · Ring to the east",
+  "east-walk": "East Walk · Lust's arch on the bridge · Greed's arch atop the statue tier · Ring to the west",
+  "choir-gallery": "Choir Gallery · Vespera's perch on the bridge: wall-jump a pier · Pride, Envy · Roland's desk · Up at a stair: Ring",
+  undercroft: "Undercroft · Gluttony on the bridge · Sloth on the quay · the Abyssal lift is sealed · Up at the stair: Ring",
 };
 
 if (verify) document.documentElement.classList.add("capture");
@@ -51,7 +55,7 @@ function start() {
       shownDevice = input.device;
       const [jump,, attack,,, dash] = input.glyphs;
       controls.textContent = shownDevice === "keyboard" ? keyboardHelp
-        : `Move stick or D-pad · Jump ${jump} · Attack ${attack} · Pogo down + ${attack} · Dash ${dash}`;
+        : `Move stick or D-pad · Jump ${jump} (also off walls) · Attack ${attack} · Pogo down + ${attack} · Stairs up · Dash ${dash}`;
     }
     if (game.player.hp !== shownHealth) {
       shownHealth = game.player.hp;

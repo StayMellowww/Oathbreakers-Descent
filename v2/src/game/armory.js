@@ -4,6 +4,18 @@ import { WINGS_RISE, capsule, circle, rect, scaleLegacy as px, sector } from "..
 export const DASH_FREEZE = 3;
 export const DASH_TICKS = DASH_FREEZE + 12;
 export const LANTERN_RADIUS = px(80);
+// The Vessel's own faint light, always on (as Emberwick's hero light): a small cool pool that
+// picks out nearby walls and floor in dark rooms. The Lantern replaces it with a larger warm one.
+export const HERO_LIGHT = Object.freeze({ radius: 52, color: [0.66, 0.60, 0.95], intensity: 1.6 });
+export function heroLight(player, camX = 0) {
+  const lantern = player.has("lantern");
+  return {
+    x: player.x - camX + (player.b.facing ?? 1) * (lantern ? 4 : 1), y: player.feet - (lantern ? 9 : 10),
+    radius: lantern ? LANTERN_RADIUS : HERO_LIGHT.radius,
+    color: lantern ? [1.0, 0.66, 0.32] : HERO_LIGHT.color,
+    intensity: lantern ? 2.4 : HERO_LIGHT.intensity, shadow: false, personal: true,
+  };
+}
 // Entities advance on their creation tick. Age 22 is 21 ticks after the thrust.
 export const ECHO_FRAME = 22;
 

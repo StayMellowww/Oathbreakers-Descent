@@ -11,6 +11,12 @@ export const MOVE = Object.freeze({
   jumpSpeed: 285, jumpCut: 0.45, wingsSpeed: 240, pogoSpeed: 240,
   dashSpeed: 280, dashExit: 160,
   coyoteMs: 100, bufferMs: 100, corner: 4, ledgePop: 4,
+  // Stairs walk like a slope: a grounded body climbs or drops a riser of up to one tile without
+  // jumping (the drawn body follows TileMap.smoothGround).
+  stepUp: 8, stepDown: 8,
+  // Wall cling and wall jump (Emberwick's rootgrip numbers): the slide is capped at 50 and the kick
+  // leaves at 140 out and 285 up. The 6-tick steering lock and the 100 ms wall grace are ours.
+  wallSlide: 50, wallKick: 140, wallJump: 285, wallLock: 6, wallCoyoteMs: 100,
 });
 export const COYOTE_MS = MOVE.coyoteMs;
 export const BUFFER_MS = MOVE.bufferMs;
@@ -146,6 +152,25 @@ export class TileMap {
     }
   }
 
+  // The drawn ground at x for a body standing at feet: the mean surface height over a 16 px
+  // window, so a stair of one-tile risers reads as a slope (the rubble ramps use it too). A column
+  // whose surface is not within a tile of feet (a cliff edge or a wall) counts as feet.
+  smoothGround(x, feet, half = 8) {
+    const s = this.size;
+    if (Math.abs(feet / s - Math.round(feet / s)) > 1e-6) return feet;
+    const row = Math.round(feet / s), solid = (c, r) => this.cells.has(c + "," + r);
+    let sum = 0, n = 0;
+    for (let sx = x - half; sx <= x + half + 1e-6; sx += 2, n++) {
+      const c = Math.floor(sx / s);
+      if (this.shelves.some(sh => !sh.absent && Math.abs(sh.y - feet) < 1e-6 && sx >= sh.x && sx < sh.x + sh.w)) sum += feet;
+      else if (solid(c, row) && !solid(c, row - 1)) sum += feet;
+      else if (solid(c, row - 1) && !solid(c, row - 2)) sum += feet - s;
+      else if (!solid(c, row) && solid(c, row + 1)) sum += feet + s;
+      else sum += feet;
+    }
+    return sum / n;
+  }
+
   embedded(b) {
     return Array.from(this.query(b.x, b.y, b.w, b.h)).some(tile => hitsBox(tile, b));
   }
@@ -196,6 +221,14 @@ export class TileMap {
     return { grounded, ceiling };
   }
 
+  // A solid tile flush against the body's side (1 = right, -1 = left). Shelves never count, and the
+  // contact must cover the body's middle so a corner or a lip at the feet does not hold it.
+  wallAt(b, side) {
+    const probe = rect(side > 0 ? b.x + b.w : b.x - 1, b.y + 3, 1, b.h - 6);
+    for (const tile of this.query(probe.x, probe.y, probe.w, probe.h)) if (hitsBox(tile, probe)) return true;
+    return false;
+  }
+
   floorBelow(x, y, distance) {
     const size = scaleLegacy(1);
     const probe = rect(x - size / 2, y - size, size, size);
@@ -220,10 +253,24 @@ export function stepBody(body, map, { move = 0, jump, released, doubleJump, down
   body.buffer = jump ? BUFFER_MS : Math.max(0, body.buffer - STEP_MS);
   const wasGrounded = body.grounded;
   if (wasGrounded) body.coyote = COYOTE_MS;
+  // Wall contact while airborne: remember the side for a short grace after leaving it.
+  const wall = wasGrounded || drive ? 0 : map.wallAt(body, 1) ? 1 : map.wallAt(body, -1) ? -1 : 0;
+  if (wall) { body.wallSide = wall; body.wallCoyote = MOVE.wallCoyoteMs; }
+  else body.wallCoyote = Math.max(0, (body.wallCoyote ?? 0) - STEP_MS);
+  body.kicked = false;
   if (!drive && body.buffer > 1e-7) {
     if (body.grounded || body.coyote > 1e-7) {
       launch(body, MOVE.jumpSpeed);
       body.buffer = 0;
+    } else if (wall || body.wallCoyote > 1e-7) {
+      // Wall jump: kick away from the wall and lock steering briefly so the kick carries.
+      const side = wall || body.wallSide;
+      launch(body, MOVE.wallJump);
+      body.vx = -side * perTick(MOVE.wallKick);
+      body.wallLock = MOVE.wallLock + 1; // the kick tick, then wallLock locked ticks
+      body.wallCoyote = 0;
+      body.buffer = 0;
+      body.kicked = side;
     } else if (jump && doubleJump && !body.usedWings) {
       launch(body, MOVE.wingsSpeed);
       body.usedWings = true;
@@ -237,6 +284,10 @@ export function stepBody(body, map, { move = 0, jump, released, doubleJump, down
   if (drive) {
     body.vx = drive.vx;
     body.vy = 0;
+  } else if (body.wallLock > 0) {
+    body.wallLock--;
+    const hang = body.holding && Math.abs(body.vy) < perTick(MOVE.hangSpeed);
+    body.vy = Math.min(body.vy + (hang ? GRAVITY / 2 : GRAVITY), perTick(MOVE.maxFall));
   } else {
     const target = move * perTick(MOVE.runMax);
     const rate = target === 0 ? MOVE.runDecel : body.vx !== 0 && Math.sign(target) !== Math.sign(body.vx) ? MOVE.runTurn : MOVE.runAccel;
@@ -244,6 +295,9 @@ export function stepBody(body, map, { move = 0, jump, released, doubleJump, down
     const hang = body.holding && Math.abs(body.vy) < perTick(MOVE.hangSpeed);
     body.vy = Math.min(body.vy + (hang ? GRAVITY / 2 : GRAVITY), perTick(down ? MOVE.fastFall : MOVE.maxFall));
   }
+  // Wall slide: falling while pressing into a wall caps the fall at the slide speed.
+  body.sliding = !drive && wall && move * wall > 0 && body.vy > 0 ? wall : 0;
+  if (body.sliding) body.vy = Math.min(body.vy, perTick(MOVE.wallSlide));
   const intended = body.vx;
   const before = body.x;
   const contact = map.move(body, body.vx, body.vy);
@@ -261,6 +315,30 @@ export function stepBody(body, map, { move = 0, jump, released, doubleJump, down
       }
     }
   }
+  // Step up: a grounded body walking into a riser of at most one tile climbs onto it.
+  if (!drive && wasGrounded && body.vy >= 0 && Math.abs(body.x - before - intended) > 1e-6) {
+    const rest = intended - (body.x - before);
+    for (let lift = 1; lift <= MOVE.stepUp; lift++) {
+      const probe = { ...body, y: body.y - lift };
+      if (map.embedded(probe)) break;
+      const moved = { ...probe };
+      map.move(moved, rest, 0);
+      if (Math.abs(moved.x - probe.x - rest) < 1e-6) {
+        body.x = moved.x; body.y = probe.y; body.vy = 0;
+        contact.grounded = map.move(body, 0, 0.01).grounded;
+        break;
+      }
+    }
+  }
+  // Step down: a body that walked off a riser of at most one tile stays on the stair.
+  if (!drive && wasGrounded && !contact.grounded && body.vy >= 0 && move !== 0) {
+    const probe = { ...body };
+    const drop = map.move(probe, 0, MOVE.stepDown);
+    if (drop.grounded && probe.y - body.y <= MOVE.stepDown) {
+      body.y = probe.y; body.vy = 0;
+      contact.grounded = true;
+    }
+  }
   if (Math.abs(body.x - before - intended) > 1e-6 && !drive) body.vx = body.x - before;
   body.grounded = contact.grounded;
   if (!wasGrounded) body.coyote = Math.max(0, body.coyote - STEP_MS);
@@ -268,6 +346,9 @@ export function stepBody(body, map, { move = 0, jump, released, doubleJump, down
     body.vy = 0;
     body.usedWings = false;
     body.holding = false;
+    body.wallLock = 0;
+    body.wallCoyote = 0;
+    body.sliding = 0;
   } else if (contact.ceiling) body.vy = 0;
   return contact;
 }

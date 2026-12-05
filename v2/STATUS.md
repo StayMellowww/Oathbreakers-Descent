@@ -1,8 +1,8 @@
 # V2 status
 
-Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([2b motion](docs/reviews/m02b-motion.md)).
+Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([2b hub](docs/reviews/m02b-hub.md)).
 
-**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress, awaiting owner review of the Ring crossing. The owner approved the Emberwick-base movement and the round 13 Vessel (2026-12-04).
+**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. Three items await owner review: the code-drawn descent backdrops (now layered with fog bands and a graveyard foreground; latest captures `docs/reviews/m02b/hub/layers-final/`), the Ring crossing (the owner has not decided yet) and the Narthex hub rooms with the wall jump. The owner approved the Emberwick-base movement and the round 13 Vessel (2026-12-04).
 
 ## Milestones
 
@@ -33,12 +33,53 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
   - [x] ~~Owner review of the simplified Vessel (round 8).~~ Superseded: the owner still found it off and asked to match the Emberwick demo.
   - [x] Emberwick base (2026-12-04). Played and measured the demo; the study is in [docs/reference/emberwick.md](docs/reference/emberwick.md). Movement now follows the measured profile (8×16 body, `MOVE` in `physics.js`). Rooms were re-cut to 32 px rises. The Vessel is a live spring rig with planted legs and a lagging cape. Critic rounds 9–13: round 13 is cleared.
   - [x] Owner approved the Emberwick-base movement and the round 13 Vessel (2026-12-04) (`docs/reviews/m02b/rig/rig-sheet-r13.png`, `rig-motion-r13.png`, `captures-r13/`; play at `/v2/`).
-  - [ ] Rest of the Narthex, NPC dialogue, inventory shell, ambience and UI cues, and the Malakor V1 baseline (after that review).
+  - [x] The owner asked to go ahead with the hub while the Ring decision is open (2026-12-04). The brief: keep the layout close to the main ref, use the Emberwick notes in our style, add Emberwick's wall jump so big gaps stay, and plan for NPCs. [Hub review](docs/reviews/m02b-hub.md)
+    - [x] Wall cling and wall jump as a base move, available from the start. The owner confirmed this on 2026-12-04: every ability is available from the start, because progression is a level-down system.
+      Details: slide 50, kick 140/285, a 6-tick lock and a 100 ms grace. AGENTS.md now counts it for zero-Relic routes.
+    - [x] Doors between rooms: walk doors, and Up-to-enter doors with a chevron cue.
+    - [x] West Walk, East Walk, Choir Gallery and Undercroft: 120×45 lit rooms composed from the main ref, with parallax.
+    - [x] NPC stations (Cassian's forge, Maelis's confessional, Vespera's perch, Roland's desk) and six sealed trial arches. The Abyssal lift is sealed.
+    - [x] The verifier replays a zero-Relic route through every door, station and arch: 63 checkpoints and 11 wall jumps.
+    - [x] Critic round 1: one more round. All ten findings applied, including cutting the slab staircases in favour of wall climbs.
+    - [x] Critic round 2: ready for owner review. Polish applied; the final captures are round 3.
+    - [x] Owner playtest (2026-12-04). Lighting approved. Added the Vessel's always-on light, which reflects on background walls, and the air dash from the start.
+    - [x] Detail pass (2026-12-04): grid-derived moss, frost, cracks, rubble, webs and crystal clumps; tracery glass, candles, crown masses and foreground. Two critic rounds; findings applied. The renderer now instances rects. [Review](docs/reviews/m02b-hub.md#detail-pass)
+    - [x] Backdrops after the owner's brief (vast landscape, crumbling architecture, foliage, flowing water): `hub-backdrop.js`, with three or four parallax depths per room and animated falls and river. [Review](docs/reviews/m02b-hub.md#backdrops)
+    - [x] Backdrop critic rounds 1–2: all findings applied. Round 2 cleared it for owner review after one bug fix, which is applied. Final captures: `docs/reviews/m02b/hub/backdrop-r3/`.
+    - [x] Fill pass after owner feedback (empty sky and stone, water from nowhere, floating arches): water sources, grounded arcades, a ghost-tower sky with chains and birds, wall relief and solid dressing (`hub-dressing.js`). Three critic rounds; approved. [Review](docs/reviews/m02b-hub.md#fill-pass)
+    - [x] Walkable stairs, the Ring sky and shelf supports (owner feedback): one-tile risers step up and down without a jump, the Vessel is drawn on a smoothed ground line, rubble ramps, supported shelves, and the Ring uses the layered landscape. [Review](docs/reviews/m02b-hub.md#walkable-stairs-the-ring-sky-and-shelf-supports)
+    - [x] Ring detail pass (owner request): glass, wall relief, the water arcade, solid dressing, grid detail, candles, crown and foreground in the Ring. One critic round; fixes applied. [Review](docs/reviews/m02b-hub.md#ring-detail-pass)
+    - [x] Window tracery (owner feedback): the great facade window has a stone tracery head, a cusped rose and four lights; the open windows have twin lights, a quatrefoil head, colonnettes and a sill. Two critic rounds; approved. [Review](docs/reviews/m02b-hub.md#window-tracery)
+    - [x] Owner playtest fixes (2026-12-04): the Undercroft stair door and the Ring deck door are set into walls, lanterns swing as pendulums on their chains, water reflects (renderer present pass), and the Choir floor is a flooded basin with stepping stones and drowning. Two critic rounds; approved. [Review](docs/reviews/m02b-hub.md#flooded-choir-reflections-doors-and-lanterns)
+    - [x] Backdrop redesign for the descent (owner brief 2026-12-04): FAL concepts (≈ $0.72) locked in `refs/locked/descent-*.png` ([review](docs/reviews/m02b-hub.md#descent-concepts)), then drawn in code ("Yes, build it"). There are five parallax depths per room, with detail rising toward the camera. Falls come only from spouts, trees are frosted, and the great window sits on the massif depth. The capture tool now checks that the window stays whole (Ring 1/1, East 33/33, Choir 21/33, accepted) and that falls are visible. Three critic rounds, plus the round 3 quick fix. Final profile: CPU p95 1.4 ms, GPU p95 5.5 ms. [Review](docs/reviews/m02b-hub.md#descent-backdrop-build)
+    - [x] Ring layout fixes and window tracery (owner, 2026-12-05):
+      - Ring lower left: the floating step is gone, and the terrace is reached by wall jumps. The Undercroft gatehouse and door (now x 164) stand against the terrace block.
+      - Ring top right: the glass is clear of the loft door.
+      - The great window now uses the locked Choir guide's tracery: a ringed rose, quatrefoils, pointed lancets and sub-arches.
+      - Stained glass and the great window show broken panes.
+      - Two critic rounds; cleared. [Review](docs/reviews/m02b-hub.md#ring-layout-fixes-and-window-tracery)
+    - [x] Layered backdrops and the graveyard foreground (owner, 2026-12-05, after `refs/owner-concepts/layers-*.webp`; the fog-bank pass was scratched):
+      - Each depth's feet dissolve into its own fog band, drawn in the lighting pass. The values step from the pale far skyline to near-dark ruins, under heavy cloud.
+      - The foreground is a near-black graveyard bank (headstones, crosses, tombs, about one mausoleum, arch or dead tree per screen) against a violet glow.
+      - Two critic rounds; cleared for the owner. Profile: CPU p95 1.2 ms, GPU p95 5.8 ms. Final captures: `docs/reviews/m02b/hub/layers-final/`. [Review](docs/reviews/m02b-hub.md#layered-backdrops-and-the-graveyard-foreground)
+    - [x] Foreground quality pass and the Ring fence (owner, 2026-12-05): crumbled arcade-block arches, clean headstones grounded on mounds (fixed a draw offset that floated them), shrubs between graves, a wrought-iron fence behind the Ring, and higher water under the Ring deck, whose arcade now meets the deck flush with footed piers. Captures: `docs/reviews/m02b/hub/fore-qc/`.
+    - [ ] Owner review of the descent backdrops (`docs/reviews/m02b/hub/descent-final/`; play any hub room). Main open question: whether the falls read as water in motion, since in stills they can suggest pale columns.
+    - [ ] Owner review of the hub and the Ring (latest captures: `docs/reviews/m02b/hub/flood-r3/`, `windows-r3/` and `ring-detail-r2/`; play from `/v2/?room=ring` or `?room=choir-gallery`).
+  - [ ] NPC figures and dialogue, inventory shell, hub ambience, and the Malakor V1 baseline (after the owner's hub review).
 - [ ] 3 · One boss
 - [ ] 4 · Regions
 - [ ] 5 · Finish
 
 ## Open items
+
+- Layered-backdrop polish the critic deferred (graves in the Undercroft pool, the glow on foundations, the West far band): [review](docs/reviews/m02b-hub.md#layered-backdrops-and-the-graveyard-foreground).
+- Hub look, still open after the detail, backdrop and fill passes: falling ash and sparse lower floor faces. Doors still cut with no fade.
+- Owner decision: the Ring crossing: still undecided. The hub connects to it through five doors, with no other Ring layout change.
+- The wall-jump steering lock (6 ticks) and wall grace (100 ms) were chosen, not measured. Tune them in play.
+- Drowning returns the Vessel to the last grounded spot outside a pool. A pool beside a long fall could chain drownings; pools need a safe ledge within reach. At zero masks the whole practice game resets (no save system yet).
+- The great window is whole in the Ring and East Walk at every camera. In the Choir it is whole in 21 of 33 views; the trial arch and high slab cross it at camX 210–320. Moving those play pieces would fix it.
+- Step up and step down (8 px) apply to every grounded body. Check that enemies on stairs behave once they exist.
+- Walk doors cut instantly; there is no fade yet, same as the stacked-room edges.
 
 - The Ring climb into the shaft head pit is the one 40 px rise; it is marked in the grid. Every other route rise is 32 px or less.
 - No render interpolation yet. The camera steps per tick, so the camera and the hero must be interpolated together.
@@ -58,4 +99,6 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
 node v2/tools/verify-rooms.mjs --out v2/docs/reviews/m01/tick-traces.json
 node v2/tools/capture.mjs
 node v2/tools/capture.mjs --out v2/docs/reviews/m02b/ring/captures-r3 --profile-scene ring
+node v2/tools/verify-rooms.mjs --out v2/docs/reviews/m02b/hub/tick-traces.json
+node v2/tools/capture.mjs --out v2/docs/reviews/m02b/hub/fill-r3 --frames 600 --profile-scene hub --scene east-bridge   # add more --scene ids as needed
 ```
