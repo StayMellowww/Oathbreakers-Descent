@@ -63,6 +63,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
       - The foreground is a near-black graveyard bank (headstones, crosses, tombs, about one mausoleum, arch or dead tree per screen) against a violet glow.
       - Two critic rounds; cleared for the owner. Profile: CPU p95 1.2 ms, GPU p95 5.8 ms. Final captures: `docs/reviews/m02b/hub/layers-final/`. [Review](docs/reviews/m02b-hub.md#layered-backdrops-and-the-graveyard-foreground)
     - [x] Foreground quality pass and the Ring fence (owner, 2026-12-05): crumbled arcade-block arches, clean headstones grounded on mounds (fixed a draw offset that floated them), shrubs between graves, a wrought-iron fence behind the Ring, and higher water under the Ring deck, whose arcade now meets the deck flush with footed piers. Captures: `docs/reviews/m02b/hub/fore-qc/`.
+    - [x] Ring statue redrawn as a hooded saint with a sword, and the great windows dimmed (owner, 2026-12-05). Captures: `docs/reviews/m02b/hub/statue-window/`.
     - [ ] Owner review of the descent backdrops (`docs/reviews/m02b/hub/descent-final/`; play any hub room). Main open question: whether the falls read as water in motion, since in stills they can suggest pale columns.
     - [ ] Owner review of the hub and the Ring (latest captures: `docs/reviews/m02b/hub/flood-r3/`, `windows-r3/` and `ring-detail-r2/`; play from `/v2/?room=ring` or `?room=choir-gallery`).
   - [ ] NPC figures and dialogue, inventory shell, hub ambience, and the Malakor V1 baseline (after the owner's hub review).

@@ -187,10 +187,12 @@ function flyer(L, x0, y0, x1, foot, t) {
 // crack running into the next pane.
 function greatWindow(L, wx, wy, ww, wh, t) {
   const stone = mul(t.body, 0.55), edge = mul(t.body, 0.9), mould = mul(t.body, 0.34), wz = { z: t.z - 0.2 };
-  const hole = { c: mul(t.deep, 0.5), m: wz }, shard = { c: mix(t.body, [0.86, 0.88, 1.0], 0.6), m: { z: t.z - 0.25, e: 0.2 } };
+  const hole = { c: mul(t.deep, 0.5), m: wz }, shard = { c: mix(t.body, [0.86, 0.88, 1.0], 0.45), m: { z: t.z - 0.1, e: 0.08 } };
   const warm = [1.0, 0.84, 0.66], cool = [0.62, 0.66, 0.92];
-  const glassAt = k => mix(mix(t.body, cool, 0.6), mix(t.body, warm, 0.92), k);
-  const glass = [0, 1, 2, 3, 4].map(q => ({ c: glassAt(q / 4), m: { z: t.z - 0.25, e: (0.22 + 0.32 * q / 4) * 0.7 } }));
+  // Dimmed (owner: "they stand out too much"): the glass leans toward the stone, keeps a low glow,
+  // and sits deeper in the haze, so the window is a soft light in the massif, not a lamp.
+  const glassAt = k => mix(mix(t.body, cool, 0.38), mix(t.body, warm, 0.55), k);
+  const glass = [0, 1, 2, 3, 4].map(q => ({ c: glassAt(q / 4), m: { z: t.z - 0.1, e: (0.1 + 0.14 * q / 4) } }));
   const ribbed = glass.map(g => ({ c: mul(g.c, 0.8), m: g.m }));
   const spans = archSpans(ww, wh), cx = (ww - 1) / 2;
   const mid = ww >= 40 ? 2 : 1, subW = Math.floor((ww - 4 - mid) / 2), subX = [2, ww - 2 - subW];

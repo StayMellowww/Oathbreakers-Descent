@@ -402,3 +402,9 @@
   - The bottom glow now reaches play stone at 40% strength, so piers and foundations stay solid instead of fading into it.
   - Hub profile: CPU p95 1.5 ms, GPU p95 5.5 ms, no errors. The verifier passes.
 - **Follow-up (owner: "eliminate this section"):** the strip between the Ring deck's underside and its arcade is gone. The arcade now starts flush at the deck (y 296), without its two shadow bands, and the moss fringe and corbels under the Ring deck are dropped. The arches and piers meet the stone directly and stand in the raised water (line 322). Hub profile: CPU p95 1.5 ms, GPU p95 5.0 ms, no errors. The verifier passes.
+
+## 2026-12-05 · 2b Ring statue and dimmer great windows
+
+- **Ring statue** (owner: "I assume its supposed to be a statue?"): the block figure is redrawn as a hooded penitent saint on a stepped plinth. The robe flares to the hem and has fold lines; the face sits in the hood's shadow; the hands rest on a sword held point down. It is lit from the upper left.
+- **Great windows** (owner: "they stand out too much"): the glass leans toward the stone colour, its glow is about halved (emissive 0.10–0.24) and it sits deeper in the haze, so the window reads as a soft light in the massif. The broken-pane shards are dimmed to match.
+- Captures are in `docs/reviews/m02b/hub/statue-window/`; self-checked at zoom. The verifier passes.

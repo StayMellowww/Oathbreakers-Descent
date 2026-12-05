@@ -341,17 +341,59 @@ function font(rect, tick) {
   }
 }
 
+// A hooded penitent saint on a stepped plinth, hands folded on the pommel of a sword held point
+// down: a frontal figure whose robe flares to the hem, lit from the upper left (rim on the left
+// edge, the right side in shade), with fold lines and a dark face opening under the hood.
 export function statue(rect, x, base) {
-  const m = { z: 0.24 };
-  rect(x - 10, base - 10, 20, 10, STONE.base, m);
-  rect(x - 10, base - 10, 20, 1, STONE.lip, { ...m, ny: -0.85 });
-  rect(x - 5, base - 46, 10, 36, STATUE, m);
-  rect(x - 6, base - 36, 12, 26, STATUE, m);
-  rect(x + 3, base - 46, 3, 36, STATUE_DARK, { ...m, nx: 0.6 });
-  rect(x - 4, base - 54, 8, 9, STATUE, { ...m, ny: -0.4 });
-  rect(x - 2, base - 50, 4, 4, STATUE_DARK, m);
-  rect(x - 9, base - 62, 1, 52, STATUE_DARK, m);
-  rect(x - 10, base - 64, 3, 3, STATUE, m);
+  const m = { z: 0.24 }, lit = { ...m, nx: -0.7, ny: -0.3 }, shade = { ...m, nx: 0.7 };
+  const LIGHT = [0.46, 0.50, 0.50], DEEP = [0.12, 0.14, 0.15];
+  // Plinth: footing, die and cap.
+  rect(x - 11, base - 4, 23, 4, STONE.base, m);
+  rect(x - 11, base - 4, 23, 1, STONE.lip, { ...m, ny: -0.85 });
+  rect(x - 9, base - 13, 19, 9, STONE.base, m);
+  rect(x - 9, base - 13, 1, 9, STONE.lip, lit);
+  rect(x + 8, base - 13, 2, 9, STONE.dark, shade);
+  rect(x - 10, base - 15, 21, 2, STONE.base, m);
+  rect(x - 10, base - 15, 21, 1, STONE.lip, { ...m, ny: -0.85 });
+  // Robe and hood as one row profile, feet to crown.
+  const top = base - 58, foot = base - 15;
+  const half = y => {
+    const u = (foot - y) / (foot - top); // 0 at the hem, 1 at the crown
+    if (u < 0.08) return 8;                         // hem flare
+    if (u < 0.62) return Math.round(7 - u * 3);     // robe narrowing to the waist and chest
+    if (u < 0.74) return 6;                         // shoulders
+    if (u < 0.78) return 4;                         // neck under the hood
+    return Math.max(1, Math.round(5 * Math.sqrt(Math.max(0, 1 - ((u - 0.78) / 0.22) ** 2)))); // hood dome
+  };
+  for (let y = top; y < foot; y++) {
+    const h = half(y);
+    rect(x - h, y, h * 2 + 1, 1, STATUE, m);
+    rect(x - h, y, 1, 1, LIGHT, lit);
+    rect(x + h - 1, y, 2, 1, STATUE_DARK, shade);
+  }
+  // Robe folds and the hem.
+  rect(x - 3, foot - 22, 1, 20, STATUE_DARK, m);
+  rect(x + 3, foot - 18, 1, 16, STATUE_DARK, m);
+  rect(x - 8, foot - 1, 17, 1, STATUE_DARK, m);
+  // Face in the hood's shadow, and the hood's lit brow.
+  rect(x - 1, top + 5, 3, 4, DEEP, m);
+  rect(x - 2, top + 6, 1, 2, STATUE_DARK, m);
+  rect(x + 2, top + 6, 1, 2, STATUE_DARK, m);
+  rect(x - 2, top + 4, 5, 1, LIGHT, { ...m, ny: -0.6 });
+  // Sword held point down before the robe: blade, guard, grip, and the folded hands on the pommel.
+  rect(x, foot - 20, 1, 18, LIGHT, lit);
+  rect(x + 1, foot - 20, 1, 18, STATUE_DARK, m);
+  rect(x - 4, foot - 21, 9, 2, STATUE, m);
+  rect(x - 4, foot - 21, 9, 1, LIGHT, { ...m, ny: -0.6 });
+  rect(x, foot - 25, 2, 4, STATUE_DARK, m);
+  rect(x - 3, foot - 29, 7, 4, STATUE, m);
+  rect(x - 3, foot - 29, 7, 1, LIGHT, { ...m, ny: -0.6 });
+  rect(x + 2, foot - 28, 2, 3, STATUE_DARK, m);
+  // Sleeves falling from the shoulders to the hands.
+  rect(x - 6, foot - 32, 3, 6, STATUE_DARK, m);
+  rect(x + 4, foot - 32, 3, 6, STATUE_DARK, m);
+  // A little frost on the shoulders and hood.
+  rect(x - 6, foot - 33, 3, 1, [0.80, 0.80, 0.92], { ...m, e: 0.08 });
 }
 
 function doors(rect) {
