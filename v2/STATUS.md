@@ -2,7 +2,7 @@
 
 Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([2b hub](docs/reviews/m02b-hub.md)).
 
-**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. Three items await owner review: the code-drawn descent backdrops (now layered with fog bands and a graveyard foreground; latest captures `docs/reviews/m02b/hub/layers-final/`), the Ring crossing (the owner has not decided yet) and the Narthex hub rooms with the wall jump. The owner approved the Emberwick-base movement and the round 13 Vessel (2026-12-04).
+**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. Next: NPC figures and dialogue, the inventory shell, hub ambience and the Malakor V1 baseline. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
 
 ## Milestones
 
@@ -28,7 +28,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
   - [x] Round 6 from owner direction: no skin or hand, a hood void with glowing eyes, blinks, and an idle look-around (side, front and back hood views). The critic cleared it.
   - [x] Owner approved the round 6 rig (2026-12-03).
   - [x] Built and lit the Reliquary Ring crossing: a G-buffer renderer with lighting, shadows, fog, shafts and bloom, plus debug views; material modules; the room at `?room=ring`. The critic took two rounds and cleared round 2 for owner review. [Ring review](docs/reviews/m02b-ring.md)
-  - [ ] Owner review of the Ring crossing (`docs/reviews/m02b/ring/captures-r3/`).
+  - [x] Owner approved the Ring crossing with the hub (2026-12-05).
   - [x] Owner supplied a simplified Vessel concept (2026-12-04, `refs/owner-concepts/vessel-simplified.png`). The rig was redrawn to match: a grey-violet hood, a black void with one glowing eye, a floating spiked halo, hand-drawn capes, stick legs, an outline, and effects for the crescent slash, cast sparkles, dash streaks and focus aura. The critic cleared round 8.
   - [x] ~~Owner review of the simplified Vessel (round 8).~~ Superseded: the owner still found it off and asked to match the Emberwick demo.
   - [x] Emberwick base (2026-12-04). Played and measured the demo; the study is in [docs/reference/emberwick.md](docs/reference/emberwick.md). Movement now follows the measured profile (8×16 body, `MOVE` in `physics.js`). Rooms were re-cut to 32 px rises. The Vessel is a live spring rig with planted legs and a lagging cape. Critic rounds 9–13: round 13 is cleared.
@@ -64,9 +64,9 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
       - Two critic rounds; cleared for the owner. Profile: CPU p95 1.2 ms, GPU p95 5.8 ms. Final captures: `docs/reviews/m02b/hub/layers-final/`. [Review](docs/reviews/m02b-hub.md#layered-backdrops-and-the-graveyard-foreground)
     - [x] Foreground quality pass and the Ring fence (owner, 2026-12-05): crumbled arcade-block arches, clean headstones grounded on mounds (fixed a draw offset that floated them), shrubs between graves, a wrought-iron fence behind the Ring, and higher water under the Ring deck, whose arcade now meets the deck flush with footed piers. Captures: `docs/reviews/m02b/hub/fore-qc/`.
     - [x] Ring statue redrawn as a hooded saint with a sword, and the great windows dimmed (owner, 2026-12-05). Captures: `docs/reviews/m02b/hub/statue-window/`.
-    - [ ] Owner review of the descent backdrops (`docs/reviews/m02b/hub/descent-final/`; play any hub room). Main open question: whether the falls read as water in motion, since in stills they can suggest pale columns.
-    - [ ] Owner review of the hub and the Ring (latest captures: `docs/reviews/m02b/hub/flood-r3/`, `windows-r3/` and `ring-detail-r2/`; play from `/v2/?room=ring` or `?room=choir-gallery`).
-  - [ ] NPC figures and dialogue, inventory shell, hub ambience, and the Malakor V1 baseline (after the owner's hub review).
+    - [x] Owner approved the descent backdrops (2026-12-05) (`docs/reviews/m02b/hub/descent-final/`).
+    - [x] Owner approved the hub and the Ring (2026-12-05) (final captures: `docs/reviews/m02b/hub/flood-r3/`, `windows-final/`, `ring-detail-r2/`, `fore-qc/` and `statue-window/`).
+  - [ ] NPC figures and dialogue, inventory shell, hub ambience, and the Malakor V1 baseline (unblocked by the hub approval on 2026-12-05).
 - [ ] 3 · One boss
 - [ ] 4 · Regions
 - [ ] 5 · Finish
@@ -75,7 +75,6 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
 
 - Layered-backdrop polish the critic deferred (graves in the Undercroft pool, the glow on foundations, the West far band): [review](docs/reviews/m02b-hub.md#layered-backdrops-and-the-graveyard-foreground).
 - Hub look, still open after the detail, backdrop and fill passes: falling ash and sparse lower floor faces. Doors still cut with no fade.
-- Owner decision: the Ring crossing: still undecided. The hub connects to it through five doors, with no other Ring layout change.
 - The wall-jump steering lock (6 ticks) and wall grace (100 ms) were chosen, not measured. Tune them in play.
 - Drowning returns the Vessel to the last grounded spot outside a pool. A pool beside a long fall could chain drownings; pools need a safe ledge within reach. At zero masks the whole practice game resets (no save system yet).
 - The great window is whole in the Ring and East Walk at every camera. In the Choir it is whole in 21 of 33 views; the trial arch and high slab cross it at camX 210–320. Moving those play pieces would fix it.
@@ -91,7 +90,6 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
 - Iris Xe hardware-floor performance run, physical controller play and audible output check are still pending from Milestone 1.
 - The vertical transition has no visual fade yet; it cuts on the tick the body leaves the edge.
 - Greybox foreground pillars are nearly as dark as the hero. The lit art pass needs value separation or rim light on them. (The Ring uses lit masonry and lantern pools; the grey-box rooms are unchanged.)
-- The Ring assumes sacrificed Relics glow in its sockets. The owner needs to confirm this.
 - Ring performance has only been measured on an RTX 4070 Ti and on SwiftShader; it still needs an Iris Xe run.
 
 ## Verify
@@ -101,5 +99,5 @@ node v2/tools/verify-rooms.mjs --out v2/docs/reviews/m01/tick-traces.json
 node v2/tools/capture.mjs
 node v2/tools/capture.mjs --out v2/docs/reviews/m02b/ring/captures-r3 --profile-scene ring
 node v2/tools/verify-rooms.mjs --out v2/docs/reviews/m02b/hub/tick-traces.json
-node v2/tools/capture.mjs --out v2/docs/reviews/m02b/hub/fill-r3 --frames 600 --profile-scene hub --scene east-bridge   # add more --scene ids as needed
+node v2/tools/capture.mjs --out v2/docs/reviews/m02b/hub/<pass>-r1 --frames 600 --profile-scene hub --scene east-bridge   # add more --scene ids as needed
 ```

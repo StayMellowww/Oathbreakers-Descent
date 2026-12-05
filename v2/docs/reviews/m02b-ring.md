@@ -1,5 +1,7 @@
 # Milestone 2b · Reliquary Ring crossing
 
+> **Pruned 2026-12-05:** superseded capture rounds and rig sheets linked below were removed from the working tree after owner approval. Only the final round of each pass is kept. The earlier ones are in git history at commit `64d7c00` (`git show 64d7c00:v2/docs/reviews/<path>`).
+
 The owner approved the round 6 Vessel and said "Start the Ring" on 2026-12-03. This document covers the first lit room: the single-screen Reliquary Ring crossing, built against the [cathedral anchor](../../../main-ref/Gothic%20Cathedral%20of%20Mist%20and%20Light.png) and the locked [`ring-crossing.png`](../../refs/locked/ring-crossing.png). Everything on screen is drawn in code. No image files are added and there were no FAL charges.
 
 Play it at `v2/?room=ring`. `G` cycles the debug views.

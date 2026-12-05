@@ -1,5 +1,7 @@
 # Milestone 2b · Motion references
 
+> **Pruned 2026-12-05:** superseded capture rounds and rig sheets linked below were removed from the working tree after owner approval. Only the final round of each pass is kept. The earlier ones are in git history at commit `64d7c00` (`git show 64d7c00:v2/docs/reviews/<path>`).
+
 Owner approval on 2026-12-03 covered the locks, the reduced sprite fitting set, the accent and lore defaults, and the $1.05 motion budget. The locked files and lock notes are in [`refs/locked/`](../../refs/locked/README.md). The clips are references only and never ship.
 
 ## Spend

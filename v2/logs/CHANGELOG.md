@@ -408,3 +408,15 @@
 - **Ring statue** (owner: "I assume its supposed to be a statue?"): the block figure is redrawn as a hooded penitent saint on a stepped plinth. The robe flares to the hem and has fold lines; the face sits in the hood's shadow; the hands rest on a sword held point down. It is lit from the upper left.
 - **Great windows** (owner: "they stand out too much"): the glass leans toward the stone colour, its glow is about halved (emissive 0.10–0.24) and it sits deeper in the haze, so the window reads as a soft light in the massif. The broken-pane shards are dimmed to match.
 - Captures are in `docs/reviews/m02b/hub/statue-window/`; self-checked at zoom. The verifier passes.
+
+## 2026-12-05 · 2b owner approvals
+
+- The owner approved the descent backdrops, the hub rooms and the Ring crossing, closing the 2b hub review. The owner also confirmed that sacrificed Relics fill and glow in the Ring's sockets, which the Ring already does. No code changes. The NPC, inventory, ambience and Malakor baseline work is unblocked.
+
+## 2026-12-05 · V2 cleanup (owner request)
+
+- Removed the Kilo Code leftovers: `kilo.json` and the `.kilo/` ignore rule.
+- Deleted the root `node_modules/` (453 MB, untracked). It held only V1's Electron and electron-builder; V2 tools use Node built-ins only. Run `npm install` if V1 packaging is ever needed again.
+- Pruned 879 superseded review captures (≈ 156 MB) after the owner approved the hub: intermediate hub rounds, the scratched fog pass, Ring captures r1–r2 and Vessel rig sheets and captures before round 13. The final round of each pass, the FAL reference rounds, clips and keyframes stay. The pruned files are in git history at `64d7c00`, and each affected review now says so.
+- Kept V1 (`src/`, `tools/`, `docs/`, `assets/`, `index.html`, Electron files): AGENTS.md treats it as read-only porting source, and the Malakor V1 baseline comes next.
+- The room verifier passes unchanged.

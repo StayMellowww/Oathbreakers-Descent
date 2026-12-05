@@ -1,5 +1,7 @@
 # Milestone 2b · Narthex hub and wall jump
 
+> **Pruned 2026-12-05:** superseded capture rounds and rig sheets linked below were removed from the working tree after owner approval. Only the final round of each pass is kept. The earlier ones are in git history at commit `64d7c00` (`git show 64d7c00:v2/docs/reviews/<path>`).
+
 On 2026-12-04 the owner asked to go ahead with the hub while the Reliquary Ring review is still open. Their direction:
 - Keep the layout as close to the [main ref](../../../main-ref/Gothic%20Cathedral%20of%20Mist%20and%20Light.png) as possible.
 - Bring the Emberwick playtest notes ([study](../reference/emberwick.md)) into our own style.
