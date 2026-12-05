@@ -267,6 +267,19 @@ async function capture() {
     ["under-zero", "Undercroft bridge with every Relic sacrificed", "hub:undercroft:420:288:zero"],
     ["under-dark", "Undercroft: the stripped Vessel's own light against the dark quay wall", "hub:undercroft:690:232:zero"],
     ["under-door", "Undercroft: standing at the stair door shows the Up chevron", "hub:undercroft:36:200"],
+    // NPCs (Milestone 2b): each figure at work, then mid-conversation (talk:<room>:<npc>:<point>).
+    ["npc-cassian", "West Walk: Cassian at the anvil, the talk cue over his head", "hub:west-walk:612:296"],
+    ["npc-maelis", "West Walk: Maelis by her confessional", "hub:west-walk:76:152"],
+    ["npc-vespera", "Choir Gallery: Vespera on her perch", "hub:choir-gallery:500:120"],
+    ["npc-roland", "Choir Gallery: Roland turned to the Vessel at the muster desk", "hub:choir-gallery:858:288"],
+    ["npc-cassian-work", "West Walk: Cassian's hammer landing on the anvil, the Vessel away", "hub:west-walk:400:296:t270"],
+    ["npc-roland-work", "Choir Gallery: Roland writing at the desk, the Vessel away", "hub:choir-gallery:760:288:t90"],
+    ["talk-cassian", "Talking to Cassian: his greeting typed out", "talk:west-walk:cassian:full"],
+    ["talk-maelis-menu", "Talking to Maelis: her topics, the second selected", "talk:west-walk:maelis:menu"],
+    ["talk-vespera", "Talking to Vespera, every Relic given: mid-typing", "talk:choir-gallery:vespera:typing:zero"],
+    ["talk-roland-menu", "Talking to Roland: his topics", "talk:choir-gallery:roland:menu"],
+    ["talk-maelis-zero", "Talking to Maelis with every Relic given: the long topic list", "talk:west-walk:maelis:menu:zero"],
+    ["talk-vespera-menu", "Talking to Vespera: her topics, the box below her perch", "talk:choir-gallery:vespera:menu"],
   ];
   const stages = values.scene ? availableStages.filter(([scene]) => values.scene.includes(scene)) : availableStages;
   if (values.scene?.some(scene => !availableStages.some(([id]) => id === scene))) {

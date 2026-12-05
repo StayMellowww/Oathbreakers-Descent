@@ -2,6 +2,7 @@ import { Camera } from "../engine/camera.js";
 import { hitsBox, rect } from "../engine/physics.js";
 import { RELICS } from "./armory.js";
 import { Player } from "./player.js";
+import { Talk, speakerAt, speakerX } from "./npcs.js";
 import { arrivalAt, buildRoom, doorAt, poolAt, portalAt, verticalExitAt } from "./rooms.js";
 import { CONFIG } from "../config.js";
 
@@ -52,6 +53,10 @@ export class Practice {
     this.player = new Player({
       gates: RELICS.map(relic => relic.id), spent: {}, slots: [0, null], active: 0, hp: 3, soul: 0,
     }, this.cue);
+    // The campaign record NPCs read (Keepers fallen, Relics given, Confessions). It starts as a new
+    // game: the practice build strips the Vessel to prove zero-Relic routes, but no Relic has been
+    // given in the story yet, so the NPCs speak as at a first meeting. No save system yet.
+    this.campaign = { kills: [], gates: [], pages: [], presented: [], rolandRedeemed: false, witness: false };
     this.enter(this.start);
   }
 
@@ -69,6 +74,7 @@ export class Practice {
     this.safe = { x: this.player.x, feet: this.player.feet };
     this.splash = null;
     this.lock = 0;
+    this.talk = null;
   }
 
   // Through a door: arrive at the matching door of the destination room.
@@ -85,6 +91,7 @@ export class Practice {
     this.safe = { x: this.player.x, feet: this.player.feet };
     this.splash = null;
     this.lock = 0;
+    this.talk = null;
     this.cue("door");
   }
 
@@ -99,6 +106,7 @@ export class Practice {
     // The body is mid-air at a seam: a drowning before it lands returns it to the room's spawn.
     this.safe = this.room.spawn ? { ...this.room.spawn } : { x: this.player.x, feet: this.player.feet };
     this.splash = null;
+    this.talk = null;
     this.camera.reset(this.room, this.player);
   }
 
@@ -130,8 +138,32 @@ export class Practice {
     const locked = this.lock > 0;
     if (locked) this.lock--;
     const upPressed = !locked && Boolean(input.up) && !this.upHeld;
+    const downPressed = Boolean(input.down) && !this.downHeld;
     this.upHeld = Boolean(input.up);
+    this.downHeld = Boolean(input.down);
     if (locked) input = { move: 0 };
+    // Talking: the Vessel stands still and the presses drive the conversation. Up at an NPC opens
+    // it; Jump or Attack advances or picks; Dash leaves.
+    let talking = false;
+    if (this.talk) {
+      this.talk.instant = Boolean(this.instantText);
+      if (!this.talk.closed) this.talk.step({ confirm: input.jump || input.command === "attack", cancel: input.command === "dash", up: upPressed, down: downPressed });
+      if (this.talk.closed) {
+        this.lastTalk = { tick: this.tick, id: this.talk.id, heard: [...this.talk.heard] };
+        this.talk = null;
+      }
+      talking = true;
+      input = { move: 0 };
+    } else if (upPressed) {
+      const npc = speakerAt(room, player);
+      if (npc) {
+        this.talk = new Talk(npc, this.campaign, this.cue);
+        player.b.facing = speakerX(npc) >= player.x ? 1 : -1;
+        player.b.vx = 0;
+        talking = true;
+        input = { move: 0 };
+      }
+    }
     player.step(input, room, target);
     stepTarget(target, player);
 
@@ -166,7 +198,7 @@ export class Practice {
       camera.follow(room, player);
     } else {
       const portal = portalAt(room, player);
-      const door = portal ? null : doorAt(room, player, upPressed);
+      const door = portal ? null : doorAt(room, player, upPressed && !talking);
       const edge = portal || door ? null : verticalExitAt(room, player);
       if (portal) this.enter(portal.destination, true);
       else if (door) this.travel(door);

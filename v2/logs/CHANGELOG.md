@@ -420,3 +420,33 @@
 - Pruned 879 superseded review captures (≈ 156 MB) after the owner approved the hub: intermediate hub rounds, the scratched fog pass, Ring captures r1–r2 and Vessel rig sheets and captures before round 13. The final round of each pass, the FAL reference rounds, clips and keyframes stay. The pruned files are in git history at `64d7c00`, and each affected review now says so.
 - Kept V1 (`src/`, `tools/`, `docs/`, `assets/`, `index.html`, Electron files): AGENTS.md treats it as read-only porting source, and the Malakor V1 baseline comes next.
 - The room verifier passes unchanged.
+
+## 2026-12-05 · 2b NPC figures and dialogue
+
+- **Figures** (`src/game/npc-rig.js`): Cassian, Maelis, Vespera and Roland drawn by code with the Vessel's raster, sculpt and outline method, plus a seam pass that shades a part where it passes behind a nearer shape. Idle loops: Cassian hammers (sparks on the strike), Roland writes, Maelis listens, and Vespera's wings breathe while a feather drifts down. Each figure turns to the Vessel within 64 px. A talk cue shows over the head while the Vessel can talk. Vespera's halo is a light.
+- **Tuning across four capture rounds:**
+  - Round 1: small heads and lit mid-tone cloth read as brown lumps.
+  - Round 2: Vessel proportions (head about half the height) and fewer, larger value shapes.
+  - Round 3: near-black cloth with glowing features (beard, wimple, gilt, crest, halo).
+  - Root cause, found in round 3: at depth 0.2 the Vessel's personal light lit any NPC beside it. The figures now draw on the actor layer (0.15), which that light skips.
+- **Forge station:** the anvil moved from x + 34 to x + 14, so Cassian's hammer lands on it.
+- **Conversations** (`src/game/npcs.js`, `practice.js`, `main.js`, `index.html`, `practice.css`, `audio.js`):
+  - Up beside an NPC opens a conversation. It runs on the simulation tick: Jump or Attack to advance or pick, Up and Down to choose, Dash to leave. Keyboard Escape and the digits 1–9 also work, and topics can be clicked.
+  - The ported V1 dialogue box sits at the top of the presentation rectangle and scales with it. It has a live region for screen readers and per-device hints. Reduced motion shows whole lines, and the first press turns the page.
+  - Each typed syllable plays a voice murmur pitched per speaker.
+- **Dialogue rewrite** (owner direction, 2026-12-05): `src/game/narrative.js` is rewritten so the plot is clear from the NPCs. Each NPC now has standing questions that carry the plot. V1's greetings, Relic reactions and Confession responses are kept and lightly clarified. Item and lore cards keep the V1 cryptic text. PORTING records the change.
+- **Fixed:** in the topics menu, the box kept the previous speaker's last line. The menu now shows the line just spoken.
+- **Tools:**
+  - Hub capture stages accept `t<n>` (ticks to run).
+  - New `talk:<room>:<npc>:<typing|full|menu>[:zero]` stages.
+  - Ten NPC and talk scenes added to the capture tool.
+  - The verifier checks each NPC with every Relic worn and with all given, and checks that the standing questions cover the plot's key ideas. [Review](../docs/reviews/m02b-npcs.md)
+- **Critic rounds 1–3** (ready for owner review): every finding applied.
+  - **Round 1:**
+    - NPCs read a separate campaign record (`game.campaign`), so the practice build's stripped Vessel no longer skews their lines.
+    - The talk range is measured from the drawn figure (24 px).
+    - A true anvil, Maelis's blindfold band and tails, and a darker gown for Vespera.
+    - Plot gaps filled: the stayed warrant and the coming judgment, the Confessions giving the dead a say, and Vespera's motive. Contradictions and tone breaks fixed.
+    - The box drops below a high speaker, never drops below 11 px text, takes Enter and clicks, and the Vessel stops when a conversation opens.
+  - **Round 2:** the topic list scrolls vertically; staging records a reachable late campaign; the anvil and hammer are lit; Roland's first greeting matches the stay.
+  - **Round 3:** a one-column topic list, so Up and Down step in order. On small screens the hint is hidden and a low box drops into the letterbox. Final captures: `docs/reviews/m02b/npc/r7/`.

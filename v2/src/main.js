@@ -5,6 +5,7 @@ import { Renderer } from "./engine/renderer.js";
 import { Practice } from "./game/practice.js";
 import { ROOM_IDS } from "./game/rooms.js";
 import { VIEWS } from "./engine/renderer.js";
+import { figurePlace } from "./game/npc-rig.js";
 
 const canvas = document.querySelector("#game");
 const error = document.querySelector("#error");
@@ -12,6 +13,13 @@ const sound = document.querySelector("#sound");
 const roomLabel = document.querySelector("#room");
 const masks = document.querySelector("#masks");
 const controls = document.querySelector("#controls");
+const dialogue = document.querySelector("#dialogue");
+const speakerName = document.querySelector("#speaker-name");
+const speakerTitle = document.querySelector("#speaker-title");
+const speechTyped = document.querySelector("#speech-typed");
+const speechFull = document.querySelector("#speech-full");
+const topicList = document.querySelector("#topics");
+const talkHint = document.querySelector("#talk-hint");
 const query = new URLSearchParams(location.search);
 const verify = query.has("verify");
 const keyboardHelp = controls.textContent;
@@ -45,6 +53,70 @@ function start() {
   const test = { paused: false, frame: null, drawing: null };
   let audioPending = null;
   let shownRoom, shownDevice, shownHealth;
+  const shownTalk = { talk: null, page: null, shown: -1, menu: null, choice: -1, layout: "", device: null };
+
+  // The dialogue box follows the presentation rectangle; --u is one logical pixel in CSS pixels.
+  function placeDialogue() {
+    const v = renderer.viewport, dpr = globalThis.devicePixelRatio || 1;
+    if (!v) return;
+    const key = `${v.x},${v.y},${v.width},${v.height},${canvas.height},${dpr}`;
+    if (key === shownTalk.layout) return;
+    shownTalk.layout = key;
+    dialogue.style.setProperty("--u", `${v.width / 640 / dpr}px`);
+    dialogue.style.setProperty("--px", `${v.x / dpr}px`);
+    dialogue.style.setProperty("--pt", `${v.y / dpr}px`);
+    dialogue.style.setProperty("--pb", `${(canvas.height - v.y - v.height) / dpr}px`);
+  }
+
+  function renderTalk() {
+    const talk = game.talk;
+    if (!talk) {
+      if (shownTalk.talk) { dialogue.hidden = true; shownTalk.talk = null; }
+      return;
+    }
+    placeDialogue();
+    if (talk !== shownTalk.talk) {
+      Object.assign(shownTalk, { talk, page: null, shown: -1, menu: null, choice: -1, device: null });
+      speakerName.textContent = talk.name;
+      speakerTitle.textContent = talk.title ?? "";
+      // World y is screen y: the camera never moves vertically (AGENTS.md).
+      dialogue.classList.toggle("low", figurePlace(talk.npc, null).top < 180);
+      dialogue.hidden = false;
+    }
+    if (talk.line !== shownTalk.page) {
+      shownTalk.page = talk.line;
+      speechFull.textContent = talk.line;
+      shownTalk.shown = -1;
+    }
+    const letters = Array.from(talk.line);
+    const shown = reduced.matches || !talk.page ? letters.length : talk.shown;
+    if (shown !== shownTalk.shown) {
+      shownTalk.shown = shown;
+      speechTyped.textContent = letters.slice(0, shown).join("");
+    }
+    if (talk.menu !== shownTalk.menu || talk.choice !== shownTalk.choice) {
+      shownTalk.menu = talk.menu;
+      shownTalk.choice = talk.choice;
+      topicList.replaceChildren(...(talk.menu ? talk.topics.map(([label], i) => {
+        const item = document.createElement("li");
+        item.textContent = label;
+        item.classList.toggle("selected", i === talk.choice);
+        item.classList.toggle("heard", talk.heard.has(label));
+        item.addEventListener("click", event => { event.stopPropagation(); talk.pick = i; canvas.focus({ preventScroll: true }); });
+        return item;
+      }) : []));
+      topicList.querySelector(".selected")?.scrollIntoView({ block: "nearest" });
+    }
+    if (input.device !== shownTalk.device || talk.menu !== shownTalk.hintMenu) {
+      shownTalk.device = input.device;
+      shownTalk.hintMenu = talk.menu;
+      const [a,, x,,, dash] = input.glyphs;
+      const keyboard = input.device === "keyboard";
+      talkHint.textContent = talk.menu
+        ? (keyboard ? "↑/↓ choose · Space, J or Enter speak · Shift or Esc leave" : `Up/Down choose · ${a} speak · ${dash} leave`)
+        : (keyboard ? "Space, J, Enter or click continue · Shift or Esc leave" : `${a} or ${x} continue · ${dash} leave`);
+    }
+  }
 
   function renderLabels() {
     if (game.room.id !== shownRoom) {
@@ -92,9 +164,18 @@ function start() {
   }
 
   sound.addEventListener("click", toggleSound);
+  // A click on the box turns the page (topics take their own clicks).
+  dialogue.addEventListener("click", () => { if (game.talk && !game.talk.menu) game.talk.press = true; canvas.focus({ preventScroll: true }); });
   document.querySelector("#reset").addEventListener("click", reset);
   canvas.addEventListener("pointerdown", unlockAudio);
   addEventListener("keydown", event => {
+    if (game.talk && !event.repeat && (event.code === "Escape" || event.code === "Enter" || /^Digit[1-9]$/.test(event.code))) {
+      event.preventDefault();
+      if (event.code === "Escape") game.talk.closed = true;
+      else if (event.code === "Enter") game.talk.press = true;
+      else game.talk.pick = Number(event.code.slice(5)) - 1;
+      return;
+    }
     if (!gameplayKeys.has(event.code) || event.target instanceof HTMLButtonElement) return;
     event.preventDefault();
     if (event.code === "KeyV") {
@@ -132,6 +213,7 @@ function start() {
     if (renderer.lost || document.hidden) return;
     const workStart = performance.now();
     let simulationMs = 0;
+    game.instantText = reduced.matches;
     if (!test.paused) {
       for (const event of input.poll(now)) input.queuePad(event);
       const dt = clock.advance(now, () => game.step(test.input?.() ?? input.sample()));
@@ -139,6 +221,7 @@ function start() {
       simulationMs = performance.now() - workStart;
     }
     renderLabels();
+    renderTalk();
     test.drawing = renderer.draw(game, { profile: Boolean(test.frame) });
     test.frame?.({ now, cpuMs: performance.now() - workStart, simulationMs, drawing: test.drawing });
   }

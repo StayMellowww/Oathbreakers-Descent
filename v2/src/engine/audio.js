@@ -143,6 +143,13 @@ export class CathedralAudio {
       for (const [hz, level] of [[110,0.095],[165,0.052],[220,0.038],[330,0.018]]) {
         this.tone(hz, level, 0, 0.85, "triangle", this.combat);
       }
+    } else if (cue.startsWith("voice:")) {
+      // A soft murmur per typed syllable, pitched per speaker (V1 voiceChime).
+      const root = { cassian: 131, maelis: 294, vespera: 392, roland: 165 }[cue.slice(6)] ?? 220;
+      this.voiceStep = ((this.voiceStep ?? 0) + 1) % 5;
+      const hz = root * [1, 1.12, 0.94, 1.06, 0.89][this.voiceStep];
+      this.tone(hz, .022, 0, .07, "triangle", this.combat);
+      this.tone(hz * 2.01, .008, .004, .05, "sine", this.combat);
     } else {
       this.hiss(750, 120, 0.2, 0.22);
     }

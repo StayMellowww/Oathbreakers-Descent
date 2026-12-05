@@ -8,6 +8,8 @@
 // Rooms are wider than a screen, so background layers scroll with parallax (at(f) moves a layer at
 // f × the camera speed). Play solids, props and the Vessel move 1:1; near framing moves faster.
 // Returns the room's lighting record, with light positions in screen space.
+import { drawNpc, drawTalkCue, npcLights } from "./npc-rig.js";
+import { speakerAt } from "./npcs.js";
 import { heroLight } from "./armory.js";
 import { arch, archSpans, banner, candle, chain, flora, hangingLantern, hash, IRON, lantern, STONE, spire, swingLantern, WAX, CLOTH } from "./materials.js";
 import { pierced as pierceWall, solids as drawSolids, windowTracery } from "./ring-art.js";
@@ -321,8 +323,7 @@ function trialArch(rect, a, tick) {
   rect(a.x - 2, top - 2, 4, 5, hue.map(v => v * 0.7), { z: 0.26, e: 0.45 });
 }
 
-// NPC stations: the prop each character will occupy. The figure is added with dialogue later;
-// the station keeps a clear, lit standing place.
+// NPC stations: the prop each character works at. The figures are drawn by npc-rig.js.
 function station(rect, npc, tick) {
   const { x, feet } = npc, m = { z: 0.23 };
   switch (npc.station) {
@@ -345,13 +346,24 @@ function station(rect, npc, tick) {
         const life = (tick * 0.5 + i * 13) % 30;
         rect(hx + 14 + Math.floor(hash(i, 2) * 20), feet - 40 - life, 1, 1, WAX.core, { z: 0.22, e: 1 - life / 34 });
       }
-      const ax = x + 34;
-      rect(ax - 11, feet - 15, 22, 4, IRON.light, { ...m, ny: -0.8 });
-      rect(ax - 11, feet - 15, 22, 1, [0.95, 0.55, 0.30], { ...m, ny: -0.9, e: 0.35 });
-      rect(ax - 11, feet - 15, 1, 10, [0.80, 0.42, 0.20], { ...m, e: 0.25 });
-      rect(ax - 16, feet - 15, 5, 2, IRON.light, m);
-      rect(ax - 4, feet - 11, 8, 6, IRON.base, m);
-      rect(ax - 8, feet - 5, 16, 5, WOOD, m);
+      const ax = x + 14; // Cassian (npc-rig) hammers on it
+      // A true anvil on a stump: tapering horn to the west, a flat face, a narrow waist and splayed
+      // feet, with a glowing bar on the face where the hammer lands.
+      rect(ax - 6, feet - 6, 12, 6, WOOD, m);
+      rect(ax - 6, feet - 4, 12, 1, WOOD_DARK, m);
+      rect(ax - 8, feet - 8, 16, 2, IRON.light, m);
+      rect(ax - 3, feet - 12, 6, 4, IRON.light, m);
+      rect(ax - 8, feet - 8, 1, 2, [0.80, 0.42, 0.20], { ...m, e: 0.3 });   // forge-side rim light
+      rect(ax - 3, feet - 12, 1, 4, [0.80, 0.42, 0.20], { ...m, e: 0.3 });
+      rect(ax - 9, feet - 15, 19, 3, IRON.light, { ...m, ny: -0.8 });
+      rect(ax - 9, feet - 15, 19, 1, [0.52, 0.52, 0.60], { ...m, ny: -0.9, e: 0.1 });
+      rect(ax + 10, feet - 15, 2, 2, IRON.light, m);
+      rect(ax - 13, feet - 15, 4, 2, IRON.light, m);
+      rect(ax - 16, feet - 15, 3, 1, IRON.light, m);
+      rect(ax - 16, feet - 15, 7, 1, [0.95, 0.55, 0.30], { ...m, ny: -0.9, e: 0.35 }); // horn catches the forge
+      rect(ax - 9, feet - 14, 1, 2, [0.80, 0.42, 0.20], { ...m, e: 0.3 });
+      rect(ax - 5, feet - 16, 7, 1, [1.0, 0.55, 0.22], { z: 0.229, e: 0.95 });
+      rect(ax - 4, feet - 17, 5, 1, [1.0, 0.72, 0.36], { z: 0.229, e: 0.6 });
       // Tool rack: tongs and hammers hanging on the hood.
       for (const [tx, len] of [[hx + 52, 14], [hx + 56, 10], [hx + 60, 16]]) rect(tx, feet - 66, 1, len, IRON.light, m);
       break;
@@ -729,6 +741,12 @@ export function paintHub({ batch, rect, game, lips, paintPlayer }) {
     candleCluster(rect, a.x + 32, a.feet, tick, 21 + i * 2, 3);
   }
   for (const n of room.npcs) station(rect, n, tick);
+  const loss = player.state.gates.filter(Boolean).length;
+  const speaker = game.talk ? null : speakerAt(room, player);
+  for (const n of room.npcs) {
+    drawNpc(rect, n, { tick, player, talking: game.talk?.npc === n, loss });
+    if (n === speaker) drawTalkCue(rect, n, tick, player);
+  }
   for (const d of room.doors) door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
   lanterns(rect, spec.lanterns, tick);
   splashRings(rect, game);
@@ -750,7 +768,7 @@ export function hubLighting(game, spec = ROOMS[game.room.id], camX = game.camera
     const p = lanternAt(l, tick);
     return { x: p.x, y: p.y + 5, radius: 150, color: WARM, intensity: 2.4 * flicker(i), shadow: true };
   });
-  world.push(...spec.extraLights);
+  world.push(...spec.extraLights, ...npcLights(room, tick));
   for (const a of room.arches) world.push({ x: a.x, y: a.feet - 10, radius: 60, color: KEEPER_HUE[a.id], intensity: 1.0, shadow: false });
   for (const d of room.doors) if (d.mode === "walk") world.push({ x: d.x, y: d.feet - 18, radius: 60, color: PALE, intensity: 0.7, shadow: false });
   const lights = world

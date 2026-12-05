@@ -2,7 +2,7 @@
 
 Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([2b hub](docs/reviews/m02b-hub.md)).
 
-**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. Next: NPC figures and dialogue, the inventory shell, hub ambience and the Malakor V1 baseline. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
+**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. NPC figures and dialogue are built and await owner review; next come the inventory shell, hub ambience and the Malakor V1 baseline. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
 
 ## Milestones
 
@@ -67,6 +67,13 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
     - [x] Owner approved the descent backdrops (2026-12-05) (`docs/reviews/m02b/hub/descent-final/`).
     - [x] Owner approved the hub and the Ring (2026-12-05) (final captures: `docs/reviews/m02b/hub/flood-r3/`, `windows-final/`, `ring-detail-r2/`, `fore-qc/` and `statue-window/`).
   - [ ] NPC figures and dialogue, inventory shell, hub ambience, and the Malakor V1 baseline (unblocked by the hub approval on 2026-12-05).
+    - [x] NPC figures and conversations (2026-12-05): four code-drawn figures with idle work loops, a talk cue, and the ported dialogue box at the top of the screen. The dialogue was rewritten at the owner's direction so the plot is clear from the NPCs (standing questions per NPC). The verifier drives every conversation. [Review](docs/reviews/m02b-npcs.md), first captures pruned; final captures `docs/reviews/m02b/npc/r7/`.
+    - [x] Critic round 1 (one more round): every finding applied. NPCs now read a separate campaign record, so the practice build's stripped Vessel no longer skews their lines. Also: plot gaps and contradictions fixed, a true anvil, Maelis's blindfold, and the box drops below a high speaker. Captures `docs/reviews/m02b/npc/r6/`.
+    - [x] Critic rounds 2 and 3: findings applied; round 3 cleared it for owner review.
+    - [ ] Owner review of the NPCs and dialogue (play `/v2/?room=west-walk` and `?room=choir-gallery`; captures `docs/reviews/m02b/npc/r7/`). Canon choices to confirm: oathbreaking (refusing the oath on waking), the stayed warrant and the judgment, the Confessions as the dead's say, and Vespera wanting rid of the oath.
+    - [ ] Inventory shell.
+    - [ ] Hub ambience (audio beds, falling ash, door and edge fades; the anvil clang).
+    - [ ] Malakor V1 baseline traces.
 - [ ] 3 · One boss
 - [ ] 4 · Regions
 - [ ] 5 · Finish

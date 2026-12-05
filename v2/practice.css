@@ -22,3 +22,47 @@ canvas { position: absolute; width: 100%; height: 100%; display: block; image-re
 
 html.capture main { height: 100dvh; grid-template-rows: 1fr; }
 html.capture header, html.capture footer { display: none; }
+
+/* Dialogue: V1's DOM dialogue box, placed over the presentation rectangle. --u is one logical
+   pixel in CSS pixels; the box spans logical x 72-568 and hangs 12 px below the top edge. When the
+   speaker stands in the upper half of the screen (Vespera, Maelis) it sits 12 px above the bottom
+   edge instead (.low), so it never covers the speaker. Text never drops below 11 px. */
+#dialogue {
+  position: absolute; box-sizing: border-box;
+  left: calc(var(--px, 0px) + var(--u, 2px) * 72); width: calc(var(--u, 2px) * 496);
+  top: calc(var(--pt, 0px) + var(--u, 2px) * 12);
+  padding: calc(var(--u, 2px) * 7) calc(var(--u, 2px) * 10) calc(var(--u, 2px) * 6);
+  font: max(11px, calc(var(--u, 2px) * 8.5)) / 1.35 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  color: #dcd6e6; background: rgba(8, 7, 14, 0.9);
+  border: 1px solid #4a4160; outline: 1px solid #0a0812; outline-offset: 2px;
+  box-shadow: 0 0 0 calc(var(--u, 2px) * 1) rgba(0, 0, 0, 0.6), inset 0 0 calc(var(--u, 2px) * 12) rgba(70, 50, 110, 0.25);
+}
+#dialogue[hidden] { display: none; }
+#dialogue.low { top: auto; bottom: calc(var(--pb, 0px) + var(--u, 2px) * 12); }
+@media (max-width: 720px) { #dialogue { left: calc(var(--px, 0px) + var(--u, 2px) * 16); width: calc(var(--u, 2px) * 608); } }
+#dialogue::before, #dialogue::after {
+  content: ""; position: absolute; top: -1px; width: calc(var(--u, 2px) * 14); height: calc(var(--u, 2px) * 14);
+  border-top: 2px solid #b79a62;
+}
+#dialogue::before { left: -1px; border-left: 2px solid #b79a62; }
+#dialogue::after { right: -1px; border-right: 2px solid #b79a62; }
+#speaker { margin: 0 0 calc(var(--u, 2px) * 3); font-size: 1.05em; font-weight: normal; font-variant: small-caps; letter-spacing: 0.04em; color: #e6cf98; }
+#speaker small { font-size: 0.72em; font-style: italic; font-variant: normal; letter-spacing: 0; color: #8f86a6; }
+#speech { min-height: 2.8em; }
+/* One column, so Up and Down move straight through the list; it scrolls past four topics (three
+   on small screens, so the box never hides the speaker). */
+#topics { list-style: none; margin: calc(var(--u, 2px) * 4) 0 0; padding: 0; max-height: 5.6em; overflow-x: hidden; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4a4160 transparent; }
+@media (max-width: 1000px) {
+  #topics { max-height: 4.2em; }
+  #speech { min-height: 0; }
+  #talk-hint { display: none; }
+  /* Small screens: a low box drops into the letterbox below the frame where there is one. */
+  #dialogue.low { bottom: 4px; }
+}
+#topics li { cursor: pointer; color: #a79fbd; padding-left: 1.1em; text-indent: -1.1em; }
+#topics li::before { content: "\00a0\00a0"; display: inline-block; width: 1.1em; text-indent: 0; }
+#topics li.heard { color: #7d7690; }
+#topics li.selected { color: #f2ead8; }
+#topics li.selected::before { content: "›"; color: #e6cf98; }
+#talk-hint { margin-top: calc(var(--u, 2px) * 3); font: italic max(10px, 0.72em) system-ui, sans-serif; color: #7b7392; text-align: right; }
+.reader-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

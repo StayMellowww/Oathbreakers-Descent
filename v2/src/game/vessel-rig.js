@@ -165,7 +165,7 @@ export class VesselRig {
 const GW = 48, GH = 40, GX = 24, GY = 32; // key grid and the cell holding the feet centre
 
 // Visit the cells whose centres fall inside a polygon or an ellipse.
-function polygon(pts, visit) {
+export function polygon(pts, visit) {
   const ys = pts.map(p => p[1]);
   for (let y = Math.floor(Math.min(...ys)); y <= Math.ceil(Math.max(...ys)); y++) {
     const cy = y + 0.5, xs = [];
@@ -178,12 +178,12 @@ function polygon(pts, visit) {
       for (let x = Math.ceil(xs[i] - 0.5); x + 0.5 <= xs[i + 1]; x++) visit(x, y);
   }
 }
-function ellipse([cx, cy], rx, ry, visit) {
+export function ellipse([cx, cy], rx, ry, visit) {
   for (let y = Math.floor(cy - ry); y <= Math.ceil(cy + ry); y++)
     for (let x = Math.floor(cx - rx); x <= Math.ceil(cx + rx); x++)
       if (((x + 0.5 - cx) / rx) ** 2 + ((y + 0.5 - cy) / ry) ** 2 <= 1) visit(x, y);
 }
-function segment([ax, ay], [bx, by], visit) {
+export function segment([ax, ay], [bx, by], visit) {
   const n = Math.max(1, Math.ceil(Math.max(Math.abs(bx - ax), Math.abs(by - ay))));
   for (let i = 0; i <= n; i++) visit(Math.floor(ax + (bx - ax) * i / n), Math.floor(ay + (by - ay) * i / n));
 }

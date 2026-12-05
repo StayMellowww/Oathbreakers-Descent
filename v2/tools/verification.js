@@ -1,5 +1,6 @@
 // Imported only by the explicit browser capture entry.
 import { backdropKey, fallRects, greatWindowRect } from "../src/game/hub-backdrop.js";
+import { speakerX } from "../src/game/npcs.js";
 function statistics(values) {
   if (values.length === 0) return null;
   const sorted = [...values].sort((a, b) => a - b);
@@ -43,12 +44,49 @@ export function installVerification({ game, renderer, clock, audio, test }) {
     }
     if (name.startsWith("hub:")) {
       // Hub stages: hub:<room>:<x>:<feet>[:zero], with every Relic worn unless :zero.
-      const [, id, x, feet, zero] = name.split(":");
+      // An optional t<n> field runs n ticks instead of 40 (to catch an NPC mid-action).
+      const [, id, x, feet, ...flags] = name.split(":");
+      const zero = flags.includes("zero") ? "zero" : null;
+      const ticks = Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 40);
       game.enter(id);
       if (zero !== "zero") player.state.gates = [];
       player.place(Number(x), Number(feet));
       player.b.facing = 1;
-      for (let i = 0; i < 40; i++) game.step({ move: 0 });
+      for (let i = 0; i < ticks; i++) game.step({ move: 0 });
+      camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("talk:")) {
+      // talk:<room>:<npc>:<typing|full|menu>[:zero]. The Vessel stands beside the NPC, presses Up,
+      // and the conversation runs to the requested point. Every Relic is worn, and the campaign is
+      // new, unless :zero, which strips the Vessel and records a late campaign (every Relic given,
+      // six Keepers fallen).
+      const [, id, who, at = "full", zero] = name.split(":");
+      game.enter(id);
+      if (zero !== "zero") player.state.gates = [];
+      else Object.assign(game.campaign, {
+        // A reachable late state: every Relic given, six Keepers fallen, the seventh trial paid.
+        gates: ["censer", "wings", "chalice", "aegis", "crown", "veil", "lantern"],
+        kills: ["wrath", "pride", "gluttony", "sloth", "greed", "envy"],
+      });
+      const npc = game.room.npcs.find(n => n.id === who);
+      const side = { cassian: 1, maelis: 1, roland: 1, vespera: -1 }[who] ?? 1;
+      player.place(speakerX(npc) - 16 * side, npc.feet);
+      player.b.facing = side;
+      for (let i = 0; i < 30; i++) game.step({ move: 0 });
+      game.step({ move: 0, up: true });
+      const talk = game.talk;
+      if (!talk) throw new Error(`No conversation with ${who}`);
+      const type = () => { for (let i = 0; i < 600 && !talk.typed; i++) game.step({ move: 0, up: true }); };
+      if (at === "typing") for (let i = 0; i < 60; i++) game.step({ move: 0, up: true });
+      else type();
+      if (at === "menu") {
+        for (let i = 0; i < 8 && !talk.menu; i++) { game.step({ move: 0, up: true, jump: true }); if (!talk.menu) type(); }
+        game.step({ move: 0, up: true, down: true });
+        for (let i = 0; i < 20; i++) game.step({ move: 0, up: true });
+      }
       camera.reset(game.room, player);
       test.drawing = renderer.draw(game);
       collectErrors();

@@ -19,11 +19,17 @@
     <section class="viewport" aria-label="Game">
       <canvas id="game" width="640" height="360" tabindex="0" aria-label="Oathbreaker's Descent practice area" aria-describedby="controls"></canvas>
       <p id="error" role="alert" hidden></p>
+      <div id="dialogue" role="dialog" aria-labelledby="speaker" hidden>
+        <h2 id="speaker"><span id="speaker-name"></span> <small id="speaker-title"></small></h2>
+        <p id="speech"><span id="speech-typed" aria-hidden="true"></span><span id="speech-full" class="reader-only" aria-live="polite"></span></p>
+        <ol id="topics" aria-label="Conversation topics"></ol>
+        <p id="talk-hint"></p>
+      </div>
     </section>
     <footer>
       <p id="room" aria-live="polite"></p>
       <p id="masks"></p>
-      <p id="controls">Move A/D or ←/→ · Jump Space · Attack J · Pogo ↓ + J in air · Wall jump: Space against a wall · Stairs ↑/W · Dash Shift · Sound V</p>
+      <p id="controls">Move A/D or ←/→ · Jump Space · Attack J · Pogo ↓ + J in air · Wall jump: Space against a wall · Stairs and talk ↑/W · Dash Shift · Sound V</p>
     </footer>
   </main>
   <script type="module" src="./src/main.js"></script>

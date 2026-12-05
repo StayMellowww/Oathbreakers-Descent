@@ -11,6 +11,9 @@ import { Practice } from "../src/game/practice.js";
 import { POSES, VESSEL_PALETTE, VesselRig, drawVessel, vesselFittings, vesselPose } from "../src/game/vessel-rig.js";
 import { paintGreybox } from "../src/game/greybox-art.js";
 import { hubRooms, hubRoute, wallJumpProfile } from "./hub-routes.mjs";
+import { ASK, FINAL_WARNING, NAMES } from "../src/game/narrative.js";
+import { FIGURES, drawNpc } from "../src/game/npc-rig.js";
+import { conversation, speakerX } from "../src/game/npcs.js";
 
 const { values } = parseArgs({ options: { out: { type: "string" } } });
 const close = (actual, expected, context) =>
@@ -490,15 +493,94 @@ function vesselRig() {
   return { poses: Object.keys(POSES).length, runPhases: phases.size, looks: looks.length, effects: [...kinds] };
 }
 
+// NPCs: each figure is drawn on the actor layer at about its listed height; Up beside it opens the
+// conversation without moving the Vessel or opening a door; Jump finishes the typed page, then
+// turns it; every topic plays; Leave and Dash both close it without a jump; Up reopens it. The
+// standing questions together tell the plot.
+function conversations() {
+  const npcs = [["west-walk", "cassian"], ["west-walk", "maelis"], ["choir-gallery", "vespera"], ["choir-gallery", "roland"]];
+  const report = [];
+  for (const [room, id] of npcs) {
+    for (const worn of [true, false]) {
+      const game = new Practice(() => {}, room);
+      // "worn": a new campaign. Otherwise every Relic has been given (the campaign record).
+      if (!worn) Object.assign(game.campaign, { gates: ["censer", "wings", "chalice", "aegis", "crown", "veil", "lantern"], kills: ["wrath", "pride", "gluttony", "sloth", "greed", "envy"] });
+      const npc = game.room.npcs.find(n => n.id === id);
+      // The figure: actor depth, height within 2 px of its listing, feet on its mark.
+      let top = Infinity, bottom = -Infinity;
+      drawNpc((x, y, w, h, c, m) => { assert(Math.abs(m.z - 0.15) < 0.011, `${id} draws on the actor layer`); top = Math.min(top, y); bottom = Math.max(bottom, y + h); }, npc, { tick: 0, player: null });
+      const f = FIGURES[id];
+      assert(Math.abs(bottom - top - f.height) <= 3, `${id} figure is ${bottom - top} px tall, listed ${f.height}`);
+      assert.equal(bottom, npc.feet - (f.rise ?? 0), `${id} stands on its mark`);
+      // Talk.
+      const side = f.work > 0 ? -1 : 1;
+      game.player.place(speakerX(npc) + side * 16, npc.feet);
+      for (let i = 0; i < 30; i++) game.step({ move: 0 });
+      const at = { x: game.player.x, feet: game.player.feet, room: game.room.id };
+      game.step({ move: 0, up: true });
+      const talk = game.talk;
+      assert(talk && talk.name === NAMES[id], `Up beside ${id} opens the conversation`);
+      assert.equal(game.room.id, at.room, `Up at ${id} opens no door`);
+      assert.equal(game.player.b.facing, -side, `The Vessel turns to ${id}`);
+      const expected = conversation(id, game.campaign);
+      assert.equal(expected.pages.length, worn ? 1 : 2, `${id}: a sacrifice line only once Relics are given`);
+      let pages = 0, guard = 0;
+      while (!talk.menu && guard++ < 50) {
+        game.step({ move: 0, up: true, jump: true });
+        assert(talk.typed || talk.menu, `${id}: Jump finishes the typed page`);
+        game.step({ move: 0, up: true });
+        game.step({ move: 0, up: true, jump: true });
+        pages++;
+      }
+      assert(talk.menu && pages === expected.pages.length, `${id}: ${pages} greeting pages, then the topics`);
+      assert.equal(talk.topics.at(-1)[0], "Leave");
+      for (const [label] of ASK[id].filter(([, , when]) => !when)) assert(talk.topics.some(t => t[0] === label), `${id} offers "${label}"`);
+      // Play every topic in order, then Leave.
+      for (let i = 0; i < talk.topics.length - 1; i++) {
+        while (talk.choice !== i) { game.step({ move: 0, down: true }); game.step({ move: 0 }); }
+        game.step({ move: 0, jump: true });
+        assert(!talk.menu && talk.page === talk.topics[i][1], `${id}: topic ${i} shows its line`);
+        while (!talk.typed) game.step({ move: 0 });
+        game.step({ move: 0, jump: true });
+        assert(talk.menu, `${id}: back to the topics`);
+        game.step({ move: 0 });
+      }
+      assert.equal(talk.heard.size, talk.topics.length - 1, `${id}: every topic heard`);
+      while (talk.choice !== talk.topics.length - 1) { game.step({ move: 0, down: true }); game.step({ move: 0 }); }
+      game.step({ move: 0, jump: true });
+      assert.equal(game.talk, null, `${id}: Leave closes`);
+      for (let i = 0; i < 20; i++) game.step({ move: 0 });
+      assert(game.player.b.grounded && Math.abs(game.player.x - at.x) < 0.01 && game.player.feet === at.feet, `${id}: the Vessel never moved or jumped`);
+      game.step({ move: 0, up: false });
+      game.step({ move: 0, up: true });
+      assert(game.talk, `${id}: a fresh Up reopens`);
+      game.step({ move: 0, up: true, command: "dash" });
+      assert.equal(game.talk, null, `${id}: Dash leaves`);
+      for (let i = 0; i < 20; i++) game.step({ move: 0, up: true });
+      assert.equal(game.talk, null, `${id}: a held Up does not reopen`);
+      if (worn) report.push({ id, topics: talk.topics.length - 1, pages, height: bottom - top });
+    }
+  }
+  // After the seventh Keeper, Vespera's perch holds only her warning.
+  const late = conversation("vespera", { kills: [0, 1, 2, 3, 4, 5, 6], gates: [], pages: [], presented: [] });
+  assert.deepEqual([late.pages, late.topics.length], [[FINAL_WARNING], 0]);
+  // The standing questions carry the plot: each idea is told by at least one NPC.
+  const told = Object.values(ASK).flat().map(([, line]) => line.toLowerCase()).join(" ");
+  for (const idea of ["abyss", "oath", "seven keepers", "relic", "weaker", "vanguard", "alive", "oathbreak", "warrant", "judged", "remembrance", "roland", "proof", "have a say"])
+    assert(told.includes(idea), `The NPCs' standing questions explain "${idea}"`);
+  for (const lines of [...Object.values(ASK).flat().map(t => t[1])]) assert(lines.length <= 260, `Line fits the box: ${lines.slice(0, 40)}`);
+  return report;
+}
+
 const result = {
   profile: profile(), rooms: roomHeights(), route: traverse(), pogo: pogo(),
   movementWindows: coyoteAndBuffer(), corners: cornerCorrection(),
   clock: clockAndFeedback(), gamepad: gamepad(), ring: ringCrossing(), vessel: vesselRig(),
-  wallJump: wallJumpProfile(), hubRooms: hubRooms(), hub: hubRoute(), hubArt: hubArt(),
+  wallJump: wallJumpProfile(), hubRooms: hubRooms(), hub: hubRoute(), hubArt: hubArt(), npcs: conversations(),
 };
 if (values.out) {
   const path = resolve(values.out);
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(result, null, 2) + "\n");
 }
-console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face) and the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics).`);
+console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}).`);

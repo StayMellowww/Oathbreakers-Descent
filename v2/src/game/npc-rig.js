@@ -1,0 +1,327 @@
+// The four Narthex NPCs, drawn by code every frame with the Vessel's raster method (vessel-rig.js):
+// shapes are filled into a key grid, sculpted (lit tops, shaded undersides and trailing edges)
+// and wrapped in an ink outline. Local space faces right, y grows down, the feet rest on y = 0.
+//
+//   Cassian   a stout old smith, hood thrown back, white beard, leather apron; hammers the anvil
+//   Maelis    a small blind confessor in a black habit, white wimple and a cloth over the eyes
+//   Vespera   a tall, bowed seraph in an ash-lilac gown, drooping wings and a broken halo
+//   Roland    a knight in dulled gilt with a red tabard and crest; writes at the muster desk
+//
+// Each stands at its station mark (rooms.js) plus an offset, faces its work, and turns to the
+// Vessel when it comes within NOTICE px. Animation runs on the simulation tick.
+import { ellipse, polygon, segment } from "./vessel-rig.js";
+
+const NOTICE = 64;
+// Where each figure stands relative to its station mark, and which way it faces at work.
+export const FIGURES = {
+  cassian: { dx: -6, work: 1, height: 22 },
+  maelis: { dx: 0, work: 1, height: 19 },
+  vespera: { dx: 0, rise: 6, work: -1, height: 29 },
+  roland: { dx: 4, work: 1, height: 25 },
+};
+
+// Tones: [light, mid, shade] for sculpted keys, one colour for flat keys. e: emissive floor so
+// the figures never crush into the dark (as the Vessel's hood and cape).
+const TONES = {
+  k: [0.035, 0.03, 0.05],
+  // Cassian
+  cr: [[0.22, 0.19, 0.22], [0.14, 0.12, 0.15], [0.08, 0.07, 0.09]],
+  ca: [[0.40, 0.25, 0.16], [0.28, 0.17, 0.11], [0.17, 0.10, 0.08]],
+  cs: [[0.70, 0.58, 0.50], [0.58, 0.46, 0.40], [0.42, 0.33, 0.30]],
+  cw: [[0.94, 0.92, 0.94], [0.82, 0.80, 0.84], [0.62, 0.60, 0.68]],
+  cb: [0.12, 0.10, 0.11],
+  wd: [0.40, 0.27, 0.17], ir: [[0.80, 0.80, 0.88], [0.54, 0.54, 0.62], [0.34, 0.34, 0.42]], ey: [0.06, 0.04, 0.05],
+  // Maelis
+  mr: [[0.15, 0.14, 0.21], [0.09, 0.085, 0.13], [0.05, 0.05, 0.08]],
+  mq: [[0.32, 0.30, 0.40], [0.25, 0.23, 0.32], [0.18, 0.17, 0.24]],
+  mv: [[0.10, 0.09, 0.15], [0.06, 0.055, 0.09], [0.035, 0.03, 0.05]],
+  mw: [[0.96, 0.94, 0.90], [0.86, 0.84, 0.80], [0.66, 0.64, 0.66]],
+  ms: [[0.80, 0.70, 0.66], [0.70, 0.60, 0.57], [0.55, 0.46, 0.45]],
+  mc: [0.12, 0.10, 0.14], mt: [0.62, 0.58, 0.64], bead: [0.78, 0.74, 0.62],
+  // Vespera
+  vf: [[0.82, 0.80, 0.88], [0.66, 0.64, 0.74], [0.46, 0.44, 0.56]],
+  vl: [0.40, 0.38, 0.50],
+  vr: [[0.52, 0.48, 0.60], [0.40, 0.37, 0.48], [0.27, 0.25, 0.35]],
+  vs: [[0.92, 0.89, 0.92], [0.82, 0.78, 0.84], [0.64, 0.60, 0.68]],
+  vh: [[0.24, 0.22, 0.32], [0.16, 0.15, 0.23], [0.10, 0.09, 0.15]],
+  vq: [0.52, 0.14, 0.22], halo: [0.96, 0.82, 0.52], haloDim: [0.62, 0.50, 0.32], ve: [0.20, 0.16, 0.24],
+  // Roland
+  ri: [[0.40, 0.42, 0.52], [0.25, 0.26, 0.33], [0.14, 0.14, 0.19]],
+  rg: [[0.80, 0.66, 0.36], [0.62, 0.49, 0.26], [0.42, 0.32, 0.18]],
+  rc: [[0.66, 0.18, 0.20], [0.50, 0.12, 0.15], [0.33, 0.07, 0.10]],
+  rC: [[0.26, 0.06, 0.09], [0.18, 0.04, 0.07], [0.11, 0.03, 0.05]],
+  rv: [0.04, 0.035, 0.05], rb: [0.14, 0.10, 0.09], quill: [0.90, 0.88, 0.84], rE: [0.95, 0.80, 0.52],
+};
+const EMISSIVE = {
+  cr: 0.08, ca: 0.20, cs: 0.50, cw: 0.70, mr: 0.06, mq: 0.08, mv: 0.04, mw: 0.60, ms: 0.35, mc: 0.02, mt: 0.45, bead: 0.5,
+  vf: 0.30, vl: 0.16, vr: 0.16, vs: 0.30, vh: 0.10, vq: 0.25, halo: 0.9, haloDim: 0.45,
+  ri: 0.18, rg: 0.45, rc: 0.50, rC: 0.06, quill: 0.4, rE: 0.9, wd: 0.08, ir: 0.25,
+};
+const SCULPT = new Set(Object.entries(TONES).filter(([, v]) => Array.isArray(v[0])).map(([k]) => k));
+// Keys that float free of the outline (glows, the halo).
+const FREE = new Set(["halo", "haloDim"]);
+
+const GW = 64, GH = 56, GX = 32, GY = 48;
+
+function grid() {
+  const cells = new Array(GW * GH).fill(null), body = new Set(), layer = new Array(GW * GH).fill(0);
+  let order = 0;
+  const at = (x, y) => (x + GX < 0 || x + GX >= GW || y + GY < 0 || y + GY >= GH) ? -1 : (y + GY) * GW + x + GX;
+  const put = key => (x, y) => {
+    const i = at(x, y);
+    if (i < 0) return;
+    cells[i] = key;
+    layer[i] = order;
+    if (FREE.has(key)) body.delete(i); else body.add(i);
+  };
+  // Paint only over cells already filled (face details).
+  const over = key => (x, y) => { const i = at(x, y); if (i >= 0 && body.has(i)) cells[i] = key; };
+  return {
+    cells, body, at, layer,
+    e: (c, rx, ry, key) => { order++; ellipse(c, rx, ry, put(key)); },
+    p: (pts, key) => { order++; polygon(pts, put(key)); },
+    s: (a, b, key, w = 1) => { segment(a, b, put(key)); if (w > 1) segment([a[0], a[1] + 1], [b[0], b[1] + 1], put(key)); },
+    d: (x, y, key) => put(key)(Math.floor(x), Math.floor(y)),
+    o: (x, y, key) => over(key)(Math.floor(x), Math.floor(y)),
+    oe: (c, rx, ry, key) => ellipse(c, rx, ry, over(key)),
+  };
+}
+
+const ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
+const mix = (a, b, u) => a + (b - a) * u;
+
+// ---- Figures ----
+
+// Cassian's hammer cycle (100 ticks): rest, raise, slam, hold, return. Returns the arm angle and
+// whether this tick shows the strike (for sparks).
+function hammer(tick, working) {
+  if (!working) return { a: 0.9, strike: false };
+  const t = tick % 100;
+  const REST = 0.5, UP = -2.0, HIT = -0.35;
+  if (t < 40) return { a: REST, strike: false };
+  if (t < 64) return { a: mix(REST, UP, ease((t - 40) / 24)), strike: false };
+  if (t < 68) return { a: mix(UP, HIT, (t - 64) / 4), strike: false };
+  if (t < 80) return { a: HIT, strike: t < 76, impact: t - 68 };
+  return { a: mix(HIT, REST, ease((t - 80) / 20)), strike: false };
+}
+
+// Proportions follow the Vessel's: a head about half the body's height, a short squat body, and
+// a few large value shapes (a pale face or beard against dark cloth) that survive the warm light.
+
+function cassian(g, { tick, working }) {
+  const breathe = Math.sin(tick / 40) * 0.4;
+  g.p([[-4, -5], [-1.2, -5], [-1, 0], [-4.4, 0]], "cb");
+  g.p([[1.2, -5], [4, -5], [4.4, 0], [1, 0]], "cb");
+  g.e([0, -8.4 + breathe * 0.5], 6.8, 5.6, "cr");                     // broad robe
+  g.p([[0.4, -12 + breathe], [5.6, -11], [6.4, -3.4], [0.6, -3]], "ca"); // leather apron
+  const head = [1.2, -16.4 + breathe];
+  g.e([head[0] - 3.4, head[1] + 1.4], 3.4, 3, "cr");                // hood, thrown back
+  g.e(head, 4.4, 4.2, "cs");                                         // bald crown
+  // A great white beard from the cheeks to the chest.
+  g.p([[head[0] - 2, head[1] + 0.6], [head[0] + 4.6, head[1] + 0.2], [head[0] + 4.2, head[1] + 5.4], [head[0] + 1.6, head[1] + 8.4], [head[0] - 1.2, head[1] + 5]], "cw");
+  // Heavy white brow over one small dark eye.
+  for (const dx of [0.6, 1.6, 2.6, 3.4]) g.o(head[0] + dx, head[1] - 1.6, "cw");
+  g.o(head[0] + 2.2, head[1] - 0.6, "ey"); g.o(head[0] + 3.2, head[1] - 0.6, "ey");
+  // Hammer arm from the front shoulder.
+  const { a, strike, impact } = hammer(tick, working);
+  const S = [3, -11.6 + breathe];
+  const hand = [S[0] + Math.cos(a) * 5, S[1] + Math.sin(a) * 5];
+  g.s(S, hand, "cr", 2);
+  const h = a + 0.6, end = [hand[0] + Math.cos(h) * 6.5, hand[1] + Math.sin(h) * 6.5];
+  g.s(hand, end, "wd");
+  const px = -Math.sin(h), py = Math.cos(h);
+  for (const k of [-1, 0, 1]) g.s([end[0] - px * 2 + Math.cos(h) * k, end[1] - py * 2 + Math.sin(h) * k], [end[0] + px * 2 + Math.cos(h) * k, end[1] + py * 2 + Math.sin(h) * k], "ir");
+  g.d(hand[0], hand[1], "cs"); g.d(hand[0] + 0.6, hand[1] + 0.4, "cs");
+  return { strike, impact, end };
+}
+
+function maelis(g, { tick, near }) {
+  const breathe = Math.sin(tick / 46) * 0.35;
+  // She tilts her head to listen; when the Vessel is near she leans toward it.
+  const tilt = near ? 0.8 : Math.sin(tick / 110) * 0.6;
+  g.p([[-3.4, -10 + breathe], [3.4, -10 + breathe], [5.6, 0], [-6, 0]], "mr");         // habit
+  const head = [0.8 + tilt * 0.5, -13.4 + breathe];
+  // Black veil falling behind to the hem, then the white wimple framing the face.
+  g.p([[head[0] - 4.6, head[1] - 2], [head[0] - 1, head[1] - 5.6], [head[0] + 3.4, head[1] - 4.4], [head[0] + 4.8, head[1] - 1], [head[0] - 2, head[1] + 3], [head[0] - 4.4, head[1] + 9], [head[0] - 6.6, head[1] + 13]], "mv");
+  g.e(head, 4.2, 4.3, "mw");
+  g.oe([head[0] + 1.2, head[1] + 0.6], 2.3, 2.6, "ms");
+  // The cloth over her eyes: a dark band two rows deep, knotted behind with pale tails that fall
+  // across the black veil, so her blindness reads in silhouette.
+  for (let x = head[0] - 1.2; x <= head[0] + 4; x++) { g.o(x, head[1] - 0.8, "mc"); g.o(x, head[1] + 0.2, "mc"); }
+  g.p([[head[0] - 0.6, head[1] - 4.4], [head[0] + 3.6, head[1] - 3], [head[0] + 4.6, head[1] - 0.6], [head[0] + 2.4, head[1] - 2.6], [head[0] - 1.2, head[1] - 3.4]], "mv"); // veil brim
+  // White collar, then the hands folded over a rosary.
+  for (const [tx, ty] of [[-4, -0.6], [-5, 0.4], [-5, 1.4], [-6, 2.4], [-4.6, 1.2], [-5, 2.6]]) g.d(head[0] + tx, head[1] + ty, "mt");
+  g.p([[-1.6, -9.6 + breathe], [3.2, -9.6 + breathe], [2.6, -7.6 + breathe], [-1, -7.6 + breathe]], "mw");
+  g.d(3.4, -6 + breathe, "ms"); g.d(4.4, -6 + breathe, "ms");
+  for (const [bx, by] of [[4.4, -5], [4.6, -4], [4.2, -3]]) g.d(bx, by + breathe, "bead");
+}
+
+function vespera(g, { tick, loss }) {
+  const sway = Math.sin(tick / 70);
+  const droop = sway * 0.8;
+  // Back wing: a long fold drooping to her heels, its lower edge scalloped into feathers.
+  const wing = [[-1, -21], [-4.6, -25 + droop * 0.3], [-9, -24 + droop * 0.5], [-11.6, -17 + droop], [-12, -9 + droop], [-11, -3], [-9.6, -5.4 + droop], [-8.4, -2.6], [-7, -6], [-5.6, -4], [-4.4, -9], [-2.6, -14]];
+  g.p(wing, "vf");
+  for (const [a, b] of [[[-3.6, -20], [-10.6, -8 + droop]], [[-6, -23], [-11.4, -15 + droop]]]) g.s(a, b, "vl");
+  g.p([[-2.6, -19], [2.6, -19], [4.4, -6], [5.6, 0], [-6, 0], [-4, -6]], "vr");         // gown
+  for (let x = -6; x <= 5; x++) { g.o(x, -1, "vq"); if ((x + 7) % 3) g.o(x, -2, "vq"); } // the stained hem
+  const shake = loss >= 5 ? (Math.floor(tick / 3) % 2 ? 0.4 : -0.4) : 0;
+  g.s([1.4, -17.6], [3, -10.6 + shake * 0.5], "vr", 2);
+  g.d(3.2 + shake, -10, "vs");
+  // Bowed head: dark hair falling down the back, a pale face turned down.
+  const head = [1.4, -22.4];
+  g.p([[head[0] - 3.6, head[1] - 1.4], [head[0] - 1, head[1] - 4.2], [head[0] + 2.6, head[1] - 3.4], [head[0] + 3.4, head[1] - 0.8], [head[0] + 0.4, head[1] - 1.6], [head[0] - 2, head[1] + 4], [head[0] - 3.2, head[1] + 10], [head[0] - 5, head[1] + 3]], "vh");
+  g.e([head[0] + 0.8, head[1] + 0.6], 2.8, 3, "vs");
+  g.p([[head[0] - 1.6, head[1] - 2.4], [head[0] + 3.6, head[1] - 2.2], [head[0] + 1.6, head[1] - 0.6], [head[0] - 1, head[1] + 1.4]], "vh"); // fringe
+  g.o(head[0] + 2, head[1] + 1, "ve"); g.o(head[0] + 3, head[1] + 1, "ve");
+  // A broken halo, tilted, behind the head.
+  const hc = [head[0] - 1.8, head[1] - 4.4 + sway * 0.4];
+  for (let a = 0; a < Math.PI * 2; a += 0.12) {
+    if (a > 0.5 && a < 1.3) continue; // the break
+    g.d(hc[0] + Math.cos(a) * 4.4, hc[1] + Math.sin(a) * 1.5 + Math.cos(a) * 0.8, a > 3.4 && a < 5.6 ? "halo" : "haloDim");
+  }
+}
+
+function roland(g, { tick, working }) {
+  const breathe = Math.sin(tick / 44) * 0.3;
+  g.p([[-3.4, -5], [-1, -5], [-0.8, 0], [-3.8, 0]], "ri");
+  g.p([[1, -5], [3.4, -5], [3.8, 0], [0.8, 0]], "ri");
+  g.p([[-1, -14 + breathe], [-5, -12.6], [-6.6, -1.6], [-2, -2.6]], "rC");             // cape
+  g.e([0, -9 + breathe * 0.5], 5, 4.8, "rg");                                         // gilt cuirass
+  g.p([[0.6, -11 + breathe], [3.8, -11 + breathe], [4.2, -3.2], [0.6, -3.2]], "rc");   // tabard
+  g.o(2.2, -8, "rg"); g.o(2.2, -7, "rg");
+  for (let x = -4; x <= 4; x++) g.o(x, -5, "rb");
+  g.e([-0.8, -12.2 + breathe], 3.4, 2.2, "rg");                                       // pauldron
+  const head = [0.8, -17 + breathe];
+  // Tall red crest trailing back from the helm.
+  g.p([[head[0] - 0.4, head[1] - 3.4], [head[0] - 2.4, head[1] - 7], [head[0] - 6, head[1] - 6.4], [head[0] - 8, head[1] - 3], [head[0] - 4, head[1] - 4]], "rc");
+  g.e(head, 4.2, 4.2, "ri");
+  // T-shaped visor slit with one warm glint.
+  for (let x = head[0] + 0.4; x <= head[0] + 4.2; x++) g.o(x, head[1] - 0.4, "rv");
+  g.o(head[0] + 2.6, head[1] + 0.6, "rv"); g.o(head[0] + 2.6, head[1] + 1.6, "rv");
+  g.o(head[0] + 3.4, head[1] - 0.4, "rE");
+  const S = [2.4, -11.4 + breathe];
+  if (working) {
+    // Writing: the hand scratches across the roll on the desk.
+    const scratch = (tick % 160) < 110 ? Math.sin(tick * 0.35) * 0.8 + ((tick % 160) / 110) * 2 : 0;
+    const elbow = [5.4, -8.4], hand = [8.4 + scratch, -13];
+    g.s(S, elbow, "rg"); g.s(elbow, hand, "rg");
+    g.s([hand[0] + 0.4, hand[1] - 0.6], [hand[0] + 1.8, hand[1] - 3.6], "quill");
+  } else {
+    // Facing the Vessel: the hand rests on the sword hilt at his hip.
+    g.s(S, [3, -6.6], "rg");
+    g.s([-0.6, -6], [-5, -0.6], "ri");
+    g.d(0, -6.6, "rg"); g.d(3, -6.2, "rg");
+  }
+}
+
+const DRAW = { cassian, maelis, vespera, roland };
+
+// Lit tops, shaded undersides and back edges; a part that passes behind a nearer shape of another
+// material falls into shade along that seam, so overlapping shapes stay separate.
+function sculpt(cells, body, at, layer) {
+  const changes = [];
+  for (const i of body) {
+    const key = cells[i];
+    if (!SCULPT.has(key)) continue;
+    const x = i % GW - GX, y = Math.floor(i / GW) - GY;
+    const same = (dx, dy) => cells[at(x + dx, y + dy)] === key;
+    const behind = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => {
+      const j = at(x + dx, y + dy);
+      return j >= 0 && body.has(j) && cells[j] !== key && SCULPT.has(cells[j]) && layer[j] > layer[i];
+    });
+    if (behind) changes.push([i, 2]);
+    else if (!same(0, -1)) changes.push([i, 0]);
+    else if (!same(0, 1) || !same(-1, 0)) changes.push([i, 2]);
+    else changes.push([i, 1]);
+  }
+  return changes;
+}
+
+function outline(cells, body) {
+  const ring = [];
+  for (const i of body) {
+    const x = i % GW, y = Math.floor(i / GW);
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      const nx = x + dx, ny = y + dy, j = ny * GW + nx;
+      if (nx >= 0 && nx < GW && ny >= 0 && ny < GY && !body.has(j) && !FREE.has(cells[j])) ring.push(j);
+    }
+  }
+  for (const j of ring) cells[j] = "k";
+}
+
+// The figure's world position and facing for this tick.
+export function figurePlace(npc, player) {
+  const f = FIGURES[npc.id] ?? { dx: 0, work: npc.face ?? 1 };
+  const x = npc.x + f.dx, feet = npc.feet - (f.rise ?? 0);
+  const near = player && Math.abs(player.x - x) < NOTICE && Math.abs(player.feet - npc.feet) < 40;
+  const face = near ? (player.x >= x ? 1 : -1) : f.work;
+  return { x, feet, face, near, top: feet - (f.height ?? 20) };
+}
+
+// Figures sit on the actor layer (depth 0.15) with the Vessel, so its personal light, which never
+// lights its bearer, does not wash over an NPC it stands beside either.
+export function drawNpc(rect, npc, { tick, player, talking = false, loss = 0, z = 0.15 }) {
+  const place = figurePlace(npc, player);
+  const near = place.near || talking;
+  const working = !near;
+  const g = grid();
+  const info = DRAW[npc.id]?.(g, { tick, near, working, loss, toward: place.face }) ?? {};
+  const shade = sculpt(g.cells, g.body, g.at, g.layer);
+  for (const [i, tone] of shade) g.cells[i] = [g.cells[i], tone];
+  outline(g.cells, g.body);
+  const ox = Math.round(place.x), oy = Math.round(place.feet);
+  for (let row = 0; row < GH; row++) {
+    let run = null;
+    for (let col = 0; col <= GW; col++) {
+      const cell = col < GW ? g.cells[row * GW + col] : null;
+      const key = cell ? (Array.isArray(cell) ? cell.join(":") : cell) : null;
+      if (run && key === run.key) continue;
+      if (run) {
+        const [base, tone] = run.key.split(":");
+        const colour = tone !== undefined ? TONES[base][Number(tone)] : TONES[base];
+        const left = place.face > 0 ? ox + run.start - GX : ox - (col - GX);
+        rect(left, oy + row - GY, col - run.start, 1, colour, { z, e: EMISSIVE[base] ?? 0 });
+      }
+      run = key ? { key, start: col } : null;
+    }
+  }
+  // Sparks off the anvil when the hammer lands.
+  if (npc.id === "cassian" && info.strike) {
+    const sx = ox + place.face * Math.round(info.end[0]), sy = oy + Math.round(info.end[1]);
+    for (let i = 0; i < 6; i++) {
+      const life = info.impact + 1, ang = -0.4 - i * 0.45;
+      const px = sx + Math.round(Math.cos(ang) * life * (1 + i % 3) * 0.7) * (i % 2 ? 1 : -1);
+      const py = sy + Math.round(Math.sin(ang) * life * 0.9 + life * life * 0.04);
+      rect(px, py, 1, 1, [1.0, 0.70, 0.30], { z: z - 0.01, e: Math.max(0, 1 - life / 9) });
+    }
+  }
+  // A shed feather drifting down from Vespera's wing now and then.
+  if (npc.id === "vespera") {
+    const t = tick % 420;
+    if (t < 200) {
+      const fx = ox - place.face * (9 + Math.round(Math.sin(t / 14) * 3)), fy = oy - 18 + Math.round(t * 0.11);
+      if (fy < npc.feet - 1) rect(fx, fy, 2, 1, TONES.vf[1], { z: z - 0.01, e: 0.3 });
+    }
+  }
+  return { ...place, strike: info.strike && info.impact === 0 };
+}
+
+// The talk cue: a small dark tab with three pale dots over the head while the Vessel can talk.
+export function drawTalkCue(rect, npc, tick, player) {
+  const place = figurePlace(npc, player);
+  const bob = Math.round(Math.sin(tick * 0.12));
+  const x = Math.round(place.x), y = Math.round(place.top) - 10 + bob;
+  rect(x - 6, y, 13, 7, [0.03, 0.03, 0.05], { z: 0.1 });
+  rect(x - 1, y + 7, 3, 1, [0.03, 0.03, 0.05], { z: 0.1 });
+  rect(x, y + 8, 1, 1, [0.03, 0.03, 0.05], { z: 0.1 });
+  for (let i = 0; i < 3; i++) rect(x - 3 + i * 3, y + 3, 1, 1, [0.92, 0.88, 1.0], { z: 0.1, e: 0.8 });
+}
+
+// Lights the figures carry: Vespera's halo.
+export function npcLights(room, tick) {
+  return room.npcs.filter(n => n.id === "vespera").map(n => {
+    const place = figurePlace(n, null);
+    return { x: place.x, y: place.top - 2, radius: 54, color: [0.86, 0.78, 0.98], intensity: 0.9 + 0.1 * Math.sin(tick / 50), shadow: false };
+  });
+}
