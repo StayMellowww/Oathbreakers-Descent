@@ -1,10 +1,10 @@
 # World and room map
 
-The Church made the Vessel so a saint could take an oath on behalf of the dead. Cassian built its body using the breath of the vanguard. Vespera divided the oath's force among seven Keepers. Impaling a Relic returns that force to her and takes something from the Vessel. The five Confessions let Roland put the dead back on the record. Their names are the foundation of the second verdict. [V1 narrative and cast](../../../docs/NARRATIVE_AND_NPCS.md)
+A demon sits behind the Great Door at the foot of the Reliquary, sealed there with the seven heroes who tore his Sins from him. His Church sends the Vessel to kill those heroes, the seven Keepers, and open the Door. Each Relic impaled opens a wing and takes armour from the Vessel; each Keeper killed breaks one of the Door's seven locks. The five Confessions, countersigned by Roland, prove the Archbishop a usurper. The full canon is in [STORY](STORY.md); it replaces the V1 oath premise ([V1 narrative and cast](../../../docs/NARRATIVE_AND_NPCS.md)).
 
 ## Narthex
 
-The Reliquary Ring and resting font occupy the centre of an open cathedral crossing. Cassian's Forge and Maelis's confessional sit on the west walk. Stairs ascend to Vespera's perch and Roland's muster desk. A public stair leads down to the undercroft, where the Abyssal lift waits. The seven arches are split across the gallery, east walk and undercroft. Landings on the return stairs are wide enough to stop and turn. The way to the Ring from each arch remains open while the corresponding trial is undefeated.
+The resting font occupies the centre of an open cathedral crossing (built as the Ring crossing; the Ring itself moves to the Great Door below). Cassian's Forge and Maelis's confessional sit on the west walk. Stairs ascend to Vespera's perch and Roland's muster desk. A public stair leads down to the undercroft, where the Abyssal lift waits. The seven arches are split across the gallery, east walk and undercroft. Landings on the return stairs are wide enough to stop and turn. The way back to the crossing from each arch remains open while the corresponding trial is undefeated.
 
 In Milestone 2b, build the Ring crossing as a single 640×360 screen with a fixed camera. Match the anchor's tiered platforms, indigo stone, pale distance, dark framing and warm lantern focal points. Present the playable crossing beside the [cathedral anchor](../../refs/locked/README.md) for approval before building the other Narthex rooms.
 
@@ -12,24 +12,23 @@ In Milestone 2b, build the Ring crossing as a single 640×360 screen with a fixe
                            Choir gallery
                     Vespera · Roland · Pride · Envy
                                   ↕
-   West walk         ↔      Reliquary Ring      ↔      East walk
+   West walk         ↔     Narthex crossing     ↔      East walk
    Cassian · Maelis         Font · Wrath               Greed · Lust
                                   ↕
                                Undercroft
                           Gluttony · Sloth · lift
-                                  ↕ (seven Keeper victories)
-                         Abyssal Sanctum Landing
-                                  ↕
-                           Vespera's Sanctuary
-                                  ↓ (final victory)
-                               Verdict Dais
+                                  ↕ (Abyssal lift)
+                             The Great Door
+                 Reliquary Ring at its centre, seven locks
+                                  ↓ (seven Keepers fallen)
+                Vespera at the Door · then the Archbishop (Ending B)
 ```
 
-After Vespera falls, the lift still lets the Vessel return to Roland. The Dais offers Bind the seal. Presenting all five Confessions adds Read the names. Countersigning is an optional conversation. The Sanctum uses an inbound shaft, a rest landing, an open return stair and Vespera's retained gallery and floor-recess behaviour.
+The Ring moves below and becomes the centre of the Door (owner direction 2026-12-05). Proposal, not yet built: the lift reaches the Door from the start, so the Vessel can watch its seven locks break as Keepers fall, and each arch gets its own Relic altar, and the matching socket in the Door's Ring fills and glows when a Relic is impaled there. The hub's centre room keeps its approved art as the Narthex crossing until the hub rework. After the Door opens, Vespera guards it; Ending B continues to the Archbishop. See [STORY](STORY.md#the-finale).
 
 ## Seven wings
 
-Read each row from its Narthex arch to its Keeper. Every listed route link supports travel both ways outside an active encounter. The active trial ends in a committed victory and a Ring return, or a checkpoint retry on death. A cleared wing remains explorable for missed Confessions. Room names and new spatial arrangements below are design proposals. Keeper identities, Confession assignments and pairing keys come from V1.
+Read each row from its Narthex arch to its Keeper. Every listed route link supports travel both ways outside an active encounter. The active trial ends in a committed victory and a return to the crossing, or a checkpoint retry on death. A cleared wing remains explorable for missed Confessions. Room names and new spatial arrangements below are design proposals. Keeper identities, Confession assignments and pairing keys come from V1.
 
 | ID · wing | Main room route | Side room and return | Keeper and material cues |
 | --- | --- | --- | --- |

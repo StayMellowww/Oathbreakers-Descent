@@ -113,3 +113,48 @@ The topic list, staging, anvil, box placement and Roland's greeting are confirme
 - **Keyboard order.** The two-column grid made Up and Down zig-zag between columns. The topics are now one column, so Up and Down move straight through the list. It scrolls past four topics, or three on small screens.
 - **Small screens** (below 1000 CSS px wide). The control hint is hidden. A low box drops into the black letterbox below the game frame, where there is one, so the speaker and the Vessel stay visible (`talk-maelis-zero-960x540-dpr2`).
 - **Left as polish:** the anvil is readable but still a small, busy cluster at 6× zoom.
+
+## Narrative revision (owner, 2026-12-05)
+
+The owner supplied new lore ("Lore and character ideas") and, after a discussion, settled four points:
+- The villain is **the Archbishop**, a demon who usurped the Church's throne. His true name is kept for Ending B and must not echo Malakor.
+- **Sins are weight, not power.** Each fallen Keeper's Sin passes into the Vessel with no stat gain; only Relics change abilities.
+- **Ending A** keeps a fight: Vespera guards the Door in both endings.
+- **The finale** is on a final level at the foot of the Abyssal lift. The Reliquary Ring becomes the centre of the **Great Door** the Archbishop is sealed behind, held by seven locks (the Keepers). When the seven heroes tore his Sins from him, he sealed them in the wings and himself behind the Door, knowing the Sins would rot them first.
+
+The canon is written up in [STORY](../design/STORY.md), and [WORLD](../design/WORLD.md) now has the new premise and map. One call was made here, pending the owner: since the Ring moves below, Relics would be impaled at altars at each wing's arch, with the matching socket on the Door's Ring lighting up.
+
+[`narrative.js`](../../src/game/narrative.js) is rewritten to the new premise. The cast, stage order and the best V1 images are kept.
+
+| NPC | New title | Standing questions | What the player learns |
+| --- | --- | --- | --- |
+| Vespera | Bound Archangel | Who are you? · The Archbishop · The Great Door | An archangel bound by divine law to obey the Office, whoever holds it. The Archbishop is a demon who took the throne. Seven heroes tore out his Sins; he sealed them and himself. The Door has seven locks, the Keepers. When it opens, his last command sends her to guard it. |
+| Cassian | Penitent Smith | Who are you? · The Relics · The Sins · The forge · What am I made of? (4+ Relics given) | He built the Vessel on the Archbishop's order; earlier Vessels never came back. Relics are tuning forks: impaled, a Relic opens its arch and makes the Vessel weaker, and a slain Keeper's Sin passes into the Vessel. The real work is carrying the Sins back to the Door so the Archbishop can pour them out. Remembrances become weapons. The body holds the vanguard's breath, taken while they were alive. |
+| Roland | Crusader of the Gilded Order | Who are you? · My orders · The vanguard | The official story: the Keepers are traitors who locked His Eminence away; refusing makes the Vessel an oathbreaker, and his warrant unmakes it. He signed the vanguard's transport warrants and asks for proof in their own hands. |
+| Maelis | Blindfolded Archivist | Who are you? · The seven arches · The soldiers' pages | She was novice to Ignis, who burned out her own eyes; Maelis covers hers so she never sees the Archbishop's idols. The Keepers are the seven heroes, not traitors. The Confessions are hidden in the halls, and Roland's countersignature breaks the lie. |
+
+Arcs by Keepers fallen: Vespera feels each lock break through her collar, and at seven her perch holds only a note. Cassian moves from treating the Vessel as hardware to guilt. Roland starts hostile ("property does not linger") and doubts more with each Keeper. Maelis hears the Door breathing. Maelis's heartbeat lines now run from a clockwork double knock to a human pulse. Roland's countersigned line says why it frees Vespera: if the Archbishop is a usurper, no command of his binds anyone.
+
+The verifier's plot check now looks for: the Abyss, the Archbishop, the demon, the seven heroes, the Sins, the Great Door, the seven Keepers, Relics and weakening, the vanguard alive, the oathbreaker and warrant, Remembrances, the Confessions, the countersignature, Roland and Vespera's binding. Every standing question is at most 250 characters.
+
+### Narrative critic round 1 (verdict: one more round; all findings applied)
+
+- **Blocking, timeline.** "A hundred years" made every mortal NPC over 120. Vespera now says "patient since the day they sealed him"; Maelis says "years with a Sin inside you".
+- **Blocking, the Vessel's real purpose.** It was only hinted at. Cassian's new topic, "The Sins", says it outright: the Vessel carries the Sins back to the Door, and the Archbishop pours them out of it.
+- **Who gave the order.** Cassian now says the Archbishop left standing edicts before he sealed himself, and the Church keeps them.
+- **Seals and locks.** A Relic rings a seal open at its arch. A Keeper's death breaks a lock on the Door. Maelis and Roland now say "locks" for kills.
+- **Vespera's freedom is set up.** Her "Who are you?" now says the collar would have nothing to hold her by if someone proved he never held the Office.
+- **Roland's arc.** His always-on "The vanguard" answer is now a clerk's duty: "the roll must be complete". K4 now ends "Not one was ever entered as discharged. I never asked why", and "I knew where it was going" moves to Ansel's page. K7 no longer says he stays behind.
+- **Confessions.**
+  - Odile's teeth were taken, not sold.
+  - The responses are keyed by page id. A new line, `ROLAND_COUNTERSIGN`, follows whichever page comes fifth.
+  - The first challenge disputes "the charge", not the date.
+  - The redeemed line no longer hedges ("The Archbishop is a usurper").
+  - The presenting flow isn't built in V2 yet. When it is, it must follow this rule.
+- **Ending A set up.** Maelis at six kills: without proof, the only way left to keep him shut is to become the lock.
+- **Polish:**
+  - Vespera's K2 halo line now says she tried to bind the Door shut.
+  - Her perch note pleads rather than invites.
+  - Cassian's lantern line now says "the first Vessel", and he "followed" the recipe.
+
+The `r7` captures still show the earlier text; the box and its 260-character limit are unchanged.

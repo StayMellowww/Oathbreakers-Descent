@@ -566,7 +566,7 @@ function conversations() {
   assert.deepEqual([late.pages, late.topics.length], [[FINAL_WARNING], 0]);
   // The standing questions carry the plot: each idea is told by at least one NPC.
   const told = Object.values(ASK).flat().map(([, line]) => line.toLowerCase()).join(" ");
-  for (const idea of ["abyss", "oath", "seven keepers", "relic", "weaker", "vanguard", "alive", "oathbreak", "warrant", "judged", "remembrance", "roland", "proof", "have a say"])
+  for (const idea of ["abyss", "archbishop", "demon", "seven heroes", "sins", "great door", "seven keepers", "relic", "weaker", "vanguard", "alive", "oathbreak", "warrant", "remembrance", "confessions", "countersign", "roland", "cannot disobey"])
     assert(told.includes(idea), `The NPCs' standing questions explain "${idea}"`);
   for (const lines of [...Object.values(ASK).flat().map(t => t[1])]) assert(lines.length <= 260, `Line fits the box: ${lines.slice(0, 40)}`);
   return report;

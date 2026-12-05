@@ -450,3 +450,9 @@
     - The box drops below a high speaker, never drops below 11 px text, takes Enter and clicks, and the Vessel stops when a conversation opens.
   - **Round 2:** the topic list scrolls vertically; staging records a reachable late campaign; the anvil and hammer are lit; Roland's first greeting matches the stay.
   - **Round 3:** a one-column topic list, so Up and Down step in order. On small screens the hint is hidden and a low box drops into the letterbox. Final captures: `docs/reviews/m02b/npc/r7/`.
+- **Narrative revision** (owner, 2026-12-05), adopted from the owner's lore notes:
+  - The villain is the Archbishop, a demon usurper. Seven heroes tore his Sins from him; he sealed them in the wings and himself behind the Great Door below the lift.
+  - The Reliquary Ring moves to the Door. Sins are weight, not power. Vespera, the Bound Archangel, guards the Door in both endings.
+  - New [STORY](../docs/design/STORY.md); [WORLD](../docs/design/WORLD.md) has the new premise and map.
+  - `narrative.js` is rewritten: new titles (Bound Archangel, Crusader of the Gilded Order, Blindfolded Archivist), new standing questions (including Cassian's "The Sins"), and Maelis's heartbeat now runs from clockwork to a human pulse.
+  - The verifier's plot keywords are updated. A narrative critic round asked for one more round; all 17 findings are applied. [Review](../docs/reviews/m02b-npcs.md#narrative-revision-owner-2026-12-05)

@@ -38,7 +38,7 @@ export function conversation(id, s, pageTitle = null) {
   }
   if (id === "roland" && s.rolandRedeemed) topics.push(["Ask where he stands", s.witness
     ? "“Beside you. Not behind a desk, and not behind an order.”"
-    : "“I have entered my name beneath theirs. When you are ready, I will countersign the testimony.”"]);
+    : "“My name is under theirs on every page. Carry them below with you. His authority will not stand against them.”"]);
   const title = id === "roland" ? (s.witness ? "Sworn Witness" : s.rolandRedeemed ? "Penitent Ally" : TITLES.roland) : TITLES[id];
   return { pages, topics, title };
 }

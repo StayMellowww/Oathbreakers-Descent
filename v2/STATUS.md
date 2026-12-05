@@ -2,7 +2,7 @@
 
 Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([2b hub](docs/reviews/m02b-hub.md)).
 
-**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. NPC figures and dialogue are built and await owner review; next come the inventory shell, hub ambience and the Malakor V1 baseline. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
+**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. NPC figures are built, and the dialogue was rewritten to the owner's new premise ([STORY](docs/design/STORY.md)); both await owner review; next come the inventory shell, hub ambience and the Malakor V1 baseline. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
 
 ## Milestones
 
@@ -70,7 +70,8 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
     - [x] NPC figures and conversations (2026-12-05): four code-drawn figures with idle work loops, a talk cue, and the ported dialogue box at the top of the screen. The dialogue was rewritten at the owner's direction so the plot is clear from the NPCs (standing questions per NPC). The verifier drives every conversation. [Review](docs/reviews/m02b-npcs.md), first captures pruned; final captures `docs/reviews/m02b/npc/r7/`.
     - [x] Critic round 1 (one more round): every finding applied. NPCs now read a separate campaign record, so the practice build's stripped Vessel no longer skews their lines. Also: plot gaps and contradictions fixed, a true anvil, Maelis's blindfold, and the box drops below a high speaker. Captures `docs/reviews/m02b/npc/r6/`.
     - [x] Critic rounds 2 and 3: findings applied; round 3 cleared it for owner review.
-    - [ ] Owner review of the NPCs and dialogue (play `/v2/?room=west-walk` and `?room=choir-gallery`; captures `docs/reviews/m02b/npc/r7/`). Canon choices to confirm: oathbreaking (refusing the oath on waking), the stayed warrant and the judgment, the Confessions as the dead's say, and Vespera wanting rid of the oath.
+    - [x] Narrative revision from the owner's lore notes (2026-12-05): the Archbishop, the Great Door with the Ring at its centre, Sins as weight, the new titles and arcs. [STORY](docs/design/STORY.md). Dialogue rewritten; one narrative critic round, all findings applied. [Review](docs/reviews/m02b-npcs.md#narrative-revision-owner-2026-12-05)
+    - [ ] Owner review of the NPCs and the revised dialogue (play `/v2/?room=west-walk` and `?room=choir-gallery`). To confirm: Relics impaled at altars at each arch, with the matching socket on the Door's Ring lighting up (the Ring moved below); the Archbishop's true name (still open).
     - [ ] Inventory shell.
     - [ ] Hub ambience (audio beds, falling ash, door and edge fades; the anvil clang).
     - [ ] Malakor V1 baseline traces.
@@ -79,6 +80,9 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
 - [ ] 5 · Finish
 
 ## Open items
+
+- Hub rework for the new story: the Ring moves to the Great Door below the lift, and each arch gets a Relic altar (proposal). Room hints in `main.js` still say "Ring".
+- The Confession presentation flow isn't built. Key Roland's responses by page id, and play `ROLAND_COUNTERSIGN` after the fifth page.
 
 - Layered-backdrop polish the critic deferred (graves in the Undercroft pool, the glow on foundations, the West far band): [review](docs/reviews/m02b-hub.md#layered-backdrops-and-the-graveyard-foreground).
 - Hub look, still open after the detail, backdrop and fill passes: falling ash and sparse lower floor faces. Doors still cut with no fade.
