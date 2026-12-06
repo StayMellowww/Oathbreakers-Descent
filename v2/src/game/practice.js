@@ -6,6 +6,11 @@ import { Talk, speakerAt, speakerX } from "./npcs.js";
 import { hammerLands, quillStarts } from "./npc-rig.js";
 import { arrivalAt, buildRoom, doorAt, poolAt, portalAt, verticalExitAt } from "./rooms.js";
 import { CONFIG } from "../config.js";
+import { caps } from "./progression.js";
+
+// Rooms where the story Vessel's place is saved on arrival (until rest stations exist, 3.5): the
+// Narthex is safe ground, so arriving in it is a checkpoint.
+export const CHECKPOINT_ROOMS = new Set(["ring", "west-walk", "east-walk", "choir-gallery", "undercroft"]);
 
 // Solid ground or a shelf directly under (x, feet).
 function footing(room, x, feet) {
@@ -46,15 +51,63 @@ function stepTarget(target, player) {
 export const DOOR_FADE_OUT = 12, DOOR_FADE_IN = 18, EDGE_FADE = 12, EDGE_VEIL = 0.55;
 
 export class Practice {
-  constructor(cue = () => {}, start = "chamber") {
+  // Without a campaign this is the practice build (a stripped Vessel, nothing saved). With one
+  // (`{ campaign, persist }`) it is the story: the Vessel wears what the record says, arrival in
+  // a checkpoint room saves through `persist(record)`, and death returns it to the checkpoint.
+  constructor(cue = () => {}, start = "chamber", { campaign = null, persist = null } = {}) {
     this.cue = cue;
     this.start = start;
     this.camera = new Camera();
     this.tick = 0;
-    this.reset();
+    this.story = null;
+    this.persist = persist;
+    if (campaign) this.begin(campaign, persist);
+    else this.reset();
+  }
+
+  // Start the story from a campaign record (New Game or Continue), resting at its checkpoint.
+  begin(record, persist = this.persist) {
+    this.story = record;
+    this.persist = persist;
+    this.campaign = record;
+    this.respawn(false);
+  }
+
+  // Back to the checkpoint with full Wards, as after resting. A death counts and is saved.
+  respawn(died = true) {
+    const record = this.story;
+    if (died) record.deaths++;
+    record.hp = caps(record).hp;
+    this.player = new Player(record, this.cue);
+    const { room, x, feet } = record.checkpoint;
+    this.enter(room);
+    if (x !== null) {
+      this.player.place(x, feet);
+      this.camera.reset(this.room, this.player);
+      this.fallApex = this.player.feet;
+      this.safe = { x, feet };
+    }
+    if (died) this.save();
+  }
+
+  // Write the story record: the Vessel's place in a checkpoint room, its Soul and active slot.
+  checkpoint() {
+    if (!this.story || !CHECKPOINT_ROOMS.has(this.room.id)) return;
+    this.story.checkpoint = { room: this.room.id, x: this.player.x, feet: this.player.feet };
+    this.save();
+  }
+
+  save() {
+    const record = this.story;
+    if (!record) return null;
+    Object.assign(record, { hp: this.player.hp, soul: this.player.soul, active: this.player.active });
+    this.lastSave = { tick: this.tick, room: record.checkpoint.room, result: this.persist?.(record) ?? null };
+    return this.lastSave.result;
   }
 
   reset() {
+    // The story's reset (R) returns to the checkpoint without counting a death.
+    if (this.story) return this.respawn(false);
     this.player = new Player({
       gates: RELICS.map(relic => relic.id), spent: {}, slots: [0, null], active: 0, hp: 3, soul: 0,
     }, this.cue);
@@ -109,6 +162,7 @@ export class Practice {
     this.lock = 0;
     this.talk = null;
     this.fade = { kind: "in", age: 0, length: DOOR_FADE_IN };
+    this.checkpoint();
   }
 
   // Carry the body, velocity and fall apex across a stacked-room edge.
@@ -150,6 +204,7 @@ export class Practice {
     const { grounded, vy } = player.b;
     const feet = player.feet;
     this.tick++;
+    if (this.story) this.story.elapsedTicks++;
     // Fading out through a door: the Vessel waits at the door; the room changes once it is black.
     if (this.fade?.kind === "out") {
       if (++this.fade.age >= this.fade.length) this.travel(this.fade.door);
@@ -221,7 +276,8 @@ export class Practice {
     const pool = player.hp > 0 ? poolAt(room, player) : null;
     if (pool) this.drown(pool);
     if (player.hp <= 0) {
-      this.reset();
+      if (this.story) this.respawn(true);
+      else this.reset();
     } else if (pool) {
       camera.follow(room, player);
     } else {

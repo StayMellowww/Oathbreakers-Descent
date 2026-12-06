@@ -20,6 +20,8 @@ import { menuRow, TITLE_W } from "../src/game/title-art.js";
 import { EMPTY, Inventory, KEEPERS, TABS, entries, owned, stats } from "../src/game/inventory.js";
 import { FIGURES, drawNpc } from "../src/game/npc-rig.js";
 import { conversation, speakerX } from "../src/game/npcs.js";
+import { PREVIOUS_KEY, SAVE_KEY, START_ROOM, Saves, memoryStore, newCampaign, validate } from "../src/engine/storage.js";
+import { caps } from "../src/game/progression.js";
 
 const { values } = parseArgs({ options: { out: { type: "string" } } });
 const close = (actual, expected, context) =>
@@ -767,6 +769,73 @@ function ambienceCheck() {
   return { anvils: anvils.length, doorFade: changedAt, beds: Object.keys(BEDS).length, samples: SAMPLES.length };
 }
 
+// Saves (Milestone 3.1): the campaign record validates, round-trips, falls back to the previous
+// copy when damaged, refuses a stale revision, and the story Vessel saves at checkpoints, respawns
+// there on death and resumes there on Continue. New Game over a save needs a second press.
+function savesCheck() {
+  const store = memoryStore(), saves = new Saves(store);
+  assert(!saves.exists, "No save at first");
+  const record = newCampaign();
+  assert.equal(record.checkpoint.room, START_ROOM);
+  assert(saves.write(record).ok && record.revision === 1, "A new campaign saves");
+  assert.equal(saves.load().revision, 1);
+  const stale = { ...newCampaign(), revision: 0 };
+  assert(!saves.write(stale).ok, "A stale revision is refused, not overwritten");
+  record.gates[0] = "censer"; record.kills = [0]; record.spent = { 0: "weapon" }; record.slots = [0, 1]; record.pages = [0];
+  assert(saves.write(record).ok, "A Wrath victory with a forged whip saves");
+  const back = saves.load();
+  assert.deepEqual([back.gates[0], back.kills, back.spent, back.slots, back.pages], ["censer", [0], { 0: "weapon" }, [0, 1], [0]], "The record round-trips");
+  assert.equal(back.hp, caps(back).hp, "Wards are clamped to the cap for the Relics given");
+  store.setItem(SAVE_KEY, "{ not json");
+  const recovered = saves.load();
+  assert(recovered?.recovered && recovered.revision === 1, "A damaged save falls back to the previous copy");
+  for (const bad of [
+    r => { r.gates[1] = "censer"; r.gates[0] = "censer"; },  // one Relic given twice
+    r => { r.kills = [3]; },                                   // a Keeper killed behind an unpaid gate
+    r => { r.spent = { 2: "weapon" }; },                       // a Remembrance never earned
+    r => { r.slots = [0, 4]; },                                // an unforged weapon equipped
+    r => { r.presented = [1]; },                               // a page presented but not found
+    r => { r.checkpoint = { room: "nowhere", x: null, feet: null }; },
+  ]) {
+    const r = newCampaign(); bad(r);
+    assert.throws(() => validate(r), /could not be validated/, "An impossible record is rejected");
+  }
+  // The story Vessel: every Relic worn, saved on arriving in the Narthex, back at the checkpoint on death.
+  const disk = new Saves(memoryStore());
+  const persist = r => disk.write(r);
+  const game = new Practice(() => {}, "chamber", { campaign: newCampaign(), persist });
+  assert(game.room.id === START_ROOM && game.player.wornCount === 7, "A new campaign starts in the Narthex with every Relic worn");
+  assert.equal(game.player.hp, caps(game.campaign).hp);
+  game.save();
+  const door = game.room.doors.find(d => d.to === "west-walk");
+  game.fade = { kind: "out", age: DOOR_FADE_OUT - 1, length: DOOR_FADE_OUT, door };
+  game.step({ move: 0 });
+  assert.equal(game.room.id, "west-walk");
+  const saved = disk.load();
+  assert(saved.checkpoint.room === "west-walk" && Math.abs(saved.checkpoint.x - game.player.x) < 1e-9, "Arriving in a hub room saves the checkpoint");
+  game.player.place(game.player.x + 120, game.player.feet);
+  game.player.hp = 0;
+  game.step({ move: 0 });
+  assert(game.room.id === "west-walk" && Math.abs(game.player.x - saved.checkpoint.x) < 1e-9, "Death returns the Vessel to the checkpoint");
+  assert(game.player.hp === caps(game.campaign).hp && disk.load().deaths === 1, "The respawn restores Wards and the death is saved");
+  const resumed = new Practice(() => {}, "chamber", { campaign: disk.load(), persist });
+  assert(resumed.room.id === "west-walk" && Math.abs(resumed.player.x - saved.checkpoint.x) < 1e-9, "Continue resumes at the checkpoint");
+  assert(resumed.campaign.elapsedTicks > 0, "Play time is kept");
+  const title = new Prologue(PROLOGUE, { title: true, canContinue: true });
+  title.step({}, 5000);
+  title.step({ confirm: true }, 16);
+  assert(!title.done && title.confirmNew, "New Game over a save asks first");
+  title.step({ down: true }, 16);
+  assert(!title.confirmNew, "Moving the cursor cancels the question");
+  title.step({ up: true }, 16);
+  title.step({ confirm: true }, 16);
+  title.step({ confirm: true }, 16);
+  assert(title.done && title.result === "new", "A second press starts over");
+  const practice = new Practice();
+  assert(!practice.story && practice.player.wornCount === 0, "The practice build keeps its stripped Vessel and saves nothing");
+  return { keys: [SAVE_KEY, PREVIOUS_KEY], deaths: disk.load().deaths };
+}
+
 // Music scheduling against a stand-in audio context (WebAudio is not available in Node): the title
 // theme plays only on the title, and hub layers take turns with long gaps between them.
 function musicCheck() {
@@ -828,10 +897,11 @@ const result = {
   wallJump: wallJumpProfile(), hubRooms: hubRooms(), hub: hubRoute(), hubArt: hubArt(), npcs: conversations(), prologue: prologueCheck(), inventory: inventoryCheck(),
   ambience: ambienceCheck(),
   music: musicCheck(),
+  saves: savesCheck(),
 };
 if (values.out) {
   const path = resolve(values.out);
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(result, null, 2) + "\n");
 }
-console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue, the inventory shell (${result.inventory.tabs} tabs), ${result.prologue.confessions} Confessions, and hub ambience (${result.ambience.samples} recorded sounds, ${result.ambience.beds} room beds, anvil on the hammer's strike, ${DOOR_FADE_OUT}-tick door fades) and music (title theme, ${result.music.layers} hub layers).`);
+console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue, the inventory shell (${result.inventory.tabs} tabs), ${result.prologue.confessions} Confessions, and hub ambience (${result.ambience.samples} recorded sounds, ${result.ambience.beds} room beds, anvil on the hammer's strike, ${DOOR_FADE_OUT}-tick door fades), music (title theme, ${result.music.layers} hub layers), and saves (round-trip, recovery, checkpoint respawn, Continue).`);

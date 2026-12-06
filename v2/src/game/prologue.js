@@ -30,11 +30,11 @@ export const TITLE_OPTIONS = ["new", "continue"];
 // After the closing charge the prologue becomes the title screen: the descent art without its
 // shade, the game's title, and New Game / Continue. Skipping the prologue lands here too.
 // `title: true` starts on the title screen (a returning player). Continue is only selectable
-// when `canContinue` (a save exists).
+// when `canContinue` (a save exists); New Game over a save asks for a second press (`confirmNew`).
 export class Prologue {
   constructor(panels = PROLOGUE, { title = false, canContinue = false } = {}) {
     Object.assign(this, { panels, index: 0, age: 0, done: false, instant: false, press: false, skip: false, confirmSkip: false,
-      title: false, choice: 0, pick: null, result: null, canContinue });
+      title: false, choice: 0, pick: null, result: null, canContinue, confirmNew: false });
     if (title) this.toTitle();
   }
 
@@ -76,10 +76,12 @@ export class Prologue {
     this.press = false;
     if (input.up) this.choice = (this.choice + n - 1) % n;
     if (input.down) this.choice = (this.choice + 1) % n;
+    if (input.up || input.down || input.cancel) this.confirmNew = false;
     if (!confirm) return;
     if (this.alpha < 1) { this.age = this.fade; return; }
     const option = TITLE_OPTIONS[this.choice];
     if (option === "continue" && !this.canContinue) return;
+    if (option === "new" && this.canContinue && !this.confirmNew) { this.confirmNew = true; return; }
     this.result = option;
     this.done = true;
   }

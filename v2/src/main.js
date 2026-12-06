@@ -9,6 +9,8 @@ import { figurePlace } from "./game/npc-rig.js";
 import { PROLOGUE, Prologue, TITLE_OPTIONS } from "./game/prologue.js";
 import { drawTitle, menuRow, TITLE_H, TITLE_W } from "./game/title-art.js";
 import { EMPTY, Inventory, TABS, entries, stats } from "./game/inventory.js";
+import { Saves, newCampaign } from "./engine/storage.js";
+import { caps } from "./game/progression.js";
 
 // Prologue panels: generated art, shipped by owner exception (AGENTS.md). Sources in
 // docs/reviews/m02b/prologue/.
@@ -58,9 +60,9 @@ const gameplayKeys = new Set([
 ]);
 // The prologue plays before the title screen, once per browser (localStorage); ?prologue always
 // plays it. Later visits open on the title screen. ?room= and verify mode skip both.
-// Continue needs a save under saveKey; nothing writes one yet, so it stays unavailable.
+// Continue needs a readable save (engine/storage.js); New Game and Continue start the story.
 const seenKey = "oathbreaker.prologueSeen";
-const saveKey = "oathbreaker.save";
+const saves = new Saves();
 const showPrologue = !verify && !query.has("room");
 const titleOnly = showPrologue && !query.has("prologue") && Boolean(safeGet(seenKey));
 function safeGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
@@ -90,7 +92,7 @@ function start() {
   let shownRoom, shownDevice, shownHealth;
   // Preload the panel art so each fades in whole.
   if (showPrologue && !titleOnly) for (const { art } of PROLOGUE) if (art) new Image().src = `${PROLOGUE_ART}${art}.webp`;
-  let prologue = showPrologue ? new Prologue(PROLOGUE, { title: titleOnly, canContinue: Boolean(safeGet(saveKey)) }) : null;
+  let prologue = showPrologue ? new Prologue(PROLOGUE, { title: titleOnly, canContinue: saves.exists }) : null;
   let prologueShown = { index: -1, title: null, device: null, choice: -1 }, lastNow = null, titleHeld = { up: false, down: false };
   // The inventory pauses the game while open. Keys and pad buttons pressed in it gather here.
   let inventory = null, inventoryLast = { tab: 0, selection: undefined }, inventoryPress = {}, shownInventory = { tab: -1, key: "", selected: -1, device: null };
@@ -173,7 +175,7 @@ function start() {
     }
     if (game.player.hp !== shownHealth) {
       shownHealth = game.player.hp;
-      masks.textContent = `Wards ${shownHealth}/3`;
+      masks.textContent = `Wards ${shownHealth}/${caps(game.player.state).hp}`;
     }
   }
 
@@ -321,11 +323,12 @@ function start() {
       prologueShown.choice = prologue.choice;
       titleButtons.forEach((button, i) => button.toggleAttribute("aria-current", i === prologue.choice));
     }
-    const hintKey = `${input.device}:${prologue.confirmSkip}:${prologue.title}`;
+    const hintKey = `${input.device}:${prologue.confirmSkip}:${prologue.title}:${prologue.confirmNew}`;
     if (hintKey !== prologueShown.device) {
       prologueShown.device = hintKey;
       const keys = input.device === "keyboard" ? ["Space or J", "Esc", "↑/↓"] : ["A", "B", "D-pad"];
-      prologueHint.textContent = prologue.title ? `${keys[2]} to choose · ${keys[0]} to select`
+      prologueHint.textContent = prologue.confirmNew ? `Press ${keys[0]} again to start over · the saved game will be lost`
+        : prologue.title ? `${keys[2]} to choose · ${keys[0]} to select`
         : prologue.confirmSkip ? `Press ${keys[1]} again to skip · ${keys[0]} to continue` : `${keys[0]} to continue · ${keys[1]} to skip`;
     }
   }
@@ -339,7 +342,19 @@ function start() {
     titleHeld = { up: s.up, down: s.down };
     prologue.step({ confirm: s.jump || s.command === "attack", cancel: s.command === "dash", up, down }, Math.min(100, now - (lastNow ?? now)));
     if (!prologue.done) return renderPrologue(now);
-    // New Game (and Continue, once saves exist) both start the game for now.
+    // New Game starts a fresh campaign in the Narthex and saves it at once; Continue resumes the
+    // saved record at its checkpoint.
+    const persist = record => {
+      const result = saves.write(record);
+      if (!result.ok) { error.textContent = `The game could not be saved. ${result.reason}`; error.hidden = false; }
+      return result;
+    };
+    if (prologue.result === "continue") game.begin(saves.load() ?? newCampaign(), persist);
+    else {
+      saves.erase();
+      game.begin(newCampaign(), persist);
+      game.save();
+    }
     prologue = null;
     prologueBox.hidden = true;
     try { localStorage.setItem(seenKey, "1"); } catch { /* private mode: it plays again next time */ }

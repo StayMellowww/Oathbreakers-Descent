@@ -2,7 +2,9 @@
 
 Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([2b hub](docs/reviews/m02b-hub.md)).
 
-**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. NPC figures are built, and the dialogue was rewritten to the owner's new premise ([STORY](docs/design/STORY.md)); both await owner review. The inventory shell and hub ambience are built; the owner approved the recorded effects. The Malakor V1 baseline is traced, and bosses are being redesigned rather than ported; the owner approved the Malakor design in [BOSSES](docs/design/BOSSES.md), which Milestone 3 builds. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
+**Branch:** `v2/metroidvania` · **Current gate:** Milestone 3 in progress (owner, 2026-12-06), step 3.1 done; next is 3.2, the combat foundation, and the FAL reference batch for 3.3 awaits approval. Build order: [M3-BUILD](docs/design/M3-BUILD.md).
+
+Before that: On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. NPC figures are built, and the dialogue was rewritten to the owner's new premise ([STORY](docs/design/STORY.md)); both await owner review. The inventory shell and hub ambience are built; the owner approved the recorded effects. The Malakor V1 baseline is traced, and bosses are being redesigned rather than ported; the owner approved the Malakor design in [BOSSES](docs/design/BOSSES.md), which Milestone 3 builds. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
 
 ## Milestones
 
@@ -20,7 +22,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
   - [x] Owner supplied Vessel concept sheets (`refs/owner-concepts/`). The owner chose chibi in game and standard for portraits.
   - [x] Owner route: two rounds from the chibi sheet (12 images, $0.48). The critic locks r2 `poses-a` (sprite base) and r2 `stripped-b` with notes, rejects the equipped sheets, and advises no third round. 2a total ≈ $1.22.
   - [x] Owner approved (2026-12-03): the locks, the sprite fitting set (wings, buckler and one glow; chalice, band and veil in portraits only), the accent and lore defaults, and the $1.05 motion budget.
-- [ ] 2b · Motion and hub — [motion review](docs/reviews/m02b-motion.md)
+- [x] 2b · Motion and hub (closed when the owner started Milestone 3 on 2026-12-06; the dialogue and title check and the Archbishop's name carry over as open items) — [motion review](docs/reviews/m02b-motion.md)
   - [x] Locked the owner sheets, the pose sheet, the stripped sheet and the Ring crossing in `refs/locked/` with lock notes.
   - [x] Five Kling clips ($1.05): an independent critic marked all of them use-parts, none needing regeneration. 29 keyframes extracted.
   - [x] Vessel rig in code (`src/game/vessel-rig.js`): 14 poses, fitting layers, thorned halo, rim light and slash crescent. Three critic rounds; the last cleared it for owner review. Verifier and capture stages added.
@@ -87,15 +89,20 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
     - [x] Landing shake (owner): any fall deeper than a standing full jump shakes, harder the deeper, up to 7 px. The shake now moves the finished frame, which fixes the white line at the top of the screen.
     - [x] Malakor V1 baseline traced (2026-12-06): `tools/trace-v1-malakor.mjs`, repeatable. [Record](docs/reviews/baselines/malakor-v1.md)
     - [ ] Boss redesign (owner, 2026-12-06): bosses follow the Hollow Knight formula with our story, not a V1 port. [BOSSES](docs/design/BOSSES.md) holds the study; the owner approved the Malakor design on 2026-12-06. Weapon damage is now fixed at 20 a hit whatever Relics are given.
-- [ ] 3 · One boss
+- [ ] 3 · One boss — [build order](docs/design/M3-BUILD.md)
+  - [x] 3.1 Saves (2026-12-06): `src/engine/storage.js` is the one persistence boundary (localStorage, a previous copy, revision check, V1-style validation). New Game starts a story Vessel in the Narthex with every Relic worn (8 Wards) and saves at once; New Game over a save asks for a second press; Continue resumes at the checkpoint. Arriving in a Narthex room saves the checkpoint; death returns there with full Wards and counts. `?room=` and verify keep the stripped practice Vessel, which saves nothing. Verifier `saves` check; checked in the browser.
+  - [ ] 3.2 Combat foundation (actors, contact damage, enemy reset).
+  - [ ] 3.3 Reference studies: FAL estimate ≈ $1.23 ($0.60 without motion) in M3-BUILD, awaiting owner approval.
+  - [ ] 3.4–3.10 Wrath rooms, wing teachers, Malakor, altar and reward, forge and C1, cues, review package.
 - [ ] 4 · Regions
 - [ ] 5 · Finish
 
 ## Open items
 
-- Hub rework for the new story: the Ring moves to the Great Door below the lift, and each arch gets a Relic altar (owner-approved). After the prologue the game still starts in the grey Practice Chamber; it should start in the Narthex once the campaign flow exists. Room hints in `main.js` still say "Ring".
+- Hub rework for the new story: the Ring moves to the Great Door below the lift, and each arch gets a Relic altar (owner-approved). New Game now starts in the Ring crossing; the practice rooms are reached with `?room=chamber`. Room hints in `main.js` still say "Ring".
 - **Prologue betrayal art is a placeholder** (owner, 2026-12-05): replace `assets/prologue/betrayal.webp` once the seven Keepers are designed, before or after corruption and in boss form.
-- **Saves:** Continue on the title screen is greyed out until a save system writes `oathbreaker.save`.
+- **Saves:** rest stations (3.5) will replace Narthex arrival as the checkpoint. The desktop build needs a store bridge (`Saves` takes any getItem/setItem store).
+- Owner check of the reworked dialogue and title screen, and the Archbishop's true name (carried from 2b).
 - The Confession presentation flow isn't built. Key Roland's responses by page id, and play `ROLAND_COUNTERSIGN` after the seventh page.
 
 - Layered-backdrop polish the critic deferred (graves in the Undercroft pool, the glow on foundations, the West far band): [review](docs/reviews/m02b-hub.md#layered-backdrops-and-the-graveyard-foreground).
