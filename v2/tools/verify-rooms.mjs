@@ -14,6 +14,7 @@ import { paintGreybox } from "../src/game/greybox-art.js";
 import { hubRooms, hubRoute, wallJumpProfile } from "./hub-routes.mjs";
 import { ASK, CONFESSIONS, FINAL_WARNING, NAMES, ROLAND_CONFESSION_RESPONSES } from "../src/game/narrative.js";
 import { FADE_MS, PROLOGUE, Prologue, TITLE_OPTIONS } from "../src/game/prologue.js";
+import { EMPTY, Inventory, KEEPERS, TABS, entries, owned, stats } from "../src/game/inventory.js";
 import { FIGURES, drawNpc } from "../src/game/npc-rig.js";
 import { conversation, speakerX } from "../src/game/npcs.js";
 
@@ -574,8 +575,50 @@ function conversations() {
   return report;
 }
 
-// Prologue: a press during the fade finishes it, the next press turns the panel; it ends after the
-// closing charge; cancel skips. It tells the Church's version and ends with the Vessel's orders.
+// The inventory shell: tabs, entries from the Vessel's state and the campaign, and navigation.
+function inventoryCheck() {
+  assert.deepEqual(KEEPERS.map(k => k.sin.toLowerCase()), CONFESSIONS.map(c => c.sin), "Keepers follow the wing order");
+  const fresh = { gates: [], spent: {}, slots: [0, null] }, none = { gates: [], pages: [], presented: [], kills: [] };
+  const relics = entries("relics", fresh, none), armory = entries("armory", fresh, none);
+  assert.equal(relics.length, 7);
+  assert(relics.every(e => e.status === "Worn" && e.lore && e.effect.startsWith("Grants")), "A new Vessel wears all seven Relics");
+  assert.equal(armory.length, 8);
+  assert.equal(armory[0].status, "Equipped · Slot I");
+  assert(armory.slice(1).every(e => e.status === "Unforged" && e.note), "Only the Oathblade is owned at the start");
+  assert(armory.every(e => e.measures.length === 4 && e.measures.every(m => m.value > 0 && m.value <= 1)), "Weapon measures are scaled to the best");
+  assert.equal(entries("records", fresh, none).length, 0);
+  assert(EMPTY.records.includes("Confession"), "The empty records tab says where pages come from");
+  const later = { gates: ["censer"], spent: { 0: "weapon", 1: "ember" }, slots: [0, 1] };
+  const story = { gates: ["censer"], pages: [0, 4], presented: [4], kills: [0, 1] };
+  assert.match(entries("relics", later, story)[0].status, /Impaled · Wrath arch/);
+  assert(owned(later, 1) && !owned(later, 2), "A forged Remembrance owns its weapon");
+  assert.equal(entries("armory", later, story)[1].status, "Equipped · Slot II");
+  const records = entries("records", later, story);
+  assert.deepEqual(records.map(e => e.status), ["Unpresented", "Presented to Roland", "Forged", "Consumed"]);
+  assert(records[0].lore === CONFESSIONS[0].text, "A found Confession can be read in full");
+  const nav = new Inventory(), counts = { relics: 7, armory: 8, records: 0 }, count = id => counts[id];
+  nav.step({ up: true }, count);
+  assert.equal(nav.selection[0], 6, "Up wraps to the last Relic");
+  nav.step({ prev: true }, count);
+  assert.equal(TABS[nav.tab].id, "records", "Tabs wrap");
+  nav.step({ down: true }, count);
+  assert.equal(nav.selection[2], 0, "An empty tab keeps its selection");
+  nav.step({ next: true }, count);
+  assert.equal(nav.selection[0], 6, "Each tab keeps its own selection");
+  nav.pickTab = 1; nav.pick = 3;
+  nav.step({}, count);
+  assert(nav.tab === 1 && nav.selection[1] === 3, "Clicks pick a tab and an entry");
+  nav.step({ close: true }, count);
+  assert(nav.closed);
+  assert.equal(stats({ state: fresh, hp: 3, soul: 0, wornCount: 7 }).length, 4);
+  const practice = new Practice();
+  const played = entries("relics", practice.player.state, practice.campaign);
+  assert(played.every(e => e.status === "Stripped (practice)" && e.note), "The practice build's stripped Relics are not shown as given");
+  return { tabs: TABS.length, relics: relics.length, weapons: armory.length };
+}
+
+// Prologue: a press during the fade finishes it, the next press turns the panel; the closing charge
+// gives way to the title screen; cancel skips to it. It tells the Church's version and ends with the Vessel's orders.
 // Seven Confessions, one per wing, each with Roland's reply.
 function prologueCheck() {
   const p = new Prologue();
@@ -625,11 +668,11 @@ const result = {
   profile: profile(), rooms: roomHeights(), route: traverse(), pogo: pogo(),
   movementWindows: coyoteAndBuffer(), corners: cornerCorrection(),
   clock: clockAndFeedback(), gamepad: gamepad(), ring: ringCrossing(), vessel: vesselRig(),
-  wallJump: wallJumpProfile(), hubRooms: hubRooms(), hub: hubRoute(), hubArt: hubArt(), npcs: conversations(), prologue: prologueCheck(),
+  wallJump: wallJumpProfile(), hubRooms: hubRooms(), hub: hubRoute(), hubArt: hubArt(), npcs: conversations(), prologue: prologueCheck(), inventory: inventoryCheck(),
 };
 if (values.out) {
   const path = resolve(values.out);
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(result, null, 2) + "\n");
 }
-console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue and ${result.prologue.confessions} Confessions.`);
+console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue, the inventory shell (${result.inventory.tabs} tabs) and ${result.prologue.confessions} Confessions.`);

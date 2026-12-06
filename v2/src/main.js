@@ -7,6 +7,7 @@ import { ROOM_IDS } from "./game/rooms.js";
 import { VIEWS } from "./engine/renderer.js";
 import { figurePlace } from "./game/npc-rig.js";
 import { PROLOGUE, Prologue, TITLE_OPTIONS } from "./game/prologue.js";
+import { EMPTY, Inventory, TABS, entries, stats } from "./game/inventory.js";
 
 // Prologue panels: generated art, shipped by owner exception (AGENTS.md). Sources in
 // docs/reviews/m02b/prologue/.
@@ -30,6 +31,13 @@ const prologueArt = document.querySelector("#prologue-art");
 const prologueText = document.querySelector("#prologue-text");
 const prologueHint = document.querySelector("#prologue-hint");
 const titleMenu = document.querySelector("#title-menu");
+const inventoryBox = document.querySelector("#inventory");
+const inventoryTabs = document.querySelector("#inventory-tabs");
+const inventoryList = document.querySelector("#inventory-list");
+const inventoryBody = document.querySelector("#inventory-body");
+const inventoryDetail = document.querySelector("#inventory-detail");
+const inventoryStats = document.querySelector("#inventory-stats");
+const inventoryHint = document.querySelector("#inventory-hint");
 const titleButtons = [...titleMenu.querySelectorAll("button")];
 const query = new URLSearchParams(location.search);
 const verify = query.has("verify");
@@ -38,7 +46,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const gameplayKeys = new Set([
   "KeyA", "KeyD", "KeyW", "KeyS", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown",
   "Space", "KeyJ", "KeyK", "KeyQ", "KeyU", "KeyC", "KeyM", "KeyL", "ShiftLeft", "ShiftRight",
-  "KeyV", "KeyR", "KeyG",
+  "KeyV", "KeyR", "KeyG", "KeyI",
 ]);
 // The prologue plays before the title screen, once per browser (localStorage); ?prologue always
 // plays it. Later visits open on the title screen. ?room= and verify mode skip both.
@@ -76,19 +84,22 @@ function start() {
   if (showPrologue && !titleOnly) for (const { art } of PROLOGUE) if (art) new Image().src = `${PROLOGUE_ART}${art}.webp`;
   let prologue = showPrologue ? new Prologue(PROLOGUE, { title: titleOnly, canContinue: Boolean(safeGet(saveKey)) }) : null;
   let prologueShown = { index: -1, title: null, device: null, choice: -1 }, lastNow = null, titleHeld = { up: false, down: false };
+  // The inventory pauses the game while open. Keys and pad buttons pressed in it gather here.
+  let inventory = null, inventoryLast = { tab: 0, selection: undefined }, inventoryPress = {}, shownInventory = { tab: -1, key: "", selected: -1, device: null };
   const shownTalk = { talk: null, page: null, shown: -1, menu: null, choice: -1, layout: "", device: null };
 
-  // The dialogue box follows the presentation rectangle; --u is one logical pixel in CSS pixels.
+  // The dialogue box and the inventory follow the presentation rectangle (set on their shared parent);
+  // --u is one logical pixel in CSS pixels.
   function placeDialogue() {
     const v = renderer.viewport, dpr = globalThis.devicePixelRatio || 1;
     if (!v) return;
     const key = `${v.x},${v.y},${v.width},${v.height},${canvas.height},${dpr}`;
     if (key === shownTalk.layout) return;
     shownTalk.layout = key;
-    dialogue.style.setProperty("--u", `${v.width / 640 / dpr}px`);
-    dialogue.style.setProperty("--px", `${v.x / dpr}px`);
-    dialogue.style.setProperty("--pt", `${v.y / dpr}px`);
-    dialogue.style.setProperty("--pb", `${(canvas.height - v.y - v.height) / dpr}px`);
+    dialogue.parentElement.style.setProperty("--u", `${v.width / 640 / dpr}px`);
+    dialogue.parentElement.style.setProperty("--px", `${v.x / dpr}px`);
+    dialogue.parentElement.style.setProperty("--pt", `${v.y / dpr}px`);
+    dialogue.parentElement.style.setProperty("--pb", `${(canvas.height - v.y - v.height) / dpr}px`);
   }
 
   function renderTalk() {
@@ -150,7 +161,7 @@ function start() {
       shownDevice = input.device;
       const [jump,, attack,,, dash] = input.glyphs;
       controls.textContent = shownDevice === "keyboard" ? keyboardHelp
-        : `Move stick or D-pad · Jump ${jump} (also off walls) · Attack ${attack} · Pogo down + ${attack} · Stairs up · Dash ${dash}`;
+        : `Move stick or D-pad · Jump ${jump} (also off walls) · Attack ${attack} · Pogo down + ${attack} · Stairs up · Dash ${dash} · Inventory ${input.glyphs[7]}`;
     }
     if (game.player.hp !== shownHealth) {
       shownHealth = game.player.hp;
@@ -196,7 +207,29 @@ function start() {
     button.addEventListener("click", event => { event.stopPropagation(); if (prologue?.title) prologue.pick = i; canvas.focus({ preventScroll: true }); });
     button.addEventListener("pointerenter", () => { if (prologue?.title && !button.disabled) prologue.choice = i; });
   });
+  inventoryBox.addEventListener("click", event => {
+    const tab = event.target.closest("[data-tab]"), item = event.target.closest("[data-item]");
+    if (event.target.closest("#inventory-close")) inventoryPress.close = true;
+    else if (tab && inventory) inventory.pickTab = Number(tab.dataset.tab);
+    else if (item && inventory) inventory.pick = Number(item.dataset.item);
+  });
   addEventListener("keydown", event => {
+    if (inventory) {
+      // Q/E or ←/→ (A/D) change tab; ↑/↓ (W/S) choose; I or Esc closes.
+      const press = { KeyI: "close", Escape: "close", KeyQ: "prev", KeyE: "next", ArrowLeft: "prev", KeyA: "prev",
+        ArrowRight: "next", KeyD: "next", ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down" }[event.code];
+      if (press || gameplayKeys.has(event.code)) event.preventDefault();
+      // A held ↑/↓ repeats; tabs and closing take one press each.
+      if (press && !(event.repeat && press !== "up" && press !== "down")) inventoryPress[press] = true;
+      if (event.code === "KeyV" && !event.repeat) toggleSound();
+      input.device = "keyboard";
+      return;
+    }
+    if (!prologue && !game.talk && event.code === "KeyI" && !event.repeat) {
+      event.preventDefault();
+      openInventory();
+      return;
+    }
     if (prologue && !event.repeat && (event.code === "Escape" || event.code === "Enter")) {
       event.preventDefault();
       if (event.code === "Escape") prologue.skip = true;
@@ -296,15 +329,142 @@ function start() {
     canvas.focus({ preventScroll: true });
   }
 
+  function openInventory() {
+    if (inventory || prologue || game.talk) return;
+    inventory = new Inventory(inventoryLast.tab, inventoryLast.selection);
+    inventoryPress = {};
+    Object.assign(shownInventory, { tab: -1, key: "", selected: null, device: null });
+    input.clear();
+    inventoryBox.hidden = false;
+    renderInventory();
+    inventoryTabs.querySelector('[aria-selected="true"]')?.focus({ preventScroll: true });
+  }
+
+  function closeInventory() {
+    inventoryLast = { tab: inventory.tab, selection: inventory.selection };
+    inventory = null;
+    inventoryBox.hidden = true;
+    input.clear();
+    // Drop the paused time without catching up; a hit-stop in progress resumes where it was.
+    clock.pause();
+    canvas.focus({ preventScroll: true });
+  }
+
+  function stepInventory(now) {
+    // Pad: View/Start or B closes, LB/RB or ←/→ change tab, ↑/↓ choose.
+    for (const event of input.poll(now)) {
+      const press = { 8: "close", 9: "close", 1: "close", 4: "prev", 5: "next", left: "prev", right: "next", up: "up", down: "down" }[event];
+      if (press) inventoryPress[press] = true;
+    }
+    const press = inventoryPress;
+    inventoryPress = {};
+    const lists = {};
+    const list = id => lists[id] ??= entries(id, game.player.state, game.campaign);
+    inventory.step(press, id => list(id).length);
+    if (inventory.closed) return closeInventory();
+    renderInventory(list(inventory.tabId));
+  }
+
+  function renderInventory(items = entries(inventory.tabId, game.player.state, game.campaign)) {
+    placeDialogue();
+    const key = items.map(e => `${e.id}:${e.status}`).join("|");
+    if (!inventoryTabs.childElementCount) inventoryTabs.append(...TABS.map((t, i) => {
+      const b = document.createElement("button");
+      Object.assign(b, { type: "button", textContent: t.label, id: `inventory-tab-${i}` });
+      b.dataset.tab = i;
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-controls", "inventory-body");
+      return b;
+    }));
+    if (inventory.tab !== shownInventory.tab || key !== shownInventory.key) {
+      if (inventory.tab !== shownInventory.tab) inventoryList.scrollTop = 0;
+      Object.assign(shownInventory, { tab: inventory.tab, key, selected: null });
+      [...inventoryTabs.children].forEach((b, i) => {
+        b.setAttribute("aria-selected", String(i === inventory.tab));
+        b.tabIndex = i === inventory.tab ? 0 : -1;
+      });
+      inventoryBody.setAttribute("aria-labelledby", `inventory-tab-${inventory.tab}`);
+      inventoryList.replaceChildren(...items.map((e, i) => {
+        const li = document.createElement("li"), b = document.createElement("button");
+        b.type = "button";
+        b.dataset.item = i;
+        b.dataset.kind = inventory.tabId;
+        b.dataset.status = /^(Worn|Owned|Equipped|Unpresented|Unspent)/.test(e.status) ? "held" : "spent";
+        const name = document.createElement("span"), status = document.createElement("small");
+        name.textContent = e.title;
+        status.textContent = e.status;
+        b.append(name, status);
+        li.append(b);
+        return li;
+      }));
+      inventoryStats.replaceChildren(...stats(game.player).flatMap(({ label, text }) => {
+        const dt = document.createElement("dt"), dd = document.createElement("dd");
+        dt.textContent = label;
+        dd.textContent = text;
+        return [dt, dd];
+      }));
+    }
+    const selected = items.length ? inventory.selection[inventory.tab] : -1;
+    if (selected !== shownInventory.selected) {
+      shownInventory.selected = selected;
+      [...inventoryList.querySelectorAll("button")].forEach((b, i) => {
+        b.classList.toggle("chosen", i === selected);
+        b.setAttribute("aria-pressed", String(i === selected));
+        if (i !== selected) return;
+        // Keep the chosen row in view without scrolling the page.
+        const top = b.offsetTop - inventoryList.offsetTop, bottom = top + b.offsetHeight;
+        if (top < inventoryList.scrollTop) inventoryList.scrollTop = top;
+        else if (bottom > inventoryList.scrollTop + inventoryList.clientHeight) inventoryList.scrollTop = bottom - inventoryList.clientHeight;
+      });
+      inventoryDetail.replaceChildren(...detail(items[selected], inventory.tabId));
+    }
+    if (input.device !== shownInventory.device) {
+      shownInventory.device = input.device;
+      inventoryHint.textContent = input.device === "keyboard"
+        ? "Q/E or ←/→ change tab · ↑/↓ choose · I or Esc to return"
+        : `${input.glyphs[4]}/${input.glyphs[5]} change tab · D-pad to choose · ${input.glyphs[1]} to return`;
+    }
+  }
+
+  function detail(e, tab) {
+    const make = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+    if (!e) return [make("p", EMPTY[tab], "inventory-empty")];
+    const out = [make("small", e.kind, "item-kind"), make("h3", e.title), make("small", e.status, "item-status"), make("p", e.effect, "item-effect")];
+    if (e.measures) {
+      const table = make("div", null, "item-measures");
+      for (const m of e.measures) {
+        const row = make("div"), bar = make("span", null, "bar"), fill = make("i");
+        fill.style.width = `${Math.round(m.value * 100)}%`;
+        bar.append(fill);
+        row.append(make("span", m.label), bar, make("span", m.text));
+        table.append(row);
+      }
+      out.push(table);
+    }
+    out.push(make("blockquote", e.lore, "item-lore"));
+    if (e.note) out.push(make("p", e.note, "item-note"));
+    return out;
+  }
+
   function frame(now) {
     requestAnimationFrame(frame);
     if (renderer.lost || document.hidden) { lastNow = null; return; }
     if (prologue) { stepPrologue(now); lastNow = now; return; }
+    if (inventory) {
+      stepInventory(now);
+      if (inventory) test.drawing = renderer.draw(game, { profile: false });
+      return;
+    }
     const workStart = performance.now();
     let simulationMs = 0;
     game.instantText = reduced.matches;
     if (!test.paused) {
-      for (const event of input.poll(now)) input.queuePad(event);
+      for (const event of input.poll(now)) {
+        // View or Start opens the inventory; the rest go to the game.
+        if ((event === 8 || event === 9) && !game.talk) { openInventory(); break; }
+        input.queuePad(event);
+      }
+      if (inventory) return;
       const dt = clock.advance(now, () => game.step(test.input?.() ?? input.sample()));
       game.camera.animate(dt, reduced.matches);
       simulationMs = performance.now() - workStart;

@@ -477,6 +477,12 @@
   - Five panels are the owner's mockups, cropped from `refs/owner-concepts/`.
   - Wings and the Vessel were regenerated in that style, with the Vessel in black. Critic-picked, ≈ $0.24.
   - Panels are 16:9 now. The verifier also checks "mankind" and "miracle". [Review](../docs/reviews/m02b-npcs.md#prologue-from-the-owners-mockups)
+- **Inventory shell** (2b):
+  - New `src/game/inventory.js` and an `#inventory` overlay with three tabs: the seven Relics, the Armory (eight weapons with bars) and Confessions & Remembrances.
+  - I or View/Start opens it and pauses the game. Keyboard, pad and mouse all work.
+  - Read-only; equipping and the forge come with Milestone 3.
+  - The dialogue sizing variables now sit on the viewport so the overlay shares them.
+  - The verifier checks the inventory. A critic round was run, and every finding is applied. [Review](../docs/reviews/m02b-inventory.md)
 - **Title screen** (owner): after the closing charge the shade lifts from the descent art and the title appears over it, with New Game and Continue.
   - Skipping the prologue lands on the title screen too.
   - Returning players open straight onto it; `?room=` and verify mode still go straight to the game.

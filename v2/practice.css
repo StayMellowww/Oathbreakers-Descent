@@ -116,3 +116,61 @@ html.capture header, html.capture footer { display: none; }
 #title-options button.chosen:disabled { border-color: #4a4258; color: #7a7288; }
 #title-options button:focus-visible { outline: 1px solid #d8b670; outline-offset: 2px; }
 #prologue-hint { position: absolute; right: 1.2em; bottom: 0.9em; font: italic max(10px, 0.6em) system-ui, sans-serif; color: #6b6480; }
+
+/* Inventory (Milestone 2b shell): a framed page over the paused game, in the dialogue box's dress. */
+#inventory {
+  position: absolute; box-sizing: border-box; z-index: 1; display: grid; grid-template-rows: auto auto 1fr auto;
+  left: calc(var(--px, 0px) + var(--u, 2px) * 24); top: calc(var(--pt, 0px) + var(--u, 2px) * 16);
+  width: calc(var(--u, 2px) * 592); height: calc(var(--u, 2px) * 328);
+  padding: calc(var(--u, 2px) * 8) calc(var(--u, 2px) * 12) calc(var(--u, 2px) * 6);
+  font: max(11px, calc(var(--u, 2px) * 8)) / 1.35 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  color: #dcd6e6; background: rgba(8, 7, 14, 0.94); border: 1px solid #3a3150; outline: 1px solid #0a0812; outline-offset: 2px;
+  box-shadow: 0 0 0 100vmax rgba(4, 3, 8, 0.45);
+}
+#inventory[hidden] { display: none; }
+#inventory::before, #inventory::after {
+  content: ""; position: absolute; top: -1px; width: calc(var(--u, 2px) * 16); height: calc(var(--u, 2px) * 16); border-top: 2px solid #b79a62;
+}
+#inventory::before { left: -1px; border-left: 2px solid #b79a62; }
+#inventory::after { right: -1px; border-right: 2px solid #b79a62; }
+#inventory header { display: flex; align-items: baseline; gap: 1.2em; }
+#inventory-title { margin: 0; font-size: 1.25em; font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; color: #e6cf98; }
+#inventory-stats { display: flex; gap: 1em; margin: 0 0 0 auto; font-size: 0.85em; }
+#inventory-stats dt { color: #8f86a6; font-style: italic; }
+#inventory-stats dd { margin: 0 0.4em 0 0.3em; color: #e8e0f0; }
+#inventory-stats dt, #inventory-stats dd { display: inline; }
+#inventory-close { border: 0; background: none; color: #8f86a6; font: inherit; font-size: 1.2em; line-height: 1; cursor: pointer; padding: 0 0.2em; }
+#inventory-close:hover { color: #e6cf98; }
+#inventory-tabs { display: flex; gap: 0.3em; margin: 0.5em 0 0.4em; border-bottom: 1px solid #2c2638; }
+#inventory-tabs button {
+  border: 0; border-bottom: 2px solid transparent; background: none; padding: 0.2em 0.8em 0.3em; cursor: pointer;
+  font: inherit; font-size: 0.92em; font-variant: small-caps; letter-spacing: 0.04em; color: #7f7896;
+}
+#inventory-tabs button[aria-selected="true"] { color: #e6cf98; border-bottom-color: #b79a62; }
+#inventory-body { display: grid; grid-template-columns: 38% 1fr; gap: 1em; min-height: 0; }
+#inventory-list {
+  list-style: none; margin: 0; padding: 0 0.3em 0 0; overflow-y: auto; min-height: 0;
+  scrollbar-width: thin; scrollbar-color: #4a4160 transparent;
+}
+#inventory-list button {
+  display: flex; width: 100%; align-items: baseline; gap: 0.5em; padding: 0.22em 0.5em;
+  border: 1px solid transparent; background: none; text-align: left; cursor: pointer; font: inherit; color: #c4bcd6;
+}
+#inventory-list button small { margin-left: auto; font-size: 0.78em; font-style: italic; color: #7f7896; white-space: nowrap; }
+#inventory-list button[data-status="spent"] span { color: #7f7896; }
+#inventory-list button.chosen { border-color: #6d5a3a; background: rgba(40, 30, 52, 0.7); color: #f1dfab; }
+#inventory-list button.chosen::before { content: "\2726"; color: #d8b670; margin-right: -0.2em; }
+#inventory-list button:focus-visible { outline: 1px solid #d8b670; }
+#inventory-detail { overflow-y: auto; min-height: 0; padding-right: 0.3em; scrollbar-width: thin; scrollbar-color: #4a4160 transparent; }
+#inventory-detail .item-kind { display: block; font-variant: small-caps; letter-spacing: 0.06em; color: #8f86a6; }
+#inventory-detail h3 { margin: 0.05em 0 0; font-size: 1.15em; font-weight: normal; color: #e6cf98; }
+#inventory-detail .item-status { display: block; font-style: italic; color: #b79a62; }
+#inventory-detail .item-effect { margin: 0.5em 0; color: #e8e0f0; }
+#inventory-detail .item-lore { margin: 0.6em 0 0; padding-left: 0.8em; border-left: 2px solid #3a3150; font-style: italic; color: #a79fbd; }
+#inventory-detail .item-note, #inventory-detail .inventory-empty { color: #8f86a6; font-style: italic; }
+.item-measures { display: grid; gap: 0.15em; font-size: 0.85em; }
+.item-measures div { display: grid; grid-template-columns: 5.5em 1fr 7.5em; gap: 0.6em; align-items: center; }
+.item-measures .bar { height: 0.45em; background: #1c1828; }
+.item-measures .bar i { display: block; height: 100%; background: linear-gradient(90deg, #6d5a3a, #d8b670); }
+.item-measures span:last-child { color: #a79fbd; }
+#inventory-hint { margin: 0.3em 0 0; text-align: right; font: italic max(10px, calc(var(--u, 2px) * 6)) system-ui, sans-serif; color: #6b6480; }

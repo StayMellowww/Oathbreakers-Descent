@@ -31,6 +31,19 @@
         </div>
         <p id="prologue-hint"></p>
       </div>
+      <div id="inventory" role="dialog" aria-modal="true" aria-labelledby="inventory-title" hidden>
+        <header>
+          <h2 id="inventory-title">The Mortal Vessel</h2>
+          <dl id="inventory-stats"></dl>
+          <button id="inventory-close" type="button" aria-label="Close the inventory">×</button>
+        </header>
+        <nav id="inventory-tabs" role="tablist" aria-label="Inventory sections"></nav>
+        <div id="inventory-body" role="tabpanel">
+          <ol id="inventory-list" aria-label="Items"></ol>
+          <article id="inventory-detail" aria-live="polite"></article>
+        </div>
+        <p id="inventory-hint"></p>
+      </div>
       <div id="dialogue" role="dialog" aria-labelledby="speaker" hidden>
         <h2 id="speaker"><span id="speaker-name"></span> <small id="speaker-title"></small></h2>
         <p id="speech"><span id="speech-typed" aria-hidden="true"></span><span id="speech-full" class="reader-only" aria-live="polite"></span></p>
@@ -41,7 +54,7 @@
     <footer>
       <p id="room" aria-live="polite"></p>
       <p id="masks"></p>
-      <p id="controls">Move A/D or ←/→ · Jump Space · Attack J · Pogo ↓ + J in air · Wall jump: Space against a wall · Stairs and talk ↑/W · Dash Shift · Sound V</p>
+      <p id="controls">Move A/D or ←/→ · Jump Space · Attack J · Pogo ↓ + J in air · Wall jump: Space against a wall · Stairs and talk ↑/W · Dash Shift · Inventory I · Sound V</p>
     </footer>
   </main>
   <script type="module" src="./src/main.js"></script>

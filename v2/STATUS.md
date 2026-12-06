@@ -79,7 +79,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
     - [x] Prologue fixes (owner): the miracle with clean sides, a sharper descent, the Vessel floor repaired, and text matched to every scene (≈ $0.60).
     - [x] Title screen after the prologue (owner): the clean descent art, the title, New Game, and Continue (greyed out until saves exist). Returning players open on it.
     - [ ] Owner review of the NPCs, revised dialogue and prologue (play `/v2/?prologue`, `?room=west-walk`, `?room=choir-gallery`). Still open: the Archbishop's true name.
-    - [ ] Inventory shell.
+    - [x] Inventory shell: a read-only overlay with three tabs (Relics, Armory, Confessions & Remembrances). I or View/Start opens it, and the game pauses. Critic round applied. [Review](docs/reviews/m02b-inventory.md)
     - [ ] Hub ambience (audio beds, falling ash, door and edge fades; the anvil clang).
     - [ ] Malakor V1 baseline traces.
 - [ ] 3 · One boss
