@@ -477,3 +477,9 @@
   - Five panels are the owner's mockups, cropped from `refs/owner-concepts/`.
   - Wings and the Vessel were regenerated in that style, with the Vessel in black. Critic-picked, ≈ $0.24.
   - Panels are 16:9 now. The verifier also checks "mankind" and "miracle". [Review](../docs/reviews/m02b-npcs.md#prologue-from-the-owners-mockups)
+- **Prologue fixes** (owner):
+  - The miracle panel is redrawn with mankind and the angels on one side and only demons on the other.
+  - The descent card is redrawn sharper.
+  - The Vessel workshop floor no longer breaks into flat black.
+  - Every panel's text now matches its scene: the last bridge, light from the heavens, the last fires, seven doors with followers in chains, and Cassian stringing a saint of black linen on his frame.
+  - ≈ $0.60 in FAL. [Review](../docs/reviews/m02b-npcs.md#prologue-fixes-miracle-descent-vessel)

@@ -76,6 +76,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
     - [x] Prologue art (owner, 2026-12-05: "Ship generated panels"; AGENTS.md exception added). Six Nano Banana panels in `assets/prologue/` (provenance in its README), picked by an independent critic; Betrayal and Wings were regenerated once. ≈ $0.93 total.
     - [x] Prologue restyle (owner): pixel art after the owner's workshop concept, the Vessel workshop scene, a full-screen descent panel with the charge above the Vessel, and a placeholder note on betrayal. Critic-picked, ≈ $0.84.
     - [x] Prologue from the owner's mockups: eight panels in the owner's order, five of them the owner's own art, with wings and a black Vessel generated to match (≈ $0.24).
+    - [x] Prologue fixes (owner): the miracle with clean sides, a sharper descent, the Vessel floor repaired, and text matched to every scene (≈ $0.60).
     - [ ] Owner review of the NPCs, revised dialogue and prologue (play `/v2/?prologue`, `?room=west-walk`, `?room=choir-gallery`). Still open: the Archbishop's true name.
     - [ ] Inventory shell.
     - [ ] Hub ambience (audio beds, falling ash, door and edge fades; the anvil clang).

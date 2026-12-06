@@ -246,3 +246,19 @@ defeat, retreat, the miracle, victory, betrayal, wings, the Vessel, descent. The
   - vessel 1 has a black Vessel with a void face, a faint halo and the smith seen from behind (white-haired; bald and bearded isn't clear). vessel 2 was a collage of the battle mockup. vessel 3 had letter-like marks and the smith in profile.
 - **Betrayal** keeps its round-3 placeholder art, as the owner asked. It is 21:9, so it is cropped at the sides in the 16:9 frame.
 - **In the browser:** the Vessel panel and the full-screen descent were checked, with the charge in the sky above the walking Vessel. There are no console errors, and the verifier passes with eight panels.
+
+### Prologue fixes: miracle, descent, Vessel
+
+The owner asked for three remakes and for the text to match each scene. They flagged the miracle (it had humans on the demons' side), the descent card (a soft upscale) and the Vessel (flat black patches across the floor).
+
+- **Round 5** (≈ $0.36): Nano Banana edits of the three shipped panels, three each.
+- **Critic:**
+  - Every miracle edit kept a helmeted soldier and a banner among the demons, so all three were rejected.
+  - descent 1 has a black Vessel seen from behind with a single clean beam. It is a little sharper, but the upper third is still a little busy.
+  - vessel 2 has a continuous tiled floor. vessel 1 turned the floor into a wall and vessel 3 gave the Vessel a pale head.
+- **Miracle, fresh** (≈ $0.12): the mockups were used as style references only, and the sides were strictly separated in the prompt.
+  - The critic failed image 1 (soldiers among the demons) and image 2 (a hard dividing line).
+  - It passed image 3: humans and angels left, only horned, winged demons right. Its sky had a hard seam at the centre.
+- **Seam fix** (≈ $0.12): an edit of image 3 that repaints only the sky. Of the three results, I picked image 3, whose sky blends from the holy light into the storm. Its figures are the critic-cleared ones, unchanged.
+- **Text:** every panel now matches its scene: the last bridge, light from the heavens, the last fires, seven doors with followers in chains, and Cassian stringing a saint of black linen on his frame among his notes. STORY now says black linen.
+- **In the browser:** the miracle, Vessel and descent panels were checked, with no console errors. The verifier passes.

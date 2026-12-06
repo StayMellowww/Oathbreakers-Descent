@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-05",
+  "note": "Owner: remake the descent card, the miracle (war) card, which showed humans on the demons' side, and the Vessel panel, whose floor broke into flat black patches. Each is an edit of the shipped panel. The miracle edits kept humans on the demons' side, so the miracle was regenerated fresh (miracle-r6-*), with the mockups as style refs only.",
+  "endpoint": "fal-ai/nano-banana/edit",
+  "cost_usd": 0.6,
+  "images": 15,
+  "requests": {
+    "miracle": "01a248fc-2509-7602-82c0-326a29acb216",
+    "descent": "01a248fc-2507-7371-b01b-9f9f7e85a7af",
+    "vessel": "01a248fc-256b-7df3-8f1b-ae0ce1aca7d3",
+    "miracle_fresh": "01a248fd-72d9-7d23-9c88-691d4be59e75",
+    "miracle_seam_fix": "01a248fe-88a6-7af3-a040-8181d90bdd3e"
+  },
+  "size": "1344x768",
+  "picks": {
+    "descent": "descent-nb-1.png",
+    "vessel": "vessel-nb-2.png",
+    "miracle": "miracle-r7-3.png (seam-fix edit of miracle-r6-3.png)"
+  }
+}
