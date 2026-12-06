@@ -8,7 +8,7 @@
 // generated in their style; shipped by owner exception; sources and picks in docs/reviews/m02b/prologue/).
 
 export const PROLOGUE = [
-  { art: "aftermath", text: "For an age, Heaven and Hell made war upon the world. Mankind's armies fell beside the angels who led them, and the fields burned as ever more demons climbed from the Abyss to meet them." },
+  { art: "aftermath", text: "For an age, Heaven and Hell made war upon the world. Mankind's armies fell, and the fields burned as ever more demons climbed from the Abyss to meet them." },
   { art: "reliquary", text: "The survivors fled across the last bridge to the Grand Reliquary, mankind's final stronghold, and the Church stood between them and the dark. At its head stood His Eminence, the Archbishop." },
   { art: "miracle", text: "Then came the miracle. Light broke from the heavens above the Reliquary, and under the Archbishop's banners mankind marched out again, the angels beside them. The demons were driven back into the Abyss." },
   { art: "victory", text: "The war was won. As the last fires burned down, the people knelt before the Reliquary and called him their saviour, and its bells rang for a year." },
