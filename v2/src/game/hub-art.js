@@ -29,6 +29,7 @@ const BRASS = [0.62, 0.48, 0.24];
 export const KEEPER_HUE = {
   pride: [1.0, 0.84, 0.42], envy: [0.52, 0.86, 0.62], greed: [0.96, 0.52, 0.18],
   lust: [0.95, 0.40, 0.56], gluttony: [0.76, 0.80, 0.36], sloth: [0.42, 0.52, 1.0],
+  wrath: [1.0, 0.36, 0.14],
 };
 
 // ---- Shared pieces ----------------------------------------------------------------------------
@@ -266,9 +267,11 @@ function keeperStatue(rect, x, feet) {
 }
 
 // Passage doors: a walk door is an open arch toward pale light; an enter door shows a stair.
-export function door(rect, d, tick, near) {
+// `cueOnly` draws just the Up chevron: a trial arch that is also a door has its own art.
+export function door(rect, d, tick, near, { cueOnly = false } = {}) {
   const m = { z: 0.24 };
   const x = d.x - 13, top = d.feet - 38;
+  if (cueOnly) return chevron(rect, d, top, tick, near);
   // A stair door is cut into the wall behind it: a deep moulded surround with a keystone.
   if (d.mode !== "walk") {
     arch(rect, x - 6, top - 7, 38, 45, STONE.dark, m);
@@ -287,7 +290,11 @@ export function door(rect, d, tick, near) {
     for (let s = 0; s < 6; s++) rect(x + 4 + s * 3, d.feet - 4 - s * 4, 18 - s * 3, 1, [0.30, 0.26, 0.30], { z: 0.24, e: 0.05 * (6 - s) });
     rect(x + 9, top + 8, 8, 6, [0.70, 0.46, 0.28], { z: 0.24, e: 0.35 });
   }
-  // UI cue: a soft chevron over an enter door while the Vessel stands at it.
+  chevron(rect, d, top, tick, near);
+}
+
+// UI cue: a soft chevron over an enter door while the Vessel stands at it.
+function chevron(rect, d, top, tick, near) {
   if (d.mode === "enter" && near) {
     const bob = Math.round(Math.sin(tick * 0.12));
     rect(d.x - 5, top - 12 + bob, 11, 7, [0.03, 0.03, 0.05], { z: 0.1 });
@@ -747,7 +754,10 @@ export function paintHub({ batch, rect, game, lips, paintPlayer }) {
     drawNpc(rect, n, { tick, player, talking: game.talk?.npc === n, loss });
     if (n === speaker) drawTalkCue(rect, n, tick, player);
   }
-  for (const d of room.doors) door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
+  for (const d of room.doors) {
+    const near = player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2;
+    door(rect, d, tick, near, { cueOnly: room.arches.some(a => Math.abs(a.x - d.x) < 4 && a.feet === d.feet) });
+  }
   lanterns(rect, spec.lanterns, tick);
   splashRings(rect, game);
   floraOnLips(rect, room, lips, tick);

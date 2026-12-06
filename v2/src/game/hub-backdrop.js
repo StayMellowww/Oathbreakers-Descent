@@ -689,15 +689,85 @@ function hangings(L, t, list) {
   }
 }
 
+// ---- The quarry (Milestone 3.4) ----------------------------------------------------------------
+
+// A cut quarry face: benches stepping down toward `dir` from (x0, top), each `bench` px tall and
+// `tread` px deep, with a pale cut lip, drill seams down each riser and frosted moss on the treads.
+function quarryFace(L, x0, x1, top, base, t, seed, { dir = 1, bench = 24, tread = 30 } = {}) {
+  const steps = Math.ceil((base - top) / bench);
+  for (let k = 0; k < steps; k++) {
+    const y = top + k * bench, a = dir > 0 ? x0 + k * tread : x0, b = dir > 0 ? x1 : x1 - k * tread;
+    if (b - a < 4) break;
+    L(a, y, b - a, base - y, t.body, t.m);
+    L(a, y, b - a, 1, t.rim, t.m);
+    const face = dir > 0 ? a : b - 1;
+    L(face, y, 1, bench, dir > 0 ? t.rim : t.dark, t.m);
+    // Cut blocks: two or three courses per bench, joints staggered, a few blocks lit or shaded,
+    // and the drill lines left down the face where the stone was split.
+    const courses = bench >= 26 ? 3 : 2, ch = Math.floor(bench / courses);
+    for (let c = 0; c < courses; c++) {
+      const cy = y + 1 + c * ch;
+      if (c) L(a, cy, b - a, 1, t.seam, t.m);
+      for (let sx = a + ((c + k) % 2) * 9, j = 0; sx < b; sx += 14 + Math.floor(hash(seed, k * 7 + c, j) * 12), j++) {
+        if (sx > a) L(sx, cy + 1, 1, ch - 1, t.seam, t.m);
+        const v = hash(seed + c, k, j), bw = Math.min(b, sx + 12) - Math.max(a, sx + 2);
+        if (v > 0.78 && bw > 3) L(Math.max(a, sx + 2), cy + 1, bw, 1, t.light, t.m);
+        else if (v < 0.14 && bw > 3) L(Math.max(a, sx + 2), cy + 2, bw, ch - 3, t.dark, t.m);
+      }
+    }
+    for (let sx = a + 7 + Math.floor(hash(seed, k) * 9); sx < b - 3; sx += 31 + Math.floor(hash(seed, k, sx) * 30)) {
+      for (let dy = 2; dy < bench - 2; dy += 3) L(sx, y + dy, 1, 1, t.deep, t.m);
+    }
+    L(a, y + bench - 1, b - a, 1, t.dark, t.m);
+    if (k % 2 === 0) frostMoss(L, a + 2, Math.min(b - 2, a + 28 + Math.floor(hash(seed, k, 3) * 30)), y, t, seed + k);
+  }
+}
+
+// A timber derrick on a bench: mast, a jib leaning out, its stays, and a chain with a block.
+function crane(L, x, base, h, t, seed, dir = 1) {
+  const top = base - h, jib = Math.round(h * 0.7);
+  L(x - 1, top, 3, h, t.dark, t.m);
+  L(x - 1, top, 1, h, t.rim, t.m);
+  for (let i = 0; i < jib; i++) L(x + dir * i, top + 6 + (i >> 2), 1, 2, t.dark, t.m);
+  for (let i = 0; i < h - 10; i += 2) L(x - dir * (i >> 2), top + 4 + i, 1, 1, t.dark, t.m);
+  const ex = x + dir * (jib - 1), ey = top + 6 + (jib >> 2);
+  L(ex, ey, 1, 26 + Math.floor(hash(seed, 1) * 20), t.dark, t.m);
+  const by = ey + 26 + Math.floor(hash(seed, 1) * 20);
+  L(ex - 4, by, 9, 7, t.dark, t.m);
+  L(ex - 4, by, 9, 1, t.rim, t.m);
+  L(x - 6, base - 4, 13, 4, t.dark, t.m);
+}
+
+// A long stair cut up a far quarry wall, switching back as it climbs: each flight a run of 2 px
+// steps, landings at the turns, a pale rim on each tread.
+function farStair(L, x, base, top, t, flights = 4) {
+  let cx = x, y = base, dir = 1;
+  const rise = Math.round((base - top) / flights);
+  for (let f = 0; f < flights; f++) {
+    for (let s = 0; s < rise; s += 2) {
+      L(cx, y - s - 2, 4, 2 + s, t.body, t.m);
+      L(cx, y - s - 2, 4, 1, t.rim, t.m);
+      cx += dir * 3;
+    }
+    y -= rise;
+    L(cx - (dir > 0 ? 0 : 8), y - 2, 12, 4, t.body, t.m);
+    L(cx - (dir > 0 ? 0 : 8), y - 2, 12, 1, t.rim, t.m);
+    dir = -dir;
+  }
+}
+
 // ---- Water (animated) -------------------------------------------------------------------------
 
-const FALL = [0.68, 0.70, 0.90], FOAM = [0.92, 0.92, 1.0];
+const FALL_WATER = [0.68, 0.70, 0.90], FOAM_WATER = [0.92, 0.92, 1.0], FOAM = FOAM_WATER;
+// Molten slag: dark at the edges, amber in the body, a hot core. Lit by emissive, so kept dim.
+export const SLAG = { fall: [0.62, 0.22, 0.06], foam: [1.0, 0.62, 0.26] };
 
 // A waterfall from (x, top) to (x, bottom), in three straight tones: dark edge columns, the body,
 // and one highlight column a third of the way in. Only the streaks move, and only vertically, in
 // fixed columns, so the edges never jog. A foam lip at the spout, a rounded mist puff at the foot,
 // a foam band and spreading ripples.
-function waterfall(L, x, top, bottom, w, tick, z, seed, e = 0.3) {
+// `pal` swaps the colours: the quarry pours molten slag ({ fall: SLAG, foam: SLAG_HOT }).
+function waterfall(L, x, top, bottom, w, tick, z, seed, e = 0.3, { fall: FALL = FALL_WATER, foam: FOAM = FOAM_WATER } = {}) {
   const foam = mix(FALL, FOAM, 0.7), cx = Math.round(x + w / 2), span = bottom - top;
   L(x, top, w, span, mul(FALL, 0.62), { z, e: e * 0.35 });
   L(x + 1, top, w - 2, span, mul(FALL, 0.88), { z, e: e * 0.75 });
@@ -780,6 +850,8 @@ function tagged(L, i) {
   };
 }
 const BODY = [0.44, 0.43, 0.64];
+// The quarry's depths: indigo stone warmed toward copper, its fog bands copper, the sky darker.
+const QUARRY_BODY = [0.46, 0.40, 0.58], QUARRY_BAND = [0.62, 0.46, 0.50], QUARRY_SKY = [0.7, 0.02, 0.55, 0.66];
 
 const RECIPES = {
   // The Reliquary Ring: one fixed screen; the near walls leave x 160-470 open. The great window
@@ -989,6 +1061,214 @@ const RECIPES = {
     ],
     pool: [0.30, 0.50, 0.56],
   },
+  // ---- The Iron Cinder-Quarry (Milestone 3.4): indigo quarry stone under copper haze. The
+  // cathedral still stands far above the cut; quarry benches step down both sides, timber
+  // derricks lean over them, aqueducts carry water across the cut and slag pours from channels.
+  "furnace-walk": {
+    body: QUARRY_BODY, bandColour: QUARRY_BAND, skyBand: QUARRY_SKY,
+    window: { x: 400, y: 70, w: 41, h: 64 },
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[60, 36, -50], [170, 44, -80], [300, 30, -10], [520, 40, -70], [610, 32, -20], [680, 44, -60]]),
+      L => {
+        const { t } = L;
+        facade(L.L, { cx: 420, w: 85, wallTop: 96, base: 300, win: RECIPES["furnace-walk"].window, towerTop: -80 }, t, 401);
+        towerCity(L.L, t, 4100, [[60, 21, 130], [130, 17, 160, 1], [230, 23, 120], [600, 21, 126], [670, 17, 160, 1]]);
+        mist(L.L, 0, 720, 240);
+      },
+      L => {
+        const { t } = L;
+        quarryFace(L.L, -40, 300, 130, 360, t, 411, { dir: 1, bench: 26, tread: 34 });
+        quarryFace(L.L, 500, 800, 116, 360, t, 412, { dir: -1, bench: 26, tread: 34 });
+        // The old aqueduct across the cut, its middle span fallen: water pours through the break.
+        aqueduct(L.L, 280, 520, 104, 360, t, 413, { bay: 46, pier: 9, tiers: 1, gap: [380, 430], ends: [true, true] });
+        roots(L.L, 290, 378, 112, 40, t, 415);
+        roots(L.L, 432, 512, 112, 34, t, 416);
+        tree(L.L, 150, 182, 64, t, 417);
+        crane(L.L, 650, 168, 70, t, 414, -1);
+        mist(L.L, 0, 800, 270);
+      },
+      L => {
+        const { t } = L;
+        cliff(L.L, -1, [[0, 60], [120, 84], [170, 100], [230, 120]], t, 421, { rootLen: 34 });
+        chapel(L.L, 250, 51, 300, 104, t, 422, { broken: true, windows: 2, lit: 0.4 });
+        tree(L.L, 344, 302, 100, t, 423);
+        rubble(L.L, 230, 380, 300, t, 424);
+        quarryFace(L.L, 640, 900, 196, 360, t, 425, { dir: -1, bench: 22, tread: 26 });
+        drain(L.L, 700, 214, 6, t);
+        roots(L.L, 420, 560, 0, 60, t, 426);
+        mist(L.L, 0, 900, 308);
+      },
+    ],
+    hang: [[180, 40, "lamp"], [520, 52, "cage"]],
+    water: [
+      { depth: 2, falls: [[398, 106, 270, 14]] },
+      { depth: 3, slag: true, falls: [[697, 216, 308, 5]] },
+    ],
+  },
+  // Slag Stairs: the cut opens into a deep chasm; a switchback stair climbs its far wall into
+  // the haze, quarry benches stand on both sides, and slag spills from a channel on the left.
+  "slag-stairs": {
+    body: QUARRY_BODY, bandColour: QUARRY_BAND, skyBand: QUARRY_SKY,
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[200, 30, -30], [262, 40, -70], [380, 36, -50], [440, 28, -10]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 4200, [[230, 19, 120], [300, 23, 96], [360, 17, 130, 1], [420, 21, 110]]);
+        farStair(L.L, 300, 250, 150, t, 4);
+        mist(L.L, 0, 640, 236);
+      },
+      L => {
+        const { t } = L;
+        quarryFace(L.L, -40, 230, 96, 360, t, 431, { dir: 1, bench: 30, tread: 30 });
+        quarryFace(L.L, 400, 680, 80, 360, t, 432, { dir: -1, bench: 30, tread: 30 });
+        crane(L.L, 120, 126, 60, t, 433, 1);
+        tree(L.L, 470, 110, 56, t, 434);
+        drain(L.L, 586, 92, 7, t);
+        mist(L.L, 0, 680, 272);
+      },
+      L => {
+        const { t } = L;
+        cliff(L.L, -1, [[0, 40], [110, 64], [190, 90], [260, 110]], t, 441, { rootLen: 44 });
+        cliff(L.L, 1, [[0, 610], [90, 596], [170, 584], [240, 560]], t, 442, { rootLen: 44 });
+        tree(L.L, 92, 112, 70, t, 443);
+        drain(L.L, 54, 118, 5, t);
+        mist(L.L, 0, 680, 312);
+      },
+    ],
+    hang: [[250, 60, "cage"], [400, 44, "lamp"]],
+    water: [
+      { depth: 2, falls: [[582, 95, 230, 10]] },
+      { depth: 3, slag: true, falls: [[52, 120, 190, 5]] },
+    ],
+  },
+  // Slag Stairs foot: the chasm floor; a river of slag runs along the bottom past cut benches,
+  // the cathedral's far towers barely seen through the haze above.
+  "slag-stairs-foot": {
+    body: QUARRY_BODY, bandColour: QUARRY_BAND, skyBand: QUARRY_SKY, under: true,
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[240, 30, -20], [320, 36, -40], [400, 28, 0]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 4300, [[260, 19, 110], [330, 23, 90, 1], [400, 17, 120]]);
+        mist(L.L, 0, 640, 228);
+      },
+      L => {
+        const { t } = L;
+        quarryFace(L.L, -40, 260, 60, 360, t, 451, { dir: 1, bench: 34, tread: 28 });
+        quarryFace(L.L, 380, 680, 50, 360, t, 452, { dir: -1, bench: 34, tread: 28 });
+        crane(L.L, 520, 118, 64, t, 453, -1);
+        drain(L.L, 444, 90, 8, t);
+        tree(L.L, 90, 94, 50, t, 454);
+        mist(L.L, 0, 680, 268);
+      },
+      L => {
+        const { t } = L;
+        cliff(L.L, -1, [[0, 20], [140, 48], [220, 70]], t, 461, { rootLen: 50 });
+        cliff(L.L, 1, [[0, 620], [120, 600], [210, 580]], t, 462, { rootLen: 50 });
+        chapel(L.L, 470, 51, 300, 92, t, 463, { broken: true, windows: 2, lit: 0.5 });
+        riverBed(L.L, 0, 680, 318, { ...t, water: [0.40, 0.14, 0.05] });
+      },
+    ],
+    hang: [[300, 70, "lamp"]],
+    water: [
+      { depth: 2, falls: [[440, 93, 268, 10]] },
+      { depth: 3, slag: true, falls: [], river: [0, 680, 318, 1] },
+    ],
+  },
+  // The Assayer's Loft: high on the quarry wall, its windows look out across the cut to the
+  // cathedral and down onto the derricks.
+  "assayers-loft": {
+    body: QUARRY_BODY, bandColour: QUARRY_BAND, skyBand: QUARRY_SKY,
+    window: { x: 300, y: 64, w: 41, h: 64 },
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[80, 40, -60], [190, 34, -30], [460, 44, -80], [570, 32, -20]]),
+      L => {
+        const { t } = L;
+        facade(L.L, { cx: 320, w: 91, wallTop: 90, base: 300, win: RECIPES["assayers-loft"].window, towerTop: -90 }, t, 471);
+        towerCity(L.L, t, 4700, [[80, 21, 140], [170, 17, 170, 1], [480, 23, 130], [560, 19, 170]]);
+        mist(L.L, 0, 640, 246);
+      },
+      L => {
+        const { t } = L;
+        quarryFace(L.L, -40, 220, 220, 360, t, 481, { dir: 1, bench: 22, tread: 30 });
+        quarryFace(L.L, 430, 680, 210, 360, t, 482, { dir: -1, bench: 22, tread: 30 });
+        aqueduct(L.L, 160, 480, 170, 360, t, 483, { bay: 40, pier: 8, tiers: 1, spouts: [262], ends: [true, true] });
+        crane(L.L, 520, 232, 60, t, 484, -1);
+        mist(L.L, 0, 680, 290);
+      },
+      L => {
+        const { t } = L;
+        tree(L.L, 600, 330, 80, t, 491);
+        mist(L.L, 0, 680, 330);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[258, 176, 290, 8]] }],
+  },
+  // Offering Floor: a crypt hall cut into the quarry; through its broken bays the aqueduct pours
+  // into the cut and a grown-in chapel stands on a bench.
+  "offering-floor": {
+    body: QUARRY_BODY, bandColour: QUARRY_BAND, skyBand: QUARRY_SKY,
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[90, 40, -60], [210, 30, -20], [400, 44, -80], [560, 34, -40], [670, 40, -50]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 5100, [[80, 21, 130], [160, 17, 160, 1], [330, 25, 110], [430, 19, 150, 1], [600, 23, 120]]);
+        mist(L.L, 0, 720, 236);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 60, 640, 96, 360, t, 511, { bay: 48, pier: 9, spouts: [178, 418], gap: [500, 556], detail: 1 });
+        quarryFace(L.L, 600, 800, 150, 360, t, 512, { dir: -1, bench: 26, tread: 30 });
+        mist(L.L, 0, 800, 266);
+      },
+      L => {
+        const { t } = L;
+        chapel(L.L, 160, 61, 300, 110, t, 521, { broken: true, windows: 2, lit: 0.45 });
+        tree(L.L, 268, 300, 104, t, 522);
+        cliff(L.L, 1, [[0, 820], [96, 800], [160, 784]], t, 523, { rootLen: 40 });
+        rubble(L.L, 120, 320, 300, t, 524);
+        mist(L.L, 0, 900, 306);
+      },
+    ],
+    hang: [[340, 50, "cage"], [700, 40, "lamp"]],
+    water: [{ depth: 2, falls: [[174, 102, 266, 9], [414, 102, 266, 9], [500, 104, 266, 12]] }],
+  },
+  // Cinder-Anvil: the great smelting crucible. Vaulted arcades rise into the haze; crucible
+  // spouts pour slag at the far depth, a pale fall drops behind the far arcade.
+  "cinder-anvil": {
+    body: QUARRY_BODY, bandColour: [0.52, 0.40, 0.46], skyBand: QUARRY_SKY, under: true,
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[260, 36, -40], [380, 36, -40]]),
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 60, 580, 60, 360, t, 531, { bay: 74, pier: 13, tiers: 2, channel: false, ends: [true, true] });
+        mist(L.L, 0, 640, 240);
+      },
+      L => {
+        const { t } = L;
+        for (const [x, s] of [[140, 1], [500, 2]]) tower(L.L, x, 360, 31, 400, t, 540 + s, { tiers: 9, run: 5, glow: 0.12 });
+        drain(L.L, 140, 150, 9, t);
+        drain(L.L, 500, 150, 9, t);
+        mist(L.L, 0, 680, 280);
+      },
+      L => {
+        const { t } = L;
+        cliff(L.L, -1, [[0, 30], [160, 46], [250, 60]], t, 551, { rootLen: 40, moss: false });
+        cliff(L.L, 1, [[0, 610], [160, 594], [250, 580]], t, 552, { rootLen: 40, moss: false });
+      },
+    ],
+    hang: [],
+    water: [
+      { depth: 2, slag: true, falls: [[137, 152, 280, 6], [497, 152, 280, 6]] },
+    ],
+  },
 };
 
 // Paint the room's backdrop: each depth from its cache, then its animated water, with the chains
@@ -996,7 +1276,7 @@ const RECIPES = {
 export function paintBackdrop(at, room, tick) {
   const recipe = RECIPES[room.id];
   if (!recipe) return;
-  const base = room.id === "undercroft" ? [0.22, 0.25, 0.36] : BODY;
+  const base = recipe.body ?? (room.id === "undercroft" ? [0.22, 0.25, 0.36] : BODY);
   const feet = FEET.get(room.id) ?? [];
   FEET.set(room.id, feet);
   recipe.depths.forEach((build, i) => {
@@ -1013,9 +1293,10 @@ export function paintBackdrop(at, room, tick) {
     for (const w of recipe.water.filter(w => w.depth === i)) {
       for (const [k, [x, top, bottom, width]] of (w.falls ?? []).entries()) {
         if (x + width < x0 || x > x1) continue;
-        waterfall(L, x, top, bottom, width, tick, Math.max(0.5, t.z - 0.16), room.width + k * 7 + i);
+        if (w.slag) waterfall(L, x, top, bottom, width, tick, Math.max(0.5, t.z - 0.12), room.width + k * 7 + i, 0.5, SLAG);
+        else waterfall(L, x, top, bottom, width, tick, Math.max(0.5, t.z - 0.16), room.width + k * 7 + i);
       }
-      if (w.river) river(L, w.river[0], w.river[1], w.river[2], tick, t, room.width + i, w.river[3]);
+      if (w.river) river(L, w.river[0], w.river[1], w.river[2], tick, w.slag ? { ...t, water: SLAG.foam } : t, room.width + i, w.river[3]);
     }
     if (i === 2) {
       const M = tagged(at(d.f), i);
@@ -1030,15 +1311,15 @@ export function paintBackdrop(at, room, tick) {
 export function backdropBands(id, camX = 0) {
   const recipe = RECIPES[id];
   if (!recipe) return {};
-  const feet = FEET.get(id) ?? [], under = id === "undercroft";
+  const feet = FEET.get(id) ?? [], under = id === "undercroft" || recipe.under;
   const bands = DEPTH.map((d, i) => {
     const line = feet[i] ?? (i === 0 ? (feet[1] ?? 240) - 36 : 330), [h, a, c, wscale, body] = BAND[i];
     return { a: [line, h, d.f, a], b: [c, wscale, i + 1 + recipe.depths.length * 0.13, body] };
   });
   return {
     bands, camX,
-    bandColour: under ? [0.26, 0.31, 0.40] : [0.50, 0.49, 0.69],
-    sky: under ? [0.5, 0.02, 0.6, 0.6] : [0.8, 0.02, 0.5, 0.72],
+    bandColour: recipe.bandColour ?? (under ? [0.26, 0.31, 0.40] : [0.50, 0.49, 0.69]),
+    sky: recipe.skyBand ?? (under ? [0.5, 0.02, 0.6, 0.6] : [0.8, 0.02, 0.5, 0.72]),
   };
 }
 

@@ -525,3 +525,16 @@
   - `Player.step` takes a list of targets: one slash or effect strikes every actor it touches (once per beat each), and the pogo bounces off whichever head it lands on. A single target behaves as before.
   - Rooms list `actors` in their layout; dead actors are recorded per room and stay gone through re-entry this life. Death, rest and loading clear the record (WORLD's reset rule). Hub and lit rooms draw actors too.
   - Verifier `actors` replays with the real controller: a hit for 20 with knockback, one Ward on contact, a slash through two actors, a pogo off a head, death, fade-out, the cleared record and its reset on respawn, and a patrol turn.
+- **The Wrath wing rooms (3.4):** six rooms in `src/game/wrath-grids.js` (built by `tools/wrath-grids.mjs`): Furnace Walk, Slag Stairs stacked as a head and a foot, the Assayer's Loft stacked above the head, Offering Floor and the one-screen Cinder-Anvil.
+  - The Wrath arch is an Up door in the West Walk's forge hall (x 412). WORLD places it by the Font, but the Ring floor has no room for it until the Narthex rework. This awaits the owner.
+  - Each room's `climbs` sidecar in `rooms.js` names every rise taller than a base jump. The new `tools/wrath-routes.mjs` replays the route out and back with zero Relics through all six rooms, including the loft side trip. It fails if any named climb goes unused, and checks door pairs and matching stacked openings.
+  - New `src/game/quarry-art.js`, on the hub pipeline:
+    - indigo quarry stone, with riveted iron straps down every climbable face;
+    - slag seams by the grates and pits, and slag shelves on brackets and chains;
+    - furnaces, a kiln, grates, a cart rail and drip chains;
+    - the assay house;
+    - earlier Vessels chained by a riveted arena door, and a rest shrine;
+    - the arena: winch housings that are its walls, the anvil-altar, and a molten pit seen under the bridge.
+  - Six quarry backdrop recipes in `hub-backdrop.js`: cut benches, derricks, a switchback stair, a broken aqueduct pour and slag falls.
+  - Hub doors can draw only their Up cue when a trial arch has its own art. New `wrath-*` capture stages.
+  - Independent critic: round 2 needed work, round 3 left six local fixes, and round 4 cleared it for owner review. [Review](../docs/reviews/m03-wrath-rooms.md)

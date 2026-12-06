@@ -14,6 +14,7 @@ import { HAMMER_CYCLE, HAMMER_IMPACT, WRITE_CYCLE } from "../src/game/npc-rig.js
 import { POSES, VESSEL_PALETTE, VesselRig, drawVessel, vesselFittings, vesselPose } from "../src/game/vessel-rig.js";
 import { paintGreybox } from "../src/game/greybox-art.js";
 import { hubRooms, hubRoute, wallJumpProfile } from "./hub-routes.mjs";
+import { WRATH_ROOMS, wrathRooms, wrathRoute } from "./wrath-routes.mjs";
 import { ASK, CONFESSIONS, FINAL_WARNING, NAMES, ROLAND_CONFESSION_RESPONSES } from "../src/game/narrative.js";
 import { FADE_MS, PROLOGUE, Prologue, TITLE_OPTIONS } from "../src/game/prologue.js";
 import { menuRow, TITLE_W } from "../src/game/title-art.js";
@@ -418,8 +419,8 @@ function ringCrossing() {
 
 // Each hub room paints at both camera clamps with at most 32 lights, in-range depths, and a
 // personal Lantern light only while the Lantern is worn.
-function hubArt() {
-  return ["west-walk", "east-walk", "choir-gallery", "undercroft"].map(id => {
+function hubArt(ids = ["west-walk", "east-walk", "choir-gallery", "undercroft"]) {
+  return ids.map(id => {
     const game = new Practice(() => {}, id);
     const counts = [];
     for (const x of [16, 944]) {
@@ -971,10 +972,11 @@ const result = {
   music: musicCheck(),
   saves: savesCheck(),
   actors: actorsCheck(),
+  wrathRooms: wrathRooms(), wrath: wrathRoute(), wrathArt: hubArt(WRATH_ROOMS),
 };
 if (values.out) {
   const path = resolve(values.out);
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(result, null, 2) + "\n");
 }
-console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue, the inventory shell (${result.inventory.tabs} tabs), ${result.prologue.confessions} Confessions, and hub ambience (${result.ambience.samples} recorded sounds, ${result.ambience.beds} room beds, anvil on the hammer's strike, ${DOOR_FADE_OUT}-tick door fades), music (title theme, ${result.music.layers} hub layers), saves (round-trip, recovery, checkpoint respawn, Continue), and actors (${result.actors.replays.join(", ")}).`);
+console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue, the inventory shell (${result.inventory.tabs} tabs), ${result.prologue.confessions} Confessions, and hub ambience (${result.ambience.samples} recorded sounds, ${result.ambience.beds} room beds, anvil on the hammer's strike, ${DOOR_FADE_OUT}-tick door fades), music (title theme, ${result.music.layers} hub layers), saves (round-trip, recovery, checkpoint respawn, Continue), actors (${result.actors.replays.join(", ")}), and the Wrath wing route both ways (${result.wrathRooms.length} rooms, ${result.wrath.checkpoints.length} checkpoints, ${result.wrath.climbs.length} named wall climbs, ${result.wrath.wallJumps} kicks, zero Relics) with its quarry art lit within the light budget.`);

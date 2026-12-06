@@ -2,6 +2,9 @@ import { CONFIG } from "../config.js";
 import { rect, TileMap } from "../engine/physics.js";
 import { chamberGrid, ringGrid, shaftFloorGrid, shaftHeadGrid } from "./greybox-grids.js";
 import { choirGalleryGrid, eastWalkGrid, undercroftGrid, westWalkGrid } from "./hub-grids.js";
+import {
+  assayersLoftGrid, cinderAnvilGrid, furnaceWalkGrid, offeringFloorGrid, slagStairsFootGrid, slagStairsHeadGrid,
+} from "./wrath-grids.js";
 
 export const ROOM_SEED = 0;
 const size = CONFIG.tileSize;
@@ -34,10 +37,15 @@ const layouts = {
   // 144 px up the pier face by wall jumps.
   "west-walk": {
     name: "West Walk", grid: westWalkGrid, art: "hub",
-    doors: { 1: { to: "ring", door: 1, mode: "walk", face: 1 } },
+    doors: {
+      1: { to: "ring", door: 1, mode: "walk", face: 1 },
+      // The Wrath arch: an enter door into the Iron Cinder-Quarry. WORLD puts it by the Font;
+      // it stands in the forge hall until the Narthex rework (3.7, Milestone 4).
+      2: { to: "furnace-walk", door: 1, mode: "enter", face: -1 },
+    },
     npcs: [{ id: "cassian", name: "Cassian", station: "forge", x: 600, feet: 296, face: -1 },
       { id: "maelis", name: "Maelis", station: "confessional", x: 96, feet: 152, face: 1 }],
-    arches: [],
+    arches: [{ id: "wrath", x: 412, feet: 296 }],
   },
   // East walk: Lust's arch on the bridge; Greed's arch on the statue tier's top step, reached up
   // the mid ledge (56 px) and tier (64 px) faces by wall jumps. Two hanging slabs reach west from
@@ -72,6 +80,49 @@ const layouts = {
     arches: [{ id: "gluttony", x: 520, feet: 288 }, { id: "sloth", x: 752, feet: 232 }],
     lift: { x: 896, feet: 232 },
   },
+  // Milestone 3.4: the Wrath wing, the Iron Cinder-Quarry (docs/design/WORLD.md, BOSSES.md §5).
+  // `climbs` is the route sidecar: every rise taller than a base jump on the zero-Relic route,
+  // named by the face it is climbed on (x is the face, from/to the feet before and after).
+  "furnace-walk": {
+    name: "Furnace Walk", grid: furnaceWalkGrid, art: "quarry", wing: 0,
+    doors: {
+      1: { to: "west-walk", door: 2, mode: "enter", face: 1 },
+      2: { to: "slag-stairs", door: 1, mode: "walk", face: 1 },
+    },
+    climbs: [
+      { name: "Furnace mass, west face", x: 496, side: 1, from: 288, to: 200 },
+      { name: "Furnace mass, east face", x: 560, side: -1, from: 288, to: 200 },
+    ],
+  },
+  "slag-stairs": {
+    name: "Slag Stairs", grid: slagStairsHeadGrid, art: "quarry", wing: 0, below: "slag-stairs-foot", above: "assayers-loft",
+    doors: { 1: { to: "furnace-walk", door: 2, mode: "walk", face: -1 } },
+    climbs: [
+      { name: "Assay buttress, west face", x: 544, side: 1, from: 304, to: 176 },
+      { name: "Assay tower, west face", x: 592, side: 1, from: 176, to: 56 },
+    ],
+  },
+  "slag-stairs-foot": {
+    name: "Slag Stairs, Foot", grid: slagStairsFootGrid, art: "quarry", wing: 0, above: "slag-stairs",
+    doors: { 2: { to: "offering-floor", door: 1, mode: "walk", face: 1 } },
+    climbs: [{ name: "Slag block, east face", x: 288, side: -1, from: 312, to: 216 }],
+  },
+  "assayers-loft": {
+    name: "The Assayer's Loft", grid: assayersLoftGrid, art: "quarry", wing: 0, below: "slag-stairs",
+  },
+  "offering-floor": {
+    name: "Offering Floor", grid: offeringFloorGrid, art: "quarry", wing: 0,
+    doors: {
+      1: { to: "slag-stairs-foot", door: 2, mode: "walk", face: -1 },
+      2: { to: "cinder-anvil", door: 1, mode: "walk", face: 1 },
+    },
+    climbs: [{ name: "Offering terrace, west face", x: 320, side: 1, from: 312, to: 256 }],
+  },
+  "cinder-anvil": {
+    name: "Cinder-Anvil", grid: cinderAnvilGrid, art: "quarry", wing: 0,
+    doors: { 1: { to: "offering-floor", door: 2, mode: "walk", face: -1 } },
+    climbs: [],
+  },
 };
 export const ROOM_IDS = Object.keys(layouts);
 
@@ -94,7 +145,7 @@ export function buildRoom(id) {
     drawSolids: [], anchors: [], spikes: [], portals: [], target: null, goal: null,
     returnGuide: layout.returnGuide, above: layout.above, below: layout.below, art: layout.art ?? null,
     doors: [], npcs: (layout.npcs ?? []).map(npc => ({ ...npc })), arches: (layout.arches ?? []).map(a => ({ ...a })),
-    lift: layout.lift ?? null,
+    lift: layout.lift ?? null, wing: layout.wing ?? null, climbs: layout.climbs ?? [],
     // Enemies authored for the room: { id, kind, x, feet, face } (actors.js spawns them).
     actorSpecs: (layout.actors ?? []).map(spec => ({ ...spec })),
     // Deep water the Vessel drowns in: { x0, x1, line } (world px, line = the surface).

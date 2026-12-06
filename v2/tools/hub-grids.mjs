@@ -23,6 +23,7 @@ const out = {};
   r.fill(1, 19, 36, 22).fill(33, 23, 36, 36); // balcony (152) and its pier, face x 296
   r.shelf(41, 47, 33);                    // floating slab (264)
   r.mark(116, 27, "1").mark(110, 27, "S");
+  r.mark(51, 36, "2");                    // the Wrath arch (enter door) on the hall floor
   out.westWalkGrid = r.text();
 }
 // East Walk: Ring door on the west terrace; rubble stair down to the bridge over the water;
