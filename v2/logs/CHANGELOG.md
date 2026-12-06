@@ -504,4 +504,4 @@
   - Doors fade to black and back in; stacked-room edges take a short dip without pausing play.
   - Cassian's anvil rings on his hammer's strike, fainter with distance, and stops while the Vessel stands beside him.
 - **Recorded sounds** (owner): a remade sword swing (two alternating takes), the anvil, the door, a heavy landing for falls past the shake threshold, and the four beds. Generated with ElevenLabs SFX v3 through FAL and shipped by owner exception (AGENTS.md); every cue keeps its procedural voice as a fallback. 19 candidates, ≈ $0.51. [Provenance](../assets/audio/README.md) · [Review](../docs/reviews/m02b-ambience.md)
-
+- **Roland's quill** (owner, 2026-12-06): a quill scratches on each of Roland's writing strokes, heard only near his desk and silent while he faces the Vessel. Two ElevenLabs SFX v3 takes, about $0.01. The owner approved the other recorded effects.

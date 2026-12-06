@@ -3,7 +3,7 @@ import { hitsBox, rect } from "../engine/physics.js";
 import { RELICS } from "./armory.js";
 import { Player } from "./player.js";
 import { Talk, speakerAt, speakerX } from "./npcs.js";
-import { hammerLands } from "./npc-rig.js";
+import { hammerLands, quillStarts } from "./npc-rig.js";
 import { arrivalAt, buildRoom, doorAt, poolAt, portalAt, verticalExitAt } from "./rooms.js";
 import { CONFIG } from "../config.js";
 
@@ -157,7 +157,9 @@ export class Practice {
     }
     if (this.fade && ++this.fade.age >= this.fade.length) this.fade = null;
     for (const npc of room.npcs ?? []) {
-      if (hammerLands(npc, player, this.tick, this.talk?.npc === npc)) this.cue("anvil", { distance: Math.hypot(player.x - npc.x, player.feet - npc.feet) });
+      const talking = this.talk?.npc === npc, distance = Math.hypot(player.x - npc.x, player.feet - npc.feet);
+      if (hammerLands(npc, player, this.tick, talking)) this.cue("anvil", { distance });
+      if (quillStarts(npc, player, this.tick, talking)) this.cue("quill", { distance });
     }
     // During the drowning lock the Vessel stands still, but held buttons are still tracked, so a
     // button held through the lock is not a fresh press when it ends.

@@ -4,7 +4,7 @@ import { SHAKE_FALL_START } from "./camera.js";
 // owner's request (2026-12-05) and shipped by owner exception (assets/audio/README.md). Every cue
 // keeps its procedural voice as the fallback until the files are decoded, or if they fail to load.
 export const AUDIO_PATH = "./assets/audio/";
-export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "land-heavy",
+export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "land-heavy", "quill-1", "quill-2",
   "bed-narthex", "bed-walk", "bed-choir", "bed-undercroft"];
 // Each hub room's ambience bed and its level (the walks are recorded hotter: open wind and falls).
 export const BEDS = {
@@ -16,6 +16,7 @@ export const BEDS = {
 };
 export const BED_FADE = 1.2;      // seconds to crossfade between rooms' beds
 export const ANVIL_REACH = 520;   // px: beyond this Cassian's anvil is not heard
+export const QUILL_REACH = 260;   // px: Roland's quill is a quiet sound, heard only near his desk
 
 export class CathedralAudio {
   constructor() {
@@ -180,6 +181,11 @@ export class CathedralAudio {
       if (this.sample(Math.random() < 0.5 ? "anvil-1" : "anvil-2", 0.06 + 0.5 * near * near, 0.97 + Math.random() * 0.06)) return;
       // Until the files load, the procedural clang stands in only when the Vessel is close.
       if (near > 0.6) this.play("clang");
+      return;
+    } else if (cue === "quill") {
+      // Roland writing at his desk: one stroke per writing cycle, near his desk only; no fallback.
+      const near = 1 - Math.min(1, (detail.distance ?? 0) / QUILL_REACH);
+      if (near > 0) this.sample(Math.random() < 0.5 ? "quill-1" : "quill-2", 0.45 * near, 0.96 + Math.random() * 0.08);
       return;
     } else if (cue === "door") {
       if (this.sample("door", 0.7)) return;

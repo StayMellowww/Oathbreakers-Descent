@@ -55,6 +55,15 @@ One independent reviewer read the diff and ran its own checks. It found no must-
 | Ordinary moves (a fall after a jump or a pogo back onto the floor) may now shake 1 px | nit | This matches the owner's wording. Raise it at the next playtest. |
 | Room labels and the talk box stay bright through the door fade | nit | Left. They are page elements. |
 
+## Roland's quill (2026-12-06)
+
+The owner approved the effects ("SFX sounds good") and asked for a writing sound for Roland.
+
+- Three ElevenLabs SFX v3 candidates (2 s each, about $0.01). quill-a (continuous strokes, 1.8 s) and quill-b (strokes with word breaks) ship as `quill-1` and `quill-2`.
+- `quillStarts()` in `npc-rig.js` fires on the first tick of Roland's 160-tick writing cycle, whose first 110 ticks move his hand across the roll. It is silent while he faces the Vessel or talks.
+- `audio.js` plays one take per stroke, fading out beyond `QUILL_REACH` (260 px). It has no procedural fallback.
+- The verifier checks one stroke per cycle on the cycle's first tick, and silence beside him. In the browser, both takes decode; a stroke peaks at about −25 dBFS beside the desk and −31 at 200 px, over a Choir bed at about −41.
+
 ## Open
 
 - The picks were made by measurement, not by ear, so the owner should audition them: the swing, anvil, door, heavy landing and four beds. Alternates were rejected unheard and only the picks were kept. A re-roll costs a few cents.

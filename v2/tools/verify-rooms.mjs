@@ -10,7 +10,7 @@ import { Input } from "../src/engine/input.js";
 import { JUMP_RISE, TileMap, rect, MOVE, perTick } from "../src/engine/physics.js";
 import { DOOR_FADE_IN, DOOR_FADE_OUT, EDGE_VEIL, Practice } from "../src/game/practice.js";
 import { ANVIL_REACH, BEDS, SAMPLES } from "../src/engine/audio.js";
-import { HAMMER_CYCLE, HAMMER_IMPACT } from "../src/game/npc-rig.js";
+import { HAMMER_CYCLE, HAMMER_IMPACT, WRITE_CYCLE } from "../src/game/npc-rig.js";
 import { POSES, VESSEL_PALETTE, VesselRig, drawVessel, vesselFittings, vesselPose } from "../src/game/vessel-rig.js";
 import { paintGreybox } from "../src/game/greybox-art.js";
 import { hubRooms, hubRoute, wallJumpProfile } from "./hub-routes.mjs";
@@ -705,6 +705,19 @@ function ambienceCheck() {
   assert.equal(Math.max(...veils), 1, "The door fade reaches black");
   assert(veils.slice(0, changedAt).every((v, i, a) => i === 0 || v >= a[i - 1]), "The fade-out only darkens");
   assert.equal(game.veil, 0, "The fade-in clears");
+
+  // Roland's quill: one scratch per writing cycle at its start, silent while he faces the Vessel.
+  const desk = new Practice((cue, detail) => cue === "quill" && cues.push({ tick: desk.tick, detail }), "choir-gallery");
+  const roland = desk.room.npcs.find(n => n.id === "roland");
+  desk.player.place(roland.x - 200, roland.feet);
+  cues.length = 0;
+  for (let i = 0; i < WRITE_CYCLE * 3; i++) desk.step({ move: 0 });
+  assert.equal(cues.length, 3, "One quill stroke per writing cycle");
+  assert(cues.every(c => c.tick % WRITE_CYCLE === 0 && c.detail.distance > 0), "The stroke starts with the cycle and carries distance");
+  desk.player.place(roland.x - 10, roland.feet);
+  cues.length = 0;
+  for (let i = 0; i < WRITE_CYCLE * 2; i++) desk.step({ move: 0 });
+  assert.equal(cues.length, 0, "Roland stops writing when the Vessel is beside him");
 
   // A stacked-room edge dips without stopping play.
   const fall = new Practice(() => {}, "shaft");

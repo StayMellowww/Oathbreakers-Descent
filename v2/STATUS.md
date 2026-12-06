@@ -2,7 +2,7 @@
 
 Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([2b hub](docs/reviews/m02b-hub.md)).
 
-**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. NPC figures are built, and the dialogue was rewritten to the owner's new premise ([STORY](docs/design/STORY.md)); both await owner review. The inventory shell and hub ambience are built; the recorded sounds await the owner's ear. Next is the Malakor V1 baseline. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
+**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. NPC figures are built, and the dialogue was rewritten to the owner's new premise ([STORY](docs/design/STORY.md)); both await owner review. The inventory shell and hub ambience are built; the owner approved the recorded effects. Next is the Malakor V1 baseline. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
 
 ## Milestones
 
@@ -80,7 +80,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
     - [x] Title screen after the prologue (owner): the clean descent art, the title, New Game, and Continue (greyed out until saves exist). Returning players open on it.
     - [ ] Owner review of the NPCs, revised dialogue and prologue (play `/v2/?prologue`, `?room=west-walk`, `?room=choir-gallery`). Still open: the Archbishop's true name.
     - [x] Inventory shell: a read-only overlay with three tabs (Relics, Armory, Confessions & Remembrances). I or View/Start opens it, and the game pauses. Critic round applied. [Review](docs/reviews/m02b-inventory.md)
-    - [x] Hub ambience (owner): recorded room beds, falling ash, door fades and room-edge dips, and Cassian's anvil clang on his hammer's strike. Recorded effects were generated with ElevenLabs SFX v3 via FAL and ship by owner exception (≈ $0.51), including a remade sword swing and a heavy landing. Not yet auditioned by the owner. [Review](docs/reviews/m02b-ambience.md)
+    - [x] Hub ambience (owner): recorded room beds, falling ash, door fades and room-edge dips, and Cassian's anvil clang on his hammer's strike. Recorded effects were generated with ElevenLabs SFX v3 via FAL and ship by owner exception (≈ $0.51), including a remade sword swing and a heavy landing. The owner approved the effects on 2026-12-06; Roland's quill was added after (≈ $0.01). [Review](docs/reviews/m02b-ambience.md)
     - [x] Landing shake (owner): any fall deeper than a standing full jump shakes, harder the deeper, up to 7 px. The shake now moves the finished frame, which fixes the white line at the top of the screen.
     - [ ] Malakor V1 baseline traces.
 - [ ] 3 · One boss

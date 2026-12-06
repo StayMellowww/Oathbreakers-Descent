@@ -100,6 +100,12 @@ export const HAMMER_CYCLE = 100, HAMMER_IMPACT = 68;
 export function hammerLands(npc, player, tick, talking = false) {
   return npc.id === "cassian" && tick % HAMMER_CYCLE === HAMMER_IMPACT && !talking && !figurePlace(npc, player).near;
 }
+// Roland's writing cycle (160 ticks): the quill scratches for the first 110, then rests. The
+// scratch (audio.js) starts on each cycle's first tick while he is at his desk.
+export const WRITE_CYCLE = 160, WRITE_TICKS = 110;
+export function quillStarts(npc, player, tick, talking = false) {
+  return npc.id === "roland" && tick % WRITE_CYCLE === 0 && !talking && !figurePlace(npc, player).near;
+}
 function hammer(tick, working) {
   if (!working) return { a: 0.9, strike: false };
   const t = tick % 100;
@@ -209,7 +215,7 @@ function roland(g, { tick, working }) {
   const S = [2.4, -11.4 + breathe];
   if (working) {
     // Writing: the hand scratches across the roll on the desk.
-    const scratch = (tick % 160) < 110 ? Math.sin(tick * 0.35) * 0.8 + ((tick % 160) / 110) * 2 : 0;
+    const scratch = (tick % WRITE_CYCLE) < WRITE_TICKS ? Math.sin(tick * 0.35) * 0.8 + ((tick % WRITE_CYCLE) / WRITE_TICKS) * 2 : 0;
     const elbow = [5.4, -8.4], hand = [8.4 + scratch, -13];
     g.s(S, elbow, "rg"); g.s(elbow, hand, "rg");
     g.s([hand[0] + 0.4, hand[1] - 0.6], [hand[0] + 1.8, hand[1] - 3.6], "quill");
