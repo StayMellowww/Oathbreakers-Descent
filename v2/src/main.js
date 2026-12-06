@@ -6,7 +6,11 @@ import { Practice } from "./game/practice.js";
 import { ROOM_IDS } from "./game/rooms.js";
 import { VIEWS } from "./engine/renderer.js";
 import { figurePlace } from "./game/npc-rig.js";
-import { Prologue } from "./game/prologue.js";
+import { PROLOGUE, Prologue } from "./game/prologue.js";
+
+// Prologue panels: generated art, shipped by owner exception (AGENTS.md). Sources in
+// docs/reviews/m02b/prologue/.
+const PROLOGUE_ART = "./assets/prologue/";
 
 const canvas = document.querySelector("#game");
 const error = document.querySelector("#error");
@@ -63,6 +67,8 @@ function start() {
   const test = { paused: false, frame: null, drawing: null };
   let audioPending = null;
   let shownRoom, shownDevice, shownHealth;
+  // Preload the panel art so each fades in whole.
+  if (showPrologue) for (const { art } of PROLOGUE) if (art) new Image().src = `${PROLOGUE_ART}${art}.webp`;
   let prologue = showPrologue ? new Prologue() : null, prologueShown = { index: -1, device: null }, lastNow = null;
   const shownTalk = { talk: null, page: null, shown: -1, menu: null, choice: -1, layout: "", device: null };
 
@@ -234,6 +240,7 @@ function start() {
       prologueBox.classList.toggle("final", Boolean(panel.final));
       prologueArt.hidden = !panel.art;
       prologueArt.dataset.art = panel.art ?? "";
+      prologueArt.style.backgroundImage = panel.art ? `url(${PROLOGUE_ART}${panel.art}.webp)` : "";
       prologueText.textContent = panel.text;
       prologueBox.hidden = false;
     }

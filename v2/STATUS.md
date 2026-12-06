@@ -73,7 +73,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
     - [x] Narrative revision from the owner's lore notes (2026-12-05): the Archbishop, the Great Door with the Ring at its centre, Sins as weight, the new titles and arcs. [STORY](docs/design/STORY.md). Dialogue rewritten; one narrative critic round, all findings applied. [Review](docs/reviews/m02b-npcs.md#narrative-revision-owner-2026-12-05)
     - [x] Story follow-ups (owner, 2026-12-05): arch altars approved, ten years, Cassian's pride stage, seven Confessions with Roland's replies. [Review](docs/reviews/m02b-npcs.md#story-follow-ups-and-the-prologue-owner-2026-12-05)
     - [x] Prologue (Church's version, seven panels, skip confirmation, plays once). Critic round applied.
-    - [ ] Prologue art: the owner must choose a route. Shipping generated panels needs an exception to AGENTS.md ("generated media never ships"; only the title background is exempt). Estimate: 6 panels × 4 FLUX.2 Flash Edit candidates (≈ $0.24) plus 6 × 2 Nano Banana Edit (≈ $0.48), ≈ $0.72.
+    - [x] Prologue art (owner, 2026-12-05: "Ship generated panels"; AGENTS.md exception added). Six Nano Banana panels in `assets/prologue/` (provenance in its README), picked by an independent critic; Betrayal and Wings were regenerated once. ≈ $0.93 total.
     - [ ] Owner review of the NPCs, revised dialogue and prologue (play `/v2/?prologue`, `?room=west-walk`, `?room=choir-gallery`). Still open: the Archbishop's true name.
     - [ ] Inventory shell.
     - [ ] Hub ambience (audio beds, falling ash, door and edge fades; the anvil clang).

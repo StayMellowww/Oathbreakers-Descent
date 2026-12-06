@@ -37,7 +37,7 @@ Layers: sky, three background depths, play, foreground, near foreground. G-buffe
 ## References and FAL
 
 - [`main-ref/`](main-ref/) holds the one source-of-truth image. If it is missing, stop and ask.
-- FAL image and video generation is allowed for references only. Generated media never ships; the title background is the one exception.
+- FAL image and video generation is allowed for references only. Generated media never ships; the exceptions are the title background and the prologue panels (owner, 2026-12-05).
 - **State an itemized cost estimate (model, count, settings, subtotal) before any generation batch**, and wait for approval on large batches. Recheck rates first. Generate references only for the milestone in hand.
 - Generate several candidates per subject, copy the chosen original to [`v2/refs/locked/`](v2/refs/locked/) with its source and settings, and derive later images from locked ones.
 

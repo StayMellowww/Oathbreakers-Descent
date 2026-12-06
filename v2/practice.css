@@ -68,7 +68,7 @@ html.capture header, html.capture footer { display: none; }
 .reader-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* Prologue: one panel at a time over black, before the game. --fade (0-1) is the panel's fade-in.
-   Picture slots are tinted placeholders until the art is chosen (STORY.md). */
+   Each picture slot shows its panel's art over a tinted fallback. */
 #prologue {
   position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
   gap: clamp(12px, 3vh, 28px); padding: 4vh 6vw; background: #000; cursor: pointer;
@@ -79,7 +79,7 @@ html.capture header, html.capture footer { display: none; }
 #prologue-art {
   width: min(78vw, 120vh); aspect-ratio: 16 / 7; max-height: 52vh;
   border: 1px solid #2c2638; outline: 1px solid #0a0812; outline-offset: 3px;
-  background: radial-gradient(ellipse at 50% 60%, var(--tint, #3a3050) 0%, #0c0a12 70%);
+  background: radial-gradient(ellipse at 50% 60%, var(--tint, #3a3050) 0%, #0c0a12 70%) center / cover no-repeat;
 }
 #prologue-art[hidden] { display: none; }
 #prologue-art[data-art="war"] { --tint: #6a2a1e; }

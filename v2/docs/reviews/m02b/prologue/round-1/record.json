@@ -1,0 +1,262 @@
+{
+ "date": "2026-12-05",
+ "prompts": "prompts.json",
+ "refs": [
+  "main-ref cathedral anchor",
+  "refs/locked/vessel-owner-standard.webp (vessel panel)"
+ ],
+ "images": [
+  {
+   "file": "war-nb-1.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a248b7-4a39-7411-9d5e-50d2e8c6d428",
+   "seed": null,
+   "url": "https://v3b.fal.media/files/b/0ab5442e/CaX5Hp0P22XWg8JTcBrAq_hR0NVyBK.png"
+  },
+  {
+   "file": "war-nb-2.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a248b7-4a39-7411-9d5e-50d2e8c6d428",
+   "seed": null,
+   "url": "https://v3b.fal.media/files/b/0ab5442e/6d6Zbe1w5tn_hBwRZw8NP_SGnXILDz.png"
+  },
+  {
+   "file": "reliquary-nb-1.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a248b7-49f4-7a10-a8bc-ce234d9a33ba",
+   "seed": null,
+   "url": "https://v3b.fal.media/files/b/0ab5442e/IApQg2Lm0KdLgo5dqwp1l_IqQ0tlwb.png"
+  },
+  {
+   "file": "reliquary-nb-2.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a248b7-49f4-7a10-a8bc-ce234d9a33ba",
+   "seed": null,
+   "url": "https://v3b.fal.media/files/b/0ab5442e/hPutu6gdOKPu6nLWCo62b_nSr49Czu.png"
+  },
+  {
+   "file": "victory-nb-1.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a248b7-4a53-71e1-b8bb-57db964b0804",
+   "seed": null,
+   "url": "https://v3b.fal.media/files/b/0ab5442e/wRF2120Zzkg-F2-loap3m_l1ZQFf5b.png"
+  },
+  {
+   "file": "victory-nb-2.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a248b7-4a53-71e1-b8bb-57db964b0804",
+   "seed": null,
+   "url": "https://v3b.fal.media/files/b/0ab5442e/1wAWYreTszNAW37SGPLmk_49uqoGS2.png"
+  },
+  {
+   "file": "betrayal-nb-1.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a248b7-4ad4-7192-8ef7-776a1f492f9b",
+   "seed": null,
+   "url": "https://v3b.fal.media/files/b/0ab5442e/MiQNubcaZJLx6FviWBCos_7uQvjT3Q.png"
+  },
+  {
+   "file": "betrayal-nb-2.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a248b7-4ad4-7192-8ef7-776a1f492f9b",
+   "seed": null,
+   "url": "https://v3b.fal.media/files/b/0ab5442e/j0FesXuSXWwH-5YAAnF_y_4qBpbeIJ.png"
+  },
+  {
+   "file": "wings-nb-1.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a248b7-4a86-79d2-9e9d-169468c6e230",
+   "seed": null,
+   "url": "https://v3b.fal.media/files/b/0ab5442e/IF6DhuzAME9yotDfkz00m_zP4Zgt8Q.png"
+  },
+  {
+   "file": "wings-nb-2.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a248b7-4a86-79d2-9e9d-169468c6e230",
+   "seed": null,
+   "url": "https://v3b.fal.media/files/b/0ab5442e/5UHuqgmBOBcIqZpIoz2ir_2Iuot9nA.png"
+  },
+  {
+   "file": "vessel-nb-1.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a248b7-4a86-79d2-9e9d-168875ee50a4",
+   "seed": null,
+   "url": "https://v3b.fal.media/files/b/0ab5442e/bc-etwqk42HPocWLPnOSd_FXt7WV6n.png"
+  },
+  {
+   "file": "vessel-nb-2.png",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a248b7-4a86-79d2-9e9d-168875ee50a4",
+   "seed": null,
+   "url": "https://v3b.fal.media/files/b/0ab5442e/KCURfHbFFgNWHMhcdTPyU_0T0QUhjy.png"
+  },
+  {
+   "file": "war-fx-1.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9cee-7710-b473-4d2ef72ec457",
+   "seed": 819747640,
+   "url": "https://v3b.fal.media/files/b/0ab54431/W7-W4SPjp9EXLseMHhQsR_qBIoRGD6.png"
+  },
+  {
+   "file": "war-fx-2.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9cee-7710-b473-4d2ef72ec457",
+   "seed": 819747640,
+   "url": "https://v3b.fal.media/files/b/0ab54431/ze_Kac1jbEyeHMbKnQrIx_GzwFSuHl.png"
+  },
+  {
+   "file": "war-fx-3.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9cee-7710-b473-4d2ef72ec457",
+   "seed": 819747640,
+   "url": "https://v3b.fal.media/files/b/0ab54431/mq08rvOtds0DKFOR4Y-Ho_33eBKVgE.png"
+  },
+  {
+   "file": "war-fx-4.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9cee-7710-b473-4d2ef72ec457",
+   "seed": 819747640,
+   "url": "https://v3b.fal.media/files/b/0ab54431/wC5aYSSYeSeAyBEkTSkVe_y2Dd7DG5.png"
+  },
+  {
+   "file": "reliquary-fx-1.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9c02-72a2-905c-4badbfa2de0d",
+   "seed": 1169715264,
+   "url": "https://v3b.fal.media/files/b/0ab54431/hyqtnLpvE0dq2uswF_--E_bqQ0F0WS.png"
+  },
+  {
+   "file": "reliquary-fx-2.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9c02-72a2-905c-4badbfa2de0d",
+   "seed": 1169715264,
+   "url": "https://v3b.fal.media/files/b/0ab54431/ORaDyLfGgRAF0iJ3zDNPh_HjkJCvLd.png"
+  },
+  {
+   "file": "reliquary-fx-3.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9c02-72a2-905c-4badbfa2de0d",
+   "seed": 1169715264,
+   "url": "https://v3b.fal.media/files/b/0ab54431/KULFoG4Xz69lV89hdUzlQ_bHFOr4a8.png"
+  },
+  {
+   "file": "reliquary-fx-4.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9c02-72a2-905c-4badbfa2de0d",
+   "seed": 1169715264,
+   "url": "https://v3b.fal.media/files/b/0ab54431/PopDy5USOd4mIOiWpUkHZ_mriEUnXc.png"
+  },
+  {
+   "file": "victory-fx-1.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9bee-7b31-9cd2-9e7e3eb6cde7",
+   "seed": 1298643073,
+   "url": "https://v3b.fal.media/files/b/0ab54431/OiIJ2K-IqvLBfY3Z72WcE_xN8DkwaS.png"
+  },
+  {
+   "file": "victory-fx-2.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9bee-7b31-9cd2-9e7e3eb6cde7",
+   "seed": 1298643073,
+   "url": "https://v3b.fal.media/files/b/0ab54431/ThoKDghVLHgzfkdo9Nf48_Fprtotc2.png"
+  },
+  {
+   "file": "victory-fx-3.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9bee-7b31-9cd2-9e7e3eb6cde7",
+   "seed": 1298643073,
+   "url": "https://v3b.fal.media/files/b/0ab54431/bFXynGltZnxA_ZcjWKnpR_1W1v9Xo1.png"
+  },
+  {
+   "file": "victory-fx-4.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9bee-7b31-9cd2-9e7e3eb6cde7",
+   "seed": 1298643073,
+   "url": "https://v3b.fal.media/files/b/0ab54431/lLFejP4vera46o4mx4trY_I81PbU8W.png"
+  },
+  {
+   "file": "betrayal-fx-1.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9cf7-7332-b55b-b2fcc2641f96",
+   "seed": 1861322798,
+   "url": "https://v3b.fal.media/files/b/0ab54431/fXMDLYyNCMh9GtLUyW0I7_epzhJs6z.png"
+  },
+  {
+   "file": "betrayal-fx-2.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9cf7-7332-b55b-b2fcc2641f96",
+   "seed": 1861322798,
+   "url": "https://v3b.fal.media/files/b/0ab54431/gaxDmFtgz8Qwktos0S7jF_5omi3A6Z.png"
+  },
+  {
+   "file": "betrayal-fx-3.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9cf7-7332-b55b-b2fcc2641f96",
+   "seed": 1861322798,
+   "url": "https://v3b.fal.media/files/b/0ab54431/PIFFi4qOarqES5_ofgkXO_Yh5MOSt3.png"
+  },
+  {
+   "file": "betrayal-fx-4.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9cf7-7332-b55b-b2fcc2641f96",
+   "seed": 1861322798,
+   "url": "https://v3b.fal.media/files/b/0ab54431/ZMz-vc3MKKL5nmlOebu-O_9TGB0Nr2.png"
+  },
+  {
+   "file": "wings-fx-1.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9d3a-78c0-9571-73feb7bc74a3",
+   "seed": 1094515015,
+   "url": "https://v3b.fal.media/files/b/0ab54431/K9P-DRC1PO-aj00TxXv4s_u79wu4r6.png"
+  },
+  {
+   "file": "wings-fx-2.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9d3a-78c0-9571-73feb7bc74a3",
+   "seed": 1094515015,
+   "url": "https://v3b.fal.media/files/b/0ab54431/DsqT6g4nKWkp1gtim1BJu_NHTvDv0C.png"
+  },
+  {
+   "file": "wings-fx-3.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9d3a-78c0-9571-73feb7bc74a3",
+   "seed": 1094515015,
+   "url": "https://v3b.fal.media/files/b/0ab54431/COJPMguhTVsf81VkretaX_o2GMftKL.png"
+  },
+  {
+   "file": "wings-fx-4.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9d3a-78c0-9571-73feb7bc74a3",
+   "seed": 1094515015,
+   "url": "https://v3b.fal.media/files/b/0ab54431/P5lH6_QbLsL3rzQfIVcY-_UUghjeTh.png"
+  },
+  {
+   "file": "vessel-fx-1.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9d01-7f11-a80b-13dbb19ce5d2",
+   "seed": 555254735,
+   "url": "https://v3b.fal.media/files/b/0ab54432/eS-ph26bdP5WtR3UsElGV_XjfNFjYl.png"
+  },
+  {
+   "file": "vessel-fx-2.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9d01-7f11-a80b-13dbb19ce5d2",
+   "seed": 555254735,
+   "url": "https://v3b.fal.media/files/b/0ab54432/JNpilpd3QygJYTqm0acLa_LDVHbDo2.png"
+  },
+  {
+   "file": "vessel-fx-3.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9d01-7f11-a80b-13dbb19ce5d2",
+   "seed": 555254735,
+   "url": "https://v3b.fal.media/files/b/0ab54432/srnQHqJhu04dmnLOGXkgj_SBsOLgIR.png"
+  },
+  {
+   "file": "vessel-fx-4.png",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a248b7-9d01-7f11-a80b-13dbb19ce5d2",
+   "seed": 555254735,
+   "url": "https://v3b.fal.media/files/b/0ab54432/nq_jCPlq-X1OOapkK2EEb_XSSp4RyK.png"
+  }
+ ]
+}

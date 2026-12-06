@@ -461,3 +461,7 @@
   - Seven Confessions, one per wing (`CONFESSIONS`), each with its own reply from Roland, and `ROLAND_COUNTERSIGN` after the seventh.
   - New `src/game/prologue.js`: a seven-panel prologue in the Church's version, as a DOM overlay. It fades in panel by panel, asks before skipping, and plays once per browser (`?prologue` replays it).
   - The verifier checks the prologue and the Confessions. A critic round was run, and every finding is applied. [Review](../docs/reviews/m02b-npcs.md#story-follow-ups-and-the-prologue-owner-2026-12-05)
+- **Prologue art** (owner: ship generated panels):
+  - AGENTS.md now exempts the prologue panels from "generated media never ships".
+  - Six Nano Banana panels are in `assets/prologue/` and shown in the prologue's picture slots, preloaded.
+  - The critic picked the panels; betrayal and wings were regenerated once. The verifier checks that the files exist. ≈ $0.93 in FAL.

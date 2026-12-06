@@ -202,3 +202,17 @@ Captures are in [`m02b/prologue/`](m02b/prologue/), taken before the critic roun
 - **Roland's "The vanguard"** says "for transport to the hospital before trial". His K4 line then lands as the reveal.
 - **The closing charge** sets up the forging oath behind the title, with British "Fulfil".
 - **Skipping** asks first and is remembered. Panel 4 is shorter.
+
+### Prologue art (owner: "Ship generated panels")
+
+AGENTS.md now exempts the prologue panels, along with the title background, from "generated media never ships".
+
+- **Round 1** (≈ $0.77): two Nano Banana Edit and four FLUX.2 Flash Edit images per panel, styled from the cathedral anchor. The Vessel panel also used the owner's standard Vessel sheet.
+- **Independent critic:**
+  - Nano Banana matches the anchor; FLUX is brighter and closer to cartoon.
+  - It picked war, reliquary, victory and vessel from round 1.
+  - It rejected every betrayal candidate. The Archbishop looked ghoulish or masked, which breaks the Church's version.
+  - It flagged wings for repeated colours and a watermark on one candidate.
+- **Round 2** (≈ $0.16): betrayal with a kindly, clean-shaven, white-robed Archbishop, champions lunging inward and a plain stone door; wings with exactly seven doors. The picks are betrayal image 1 (seven distinct champions, including a crowned treasurer with a coin bag) and wings image 2 (seven coloured doors and chained prisoners).
+- **Shipped:** six WebP panels in `assets/prologue/` (≈ 735 KB), with provenance in its README. The rejected candidates were deleted, and the records keep their requests.
+- **Checks:** the verifier confirms each panel's file exists. In the browser the panels load with no console errors. Captures: `prologue/ingame-war.jpg` and `ingame-wings.jpg`.

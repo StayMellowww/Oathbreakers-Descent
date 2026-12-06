@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
@@ -598,6 +599,7 @@ function prologueCheck() {
   for (const idea of ["heaven and the abyss", "archbishop", "seven", "traitor", "great door", "ten years", "vessel", "fulfil the purpose"])
     assert(told.includes(idea), `The prologue tells "${idea}"`);
   assert(PROLOGUE.at(-1).final && !told.includes("demon on the throne"), "The prologue keeps the Church's version");
+  for (const { art } of PROLOGUE) if (art) assert(existsSync(new URL(`../assets/prologue/${art}.webp`, import.meta.url)), `Prologue art ${art}.webp exists`);
   assert.equal(CONFESSIONS.length, 7);
   assert.deepEqual(CONFESSIONS.map(c => c.sin), ["wrath", "pride", "gluttony", "sloth", "greed", "envy", "lust"]);
   assert.equal(ROLAND_CONFESSION_RESPONSES.length, 7);

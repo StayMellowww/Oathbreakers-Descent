@@ -68,7 +68,7 @@ The Abyssal lift descends from the Undercroft to a final level below. The **Reli
 
 ## Prologue
 
-Before the game, a short prologue tells the world as the common folk know it: the Church's version. It covers the long war of heaven and the Abyss, the Archbishop's victory, and the seven champions who turned traitor ten years ago and sealed him behind the Great Door. It ends with the Vessel's charge: "You were sworn at your forging to the Church's service. Go down into the seven wings and put the heretical traitors to death. Fulfil the purpose for which you were made." (Adapted from the owner's wording.) The prologue plays once per browser; Esc or B asks before skipping; `?prologue` replays it. It never reveals the demon. The text is in [`prologue.js`](../../src/game/prologue.js). Six panels have picture slots; the art route is pending (see STATUS).
+Before the game, a short prologue tells the world as the common folk know it: the Church's version. It covers the long war of heaven and the Abyss, the Archbishop's victory, and the seven champions who turned traitor ten years ago and sealed him behind the Great Door. It ends with the Vessel's charge: "You were sworn at your forging to the Church's service. Go down into the seven wings and put the heretical traitors to death. Fulfil the purpose for which you were made." (Adapted from the owner's wording.) The prologue plays once per browser; Esc or B asks before skipping; `?prologue` replays it. It never reveals the demon. The text is in [`prologue.js`](../../src/game/prologue.js). Six panels carry generated art, which ships by owner exception ([`assets/prologue/`](../../assets/prologue/README.md)).
 
 ## Dialogue rules
 

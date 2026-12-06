@@ -4,7 +4,8 @@
 //
 // Each panel fades in; a press finishes the fade, then turns the panel. Cancel asks once
 // (`confirmSkip`), and a second cancel skips to the end.
-// `art` names the panel's picture slot (placeholder tints until the owner picks the art route).
+// `art` names the panel's picture: v2/assets/prologue/<art>.webp (generated, shipped by owner
+// exception; sources and picks in docs/reviews/m02b/prologue/).
 
 export const PROLOGUE = [
   { art: "war", text: "For an age, heaven and the Abyss made war upon the world. Angels fell burning in the fields, and demons climbed from the deep places to meet them." },
