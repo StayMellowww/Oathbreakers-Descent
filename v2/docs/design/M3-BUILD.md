@@ -33,3 +33,5 @@ At the rates last verified in 2a ($0.0398 per Nano Banana Edit image, about $0.0
 | **Total** | | 27 | **≈ $1.23** ($0.60 without motion) |
 
 Music for 3.9 is estimated separately when that step starts.
+
+**Result (2026-12-06):** approved and run for ≈ $1.18 (a second round of tell poses replaced the third clip). [Review](../reviews/m03-references.md).

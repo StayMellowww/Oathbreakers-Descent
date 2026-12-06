@@ -1,0 +1,381 @@
+{
+ "batch": "Milestone 3.3 reference studies, round 1 (Slag Warden, Malakor, the four Wrath rooms)",
+ "date": "2026-12-06",
+ "approved": "owner, 2026-12-06 (Approve $1.23)",
+ "settings": {
+  "fal-ai/nano-banana/edit": {
+   "num_images": 4,
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  },
+  "fal-ai/flux-2/flash/edit": {
+   "num_images": 3,
+   "image_size": [
+    1344,
+    768
+   ],
+   "guidance_scale": 2.5,
+   "output_format": "png"
+  }
+ },
+ "prompts": {
+  "warden": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Draw a NEW enemy on a plain dark indigo background: the Slag Warden, a squat riveted iron quarry guard about twice the hero's height and wider than tall, hunched, wearing a heavy soot-black hood over a riveted iron cage helm with two dim amber eye slits (no face), thick iron pauldrons, a leather foundry apron, and a long iron slag-rake held low in both hands. Show it three times side by side at the same scale: standing side view; winding up with the rake drawn back and glowing amber at its teeth; mid-sweep with the rake swept low and flat along the floor. A small copy of the hero stands beside it for scale. Gothic dark pixel-art game sprite style, ink silhouette, cool indigo iron with warm amber slag accents, clean readable shapes, flat ground line, no text, no labels.",
+  "malakor-turn": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Draw a NEW boss on a plain dark indigo background: Malakor, the Iron Executioner, a fallen holy executioner six times the hero's height, broad and heavy, standing upright. He wears a tall black executioner's hood over a riveted iron helm with a single glowing horizontal slit (no face), a massive riveted iron chestplate with molten amber light leaking through its seams, a heavy chain wrapped around his left forearm and trailing to the floor, an anvil-headed war maul in his right hand, and a long iron branding rod slung at his hip with a glowing cross-shaped brand at its tip. Tattered dark red tabard. Show a turnaround: side view facing left, front view, back view, all the same scale, with a small copy of the hero beside him for scale. Gothic dark pixel-art game sprite style, ink silhouette, cool indigo iron with warm amber heat glow, clean readable shapes, flat ground line, no text, no labels.",
+  "malakor-tells": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero). Draw a NEW boss pose sheet on a plain dark indigo background: Malakor, the Iron Executioner, a huge hooded executioner in riveted iron armour with amber heat glowing through the seams, a chain on his left forearm, an anvil-headed war maul and a glowing branding rod. Four poses in a row, side view facing left, same scale: 1) rearing back with the chain drawn behind him, the chain glowing white-hot, about to sweep it along the floor; 2) a deep crouch with the maul raised high over his head in both hands, about to leap and slam; 3) charging head-down like a bull, bent low and long, the glowing branding rod thrust forward, about one third of his standing height; 4) kneeling on one knee with his head bowed, the maul laid down, defeated. Gothic dark pixel-art game sprite style, ink silhouette, cool indigo iron with warm amber heat glow, strong readable silhouettes for each pose, flat ground line, no text, no labels, no numbers.",
+  "furnace-walk": "Keep this image's painting style, layered depth, fog bands between depths and dark stone foreground frame. Change the place to the Furnace Walk of an iron cinder-quarry under a gothic cathedral: a broad flat stone walkway runs left to right across the lower third, cut into indigo quarry stone with iron-riveted beams and buttresses; furnace mouths glow amber in the back walls, iron grates in the floor breathe faint orange light, a rail with an empty slag cart runs along the far end, chains and hoists hang from visible iron beams; copper-coloured haze and drifting ash in the distance; amber only in furnaces, slag and lanterns. No people, no statues, no text, no green.",
+  "slag-stairs": "Keep this image's painting style, layered depth, fog bands between depths and dark stone foreground frame. Change the place to the Slag Stairs of an iron cinder-quarry: a tall shaft cut into indigo quarry stone, with broad stone stair landings descending in switchbacks, sheer wall faces between them, iron chains hanging from beams overhead dripping glowing molten drops onto faint glowing marks on the landings, a small lit loft room with an assayer's scales high on one side reached by a ladder and a hanging bell; copper haze rising from below; amber only in molten iron and lanterns. No people, no statues, no text, no green.",
+  "offering-floor": "Keep this image's painting style, layered depth, fog bands between depths and dark stone foreground frame. Change the place to the Offering Floor of an iron cinder-quarry: a long quiet stone hall of indigo quarry stone, a small iron rest shrine with a single candle-lit kneeler near the left, then a still, empty antechamber toward the right where broken black-linen hooded figures lie chained against the walls like discarded puppets, ending at a huge sealed iron double door banded with rivets and a glowing amber seam; dim copper haze; quiet and empty. No standing people, no statues, no text, no green.",
+  "cinder-anvil": "Keep this image's painting style, layered depth, fog bands between depths and dark stone foreground frame. Change the place to the Cinder-Anvil, a boss arena in a great smelting crucible: one wide flat cracked stone bridge spans the whole frame over a pit of molten iron that glows up through the cracks; tall iron chain-winch towers form solid walls on the left and right edges; a low iron anvil-altar stands at the centre of the bridge; heavy chains hang from the dark vaulted ceiling with a few glowing molten drops; copper and amber heat haze rising from below against cool indigo stone above. No people, no statues, no text, no green."
+ },
+ "cost_usd": {
+  "nano_banana": {
+   "rate_per_image": 0.0398,
+   "images": 12,
+   "total": 0.4776
+  },
+  "flux2_flash": {
+   "rate_per_processed_mp": 0.005,
+   "images": 12,
+   "approx_total": 0.12
+  },
+  "total_approx": 0.6
+ },
+ "outputs": [
+  {
+   "file": "cinder-anvil-a.png",
+   "subject": "cinder-anvil",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a24c44-4b06-7ff0-a0e6-3eb09c186fc0",
+   "seed_requested": 2026120607,
+   "seed_reported": 2026120609,
+   "input": "v2/refs/locked/descent-undercroft.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "35298719ceafd3f3bbfbb1272c760ac2b995a18092c68a69894aa8fc4c4088b3"
+  },
+  {
+   "file": "cinder-anvil-b.png",
+   "subject": "cinder-anvil",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a24c44-4b06-7ff0-a0e6-3eb09c186fc0",
+   "seed_requested": 2026120607,
+   "seed_reported": 2026120609,
+   "input": "v2/refs/locked/descent-undercroft.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "f4b23391d121df09139af136a466a08d1b52474c2b3ef678faad811690e771e8"
+  },
+  {
+   "file": "cinder-anvil-c.png",
+   "subject": "cinder-anvil",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a24c44-4b06-7ff0-a0e6-3eb09c186fc0",
+   "seed_requested": 2026120607,
+   "seed_reported": 2026120609,
+   "input": "v2/refs/locked/descent-undercroft.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "86cc7604c9fcd208ab2e0a7ba239da6d47216a084d57e49779a7e84b557eb777"
+  },
+  {
+   "file": "furnace-walk-a.png",
+   "subject": "furnace-walk",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a24c44-4c86-7c43-8ec5-ecdf0b8fe081",
+   "seed_requested": 2026120604,
+   "seed_reported": 2026120606,
+   "input": "v2/refs/locked/descent-undercroft.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "261e9dc56a5bcc8f2c330d3923a9297da051207bd5b555c2bca84e9ecc3147c7"
+  },
+  {
+   "file": "furnace-walk-b.png",
+   "subject": "furnace-walk",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a24c44-4c86-7c43-8ec5-ecdf0b8fe081",
+   "seed_requested": 2026120604,
+   "seed_reported": 2026120606,
+   "input": "v2/refs/locked/descent-undercroft.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "52b7dee034db162d9e43088c943536462e0c22c99760ae48ee4a98ef758d1ab8"
+  },
+  {
+   "file": "furnace-walk-c.png",
+   "subject": "furnace-walk",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a24c44-4c86-7c43-8ec5-ecdf0b8fe081",
+   "seed_requested": 2026120604,
+   "seed_reported": 2026120606,
+   "input": "v2/refs/locked/descent-undercroft.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "43be18593f79649bf6ee4fb4eded2bd23febdaeee3f24eb2a6e9c974eedeee1b"
+  },
+  {
+   "file": "malakor-tells-a.png",
+   "subject": "malakor-tells",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a24c44-4bed-7cf0-8a9d-8ea14a130a56",
+   "seed_requested": 2026120603,
+   "seed_reported": null,
+   "input": "v2/refs/owner-concepts/vessel-simplified.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "2542461a9b3dc22e428b6da8f0293f6f3bc454d31bba13cb6e97d292b1992560"
+  },
+  {
+   "file": "malakor-tells-b.png",
+   "subject": "malakor-tells",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a24c44-4bed-7cf0-8a9d-8ea14a130a56",
+   "seed_requested": 2026120603,
+   "seed_reported": null,
+   "input": "v2/refs/owner-concepts/vessel-simplified.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "51056a9c43b1aafb4efcb16471743c0c42ad2f1dbbb2ac721de6ada04159bd7c"
+  },
+  {
+   "file": "malakor-tells-c.png",
+   "subject": "malakor-tells",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a24c44-4bed-7cf0-8a9d-8ea14a130a56",
+   "seed_requested": 2026120603,
+   "seed_reported": null,
+   "input": "v2/refs/owner-concepts/vessel-simplified.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "9baa7ab2c5dd49ccadbff3f16d362564ddd46924a3c230d9c69f2df2930f010c"
+  },
+  {
+   "file": "malakor-tells-d.png",
+   "subject": "malakor-tells",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a24c44-4bed-7cf0-8a9d-8ea14a130a56",
+   "seed_requested": 2026120603,
+   "seed_reported": null,
+   "input": "v2/refs/owner-concepts/vessel-simplified.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "a5d57c572c9f1905d04af10551197572e6a1b7121f305f96ff4f39c21d8eacc6"
+  },
+  {
+   "file": "malakor-turn-a.png",
+   "subject": "malakor-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a24c44-4bbf-7520-b1ec-105130948ea1",
+   "seed_requested": 2026120602,
+   "seed_reported": null,
+   "input": "v2/refs/owner-concepts/vessel-simplified.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "470425bd533b791f3440e8aa51ea96b3bbbd351365ed5bc859c909cca3234369"
+  },
+  {
+   "file": "malakor-turn-b.png",
+   "subject": "malakor-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a24c44-4bbf-7520-b1ec-105130948ea1",
+   "seed_requested": 2026120602,
+   "seed_reported": null,
+   "input": "v2/refs/owner-concepts/vessel-simplified.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "44beafd27a865efc061b14a7fd2e54d1842321864906613b7f5711d0c4f3a376"
+  },
+  {
+   "file": "malakor-turn-c.png",
+   "subject": "malakor-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a24c44-4bbf-7520-b1ec-105130948ea1",
+   "seed_requested": 2026120602,
+   "seed_reported": null,
+   "input": "v2/refs/owner-concepts/vessel-simplified.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "ae3f7c28b517a9e8d69e8ff0b57693814992a915db6da97c2abbb08db0f58b61"
+  },
+  {
+   "file": "malakor-turn-d.png",
+   "subject": "malakor-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a24c44-4bbf-7520-b1ec-105130948ea1",
+   "seed_requested": 2026120602,
+   "seed_reported": null,
+   "input": "v2/refs/owner-concepts/vessel-simplified.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "606b7fcf0ef7b9602c22d4fef8803d4cfd64dd61482ae988124d97c502f7ebed"
+  },
+  {
+   "file": "offering-floor-a.png",
+   "subject": "offering-floor",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a24c44-4bb9-73f3-97d9-5d16c7934d9a",
+   "seed_requested": 2026120606,
+   "seed_reported": 2026120608,
+   "input": "v2/refs/locked/descent-undercroft.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "e12e973cf3c0ce794c0a38ff328b0056fbcf00ec16542e4e9c73b8f2ad756571"
+  },
+  {
+   "file": "offering-floor-b.png",
+   "subject": "offering-floor",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a24c44-4bb9-73f3-97d9-5d16c7934d9a",
+   "seed_requested": 2026120606,
+   "seed_reported": 2026120608,
+   "input": "v2/refs/locked/descent-undercroft.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "0bbf2bc39fd7ac09dd9e47e0dcae161d76451bc117ccc23b735af8796130ed91"
+  },
+  {
+   "file": "offering-floor-c.png",
+   "subject": "offering-floor",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a24c44-4bb9-73f3-97d9-5d16c7934d9a",
+   "seed_requested": 2026120606,
+   "seed_reported": 2026120608,
+   "input": "v2/refs/locked/descent-undercroft.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "01c05ca7d6ce85fdef1e6a33fd0c43667a659d643aecbff43e80bd134356699e"
+  },
+  {
+   "file": "slag-stairs-a.png",
+   "subject": "slag-stairs",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a24c44-4c2f-71d0-a182-198df9e91172",
+   "seed_requested": 2026120605,
+   "seed_reported": 2026120607,
+   "input": "v2/refs/locked/descent-undercroft.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "73b17f722f231025559fa7c18f3ea190b4593f20ad651c4f8b1b2a9ec2c12b13"
+  },
+  {
+   "file": "slag-stairs-b.png",
+   "subject": "slag-stairs",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a24c44-4c2f-71d0-a182-198df9e91172",
+   "seed_requested": 2026120605,
+   "seed_reported": 2026120607,
+   "input": "v2/refs/locked/descent-undercroft.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "5c473015fc519c4699b22b30a661e01e0e359970442db66dee9519d968bca455"
+  },
+  {
+   "file": "slag-stairs-c.png",
+   "subject": "slag-stairs",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a24c44-4c2f-71d0-a182-198df9e91172",
+   "seed_requested": 2026120605,
+   "seed_reported": 2026120607,
+   "input": "v2/refs/locked/descent-undercroft.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "98a2557b98574f3d4ecdc40758c14045712e27528fb7514f965133eca617a91a"
+  },
+  {
+   "file": "warden-a.png",
+   "subject": "warden",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a24c44-4b3f-7173-a644-c410cf9b4f5b",
+   "seed_requested": 2026120601,
+   "seed_reported": null,
+   "input": "v2/refs/owner-concepts/vessel-simplified.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "d3b19ef50dbbeeb37a64395ab5758d643e0b07da3cdf5eba8674a4649bb5c063"
+  },
+  {
+   "file": "warden-b.png",
+   "subject": "warden",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a24c44-4b3f-7173-a644-c410cf9b4f5b",
+   "seed_requested": 2026120601,
+   "seed_reported": null,
+   "input": "v2/refs/owner-concepts/vessel-simplified.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "82c5bd52efa5f060b554113a4ff49857d676ee29e2a9146b5f6c0e978b90174a"
+  },
+  {
+   "file": "warden-c.png",
+   "subject": "warden",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a24c44-4b3f-7173-a644-c410cf9b4f5b",
+   "seed_requested": 2026120601,
+   "seed_reported": null,
+   "input": "v2/refs/owner-concepts/vessel-simplified.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "6b1c9ad1fa494c945f82b3024763d198f8ff26f75147ab7b87a054668e6dc0f8"
+  },
+  {
+   "file": "warden-d.png",
+   "subject": "warden",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a24c44-4b3f-7173-a644-c410cf9b4f5b",
+   "seed_requested": 2026120601,
+   "seed_reported": null,
+   "input": "v2/refs/owner-concepts/vessel-simplified.png",
+   "size": [
+    1344,
+    768
+   ],
+   "sha256": "16592cf67c0848e68de352f99041649c0fb393711ef091c184ab61aaa254309e"
+  }
+ ]
+}

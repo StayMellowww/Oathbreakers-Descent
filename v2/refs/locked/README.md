@@ -16,6 +16,13 @@ All files here are references only and never ship. Derive later images from thes
 | [descent-east-walk.png](descent-east-walk.png) | Nano Banana Edit, descent round 2 `east-walk-r2-b` | `caaf9565…b9a1` | East Walk backdrop: receding aqueduct and towers. Heavy lock notes. |
 | [descent-choir-gallery.png](descent-choir-gallery.png) | Nano Banana Edit, descent round 2 `choir-gallery-r2-b` | `d91f6be6…828e` | Choir Gallery backdrop: drowned facade and great window. |
 | [descent-undercroft.png](descent-undercroft.png) | Nano Banana Edit, descent round 2 `undercroft-r2` | `cfcc5cb9…9273` | Undercroft backdrop: rift, cage and chasm view. |
+| [slag-warden.png](slag-warden.png) | Nano Banana Edit, [M3 round 1](../../docs/reviews/m03/refs/round-1/record.json) `warden-c` (from the owner's simplified Vessel for style and scale) | `6b1c9ad1…dc0f8` | Slag Warden: rest, wind-up and floor-sweep beats. |
+| [malakor-turn.png](malakor-turn.png) | Nano Banana Edit, M3 round 1 `malakor-turn-b` | `44beafd2…f3a376` | Malakor body, gear and side profile. |
+| [malakor-tells.png](malakor-tells.png) | Nano Banana Edit, [M3 round 2](../../docs/reviews/m03/refs/round-2/) `malakor-tells-r2-c` (from `malakor-turn.png`) | `009e9996…07dcaec3` | Malakor pose guide: Chain-Sweep rear-back (frame 1) and slam crouch (frame 2). The kneel comes from round 2 `r2-d` frame 3; the Brand Charge is drawn in code. |
+| [wrath-furnace-walk.png](wrath-furnace-walk.png) | FLUX.2 Flash Edit, M3 round 1 `furnace-walk-b` (from `descent-undercroft.png`) | `52b7dee0…58d1ab8` | Furnace Walk: composition and light sources. |
+| [wrath-slag-stairs.png](wrath-slag-stairs.png) | FLUX.2 Flash Edit, M3 round 1 `slag-stairs-b` | `5c473015…68bca455` | Slag Stairs: drip chains over marks, the Assayer's Loft. |
+| [wrath-offering-floor.png](wrath-offering-floor.png) | FLUX.2 Flash Edit, M3 round 1 `offering-floor-a` | `e12e973c…4b556571` | Offering Floor: rest shrine, chained husks, sealed door. |
+| [wrath-cinder-anvil.png](wrath-cinder-anvil.png) | FLUX.2 Flash Edit, M3 round 1 `cinder-anvil-c` | `86cc7604…4b557eb777` | Cinder-Anvil arena: bridge, winch walls, anvil-altar. |
 
 Locked 2026-12-03 with owner approval. The descent backdrop guides were locked 2026-12-04 by critic review, and the owner approved building from them the same day. They guide composition and value only: the backdrops are drawn in code, and no generated pixels ship. The full hashes are in the source records and in `sha256sum v2/refs/locked/*`.
 
@@ -63,6 +70,14 @@ These are defects the code build must not copy:
 3. The tower city and aqueducts get one level of arch and tracery and falls from visible spouts, but no foliage.
 4. The near ruins carry the full detail: frosted moss, roots, crystal sprigs, rubble and spout falls. The foreground is a dark stone frame.
 5. Each step back gets about 15–20% more mauve haze toward the sky value, with a soft fog band between depths. Amber appears only at the play and near-ruin depths, plus a dimmed core in the great window.
+
+## Wrath lock notes (critic, 2026-12-06)
+
+Picked by an independent critic; the full notes with image coordinates are in [critic-r1.md](../../docs/reviews/m03/refs/critic-r1.md). The ones the code build must follow:
+- **Slag Warden:** keep the three beats and the low, level sweep. Use a flat toothed rake head (as in round 1's `warden-a`), not the reaper-like pick. No amber on the armour: amber only in the slag and behind the cage bars. Indigo iron and a rust-brown apron, so it never reads as a big Vessel; at least two cage bars over a lit slit.
+- **Malakor:** pointed hood, wide amber visor slit (never a dot), oxblood tabard, square hammer held in one fist, chain dragging in every view, one short branding iron at the hip. Scale is 1:6 to the Vessel, not the sheet's 1:4.4. No halo-like spikes.
+- **Malakor tells:** no sheet has four poses or a low enough charge. Bend the slam crouch's knees about twice as far; build the charge bent double at 36 of 96 px; the kneel has one hammer laid flat in front and a lower bowed head. When he bends, the visor must stay a slit, never a dot. One hammer only; no amber chevrons on the shafts.
+- **All four rooms:** they are side-on in the game, not perspective floors; indigo stone and copper haze, not grey stone and white fog; no particle flecks.
 
 ## Audio
 

@@ -1,0 +1,41 @@
+{
+ "batch": "Milestone 3.3 round 2 and motion",
+ "date": "2026-12-06",
+ "approved": "owner, 2026-12-06 (Approve $1.23)",
+ "tells_r2": {
+  "endpoint": "fal-ai/nano-banana/edit",
+  "request_id": "01a24c49-c47c-7843-8f32-8240ccbb904f",
+  "seed": 2026120611,
+  "num_images": 4,
+  "input": "round-1/malakor-turn-b.png",
+  "outputs": {
+   "malakor-tells-r2-a.png": "39313952207507242bad3cba8b5af7fc51a244d963a2afab50c649f4eb7316cc",
+   "malakor-tells-r2-b.png": "5222f907d58eb680fb37000f6eff0ed94c316c6309def167a02acadd091ba338",
+   "malakor-tells-r2-c.png": "009e99967f74edb801bef551fbfd468ba68bd18698b6b3a07ef4c55507dcaec3",
+   "malakor-tells-r2-d.png": "8a6cf36206ade532ca1193229a1669b959858fd67214fe10eb60b2a04ddbd200"
+  }
+ },
+ "clips": [
+  {
+   "file": "clips/brand-charge.mp4",
+   "endpoint": "fal-ai/kling-video/v2.5-turbo/standard/image-to-video",
+   "request_id": "01a24c4c-5b53-7262-a59b-986a80cf3b40",
+   "duration_s": 5,
+   "input": "clip-inputs/brand-charge.png (round-2 r2-d frame 2, cropped and padded with ffmpeg)",
+   "sha256": "5af6d3688a2125f5626c05c84d66b012982670dabae28bc51e26d2e27b1469c7"
+  },
+  {
+   "file": "clips/anvil-slam.mp4",
+   "endpoint": "fal-ai/kling-video/v2.5-turbo/standard/image-to-video",
+   "request_id": "01a24c4c-5a20-7040-a20b-d0ddf6f8ffbf",
+   "duration_s": 5,
+   "input": "clip-inputs/anvil-slam.png (round-2 r2-c frame 2)",
+   "sha256": "ffaec864384597f1c21013a4788fc2c612fc836307106ba42ce729b2e3cac7ef"
+  }
+ ],
+ "prompts": "The clip prompts are the critic's, verbatim, in critic-r1.md (Round 2); negative prompt: blur, distort, low quality, camera movement, zoom, halo, extra characters, text, second hammer.",
+ "cost_usd": {
+  "tells_r2": 0.1592,
+  "clips": 0.42
+ }
+}
