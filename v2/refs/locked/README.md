@@ -66,4 +66,4 @@ These are defects the code build must not copy:
 
 ## Audio
 
-[`audio/`](audio/) holds the chosen ElevenLabs Sound Effects v3 originals (mp3) for the shipped sounds in [`assets/audio/`](../../assets/audio/README.md), which lists each prompt, setting and processing step. Unlike the images above, these ship (owner exception, 2026-12-05) after trimming, normalising and loop crossfading.
+[`audio/`](audio/) holds the mp3 originals of the shipped sounds: the chosen ElevenLabs Sound Effects v3 takes, and all five ElevenLabs Music v2.5 pieces, two of them unused title candidates. [`assets/audio/`](../../assets/audio/README.md) lists each prompt, setting and processing step. Unlike the images above, these ship after trimming, normalising and loop crossfading (owner exception: effects 2026-12-05, music 2026-12-06).

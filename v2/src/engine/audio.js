@@ -4,7 +4,7 @@ import { SHAKE_FALL_START } from "./camera.js";
 // owner's request (2026-12-05) and shipped by owner exception (assets/audio/README.md). Every cue
 // keeps its procedural voice as the fallback until the files are decoded, or if they fail to load.
 export const AUDIO_PATH = "./assets/audio/";
-export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "land-heavy", "quill-1", "quill-2",
+export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "land-heavy", "quill-1", "quill-2", "music-title", "music-hub-organ", "music-hub-choir",
   "bed-narthex", "bed-walk", "bed-choir", "bed-undercroft"];
 // Each hub room's ambience bed and its level (the walks are recorded hotter: open wind and falls).
 export const BEDS = {
@@ -16,6 +16,14 @@ export const BEDS = {
 };
 export const BED_FADE = 1.2;      // seconds to crossfade between rooms' beds
 export const ANVIL_REACH = 520;   // px: beyond this Cassian's anvil is not heard
+// Music (owner, 2026-12-06; ElevenLabs Music v2.5): the title theme loops over the prologue and
+// the title screen. In the hub, music is an occasional guest under the ambience: one layer drifts
+// in, plays through once, and the next waits a long while (seconds below).
+export const MUSIC_TITLE = { name: "music-title", level: 0.6 };
+export const HUB_LAYERS = ["music-hub-organ", "music-hub-choir"];
+export const HUB_LAYER_LEVEL = 0.3;
+export const HUB_FIRST_GAP = [25, 45], HUB_GAP = [70, 140];
+const between = ([lo, hi], r = Math.random()) => lo + (hi - lo) * r;
 export const QUILL_REACH = 260;   // px: Roland's quill is a quiet sound, heard only near his desk
 
 export class CathedralAudio {
@@ -26,18 +34,77 @@ export class CathedralAudio {
     this.bed = null;        // { key, source, gain }
     this.bedKey = null;     // the bed asked for, even before its file has loaded
     this.swingStep = 0;
+    this.music = null;       // the looping title theme, while it plays
+    this.layer = null;       // the hub layer playing now: { source, gain, end }
+    this.nextLayerAt = null; // context time the next hub layer may start
+    this.layerStep = 0;
+    this.scene = null;
+  }
+
+  // A music track on the music bus, faded in over fade seconds.
+  startTrack(name, level, loop, fade) {
+    const now = this.context.currentTime;
+    const source = this.context.createBufferSource();
+    source.buffer = this.samples[name];
+    source.loop = loop;
+    const gain = this.context.createGain();
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(level, now + fade);
+    source.connect(gain).connect(this.musicBus);
+    source.onended = () => { source.disconnect(); gain.disconnect(); };
+    source.start(now);
+    return { name, source, gain };
+  }
+
+  stopTrack(track, fade) {
+    const now = this.context.currentTime;
+    track.gain.gain.cancelScheduledValues(now);
+    track.gain.gain.setValueAtTime(track.gain.gain.value, now);
+    track.gain.gain.linearRampToValueAtTime(0, now + fade);
+    track.source.stop(now + fade + 0.05);
+  }
+
+  // Called every frame with "title" (prologue and title screen), "hub" (a hub room) or null.
+  setScene(scene) {
+    this.scene = scene;
+    if (!this.context || this.context.state !== "running") return;
+    const now = this.context.currentTime;
+    if (scene === "title" && !this.music && this.samples[MUSIC_TITLE.name]) this.music = this.startTrack(MUSIC_TITLE.name, MUSIC_TITLE.level, true, 3);
+    if (scene !== "title" && this.music) { this.stopTrack(this.music, 3); this.music = null; }
+    if (scene !== "hub") {
+      // The schedule is kept, so stepping out of the hub and back does not bring a layer in sooner.
+      if (this.layer) { this.stopTrack(this.layer, 3); this.layer = null; }
+      this.awayFromHub = true;
+      return;
+    }
+    if (this.nextLayerAt === null) this.nextLayerAt = now + between(HUB_FIRST_GAP);
+    if (this.awayFromHub) { this.nextLayerAt = Math.max(this.nextLayerAt, now + HUB_FIRST_GAP[0]); this.awayFromHub = false; }
+    if (this.layer && now >= this.layer.end) this.layer = null;
+    if (this.layer || now < this.nextLayerAt) return;
+    // Take turns among the layers that decoded; a missing file is skipped, not waited on.
+    const ready = HUB_LAYERS.filter(n => this.samples[n]);
+    if (!ready.length) return;
+    let name;
+    do name = HUB_LAYERS[this.layerStep++ % HUB_LAYERS.length]; while (!this.samples[name]);
+    const end = now + this.samples[name].duration;
+    this.layer = { ...this.startTrack(name, HUB_LAYER_LEVEL, false, 4), end };
+    this.nextLayerAt = end + between(HUB_GAP);
   }
 
   // Fetch and decode the recorded files; each cue uses its file once it is ready.
+  // Effects and beds load first; the long music files decode after them so they never hold back the room bed.
   async load(path = AUDIO_PATH) {
-    await Promise.all(SAMPLES.map(async name => {
+    const fetchOne = async name => {
       try {
         const response = await fetch(`${path}${name}.ogg`);
         if (!response.ok) return;
         this.samples[name] = await this.context.decodeAudioData(await response.arrayBuffer());
       } catch { /* the procedural voice stays */ }
-    }));
+    };
+    const music = name => name.startsWith("music-");
+    await Promise.all(SAMPLES.filter(n => !music(n)).map(fetchOne));
     if (this.bedKey) this.setBed(this.bedKey, true);
+    await Promise.all(SAMPLES.filter(music).map(fetchOne));
   }
 
   // One recorded effect on the combat bus. rate varies the pitch slightly so repeats differ.
@@ -100,6 +167,9 @@ export class CathedralAudio {
       this.ambience = context.createGain();
       this.ambience.gain.value = 0.7;
       this.ambience.connect(master);
+      this.musicBus = context.createGain();
+      this.musicBus.gain.value = 0.8;
+      this.musicBus.connect(master);
       this.noise = context.createBuffer(1, Math.ceil(context.sampleRate * 0.6), context.sampleRate);
       let state = 1492;
       const samples = this.noise.getChannelData(0);

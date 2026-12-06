@@ -21,4 +21,18 @@ Generated with **ElevenLabs Sound Effects v3** (`elevenlabs/sound-effects/v3` on
 
 All are Opus in Ogg, 48 kHz: one-shots are mono at 64 kb/s, beds stereo at 48 kb/s. The picks were made by measurement, not by ear: tight attack and short tail for the swings, a clear onset for the anvil, door and landing, and steady level for the beds. The owner approved the effects on 2026-12-06 ("SFX sounds good"); the quill was added after that and is not yet auditioned.
 
+## Music
+
+Generated with **ElevenLabs Music v2.5** (`elevenlabs/music/v2.5` on FAL) after the owner said "Yes, try music" on 2026-12-06. Five pieces, 390 s at $0.60 a minute, about $3.90. All five originals are kept in [`refs/locked/audio/`](../../refs/locked/audio/) so the owner can pick a different title theme.
+
+| File | Use | Source | Prompt (abridged) | Settings | Processing |
+| --- | --- | --- | --- | --- | --- |
+| `music-title.ogg` | Prologue and title, looped | music-title-a | Slow solemn sacred hymn on a cathedral pipe organ with low cellos and soft brass, minor key, vast reverb, a restrained swell, no drums | 90 s, instrumental | 85 s seamless loop (crossfade baked into the seam), fixed −4 dB, stereo |
+| (candidate) | | music-title-b | Lonely slow hymn on a distant church organ, low strings, a solo cello carrying the melody, no percussion | 90 s, instrumental | not shipped |
+| (candidate) | | music-title-c | Wordless choir ("ah" and "oh" only) over pipe organ and low strings, a gentle swell, ends quiet | 90 s, vocals allowed | not shipped; the most dynamic, but words may slip in |
+| `music-hub-organ.ogg` | Hub layer | music-hub-organ | Very quiet distant pipe organ playing a hymn far away in a vast ruined cathedral, sparse chords | 60 s, instrumental | 3 s fade-in, 5 s fade-out, −20 LUFS |
+| `music-hub-choir.ogg` | Hub layer | music-hub-choir | Faint wordless choir hum with low string drones in an enormous ruined cathedral, ghostly, very sparse | 60 s | as above |
+
+Music plays on its own bus. The title theme loops at `MUSIC_TITLE.level`; hub layers play once at `HUB_LAYER_LEVEL`, first after `HUB_FIRST_GAP` seconds in the hub, then alternating with `HUB_GAP` seconds of silence. Music has no procedural fallback.
+
 Levels and rules live in `audio.js`: `BEDS` (per-room bed and level, crossfaded over `BED_FADE`), `ANVIL_REACH` (the clang fades with distance from the anvil), and the heavy landing, which plays louder and lower the deeper the fall past `SHAKE_FALL_START`.

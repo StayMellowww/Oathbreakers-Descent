@@ -18,7 +18,7 @@ A gothic pixel-art metroidvania in the genre of Hollow Knight, benchmarked again
 
 ## Engine and resolution
 
-- WebGL2 renderer, vanilla JavaScript ES modules, WebAudio (procedural voices plus the recorded effects and beds in [`v2/assets/audio/`](v2/assets/audio/README.md), each with a procedural fallback). No external libraries or CDNs in the game. Everything ships offline so it can be packaged with Electron or Tauri.
+- WebGL2 renderer, vanilla JavaScript ES modules, WebAudio (procedural voices plus the recorded effects, beds and music in [`v2/assets/audio/`](v2/assets/audio/README.md), each effect with a procedural fallback). No external libraries or CDNs in the game. Everything ships offline so it can be packaged with Electron or Tauri.
 - Internal resolution **640×360**, integer upscaled with letterboxing (3× at 1920×1080). Physics, light radii and pointer coordinates stay in logical pixels. Draw assets at 1:1.
 - Fixed 60 Hz simulation. The hero body (8×16) and its movement (acceleration, gravity, jump, dash, pogo, coyote and buffer) use the measured Emberwick profile in `MOVE` ([`v2/src/engine/physics.js`](v2/src/engine/physics.js)). Ported V1 combat geometry, enemy and boss sizes and positions, and other distances are multiplied by 4/3. Timings in ticks or milliseconds stay unchanged.
 - Rooms are text grids of 8×8 tiles, with collision kept separate from art. **A room is at most 45 rows (360 px) tall.** Wider rooms scroll horizontally.
@@ -37,7 +37,7 @@ Layers: sky, three background depths, play, foreground, near foreground. G-buffe
 ## References and FAL
 
 - [`main-ref/`](main-ref/) holds the one source-of-truth image. If it is missing, stop and ask.
-- FAL image and video generation is allowed for references only. Generated media never ships; the exceptions are the title background, the prologue panels, and the sound effects and ambience beds in `v2/assets/audio/` (owner, 2026-12-05).
+- FAL image and video generation is allowed for references only. Generated media never ships; the exceptions are the title background, the prologue panels, and the sound effects, ambience beds and music in `v2/assets/audio/` (owner, 2026-12-05; music 2026-12-06).
 - **State an itemized cost estimate (model, count, settings, subtotal) before any generation batch**, and wait for approval on large batches. Recheck rates first. Generate references only for the milestone in hand.
 - Generate several candidates per subject, copy the chosen original to [`v2/refs/locked/`](v2/refs/locked/) with its source and settings, and derive later images from locked ones.
 

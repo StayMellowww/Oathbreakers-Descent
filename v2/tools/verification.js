@@ -216,7 +216,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       const data = new Float32Array(audio.meter.fftSize);
       let peak = 0;
       for (let i = 0; i < 10; i++) { audio.meter.getFloatTimeDomainData(data); for (const v of data) peak = Math.max(peak, Math.abs(v)); await new Promise(r => setTimeout(r, 30)); }
-      return { state: audio.context.state, muted: audio.muted, samples: Object.keys(audio.samples), bed: audio.bed?.name ?? null, level: Math.round(20 * Math.log10(peak + 1e-9)) };
+      return { state: audio.context.state, muted: audio.muted, samples: Object.keys(audio.samples), bed: audio.bed?.name ?? null, music: audio.music?.name ?? null, layer: audio.layer?.name ?? null, nextLayerIn: audio.nextLayerAt === null ? null : Math.round(audio.nextLayerAt - audio.context.currentTime), level: Math.round(20 * Math.log10(peak + 1e-9)) };
     },
     // Stage a hub room with the camera at cam x, and return its depth grid.
     depthAt(id, camX) {

@@ -9,7 +9,7 @@ import { GameClock } from "../src/engine/clock.js";
 import { Input } from "../src/engine/input.js";
 import { JUMP_RISE, TileMap, rect, MOVE, perTick } from "../src/engine/physics.js";
 import { DOOR_FADE_IN, DOOR_FADE_OUT, EDGE_VEIL, Practice } from "../src/game/practice.js";
-import { ANVIL_REACH, BEDS, SAMPLES } from "../src/engine/audio.js";
+import { ANVIL_REACH, BEDS, CathedralAudio, HUB_FIRST_GAP, HUB_GAP, HUB_LAYERS, MUSIC_TITLE, SAMPLES } from "../src/engine/audio.js";
 import { HAMMER_CYCLE, HAMMER_IMPACT, WRITE_CYCLE } from "../src/game/npc-rig.js";
 import { POSES, VESSEL_PALETTE, VesselRig, drawVessel, vesselFittings, vesselPose } from "../src/game/vessel-rig.js";
 import { paintGreybox } from "../src/game/greybox-art.js";
@@ -738,16 +738,71 @@ function ambienceCheck() {
   return { anvils: anvils.length, doorFade: changedAt, beds: Object.keys(BEDS).length, samples: SAMPLES.length };
 }
 
+// Music scheduling against a stand-in audio context (WebAudio is not available in Node): the title
+// theme plays only on the title, and hub layers take turns with long gaps between them.
+function musicCheck() {
+  const param = () => ({ value: 0, setValueAtTime() {}, linearRampToValueAtTime() {}, cancelScheduledValues() {} });
+  const node = extra => ({ connect: x => x, disconnect() {}, ...extra });
+  const context = { currentTime: 0, state: "running", createGain: () => node({ gain: param() }),
+    createBufferSource: () => node({ start() { this.started = true; }, stop(t) { this.stopAt = t; } }) };
+  const audio = new CathedralAudio();
+  Object.assign(audio, { context, musicBus: context.createGain() });
+  audio.samples = { [MUSIC_TITLE.name]: { duration: 85 }, ...Object.fromEntries(HUB_LAYERS.map(n => [n, { duration: 60 }])) };
+  context.state = "suspended";
+  audio.setScene("title");
+  assert(!audio.music, "Nothing starts while the audio context is suspended");
+  context.state = "running";
+  audio.setScene("title");
+  assert(audio.music?.source.loop, "The title theme loops on the title screen");
+  const title = audio.music;
+  audio.setScene("title");
+  assert.equal(audio.music, title, "The title theme does not start twice");
+  audio.setScene("hub");
+  assert(!audio.music && title.source.stopAt > 0, "The title theme fades out when the game starts");
+  assert(!audio.layer, "Hub music does not start at once");
+  const first = audio.nextLayerAt;
+  assert(first >= HUB_FIRST_GAP[0] && first <= HUB_FIRST_GAP[1], "The first hub layer waits");
+  context.currentTime = first;
+  audio.setScene("hub");
+  assert.equal(audio.layer?.name, HUB_LAYERS[0], "A hub layer drifts in");
+  const end = audio.layer.end;
+  assert(audio.nextLayerAt - end >= HUB_GAP[0] && audio.nextLayerAt - end <= HUB_GAP[1], "The next layer waits a long gap after this one ends");
+  context.currentTime = end + 1;
+  audio.setScene("hub");
+  assert(!audio.layer, "Only one layer plays, and silence follows it");
+  context.currentTime = audio.nextLayerAt;
+  audio.setScene("hub");
+  assert.equal(audio.layer?.name, HUB_LAYERS[1], "The layers take turns");
+  const layer = audio.layer;
+  audio.setScene(null);
+  assert(!audio.layer && layer.source.stopAt > 0, "Leaving the hub fades its music out");
+  const due = audio.nextLayerAt;
+  context.currentTime += 1;
+  audio.setScene("hub");
+  assert(audio.nextLayerAt >= due && !audio.layer, "Stepping out of the hub and back keeps the long gap");
+  // With one layer missing, the other still comes round.
+  delete audio.samples[HUB_LAYERS[0]];
+  for (let turn = 0; turn < 2; turn++) {
+    context.currentTime = audio.nextLayerAt;
+    audio.setScene("hub");
+    assert.equal(audio.layer?.name, HUB_LAYERS[1], "A missing layer is skipped, not waited on");
+    context.currentTime = audio.layer.end;
+    audio.setScene("hub");
+  }
+  return { layers: HUB_LAYERS.length };
+}
+
 const result = {
   profile: profile(), rooms: roomHeights(), route: traverse(), pogo: pogo(),
   movementWindows: coyoteAndBuffer(), corners: cornerCorrection(),
   clock: clockAndFeedback(), gamepad: gamepad(), ring: ringCrossing(), vessel: vesselRig(),
   wallJump: wallJumpProfile(), hubRooms: hubRooms(), hub: hubRoute(), hubArt: hubArt(), npcs: conversations(), prologue: prologueCheck(), inventory: inventoryCheck(),
   ambience: ambienceCheck(),
+  music: musicCheck(),
 };
 if (values.out) {
   const path = resolve(values.out);
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(result, null, 2) + "\n");
 }
-console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue, the inventory shell (${result.inventory.tabs} tabs), ${result.prologue.confessions} Confessions, and hub ambience (${result.ambience.samples} recorded sounds, ${result.ambience.beds} room beds, anvil on the hammer's strike, ${DOOR_FADE_OUT}-tick door fades).`);
+console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue, the inventory shell (${result.inventory.tabs} tabs), ${result.prologue.confessions} Confessions, and hub ambience (${result.ambience.samples} recorded sounds, ${result.ambience.beds} room beds, anvil on the hammer's strike, ${DOOR_FADE_OUT}-tick door fades) and music (title theme, ${result.music.layers} hub layers).`);

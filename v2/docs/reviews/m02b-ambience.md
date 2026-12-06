@@ -64,7 +64,36 @@ The owner approved the effects ("SFX sounds good") and asked for a writing sound
 - `audio.js` plays one take per stroke, fading out beyond `QUILL_REACH` (260 px). It has no procedural fallback.
 - The verifier checks one stroke per cycle on the cycle's first tick, and silence beside him. In the browser, both takes decode; a stroke peaks at about −25 dBFS beside the desk and −31 at 200 px, over a Choir bed at about −41.
 
+## Music trial (2026-12-06)
+
+I recommended sparse music: a title theme, occasional hub swells, and later boss pieces built on a recurring hymn. The owner said "Yes, try music".
+
+- **Pieces.** ElevenLabs Music v2.5 produced three 90 s title candidates and two 60 s hub layers, about $3.90, estimated before submission. See the [provenance](../../assets/audio/README.md#music).
+- **Title pick.** The pick was made by measurement. Candidates a and b hold steady at about −14 dB RMS. Candidate c (wordless choir) rises from −21 to −12 but was allowed vocals, so words could slip in. Candidate a ships as an 85 s loop with its crossfade baked into the seam; head and tail RMS match (0.0093 / 0.0102).
+- **Behaviour.** The `setScene()` method in `audio.js` runs every frame.
+  - The title theme starts on the first click or key press of the prologue. It carries on into the title screen and fades out over 3 s on New Game.
+  - In hub rooms, the organ and choir layers take turns at a low level. The first comes in after 25–45 s, and each is followed by 70–140 s of silence. Leaving the hub fades the layer out.
+- **Checks.**
+  - The verifier's `musicCheck` drives `setScene` against a stand-in audio context.
+  - In the browser (`?verify&room=west-walk`), all 15 files decode. The organ layer started on schedule and measured about −29 dBFS during its fade-in, over the Walk bed at −37.
+  - In `?prologue`, the 85 s looping source started on the first click, kept playing through the skip to the title screen, and stopped on New Game.
+
+### Critic round
+
+An independent reviewer read the diff, decoded the files and reran the verifier. The title seam is continuous and the layers fade to silence. The title cannot double-start, the schedule does not drift while the tab is hidden, and nodes are released when they end.
+
+| Finding | Severity | Action |
+| --- | --- | --- |
+| If one hub layer fails to decode, the rotation stalls and the other never plays | must-fix | Missing layers are skipped |
+| The room bed waited for about 200 s of music to decode | should-fix | Effects and beds load first, then the music |
+| Stepping out of the hub and back reset the gap to 25–45 s | should-fix | The schedule is kept, and the wait is at least 25 s on return |
+| `musicCheck` missed the risky cases | should-fix | Added: suspended context, repeated title call, return to the hub, a missing layer |
+| Title buttons did not unlock audio | nit | They do now |
+| Music plays on silently while muted | nit | Accepted |
+| `stopTrack` may jump in level in older Firefox | nit | Left |
+
 ## Open
 
 - The picks were made by measurement, not by ear, so the owner should audition them: the swing, anvil, door, heavy landing and four beds. Alternates were rejected unheard and only the picks were kept. A re-roll costs a few cents.
 - The bed levels in `BEDS` are first guesses.
+- Music: the owner should audition the three title candidates and the two hub layers. Levels (`MUSIC_TITLE.level` 0.6, `HUB_LAYER_LEVEL` 0.3) and gaps are first guesses.

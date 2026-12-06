@@ -202,9 +202,9 @@ function start() {
   dialogue.addEventListener("click", () => { if (game.talk && !game.talk.menu) game.talk.press = true; canvas.focus({ preventScroll: true }); });
   document.querySelector("#reset").addEventListener("click", reset);
   canvas.addEventListener("pointerdown", unlockAudio);
-  prologueBox.addEventListener("click", () => { if (prologue && !prologue.title) prologue.press = true; canvas.focus({ preventScroll: true }); });
+  prologueBox.addEventListener("click", () => { unlockAudio(); if (prologue && !prologue.title) prologue.press = true; canvas.focus({ preventScroll: true }); });
   titleButtons.forEach((button, i) => {
-    button.addEventListener("click", event => { event.stopPropagation(); if (prologue?.title) prologue.pick = i; canvas.focus({ preventScroll: true }); });
+    button.addEventListener("click", event => { event.stopPropagation(); unlockAudio(); if (prologue?.title) prologue.pick = i; canvas.focus({ preventScroll: true }); });
     button.addEventListener("pointerenter", () => { if (prologue?.title && !button.disabled) prologue.choice = i; });
   });
   inventoryBox.addEventListener("click", event => {
@@ -449,14 +449,16 @@ function start() {
   function frame(now) {
     requestAnimationFrame(frame);
     if (renderer.lost || document.hidden) { lastNow = null; return; }
-    if (prologue) { stepPrologue(now); lastNow = now; return; }
+    if (prologue) { audio.setScene("title"); stepPrologue(now); lastNow = now; return; }
+    // Each hub room has its ambience bed, and the hub has its occasional music.
+    const hub = game.room.id in BEDS;
+    audio.setBed(hub ? game.room.id : null);
+    audio.setScene(hub ? "hub" : null);
     if (inventory) {
       stepInventory(now);
       if (inventory) test.drawing = renderer.draw(game, { profile: false });
       return;
     }
-    // Each hub room has its ambience bed; the bed waits for the title screen to close.
-    audio.setBed(game.room.id in BEDS ? game.room.id : null);
     const workStart = performance.now();
     let simulationMs = 0;
     game.instantText = reduced.matches;
