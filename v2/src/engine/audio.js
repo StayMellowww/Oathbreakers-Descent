@@ -22,7 +22,7 @@ export const ANVIL_REACH = 520;   // px: beyond this Cassian's anvil is not hear
 export const MUSIC_TITLE = { name: "music-title", level: 0.6 };
 export const HUB_LAYERS = ["music-hub-organ", "music-hub-choir"];
 export const HUB_LAYER_LEVEL = 0.3;
-export const HUB_FIRST_GAP = [25, 45], HUB_GAP = [70, 140];
+export const HUB_FIRST_GAP = [15, 15], HUB_GAP = [70, 140];
 const between = ([lo, hi], r = Math.random()) => lo + (hi - lo) * r;
 export const QUILL_REACH = 260;   // px: Roland's quill is a quiet sound, heard only near his desk
 
