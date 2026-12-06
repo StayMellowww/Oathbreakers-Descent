@@ -177,3 +177,35 @@ html.capture header, html.capture footer { display: none; }
 .item-measures .bar i { display: block; height: 100%; background: linear-gradient(90deg, #6d5a3a, #d8b670); }
 .item-measures span:last-child { color: #a79fbd; }
 #inventory-hint { margin: 0.3em 0 0; text-align: right; font: italic max(10px, calc(var(--u, 2px) * 6)) system-ui, sans-serif; color: #6b6480; }
+
+/* Boss frame (Milestone 3.6): a name card when the boss turns, then his name over a health bar
+   along the bottom of the frame (logical x 120-520), and his last line after the kneel. */
+#boss {
+  position: absolute; box-sizing: border-box; pointer-events: none;
+  left: calc(var(--px, 0px) + var(--u, 2px) * 120); width: calc(var(--u, 2px) * 400);
+  bottom: calc(var(--pb, 0px) + var(--u, 2px) * 10);
+  font: max(11px, calc(var(--u, 2px) * 8)) / 1.2 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  color: #e6cf98; text-align: center; transition: opacity 0.6s;
+}
+#boss[hidden] { display: none; }
+#boss-name { margin: 0 0 calc(var(--u, 2px) * 3); font-variant: small-caps; letter-spacing: 0.08em; text-shadow: 0 0 calc(var(--u, 2px) * 3) #000, 0 1px 0 #000; }
+#boss-name small { font-size: 0.75em; font-style: italic; font-variant: normal; letter-spacing: 0.02em; color: #b8a7c8; }
+#boss-bar { position: relative; height: calc(var(--u, 2px) * 4); background: rgba(8, 6, 12, 0.85); border: 1px solid #5a4a3a; outline: 1px solid #0a0812; }
+#boss-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; transition: width 0.08s linear; }
+#boss-loss { background: #7a4a3c; transition: width 0.7s ease-in 0.35s !important; }
+#boss-fill { background: linear-gradient(#c8562a, #7a1e14); box-shadow: inset 0 1px 0 rgba(255, 210, 140, 0.45); }
+#boss.overheated #boss-fill { background: linear-gradient(#ffb15a, #c8401a); }
+/* The card: larger, high in the frame, then it settles into the bar. */
+#boss.card { bottom: calc(var(--pb, 0px) + var(--u, 2px) * 200); }
+#boss.card #boss-name { font-size: 1.9em; }
+#boss.card #boss-name small { display: block; font-size: 0.5em; margin-top: calc(var(--u, 2px) * 2); }
+#boss.card #boss-bar { opacity: 0; }
+#boss-line {
+  position: absolute; box-sizing: border-box; pointer-events: none; margin: 0;
+  left: calc(var(--px, 0px) + var(--u, 2px) * 96); width: calc(var(--u, 2px) * 448);
+  bottom: calc(var(--pb, 0px) + var(--u, 2px) * 22);
+  font: italic max(11px, calc(var(--u, 2px) * 8.5)) / 1.35 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  color: #dcd6e6; text-align: center; text-shadow: 0 0 calc(var(--u, 2px) * 4) #000, 0 1px 0 #000;
+  padding: calc(var(--u, 2px) * 2) 0; background: linear-gradient(90deg, transparent, rgba(6, 4, 10, 0.78) 15%, rgba(6, 4, 10, 0.78) 85%, transparent);
+}
+#boss-line[hidden] { display: none; }

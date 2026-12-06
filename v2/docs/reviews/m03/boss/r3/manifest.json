@@ -1,0 +1,5901 @@
+{
+  "entry": "/v2/?verify",
+  "browser": "Chrome/158.0.8127.108",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "os": "win32 10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+  "memoryGiB": 32,
+  "gpu": {
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9818"
+      }
+    ],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)",
+    "requestedSoftware": false
+  },
+  "normalEntry": {
+    "title": "Oathbreaker's Descent · Practice",
+    "playerCanvas": true,
+    "verifyHook": false,
+    "errorVisible": false
+  },
+  "captures": [
+    {
+      "scene": "boss-dormant",
+      "label": "Cinder-Anvil: Malakor kneeling at the anvil, his back to the door",
+      "file": "boss-dormant-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 90,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 45,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8009,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2,
+          "cpuMs": 2.2000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-reveal-rise",
+      "label": "The reveal: he rises from the anvil",
+      "file": "boss-reveal-rise-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 150,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 62,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8038,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5999999940395355,
+          "cpuMs": 1.699999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-reveal-glare",
+      "label": "The reveal: turned, the visor on the Vessel",
+      "file": "boss-reveal-glare-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 80,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8014,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5999999940395355,
+          "cpuMs": 1.7000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-card",
+      "label": "The name card as he turns to fight",
+      "file": "boss-card-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 94,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8000,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.7999999970197678,
+          "cpuMs": 1.8999999910593033
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-idle",
+      "label": "Malakor standing ready, the chain dragging",
+      "file": "boss-idle-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 109,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8000,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.20000000298023224
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-sweep-tell",
+      "label": "Chain-Sweep tell: the chain looped overhead, going white",
+      "file": "boss-sweep-tell-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 124,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8189,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-sweep",
+      "label": "Chain-Sweep: the chain along the floor",
+      "file": "boss-sweep-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 138,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8132,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.7000000029802322,
+          "cpuMs": 1.800000011920929
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-slam-tell",
+      "label": "Anvil Slam tell: crouched, hammer overhead, the landing marked",
+      "file": "boss-slam-tell-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 250,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 152,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8108,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.6000000089406967,
+          "cpuMs": 1.6000000089406967
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-leap",
+      "label": "Anvil Slam: at the top of the leap",
+      "file": "boss-leap-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 250,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 169,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8137,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.6000000089406967
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-pull",
+      "label": "Anvil Slam: landed, shockwaves out, pulling the hammer",
+      "file": "boss-pull-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 184,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8072,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.300000011920929,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-charge-tell",
+      "label": "Brand Charge tell: brand lowered and glowing, foot scraping",
+      "file": "boss-charge-tell-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 199,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8006,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-charge",
+      "label": "Brand Charge: bent double, 36 px tall",
+      "file": "boss-charge-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 120,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 214,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 7885,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.3999999910593033,
+          "cpuMs": 1.3999999910593033
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-stun",
+      "label": "Wall stun: reeling against the winch wall, helmet ringing",
+      "file": "boss-stun-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 400,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 228,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8072,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.3999999910593033,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-hack-tell",
+      "label": "Back-Hack tell: the hammer raised over his shoulder, the Vessel behind him",
+      "file": "boss-hack-tell-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 243,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8066,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.3999999910593033
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-sweep-return",
+      "label": "Phase two: the Chain-Sweep coming back the other way, behind him",
+      "file": "boss-sweep-return-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 257,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8136,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.300000011920929,
+          "cpuMs": 1.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-hack",
+      "label": "Back-Hack: the hammer swung behind him",
+      "file": "boss-hack-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 272,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8119,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5999999940395355,
+          "cpuMs": 1.7000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-kneel",
+      "label": "Stagger: kneeling",
+      "file": "boss-kneel-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 380,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 287,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 7935,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.20000000298023224
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.199999988079071,
+          "cpuMs": 1.3999999910593033
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-roar",
+      "label": "Overheat: the roar, the chestplate burst",
+      "file": "boss-roar-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 250,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 302,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8192,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.9000000059604645,
+          "cpuMs": 2
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-p2-rain",
+      "label": "Phase two: drops falling from the chains, the anvil broken",
+      "file": "boss-p2-rain-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 330,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 317,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 12,
+          "rects": 8059,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2000000029802322,
+          "cpuMs": 1.2000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-leap-sigil",
+      "label": "Brand Leap: the sigils and a column",
+      "file": "boss-leap-sigil-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 140,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 331,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 12,
+          "rects": 8148,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.3999999910593033
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-defeated",
+      "label": "Defeated: kneeling, head bowed, the hammer flat",
+      "file": "boss-defeated-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 380,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 346,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 7859,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.300000011920929,
+          "cpuMs": 1.300000011920929
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-zero",
+      "label": "Malakor's slam tell with every Relic given, the hero light only",
+      "file": "boss-zero-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 0,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 250,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 361,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8100,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-dormant",
+      "label": "Cinder-Anvil: Malakor kneeling at the anvil, his back to the door",
+      "file": "boss-dormant-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 90,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 377,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8009,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.2999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-reveal-rise",
+      "label": "The reveal: he rises from the anvil",
+      "file": "boss-reveal-rise-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 150,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 391,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8038,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2000000029802322,
+          "cpuMs": 1.2999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-reveal-glare",
+      "label": "The reveal: turned, the visor on the Vessel",
+      "file": "boss-reveal-glare-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 407,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8014,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.300000011920929,
+          "cpuMs": 1.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-card",
+      "label": "The name card as he turns to fight",
+      "file": "boss-card-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 421,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8000,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2000000029802322,
+          "cpuMs": 1.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-idle",
+      "label": "Malakor standing ready, the chain dragging",
+      "file": "boss-idle-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 435,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8000,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-sweep-tell",
+      "label": "Chain-Sweep tell: the chain looped overhead, going white",
+      "file": "boss-sweep-tell-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 449,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8189,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5999999940395355,
+          "cpuMs": 1.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-sweep",
+      "label": "Chain-Sweep: the chain along the floor",
+      "file": "boss-sweep-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 463,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8132,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2000000029802322,
+          "cpuMs": 1.2000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-slam-tell",
+      "label": "Anvil Slam tell: crouched, hammer overhead, the landing marked",
+      "file": "boss-slam-tell-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 250,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 477,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8108,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.1000000089406967,
+          "cpuMs": 1.2000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-leap",
+      "label": "Anvil Slam: at the top of the leap",
+      "file": "boss-leap-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 250,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 491,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8137,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.6000000089406967,
+          "cpuMs": 1.6000000089406967
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-pull",
+      "label": "Anvil Slam: landed, shockwaves out, pulling the hammer",
+      "file": "boss-pull-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 505,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8072,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5999999940395355,
+          "cpuMs": 1.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-charge-tell",
+      "label": "Brand Charge tell: brand lowered and glowing, foot scraping",
+      "file": "boss-charge-tell-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 520,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8006,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5999999940395355,
+          "cpuMs": 1.699999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-charge",
+      "label": "Brand Charge: bent double, 36 px tall",
+      "file": "boss-charge-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 120,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 534,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 7885,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2000000029802322,
+          "cpuMs": 1.2999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-stun",
+      "label": "Wall stun: reeling against the winch wall, helmet ringing",
+      "file": "boss-stun-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 400,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 548,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8072,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-hack-tell",
+      "label": "Back-Hack tell: the hammer raised over his shoulder, the Vessel behind him",
+      "file": "boss-hack-tell-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 562,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8066,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2000000029802322,
+          "cpuMs": 1.2999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-sweep-return",
+      "label": "Phase two: the Chain-Sweep coming back the other way, behind him",
+      "file": "boss-sweep-return-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 577,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8136,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.3999999910593033,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-hack",
+      "label": "Back-Hack: the hammer swung behind him",
+      "file": "boss-hack-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 591,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8119,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.7000000029802322,
+          "cpuMs": 1.7000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-kneel",
+      "label": "Stagger: kneeling",
+      "file": "boss-kneel-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 380,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 605,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 7935,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-roar",
+      "label": "Overheat: the roar, the chestplate burst",
+      "file": "boss-roar-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 250,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 619,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8192,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.3999999910593033
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-p2-rain",
+      "label": "Phase two: drops falling from the chains, the anvil broken",
+      "file": "boss-p2-rain-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 330,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 633,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 12,
+          "rects": 8059,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-leap-sigil",
+      "label": "Brand Leap: the sigils and a column",
+      "file": "boss-leap-sigil-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 140,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 647,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 12,
+          "rects": 8148,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5999999940395355,
+          "cpuMs": 1.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-defeated",
+      "label": "Defeated: kneeling, head bowed, the hammer flat",
+      "file": "boss-defeated-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 380,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 661,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 7859,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.0999999940395355,
+          "cpuMs": 1.0999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-zero",
+      "label": "Malakor's slam tell with every Relic given, the hero light only",
+      "file": "boss-zero-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 0,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 250,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 675,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8100,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.199999988079071,
+          "cpuMs": 1.2999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-dormant",
+      "label": "Cinder-Anvil: Malakor kneeling at the anvil, his back to the door",
+      "file": "boss-dormant-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 90,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 691,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8009,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.2999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-reveal-rise",
+      "label": "The reveal: he rises from the anvil",
+      "file": "boss-reveal-rise-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 150,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 705,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8038,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.199999988079071,
+          "cpuMs": 1.199999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-reveal-glare",
+      "label": "The reveal: turned, the visor on the Vessel",
+      "file": "boss-reveal-glare-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 721,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8014,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.3999999910593033
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-card",
+      "label": "The name card as he turns to fight",
+      "file": "boss-card-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 736,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8000,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.3999999910593033,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-idle",
+      "label": "Malakor standing ready, the chain dragging",
+      "file": "boss-idle-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 749,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8000,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.3999999910593033
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-sweep-tell",
+      "label": "Chain-Sweep tell: the chain looped overhead, going white",
+      "file": "boss-sweep-tell-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 764,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8189,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            }
+          ],
+          "prepCpuMs": 1.0999999940395355,
+          "cpuMs": 1.2000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-sweep",
+      "label": "Chain-Sweep: the chain along the floor",
+      "file": "boss-sweep-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 778,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8132,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-slam-tell",
+      "label": "Anvil Slam tell: crouched, hammer overhead, the landing marked",
+      "file": "boss-slam-tell-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 250,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 792,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8108,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.699999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-leap",
+      "label": "Anvil Slam: at the top of the leap",
+      "file": "boss-leap-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 250,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 806,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8137,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2000000029802322,
+          "cpuMs": 1.2999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-pull",
+      "label": "Anvil Slam: landed, shockwaves out, pulling the hammer",
+      "file": "boss-pull-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 820,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8072,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-charge-tell",
+      "label": "Brand Charge tell: brand lowered and glowing, foot scraping",
+      "file": "boss-charge-tell-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 834,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8006,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-charge",
+      "label": "Brand Charge: bent double, 36 px tall",
+      "file": "boss-charge-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 120,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 848,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 7885,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2000000029802322,
+          "cpuMs": 1.2999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-stun",
+      "label": "Wall stun: reeling against the winch wall, helmet ringing",
+      "file": "boss-stun-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 400,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 862,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8072,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.3999999910593033,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-hack-tell",
+      "label": "Back-Hack tell: the hammer raised over his shoulder, the Vessel behind him",
+      "file": "boss-hack-tell-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 876,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8066,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.0999999940395355,
+          "cpuMs": 1.2000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-sweep-return",
+      "label": "Phase two: the Chain-Sweep coming back the other way, behind him",
+      "file": "boss-sweep-return-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 890,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8136,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-hack",
+      "label": "Back-Hack: the hammer swung behind him",
+      "file": "boss-hack-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 904,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 8119,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-kneel",
+      "label": "Stagger: kneeling",
+      "file": "boss-kneel-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 380,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 918,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 7935,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.6000000089406967
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-roar",
+      "label": "Overheat: the roar, the chestplate burst",
+      "file": "boss-roar-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 250,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 932,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8192,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-p2-rain",
+      "label": "Phase two: drops falling from the chains, the anvil broken",
+      "file": "boss-p2-rain-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 330,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 945,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 12,
+          "rects": 8059,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-leap-sigil",
+      "label": "Brand Leap: the sigils and a column",
+      "file": "boss-leap-sigil-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 140,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 960,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 12,
+          "rects": 8148,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2000000029802322,
+          "cpuMs": 1.2999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-defeated",
+      "label": "Defeated: kneeling, head bowed, the hammer flat",
+      "file": "boss-defeated-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 380,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 974,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 7859,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.0999999940395355,
+          "cpuMs": 1.2000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "boss-zero",
+      "label": "Malakor's slam tell with every Relic given, the hero light only",
+      "file": "boss-zero-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 1,
+        "seed": 0,
+        "relics": 0,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 250,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 988,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 8100,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.199999988079071,
+          "cpuMs": 1.2999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    }
+  ],
+  "keyboard": {
+    "before": 76,
+    "after": 91
+  },
+  "audio": {
+    "initial": "locked",
+    "afterInput": "running",
+    "mutedWithKey": true,
+    "unmutedWithKey": true
+  },
+  "viewportChecks": [
+    {
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 1000,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 360,
+          "scale": 1
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 9,
+        "rects": 8100,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 1.7999999970197678,
+        "cpuMs": 1.8999999910593033
+      }
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "dpr": 2,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 1002,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 720,
+          "scale": 2
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 9,
+        "rects": 8100,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 1.4000000059604645,
+        "cpuMs": 1.5
+      }
+    },
+    {
+      "width": 683,
+      "height": 384,
+      "dpr": 2,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 1004,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 43,
+          "y": 24,
+          "width": 1280,
+          "height": 720,
+          "scale": 2
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 9,
+        "rects": 8100,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.10000000894069672
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 2.7999999970197678,
+        "cpuMs": 2.9000000059604645
+      }
+    },
+    {
+      "width": 1024,
+      "height": 360,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 1006,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 192,
+          "y": 0,
+          "width": 640,
+          "height": 360,
+          "scale": 1
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 9,
+        "rects": 8100,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 2.2999999970197678,
+        "cpuMs": 2.2999999970197678
+      }
+    },
+    {
+      "width": 420,
+      "height": 240,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 1008,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 2,
+          "width": 420,
+          "height": 236,
+          "scale": 0.65625
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 9,
+        "rects": 8100,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0.10000000894069672
+          }
+        ],
+        "prepCpuMs": 2,
+        "cpuMs": 2.1000000089406967
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 1010,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "scale": 3
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 9,
+        "rects": 8100,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          }
+        ],
+        "prepCpuMs": 2.5999999940395355,
+        "cpuMs": 2.699999988079071
+      }
+    }
+  ],
+  "windowChecks": {
+    "ring": {
+      "whole": 1,
+      "views": 1,
+      "share": 1,
+      "cut": []
+    },
+    "east-walk": {
+      "whole": 33,
+      "views": 33,
+      "share": 1,
+      "cut": []
+    },
+    "choir-gallery": {
+      "whole": 21,
+      "views": 33,
+      "share": 0.64,
+      "cut": [
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320
+      ]
+    }
+  },
+  "fallChecks": {
+    "ring": [
+      {
+        "x": 234,
+        "y": 63,
+        "camX": 0,
+        "visible": 0.82
+      },
+      {
+        "x": 398,
+        "y": 71,
+        "camX": 0,
+        "visible": 0.73
+      }
+    ],
+    "west-walk": [
+      {
+        "x": 346,
+        "y": 73,
+        "camX": 0,
+        "visible": 1
+      }
+    ],
+    "east-walk": [
+      {
+        "x": 390,
+        "y": 100,
+        "camX": 60,
+        "visible": 0.87
+      },
+      {
+        "x": 482,
+        "y": 100,
+        "camX": 60,
+        "visible": 1
+      },
+      {
+        "x": 574,
+        "y": 100,
+        "camX": 60,
+        "visible": 0.86
+      },
+      {
+        "x": 160,
+        "y": 237,
+        "camX": 60,
+        "visible": 0.53
+      }
+    ],
+    "choir-gallery": [
+      {
+        "x": 194,
+        "y": 151,
+        "camX": 120,
+        "visible": 0
+      },
+      {
+        "x": 418,
+        "y": 167,
+        "camX": 120,
+        "visible": 1
+      }
+    ],
+    "undercroft": [
+      {
+        "x": 463,
+        "y": 166,
+        "camX": 0,
+        "visible": 0.97
+      }
+    ]
+  },
+  "shakeChecks": {
+    "ring-full 0,-7": 0,
+    "ring-full 0,7": 0,
+    "ring-full -6,0": 0,
+    "ring-full 6,0": 0,
+    "hub:west-walk:320:0 0,-7": 0,
+    "hub:west-walk:320:0 0,7": 0,
+    "hub:west-walk:320:0 -6,0": 0,
+    "hub:west-walk:320:0 6,0": 0,
+    "hub:east-walk:320:0 0,-7": 0,
+    "hub:east-walk:320:0 0,7": 0,
+    "hub:east-walk:320:0 -6,0": 0,
+    "hub:east-walk:320:0 6,0": 0,
+    "hub:choir-gallery:320:0 0,-7": 0,
+    "hub:choir-gallery:320:0 0,7": 0,
+    "hub:choir-gallery:320:0 -6,0": 0,
+    "hub:choir-gallery:320:0 6,0": 0,
+    "hub:undercroft:320:0 0,-7": 0,
+    "hub:undercroft:320:0 0,7": 0,
+    "hub:undercroft:320:0 -6,0": 0,
+    "hub:undercroft:320:0 6,0": 0,
+    "shaft 0,-7": 0,
+    "shaft 0,7": 0,
+    "shaft -6,0": 0,
+    "shaft 6,0": 0
+  },
+  "profile": null,
+  "status": {
+    "consoleErrors": [],
+    "glErrors": [],
+    "warnings": [],
+    "network": {
+      "local": [
+        "/v2/",
+        "/v2/practice.css",
+        "/v2/src/main.js",
+        "/v2/src/engine/audio.js",
+        "/v2/src/engine/clock.js",
+        "/v2/src/engine/input.js",
+        "/v2/src/engine/renderer.js",
+        "/v2/src/game/practice.js",
+        "/v2/src/game/rooms.js",
+        "/v2/src/game/npc-rig.js",
+        "/v2/src/game/prologue.js",
+        "/v2/src/game/title-art.js",
+        "/v2/src/game/inventory.js",
+        "/v2/src/engine/storage.js",
+        "/v2/src/game/progression.js",
+        "/v2/src/game/actors.js",
+        "/v2/src/game/malakor.js",
+        "/v2/src/engine/physics.js",
+        "/v2/src/engine/camera.js",
+        "/v2/src/config.js",
+        "/v2/src/game/greybox-art.js",
+        "/v2/src/game/hazards.js",
+        "/v2/src/game/greybox-grids.js",
+        "/v2/src/game/hub-grids.js",
+        "/v2/src/game/wrath-grids.js",
+        "/v2/src/game/armory.js",
+        "/v2/src/game/player.js",
+        "/v2/src/game/npcs.js",
+        "/v2/src/game/vessel-rig.js",
+        "/v2/src/game/narrative.js",
+        "/v2/src/game/ring-art.js",
+        "/v2/src/game/hub-art.js",
+        "/v2/src/game/quarry-art.js",
+        "/v2/src/game/levels/arenas.js",
+        "/v2/src/game/weapons.js",
+        "/v2/src/game/materials.js",
+        "/v2/src/game/hub-backdrop.js",
+        "/v2/src/game/hub-detail.js",
+        "/v2/src/game/hub-dressing.js",
+        "/v2/src/game/malakor-art.js",
+        "/v2/assets/prologue/aftermath.webp",
+        "/v2/assets/prologue/reliquary.webp",
+        "/v2/assets/prologue/miracle.webp",
+        "/v2/assets/prologue/victory.webp",
+        "/v2/assets/prologue/betrayal.webp",
+        "/v2/assets/prologue/wings.webp",
+        "/v2/assets/prologue/vessel.webp",
+        "/v2/assets/prologue/descent.webp",
+        "/v2/",
+        "/v2/tools/verification.js",
+        "/v2/assets/audio/swing-1.ogg",
+        "/v2/assets/audio/swing-2.ogg",
+        "/v2/assets/audio/anvil-1.ogg",
+        "/v2/assets/audio/anvil-2.ogg",
+        "/v2/assets/audio/door.ogg",
+        "/v2/assets/audio/land-heavy.ogg",
+        "/v2/assets/audio/quill-1.ogg",
+        "/v2/assets/audio/quill-2.ogg",
+        "/v2/assets/audio/bed-narthex.ogg",
+        "/v2/assets/audio/bed-walk.ogg",
+        "/v2/assets/audio/bed-choir.ogg",
+        "/v2/assets/audio/bed-undercroft.ogg",
+        "/v2/assets/audio/music-title.ogg",
+        "/v2/assets/audio/music-hub-organ.ogg",
+        "/v2/assets/audio/music-hub-choir.ogg"
+      ],
+      "external": [],
+      "failed": []
+    }
+  }
+}

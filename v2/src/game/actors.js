@@ -7,6 +7,7 @@
 // Each kind supplies its numbers and an optional `think(actor, game)` that steers it; the
 // Slag Warden (3.5) and Malakor (3.6) are kinds. Two plain kinds live here for the verifier.
 import { MOVE, hitsBox, perTick, rect } from "../engine/physics.js";
+import { M as MALAKOR, malakorDefeated, malakorGuarded, malakorInit, malakorThink } from "./malakor.js";
 
 export const KNOCK_SPEED = 2.4;   // px per tick at the first tick of a knockback
 export const KNOCK_TICKS = 8;
@@ -21,6 +22,9 @@ export const KINDS = {
   // The Slag Warden (3.5, docs/design/BOSSES.md lead-up): a riveted ground patrol with a slow,
   // readable rake sweep along the floor, the Chain-Sweep in miniature. 4 Oathblade hits.
   warden: { w: 20, h: 28, hp: 80, contact: 1, speed: 0.4, think: warden },
+  // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
+  malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
+    think: malakorThink, onDeath: malakorDefeated, init: malakorInit, guarded: malakorGuarded },
 };
 
 // The Warden's sweep, in ticks and px. It senses the Vessel on its own floor in front of it,
@@ -42,12 +46,14 @@ export class Actor {
       hp: k.hp, maxHp: k.hp, lastHp: k.hp, face, flash: 0, age: 0,
       alive: true, dying: 0, knock: 0, knockDir: 0, hits: [], state: null, timer: 0,
     });
+    k.init?.(this);
   }
 
   get x() { return this.b.x + this.b.w / 2; }
   get feet() { return this.b.y + this.b.h; }
   get box() { return rect(this.b.x, this.b.y, this.b.w, this.b.h); }
-  get canTakeHit() { return this.alive; }
+  // A kind may be out of reach for a while (Malakor before the reveal and through the roar).
+  get canTakeHit() { return this.alive && !this.spec.guarded?.(this); }
   // Gone from the room: dead and faded out.
   get gone() { return !this.alive && this.dying <= 0; }
 
@@ -78,6 +84,10 @@ export class Actor {
     this.hits = this.hits.filter(t => game.tick - t < STAGGER_WINDOW);
     if (!this.alive) { this.dying--; return; }
     if (this.spec.think && !this.knock) this.spec.think(this, game);
+    if (this.spec.kinematic) {
+      if (this.spec.contact && hitsBox(this.box, player.b)) player.hurt(this.spec.contact * 8, this.x, false);
+      return;
+    }
     // Gravity, then the knockback (decaying) and the kind's own walk, through the room's tiles.
     this.b.vy = Math.min(perTick(MOVE.maxFall), this.b.vy + perTick(MOVE.gravity) / 60);
     let dx = this.b.vx;

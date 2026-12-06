@@ -1,6 +1,7 @@
 // Imported only by the explicit browser capture entry.
 import { backdropKey, fallRects, greatWindowRect } from "../src/game/hub-backdrop.js";
 import { speakerX } from "../src/game/npcs.js";
+import { ARENA } from "../src/game/malakor.js";
 function statistics(values) {
   if (values.length === 0) return null;
   const sorted = [...values].sort((a, b) => a - b);
@@ -53,6 +54,42 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       player.place(Number(x), Number(feet));
       player.b.facing = 1;
       for (let i = 0; i < ticks; i++) game.step({ move: 0 });
+      camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("boss:")) {
+      // Boss stages: boss:<state>:<timer>:<vessel x>[:p2][:zero][:x<boss x>][:f<-1|1>] pose
+      // Malakor in the Cinder-Anvil at one beat of a move, with that move's effects in place.
+      const [, state, timer, vx, ...flags] = name.split(":");
+      const zero = flags.includes("zero"), two = flags.includes("p2");
+      game.enter("cinder-anvil");
+      if (!zero) player.state.gates = [];
+      player.place(Number(vx), 296);
+      player.b.facing = -1;
+      game.step({ move: 0 });
+      const m = game.room.actors.find(a => a.kind === "malakor");
+      const bx = Number(flags.find(f => /^x\d+$/.test(f))?.slice(1) ?? 470);
+      const face = Number(flags.find(f => /^f-?1$/.test(f))?.slice(1) ?? (Math.sign(player.x - bx) || -1));
+      const t = Number(timer);
+      Object.assign(m, { state, timer: t, face, phase: two ? 2 : 1, revealed: state === "dormant" || state === "reveal" ? 0 : flags.includes("card") ? game.tick : -1000 });
+      if (two) m.hp = 240;
+      const h = state === "charge" ? 36 : 96;
+      m.b.h = h; m.b.x = bx - 32; m.b.y = 296 - h;
+      game.room.sealed = !["dormant", "defeated"].includes(state);
+      game.room.sealedAt = -100;
+      const F = 296;
+      if (state === "sweep") { const side = flags.includes("second") ? -face : face, edge = bx + side * 32; m.chain = { d: t * 8, dir: 1, side, max: side > 0 ? ARENA.right - edge : edge - ARENA.left }; m.chain.d = Math.min(m.chain.d, m.chain.max); }
+      if (state === "sweepTell" && flags.includes("second")) m.chainSecond = true;
+      if (state === "slamTell") { m.target = player.x; m.tell = 32; }
+      if (state === "leap") { m.target = player.x; m.x0 = bx; const k = t / 40; m.b.x = bx + (player.x - bx) * k - 32; m.b.y = F - 4 * 120 * k * (1 - k) - 96; }
+      if (state === "pull" || state === "leapPause") { m.landing = { x: bx, t }; m.waves = [{ x: bx - 36 - t * 3, dir: -1 }, { x: bx + 36 + t * 3, dir: 1 }]; }
+      if (state === "stun") m.impact = { side: face, t };
+      if (two && flags.includes("rain")) m.drops = [[0, 18], [1, 30], [3, 60]].map(([i, t]) => ({ x: ARENA.chains[i][0], tip: ARENA.chains[i][1], t }));
+      if (flags.includes("sigil")) m.sigils = [{ x: bx - 120, t: 20 }, { x: bx + 110, t: 34 }];
+      if (state === "defeated") { m.alive = false; m.dying = Infinity; m.defeatAge = m.age - t; m.defeatedAt = game.tick - t; m.hp = 0; }
+      if (flags.includes("broken")) game.room.anvilBroken = -400;
       camera.reset(game.room, player);
       test.drawing = renderer.draw(game);
       collectErrors();
@@ -282,13 +319,16 @@ export function installVerification({ game, renderer, clock, audio, test }) {
     },
     profile(count, scene = "shaft") {
       if (!Number.isInteger(count) || count < 1 || count > 1200 || test.frame) throw new Error("Invalid profile request");
-      const ring = scene === "ring", hub = scene === "hub";
-      stage(ring ? "ring-full" : hub ? "hub:choir-gallery:60:288" : "shaft");
+      const ring = scene === "ring", hub = scene === "hub", boss = scene === "boss";
+      // The boss run is Malakor's phase two live from a Brand Leap with the rain falling and the
+      // anvil broken (the heaviest sequence), the Vessel pacing the bridge out of harm's way.
+      stage(ring ? "ring-full" : hub ? "hub:choir-gallery:60:288" : boss ? "boss:leapPause:4:200:x320:p2:sigil:broken:rain" : "shaft");
       let direction = 1;
       // The ring run walks the bridge deck between the terrace and the stair, past the Ring and font.
       // The hub run crosses the whole Choir Gallery floor, so the camera scrolls end to end.
-      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : [380, 600];
+      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : boss ? [120, 520] : [380, 600];
       test.input = () => {
+        if (boss) game.player.invul = 2;
         if (game.player.x >= right) direction = -1;
         if (game.player.x <= left) direction = 1;
         return { move: direction };

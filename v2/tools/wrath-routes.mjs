@@ -15,6 +15,7 @@ import { Saves, memoryStore, newCampaign } from "../src/engine/storage.js";
 import { Practice, REST_TICKS } from "../src/game/practice.js";
 import { WARDEN } from "../src/game/actors.js";
 import { hubDriver } from "./hub-routes.mjs";
+import { malakorBot } from "./malakor-routes.mjs";
 
 const DECEL = MOVE.runDecel / 3600;
 
@@ -169,7 +170,14 @@ export function wrathRoute() {
   walk(760); mark("Quiet antechamber, walked down", "offering-floor", 288);
   door(() => walk(960), "cinder-anvil");
   mark("Cinder-Anvil", "cinder-anvil", 296, 56);
-  climb(290, 320); mark("Anvil-altar", "cinder-anvil", 272, 320);
+  // Malakor (3.6): the seal drops behind the Vessel and the fight is fought to the kneel by the
+  // proof's bot (tools/malakor-routes.mjs), without a Ward lost. The door opens again after.
+  const boss = room().actors.find(a => a.kind === "malakor"), bot = malakorBot(d.game);
+  for (let i = 0; i < 9000 && boss.state !== "defeated"; i++) input(1, 0, bot());
+  assert.equal(boss.state, "defeated", "The route must bring Malakor to his knees");
+  assert(!room().sealed, "The seal lifts when he kneels");
+  settle();
+  mark("Malakor kneels", "cinder-anvil", 296);
 
   // Back: the Cinder-Anvil to the Wrath arch.
   walk(200); mark("Bridge", "cinder-anvil", 296);

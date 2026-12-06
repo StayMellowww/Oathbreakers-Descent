@@ -141,6 +141,8 @@ const layouts = {
     name: "Cinder-Anvil", grid: cinderAnvilGrid, art: "quarry", wing: 0,
     doors: { 1: { to: "offering-floor", door: 2, mode: "walk", face: -1 } },
     climbs: [],
+    // Malakor kneels at his work on the east side, his back to the door, until the Vessel comes in.
+    actors: [{ id: "malakor", kind: "malakor", x: 470, feet: 296, face: 1 }],
   },
 };
 export const ROOM_IDS = Object.keys(layouts);

@@ -18,6 +18,8 @@ import { backdropBands, paintBackdrop } from "./hub-backdrop.js";
 import { cacheShared, cracksAndChips, faceMoss, hangingMoss, rubble, setDetailView, waterFor } from "./hub-detail.js";
 import { chevron, door } from "./hub-art.js";
 import { REST_TICKS, restAt } from "./practice.js";
+import { drawMalakor, drawMalakorEffects, malakorLights } from "./malakor-art.js";
+import { ARENA } from "./malakor.js";
 
 // Quarry stone: the hub's indigo, a touch warmer and rougher, with a copper-lit lip.
 export const QUARRY = {
@@ -603,10 +605,11 @@ const ROOMS = {
       bridgeCracks(rect, 32, 608, 296, 24, tick);
       winch(rect, 8, 32, 40, 296, 1, tick);
       winch(rect, 608, 632, 40, 296, -1, tick);
-      anvilAltar(rect, 320, 272);
+      if (room.anvilBroken) brokenAnvil(rect, 320, 296, tick - room.anvilBroken);
+      else anvilAltar(rect, 320, 272);
       girder(rect, 32, 608, 16, 10, 0.25);
       // Malakor's phase-two drippers (3.6): plain chains until then.
-      for (const [x, b] of [[150, 110], [240, 70], [400, 90], [490, 120]]) dripChain(rect, x, 26, b, tick, null, false);
+      for (const [x, b] of ARENA.chains) dripChain(rect, x, 26, b, tick, null, false);
     },
   },
 };
@@ -638,7 +641,9 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
     else if (h.kind === "cart") slagCart(rect, h, tick);
   }
   if (room.rest && !game.resting && restAt(room, player)) chevron(rect, { x: room.rest.x, mode: "enter" }, room.rest.feet - 70, tick, true);
-  for (const d of room.doors) if (!spec.gates?.includes(d.id)) door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
+  for (const a of room.actors ?? []) if (a.kind === "malakor") drawMalakorEffects(rect, a, tick);
+  for (const d of room.doors) if (room.sealed) portcullis(rect, d, tick - (room.sealedAt ?? tick));
+  else if (!spec.gates?.includes(d.id)) door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
   for (const l of ctx.lanterns) hangingLantern(rect, l, tick);
   batch.layer(0.15, 0);
   paintPlayer();
@@ -690,6 +695,7 @@ export function quarryLighting(game, spec = ROOMS[game.room.id], camX = game.cam
     world.push({ x: 106, y: 276, radius: 60 + 40 * rest, color: WARM, intensity: 1.0 + 2.0 * rest, shadow: false });
   }
   for (const a of room.actors ?? []) {
+    if (a.kind === "malakor") world.push(...malakorLights(a));
     if (a.kind === "warden" && a.alive && a.state === "tell") world.push({ x: a.x - a.face * 12, y: a.feet - 42, radius: 50, color: [1.0, 0.86, 0.66], intensity: 1.6 * (a.timer / 30), shadow: false });
   }
   for (const h of room.hazards ?? []) {
@@ -832,7 +838,39 @@ function drawWarden(rect, actor, tick) {
     for (let d = 12; d < reach; d += 6) rect(X(10 + d), F - 1, 2, 1, SLAG.glow, { z: 0.15, e: 0.15 * glow });
   }
 }
-export const ACTOR_ART = { warden: drawWarden };
+export const ACTOR_ART = { warden: drawWarden, malakor: drawMalakor };
+
+// The boss seal: an iron portcullis dropping over the door (fast, then a bounce).
+function portcullis(rect, d, age) {
+  const w = 28, h = 48, x0 = Math.round(d.x - w / 2), drop = Math.min(1, age / 10), bounce = age >= 10 && age < 16 ? Math.round(Math.sin((age - 10) / 6 * Math.PI) * 3) : 0;
+  const bottom = Math.round(d.feet - (1 - drop) * h) - bounce, top = d.feet - h - 4, m = { z: 0.14 };
+  rect(x0 - 3, top - 4, w + 6, 4, IRON.dark, m);
+  rect(x0 - 3, top - 4, w + 6, 1, IRON.light, m);
+  // The doorway's violet glow stays behind the bars; the bars carry a lit edge.
+  rect(x0, top, w, bottom - top, [0.30, 0.26, 0.46], { z: 0.141, e: 0.25 });
+  for (let x = x0; x < x0 + w; x += 6) {
+    rect(x, top, 2, bottom - top, [0.20, 0.20, 0.27], m);
+    rect(x, top, 1, bottom - top, [0.52, 0.50, 0.64], m);
+    rect(x, bottom - 3, 2, 3, IRON.dark, m);
+    rect(x, bottom, 2, 1, [0.55, 0.53, 0.62], m);
+  }
+  for (const y of [top + 10, top + 26, bottom - 10]) if (y < bottom - 2) rect(x0 - 1, y, w + 1, 2, IRON.dark, m);
+  if (age < 14) for (let i = 0; i < 6; i++) rect(x0 + hash(i, age) * w, d.feet - 2 - hash(age, i) * 6, 1, 1, [1, 0.8, 0.5], { z: 0.13, e: 1.2 });
+}
+
+// The anvil-altar after his first phase-two slam: split in two, embers in the break.
+function brokenAnvil(rect, cx, floor, age) {
+  const m = { z: 0.2, o: 1 }, STONE = [0.22, 0.20, 0.25], LIT = [0.38, 0.35, 0.42];
+  rect(cx - 16, floor - 8, 32, 8, STONE, m);
+  rect(cx - 16, floor - 8, 32, 1, LIT, m);
+  // Two halves tipped apart.
+  rect(cx - 18, floor - 15, 13, 7, IRON.base, m); rect(cx - 18, floor - 15, 13, 1, LIT, m);
+  rect(cx + 5, floor - 13, 14, 5, IRON.base, m); rect(cx + 5, floor - 13, 14, 1, LIT, m);
+  for (let i = 0; i < 8; i++) rect(cx - 22 + Math.floor(hash(i, 4) * 44), floor - 2 - Math.floor(hash(i, 6) * 3), 2, 2, STONE, m);
+  const glow = Math.max(0.3, 1.4 - age / 240);
+  rect(cx - 4, floor - 9, 8, 1, [1, 0.6, 0.2], { z: 0.2, e: glow });
+  rect(cx - 2, floor - 12, 3, 3, [1, 0.8, 0.5], { z: 0.2, e: glow });
+}
 
 // The slag cart: a riveted iron tub on two wheels, heaped with slag glowing through its crust.
 // 40 px wide, 36 px from rail to the heap's crown, which is the pogo anchor.

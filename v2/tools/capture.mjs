@@ -297,6 +297,29 @@ async function capture() {
     ["npc-cassian", "West Walk: Cassian at the anvil, the talk cue over his head", "hub:west-walk:612:296"],
     ["npc-maelis", "West Walk: Maelis by her confessional", "hub:west-walk:76:152"],
     ["npc-vespera", "Choir Gallery: Vespera on her perch", "hub:choir-gallery:500:120"],
+    // Malakor (Milestone 3.6): each beat of each move, posed in the Cinder-Anvil.
+    ["boss-dormant", "Cinder-Anvil: Malakor kneeling at the anvil, his back to the door", "boss:dormant:30:90:f1"],
+    ["boss-reveal-rise", "The reveal: he rises from the anvil", "boss:reveal:60:150:f1"],
+    ["boss-reveal-glare", "The reveal: turned, the visor on the Vessel", "boss:reveal:120:200"],
+    ["boss-card", "The name card as he turns to fight", "boss:ready:4:200:card"],
+    ["boss-idle", "Malakor standing ready, the chain dragging", "boss:ready:4:300:x470"],
+    ["boss-sweep-tell", "Chain-Sweep tell: the chain looped overhead, going white", "boss:sweepTell:26:300"],
+    ["boss-sweep", "Chain-Sweep: the chain along the floor", "boss:sweep:16:300"],
+    ["boss-slam-tell", "Anvil Slam tell: crouched, hammer overhead, the landing marked", "boss:slamTell:26:250"],
+    ["boss-leap", "Anvil Slam: at the top of the leap", "boss:leap:20:250"],
+    ["boss-pull", "Anvil Slam: landed, shockwaves out, pulling the hammer", "boss:pull:6:200:x330:broken"],
+    ["boss-charge-tell", "Brand Charge tell: brand lowered and glowing, foot scraping", "boss:chargeTell:30:200"],
+    ["boss-charge", "Brand Charge: bent double, 36 px tall", "boss:charge:10:120"],
+    ["boss-stun", "Wall stun: reeling against the winch wall, helmet ringing", "boss:stun:8:400:x570:f1"],
+    ["boss-hack-tell", "Back-Hack tell: the hammer raised over his shoulder, the Vessel behind him", "boss:hackTell:12:420:x470:f1"],
+    ["boss-sweep-return", "Phase two: the Chain-Sweep coming back the other way, behind him", "boss:sweep:14:300:p2:second"],
+    ["boss-hack", "Back-Hack: the hammer swung behind him", "boss:hack:2:420:x470:f1"],
+    ["boss-kneel", "Stagger: kneeling", "boss:kneel:20:380"],
+    ["boss-roar", "Overheat: the roar, the chestplate burst", "boss:roar:16:250:p2"],
+    ["boss-p2-rain", "Phase two: drops falling from the chains, the anvil broken", "boss:ready:4:330:p2:rain:broken"],
+    ["boss-leap-sigil", "Brand Leap: the sigils and a column", "boss:leapPause:4:140:x320:p2:sigil:broken"],
+    ["boss-defeated", "Defeated: kneeling, head bowed, the hammer flat", "boss:defeated:80:380"],
+    ["boss-zero", "Malakor's slam tell with every Relic given, the hero light only", "boss:slamTell:26:250:zero"],
     ["npc-roland", "Choir Gallery: Roland turned to the Vessel at the muster desk", "hub:choir-gallery:858:288"],
     ["npc-cassian-work", "West Walk: Cassian's hammer landing on the anvil, the Vessel away", "hub:west-walk:400:296:t270"],
     ["npc-roland-work", "Choir Gallery: Roland writing at the desk, the Vessel away", "hub:choir-gallery:760:288:t90"],
@@ -392,8 +415,8 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
-  const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", shaft: "shaft" }[profileScene];
+  const profileScene = ["ring", "hub", "boss"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain", shaft: "shaft" }[profileScene];
   await evaluate(`window.__oathM1.stage(${JSON.stringify(profileStage)})`);
   const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount}, ${JSON.stringify(profileScene)})`, Math.max(30000, frameCount * 110)) : null;
   const final = await snapshot();

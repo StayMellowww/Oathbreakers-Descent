@@ -87,7 +87,8 @@ export class Practice {
     const record = this.story;
     if (died) record.deaths++;
     record.hp = caps(record).hp;
-    this.cleared = new Set(); // resting, dying or loading brings regular enemies back (WORLD)
+    // Resting, dying or loading brings regular enemies back (WORLD); a boss brought to his knees stays down.
+    this.cleared = new Set(this.bossesDown ??= new Set());
     this.player = new Player(record, this.cue);
     const { room, x, feet } = record.checkpoint;
     this.enter(room);
@@ -107,7 +108,7 @@ export class Practice {
     player.hp = caps(player.state).hp;
     player.b.vx = 0;
     player.action = null;
-    this.cleared = new Set();
+    this.cleared = new Set(this.bossesDown ??= new Set());
     room.actors = spawnActors(room, this.cleared);
     this.resting = { age: 0, x: station.x };
     if (this.story) {
@@ -138,6 +139,7 @@ export class Practice {
     // The story's reset (R) returns to the checkpoint without counting a death.
     if (this.story) return this.respawn(false);
     this.cleared = new Set();
+    this.bossesDown = new Set();
     this.player = new Player({
       gates: RELICS.map(relic => relic.id), spent: {}, slots: [0, null], active: 0, hp: 3, soul: 0,
     }, this.cue);
@@ -247,7 +249,10 @@ export class Practice {
     for (const actor of room.actors) {
       const wasAlive = actor.alive;
       actor.step(this);
-      if (wasAlive && !actor.alive) this.cleared.add(actorKey(room.id, actor.id));
+      if (wasAlive && !actor.alive) {
+        this.cleared.add(actorKey(room.id, actor.id));
+        if (actor.spec.boss) (this.bossesDown ??= new Set()).add(actorKey(room.id, actor.id));
+      }
     }
     room.actors = room.actors.filter(a => !a.gone);
   }
@@ -342,7 +347,7 @@ export class Practice {
     } else {
       const portal = portalAt(room, player);
       // No door during the fade-in from the last one, so a quick second press cannot flash the frame.
-      const door = portal || this.fade?.kind === "in" ? null : doorAt(room, player, upPressed && !talking && !this.resting);
+      const door = portal || room.sealed || this.fade?.kind === "in" ? null : doorAt(room, player, upPressed && !talking && !this.resting);
       const edge = portal || door ? null : verticalExitAt(room, player);
       if (portal) this.enter(portal.destination, true);
       else if (door) {

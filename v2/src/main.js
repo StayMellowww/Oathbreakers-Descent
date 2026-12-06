@@ -12,6 +12,7 @@ import { EMPTY, Inventory, TABS, entries, stats } from "./game/inventory.js";
 import { Saves, newCampaign } from "./engine/storage.js";
 import { caps } from "./game/progression.js";
 import { KINDS } from "./game/actors.js";
+import { bossFrame } from "./game/malakor.js";
 
 // Prologue panels: generated art, shipped by owner exception (AGENTS.md). Sources in
 // docs/reviews/m02b/prologue/.
@@ -44,6 +45,11 @@ const inventoryStats = document.querySelector("#inventory-stats");
 const inventoryHint = document.querySelector("#inventory-hint");
 const titleButtons = [...titleMenu.querySelectorAll("button")];
 const titleCanvas = document.querySelector("#title-canvas");
+const bossBox = document.querySelector("#boss");
+const bossBar = document.querySelector("#boss-bar");
+const bossFill = document.querySelector("#boss-fill");
+const bossLoss = document.querySelector("#boss-loss");
+const bossLine = document.querySelector("#boss-line");
 const titleContext = titleCanvas.getContext("2d");
 // The transparent title buttons sit over the rows the title canvas draws.
 titleButtons.forEach((button, i) => {
@@ -115,6 +121,25 @@ function start() {
     dialogue.parentElement.style.setProperty("--px", `${v.x / dpr}px`);
     dialogue.parentElement.style.setProperty("--pt", `${v.y / dpr}px`);
     dialogue.parentElement.style.setProperty("--pb", `${(canvas.height - v.y - v.height) / dpr}px`);
+  }
+
+  // The boss frame: the name card at the turn, the bar through the fight, the last line after.
+  let bossShown = "";
+  function renderBoss() {
+    const f = bossFrame(game);
+    if (f) placeDialogue();
+    const key = f ? `${f.mode}|${f.fill.toFixed(3)}|${f.overheated}|${f.line ?? ""}` : "";
+    if (key === bossShown) return;
+    bossShown = key;
+    bossBox.hidden = !f || f.mode === "line";
+    bossLine.hidden = !f?.line;
+    if (!f) return;
+    bossBox.classList.toggle("card", f.mode === "card");
+    bossBox.classList.toggle("overheated", f.overheated);
+    bossFill.style.width = `${f.fill * 100}%`;
+    bossLoss.style.width = `${f.fill * 100}%`;
+    bossBar.setAttribute("aria-valuenow", String(Math.round(f.fill * 100)));
+    if (f.line) bossLine.textContent = f.line;
   }
 
   function renderTalk() {
@@ -515,6 +540,7 @@ function start() {
     }
     renderLabels();
     renderTalk();
+    renderBoss();
     test.drawing = renderer.draw(game, { profile: Boolean(test.frame) });
     test.frame?.({ now, cpuMs: performance.now() - workStart, simulationMs, drawing: test.drawing });
   }
