@@ -158,6 +158,18 @@ function paintVessel(rect, player, tick) {
   drawVesselEffects(rect, player.x, player.feet, facing, pose.fx, tick, "front");
 }
 
+// The grey-box stand-in for an actor kind without its own art: an ink body with a pale eye slit
+// on its facing side, white while hit, flickering out as it dies.
+function paintActor(rect, actor) {
+  if (!actor.alive && Math.floor(actor.dying / 3) % 2) return;
+  const { x, y, w, h } = actor.box;
+  const body = actor.flash > 0 ? palette.ice : actor.alive ? palette.dark : palette.masonry;
+  rect(x, y, w, h, body);
+  rect(x, y, w, 1, palette.metal);
+  const eye = actor.face > 0 ? x + w - 6 : x + 2;
+  if (actor.alive) rect(eye, y + 4, 4, 1, palette.hot);
+}
+
 function outline(rect, shape, color) {
   const { x, y, w, h } = shape;
   rect(x, y, w, 1, color);
@@ -176,6 +188,8 @@ export function paintGreybox(batch, game, width, height) {
     if (px < width && py < height && right > 0 && bottom > 0) batch.rect(px, py, right - px, bottom - py, color, material);
   };
   const paintPlayer = () => {
+    // Actors stand in the play layer, behind the Vessel. Kinds with their own art draw it.
+    for (const actor of room.actors ?? []) (actor.spec.draw ?? paintActor)(rect, actor, game.tick);
     for (const ghost of player.ghosts ?? []) {
       const fit = { wings: ghost.worn?.includes("wings"), aegis: ghost.worn?.includes("aegis"), lantern: ghost.worn?.includes("lantern") };
       drawVessel(rect, ghost.x, ghost.feet, ghost.b.facing, { id: "dash" }, fit, palette.cloak);

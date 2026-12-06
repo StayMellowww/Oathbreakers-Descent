@@ -81,7 +81,7 @@ export class Player {
   get weapon() { return this.state.slots[this.active] ?? 0; }
 
   start(kind, length, extra = {}) {
-    this.action = { kind, length, age: 0, id: this.weapon, face: this.b.facing, beats: new Set(), ...extra };
+    this.action = { kind, length, age: 0, id: this.weapon, face: this.b.facing, beats: new Set(), struck: new Map(), ...extra };
   }
   hurt(amount,from,blockable=true) {
     if(amount<=0)return false;
@@ -162,7 +162,11 @@ export class Player {
       default: if(input.focus&&!input.move&&this.b.grounded&&this.hp<caps(this.state).hp&&this.soul>=18)this.start("focus",60);
     }
   }
+  // `target` is one hittable thing (the practice target) or a list of them (it and the room's
+  // actors). Strikes, pogo, techniques and effects test every one.
   step(input,room,target) {
+    const targets=(Array.isArray(target)?target:[target]).filter(Boolean);
+    target=targets[0];
     this.combatMap=room.map;
     room.map.movingSolids = [
       ...(target?.portcullises ?? []),
@@ -208,16 +212,20 @@ export class Player {
       const cross = (x, y, halfWidth) => before <= y + POGO_VERTICAL_GRACE &&
         this.feet >= y - POGO_VERTICAL_GRACE && Math.abs(this.x - x) < halfWidth + POGO_SIDE_GRACE;
       const bell=room.anchors.find(p=>cross(p.x,p.y,p.radius ?? scaleLegacy(8)));
-      const weapon=target?.weaponAnchor;
-      const wave=target?.pogoAnchors?.find(p=>cross(p.x,p.y,p.radius)) ??
-        (weapon&&cross(weapon.x,weapon.y,weapon.radius)?weapon:null);
-      const head=target?.crownAnchor ?? (target&&{x:target.x ?? target.box.x+target.box.w/2,y:target.box.y,radius:target.box.w/2});
-      const landed=target?.canTakeHit!==false&&target?.hp>0&&cross(head.x,head.y,head.radius);
+      let wave=null,struck=null,head=null;
+      for(const t of targets){
+        const weapon=t.weaponAnchor;
+        wave??=t.pogoAnchors?.find(p=>cross(p.x,p.y,p.radius)) ??
+          (weapon&&cross(weapon.x,weapon.y,weapon.radius)?weapon:null);
+        const top=t.crownAnchor ?? {x:t.x ?? t.box.x+t.box.w/2,y:t.box.y,radius:t.box.w/2};
+        if(!struck&&t.canTakeHit!==false&&t.hp>0&&cross(top.x,top.y,top.radius)){struck=t;head=top;}
+      }
+      const landed=Boolean(struck);
       if(bell||wave||landed){
         this.b.y=(bell?.y??wave?.y??head.y)-this.b.h;launch(this.b,MOVE.pogoSpeed*(bell?1:w.pogo));this.b.canCut=false;this.b.holding=false;
         if(wave)this.pogoHitId=wave.id;
         this.dashUsed=false;this.dashReady=this.tick;
-        if(landed&&!bell)this.melee(target,a,a.id===2?.9:w.power);
+        if(landed&&!bell)this.melee(struck,a,a.id===2?.9:w.power);
         if(bell)this.cue("bell");else if(wave||landed&&a.id===5)this.cue("kick");
         this.start("recoil",3);
       }else if(this.b.grounded)this.start("recoil",6);
@@ -227,8 +235,10 @@ export class Player {
       if(f===1&&a.id===6)this.effects.push({...shadowThrust(this.x,this.centerY,a.face,c.power,a.up),primary:true});
       if(f>=1&&f<=w.frames[1]){
         const beat=a.id===2&&f>=5?1:0;
-        if(!a.beats.has(beat)&&strikeTarget(directedStrike(a.id,f,this.x,this.centerY,a.face,a.up),target,a.id)){
-          a.beats.add(beat);this.melee(target,a,w.power);
+        const shape=directedStrike(a.id,f,this.x,this.centerY,a.face,a.up);
+        for(const t of targets){
+          const done=a.struck.get(t)??new Set();
+          if(!done.has(beat)&&strikeTarget(shape,t,a.id)){done.add(beat);a.struck.set(t,done);a.beats.add(beat);this.melee(t,a,w.power);}
         }
       }
     }
@@ -236,11 +246,12 @@ export class Player {
     if(a?.kind==="art"&&a.age===16){
       const width = scaleLegacy(40), height = scaleLegacy(24);
       const shape = rect(this.x + (a.face < 0 ? -width : 0), this.feet - height, width, height);
-      if(strikeTarget(shape,target,a.id))this.melee(target,a,1.8);
+      for(const t of targets)if(strikeTarget(shape,t,a.id))this.melee(t,a,1.8);
     }
     if(a?.kind==="miracle"&&a.age===10){
       this.flare=16;
-      if(strikeTarget(circle(this.x,this.feet-scaleLegacy(12),scaleLegacy(65)),target,a.id))this.hit(target,c.power*1.2,w.hitStopMs);
+      const burst=circle(this.x,this.feet-scaleLegacy(12),scaleLegacy(65));
+      for(const t of targets)if(strikeTarget(burst,t,a.id))this.hit(t,c.power*1.2,w.hitStopMs);
     }
     if(a?.kind==="focus"&&a.age===48){this.soul-=18;this.hp=Math.min(c.hp,this.hp+1);this.cue(this.has("chalice")?"focus":"organ");}
     if(a?.kind==="focus"&&a.age===54&&this.has("chalice"))this.hp=Math.min(c.hp,this.hp+1);
@@ -249,8 +260,9 @@ export class Player {
     if(this.tick===this.leech)this.hp=Math.min(c.hp,this.hp+1);
     for(const e of this.effects){
       const shape=moveTechnique(e,this.b,room.map);
-      if(strikeTarget(shape,target,e.id)&&!e.hits.has(target)){
-        this.hit(target,e.factor*e.power,WEAPONS[e.id].hitStopMs);e.hits.add(target);
+      for(const t of targets){
+        if(e.done||!strikeTarget(shape,t,e.id)||e.hits.has(t))continue;
+        this.hit(t,e.factor*e.power,WEAPONS[e.id].hitStopMs);e.hits.add(t);
         if(e.kind==="bite")this.leech=this.tick+12;
         if(e.kind==="feather"||e.kind==="splinter")e.done=true;
       }

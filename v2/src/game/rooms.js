@@ -95,6 +95,8 @@ export function buildRoom(id) {
     returnGuide: layout.returnGuide, above: layout.above, below: layout.below, art: layout.art ?? null,
     doors: [], npcs: (layout.npcs ?? []).map(npc => ({ ...npc })), arches: (layout.arches ?? []).map(a => ({ ...a })),
     lift: layout.lift ?? null,
+    // Enemies authored for the room: { id, kind, x, feet, face } (actors.js spawns them).
+    actorSpecs: (layout.actors ?? []).map(spec => ({ ...spec })),
     // Deep water the Vessel drowns in: { x0, x1, line } (world px, line = the surface).
     pools: layout.pools ?? [],
     // Props that detail (crystals, carvings, debris) keeps clear of: [x, radius].

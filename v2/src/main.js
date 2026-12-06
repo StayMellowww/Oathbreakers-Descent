@@ -11,6 +11,7 @@ import { drawTitle, menuRow, TITLE_H, TITLE_W } from "./game/title-art.js";
 import { EMPTY, Inventory, TABS, entries, stats } from "./game/inventory.js";
 import { Saves, newCampaign } from "./engine/storage.js";
 import { caps } from "./game/progression.js";
+import { KINDS } from "./game/actors.js";
 
 // Prologue panels: generated art, shipped by owner exception (AGENTS.md). Sources in
 // docs/reviews/m02b/prologue/.
@@ -87,6 +88,10 @@ function start() {
   const input = new Input();
   const clock = new GameClock();
   const game = new Practice((cue, detail) => audio.play(cue, detail), startRoom);
+  // Practice only: ?actors=dummy,walker places test actors ahead of the Vessel in the start room.
+  for (const [i, kind] of (query.get("actors") ?? "").split(",").filter(k => k in KINDS).entries()) {
+    game.addActor({ id: `test-${i}`, kind, x: game.player.x + 60 + i * 40, feet: game.player.feet, face: -1 });
+  }
   const test = { paused: false, frame: null, drawing: null };
   let audioPending = null;
   let shownRoom, shownDevice, shownHealth;

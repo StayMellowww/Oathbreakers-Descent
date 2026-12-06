@@ -7,6 +7,7 @@ import { hammerLands, quillStarts } from "./npc-rig.js";
 import { arrivalAt, buildRoom, doorAt, poolAt, portalAt, verticalExitAt } from "./rooms.js";
 import { CONFIG } from "../config.js";
 import { caps } from "./progression.js";
+import { Actor, actorKey, spawnActors } from "./actors.js";
 
 // Rooms where the story Vessel's place is saved on arrival (until rest stations exist, 3.5): the
 // Narthex is safe ground, so arriving in it is a checkpoint.
@@ -78,6 +79,7 @@ export class Practice {
     const record = this.story;
     if (died) record.deaths++;
     record.hp = caps(record).hp;
+    this.cleared = new Set(); // resting, dying or loading brings regular enemies back (WORLD)
     this.player = new Player(record, this.cue);
     const { room, x, feet } = record.checkpoint;
     this.enter(room);
@@ -108,6 +110,7 @@ export class Practice {
   reset() {
     // The story's reset (R) returns to the checkpoint without counting a death.
     if (this.story) return this.respawn(false);
+    this.cleared = new Set();
     this.player = new Player({
       gates: RELICS.map(relic => relic.id), spent: {}, slots: [0, null], active: 0, hp: 3, soul: 0,
     }, this.cue);
@@ -121,6 +124,7 @@ export class Practice {
   enter(id, fromPortal = false) {
     this.room = buildRoom(id);
     this.target = this.room.target;
+    this.room.actors = spawnActors(this.room, this.cleared);
     const { spawn, portals } = this.room;
     const portal = portals[0];
     const x = id === "chamber" && fromPortal ? portal.center - 28 : spawn.x;
@@ -150,6 +154,7 @@ export class Practice {
   travel(door) {
     this.room = buildRoom(door.to);
     this.target = this.room.target;
+    this.room.actors = spawnActors(this.room, this.cleared);
     const arrival = arrivalAt(this.room, door.door);
     this.player.place(arrival.x, arrival.feet);
     this.player.b.facing = arrival.facing;
@@ -170,6 +175,7 @@ export class Practice {
     const from = this.room;
     this.room = buildRoom(id);
     this.target = this.room.target;
+    this.room.actors = spawnActors(this.room, this.cleared);
     const shift = edge === "bottom" ? -from.height : this.room.height;
     this.player.b.y += shift;
     this.fallApex += shift;
@@ -197,6 +203,24 @@ export class Practice {
     this.lock = DROWN_LOCK;
     this.fallApex = player.feet;
     this.lastDrown = { tick: this.tick, at: { ...this.safe } };
+  }
+
+  // Place an actor in the current room (authored rooms list theirs; tools and tests add them here).
+  addActor(spec) {
+    const actor = new Actor(spec);
+    this.room.actors.push(actor);
+    return actor;
+  }
+
+  // Step every actor; a dead one is cleared for this life, and leaves once it has faded.
+  stepActors() {
+    const { room } = this;
+    for (const actor of room.actors) {
+      const wasAlive = actor.alive;
+      actor.step(this);
+      if (wasAlive && !actor.alive) this.cleared.add(actorKey(room.id, actor.id));
+    }
+    room.actors = room.actors.filter(a => !a.gone);
   }
 
   step(input) {
@@ -247,8 +271,9 @@ export class Practice {
         input = { move: 0 };
       }
     }
-    player.step(input, room, target);
+    player.step(input, room, [target, ...room.actors.filter(a => a.alive)]);
     stepTarget(target, player);
+    this.stepActors();
 
     if (player.b.grounded) {
       if (!grounded) {

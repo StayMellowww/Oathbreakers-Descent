@@ -286,6 +286,10 @@ export class CathedralAudio {
       this.hiss(920,170,.18,.16);
       this.tone(174,.06,0,.2,"triangle",this.combat);
       this.tone(261,.035,.006,.14,"sine",this.combat,-5);
+    } else if (cue === "fell") {
+      // An enemy falls: a low iron thud under a short ring.
+      this.tone(98,.07,0,.32,"triangle",this.combat);
+      this.tone(147,.04,.01,.24,"sine",this.combat,-3);
     } else if (cue === "parry") {
       this.tone(784,.09,0,.55,"sine",this.combat);
       this.tone(1178,.055,.006,.43,"sine",this.combat,5);

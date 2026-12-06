@@ -22,6 +22,7 @@ import { FIGURES, drawNpc } from "../src/game/npc-rig.js";
 import { conversation, speakerX } from "../src/game/npcs.js";
 import { PREVIOUS_KEY, SAVE_KEY, START_ROOM, Saves, memoryStore, newCampaign, validate } from "../src/engine/storage.js";
 import { caps } from "../src/game/progression.js";
+import { DEATH_TICKS, KINDS, actorKey, spawnActors } from "../src/game/actors.js";
 
 const { values } = parseArgs({ options: { out: { type: "string" } } });
 const close = (actual, expected, context) =>
@@ -836,6 +837,77 @@ function savesCheck() {
   return { keys: [SAVE_KEY, PREVIOUS_KEY], deaths: disk.load().deaths };
 }
 
+// Combat foundation (Milestone 3.2): actors take the Vessel's strikes and pogo like the practice
+// target, are knocked back, hurt on contact, die, stay cleared for the life and come back on a
+// respawn. Each replay drives the real controller.
+function actorsCheck() {
+  const run = (game, input, ticks) => { for (let i = 0; i < ticks; i++) game.step(typeof input === "function" ? input(i) : input); };
+  const fresh = () => {
+    const game = new Practice(() => {}, "chamber");
+    game.target = game.room.target = null; // the practice target stays out of these replays
+    for (let i = 0; i < 10; i++) game.step({ move: 0 });
+    return game;
+  };
+  // Hit: a slash lands 20 (the fixed Oathblade power) and knocks the actor away.
+  const hit = fresh(), p = hit.player;
+  const dummy = hit.addActor({ id: "d", kind: "dummy", x: p.x + 20, feet: p.feet, face: -1 });
+  run(hit, { move: 0 }, 4);
+  const x0 = dummy.x;
+  hit.step({ move: 0, command: "attack" });
+  run(hit, { move: 0 }, 14);
+  assert.equal(dummy.hp, KINDS.dummy.hp - 20, "A slash takes 20 from an actor");
+  assert(dummy.x > x0 + 4, "A hit knocks the actor away from the Vessel");
+  assert.equal(dummy.recentHits(hit.tick), 1, "The hit is logged for stagger");
+  // Contact: walking into it costs one Ward, then hurt immunity covers the overlap.
+  const hp0 = p.hp;
+  run(hit, { move: 1 }, 40);
+  assert.equal(p.hp, hp0 - 1, "Touching an actor costs exactly one Ward");
+  // Trade: two actors, one slash hits both.
+  const trade = fresh(), q = trade.player;
+  const a = trade.addActor({ id: "a", kind: "dummy", x: q.x + 18, feet: q.feet }), b = trade.addActor({ id: "b", kind: "dummy", x: q.x + 26, feet: q.feet });
+  run(trade, { move: 0 }, 4);
+  trade.step({ move: 0, command: "attack" });
+  run(trade, { move: 0 }, 14);
+  assert(a.hp < KINDS.dummy.hp && b.hp < KINDS.dummy.hp, "One slash strikes every actor it touches");
+  // Pogo: falling onto an actor's head with down + attack bounces the Vessel and hits it.
+  const pogo = fresh(), v = pogo.player;
+  const under = pogo.addActor({ id: "u", kind: "dummy", x: v.x, feet: v.feet });
+  run(pogo, { move: 0 }, 4);
+  v.place(v.x, under.box.y - 20);
+  v.b.grounded = false;
+  let bounced = false;
+  run(pogo, i => ({ move: 0, down: true, command: i === 0 ? "attack" : undefined }), 1);
+  for (let i = 0; i < 30 && !bounced; i++) { pogo.step({ move: 0, down: true }); bounced = v.b.vy < 0; }
+  assert(bounced && under.hp === KINDS.dummy.hp - 20, "A pogo off an actor's head bounces and lands a hit");
+  // Death and the reset rule: a dead actor fades, stays cleared through re-entry, and returns on a respawn.
+  const death = new Practice(() => {}, "chamber", { campaign: (() => { const r = newCampaign(); r.checkpoint = { room: "chamber", x: null, feet: null }; return r; })(), persist: () => ({ ok: true }) });
+  death.room.target = death.target = null;
+  const walker = death.addActor({ id: "w1", kind: "walker", x: death.player.x + 24, feet: death.player.feet, face: -1 });
+  walker.hp = 1; walker.lastHp = 1;
+  death.player.hurt = () => false; // keep the Vessel standing for this replay
+  run(death, { move: 0 }, 2);
+  for (let i = 0; i < 60 && walker.alive; i++) death.step({ move: 0, command: i % 20 === 0 ? "attack" : undefined });
+  assert(!walker.alive, "An actor at zero HP dies");
+  assert(death.cleared.has(actorKey("chamber", "w1")), "A dead actor is cleared for this life");
+  run(death, { move: 0 }, DEATH_TICKS + 1);
+  assert(!death.room.actors.includes(walker), "The body leaves once it has faded");
+  // Authored actors: spawning a room this life leaves the dead one out; a respawn brings it back.
+  const authored = { id: "chamber", actorSpecs: [{ id: "w1", kind: "walker", x: 300, feet: 312 }, { id: "w2", kind: "dummy", x: 400, feet: 312 }] };
+  assert.deepEqual(spawnActors(authored, death.cleared).map(x => x.id), ["w2"], "A cleared actor stays gone when the room is entered again");
+  death.respawn(true);
+  assert.equal(death.cleared.size, 0, "Dying clears the record");
+  assert.deepEqual(spawnActors(authored, death.cleared).map(x => x.id), ["w1", "w2"], "After a respawn every authored actor returns");
+  // Patrol: a walker turns at a wall or ledge instead of walking off.
+  const patrol = fresh();
+  const w = patrol.addActor({ id: "p", kind: "walker", x: patrol.player.x - 60, feet: patrol.player.feet, face: -1 });
+  const turned = []; let face = w.face;
+  for (let i = 0; i < 600 && turned.length < 1; i++) { patrol.player.hurt = () => false; patrol.step({ move: 0 }); if (w.face !== face) { turned.push(patrol.tick); face = w.face; } }
+  const back = w.x;
+  for (let i = 0; i < 60; i++) patrol.step({ move: 0 });
+  assert(turned.length === 1 && w.x > back + 20 && Math.abs(w.feet - patrol.player.feet) < 1, "A walker turns at the wall and walks on along its floor");
+  return { kinds: Object.keys(KINDS).length, replays: ["hit", "contact", "trade", "pogo", "death", "patrol"] };
+}
+
 // Music scheduling against a stand-in audio context (WebAudio is not available in Node): the title
 // theme plays only on the title, and hub layers take turns with long gaps between them.
 function musicCheck() {
@@ -898,10 +970,11 @@ const result = {
   ambience: ambienceCheck(),
   music: musicCheck(),
   saves: savesCheck(),
+  actors: actorsCheck(),
 };
 if (values.out) {
   const path = resolve(values.out);
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(result, null, 2) + "\n");
 }
-console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue, the inventory shell (${result.inventory.tabs} tabs), ${result.prologue.confessions} Confessions, and hub ambience (${result.ambience.samples} recorded sounds, ${result.ambience.beds} room beds, anvil on the hammer's strike, ${DOOR_FADE_OUT}-tick door fades), music (title theme, ${result.music.layers} hub layers), and saves (round-trip, recovery, checkpoint respawn, Continue).`);
+console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue, the inventory shell (${result.inventory.tabs} tabs), ${result.prologue.confessions} Confessions, and hub ambience (${result.ambience.samples} recorded sounds, ${result.ambience.beds} room beds, anvil on the hammer's strike, ${DOOR_FADE_OUT}-tick door fades), music (title theme, ${result.music.layers} hub layers), saves (round-trip, recovery, checkpoint respawn, Continue), and actors (${result.actors.replays.join(", ")}).`);
