@@ -319,7 +319,7 @@ The owner asked for "something a little more modern, big and prominent like embe
 - **The art.** `descent.webp` is cropped so the beam sits on the centre line (column 616.5 of 1,234). The closing charge and the title now share one 16:9 stage, fitted inside the frame, so the lettering stays aligned with the art. Around the stage, the same art shows blurred and dark.
 - **The lettering.** [`title-art.js`](../../src/game/title-art.js) rasterises system serif type, thresholds it to hard pixels, and shades it in banded gold with a lit top edge, a dark lip, an ink outline and a drop shadow.
   - "OATHBREAKER'S" sits over a large "DESCENT", with the beam running behind the logo's centre.
-  - The tagline is *Break the Oath*, between gold rules. It is a placeholder for the owner to confirm.
+  - The tagline sits between gold rules. It was first *Break the Oath*; the owner asked for a change. It is now *Seven Went Before*: the Vessel follows the descent of the seven, the first oathbreakers (owner's reading of the title).
 - **The menu.** New Game and Continue sit on a dark band between the logo and the Vessel's halo, so the beam passes behind the band, not through the words. Arrow cursors flank the chosen row and bob unless reduced motion is on.
 - **Corners.** Key hints at the bottom right change with the device. A version label sits at the bottom left.
 - **Input.** Transparent buttons over the drawn rows keep pointer and assistive use working.

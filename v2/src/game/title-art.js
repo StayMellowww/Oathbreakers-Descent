@@ -8,7 +8,8 @@
 
 export const TITLE_W = 640, TITLE_H = 360, TITLE_SCALE = 2;
 const SERIF = `"Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif`;
-export const TAGLINE = "BREAK THE OATH";
+// The Vessel follows the descent the seven took before it (owner, 2026-12-06).
+export const TAGLINE = "SEVEN WENT BEFORE";
 export const VERSION = "V2 · PRACTICE BUILD";
 
 // Menu rows (logical px): centre y of each option, and the clickable band around it.
