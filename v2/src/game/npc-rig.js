@@ -94,6 +94,12 @@ const mix = (a, b, u) => a + (b - a) * u;
 
 // Cassian's hammer cycle (100 ticks): rest, raise, slam, hold, return. Returns the arm angle and
 // whether this tick shows the strike (for sparks).
+export const HAMMER_CYCLE = 100, HAMMER_IMPACT = 68;
+// True on the tick Cassian's hammer meets the anvil: he works only while the Vessel is not beside
+// him and he is not talking. The clang (audio.js) is played on this tick.
+export function hammerLands(npc, player, tick, talking = false) {
+  return npc.id === "cassian" && tick % HAMMER_CYCLE === HAMMER_IMPACT && !talking && !figurePlace(npc, player).near;
+}
 function hammer(tick, working) {
   if (!working) return { a: 0.9, strike: false };
   const t = tick % 100;

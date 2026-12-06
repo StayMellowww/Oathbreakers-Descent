@@ -168,8 +168,8 @@ function outline(rect, shape, color) {
 
 export function paintGreybox(batch, game, width, height) {
   const { room, player, camera } = game;
-  const x = camera.x + (camera.shakeX ?? 0);
-  const y = camera.y + (camera.shakeY ?? 0);
+  // The camera shake is applied when the frame is presented (renderer.js), not to the art.
+  const { x, y } = camera;
   const rect = (left, top, w, h, color, material) => {
     const px = Math.round(left - x), py = Math.round(top - y);
     const right = Math.round(left + w - x), bottom = Math.round(top + h - y);

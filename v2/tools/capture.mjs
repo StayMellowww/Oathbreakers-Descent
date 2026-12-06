@@ -355,6 +355,17 @@ async function capture() {
     assert(falls.some(f => f.visible >= 0.6), `No backdrop fall in ${id} is 60% visible at its key camera.`);
   }
 
+  // The landing and strike shakes move the presented frame and repeat its edge pixels, so no
+  // strip of sky or stray art shows at the top or side while the camera shakes.
+  const shakeChecks = {};
+  for (const name of ["ring-full", "hub:west-walk:320:0", "hub:east-walk:320:0", "hub:choir-gallery:320:0", "hub:undercroft:320:0", "shaft"]) {
+    for (const [sx, sy] of [[0, -7], [0, 7], [-6, 0], [6, 0]]) {
+      const { bad, total } = await evaluate(`window.__oathM1.shakeMismatch(${JSON.stringify(name)}, ${sx}, ${sy})`);
+      shakeChecks[`${name} ${sx},${sy}`] = bad;
+      assert(bad / total < 0.01, `Shaking ${name} by ${sx},${sy} changes ${bad}/${total} pixels beyond the shift.`);
+    }
+  }
+
   const profileScene = ["ring", "hub"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", shaft: "shaft" }[profileScene];
   await evaluate(`window.__oathM1.stage(${JSON.stringify(profileStage)})`);
@@ -375,7 +386,7 @@ async function capture() {
     entry: "/v2/?verify", browser: product, userAgent, os: `${platform()} ${release()}`,
     cpu: cpus()[0]?.model, memoryGiB: Math.round(totalmem() / 1024 ** 3),
     gpu: { devices: gpu.devices, renderer: gpu.auxAttributes?.glRenderer, requestedSoftware: values.software },
-    normalEntry, captures, keyboard, audio, viewportChecks, windowChecks, fallChecks, profile: profileData, status,
+    normalEntry, captures, keyboard, audio, viewportChecks, windowChecks, fallChecks, shakeChecks, profile: profileData, status,
   };
   await writeFile(join(out, "manifest.json"), JSON.stringify(report, null, 2) + "\n");
   console.log(`Captured ${captures.length} frames and ${viewportChecks.length} viewport checks in ${out}.`);

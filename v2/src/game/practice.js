@@ -3,6 +3,7 @@ import { hitsBox, rect } from "../engine/physics.js";
 import { RELICS } from "./armory.js";
 import { Player } from "./player.js";
 import { Talk, speakerAt, speakerX } from "./npcs.js";
+import { hammerLands } from "./npc-rig.js";
 import { arrivalAt, buildRoom, doorAt, poolAt, portalAt, verticalExitAt } from "./rooms.js";
 import { CONFIG } from "../config.js";
 
@@ -40,6 +41,10 @@ function stepTarget(target, player) {
   } else if (target.timer === 94) target.timer = 0;
 }
 
+// Doors fade to black before the Vessel goes through and fade back in on the far side; a
+// stacked-room edge (mid-fall or mid-climb) takes a short dip instead, so play never pauses there.
+export const DOOR_FADE_OUT = 12, DOOR_FADE_IN = 18, EDGE_FADE = 12, EDGE_VEIL = 0.55;
+
 export class Practice {
   constructor(cue = () => {}, start = "chamber") {
     this.cue = cue;
@@ -75,6 +80,17 @@ export class Practice {
     this.splash = null;
     this.lock = 0;
     this.talk = null;
+    this.fade = null;
+  }
+
+  // 0 (clear) to 1 (black): how far the frame is veiled by a door or edge fade.
+  get veil() {
+    const f = this.fade;
+    if (!f) return 0;
+    const t = Math.min(1, f.age / f.length);
+    if (f.kind === "out") return t;
+    if (f.kind === "in") return 1 - t * t * (3 - 2 * t);
+    return EDGE_VEIL * (1 - t);
   }
 
   // Through a door: arrive at the matching door of the destination room.
@@ -92,7 +108,7 @@ export class Practice {
     this.splash = null;
     this.lock = 0;
     this.talk = null;
-    this.cue("door");
+    this.fade = { kind: "in", age: 0, length: DOOR_FADE_IN };
   }
 
   // Carry the body, velocity and fall apex across a stacked-room edge.
@@ -107,6 +123,7 @@ export class Practice {
     this.safe = this.room.spawn ? { ...this.room.spawn } : { x: this.player.x, feet: this.player.feet };
     this.splash = null;
     this.talk = null;
+    this.fade = { kind: "edge", age: 0, length: EDGE_FADE };
     this.camera.reset(this.room, this.player);
   }
 
@@ -133,6 +150,15 @@ export class Practice {
     const { grounded, vy } = player.b;
     const feet = player.feet;
     this.tick++;
+    // Fading out through a door: the Vessel waits at the door; the room changes once it is black.
+    if (this.fade?.kind === "out") {
+      if (++this.fade.age >= this.fade.length) this.travel(this.fade.door);
+      return 0;
+    }
+    if (this.fade && ++this.fade.age >= this.fade.length) this.fade = null;
+    for (const npc of room.npcs ?? []) {
+      if (hammerLands(npc, player, this.tick, this.talk?.npc === npc)) this.cue("anvil", { distance: Math.hypot(player.x - npc.x, player.feet - npc.feet) });
+    }
     // During the drowning lock the Vessel stands still, but held buttons are still tracked, so a
     // button held through the lock is not a fresh press when it ends.
     const locked = this.lock > 0;
@@ -171,7 +197,7 @@ export class Practice {
       if (!grounded) {
         const distance = Math.max(0, player.feet - this.fallApex);
         this.lastLanding = { tick: this.tick, distance, shake: camera.land(distance) };
-        this.cue("land");
+        this.cue("land", { distance, shake: this.lastLanding.shake });
       }
       this.fallApex = player.feet;
       // The last place the Vessel stood firmly on, ground 8 px either side of its centre (never a
@@ -198,10 +224,15 @@ export class Practice {
       camera.follow(room, player);
     } else {
       const portal = portalAt(room, player);
-      const door = portal ? null : doorAt(room, player, upPressed && !talking);
+      // No door during the fade-in from the last one, so a quick second press cannot flash the frame.
+      const door = portal || this.fade?.kind === "in" ? null : doorAt(room, player, upPressed && !talking);
       const edge = portal || door ? null : verticalExitAt(room, player);
       if (portal) this.enter(portal.destination, true);
-      else if (door) this.travel(door);
+      else if (door) {
+        this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT, door };
+        this.cue("door");
+        camera.follow(room, player);
+      }
       else if (edge) this.cross(edge.destination, edge.edge);
       else camera.follow(room, player);
     }

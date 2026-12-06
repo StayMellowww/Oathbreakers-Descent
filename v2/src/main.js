@@ -1,4 +1,4 @@
-import { CathedralAudio } from "./engine/audio.js";
+import { BEDS, CathedralAudio } from "./engine/audio.js";
 import { GameClock } from "./engine/clock.js";
 import { Input } from "./engine/input.js";
 import { Renderer } from "./engine/renderer.js";
@@ -76,7 +76,7 @@ function start() {
   const audio = new CathedralAudio();
   const input = new Input();
   const clock = new GameClock();
-  const game = new Practice(cue => audio.play(cue), startRoom);
+  const game = new Practice((cue, detail) => audio.play(cue, detail), startRoom);
   const test = { paused: false, frame: null, drawing: null };
   let audioPending = null;
   let shownRoom, shownDevice, shownHealth;
@@ -455,9 +455,12 @@ function start() {
       if (inventory) test.drawing = renderer.draw(game, { profile: false });
       return;
     }
+    // Each hub room has its ambience bed; the bed waits for the title screen to close.
+    audio.setBed(game.room.id in BEDS ? game.room.id : null);
     const workStart = performance.now();
     let simulationMs = 0;
     game.instantText = reduced.matches;
+    game.reducedMotion = reduced.matches;
     if (!test.paused) {
       for (const event of input.poll(now)) {
         // View or Start opens the inventory; the rest go to the game.

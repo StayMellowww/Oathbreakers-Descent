@@ -12,7 +12,7 @@ import { door, waterArcade, waterShrine } from "./hub-art.js";
 import { backdropBands, paintBackdrop } from "./hub-backdrop.js";
 import {
   candleCluster, ceilingMasses, cobwebs, cracksAndChips, crystalClumps, faceMoss, foreFoliage, frostCrust,
-  cacheLayer, hangingMoss, motes, rubble, setDetailView, stainedGlass, wallCrack, wallIvy, waterFor,
+  ash, cacheLayer, hangingMoss, motes, rubble, setDetailView, stainedGlass, wallCrack, wallIvy, waterFor,
 } from "./hub-detail.js";
 import { dressSolids, stairRubble, supportShelves, wallRelief } from "./hub-dressing.js";
 
@@ -472,6 +472,7 @@ export function paintRing({ batch, rect, game, lips, paintPlayer }) {
   crystalClumps(rect, room, lips, tick);
   frostCrust(rect, room, lips, tick);
   motes(rect, 0, 640, 20, 290, tick, 60, 640);
+  ash(rect, 0, 640, -8, 360, game.reducedMotion ? 0 : tick, 40, 647);
   batch.layer(0.15, 0);
   paintPlayer();
   foreground(rect);

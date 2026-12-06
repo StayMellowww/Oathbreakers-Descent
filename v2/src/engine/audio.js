@@ -1,7 +1,89 @@
+import { SHAKE_FALL_START } from "./camera.js";
+
+// Recorded effects and room beds, generated with ElevenLabs Sound Effects v3 through FAL at the
+// owner's request (2026-12-05) and shipped by owner exception (assets/audio/README.md). Every cue
+// keeps its procedural voice as the fallback until the files are decoded, or if they fail to load.
+export const AUDIO_PATH = "./assets/audio/";
+export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "land-heavy",
+  "bed-narthex", "bed-walk", "bed-choir", "bed-undercroft"];
+// Each hub room's ambience bed and its level (the walks are recorded hotter: open wind and falls).
+export const BEDS = {
+  ring: { name: "bed-narthex", level: 0.9 },
+  "west-walk": { name: "bed-walk", level: 0.2 },
+  "east-walk": { name: "bed-walk", level: 0.2 },
+  "choir-gallery": { name: "bed-choir", level: 0.9 },
+  undercroft: { name: "bed-undercroft", level: 0.9 },
+};
+export const BED_FADE = 1.2;      // seconds to crossfade between rooms' beds
+export const ANVIL_REACH = 520;   // px: beyond this Cassian's anvil is not heard
+
 export class CathedralAudio {
   constructor() {
     this.voices = new Set();
     this.muted = true;
+    this.samples = {};
+    this.bed = null;        // { key, source, gain }
+    this.bedKey = null;     // the bed asked for, even before its file has loaded
+    this.swingStep = 0;
+  }
+
+  // Fetch and decode the recorded files; each cue uses its file once it is ready.
+  async load(path = AUDIO_PATH) {
+    await Promise.all(SAMPLES.map(async name => {
+      try {
+        const response = await fetch(`${path}${name}.ogg`);
+        if (!response.ok) return;
+        this.samples[name] = await this.context.decodeAudioData(await response.arrayBuffer());
+      } catch { /* the procedural voice stays */ }
+    }));
+    if (this.bedKey) this.setBed(this.bedKey, true);
+  }
+
+  // One recorded effect on the combat bus. rate varies the pitch slightly so repeats differ.
+  sample(name, level = 1, rate = 1) {
+    const buffer = this.samples[name];
+    if (!buffer) return false;
+    const context = this.context;
+    const source = context.createBufferSource();
+    source.buffer = buffer;
+    source.playbackRate.value = rate;
+    const gain = context.createGain();
+    gain.gain.value = level;
+    source.connect(gain).connect(this.combat);
+    source.onended = () => { source.disconnect(); gain.disconnect(); };
+    source.start();
+    return true;
+  }
+
+  // Crossfade to a room's bed (a key of BEDS, or null for silence).
+  setBed(key, force = false) {
+    if (key === this.bedKey && !force) return;
+    this.bedKey = key;
+    if (!this.context) return;
+    const now = this.context.currentTime, spec = BEDS[key];
+    const old = this.bed;
+    if (old && old.name === spec?.name) {
+      old.gain.gain.setTargetAtTime(spec.level, now, BED_FADE / 3);
+      return;
+    }
+    if (old) {
+      old.gain.gain.setTargetAtTime(0, now, BED_FADE / 3);
+      old.source.stop(now + BED_FADE * 2);
+      old.source.onended = () => { old.source.disconnect(); old.gain.disconnect(); };
+      this.bed = null;
+    }
+    const buffer = spec && this.samples[spec.name];
+    if (!buffer) return;
+    const source = this.context.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    const gain = this.context.createGain();
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.setTargetAtTime(spec.level, now, BED_FADE / 3);
+    source.connect(gain).connect(this.ambience);
+    // Start each visit at a different point in the loop.
+    source.start(now, Math.random() * buffer.duration);
+    this.bed = { name: spec.name, source, gain };
   }
 
   async enable() {
@@ -14,6 +96,9 @@ export class CathedralAudio {
       this.combat = context.createGain();
       this.combat.gain.value = 0.8;
       this.combat.connect(master);
+      this.ambience = context.createGain();
+      this.ambience.gain.value = 0.7;
+      this.ambience.connect(master);
       this.noise = context.createBuffer(1, Math.ceil(context.sampleRate * 0.6), context.sampleRate);
       let state = 1492;
       const samples = this.noise.getChannelData(0);
@@ -24,6 +109,7 @@ export class CathedralAudio {
     }
     await this.context.resume();
     this.setMuted(false);
+    if (!this.loading) this.loading = this.load();
   }
 
   setMuted(muted) {
@@ -82,8 +168,27 @@ export class CathedralAudio {
     this.voice(node, filter, level, 0, duration, this.combat);
   }
 
-  play(cue) {
+  play(cue, detail = {}) {
     if (this.muted || this.context?.state !== "running") return;
+    if (cue === "blade") {
+      this.swingStep = (this.swingStep + 1) % 2;
+      if (this.sample(`swing-${this.swingStep + 1}`, 0.75, 0.95 + Math.random() * 0.1)) return;
+    } else if (cue === "anvil") {
+      // Cassian's hammer: fainter with distance, silent beyond ANVIL_REACH.
+      const near = 1 - Math.min(1, (detail.distance ?? 0) / ANVIL_REACH);
+      if (near <= 0) return;
+      if (this.sample(Math.random() < 0.5 ? "anvil-1" : "anvil-2", 0.06 + 0.5 * near * near, 0.97 + Math.random() * 0.06)) return;
+      // Until the files load, the procedural clang stands in only when the Vessel is close.
+      if (near > 0.6) this.play("clang");
+      return;
+    } else if (cue === "door") {
+      if (this.sample("door", 0.7)) return;
+    } else if (cue === "land" && (detail.distance ?? 0) > SHAKE_FALL_START && this.samples["land-heavy"]) {
+      // Falls deep enough to shake the camera land with weight; deeper falls land harder.
+      const depth = Math.min(1, (detail.distance - SHAKE_FALL_START) / 200);
+      this.sample("land-heavy", 0.35 + 0.55 * depth, 1.08 - 0.16 * depth);
+      return;
+    }
     if (cue === "bell" || cue === "altar") {
       const root = cue === "altar" ? 147 : 220;
       [[0.5,.18,1.2],[1,.2,1.8],[2.01,.12,1.2],[2.76,.08,.92],[4.15,.045,.66],[5.42,.022,.46]].forEach(([partial,level,duration],i)=>

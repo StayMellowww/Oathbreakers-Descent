@@ -63,3 +63,7 @@ These are defects the code build must not copy:
 3. The tower city and aqueducts get one level of arch and tracery and falls from visible spouts, but no foliage.
 4. The near ruins carry the full detail: frosted moss, roots, crystal sprigs, rubble and spout falls. The foreground is a dark stone frame.
 5. Each step back gets about 15–20% more mauve haze toward the sky value, with a soft fog band between depths. Amber appears only at the play and near-ruin depths, plus a dimmed core in the great window.
+
+## Audio
+
+[`audio/`](audio/) holds the chosen ElevenLabs Sound Effects v3 originals (mp3) for the shipped sounds in [`assets/audio/`](../../assets/audio/README.md), which lists each prompt, setting and processing step. Unlike the images above, these ship (owner exception, 2026-12-05) after trimming, normalising and loop crossfading.

@@ -2,7 +2,7 @@
 
 Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([2b hub](docs/reviews/m02b-hub.md)).
 
-**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. NPC figures are built, and the dialogue was rewritten to the owner's new premise ([STORY](docs/design/STORY.md)); both await owner review; next come the inventory shell, hub ambience and the Malakor V1 baseline. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
+**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. NPC figures are built, and the dialogue was rewritten to the owner's new premise ([STORY](docs/design/STORY.md)); both await owner review. The inventory shell and hub ambience are built; the recorded sounds await the owner's ear. Next is the Malakor V1 baseline. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
 
 ## Milestones
 
@@ -11,7 +11,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
 - [x] Pre-2a corrections (2026-12-03)
   - [x] `AGENTS.md` rewritten for V2; `CLAUDE.md` and this file added.
   - [x] Camera never moves vertically; rooms are at most 45 rows. The shaft is now the stacked Shaft Head (80×45) and Shaft Floor (120×45) with edge transitions.
-  - [x] Landing shake starts above 96 px; the 344 px drop still shakes at the 7 px cap.
+  - [x] Landing shake starts past a standing full jump (owner, 2026-12-05; was 96 px); the 344 px drop still shakes at the 7 px cap.
   - [x] Verifier passes 20 checkpoints; Chrome capture has 24 frames with zero errors.
 - [x] 2a · Reference stills (2026-12-03) — [review](docs/reviews/m02a-references.md)
   - [x] Pilot: Nano Banana Edit chosen for the Vessel, FLUX.2 Flash Edit for environments (independent critic agreed).
@@ -80,7 +80,8 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
     - [x] Title screen after the prologue (owner): the clean descent art, the title, New Game, and Continue (greyed out until saves exist). Returning players open on it.
     - [ ] Owner review of the NPCs, revised dialogue and prologue (play `/v2/?prologue`, `?room=west-walk`, `?room=choir-gallery`). Still open: the Archbishop's true name.
     - [x] Inventory shell: a read-only overlay with three tabs (Relics, Armory, Confessions & Remembrances). I or View/Start opens it, and the game pauses. Critic round applied. [Review](docs/reviews/m02b-inventory.md)
-    - [ ] Hub ambience (audio beds, falling ash, door and edge fades; the anvil clang).
+    - [x] Hub ambience (owner): recorded room beds, falling ash, door fades and room-edge dips, and Cassian's anvil clang on his hammer's strike. Recorded effects were generated with ElevenLabs SFX v3 via FAL and ship by owner exception (≈ $0.51), including a remade sword swing and a heavy landing. Not yet auditioned by the owner. [Review](docs/reviews/m02b-ambience.md)
+    - [x] Landing shake (owner): any fall deeper than a standing full jump shakes, harder the deeper, up to 7 px. The shake now moves the finished frame, which fixes the white line at the top of the screen.
     - [ ] Malakor V1 baseline traces.
 - [ ] 3 · One boss
 - [ ] 4 · Regions
@@ -94,12 +95,11 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
 - The Confession presentation flow isn't built. Key Roland's responses by page id, and play `ROLAND_COUNTERSIGN` after the seventh page.
 
 - Layered-backdrop polish the critic deferred (graves in the Undercroft pool, the glow on foundations, the West far band): [review](docs/reviews/m02b-hub.md#layered-backdrops-and-the-graveyard-foreground).
-- Hub look, still open after the detail, backdrop and fill passes: falling ash and sparse lower floor faces. Doors still cut with no fade.
+- Hub look, still open after the detail, backdrop and fill passes: sparse lower floor faces. (Falling ash and door fades were added with the hub ambience.)
 - The wall-jump steering lock (6 ticks) and wall grace (100 ms) were chosen, not measured. Tune them in play.
 - Drowning returns the Vessel to the last grounded spot outside a pool. A pool beside a long fall could chain drownings; pools need a safe ledge within reach. At zero masks the whole practice game resets (no save system yet).
 - The great window is whole in the Ring and East Walk at every camera. In the Choir it is whole in 21 of 33 views; the trial arch and high slab cross it at camX 210–320. Moving those play pieces would fix it.
 - Step up and step down (8 px) apply to every grounded body. Check that enemies on stairs behave once they exist.
-- Walk doors cut instantly; there is no fade yet, same as the stacked-room edges.
 
 - The Ring climb into the shaft head pit is the one 40 px rise; it is marked in the grid. Every other route rise is 32 px or less.
 - No render interpolation yet. The camera steps per tick, so the camera and the hero must be interpolated together.
@@ -108,7 +108,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
 - Vessel polish from critic round 13 (not blocking): small "]" hooks at the halo ends, two ragged notches in the run cape, and the halo should not grow.
 
 - Iris Xe hardware-floor performance run, physical controller play and audible output check are still pending from Milestone 1.
-- The vertical transition has no visual fade yet; it cuts on the tick the body leaves the edge.
+- The vertical transition takes a short dip (`EDGE_VEIL`) rather than a full fade, so a fall through the seam never pauses.
 - Greybox foreground pillars are nearly as dark as the hero. The lit art pass needs value separation or rim light on them. (The Ring uses lit masonry and lantern pools; the grey-box rooms are unchanged.)
 - Ring performance has only been measured on an RTX 4070 Ti and on SwiftShader; it still needs an Iris Xe run.
 

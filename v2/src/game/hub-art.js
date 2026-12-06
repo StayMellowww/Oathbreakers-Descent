@@ -17,7 +17,7 @@ import { dressSolids, stairRubble, supportShelves, wallRelief } from "./hub-dres
 import { backdropBands, paintBackdrop } from "./hub-backdrop.js";
 import {
   cacheShared, candleCluster, cathedralBand, ceilingMasses, cobwebs, cracksAndChips, crystalClumps, faceMoss,
-  addWater, foreFoliage, frostCrust, hangingMoss, motes, rubble, setDetailView, stainedGlass, wallCrack, wallIvy, waterFor,
+  addWater, ash, foreFoliage, frostCrust, hangingMoss, motes, rubble, setDetailView, stainedGlass, wallCrack, wallIvy, waterFor,
   waterCrystals, waterReflections,
 } from "./hub-detail.js";
 
@@ -715,7 +715,7 @@ const ROOMS = {
 export function paintHub({ batch, rect, game, lips, paintPlayer }) {
   const { room, player, tick, camera } = game;
   const spec = ROOMS[room.id];
-  const camX = camera.x + (camera.shakeX ?? 0);
+  const camX = camera.x;
   // A layer at f scrolls at f × the camera: world x maps to x - camX × f on screen.
   const at = f => (x, y, w, h, c, m) => rect(x + camX * (1 - f), y, w, h, c, m);
   setDetailView(camX);
@@ -752,6 +752,7 @@ export function paintHub({ batch, rect, game, lips, paintPlayer }) {
   splashRings(rect, game);
   floraOnLips(rect, room, lips, tick);
   motes(rect, 0, room.width, room.id === "undercroft" ? 40 : 20, 300, tick, 70, room.width);
+  ash(rect, 0, room.width, -8, 360, game.reducedMotion ? 0 : tick, Math.round(room.width / 16), room.width + 7);
   batch.layer(0.15, 0);
   paintPlayer();
   framing(rect, near, room);

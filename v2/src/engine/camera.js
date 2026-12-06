@@ -1,6 +1,11 @@
 import { CONFIG } from "../config.js";
+import { JUMP_RISE } from "./physics.js";
 
-export const SHAKE_FALL_START = 96;
+// Owner (2026-12-05): any fall deeper than a standing full jump shakes, and deeper falls shake harder.
+// A standing full jump lands from JUMP_RISE (43.25 px); half a pixel of slack absorbs rounding.
+export const SHAKE_FALL_START = JUMP_RISE + 0.5;
+export const SHAKE_MAX = 7;
+export const SHAKE_FALL_SCALE = 40; // px of extra fall per extra pixel of shake
 const clamp = (value, max) => Math.max(0, Math.min(value, max));
 
 export class Camera {
@@ -28,10 +33,10 @@ export class Camera {
     this.follow(room, player, true);
   }
 
-  // Only falls clearly beyond a full 64 px jump shake: the ramp starts above 96 px
-  // and reaches the 7 px cap at 320 px.
+  // A fall just past a standing full jump shakes by 1 px; each further 40 px adds 1 px, up to 7 px
+  // (reached at about 284 px).
   land(distance) {
-    const amplitude = Math.max(0, Math.min(7, (distance - SHAKE_FALL_START) / 32));
+    const amplitude = distance > SHAKE_FALL_START ? Math.min(SHAKE_MAX, 1 + (distance - SHAKE_FALL_START) / SHAKE_FALL_SCALE) : 0;
     this.landing = Math.max(amplitude, this.landing);
     return amplitude;
   }

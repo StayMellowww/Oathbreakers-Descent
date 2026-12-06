@@ -7,8 +7,10 @@ import { Camera, SHAKE_FALL_START } from "../src/engine/camera.js";
 import { MAX_ROOM_ROWS, buildRoom } from "../src/game/rooms.js";
 import { GameClock } from "../src/engine/clock.js";
 import { Input } from "../src/engine/input.js";
-import { TileMap, rect, MOVE, perTick } from "../src/engine/physics.js";
-import { Practice } from "../src/game/practice.js";
+import { JUMP_RISE, TileMap, rect, MOVE, perTick } from "../src/engine/physics.js";
+import { DOOR_FADE_IN, DOOR_FADE_OUT, EDGE_VEIL, Practice } from "../src/game/practice.js";
+import { ANVIL_REACH, BEDS, SAMPLES } from "../src/engine/audio.js";
+import { HAMMER_CYCLE, HAMMER_IMPACT } from "../src/game/npc-rig.js";
 import { POSES, VESSEL_PALETTE, VesselRig, drawVessel, vesselFittings, vesselPose } from "../src/game/vessel-rig.js";
 import { paintGreybox } from "../src/game/greybox-art.js";
 import { hubRooms, hubRoute, wallJumpProfile } from "./hub-routes.mjs";
@@ -317,9 +319,11 @@ function clockAndFeedback() {
   clock.advance(5062, tick);
   assert.equal(ticks, 2);
   const camera = new Camera();
-  assert.equal(camera.land(64), 0, "A full jump landing does not shake");
-  assert.equal(camera.land(SHAKE_FALL_START), 0, "Shake starts only above 96 px");
-  assert(camera.land(140) > 0);
+  assert.equal(camera.land(JUMP_RISE), 0, "A standing full jump landing does not shake");
+  assert.equal(camera.land(SHAKE_FALL_START), 0, "Shake starts only past a standing full jump");
+  assert(camera.land(JUMP_RISE + 4) >= 1, "Any deeper fall shakes visibly");
+  assert(camera.land(64) < camera.land(140) && camera.land(140) < camera.land(240), "Deeper falls shake harder");
+  assert.equal(camera.land(400), 7, "The shake is capped");
   camera.animate(0, true);
   assert.deepEqual([camera.shakeX, camera.shakeY], [0, 0]);
   return { refreshHz: [60, 120, 144], ticksPerSecond: 60, hitStopMs: stops };
@@ -664,15 +668,73 @@ function prologueCheck() {
   return { panels: PROLOGUE.length, confessions: CONFESSIONS.length };
 }
 
+// Hub ambience: door and room-edge fades, Cassian's anvil on his hammer's strike, the landing
+// cue's fall depth, and a bed for every hub room.
+function ambienceCheck() {
+  const cues = [];
+  const game = new Practice((cue, detail) => cues.push({ cue, detail, tick: game.tick }), "west-walk");
+  const settle = n => { for (let i = 0; i < n; i++) game.step({ move: 0 }); };
+  // Cassian works while the Vessel is away from him; each strike sounds once, on the impact tick.
+  game.player.place(game.room.spawn.x, game.room.spawn.feet);
+  settle(HAMMER_CYCLE * 3);
+  const anvils = cues.filter(c => c.cue === "anvil");
+  assert.equal(anvils.length, 3, "One clang per hammer cycle");
+  for (const a of anvils) assert.equal(a.tick % HAMMER_CYCLE, HAMMER_IMPACT, "The clang lands on the hammer's strike");
+  assert(anvils.every(a => a.detail.distance > 0 && a.detail.distance < ANVIL_REACH * 2), "The clang carries the Vessel's distance from the anvil");
+  const cassian = game.room.npcs.find(n => n.id === "cassian");
+  game.player.place(cassian.x, cassian.feet);
+  cues.length = 0;
+  settle(HAMMER_CYCLE * 2);
+  assert.equal(cues.filter(c => c.cue === "anvil").length, 0, "Cassian stops hammering when the Vessel is beside him");
+
+  // A door fades to black, the room changes at black, then fades back in.
+  const door = game.room.doors.find(d => d.mode === "walk");
+  game.player.place(door.x - door.face * 24, door.feet);
+  settle(4);
+  cues.length = 0;
+  const from = game.room.id, veils = [];
+  for (let i = 0; i < 60 && !cues.some(c => c.cue === "door"); i++) game.step({ move: door.face });
+  assert(cues.some(c => c.cue === "door"), "The door sounds as the Vessel reaches it");
+  let changedAt = -1;
+  for (let i = 0; i < DOOR_FADE_OUT + DOOR_FADE_IN + 4; i++) {
+    veils.push(game.veil);
+    if (game.room.id !== from && changedAt < 0) changedAt = i;
+    game.step({ move: 0 });
+  }
+  assert(changedAt >= DOOR_FADE_OUT - 2, `The room changes only after the fade-out (${changedAt})`);
+  assert.equal(Math.max(...veils), 1, "The door fade reaches black");
+  assert(veils.slice(0, changedAt).every((v, i, a) => i === 0 || v >= a[i - 1]), "The fade-out only darkens");
+  assert.equal(game.veil, 0, "The fade-in clears");
+
+  // A stacked-room edge dips without stopping play.
+  const fall = new Practice(() => {}, "shaft");
+  fall.cross("shaft-floor", "bottom");
+  assert.equal(fall.veil, EDGE_VEIL, "An edge crossing dips");
+  for (let i = 0; i < 20; i++) fall.step({ move: 0 });
+  assert.equal(fall.veil, 0, "The edge dip clears");
+
+  // The landing cue carries the fall depth (audio.js picks the heavy landing from it).
+  const drop = new Practice((cue, detail) => cue === "land" && cues.push(detail), "chamber");
+  cues.length = 0;
+  drop.player.b.y -= 120;
+  for (let i = 0; i < 90 && !cues.length; i++) drop.step({ move: 0 });
+  assert(cues[0]?.distance > 100 && cues[0].shake > 0, "A deep landing reports its depth and shake");
+
+  for (const id of ["ring", "west-walk", "east-walk", "choir-gallery", "undercroft"]) assert(BEDS[id], `${id} has an ambience bed`);
+  for (const name of SAMPLES) assert(existsSync(new URL(`../assets/audio/${name}.ogg`, import.meta.url)), `${name}.ogg exists`);
+  return { anvils: anvils.length, doorFade: changedAt, beds: Object.keys(BEDS).length, samples: SAMPLES.length };
+}
+
 const result = {
   profile: profile(), rooms: roomHeights(), route: traverse(), pogo: pogo(),
   movementWindows: coyoteAndBuffer(), corners: cornerCorrection(),
   clock: clockAndFeedback(), gamepad: gamepad(), ring: ringCrossing(), vessel: vesselRig(),
   wallJump: wallJumpProfile(), hubRooms: hubRooms(), hub: hubRoute(), hubArt: hubArt(), npcs: conversations(), prologue: prologueCheck(), inventory: inventoryCheck(),
+  ambience: ambienceCheck(),
 };
 if (values.out) {
   const path = resolve(values.out);
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(result, null, 2) + "\n");
 }
-console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue, the inventory shell (${result.inventory.tabs} tabs) and ${result.prologue.confessions} Confessions.`);
+console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue, the inventory shell (${result.inventory.tabs} tabs), ${result.prologue.confessions} Confessions, and hub ambience (${result.ambience.samples} recorded sounds, ${result.ambience.beds} room beds, anvil on the hammer's strike, ${DOOR_FADE_OUT}-tick door fades).`);

@@ -410,6 +410,23 @@ export function motes(rect, x0, x1, y0, y1, tick, count = 36, seed = 0) {
   }
 }
 
+// Falling ash: grey flakes drifting down through the hall and swaying as they fall, most in the
+// middle distance and a few large ones in front of the Vessel. Unlit (no emission), unlike the motes.
+// Under reduced motion, pass a fixed tick: the flakes hang still.
+export function ash(rect, x0, x1, y0, y1, tick, count = 40, seed = 0) {
+  const span = x1 - x0, height = y1 - y0;
+  for (let i = 0; i < count; i++) {
+    const near = hash(i, seed, 11) > 0.85;
+    const fall = (near ? 0.32 : 0.16) + hash(i, seed, 12) * 0.14;
+    const sway = Math.sin(tick * (0.018 + hash(i, seed, 13) * 0.02) + i * 1.7) * (near ? 9 : 5);
+    const x = x0 + (((hash(i, seed, 14) * span + sway + tick * 0.05) % span) + span) % span;
+    const y = y0 + (hash(i, seed, 15) * height + tick * fall) % height;
+    const tone = near ? [0.30, 0.29, 0.32] : [0.40, 0.38, 0.42];
+    const flat = Math.floor(tick * 0.06 + i) % 3 === 0;
+    rect(Math.round(x), Math.round(y), near && !flat ? 2 : 1, near && flat ? 2 : 1, tone, { z: near ? 0.12 : 0.32 });
+  }
+}
+
 // The anchor's dark crown: two or three heavy hanging masses per screen, with long gaps between
 // them, each dripping stalactites, frosted moss and sometimes a chain; sparse small teeth between.
 export function ceilingMasses(rect, room, seed = 0, base = 0, skip = []) {

@@ -496,3 +496,12 @@
   - The Vessel workshop floor no longer breaks into flat black.
   - Every panel's text now matches its scene: the last bridge, light from the heavens, the last fires, seven doors with followers in chains, and Cassian stringing a saint of black linen on his frame.
   - ≈ $0.60 in FAL. [Review](../docs/reviews/m02b-npcs.md#prologue-fixes-miracle-descent-vessel)
+- **Landing shake** (owner): any fall deeper than a standing full jump (`JUMP_RISE`) now shakes, harder the deeper, up to 7 px. AGENTS.md updated.
+- **White line during the shake** fixed. The shake used to move the art, which uncovered the sky layer and emissive motes above each lit room's ceiling. It now moves the finished frame in the present pass, and the uncovered rows repeat the frame's edge. A capture check compares shaken frames with still ones in six rooms.
+- **Hub ambience** (owner):
+  - Room beds: the Narthex crossing, the cloister walks, the Choir Gallery and the Undercroft each loop their own ambience, crossfading as the Vessel moves between rooms.
+  - Falling ash drifts through the hub and the Ring.
+  - Doors fade to black and back in; stacked-room edges take a short dip without pausing play.
+  - Cassian's anvil rings on his hammer's strike, fainter with distance, and stops while the Vessel stands beside him.
+- **Recorded sounds** (owner): a remade sword swing (two alternating takes), the anvil, the door, a heavy landing for falls past the shake threshold, and the four beds. Generated with ElevenLabs SFX v3 through FAL and shipped by owner exception (AGENTS.md); every cue keeps its procedural voice as a fallback. 19 candidates, ≈ $0.51. [Provenance](../assets/audio/README.md) · [Review](../docs/reviews/m02b-ambience.md)
+

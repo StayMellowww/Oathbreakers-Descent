@@ -170,7 +170,54 @@ export function installVerification({ game, renderer, clock, audio, test }) {
 
   window.__oathM1 = {
     stage,
+    // Landing shake at its 7 px cap, both ways: count edge pixels nothing was drawn into (depth 0),
+    // which show as a bright line at the top or bottom of the frame.
+    // The landing and strike shakes move the presented frame (renderer.js). Draw a scene still and
+    // shaken, and count native pixels that differ from the still frame moved by the shake, with the
+    // uncovered rows or columns expected to repeat the edge pixel. Nothing new may appear at an edge.
+    shakeMismatch(name, shakeX, shakeY) {
+      const canvas = renderer.canvas, view = renderer.viewport;
+      const grab = () => {
+        const copy = document.createElement("canvas");
+        copy.width = canvas.width; copy.height = canvas.height;
+        const g = copy.getContext("2d");
+        g.drawImage(canvas, 0, 0);
+        const data = g.getImageData(0, 0, copy.width, copy.height).data;
+        return (x, y) => {
+          const dx = Math.floor(view.x + (x + 0.5) * view.width / 640), dy = Math.floor(view.y + (y + 0.5) * view.height / 360);
+          const i = (dy * copy.width + dx) * 4;
+          return [data[i], data[i + 1], data[i + 2]];
+        };
+      };
+      stage(name);
+      game.camera.shakeX = game.camera.shakeY = 0;
+      renderer.draw(game);
+      const still = grab();
+      stage(name);
+      game.camera.shakeX = shakeX; game.camera.shakeY = shakeY;
+      test.drawing = renderer.draw(game);
+      const shaken = grab();
+      let bad = 0, total = 0;
+      const clamp = (v, hi) => Math.max(0, Math.min(hi, v));
+      for (let y = 0; y < 360; y += 1) for (let x = 0; x < 640; x += 4) {
+        const a = shaken(x, y), b = still(clamp(x + shakeX, 639), clamp(y + shakeY, 359));
+        total++;
+        if (Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]) > 24) bad++;
+      }
+      return { bad, total };
+    },
     depthGrid,
+    // Which recorded sounds decoded, which bed is playing, and the output level (dBFS) over 300 ms.
+    async audioState(cue, detail) {
+      if (!audio.context) return { enabled: false };
+      if (!audio.meter) { audio.meter = audio.context.createAnalyser(); audio.master.connect(audio.meter); }
+      await audio.loading;
+      if (cue) audio.play(cue, detail);
+      const data = new Float32Array(audio.meter.fftSize);
+      let peak = 0;
+      for (let i = 0; i < 10; i++) { audio.meter.getFloatTimeDomainData(data); for (const v of data) peak = Math.max(peak, Math.abs(v)); await new Promise(r => setTimeout(r, 30)); }
+      return { state: audio.context.state, muted: audio.muted, samples: Object.keys(audio.samples), bed: audio.bed?.name ?? null, level: Math.round(20 * Math.log10(peak + 1e-9)) };
+    },
     // Stage a hub room with the camera at cam x, and return its depth grid.
     depthAt(id, camX) {
       stage(`hub:${id}:${Math.round(camX + 320)}:0`);

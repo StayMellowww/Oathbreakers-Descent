@@ -252,6 +252,8 @@ uniform float bloomStrength;
 uniform vec4 water[4];   // x0, x1, surface line (top-down native px), reflection strength
 uniform int waterCount;
 uniform float time;      // seconds, for the ripple
+uniform vec2 shake;      // camera shake in native px (x right, y down), applied here so it never uncovers the frame's edge
+uniform float veil;      // 0 clear to 1 black: the door and room-edge fades (practice.js)
 out vec4 outColor;
 vec3 litAt(ivec2 t) {
   return texelFetch(litTex, t, 0).rgb + texture(bloomTex, (vec2(t) + 0.5) / resolution).rgb * bloomStrength;
@@ -283,7 +285,8 @@ vec3 reflectWater(vec3 c, ivec2 texel, float depth, float glint) {
 }
 void main() {
   vec2 local = (gl_FragCoord.xy - view.xy) / view.zw;
-  ivec2 texel = ivec2(clamp(floor(local * resolution), vec2(0.0), resolution - 1.0));
+  // The shake moves the finished frame; the rows or columns it uncovers repeat the edge pixel.
+  ivec2 texel = ivec2(clamp(floor(local * resolution) + vec2(shake.x, -shake.y), vec2(0.0), resolution - 1.0));
   vec2 snapped = (vec2(texel) + 0.5) / resolution;   // bloom is constant per native pixel
   vec4 a = texelFetch(albedoTex, texel, 0);
   vec4 s = texelFetch(surfaceTex, texel, 0);
@@ -295,7 +298,7 @@ void main() {
   else if (mode == 4) c = mix(a.rgb * 0.25, vec3(1.0, 0.35, 0.2), s.a);
   else if (mode == 5) c = texelFetch(lightTex, texel, 0).rgb;
   else c = texture(bloomTex, snapped).rgb * 2.0 + vec3(a.a) * 0.15;
-  outColor = vec4(c, 1.0);
+  outColor = vec4(c * (1.0 - veil), 1.0);
 }`;
 
 export function fitViewport(bufferWidth, bufferHeight) {
@@ -649,6 +652,8 @@ export class Renderer {
       gl.uniform4fv(pu.water, flat);
       gl.uniform1i(pu.waterCount, pools.length);
       gl.uniform1f(pu.time, (lighting?.time ?? 0));
+      gl.uniform2f(pu.shake, game.camera?.shakeX ?? 0, game.camera?.shakeY ?? 0);
+      gl.uniform1f(pu.veil, game.veil ?? 0);
       gl.bindVertexArray(this.emptyArray);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     }));
