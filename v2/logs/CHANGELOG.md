@@ -538,3 +538,4 @@
   - Six quarry backdrop recipes in `hub-backdrop.js`: cut benches, derricks, a switchback stair, a broken aqueduct pour and slag falls.
   - Hub doors can draw only their Up cue when a trial arch has its own art. New `wrath-*` capture stages.
   - Independent critic: round 2 needed work, round 3 left six local fixes, and round 4 cleared it for owner review. [Review](../docs/reviews/m03-wrath-rooms.md)
+- **Wrath arch placement (owner, 2026-12-06):** the arch stays in the West Walk forge hall at x 412. WORLD, the 3.4 review and STATUS updated.

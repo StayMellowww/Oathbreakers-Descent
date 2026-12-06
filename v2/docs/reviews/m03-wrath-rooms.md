@@ -17,7 +17,7 @@ Grids are built by `tools/wrath-grids.mjs` into `src/game/wrath-grids.js` and re
 
 Stacked rooms share world x. The head and foot share the opening x 320–479; the head and loft share x 560–623. Every other edge is sealed (verified).
 
-**The Wrath arch.** WORLD puts Wrath's arch by the Font in the Ring column, but the Ring floor is already crowded by the Undercroft door and the font's clear zone. Until the Narthex rework (3.7 and Milestone 4) the arch stands in the West Walk's forge hall at x 412, as an Up door into the Furnace Walk. It is ungated until the 3.7 altar and ritual. **This deviates from WORLD and needs the owner's decision.**
+**The Wrath arch.** WORLD puts Wrath's arch by the Font in the Ring column, but the Ring floor is already crowded by the Undercroft door and the font's clear zone. Until the Narthex rework (3.7 and Milestone 4) the arch stands in the West Walk's forge hall at x 412, as an Up door into the Furnace Walk. It is ungated until the 3.7 altar and ritual. **Owner decision (2026-12-06): keep it in the West Walk.** WORLD is updated.
 
 ## Route proof
 

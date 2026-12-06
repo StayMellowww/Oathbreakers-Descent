@@ -13,7 +13,7 @@ In Milestone 2b, build the Ring crossing as a single 640×360 screen with a fixe
                     Vespera · Roland · Pride · Envy
                                   ↕
    West walk         ↔     Narthex crossing     ↔      East walk
-   Cassian · Maelis         Font · Wrath               Greed · Lust
+   Cassian · Maelis · Wrath    Font                    Greed · Lust
                                   ↕
                                Undercroft
                           Gluttony · Sloth · lift
@@ -24,7 +24,7 @@ In Milestone 2b, build the Ring crossing as a single 640×360 screen with a fixe
                 Vespera at the Door · then the Archbishop (Ending B)
 ```
 
-The Ring moves below and becomes the centre of the Door (owner direction 2026-12-05). Approved by the owner (2026-12-05), not yet built: each arch gets its own Relic altar, and the matching socket in the Door's Ring fills and glows when a Relic is impaled there. Proposal: the lift reaches the Door from the start, so the Vessel can watch its seven locks break as Keepers fall. The hub's centre room keeps its approved art as the Narthex crossing until the hub rework. After the Door opens, Vespera guards it; Ending B continues to the Archbishop. See [STORY](STORY.md#the-finale).
+The Wrath arch stands in the West Walk forge hall (x 412), not by the Font (owner decision 2026-12-06). The Ring moves below and becomes the centre of the Door (owner direction 2026-12-05). Approved by the owner (2026-12-05), not yet built: each arch gets its own Relic altar, and the matching socket in the Door's Ring fills and glows when a Relic is impaled there. Proposal: the lift reaches the Door from the start, so the Vessel can watch its seven locks break as Keepers fall. The hub's centre room keeps its approved art as the Narthex crossing until the hub rework. After the Door opens, Vespera guards it; Ending B continues to the Archbishop. See [STORY](STORY.md#the-finale).
 
 ## Seven wings
 
