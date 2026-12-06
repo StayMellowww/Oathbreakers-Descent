@@ -93,7 +93,7 @@ Hollow Knight's areas teach the boss before the player meets it. Each wing follo
 - **The end beat is mercy, not a kill screen.** At zero HP the Keeper kneels, the Relic draws the Sin, and a lock on the Great Door breaks. One short line from the Keeper shows the hero underneath. It is plain words, per the dialogue rules.
 - **Confessions sit in the lead-up.** The followers' page is hidden in the wing behind a saint's face, so the player can meet the Keeper's past before the fight.
 
-## 5 · Malakor, the Iron Executioner (proposal)
+## 5 · Malakor, the Iron Executioner (approved 2026-12-06)
 
 Owner notes (2026-12-05):
 - a heavy, rhythmic brawler like False Knight mixed with Traitor Lord;
@@ -154,10 +154,7 @@ Sizes here are V2 pixels. The redesign is exempt from the ×4/3 rule that AGENTS
 
 ### HP, stagger and length
 
-- **HP:** 470.
-  - The Oathblade does 20 a hit, minus 2 for each Relic given, as in V1.
-  - At the Wrath wing (one Relic given, 18 a hit) the fight is 26 hits, about 90 seconds once learned.
-  - At zero Relics (6 a hit) it is 79 hits. That is beatable, and the verifier must prove it, but long. The level-down damage curve needs a decision when combat is tuned.
+- **HP:** 520. Weapon damage never changes as Relics are given (owner, 2026-12-06); the Oathblade always does 20 a hit, so the fight is 26 hits, about 90 seconds once learned, with or without Relics.
 - **Stagger.** 5 hits within 2 seconds make him kneel for 70 ticks. The 100-tick wall stun fits five 18-tick Oathblade swings.
 
 ### The end
@@ -193,4 +190,4 @@ These are one-line hooks to keep the gimmick idea in view. Each Keeper gets its 
 - [PORTING](../PORTING.md) said to port every V1 boss exactly and compare V2 to the V1 trace. Bosses are now **redesigned**, not ported.
   - The V1 traces stay as records of what each Keeper was.
   - Each Keeper gets a design here, owner approval, then a build with its own verifier traces (tells, active windows, punish windows and a zero-Relic avoidance replay).
-- Milestone 3 builds Malakor from this design once the owner approves it.
+- The owner approved Malakor on 2026-12-06. Milestone 3 builds him from this design.

@@ -6,6 +6,6 @@ export function caps(state) {
   return {
     hp: CONFIG.masksByLoss[loss],
     soul: 100 - loss * 10 + 2 * embers,
-    power: 20 - loss * 2,
+    power: 20, // weapon damage never drops as Relics are given (owner, 2026-12-06)
   };
 }

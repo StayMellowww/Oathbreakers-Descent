@@ -510,3 +510,4 @@
 - **Music approved** (owner, 2026-12-06). The first hub layer now comes 15 s after the Vessel reaches the hub, instead of 25 to 45 s.
 - **Malakor V1 baseline** traced on the unchanged V1 source and recorded with why the fight felt clunky: he could only be hit during recovery, he never moved, one repeated hazard filled 59% of each cycle, and every opening was the same length. [Record](../docs/reviews/baselines/malakor-v1.md)
 - **Boss redesign** (owner, 2026-12-06): bosses are redesigned in the Hollow Knight mould (taught by the wing, always hittable, pose tells, one gimmick each), not ported from V1. [BOSSES](../docs/design/BOSSES.md) holds the study and a Malakor proposal for approval. PORTING updated.
+- **Malakor design approved** (owner, 2026-12-06). **Weapon damage is fixed:** the Oathblade does 20 a hit whatever Relics are given (`progression.js`; V1 lost 2 per Relic). Malakor's HP is 520, 26 hits.

@@ -2,7 +2,7 @@
 
 Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([2b hub](docs/reviews/m02b-hub.md)).
 
-**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. NPC figures are built, and the dialogue was rewritten to the owner's new premise ([STORY](docs/design/STORY.md)); both await owner review. The inventory shell and hub ambience are built; the owner approved the recorded effects. The Malakor V1 baseline is traced, and bosses are being redesigned rather than ported; the Malakor proposal in [BOSSES](docs/design/BOSSES.md) awaits owner approval. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
+**Branch:** `v2/metroidvania` · **Current gate:** 2b in progress. On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. NPC figures are built, and the dialogue was rewritten to the owner's new premise ([STORY](docs/design/STORY.md)); both await owner review. The inventory shell and hub ambience are built; the owner approved the recorded effects. The Malakor V1 baseline is traced, and bosses are being redesigned rather than ported; the owner approved the Malakor design in [BOSSES](docs/design/BOSSES.md), which Milestone 3 builds. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
 
 ## Milestones
 
@@ -84,7 +84,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
     - [x] Music trial (owner, 2026-12-06): a looping title theme on the prologue and title screen, and two quiet hub layers (organ, choir) that drift in now and then with long silences between. ElevenLabs Music v2.5 via FAL, ≈ $3.90. The owner chose title candidate A and approved the music on 2026-12-06; the first hub layer comes 15 s after reaching the hub. [Review](docs/reviews/m02b-ambience.md#music-trial-2026-12-06)
     - [x] Landing shake (owner): any fall deeper than a standing full jump shakes, harder the deeper, up to 7 px. The shake now moves the finished frame, which fixes the white line at the top of the screen.
     - [x] Malakor V1 baseline traced (2026-12-06): `tools/trace-v1-malakor.mjs`, repeatable. [Record](docs/reviews/baselines/malakor-v1.md)
-    - [ ] Boss redesign (owner, 2026-12-06): bosses follow the Hollow Knight formula with our story, not a V1 port. [BOSSES](docs/design/BOSSES.md) holds the study and the Malakor proposal, awaiting owner approval.
+    - [ ] Boss redesign (owner, 2026-12-06): bosses follow the Hollow Knight formula with our story, not a V1 port. [BOSSES](docs/design/BOSSES.md) holds the study; the owner approved the Malakor design on 2026-12-06. Weapon damage is now fixed at 20 a hit whatever Relics are given.
 - [ ] 3 · One boss
 - [ ] 4 · Regions
 - [ ] 5 · Finish
