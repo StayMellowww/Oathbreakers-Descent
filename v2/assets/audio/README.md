@@ -2,7 +2,7 @@
 
 Generated with **ElevenLabs Sound Effects v3** (`elevenlabs/sound-effects/v3` on FAL) at the owner's request on 2026-12-05 ("generate any necessary sfx … remake the sword swing sfx. Use fal if you need to"). They ship by owner exception (AGENTS.md). 19 candidates were generated, 257 s in all, for about $0.51. Roland's quill was added on 2026-12-06 (3 candidates, 6 s, about $0.01). The chosen originals (mp3, 44.1 kHz) are in [`refs/locked/audio/`](../../refs/locked/audio/); the rejected ones were not kept.
 
-[`audio.js`](../../src/engine/audio.js) loads these files when sound is first enabled. Every cue keeps its procedural voice as the fallback until its file is decoded, or if it fails to load.
+[`audio.js`](../../src/engine/audio.js) loads these files when sound is first enabled. Every cue except the quill keeps its procedural voice as the fallback until its file is decoded, or if it fails to load; the quill is simply silent.
 
 | File | Cue | Source candidate | Prompt (abridged) | Settings | Processing |
 | --- | --- | --- | --- | --- | --- |
