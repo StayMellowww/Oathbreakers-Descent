@@ -11,7 +11,7 @@ Art that ships in the game, by owner exception (2026-12-05; AGENTS.md: "the titl
 | 5 | betrayal.webp | Generated, `docs/reviews/m02b/prologue/round-3/betrayal-nb-1.png` (21:9) | **Placeholder.** The seven heroes are not designed yet (before or after corruption, boss forms). Replace this panel once they are. |
 | 6 | wings.webp | Generated, `round-4/wings-nb-2.png` | Seven sealed doors and the chained followers. |
 | 7 | vessel.webp | Generated, `round-5/vessel-nb-2.png` (floor repaired from `round-4/vessel-nb-1.png`) | Cassian's workshop with his notes; the Vessel in black. |
-| 8 | descent.webp | Generated, `round-5/descent-nb-1.png` (a sharper redraw of the owner's bottom-right mockup) | Full screen behind the closing charge: the Vessel begins the descent. |
+| 8 | descent.webp | Generated, `round-5/descent-nb-1.png` (a sharper redraw of the owner's bottom-right mockup) | Full screen behind the closing charge and the title: the Vessel begins the descent. Cropped on 2026-12-06 from 1344 × 768 to 1234 × 694 (x 110, y 37) so the beam of light runs down the centre line (owner). |
 
 The mockup grid is `refs/owner-concepts/prologue-mockups-grid.webp` (1672×941, four 16:9 scenes split by a 2 px line); the crops leave out that line. Every panel was converted to WebP with ffmpeg: quality 92 for the mockups, 86 for generated panels.
 

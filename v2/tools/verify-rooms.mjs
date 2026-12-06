@@ -16,6 +16,7 @@ import { paintGreybox } from "../src/game/greybox-art.js";
 import { hubRooms, hubRoute, wallJumpProfile } from "./hub-routes.mjs";
 import { ASK, CONFESSIONS, FINAL_WARNING, NAMES, ROLAND_CONFESSION_RESPONSES } from "../src/game/narrative.js";
 import { FADE_MS, PROLOGUE, Prologue, TITLE_OPTIONS } from "../src/game/prologue.js";
+import { menuRow, TITLE_W } from "../src/game/title-art.js";
 import { EMPTY, Inventory, KEEPERS, TABS, entries, owned, stats } from "../src/game/inventory.js";
 import { FIGURES, drawNpc } from "../src/game/npc-rig.js";
 import { conversation, speakerX } from "../src/game/npcs.js";
@@ -648,6 +649,11 @@ function inventoryCheck() {
 // gives way to the title screen; cancel skips to it. It tells the Church's version and ends with the Vessel's orders.
 // Seven Confessions, one per wing, each with Roland's reply.
 function prologueCheck() {
+  // Title layout (owner, 2026-12-06): the menu sits between the logo and the Vessel's halo, on the
+  // centre line where the recentred descent art's beam of light falls, and inside the 640 x 360 stage.
+  const rows = TITLE_OPTIONS.map((_, i) => menuRow(i));
+  assert(rows.every(r => Math.abs(r.x + r.w / 2 - TITLE_W / 2) < 0.5 && r.y > 140 && r.y + r.h < 214), "The title menu is centred between the logo and the halo");
+  assert(rows.every((r, i) => i === 0 || r.y >= rows[i - 1].y + rows[i - 1].h), "Title rows do not overlap");
   const p = new Prologue();
   p.step({}, FADE_MS / 3);
   assert(p.alpha > 0 && p.alpha < 1, "The first panel fades in");

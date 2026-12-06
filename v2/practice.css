@@ -91,30 +91,33 @@ html.capture header, html.capture footer { display: none; }
 #prologue-art[data-art="wings"] { --tint: #2a2a4a; }
 #prologue-art[data-art="vessel"] { --tint: #4a4660; }
 #prologue-text { max-width: 38em; text-align: center; white-space: pre-line; text-wrap: pretty; }
-/* The closing charge: the descent art fills the frame and the text sits centred on top. */
-#prologue.final #prologue-art { position: absolute; inset: 0; width: 100%; max-height: none; aspect-ratio: auto; background-position: center 70%; border: 0; outline: 0; }
-#prologue.final #prologue-text { position: relative; align-self: center; margin-bottom: auto; margin-top: 7vh; font-size: 1.2em; color: #e6cf98; letter-spacing: 0.02em; text-shadow: 0 0 0.4em #000, 0 0.1em 0.2em #000; }
+/* The closing charge and the title share one 16:9 stage, fitted inside the frame (contain) so the
+   lettering stays aligned with the art; the frame around it shows the same art blurred and dark. */
+#prologue { container-type: size; overflow: hidden; }
+/* No padding on the stage panels, so the size queries measure the whole frame and the stage can fill it. */
+#prologue.final, #prologue.title { padding: 0; }
+#prologue.final::before {
+  content: ""; position: absolute; inset: -24px; background: var(--backdrop, none) center / cover no-repeat;
+  filter: blur(16px) brightness(0.32); opacity: var(--art-fade, 1);
+}
+#prologue.final #prologue-art, #title-menu {
+  position: absolute; inset: 0; margin: auto; width: min(100cqw, calc(100cqh * 16 / 9)); max-width: none; max-height: none;
+  height: auto; aspect-ratio: 16 / 9;
+}
+#prologue.final #prologue-art { background-position: center; background-size: cover; border: 0; outline: 0; }
+#prologue.final #prologue-text { position: relative; align-self: center; margin-bottom: auto; max-width: min(38em, 88cqw); margin-top: calc((100cqh - min(100cqw, 100cqh * 16 / 9) * 9 / 16) / 2 + 3cqh); font-size: 1.2em; color: #e6cf98; letter-spacing: 0.02em; text-shadow: 0 0 0.4em #000, 0 0.1em 0.2em #000; }
 #prologue.final #prologue-hint { z-index: 1; }
-/* Title screen: the clean descent art, the title high in the sky, the menu beneath it. */
+/* Title screen (owner, 2026-12-06): pixel lettering and menu drawn on #title-canvas by
+   src/game/title-art.js. The buttons are transparent hit areas over the drawn rows, kept for
+   pointer and assistive use. */
 #title-menu[hidden] { display: none; }
-#title-menu {
-  position: relative; align-self: center; margin: 9vh 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4.5vh;
-}
-#title-name {
-  margin: 0; font: 600 clamp(28px, 7vh, 64px) / 1.1 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  letter-spacing: 0.06em; color: #eadbb0; text-align: center;
-  text-shadow: 0 0 0.35em #000, 0 0.06em 0.12em #000, 0 0 1.2em rgba(150, 120, 220, 0.35);
-}
-#title-options { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+#title-canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
 #title-options button {
-  min-width: 11em; padding: 0.35em 1.2em; border: 1px solid transparent; border-radius: 0; background: rgba(6, 4, 12, 0.55);
-  font: inherit; font-size: 1.05em; letter-spacing: 0.08em; color: #cfc6dd; cursor: pointer; text-shadow: 0 0 0.3em #000;
+  position: absolute; padding: 0; border: 0; border-radius: 0; background: none; color: transparent; font-size: 1px; cursor: pointer;
 }
-#title-options button.chosen { border-color: #b89a5e; color: #f1dfab; background: rgba(20, 14, 30, 0.75); }
-#title-options button.chosen::before { content: "\2726\2002"; color: #d8b670; }
-#title-options button:disabled { color: #5f586c; cursor: default; }
-#title-options button.chosen:disabled { border-color: #4a4258; color: #7a7288; }
+#title-options button:disabled { cursor: default; }
 #title-options button:focus-visible { outline: 1px solid #d8b670; outline-offset: 2px; }
+#prologue.title #prologue-hint { display: none; }
 #prologue-hint { position: absolute; right: 1.2em; bottom: 0.9em; font: italic max(10px, 0.6em) system-ui, sans-serif; color: #6b6480; }
 
 /* Inventory (Milestone 2b shell): a framed page over the paused game, in the dialogue box's dress. */

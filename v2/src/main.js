@@ -7,6 +7,7 @@ import { ROOM_IDS } from "./game/rooms.js";
 import { VIEWS } from "./engine/renderer.js";
 import { figurePlace } from "./game/npc-rig.js";
 import { PROLOGUE, Prologue, TITLE_OPTIONS } from "./game/prologue.js";
+import { drawTitle, menuRow, TITLE_H, TITLE_W } from "./game/title-art.js";
 import { EMPTY, Inventory, TABS, entries, stats } from "./game/inventory.js";
 
 // Prologue panels: generated art, shipped by owner exception (AGENTS.md). Sources in
@@ -39,6 +40,13 @@ const inventoryDetail = document.querySelector("#inventory-detail");
 const inventoryStats = document.querySelector("#inventory-stats");
 const inventoryHint = document.querySelector("#inventory-hint");
 const titleButtons = [...titleMenu.querySelectorAll("button")];
+const titleCanvas = document.querySelector("#title-canvas");
+const titleContext = titleCanvas.getContext("2d");
+// The transparent title buttons sit over the rows the title canvas draws.
+titleButtons.forEach((button, i) => {
+  const r = menuRow(i);
+  Object.assign(button.style, { left: `${r.x / TITLE_W * 100}%`, top: `${r.y / TITLE_H * 100}%`, width: `${r.w / TITLE_W * 100}%`, height: `${r.h / TITLE_H * 100}%` });
+});
 const query = new URLSearchParams(location.search);
 const verify = query.has("verify");
 const keyboardHelp = controls.textContent;
@@ -277,7 +285,7 @@ function start() {
 
   // The prologue overlay: one panel at a time over a black frame, then the title screen over the
   // clean descent art. The game waits behind it.
-  function renderPrologue() {
+  function renderPrologue(now = performance.now()) {
     if (prologue.index !== prologueShown.index || prologue.title !== prologueShown.title) {
       const panel = prologue.panel;
       Object.assign(prologueShown, { index: prologue.index, title: prologue.title, device: null, choice: -1 });
@@ -289,6 +297,7 @@ function start() {
       // The closing charge reads over a shade; the title screen shows the art clean.
       const shade = panel.final && !prologue.title ? "linear-gradient(rgba(4, 3, 8, 0.5), rgba(4, 3, 8, 0.5)), " : "";
       prologueArt.style.backgroundImage = panel.art ? `${shade}url(${PROLOGUE_ART}${panel.art}.webp)` : "";
+      prologueBox.style.setProperty("--backdrop", panel.final && panel.art ? `url(${PROLOGUE_ART}${panel.art}.webp)` : "none");
       prologueText.hidden = prologue.title;
       prologueText.textContent = prologue.title ? "" : panel.text;
       titleMenu.hidden = !prologue.title;
@@ -298,9 +307,19 @@ function start() {
     prologueBox.style.setProperty("--fade", prologue.alpha.toFixed(3));
     // The art stays put when the title fades in over it.
     prologueBox.style.setProperty("--art-fade", prologue.title ? "1" : prologue.alpha.toFixed(3));
+    if (prologue.title) {
+      // Redraw the title layer only when something on it changes (choice, device, cursor bob).
+      const keys = input.device === "keyboard" ? ["↑ ↓", "SPACE"] : ["D-PAD", "A"];
+      const tick = Math.floor(now / (1000 / 60)), bob = reduced.matches ? 0 : Math.round(Math.sin(tick / 20));
+      const key = `${prologue.choice}:${prologue.canContinue}:${keys}:${bob}`;
+      if (key !== prologueShown.titleKey) {
+        prologueShown.titleKey = key;
+        drawTitle(titleContext, { choice: prologue.choice, canContinue: prologue.canContinue, keys, tick, reduced: reduced.matches });
+      }
+    }
     if (prologue.title && prologue.choice !== prologueShown.choice) {
       prologueShown.choice = prologue.choice;
-      titleButtons.forEach((button, i) => button.classList.toggle("chosen", i === prologue.choice));
+      titleButtons.forEach((button, i) => button.toggleAttribute("aria-current", i === prologue.choice));
     }
     const hintKey = `${input.device}:${prologue.confirmSkip}:${prologue.title}`;
     if (hintKey !== prologueShown.device) {
@@ -319,7 +338,7 @@ function start() {
     const up = s.up && !titleHeld.up, down = s.down && !titleHeld.down;
     titleHeld = { up: s.up, down: s.down };
     prologue.step({ confirm: s.jump || s.command === "attack", cancel: s.command === "dash", up, down }, Math.min(100, now - (lastNow ?? now)));
-    if (!prologue.done) return renderPrologue();
+    if (!prologue.done) return renderPrologue(now);
     // New Game (and Continue, once saves exist) both start the game for now.
     prologue = null;
     prologueBox.hidden = true;

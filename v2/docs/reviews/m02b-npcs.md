@@ -311,3 +311,30 @@ The owner approved the NPC figures: "NPCs look good". They asked for two dialogu
 | Where Confessions hide was said only in one greeting, and the topic needed a page first | should-fix | Maelis's guarded records topic now points to the carved saints' faces |
 | Vespera's soldiers' words topic was warm before trust | nit | A guarded variant |
 | The verifier checked secrets only at a new game | nit | It now also checks the no-Confessions track |
+
+## Title screen rework (owner, 2026-12-06)
+
+The owner asked for "something a little more modern, big and prominent like emberwick's title screen". They also noted that the beam of light in the art was off centre and cut through the menu text. Emberwick is third-party, so only its layout idea is used: a big centred logo, a ruled tagline, a centred menu with a cursor, key hints and a version label.
+
+- **The art.** `descent.webp` is cropped so the beam sits on the centre line (column 616.5 of 1,234). The closing charge and the title now share one 16:9 stage, fitted inside the frame, so the lettering stays aligned with the art. Around the stage, the same art shows blurred and dark.
+- **The lettering.** [`title-art.js`](../../src/game/title-art.js) rasterises system serif type, thresholds it to hard pixels, and shades it in banded gold with a lit top edge, a dark lip, an ink outline and a drop shadow.
+  - "OATHBREAKER'S" sits over a large "DESCENT", with the beam running behind the logo's centre.
+  - The tagline is *Break the Oath*, between gold rules. It is a placeholder for the owner to confirm.
+- **The menu.** New Game and Continue sit on a dark band between the logo and the Vessel's halo, so the beam passes behind the band, not through the words. Arrow cursors flank the chosen row and bob unless reduced motion is on.
+- **Corners.** Key hints at the bottom right change with the device. A version label sits at the bottom left.
+- **Input.** Transparent buttons over the drawn rows keep pointer and assistive use working.
+- **Check.** The verifier checks that the menu rows are centred, sit between the logo and the halo, and don't overlap. Captures: [`title-r1.png`](m02b/title/title-r1.png) (first pass), [`title-r2.jpg`](m02b/title/title-r2.jpg) (after the critic round).
+
+### Critic round
+
+An independent reviewer checked the change in the browser, decoded the art and timed the drawing. It confirmed the beam is centred (columns 616 to 617 of 1,234, with the centre at 617), the hit areas line up, the font fallback fits, and Electron supports the CSS used.
+
+| Finding | Severity | Action |
+| --- | --- | --- |
+| The closing charge text started above the art | must-fix | The double-counted padding was removed |
+| The stage never filled the frame, because of the frame's padding | should-fix | The stage panels have no padding |
+| Every cursor bob re-rasterised all the small text (5.5 ms) | should-fix | Labels are cached; a bob redraws only the arrows and composites |
+| Uneven pixels at non-integer scales | nit | Accepted |
+| Mouse users see gamepad hints | nit | Not an issue: the mouse never changes the input device, which stays on keyboard |
+| `.chosen` no longer styled, and the chosen row is not announced | nit | Buttons carry `aria-current` |
+
