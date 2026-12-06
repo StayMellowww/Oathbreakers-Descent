@@ -477,6 +477,12 @@
   - Five panels are the owner's mockups, cropped from `refs/owner-concepts/`.
   - Wings and the Vessel were regenerated in that style, with the Vessel in black. Critic-picked, ≈ $0.24.
   - Panels are 16:9 now. The verifier also checks "mankind" and "miracle". [Review](../docs/reviews/m02b-npcs.md#prologue-from-the-owners-mockups)
+- **Title screen** (owner): after the closing charge the shade lifts from the descent art and the title appears over it, with New Game and Continue.
+  - Skipping the prologue lands on the title screen too.
+  - Returning players open straight onto it; `?room=` and verify mode still go straight to the game.
+  - Keyboard, mouse and controller all work: ↑/↓ or the D-pad to choose, Space, J, A or a click to select.
+  - Continue is greyed out until a save exists (`oathbreaker.save`, which nothing writes yet). New Game starts the game as before.
+  - The verifier checks the title flow.
 - **Prologue fixes** (owner):
   - The miracle panel is redrawn with mankind and the angels on one side and only demons on the other.
   - The descent card is redrawn sharper.

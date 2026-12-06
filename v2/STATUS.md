@@ -77,6 +77,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
     - [x] Prologue restyle (owner): pixel art after the owner's workshop concept, the Vessel workshop scene, a full-screen descent panel with the charge above the Vessel, and a placeholder note on betrayal. Critic-picked, ≈ $0.84.
     - [x] Prologue from the owner's mockups: eight panels in the owner's order, five of them the owner's own art, with wings and a black Vessel generated to match (≈ $0.24).
     - [x] Prologue fixes (owner): the miracle with clean sides, a sharper descent, the Vessel floor repaired, and text matched to every scene (≈ $0.60).
+    - [x] Title screen after the prologue (owner): the clean descent art, the title, New Game, and Continue (greyed out until saves exist). Returning players open on it.
     - [ ] Owner review of the NPCs, revised dialogue and prologue (play `/v2/?prologue`, `?room=west-walk`, `?room=choir-gallery`). Still open: the Archbishop's true name.
     - [ ] Inventory shell.
     - [ ] Hub ambience (audio beds, falling ash, door and edge fades; the anvil clang).
@@ -89,6 +90,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
 
 - Hub rework for the new story: the Ring moves to the Great Door below the lift, and each arch gets a Relic altar (owner-approved). After the prologue the game still starts in the grey Practice Chamber; it should start in the Narthex once the campaign flow exists. Room hints in `main.js` still say "Ring".
 - **Prologue betrayal art is a placeholder** (owner, 2026-12-05): replace `assets/prologue/betrayal.webp` once the seven Keepers are designed, before or after corruption and in boss form.
+- **Saves:** Continue on the title screen is greyed out until a save system writes `oathbreaker.save`.
 - The Confession presentation flow isn't built. Key Roland's responses by page id, and play `ROLAND_COUNTERSIGN` after the seventh page.
 
 - Layered-backdrop polish the critic deferred (graves in the Undercroft pool, the glow on foundations, the West far band): [review](docs/reviews/m02b-hub.md#layered-backdrops-and-the-graveyard-foreground).

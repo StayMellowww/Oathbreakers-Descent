@@ -24,23 +24,36 @@ export const PROLOGUE = [
 
 export const FADE_MS = 900;      // each panel fades in over this long
 export const FINAL_MS = 1600;    // the closing charge fades in slower
+export const TITLE_MS = 1200;    // the title and its menu fade in over the clean descent art
+export const TITLE_OPTIONS = ["new", "continue"];
 
+// After the closing charge the prologue becomes the title screen: the descent art without its
+// shade, the game's title, and New Game / Continue. Skipping the prologue lands here too.
+// `title: true` starts on the title screen (a returning player). Continue is only selectable
+// when `canContinue` (a save exists).
 export class Prologue {
-  constructor(panels = PROLOGUE) {
-    Object.assign(this, { panels, index: 0, age: 0, done: false, instant: false, press: false, skip: false, confirmSkip: false });
+  constructor(panels = PROLOGUE, { title = false, canContinue = false } = {}) {
+    Object.assign(this, { panels, index: 0, age: 0, done: false, instant: false, press: false, skip: false, confirmSkip: false,
+      title: false, choice: 0, pick: null, result: null, canContinue });
+    if (title) this.toTitle();
   }
 
-  get panel() { return this.panels[this.index] ?? null; }
-  get fade() { return this.panel?.final ? FINAL_MS : FADE_MS; }
-  // 0 to 1: how far the current panel has faded in.
+  get panel() { return this.panels[this.title ? this.panels.length - 1 : this.index] ?? null; }
+  get fade() { return this.title ? TITLE_MS : this.panel?.final ? FINAL_MS : FADE_MS; }
+  // 0 to 1: how far the current panel (or the title) has faded in.
   get alpha() { return this.instant ? 1 : Math.min(1, this.age / this.fade); }
 
-  // input: { confirm, cancel } as fresh presses; ms: real time since the last step.
+  toTitle() {
+    Object.assign(this, { title: true, index: this.panels.length - 1, age: 0, confirmSkip: false, choice: 0 });
+  }
+
+  // input: { confirm, cancel, up, down } as fresh presses; ms: real time since the last step.
   step(input, ms) {
     if (this.done) return;
+    if (this.title) return this.stepTitle(input, ms);
     if (this.skip || input.cancel) {
       this.skip = false;
-      if (this.confirmSkip) { this.done = true; return; }
+      if (this.confirmSkip) return this.toTitle();
       this.confirmSkip = true;
     }
     const confirm = input.confirm || this.press;
@@ -49,8 +62,25 @@ export class Prologue {
     this.age += ms;
     if (!confirm) return;
     if (this.alpha < 1) { this.age = this.fade; return; }
+    if (this.index + 1 >= this.panels.length) return this.toTitle();
     this.index++;
     this.age = 0;
-    if (this.index >= this.panels.length) this.done = true;
+  }
+
+  stepTitle(input, ms) {
+    this.skip = false;
+    this.age += ms;
+    const n = TITLE_OPTIONS.length;
+    if (this.pick !== null) { const i = this.pick; this.pick = null; if (i >= 0 && i < n) { this.choice = i; this.press = true; } }
+    const confirm = input.confirm || this.press;
+    this.press = false;
+    if (input.up) this.choice = (this.choice + n - 1) % n;
+    if (input.down) this.choice = (this.choice + 1) % n;
+    if (!confirm) return;
+    if (this.alpha < 1) { this.age = this.fade; return; }
+    const option = TITLE_OPTIONS[this.choice];
+    if (option === "continue" && !this.canContinue) return;
+    this.result = option;
+    this.done = true;
   }
 }

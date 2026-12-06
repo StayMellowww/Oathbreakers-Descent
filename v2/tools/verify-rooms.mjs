@@ -13,7 +13,7 @@ import { POSES, VESSEL_PALETTE, VesselRig, drawVessel, vesselFittings, vesselPos
 import { paintGreybox } from "../src/game/greybox-art.js";
 import { hubRooms, hubRoute, wallJumpProfile } from "./hub-routes.mjs";
 import { ASK, CONFESSIONS, FINAL_WARNING, NAMES, ROLAND_CONFESSION_RESPONSES } from "../src/game/narrative.js";
-import { FADE_MS, PROLOGUE, Prologue } from "../src/game/prologue.js";
+import { FADE_MS, PROLOGUE, Prologue, TITLE_OPTIONS } from "../src/game/prologue.js";
 import { FIGURES, drawNpc } from "../src/game/npc-rig.js";
 import { conversation, speakerX } from "../src/game/npcs.js";
 
@@ -585,8 +585,23 @@ function prologueCheck() {
   assert.equal(p.index, 0, "A press during the fade finishes it");
   assert.equal(p.alpha, 1);
   let presses = 1;
-  while (!p.done && presses < 40) { p.step({ confirm: true }, 16); p.step({ confirm: true }, 16); presses += 2; }
-  assert(p.done, "The prologue ends after its last panel");
+  while (!p.title && presses < 40) { p.step({ confirm: true }, 16); p.step({ confirm: true }, 16); presses += 2; }
+  assert(p.title && !p.done && p.panel.final, "After the closing charge the title screen shows over the descent art");
+  p.instant = true;
+  p.step({ down: true }, 16);
+  assert.equal(TITLE_OPTIONS[p.choice], "continue", "Down moves to Continue");
+  p.step({ confirm: true }, 16);
+  assert(!p.done, "Continue is unavailable without a save");
+  p.step({ down: true }, 16);
+  assert.equal(TITLE_OPTIONS[p.choice], "new", "The menu wraps");
+  p.step({ confirm: true }, 16);
+  assert(p.done && p.result === "new", "New Game starts the game");
+  const back = new Prologue(PROLOGUE, { title: true, canContinue: true });
+  assert(back.title && back.index === PROLOGUE.length - 1, "A returning player opens on the title screen");
+  back.instant = true;
+  back.pick = TITLE_OPTIONS.indexOf("continue");
+  back.step({}, 16);
+  assert(back.done && back.result === "continue", "A click on Continue works once a save exists");
   const skip = new Prologue();
   skip.step({ cancel: true }, 16);
   assert(!skip.done && skip.confirmSkip, "The first cancel asks before skipping");
@@ -594,7 +609,7 @@ function prologueCheck() {
   assert(!skip.confirmSkip, "A press dismisses the skip prompt");
   skip.step({ cancel: true }, 16);
   skip.step({ cancel: true }, 16);
-  assert(skip.done, "A second cancel skips the prologue");
+  assert(skip.title && !skip.done, "A second cancel skips to the title screen");
   const told = PROLOGUE.map(x => x.text.toLowerCase()).join(" ");
   for (const idea of ["heaven and hell", "mankind", "miracle", "archbishop", "seven", "traitor", "great door", "ten years", "vessel", "fulfil the purpose"])
     assert(told.includes(idea), `The prologue tells "${idea}"`);

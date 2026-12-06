@@ -247,6 +247,24 @@ defeat, retreat, the miracle, victory, betrayal, wings, the Vessel, descent. The
 - **Betrayal** keeps its round-3 placeholder art, as the owner asked. It is 21:9, so it is cropped at the sides in the 16:9 frame.
 - **In the browser:** the Vessel panel and the full-screen descent were checked, with the charge in the sky above the walking Vessel. There are no console errors, and the verifier passes with eight panels.
 
+### Title screen after the prologue
+
+The owner asked for the closing card's shade to lift once the player continues, with the title and New Game / Continue shown over it.
+
+- **The prologue model** gains a title phase (`Prologue.title`, `TITLE_OPTIONS`):
+  - The last confirm, or a confirmed skip, enters the title phase instead of ending.
+  - Up and down move the choice and wrap around. Confirm, or a click on a button, selects.
+  - Continue is refused without `canContinue`.
+  - `{ title: true }` opens a returning player straight on the title screen.
+- **Main:** `--art-fade` holds the art steady while the title fades in. The menu uses real buttons for mouse and screen readers. Up and down are edge-detected from the held axes.
+- **Verifier:** the title shows after the charge; Continue is refused without a save; the menu wraps; New Game finishes the prologue; a returning player opens on the title; a click on Continue works once a save exists; a second cancel skips to the title.
+- **In the browser:**
+  - The title shows over the clean descent art, with New Game chosen and Continue greyed out.
+  - ↓ moves the choice, and a click on New Game starts the game.
+  - A reload opens on the title. There are no console errors.
+  - One fix along the way: the menu's ✦ marker rendered as "º6" from a bad escape, and it is now a CSS escape.
+- **Open:** Continue needs a save system. After New Game the game still starts in the Practice Chamber.
+
 ### Prologue fixes: miracle, descent, Vessel
 
 The owner asked for three remakes and for the text to match each scene. They flagged the miracle (it had humans on the demons' side), the descent card (a soft upscale) and the Vessel (flat black patches across the floor).

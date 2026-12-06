@@ -75,7 +75,8 @@ html.capture header, html.capture footer { display: none; }
   font: clamp(14px, 2.4vh, 22px) / 1.55 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; color: #dcd6e6;
 }
 #prologue[hidden] { display: none; }
-#prologue-art, #prologue-text { opacity: var(--fade, 1); }
+#prologue-art { opacity: var(--art-fade, var(--fade, 1)); }
+#prologue-text, #title-menu { opacity: var(--fade, 1); }
 #prologue-art {
   width: min(78vw, 100vh); aspect-ratio: 16 / 9; max-height: 56vh;
   border: 1px solid #2c2638; outline: 1px solid #0a0812; outline-offset: 3px;
@@ -94,4 +95,24 @@ html.capture header, html.capture footer { display: none; }
 #prologue.final #prologue-art { position: absolute; inset: 0; width: 100%; max-height: none; aspect-ratio: auto; background-position: center 70%; border: 0; outline: 0; }
 #prologue.final #prologue-text { position: relative; align-self: center; margin-bottom: auto; margin-top: 7vh; font-size: 1.2em; color: #e6cf98; letter-spacing: 0.02em; text-shadow: 0 0 0.4em #000, 0 0.1em 0.2em #000; }
 #prologue.final #prologue-hint { z-index: 1; }
+/* Title screen: the clean descent art, the title high in the sky, the menu beneath it. */
+#title-menu[hidden] { display: none; }
+#title-menu {
+  position: relative; align-self: center; margin: 9vh 0 auto; display: flex; flex-direction: column; align-items: center; gap: 4.5vh;
+}
+#title-name {
+  margin: 0; font: 600 clamp(28px, 7vh, 64px) / 1.1 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  letter-spacing: 0.06em; color: #eadbb0; text-align: center;
+  text-shadow: 0 0 0.35em #000, 0 0.06em 0.12em #000, 0 0 1.2em rgba(150, 120, 220, 0.35);
+}
+#title-options { display: flex; flex-direction: column; align-items: center; gap: 0.5em; }
+#title-options button {
+  min-width: 11em; padding: 0.35em 1.2em; border: 1px solid transparent; border-radius: 0; background: rgba(6, 4, 12, 0.55);
+  font: inherit; font-size: 1.05em; letter-spacing: 0.08em; color: #cfc6dd; cursor: pointer; text-shadow: 0 0 0.3em #000;
+}
+#title-options button.chosen { border-color: #b89a5e; color: #f1dfab; background: rgba(20, 14, 30, 0.75); }
+#title-options button.chosen::before { content: "\2726\2002"; color: #d8b670; }
+#title-options button:disabled { color: #5f586c; cursor: default; }
+#title-options button.chosen:disabled { border-color: #4a4258; color: #7a7288; }
+#title-options button:focus-visible { outline: 1px solid #d8b670; outline-offset: 2px; }
 #prologue-hint { position: absolute; right: 1.2em; bottom: 0.9em; font: italic max(10px, 0.6em) system-ui, sans-serif; color: #6b6480; }

@@ -6,7 +6,7 @@ import { Practice } from "./game/practice.js";
 import { ROOM_IDS } from "./game/rooms.js";
 import { VIEWS } from "./engine/renderer.js";
 import { figurePlace } from "./game/npc-rig.js";
-import { PROLOGUE, Prologue } from "./game/prologue.js";
+import { PROLOGUE, Prologue, TITLE_OPTIONS } from "./game/prologue.js";
 
 // Prologue panels: generated art, shipped by owner exception (AGENTS.md). Sources in
 // docs/reviews/m02b/prologue/.
@@ -29,6 +29,8 @@ const prologueBox = document.querySelector("#prologue");
 const prologueArt = document.querySelector("#prologue-art");
 const prologueText = document.querySelector("#prologue-text");
 const prologueHint = document.querySelector("#prologue-hint");
+const titleMenu = document.querySelector("#title-menu");
+const titleButtons = [...titleMenu.querySelectorAll("button")];
 const query = new URLSearchParams(location.search);
 const verify = query.has("verify");
 const keyboardHelp = controls.textContent;
@@ -38,10 +40,13 @@ const gameplayKeys = new Set([
   "Space", "KeyJ", "KeyK", "KeyQ", "KeyU", "KeyC", "KeyM", "KeyL", "ShiftLeft", "ShiftRight",
   "KeyV", "KeyR", "KeyG",
 ]);
-// The prologue plays before the game, unless a room is asked for (?prologue forces it).
-// It plays once per browser (localStorage); ?prologue always plays it.
+// The prologue plays before the title screen, once per browser (localStorage); ?prologue always
+// plays it. Later visits open on the title screen. ?room= and verify mode skip both.
+// Continue needs a save under saveKey; nothing writes one yet, so it stays unavailable.
 const seenKey = "oathbreaker.prologueSeen";
-const showPrologue = !verify && (query.has("prologue") || (!query.has("room") && !safeGet(seenKey)));
+const saveKey = "oathbreaker.save";
+const showPrologue = !verify && !query.has("room");
+const titleOnly = showPrologue && !query.has("prologue") && Boolean(safeGet(seenKey));
 function safeGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
 const startRoom = ROOM_IDS.includes(query.get("room")) ? query.get("room") : "chamber";
 
@@ -68,8 +73,9 @@ function start() {
   let audioPending = null;
   let shownRoom, shownDevice, shownHealth;
   // Preload the panel art so each fades in whole.
-  if (showPrologue) for (const { art } of PROLOGUE) if (art) new Image().src = `${PROLOGUE_ART}${art}.webp`;
-  let prologue = showPrologue ? new Prologue() : null, prologueShown = { index: -1, device: null }, lastNow = null;
+  if (showPrologue && !titleOnly) for (const { art } of PROLOGUE) if (art) new Image().src = `${PROLOGUE_ART}${art}.webp`;
+  let prologue = showPrologue ? new Prologue(PROLOGUE, { title: titleOnly, canContinue: Boolean(safeGet(saveKey)) }) : null;
+  let prologueShown = { index: -1, title: null, device: null, choice: -1 }, lastNow = null, titleHeld = { up: false, down: false };
   const shownTalk = { talk: null, page: null, shown: -1, menu: null, choice: -1, layout: "", device: null };
 
   // The dialogue box follows the presentation rectangle; --u is one logical pixel in CSS pixels.
@@ -185,7 +191,11 @@ function start() {
   dialogue.addEventListener("click", () => { if (game.talk && !game.talk.menu) game.talk.press = true; canvas.focus({ preventScroll: true }); });
   document.querySelector("#reset").addEventListener("click", reset);
   canvas.addEventListener("pointerdown", unlockAudio);
-  prologueBox.addEventListener("click", () => { if (prologue) prologue.press = true; canvas.focus({ preventScroll: true }); });
+  prologueBox.addEventListener("click", () => { if (prologue && !prologue.title) prologue.press = true; canvas.focus({ preventScroll: true }); });
+  titleButtons.forEach((button, i) => {
+    button.addEventListener("click", event => { event.stopPropagation(); if (prologue?.title) prologue.pick = i; canvas.focus({ preventScroll: true }); });
+    button.addEventListener("pointerenter", () => { if (prologue?.title && !button.disabled) prologue.choice = i; });
+  });
   addEventListener("keydown", event => {
     if (prologue && !event.repeat && (event.code === "Escape" || event.code === "Enter")) {
       event.preventDefault();
@@ -232,25 +242,39 @@ function start() {
   });
   canvas.addEventListener("webglcontextrestored", () => { error.hidden = true; });
 
-  // The prologue overlay: one panel at a time over a black frame. The game waits behind it.
+  // The prologue overlay: one panel at a time over a black frame, then the title screen over the
+  // clean descent art. The game waits behind it.
   function renderPrologue() {
-    if (prologue.index !== prologueShown.index) {
+    if (prologue.index !== prologueShown.index || prologue.title !== prologueShown.title) {
       const panel = prologue.panel;
-      prologueShown.index = prologue.index;
+      Object.assign(prologueShown, { index: prologue.index, title: prologue.title, device: null, choice: -1 });
       prologueBox.classList.toggle("final", Boolean(panel.final));
+      prologueBox.classList.toggle("title", prologue.title);
+      prologueBox.setAttribute("aria-label", prologue.title ? "Title" : "Prologue");
       prologueArt.hidden = !panel.art;
       prologueArt.dataset.art = panel.art ?? "";
-      const shade = panel.final ? "linear-gradient(rgba(4, 3, 8, 0.5), rgba(4, 3, 8, 0.5)), " : "";
+      // The closing charge reads over a shade; the title screen shows the art clean.
+      const shade = panel.final && !prologue.title ? "linear-gradient(rgba(4, 3, 8, 0.5), rgba(4, 3, 8, 0.5)), " : "";
       prologueArt.style.backgroundImage = panel.art ? `${shade}url(${PROLOGUE_ART}${panel.art}.webp)` : "";
-      prologueText.textContent = panel.text;
+      prologueText.hidden = prologue.title;
+      prologueText.textContent = prologue.title ? "" : panel.text;
+      titleMenu.hidden = !prologue.title;
+      titleButtons[TITLE_OPTIONS.indexOf("continue")].disabled = !prologue.canContinue;
       prologueBox.hidden = false;
     }
     prologueBox.style.setProperty("--fade", prologue.alpha.toFixed(3));
-    const hintKey = `${input.device}:${prologue.confirmSkip}`;
+    // The art stays put when the title fades in over it.
+    prologueBox.style.setProperty("--art-fade", prologue.title ? "1" : prologue.alpha.toFixed(3));
+    if (prologue.title && prologue.choice !== prologueShown.choice) {
+      prologueShown.choice = prologue.choice;
+      titleButtons.forEach((button, i) => button.classList.toggle("chosen", i === prologue.choice));
+    }
+    const hintKey = `${input.device}:${prologue.confirmSkip}:${prologue.title}`;
     if (hintKey !== prologueShown.device) {
       prologueShown.device = hintKey;
-      const keys = input.device === "keyboard" ? ["Space or J", "Esc"] : ["A", "B"];
-      prologueHint.textContent = prologue.confirmSkip ? `Press ${keys[1]} again to skip · ${keys[0]} to continue` : `${keys[0]} to continue · ${keys[1]} to skip`;
+      const keys = input.device === "keyboard" ? ["Space or J", "Esc", "↑/↓"] : ["A", "B", "D-pad"];
+      prologueHint.textContent = prologue.title ? `${keys[2]} to choose · ${keys[0]} to select`
+        : prologue.confirmSkip ? `Press ${keys[1]} again to skip · ${keys[0]} to continue` : `${keys[0]} to continue · ${keys[1]} to skip`;
     }
   }
 
@@ -258,8 +282,12 @@ function start() {
     for (const event of input.poll(now)) input.queuePad(event);
     const s = input.sample();
     prologue.instant = reduced.matches;
-    prologue.step({ confirm: s.jump || s.command === "attack", cancel: s.command === "dash" }, Math.min(100, now - (lastNow ?? now)));
+    // Up and down are held axes; the title menu moves once per press.
+    const up = s.up && !titleHeld.up, down = s.down && !titleHeld.down;
+    titleHeld = { up: s.up, down: s.down };
+    prologue.step({ confirm: s.jump || s.command === "attack", cancel: s.command === "dash", up, down }, Math.min(100, now - (lastNow ?? now)));
     if (!prologue.done) return renderPrologue();
+    // New Game (and Continue, once saves exist) both start the game for now.
     prologue = null;
     prologueBox.hidden = true;
     try { localStorage.setItem(seenKey, "1"); } catch { /* private mode: it plays again next time */ }
