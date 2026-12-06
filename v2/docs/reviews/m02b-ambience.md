@@ -96,4 +96,4 @@ An independent reviewer read the diff, decoded the files and reran the verifier.
 
 - The picks were made by measurement, not by ear, so the owner should audition them: the swing, anvil, door, heavy landing and four beds. Alternates were rejected unheard and only the picks were kept. A re-roll costs a few cents.
 - The bed levels in `BEDS` are first guesses.
-- Music: the owner should audition the three title candidates and the two hub layers. Levels (`MUSIC_TITLE.level` 0.6, `HUB_LAYER_LEVEL` 0.3) and gaps are first guesses.
+- Music: the owner kept title candidate A on 2026-12-06. The hub layers still await a listen. Levels (`MUSIC_TITLE.level` 0.6, `HUB_LAYER_LEVEL` 0.3) and gaps are first guesses.

@@ -23,7 +23,7 @@ All are Opus in Ogg, 48 kHz: one-shots are mono at 64 kb/s, beds stereo at 48 kb
 
 ## Music
 
-Generated with **ElevenLabs Music v2.5** (`elevenlabs/music/v2.5` on FAL) after the owner said "Yes, try music" on 2026-12-06. Five pieces, 390 s at $0.60 a minute, about $3.90. All five originals are kept in [`refs/locked/audio/`](../../refs/locked/audio/) so the owner can pick a different title theme.
+Generated with **ElevenLabs Music v2.5** (`elevenlabs/music/v2.5` on FAL) after the owner said "Yes, try music" on 2026-12-06. Five pieces, 390 s at $0.60 a minute, about $3.90. All five originals are kept in [`refs/locked/audio/`](../../refs/locked/audio/) for reference. The owner kept candidate A as the title theme on 2026-12-06.
 
 | File | Use | Source | Prompt (abridged) | Settings | Processing |
 | --- | --- | --- | --- | --- | --- |
