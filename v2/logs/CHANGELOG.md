@@ -465,3 +465,10 @@
   - AGENTS.md now exempts the prologue panels from "generated media never ships".
   - Six Nano Banana panels are in `assets/prologue/` and shown in the prologue's picture slots, preloaded.
   - The critic picked the panels; betrayal and wings were regenerated once. The verifier checks that the files exist. ≈ $0.93 in FAL.
+- **Prologue restyle** (owner: pixel style, a descent finale, a workshop Vessel scene):
+  - Panel one now reads "For an age, Heaven and Hell made war upon the world…".
+  - All panels were regenerated as chunky pixel art after the owner's workshop concept (`refs/owner-concepts/prologue-workshop-style.webp`), with small figures and no close-up faces.
+  - The Vessel panel is Cassian's workshop with his pinned notes, the Vessel hung on a frame.
+  - A new full-screen `descent` panel shows the Vessel at the head of the stair into the Abyss, with the charge centred above it in the sky.
+  - The betrayal panel is marked as placeholder art until the Keepers are designed.
+  - An independent critic picked one of three candidates per panel. ≈ $0.84 in FAL. [Review](../docs/reviews/m02b-npcs.md#prologue-restyle-owner-pixel-art)

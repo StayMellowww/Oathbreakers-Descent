@@ -74,6 +74,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
     - [x] Story follow-ups (owner, 2026-12-05): arch altars approved, ten years, Cassian's pride stage, seven Confessions with Roland's replies. [Review](docs/reviews/m02b-npcs.md#story-follow-ups-and-the-prologue-owner-2026-12-05)
     - [x] Prologue (Church's version, seven panels, skip confirmation, plays once). Critic round applied.
     - [x] Prologue art (owner, 2026-12-05: "Ship generated panels"; AGENTS.md exception added). Six Nano Banana panels in `assets/prologue/` (provenance in its README), picked by an independent critic; Betrayal and Wings were regenerated once. ≈ $0.93 total.
+    - [x] Prologue restyle (owner): pixel art after the owner's workshop concept, the Vessel workshop scene, a full-screen descent panel with the charge above the Vessel, and a placeholder note on betrayal. Critic-picked, ≈ $0.84.
     - [ ] Owner review of the NPCs, revised dialogue and prologue (play `/v2/?prologue`, `?room=west-walk`, `?room=choir-gallery`). Still open: the Archbishop's true name.
     - [ ] Inventory shell.
     - [ ] Hub ambience (audio beds, falling ash, door and edge fades; the anvil clang).
@@ -85,6 +86,7 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
 ## Open items
 
 - Hub rework for the new story: the Ring moves to the Great Door below the lift, and each arch gets a Relic altar (owner-approved). After the prologue the game still starts in the grey Practice Chamber; it should start in the Narthex once the campaign flow exists. Room hints in `main.js` still say "Ring".
+- **Prologue betrayal art is a placeholder** (owner, 2026-12-05): replace `assets/prologue/betrayal.webp` once the seven Keepers are designed, before or after corruption and in boss form.
 - The Confession presentation flow isn't built. Key Roland's responses by page id, and play `ROLAND_COUNTERSIGN` after the seventh page.
 
 - Layered-backdrop polish the critic deferred (graves in the Undercroft pool, the glow on foundations, the West far band): [review](docs/reviews/m02b-hub.md#layered-backdrops-and-the-graveyard-foreground).

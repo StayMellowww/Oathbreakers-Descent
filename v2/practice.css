@@ -89,5 +89,8 @@ html.capture header, html.capture footer { display: none; }
 #prologue-art[data-art="wings"] { --tint: #2a2a4a; }
 #prologue-art[data-art="vessel"] { --tint: #4a4660; }
 #prologue-text { max-width: 38em; text-align: center; white-space: pre-line; text-wrap: pretty; }
-#prologue.final #prologue-text { font-size: 1.2em; color: #e6cf98; letter-spacing: 0.02em; }
+/* The closing charge: the descent art fills the frame and the text sits centred on top. */
+#prologue.final #prologue-art { position: absolute; inset: 0; width: 100%; max-height: none; aspect-ratio: auto; background-position: center 70%; border: 0; outline: 0; }
+#prologue.final #prologue-text { position: relative; align-self: center; margin-bottom: auto; margin-top: 7vh; font-size: 1.2em; color: #e6cf98; letter-spacing: 0.02em; text-shadow: 0 0 0.4em #000, 0 0.1em 0.2em #000; }
+#prologue.final #prologue-hint { z-index: 1; }
 #prologue-hint { position: absolute; right: 1.2em; bottom: 0.9em; font: italic max(10px, 0.6em) system-ui, sans-serif; color: #6b6480; }

@@ -8,13 +8,17 @@
 // exception; sources and picks in docs/reviews/m02b/prologue/).
 
 export const PROLOGUE = [
-  { art: "war", text: "For an age, heaven and the Abyss made war upon the world. Angels fell burning in the fields, and demons climbed from the deep places to meet them." },
+  { art: "war", text: "For an age, Heaven and Hell made war upon the world. The armies of men fell beside the angels who led them, left burning in the fields as ever more demons climbed from the Abyss to meet them." },
   { art: "reliquary", text: "The faithful fled to the Grand Reliquary, and the Church stood between them and the dark. At its head stood His Eminence, the Archbishop." },
   { art: "victory", text: "Under his banners the tide was turned. The Abyss was driven back below, and the bells of the Reliquary rang for a year." },
-  { art: "betrayal", text: "Then seven of his champions turned traitor. Ten years ago, corrupted by the very Sins they had sworn to fight, they struck at His Eminence in his own sanctum and sealed him behind the Great Door." },
+  // PLACEHOLDER ART: the betrayal panel shows the seven heroes before their designs are final
+  // (pre- or post-corruption, boss forms). Replace it once the Keepers are designed (STATUS.md).
+  { art: "betrayal", placeholder: true, text: "Then seven of his champions turned traitor. Ten years ago, corrupted by the very Sins they had sworn to fight, they struck at His Eminence in his own sanctum and sealed him behind the Great Door." },
   { art: "wings", text: "The seven hid themselves in seven wings below, each behind a seal of their own sin: Wrath, Pride, Gluttony, Sloth, Greed, Envy and Lust. Their followers were rounded up and punished, as traitors must be." },
   { art: "vessel", text: "While the seven live, the Door stays shut. So the Church's smith was commanded to make a servant who could walk where no mortal could. A saint of linen and salt. A Vessel." },
-  { art: null, final: true, text: "You were sworn at your forging to the Church's service. Go down into the seven wings and put the heretical traitors to death.\nFulfil the purpose for which you were made." },
+  // The closing charge sits centred over the Vessel starting down the stair into the Abyss,
+  // where the game begins (after the V1 title card).
+  { art: "descent", final: true, text: "You were sworn at your forging to the Church's service. Go down into the seven wings and put the heretical traitors to death.\nFulfil the purpose for which you were made." },
 ];
 
 export const FADE_MS = 900;      // each panel fades in over this long

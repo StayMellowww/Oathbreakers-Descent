@@ -1,0 +1,5 @@
+{
+  "note": "Owner direction 2026-12-05: a more pixel/stylized look so it reads less as AI, styled after refs/owner-concepts/prologue-workshop-style.webp; a final descent panel like the V1 title card; the Vessel panel as a workshop with notes (owner's idea is the style ref itself); betrayal is a placeholder until the Keepers are designed.",
+  "style": "Recreate in exactly the pixel-art style of the first reference image: chunky low-resolution pixel art on a clearly visible pixel grid, limited palette of deep indigo, violet and charcoal with warm amber candle and forge light and muted wine-red banners, dithered skies, crisp silhouettes, a side-on 2D game-scene composition. Characters are small and simplified, seen at a distance or in silhouette, with no detailed faces and no close-ups. No text, no letters, no runes, no frame, no border, no UI, no signature.",
+  "refs": ["refs/owner-concepts/prologue-workshop-style.webp", "refs/locked/vessel-owner-standard.webp (vessel, descent)"]
+}

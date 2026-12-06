@@ -240,7 +240,8 @@ function start() {
       prologueBox.classList.toggle("final", Boolean(panel.final));
       prologueArt.hidden = !panel.art;
       prologueArt.dataset.art = panel.art ?? "";
-      prologueArt.style.backgroundImage = panel.art ? `url(${PROLOGUE_ART}${panel.art}.webp)` : "";
+      const shade = panel.final ? "linear-gradient(rgba(4, 3, 8, 0.5), rgba(4, 3, 8, 0.5)), " : "";
+      prologueArt.style.backgroundImage = panel.art ? `${shade}url(${PROLOGUE_ART}${panel.art}.webp)` : "";
       prologueText.textContent = panel.text;
       prologueBox.hidden = false;
     }

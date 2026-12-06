@@ -215,4 +215,20 @@ AGENTS.md now exempts the prologue panels, along with the title background, from
   - It flagged wings for repeated colours and a watermark on one candidate.
 - **Round 2** (≈ $0.16): betrayal with a kindly, clean-shaven, white-robed Archbishop, champions lunging inward and a plain stone door; wings with exactly seven doors. The picks are betrayal image 1 (seven distinct champions, including a crowned treasurer with a coin bag) and wings image 2 (seven coloured doors and chained prisoners).
 - **Shipped:** six WebP panels in `assets/prologue/` (≈ 735 KB), with provenance in its README. The rejected candidates were deleted, and the records keep their requests.
-- **Checks:** the verifier confirms each panel's file exists. In the browser the panels load with no console errors. Captures: `prologue/ingame-war.jpg` and `ingame-wings.jpg`.
+- **Checks:** the verifier confirms each panel's file exists. In the browser the panels load with no console errors. Captures: `prologue/ingame-war.jpg` and `ingame-wings.jpg` (the painterly set, since replaced).
+
+### Prologue restyle (owner: pixel art)
+
+The owner asked for a pixel style that reads less as AI, a workshop scene instead of a smith hammering the Vessel, and a final descent panel like the V1 title card with the charge laid on top.
+
+- **Round 3** (≈ $0.84): three Nano Banana Edit images per panel, styled from the owner's workshop concept. The Vessel and descent panels also used the Vessel sheet. Prompts: `prologue/round-3/prompts.json`.
+- **Independent critic** (one pick per panel; none needed a regeneration, and none showed text or a watermark):
+  - war 3: the only one with falling angels, demons from glowing cracks and fallen men. The burning angels stand rather than lie.
+  - reliquary 2: a small kindly mitred Archbishop welcoming refugees.
+  - victory 1: clearest dawn and bells. The kneeling crowd is blobby.
+  - betrayal 1: exactly seven attackers and a human Archbishop. One winged champion has a small horned head, which is acceptable for placeholder art.
+  - wings 3: exactly seven doors. The seals are implied rather than drawn.
+  - vessel 1: the only one with the bald, bearded smith seen from behind. The Vessel's hood is paler than the sheet, and it shows two eye dots instead of a void.
+  - descent 2: the Vessel seen from behind at the head of the stair, with a calm sky above. The stair has no visible support; that is tolerated in a cutscene.
+- **In the browser:** the charge first sat over the Vessel. It now sits in the sky above it (`margin-top: 7vh`, art anchored at 70%). There are no console errors, and the verifier passes with seven panels.
+- **Deferred:** a tighter Vessel match (grey-violet hood, void face) if the owner wants it, and a new betrayal panel once the Keepers are designed.

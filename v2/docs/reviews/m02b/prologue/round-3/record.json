@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-05",
+  "endpoint": "fal-ai/nano-banana/edit",
+  "cost_usd": 0.84,
+  "images": 21,
+  "style_ref": "https://v3b.fal.media/files/b/0ab544e3/YfNJhm-nBc-uWoc78GPvB_prologue-workshop-style.webp (refs/owner-concepts/prologue-workshop-style.webp)",
+  "vessel_ref": "https://v3b.fal.media/files/b/0ab54429/fXOAbg8-kN48fOwE_ICXO_vessel-owner-standard.webp (refs/locked/vessel-owner-standard.webp)",
+  "requests": {
+    "war": "01a248d3-d5a0-7380-97a3-e896ed4aa603",
+    "reliquary": "01a248d3-d551-7402-9173-8bcb2f298a08",
+    "victory": "01a248d3-d561-77a2-8876-3f697e90c132",
+    "betrayal": "01a248d3-d551-7451-82f0-53d093655e37",
+    "wings": "01a248d3-d5bc-7670-8470-9683061f560d",
+    "vessel": "01a248d3-d5a0-7d91-9d77-5d2be870be1c",
+    "descent": "01a248d3-d5b5-7862-8df7-72376fa18f94"
+  },
+  "sizes": "1536x672 (21:9); descent 1344x768 (16:9)"
+}
