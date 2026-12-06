@@ -1,6 +1,6 @@
 import { paintRing } from "./ring-art.js";
 import { paintHub } from "./hub-art.js";
-import { paintQuarry } from "./quarry-art.js";
+import { ACTOR_ART, paintQuarry } from "./quarry-art.js";
 import { VesselRig, drawVessel, drawVesselEffects, vesselFittings } from "./vessel-rig.js";
 
 // The grey box uses the collision data for every solid outline.
@@ -190,7 +190,7 @@ export function paintGreybox(batch, game, width, height) {
   };
   const paintPlayer = () => {
     // Actors stand in the play layer, behind the Vessel. Kinds with their own art draw it.
-    for (const actor of room.actors ?? []) (actor.spec.draw ?? paintActor)(rect, actor, game.tick);
+    for (const actor of room.actors ?? []) (actor.spec.draw ?? ACTOR_ART[actor.kind] ?? paintActor)(rect, actor, game.tick);
     for (const ghost of player.ghosts ?? []) {
       const fit = { wings: ghost.worn?.includes("wings"), aegis: ghost.worn?.includes("aegis"), lantern: ghost.worn?.includes("lantern") };
       drawVessel(rect, ghost.x, ghost.feet, ghost.b.facing, { id: "dash" }, fit, palette.cloak);

@@ -1,5 +1,6 @@
 import { CONFIG } from "../config.js";
 import { rect, TileMap } from "../engine/physics.js";
+import { makeHazards } from "./hazards.js";
 import { chamberGrid, ringGrid, shaftFloorGrid, shaftHeadGrid } from "./greybox-grids.js";
 import { choirGalleryGrid, eastWalkGrid, undercroftGrid, westWalkGrid } from "./hub-grids.js";
 import {
@@ -93,6 +94,11 @@ const layouts = {
       { name: "Furnace mass, west face", x: 496, side: 1, from: 288, to: 200 },
       { name: "Furnace mass, east face", x: 560, side: -1, from: 288, to: 200 },
     ],
+    // The first Slag Warden patrols the quarry floor below the landing (WORLD); the slag cart
+    // shuttles along the rail between the furnace mass and the east terrace, its bumpers clear
+    // of the mass's east face and the terrace jump.
+    actors: [{ id: "warden-floor", kind: "warden", x: 360, feet: 288, face: -1, patrol: [250, 450] }],
+    hazards: [{ kind: "cart", id: "cart", x0: 608, x1: 780, feet: 288, x: 700, dir: -1 }],
   },
   "slag-stairs": {
     name: "Slag Stairs", grid: slagStairsHeadGrid, art: "quarry", wing: 0, below: "slag-stairs-foot", above: "assayers-loft",
@@ -101,11 +107,21 @@ const layouts = {
       { name: "Assay buttress, west face", x: 544, side: 1, from: 304, to: 176 },
       { name: "Assay tower, west face", x: 592, side: 1, from: 176, to: 56 },
     ],
+    // Two drip chains over the landing, half a period apart.
+    hazards: [
+      { kind: "drip", id: "drip-west", x: 236, tip: 168, feet: 304, phase: 0 },
+      { kind: "drip", id: "drip-east", x: 284, tip: 148, feet: 304, phase: 75 },
+    ],
   },
   "slag-stairs-foot": {
     name: "Slag Stairs, Foot", grid: slagStairsFootGrid, art: "quarry", wing: 0, above: "slag-stairs",
     doors: { 2: { to: "offering-floor", door: 1, mode: "walk", face: 1 } },
     climbs: [{ name: "Slag block, east face", x: 288, side: -1, from: 312, to: 216 }],
+    // Drips on the way to the door, clear of the landing from the pit above.
+    hazards: [
+      { kind: "drip", id: "drip-west", x: 488, tip: 150, feet: 312, phase: 30 },
+      { kind: "drip", id: "drip-east", x: 548, tip: 120, feet: 312, phase: 105 },
+    ],
   },
   "assayers-loft": {
     name: "The Assayer's Loft", grid: assayersLoftGrid, art: "quarry", wing: 0, below: "slag-stairs",
@@ -117,6 +133,9 @@ const layouts = {
       2: { to: "cinder-anvil", door: 1, mode: "walk", face: 1 },
     },
     climbs: [{ name: "Offering terrace, west face", x: 320, side: 1, from: 312, to: 256 }],
+    // The rest station by the west door; a Warden on the runback's terrace, clear of the climb's top.
+    rest: { x: 100, feet: 312 },
+    actors: [{ id: "warden-terrace", kind: "warden", x: 500, feet: 256, face: -1, patrol: [450, 560] }],
   },
   "cinder-anvil": {
     name: "Cinder-Anvil", grid: cinderAnvilGrid, art: "quarry", wing: 0,
@@ -148,6 +167,8 @@ export function buildRoom(id) {
     lift: layout.lift ?? null, wing: layout.wing ?? null, climbs: layout.climbs ?? [],
     // Enemies authored for the room: { id, kind, x, feet, face } (actors.js spawns them).
     actorSpecs: (layout.actors ?? []).map(spec => ({ ...spec })),
+    // Timing hazards (hazards.js), rebuilt with the room, and the rest station { x, feet }.
+    hazards: makeHazards(layout.hazards), age: 0, rest: layout.rest ?? null,
     // Deep water the Vessel drowns in: { x0, x1, line } (world px, line = the surface).
     pools: layout.pools ?? [],
     // Props that detail (crystals, carvings, debris) keeps clear of: [x, radius].

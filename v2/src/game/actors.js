@@ -18,14 +18,26 @@ export const KINDS = {
   dummy: { w: 16, h: 24, hp: 60, contact: 1 },
   // Walks back and forth, turning at walls and ledges. 2 hits.
   walker: { w: 14, h: 18, hp: 40, contact: 1, speed: 0.5, think: patrol },
+  // The Slag Warden (3.5, docs/design/BOSSES.md lead-up): a riveted ground patrol with a slow,
+  // readable rake sweep along the floor, the Chain-Sweep in miniature. 4 Oathblade hits.
+  warden: { w: 20, h: 28, hp: 80, contact: 1, speed: 0.4, think: warden },
+};
+
+// The Warden's sweep, in ticks and px. It senses the Vessel on its own floor in front of it,
+// holds its ground, rears the rake back (the tell), then runs the rake head along the floor from
+// its front edge (8 px tall) until the rake's reach, a wall or the floor's end. The rake comes
+// back harmlessly and the Warden stands bent over it (the punish), then waits out a cooldown.
+export const WARDEN = {
+  tell: 30, speed: 6, reach: 84, hold: 4, back: 10, recover: 48, cooldown: 24,
+  sense: 104, band: 40, turn: 24, height: 8,
 };
 
 export class Actor {
-  constructor({ id, kind, x, feet, face = -1 }) {
+  constructor({ id, kind, x, feet, face = -1, patrol = null }) {
     const k = KINDS[kind];
     if (!k) throw new Error(`Unknown actor kind ${kind}`);
     Object.assign(this, {
-      id, kind, spec: k, spawn: { x, feet, face },
+      id, kind, spec: k, spawn: { x, feet, face }, patrol,
       b: { x: x - k.w / 2, y: feet - k.h, w: k.w, h: k.h, vx: 0, vy: 0, grounded: false },
       hp: k.hp, maxHp: k.hp, lastHp: k.hp, face, flash: 0, age: 0,
       alive: true, dying: 0, knock: 0, knockDir: 0, hits: [], state: null, timer: 0,
@@ -89,6 +101,86 @@ function patrol(actor, game) {
   const floor = map.floorBelow(ahead, actor.feet, 4) < actor.feet + 4;
   if (actor.b.grounded && (wall || !floor)) actor.face = -actor.face;
   actor.b.vx = actor.b.grounded ? actor.face * actor.spec.speed : 0;
+}
+
+// Solid tile under the point (x, y).
+function solidAt(map, x, y) {
+  for (const t of map.query(x, y, 1, 1)) if (x >= t.x && x < t.x + t.w && y >= t.y && y < t.y + t.h) return true;
+  return false;
+}
+// How far the rake runs from the Warden's front edge before a wall or the floor's end.
+export function rakeReach(actor, map) {
+  const front = actor.face > 0 ? actor.b.x + actor.b.w : actor.b.x;
+  let d = 0;
+  while (d < WARDEN.reach) {
+    const x = front + actor.face * (d + 2);
+    if (solidAt(map, x, actor.feet - 4) || !solidAt(map, x, actor.feet + 1)) break;
+    d += 2;
+  }
+  return d;
+}
+// The rake's hit box while it runs along the floor (null when it is not out).
+export function sweepBox(actor) {
+  if (actor.state !== "sweep" || !actor.rake) return null;
+  const front = actor.face > 0 ? actor.b.x + actor.b.w : actor.b.x;
+  return rect(actor.face > 0 ? front : front - actor.rake, actor.feet - WARDEN.height, actor.rake, WARDEN.height);
+}
+
+function enter(actor, state) { actor.state = state; actor.timer = 0; }
+
+function warden(actor, game) {
+  const { player, room } = game, W = WARDEN;
+  actor.state ??= "patrol";
+  actor.timer++;
+  actor.b.vx = 0;
+  const dx = player.x - actor.x;
+  const inBand = player.hp > 0 && player.feet >= actor.feet - W.band && player.feet <= actor.feet + 4;
+  const near = inBand && Math.abs(dx) < W.sense + actor.b.w / 2;
+  const ahead = Math.sign(dx) === actor.face;
+  switch (actor.state) {
+    case "patrol": {
+      actor.cool = Math.max(0, (actor.cool ?? 0) - 1);
+      if (near && ahead) {
+        actor.turning = 0;
+        // Holds its ground facing the Vessel; tells once the cooldown is out.
+        if (!actor.cool) { enter(actor, "tell"); game.cue("warden-tell", { x: actor.x }); }
+        break;
+      }
+      if (near) {
+        // A slow turn, feet planted: standing behind it is the safe, aggressive spot.
+        if (++actor.turning >= W.turn) { actor.face = -actor.face; actor.turning = 0; }
+        break;
+      }
+      actor.turning = 0;
+      const [a, b] = actor.patrol ?? [-Infinity, Infinity];
+      const ahead2 = actor.face > 0 ? actor.b.x + actor.b.w + 1 : actor.b.x - 1;
+      const blocked = room.map.wallAt(actor.b, actor.face) || !solidAt(room.map, ahead2, actor.feet + 1);
+      if (actor.b.grounded && (blocked || (actor.face > 0 && actor.x >= b) || (actor.face < 0 && actor.x <= a))) actor.face = -actor.face;
+      actor.b.vx = actor.b.grounded ? actor.face * actor.spec.speed : 0;
+      break;
+    }
+    case "tell":
+      if (actor.timer >= W.tell) {
+        actor.reach = rakeReach(actor, room.map);
+        actor.rake = 0;
+        enter(actor, "sweep");
+        game.cue("warden-sweep", { x: actor.x });
+      }
+      break;
+    case "sweep":
+      actor.rake = Math.min(actor.reach, W.speed * actor.timer);
+      if (actor.timer >= Math.ceil(actor.reach / W.speed) + W.hold) enter(actor, "retract");
+      break;
+    case "retract":
+      actor.rake = Math.max(0, actor.reach * (1 - actor.timer / W.back));
+      if (actor.timer >= W.back) { actor.rake = 0; enter(actor, "recover"); }
+      break;
+    case "recover":
+      if (actor.timer >= W.recover) { enter(actor, "patrol"); actor.cool = W.cooldown; }
+      break;
+  }
+  const sweep = sweepBox(actor);
+  if (sweep && hitsBox(sweep, player.b)) player.hurt(8, actor.x);
 }
 
 // The actors to place in a room: its authored specs, less those cleared this life.

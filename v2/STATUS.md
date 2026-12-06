@@ -2,7 +2,7 @@
 
 Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([2b hub](docs/reviews/m02b-hub.md)).
 
-**Branch:** `v2/metroidvania` · **Current gate:** Milestone 3 in progress (owner, 2026-12-06), steps 3.1 (saves), 3.2 (combat foundation) and 3.3 (reference studies) done; 3.4 (the Wrath wing rooms) is built and cleared by critic round 4; it awaits owner review. The Wrath arch stays in the West Walk (owner, 2026-12-06). 3.5 does not start without the owner. Build order: [M3-BUILD](docs/design/M3-BUILD.md).
+**Branch:** `v2/metroidvania` · **Current gate:** Milestone 3 in progress (owner, 2026-12-06), steps 3.1 (saves), 3.2 (combat foundation) and 3.3 (reference studies) done; 3.4 (the Wrath wing rooms) built and cleared by critic round 4; the Wrath arch stays in the West Walk (owner, 2026-12-06). 3.5 (the wing teachers) is built and cleared by critic round 3; it awaits owner review. 3.6 does not start without the owner. Build order: [M3-BUILD](docs/design/M3-BUILD.md).
 
 Before that: On 2026-12-05 the owner approved the descent backdrops, the hub and the Ring, and confirmed that sacrificed Relics fill and glow in the Ring's sockets. NPC figures are built, and the dialogue was rewritten to the owner's new premise ([STORY](docs/design/STORY.md)); both await owner review. The inventory shell and hub ambience are built; the owner approved the recorded effects. The Malakor V1 baseline is traced, and bosses are being redesigned rather than ported; the owner approved the Malakor design in [BOSSES](docs/design/BOSSES.md), which Milestone 3 builds. The repo was cleaned the same day (Kilo files, V1 `node_modules`, superseded capture rounds; see the change log).
 
@@ -94,7 +94,8 @@ Before that: On 2026-12-05 the owner approved the descent backdrops, the hub and
   - [x] 3.2 Combat foundation (2026-12-06): `src/game/actors.js`, a shared actor base for enemies and bosses: a falling body pushed through the room's tiles, the hurtbox contract the Vessel's strikes and pogo already read, a knockback per hit (none for heavy kinds), contact that costs one Ward, a 2 s hit log for stagger, a fading death. The Vessel's slash, pogo, techniques and effects now test every target in the room. Rooms can author `actors`; a dead one stays cleared for the life and returns on rest, death or load. Two plain kinds (`dummy`, `walker`) for tests; `?room=chamber&actors=dummy,walker` shows them. Verifier `actors` replays: hit, contact, trade, pogo, death and reset, patrol.
   - [x] 3.3 Reference studies (owner approved $1.23; spent ≈ $1.18): Slag Warden, Malakor turnaround and tell-pose guide, and the four Wrath rooms locked in `refs/locked/` after an independent critic's picks; the tells took a second round. Two Kling clips: the Anvil Slam is usable for timing, the Brand Charge only for its opening and recoil (the run stays upright). [Review](docs/reviews/m03-references.md)
   - [ ] 3.4 The Wrath wing rooms: Furnace Walk, Slag Stairs (head and foot), the Assayer's Loft, Offering Floor and Cinder-Anvil, with quarry art and a route both ways with zero Relics (6 named wall climbs). Critic rounds 2–4 done; round 4 cleared it for owner review. **Owner decision (2026-12-06):** the Wrath arch stays in the West Walk forge hall, not by the Font; WORLD updated. [Review](docs/reviews/m03-wrath-rooms.md)
-  - [ ] 3.5–3.10 Wing teachers, Malakor, altar and reward, forge and C1, cues, review package.
+  - [ ] 3.5 The wing teachers: the Slag Warden (Furnace Walk floor, Offering terrace), the slag cart, chain drips (Slag Stairs head and foot) and the rest station (Offering Floor). The Wrath route runs with all of them live and loses no Ward; each tell, answer, placement and respawn is replayed. Critic rounds 2–3; round 3 cleared it for owner review. [Review](docs/reviews/m03-wrath-teachers.md)
+  - [ ] 3.6–3.10 Malakor, altar and reward, forge and C1, cues, review package.
 - [ ] 4 · Regions
 - [ ] 5 · Finish
 
@@ -102,7 +103,7 @@ Before that: On 2026-12-05 the owner approved the descent backdrops, the hub and
 
 - Hub rework for the new story: the Ring moves to the Great Door below the lift, and each arch gets a Relic altar (owner-approved). New Game now starts in the Ring crossing; the practice rooms are reached with `?room=chamber`. Room hints in `main.js` still say "Ring".
 - **Prologue betrayal art is a placeholder** (owner, 2026-12-05): replace `assets/prologue/betrayal.webp` once the seven Keepers are designed, before or after corruption and in boss form.
-- **Saves:** rest stations (3.5) will replace Narthex arrival as the checkpoint. The desktop build needs a store bridge (`Saves` takes any getItem/setItem store).
+- **Saves:** the Offering Floor rest station (3.5) saves its checkpoint; arrival in a Narthex room stays a checkpoint until the Narthex rework. The desktop build needs a store bridge (`Saves` takes any getItem/setItem store).
 - Owner check of the reworked dialogue and title screen, and the Archbishop's true name (carried from 2b).
 - The Confession presentation flow isn't built. Key Roland's responses by page id, and play `ROLAND_COUNTERSIGN` after the seventh page.
 

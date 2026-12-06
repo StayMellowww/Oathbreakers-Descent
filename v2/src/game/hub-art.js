@@ -294,13 +294,13 @@ export function door(rect, d, tick, near, { cueOnly = false } = {}) {
 }
 
 // UI cue: a soft chevron over an enter door while the Vessel stands at it.
-function chevron(rect, d, top, tick, near) {
+export function chevron(rect, d, top, tick, near) {
   if (d.mode === "enter" && near) {
     const bob = Math.round(Math.sin(tick * 0.12));
     rect(d.x - 5, top - 12 + bob, 11, 7, [0.03, 0.03, 0.05], { z: 0.1 });
     for (let i = 0; i < 3; i++) rect(d.x - 2 + i, top - 9 + bob + (i === 1 ? -1 : 0), 1, 1, [0.92, 0.88, 1.0], { z: 0.1, e: 0.8 });
     rect(d.x - 3, top - 8 + bob, 1, 1, [0.92, 0.88, 1.0], { z: 0.1, e: 0.8 });
-    rect(d.x + 3, top - 8 + bob, 1, 1, [0.92, 0.88, 1.0], { z: 0.1, e: 0.8 });
+    rect(d.x + 1, top - 8 + bob, 1, 1, [0.92, 0.88, 1.0], { z: 0.1, e: 0.8 });
   }
 }
 

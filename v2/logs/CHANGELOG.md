@@ -539,3 +539,9 @@
   - Hub doors can draw only their Up cue when a trial arch has its own art. New `wrath-*` capture stages.
   - Independent critic: round 2 needed work, round 3 left six local fixes, and round 4 cleared it for owner review. [Review](../docs/reviews/m03-wrath-rooms.md)
 - **Wrath arch placement (owner, 2026-12-06):** the arch stays in the West Walk forge hall at x 412. WORLD, the 3.4 review and STATUS updated.
+- **The Wrath wing teachers (3.5):**
+  - The Slag Warden (`warden` kind in `actors.js`): a patrol that holds its ground, tells for 30 ticks, sweeps its rake 84 px along the floor (8 px tall), then stands bent over it for 48 ticks. Placed on the Furnace Walk floor and the Offering terrace.
+  - `src/game/hazards.js`: the slag cart (40×36, pogo anchor on its heap) on the Furnace Walk rail, and chain drips that form, fall and splash on marks on the Slag Stairs landing and foot.
+  - The rest station on the Offering Floor: Up restores Wards, brings regular enemies back, saves the station as the checkpoint, with a kneel and a candle flare. Up chevron over the shrine.
+  - Art in `quarry-art.js`: the Warden sprite and its rake beats, the cart, drips and marks, with lights. The shared Up chevron's stray pixel is fixed.
+  - Proof: the Wrath route runs with every teacher live and loses no Ward (3 Warden duels, 2 cart pogoes, the drips, a rest); `wrathTeachers` replays placement, each tell and answer, respawn and the rest. Critic rounds 2–3; round 3 cleared it for owner review. [Review](../docs/reviews/m03-wrath-teachers.md)

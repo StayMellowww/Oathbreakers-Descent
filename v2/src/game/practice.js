@@ -8,6 +8,7 @@ import { arrivalAt, buildRoom, doorAt, poolAt, portalAt, verticalExitAt } from "
 import { CONFIG } from "../config.js";
 import { caps } from "./progression.js";
 import { Actor, actorKey, spawnActors } from "./actors.js";
+import { stepHazards } from "./hazards.js";
 
 // Rooms where the story Vessel's place is saved on arrival (until rest stations exist, 3.5): the
 // Narthex is safe ground, so arriving in it is a checkpoint.
@@ -19,7 +20,14 @@ function footing(room, x, feet) {
   for (const t of room.map.query(x, y, 1, 1)) if (x >= t.x && x < t.x + t.w && y >= t.y && y < t.y + t.h) return true;
   return room.map.shelves.some(s => x >= s.x && x < s.x + s.w && Math.abs(s.y - feet) < 1);
 }
-const DROWN_LOCK = 18; // ticks of held-still input after a drowning, so a held key cannot walk off again
+const DROWN_LOCK = 18;
+// Resting at a rest station: the Vessel kneels this long, still, while the shrine flares.
+export const REST_TICKS = 48, REST_REACH = 16;
+// The rest station the Vessel stands at, grounded on its floor.
+export function restAt(room, player) {
+  const r = room.rest;
+  return r && player.b.grounded && Math.abs(player.feet - r.feet) < 1 && Math.abs(player.x - r.x) <= REST_REACH ? r : null;
+} // ticks of held-still input after a drowning, so a held key cannot walk off again
 
 function stepTarget(target, player) {
   if (!target) return;
@@ -92,6 +100,25 @@ export class Practice {
     if (died) this.save();
   }
 
+  // Rest at the room's rest station: full Wards, the regular enemies back (WORLD), and in the
+  // story the station becomes the checkpoint and the record is saved.
+  rest(station) {
+    const { player, room } = this;
+    player.hp = caps(player.state).hp;
+    player.b.vx = 0;
+    player.action = null;
+    this.cleared = new Set();
+    room.actors = spawnActors(room, this.cleared);
+    this.resting = { age: 0, x: station.x };
+    if (this.story) {
+      this.story.checkpoint = { room: room.id, x: station.x, feet: station.feet };
+      this.save();
+    }
+    this.lastRest = { tick: this.tick, room: room.id, x: station.x };
+    this.safe = { x: player.x, feet: player.feet };
+    this.cue("rest");
+  }
+
   // Write the story record: the Vessel's place in a checkpoint room, its Soul and active slot.
   checkpoint() {
     if (!this.story || !CHECKPOINT_ROOMS.has(this.room.id)) return;
@@ -138,6 +165,7 @@ export class Practice {
     this.lock = 0;
     this.talk = null;
     this.fade = null;
+    this.resting = null;
   }
 
   // 0 (clear) to 1 (black): how far the frame is veiled by a door or edge fade.
@@ -166,6 +194,7 @@ export class Practice {
     this.splash = null;
     this.lock = 0;
     this.talk = null;
+    this.resting = null;
     this.fade = { kind: "in", age: 0, length: DOOR_FADE_IN };
     this.checkpoint();
   }
@@ -242,8 +271,9 @@ export class Practice {
     }
     // During the drowning lock the Vessel stands still, but held buttons are still tracked, so a
     // button held through the lock is not a fresh press when it ends.
-    const locked = this.lock > 0;
-    if (locked) this.lock--;
+    if (this.resting && ++this.resting.age >= REST_TICKS) this.resting = null;
+    const locked = this.lock > 0 || Boolean(this.resting);
+    if (this.lock > 0) this.lock--;
     const upPressed = !locked && Boolean(input.up) && !this.upHeld;
     const downPressed = Boolean(input.down) && !this.downHeld;
     this.upHeld = Boolean(input.up);
@@ -262,8 +292,11 @@ export class Practice {
       talking = true;
       input = { move: 0 };
     } else if (upPressed) {
-      const npc = speakerAt(room, player);
-      if (npc) {
+      const npc = speakerAt(room, player), station = npc ? null : restAt(room, player);
+      if (station) {
+        this.rest(station);
+        input = { move: 0 };
+      } else if (npc) {
         this.talk = new Talk(npc, this.campaign, this.cue);
         player.b.facing = speakerX(npc) >= player.x ? 1 : -1;
         player.b.vx = 0;
@@ -271,9 +304,10 @@ export class Practice {
         input = { move: 0 };
       }
     }
-    player.step(input, room, [target, ...room.actors.filter(a => a.alive)]);
+    player.step(input, room, [target, ...room.actors.filter(a => a.alive), ...(room.hazards ?? []).filter(h => h.pogoAnchors)]);
     stepTarget(target, player);
     this.stepActors();
+    stepHazards(this);
 
     if (player.b.grounded) {
       if (!grounded) {
@@ -308,7 +342,7 @@ export class Practice {
     } else {
       const portal = portalAt(room, player);
       // No door during the fade-in from the last one, so a quick second press cannot flash the frame.
-      const door = portal || this.fade?.kind === "in" ? null : doorAt(room, player, upPressed && !talking);
+      const door = portal || this.fade?.kind === "in" ? null : doorAt(room, player, upPressed && !talking && !this.resting);
       const edge = portal || door ? null : verticalExitAt(room, player);
       if (portal) this.enter(portal.destination, true);
       else if (door) {

@@ -16,7 +16,8 @@ import { blocks, pierced as pierceWall } from "./ring-art.js";
 import { stairRubble, supportShelves } from "./hub-dressing.js";
 import { backdropBands, paintBackdrop } from "./hub-backdrop.js";
 import { cacheShared, cracksAndChips, faceMoss, hangingMoss, rubble, setDetailView, waterFor } from "./hub-detail.js";
-import { door } from "./hub-art.js";
+import { chevron, door } from "./hub-art.js";
+import { REST_TICKS, restAt } from "./practice.js";
 
 // Quarry stone: the hub's indigo, a touch warmer and rougher, with a copper-lit lip.
 export const QUARRY = {
@@ -215,9 +216,10 @@ function rail(rect, x0, x1, feet) {
 }
 
 // A chain from the vault ending in a hook that drips slag: the drips' glow and a mark below.
-function dripChain(rect, x, top, bottom, tick, floor = null) {
+function dripChain(rect, x, top, bottom, tick, floor = null, drips = true) {
   chain(rect, x, top, bottom);
   rect(x - 1, bottom, 3, 2, IRON.base, { z: 0.22 });
+  if (!drips) return;
   rect(x, bottom + 2, 1, 2, SLAG.hot, { z: 0.22, e: 1.1 });
   const phase = (tick + Math.floor(hash(x) * 90)) % 90;
   if (phase < 6) rect(x, bottom + 4 + phase, 1, 2, SLAG.hot, { z: 0.22, e: 1.0 });
@@ -489,13 +491,13 @@ const ROOMS = {
       quarrySolids(rect, room, this.lips, this.seed, [], [[280, 460]]);
       for (const [x, y] of this.kilns) kiln(rect, x, y, tick);
       for (const x of [296, 420]) grate(rect, x, 288, tick, 28);
-      rail(rect, 580, 812, 288);
-      dripChain(rect, 590, 30, 120, tick);
+      rail(rect, 588, 800, 288);
+      dripChain(rect, 560, 30, 120, tick, null, false);
       chain(rect, 700, 30, 100);
     },
   },
   "slag-stairs": {
-    sky: [0.34, 0.28, 0.44], seed: 43, light: LIGHT,
+    sky: [0.34, 0.28, 0.44], seed: 43, light: LIGHT, dripTop: 32,
     lanterns: [{ x: 96, top: 26, at: 178 }, { x: 360, top: 26, at: 120 }],
     furnaces: [],
     paint({ rect, room, tick }) {
@@ -504,9 +506,8 @@ const ROOMS = {
       rect(560, 64, 64, 112, [0.07, 0.05, 0.05], { z: 0.36 });
       for (let x = 562; x < 622; x += 10) rect(x, 64, 2, 112, TIMBER.base, { z: 0.35 });
       for (let y = 72; y < 176; y += 22) rect(560, y, 64, 2, TIMBER.base, { z: 0.35 });
-      quarrySolids(rect, room, this.lips, this.seed, [], [[290, 320], [480, 520]]);
-      for (const [x, b] of [[200, 160], [256, 200], [300, 140]]) dripChain(rect, x, 32, b, tick, 304);
-      dripChain(rect, 440, 32, 210, tick);
+      quarrySolids(rect, room, this.lips, this.seed, [], [[480, 520]]);
+      dripChain(rect, 440, 32, 210, tick, null, false);
     },
   },
   "slag-stairs-foot": {
@@ -519,7 +520,6 @@ const ROOMS = {
       for (const [x, f, w] of this.furnaces) furnace(rect, x - w / 2, f, tick, w);
       beam(rect, 8, 632, 16, 8);
       quarrySolids(rect, room, this.lips, this.seed, [], [[40, 110], [360, 420], [580, 630]]);
-      for (const [x, b] of [[420, 120], [470, 170], [530, 110]]) dripChain(rect, x, 24, b, tick, 312);
       for (const x of [60, 380, 600]) grate(rect, x, 312, tick, 24);
     },
   },
@@ -605,7 +605,8 @@ const ROOMS = {
       winch(rect, 608, 632, 40, 296, -1, tick);
       anvilAltar(rect, 320, 272);
       girder(rect, 32, 608, 16, 10, 0.25);
-      for (const [x, b] of [[150, 110], [240, 70], [400, 90], [490, 120]]) dripChain(rect, x, 26, b, tick);
+      // Malakor's phase-two drippers (3.6): plain chains until then.
+      for (const [x, b] of [[150, 110], [240, 70], [400, 90], [490, 120]]) dripChain(rect, x, 26, b, tick, null, false);
     },
   },
 };
@@ -632,6 +633,11 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   hangingMoss(rect, room);
   faceMoss(rect, room);
   rubble(rect, room);
+  for (const h of room.hazards ?? []) {
+    if (h.kind === "drip") slagDrip(rect, h, room.age, spec.dripTop ?? 24);
+    else if (h.kind === "cart") slagCart(rect, h, tick);
+  }
+  if (room.rest && !game.resting && restAt(room, player)) chevron(rect, { x: room.rest.x, mode: "enter" }, room.rest.feet - 70, tick, true);
   for (const d of room.doors) if (!spec.gates?.includes(d.id)) door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
   for (const l of ctx.lanterns) hangingLantern(rect, l, tick);
   batch.layer(0.15, 0);
@@ -680,7 +686,19 @@ export function quarryLighting(game, spec = ROOMS[game.room.id], camX = game.cam
   if (room.id === "offering-floor") {
     world.push({ x: 920, y: 240, radius: 120, color: EMBER, intensity: 1.2, shadow: false });
     world.push({ x: 796, y: 276, radius: 70, color: WARM, intensity: 1.1, shadow: false });
-    world.push({ x: 106, y: 276, radius: 60, color: WARM, intensity: 1.0, shadow: false });
+    const rest = game.resting ? 1 - game.resting.age / REST_TICKS : 0;
+    world.push({ x: 106, y: 276, radius: 60 + 40 * rest, color: WARM, intensity: 1.0 + 2.0 * rest, shadow: false });
+  }
+  for (const a of room.actors ?? []) {
+    if (a.kind === "warden" && a.alive && a.state === "tell") world.push({ x: a.x - a.face * 12, y: a.feet - 42, radius: 50, color: [1.0, 0.86, 0.66], intensity: 1.6 * (a.timer / 30), shadow: false });
+  }
+  for (const h of room.hazards ?? []) {
+    if (h.kind === "cart") world.push({ x: h.x, y: h.feet - 38, radius: 70, color: FORGE, intensity: 1.0, shadow: false });
+    if (h.kind !== "drip") continue;
+    const d = h.at(room.age);
+    if (d.kind === "form" && d.grow > 0.3) world.push({ x: h.x, y: h.tip + 3, radius: 40, color: FORGE, intensity: 0.9 * d.grow, shadow: false });
+    if (d.kind === "fall") world.push({ x: h.x, y: d.y, radius: 40, color: FORGE, intensity: 1.0, shadow: false });
+    if (d.kind === "splash") world.push({ x: h.x, y: h.feet - 4, radius: 60, color: FORGE, intensity: 1.6 * (1 - d.t / 10), shadow: false });
   }
   for (const d of room.doors) if (d.mode === "walk" && !spec.gates?.includes(d.id)) world.push({ x: d.x, y: d.feet - 18, radius: 60, color: [0.62, 0.60, 0.86], intensity: 0.7, shadow: false });
   const lights = world
@@ -692,3 +710,197 @@ export function quarryLighting(game, spec = ROOMS[game.room.id], camX = game.cam
 }
 
 export const QUARRY_ROOMS = Object.keys(ROOMS);
+
+// ---- Teachers (Milestone 3.5) ------------------------------------------------------------------
+
+const W_IRON = [0.26, 0.26, 0.40], W_LIT = [0.50, 0.49, 0.68], W_DARK = [0.08, 0.08, 0.13];
+const W_HOOD = [0.07, 0.07, 0.11], W_HOOD_LIT = [0.22, 0.21, 0.32], W_RIM = [0.74, 0.70, 0.86];
+const W_APRON = [0.42, 0.22, 0.13], W_APRON_DARK = [0.22, 0.11, 0.07], W_SLIT = [1.0, 0.62, 0.26];
+const HOT_WHITE = [1.0, 0.90, 0.72], W_FLASH = [0.78, 0.78, 0.92];
+// The Warden, facing right: a hunched hood with an iron cage over the lit slit, broad riveted
+// pauldrons, an iron coat, a long rust apron and heavy boots; a pale rim light down its back.
+const WARDEN_SPRITE = [
+  "........rrrrr.........",
+  "......rrhhhhhr........",
+  ".....rhhhhhhhhr.......",
+  "....rhhhhhhhhhhr......",
+  "...rhhhhhhhddddd......",
+  "..rhhhhhhhdsbsbsd.....",
+  "..rhhhhhhhdbdbdbd.....",
+  ".rhhhhhhhhhddddd......",
+  ".rhhhhhhhhhhhhh.......",
+  ".rhhIIIIhhhhIIIIIr....",
+  ".rhIivivIhhIivivvIr...",
+  ".rhiiiiiiiiiiiiiiid...",
+  "..rhiiiiiiiiiiiiid....",
+  "..rhiiiiiiiiiiiiid....",
+  "..rhiiiiiiiiiiiid.....",
+  "..rhddddddIIdddd......",
+  "..rhaaaaaaaaaaar......",
+  "..rhaaaaaaAaaaar......",
+  "..rhaaaaaaAaaaar......",
+  "..rhaaaaaaAaaaar......",
+  "..rhaaaaaaAaaaar......",
+  "..rhaaaaaaAaaaar......",
+  "...rhaaaaaAaaaar......",
+  "...rhaaaaaAaaar.......",
+  "...rhAAAAAAAAAr.......",
+  "....hdd....dr.........",
+  "....hdd....dr.........",
+  ".....dd....dr.........",
+  "....ddd....ddd........",
+  "....dddd...dddd.......",
+];
+const WARDEN_INK = {
+  h: [[0.11, 0.11, 0.16]], r: [[0.74, 0.70, 0.88], 0.45], i: [[0.36, 0.36, 0.54]], I: [[0.60, 0.59, 0.80], 0.05],
+  v: [[0.70, 0.66, 0.80], 0.25], d: [[0.06, 0.06, 0.10]], b: [[0.60, 0.59, 0.80], 0.1], s: [[1.0, 0.62, 0.26], 1.0],
+  a: [[0.54, 0.28, 0.15]], A: [[0.28, 0.14, 0.08]],
+};
+
+function line(rect, x0, y0, x1, y1, color, m, gap = 1) {
+  const n = Math.max(1, Math.round(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
+  for (let i = 0; i <= n; i += gap) rect(Math.round(x0 + ((x1 - x0) * i) / n), Math.round(y0 + ((y1 - y0) * i) / n), 1, 1, color, m);
+}
+
+// The Slag Warden (refs/locked/slag-warden.png and its lock note): a hooded quarry guard in
+// indigo iron with a rust-brown apron, an iron cage over a lit slit for a face, and a flat
+// toothed rake head on a chain at the end of its haft. Beats: the drag (patrol), the rake
+// reared back over the shoulder with its teeth going white-hot (the tell), the head flung
+// along the floor trailing slag sparks (the sweep), then bent over it (the punish).
+function drawWarden(rect, actor, tick) {
+  if (!actor.alive && Math.floor(actor.dying / 3) % 2) return;
+  const f = actor.face, x = Math.round(actor.x), F = Math.round(actor.feet), st = actor.state ?? "patrol";
+  const flash = actor.flash > 0 || !actor.alive, c = col => (flash ? W_FLASH : col);
+  const m = { z: 0.15 };
+  // P: a rect at a forward offset dx from the centre (mirrored when facing left).
+  const X = dx => x + f * dx;
+  const lean = st === "tell" ? -2 : st === "sweep" || st === "retract" ? 1 : st === "recover" ? 3 : 0;
+  const bob = st === "patrol" && Math.floor(actor.age / 10) % 2 ? 1 : 0;
+  const top = F - 30 + bob + (st === "recover" ? 2 : 0);
+  // The body from its sprite (facing right, centre column 10); the upper body leans with the beat.
+  WARDEN_SPRITE.forEach((line, r) => {
+    const shift = r <= 15 ? lean : 0, y = F - 30 + r + (r <= 24 ? bob : 0) + (st === "recover" && r <= 15 ? 3 : st === "recover" && r <= 24 ? 1 : 0);
+    for (let col = 0; col < line.length;) {
+      const ch = line[col];
+      let len = 1;
+      while (line[col + len] === ch) len++;
+      if (ch !== ".") {
+        const [color, e] = WARDEN_INK[ch];
+        const dx = col - 10 + shift;
+        rect(f > 0 ? x + dx : x - dx - len, y, len, 1, ch === "s" ? color : c(color), e ? { z: 0.15, e: ch === "s" && !actor.alive ? 0.2 : e } : m);
+      }
+      col += len;
+    }
+  });
+  // The haft, its chain and the rake head.
+  const glow = st === "tell" ? actor.timer / 30 : 0;
+  const head = (hx, hy, hot) => {
+    const teeth = hot > 0 ? HOT_WHITE : W_LIT, mm = hot > 0 ? { z: 0.15, e: 0.3 + 1.2 * hot } : m;
+    rect(hx - 5, hy, 10, 3, c(W_IRON), m); rect(hx - 5, hy, 10, 1, c(W_RIM), { z: 0.15, e: 0.2 });
+    for (const t of [-5, -2, 1, 4]) rect(hx + t, hy + 3, 1, 2, flash ? W_FLASH : teeth, mm);
+  };
+  const hand = { x: X(st === "tell" ? 0 : 7 + lean), y: st === "tell" ? top + 10 : F - 14 };
+  if (st === "tell") {
+    const tip = { x: X(-12), y: top - 12 };
+    line(rect, hand.x, hand.y, tip.x, tip.y, c(TIMBER.light), m);
+    const sway = Math.round(Math.sin(actor.timer * 0.4));
+    line(rect, tip.x, tip.y, tip.x + sway, tip.y + 4, c(STRAP.light), m, 2);
+    head(tip.x + sway, tip.y + 5, glow);
+    if (glow > 0.5) rect(tip.x + sway - 1, tip.y + 2, 3, 2, HOT_WHITE, { z: 0.15, e: 1.5 * glow });
+  } else if (st === "sweep" || st === "retract") {
+    const tip = { x: X(16), y: F - 8 }, hx = X(10 + (actor.rake ?? 0) + 4);
+    line(rect, hand.x, hand.y, tip.x, tip.y, c(TIMBER.light), m);
+    const link = { z: 0.15, e: 0.15 };
+    line(rect, tip.x, tip.y, X(18), F - 3, c(STRAP.light), link, 2);
+    line(rect, X(18), F - 3, hx, F - 3, c(STRAP.light), link, 2);
+    head(hx, F - 6, st === "sweep" ? 0.4 : 0);
+    if (st === "sweep") for (let d = 4; d < (actor.rake ?? 0); d += 2) {
+      const k = d / Math.max(1, actor.rake);
+      if (hash(d, Math.floor(tick / 2)) < 0.45 - 0.35 * k) continue;
+      rect(X(10 + d), F - 1 - Math.floor(hash(tick, d) * (1 + 4 * k)), k > 0.8 ? 2 : 1, 1, k > 0.6 ? SLAG.hot : SLAG.glow, { z: 0.15, e: 0.6 + 1.0 * k });
+    }
+  } else {
+    const down = st === "recover";
+    const tip = { x: X(down ? 17 : 14), y: down ? F - 4 : F - 10 };
+    line(rect, hand.x, hand.y + (down ? 3 : 0), tip.x, tip.y, c(TIMBER.light), m);
+    line(rect, tip.x, tip.y, X(down ? 21 : 16), F - 5, c(STRAP.light), m, 2);
+    head(X(down ? 21 : 16), F - 6, down ? Math.max(0, 0.5 * (1 - actor.timer / 24)) : 0);
+  }
+  // The Vessel's eye sees the sweep's reach while it tells: a faint scorch along the floor.
+  if (st === "tell" && actor.timer > 10) {
+    const reach = 84;
+    for (let d = 12; d < reach; d += 6) rect(X(10 + d), F - 1, 2, 1, SLAG.glow, { z: 0.15, e: 0.15 * glow });
+  }
+}
+export const ACTOR_ART = { warden: drawWarden };
+
+// The slag cart: a riveted iron tub on two wheels, heaped with slag glowing through its crust.
+// 40 px wide, 36 px from rail to the heap's crown, which is the pogo anchor.
+function slagCart(rect, cart, tick) {
+  const x = Math.round(cart.x), F = cart.feet, m = { z: 0.2 };
+  for (const wx of [x - 12, x + 12]) {
+    rect(wx - 3, F - 7, 6, 6, W_DARK, m); rect(wx - 2, F - 8, 4, 8, W_DARK, m);
+    const a = cart.x / 3 + (wx > x ? 1 : 0);
+    rect(Math.round(wx + Math.cos(a) * 2), Math.round(F - 4 + Math.sin(a) * 2), 1, 1, RIVET, m);
+    rect(wx, F - 4, 1, 1, STRAP.light, m);
+  }
+  rect(x - 16, F - 9, 32, 2, W_DARK, m);
+  rect(x - 18, F - 23, 36, 14, W_IRON, m);
+  rect(x - 18, F - 23, 1, 14, W_LIT, { ...m, nx: -0.6 });
+  rect(x + 17, F - 23, 1, 14, W_DARK, m);
+  for (const bx of [x - 12, x, x + 12]) {
+    rect(bx - 1, F - 23, 3, 14, STRAP.base, m);
+    rect(bx, F - 21, 1, 1, RIVET, { ...m, e: 0.1 }); rect(bx, F - 13, 1, 1, RIVET, { ...m, e: 0.1 });
+  }
+  rect(x - 20, F - 26, 40, 3, W_IRON, m);
+  rect(x - 20, F - 26, 40, 1, STRAP.light, { ...m, ny: -0.8 });
+  // The heap: crust with lit cracks, crowned at 36 px.
+  const rows = [36, 32, 28, 22, 14, 8];
+  rows.forEach((w, i) => rect(x - w / 2, F - 27 - i * 2, w, 2, SLAG.crust, m));
+  for (let i = 0; i < 9; i++) {
+    const cx = x - 14 + Math.floor(hash(i, 7) * 28), cy = F - 28 - Math.floor(hash(i, 3) * 7);
+    if (Math.abs(cx - x) > 16 - (F - 28 - cy) * 2) continue;
+    const flick = 0.7 + 0.3 * hash(i, Math.floor(tick / 5));
+    rect(cx, cy, 2, 1, i % 3 ? SLAG.glow : SLAG.hot, { ...m, e: 0.9 * flick });
+  }
+  rect(x - 3, F - 36, 6, 1, SLAG.glow, { ...m, e: 0.5 });
+}
+
+// A drip chain from the vault (top) to its hook (tip): molten iron forms on the hook, falls
+// and splashes on the glowing mark below, which flares as the drop forms.
+function slagDrip(rect, d, age, top) {
+  const m = { z: 0.21 }, s = d.at(age), x = d.x, F = d.feet;
+  chain(rect, x, top, d.tip);
+  rect(x - 1, d.tip, 3, 2, IRON.base, m);
+  if (s.kind === "form") {
+    // A teardrop swelling under the hook: a thin neck, then a rounding body that stretches.
+    const g = s.grow, body = 1 + Math.round(g * 2), len = 1 + Math.round(g * 4);
+    rect(x, d.tip + 2, 1, len, SLAG.hot, { ...m, e: 0.8 + 1.0 * g });
+    rect(x - Math.floor(body / 2), d.tip + 2 + len, body, body + 1, SLAG.hot, { ...m, e: 0.8 + 1.2 * g });
+    if (body > 1) rect(x - Math.floor(body / 2), d.tip + 3 + len + body, body, 1, HOT_WHITE, { ...m, e: 1.4 * g });
+  }
+  if (s.kind === "fall") {
+    const y = Math.round(s.y);
+    rect(x - 1, y, 3, 5, SLAG.hot, { ...m, e: 1.5 });
+    rect(x, y - 8, 1, 8, SLAG.glow, { ...m, e: 0.8 });
+    rect(x - 1, y - 3, 3, 1, SLAG.glow, { ...m, e: 0.7 });
+  }
+  const warn = s.kind === "form" ? s.grow : s.kind === "fall" ? 1 : s.kind === "splash" ? 1 - s.t / 10 : 0;
+  // The mark: a scorched patch on the floor, pulsing as the drop forms and flaring as it lands.
+  const pulse = s.kind === "form" ? 0.5 + 0.5 * Math.sin(s.t * 0.35) : 1;
+  const k = 0.5 + 0.9 * warn * pulse, mk = { z: 0.185, o: 1 };
+  rect(x - 8, F - 1, 17, 3, SLAG.crust, mk);
+  rect(x - 7, F - 1, 15, 1, SLAG.glow, { ...mk, e: 0.6 * k });
+  rect(x - 4, F - 1, 9, 2, SLAG.glow, { ...mk, e: 0.8 * k });
+  rect(x - 2, F - 1, 5, 2, SLAG.hot, { ...mk, e: 1.1 * k });
+  rect(x - 1, F + 1, 3, 1, SLAG.hot, { ...mk, e: 0.7 * k });
+  rect(x - 5, F - 2, 11, 1, SLAG.glow, { z: 0.185, e: 0.35 * warn * pulse });
+  if (s.kind === "splash") {
+    const t = s.t;
+    rect(x - 2, F - 3, 5, 2, SLAG.hot, { ...m, e: 1.4 * (1 - t / 10) });
+    for (const k of [-1, 1]) for (const [sp, hgt] of [[1, 7], [2, 4], [3, 2]]) {
+      const px = x + k * (1 + Math.round(sp * t * 0.8)), py = F - 2 - Math.max(0, Math.round(hgt - Math.abs(t - hgt / 2) * 1.2));
+      rect(px, py, 1, 1, sp === 1 ? SLAG.hot : SLAG.glow, { ...m, e: 1.2 });
+    }
+  }
+}
