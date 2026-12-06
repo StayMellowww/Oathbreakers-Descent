@@ -38,7 +38,7 @@ export const WEAPONS = [
 export const RELICS = [
   { id:"censer", name:"Censer of Wrath", loss:"Third-hit ember burst" },
   { id:"wings", name:"Wings of Pride", loss:`${Math.round(WINGS_RISE)} px second jump` },
-  { id:"chalice", name:"Chalice of Gluttony", loss:"+1 Mask Focus echo" },
+  { id:"chalice", name:"Chalice of Gluttony", loss:"+1 Ward Focus echo" },
   { id:"aegis", name:"Aegis of Sloth", loss:"Timed frontal guard" },
   { id:"crown", name:"Gilded Crown of Greed", loss:"Delayed +3 Soul tithe" },
   { id:"veil", name:"Veil of Envy", loss:"Shadow dash and its invulnerable window" },

@@ -13,6 +13,7 @@ Canon adopted on 2026-12-05 from the owner's notes ("Lore and character ideas") 
 
 ## Mechanics in the story
 
+- **Wards** are the Vessel's health (owner, 2026-12-05; V1 called them Masks): blessed protections stitched into its linen. Code keeps the internal names (`hp`, `masksByLoss`).
 - **Relics are tuning forks**, one keyed to each seal. Impaling a Relic at its wing's arch rings the seal open and strips a piece of the Church's armour from the Vessel (the level-down system; abilities are only ever taken away).
 - **Sins are weight, not power.** When a Keeper falls, its Relic draws the Keeper's Sin into the Vessel and one lock on the Great Door breaks. Sins give no stats. NPCs notice them; Cassian fears the unshielded mind will turn monstrous.
 - **The heartbeat.** As the Church's plate comes off, the Vessel's clockwork double knock gives way to a human pulse. Maelis tracks it ("Listen to my heart", one line per Relic given).

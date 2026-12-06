@@ -165,7 +165,7 @@ function start() {
     }
     if (game.player.hp !== shownHealth) {
       shownHealth = game.player.hp;
-      masks.textContent = `Masks ${shownHealth}/3`;
+      masks.textContent = `Wards ${shownHealth}/3`;
     }
   }
 

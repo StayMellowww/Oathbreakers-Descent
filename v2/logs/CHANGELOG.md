@@ -477,6 +477,7 @@
   - Five panels are the owner's mockups, cropped from `refs/owner-concepts/`.
   - Wings and the Vessel were regenerated in that style, with the Vessel in black. Critic-picked, ≈ $0.24.
   - Panels are 16:9 now. The verifier also checks "mankind" and "miracle". [Review](../docs/reviews/m02b-npcs.md#prologue-from-the-owners-mockups)
+- **Masks are now Wards** (owner): the health unit's name changes in the HUD, the inventory, and the Chalice and Greatsword text. Internal names are unchanged.
 - **Inventory shell** (2b):
   - New `src/game/inventory.js` and an `#inventory` overlay with three tabs: the seven Relics, the Armory (eight weapons with bars) and Confessions & Remembrances.
   - I or View/Start opens it and pauses the game. Keyboard, pad and mouse all work.
