@@ -11,7 +11,8 @@ import { Practice } from "../src/game/practice.js";
 import { POSES, VESSEL_PALETTE, VesselRig, drawVessel, vesselFittings, vesselPose } from "../src/game/vessel-rig.js";
 import { paintGreybox } from "../src/game/greybox-art.js";
 import { hubRooms, hubRoute, wallJumpProfile } from "./hub-routes.mjs";
-import { ASK, FINAL_WARNING, NAMES } from "../src/game/narrative.js";
+import { ASK, CONFESSIONS, FINAL_WARNING, NAMES, ROLAND_CONFESSION_RESPONSES } from "../src/game/narrative.js";
+import { FADE_MS, PROLOGUE, Prologue } from "../src/game/prologue.js";
 import { FIGURES, drawNpc } from "../src/game/npc-rig.js";
 import { conversation, speakerX } from "../src/game/npcs.js";
 
@@ -572,15 +573,46 @@ function conversations() {
   return report;
 }
 
+// Prologue: a press during the fade finishes it, the next press turns the panel; it ends after the
+// closing charge; cancel skips. It tells the Church's version and ends with the Vessel's orders.
+// Seven Confessions, one per wing, each with Roland's reply.
+function prologueCheck() {
+  const p = new Prologue();
+  p.step({}, FADE_MS / 3);
+  assert(p.alpha > 0 && p.alpha < 1, "The first panel fades in");
+  p.step({ confirm: true }, 16);
+  assert.equal(p.index, 0, "A press during the fade finishes it");
+  assert.equal(p.alpha, 1);
+  let presses = 1;
+  while (!p.done && presses < 40) { p.step({ confirm: true }, 16); p.step({ confirm: true }, 16); presses += 2; }
+  assert(p.done, "The prologue ends after its last panel");
+  const skip = new Prologue();
+  skip.step({ cancel: true }, 16);
+  assert(!skip.done && skip.confirmSkip, "The first cancel asks before skipping");
+  skip.step({ confirm: true }, 16);
+  assert(!skip.confirmSkip, "A press dismisses the skip prompt");
+  skip.step({ cancel: true }, 16);
+  skip.step({ cancel: true }, 16);
+  assert(skip.done, "A second cancel skips the prologue");
+  const told = PROLOGUE.map(x => x.text.toLowerCase()).join(" ");
+  for (const idea of ["heaven and the abyss", "archbishop", "seven", "traitor", "great door", "ten years", "vessel", "fulfil the purpose"])
+    assert(told.includes(idea), `The prologue tells "${idea}"`);
+  assert(PROLOGUE.at(-1).final && !told.includes("demon on the throne"), "The prologue keeps the Church's version");
+  assert.equal(CONFESSIONS.length, 7);
+  assert.deepEqual(CONFESSIONS.map(c => c.sin), ["wrath", "pride", "gluttony", "sloth", "greed", "envy", "lust"]);
+  assert.equal(ROLAND_CONFESSION_RESPONSES.length, 7);
+  return { panels: PROLOGUE.length, confessions: CONFESSIONS.length };
+}
+
 const result = {
   profile: profile(), rooms: roomHeights(), route: traverse(), pogo: pogo(),
   movementWindows: coyoteAndBuffer(), corners: cornerCorrection(),
   clock: clockAndFeedback(), gamepad: gamepad(), ring: ringCrossing(), vessel: vesselRig(),
-  wallJump: wallJumpProfile(), hubRooms: hubRooms(), hub: hubRoute(), hubArt: hubArt(), npcs: conversations(),
+  wallJump: wallJumpProfile(), hubRooms: hubRooms(), hub: hubRoute(), hubArt: hubArt(), npcs: conversations(), prologue: prologueCheck(),
 };
 if (values.out) {
   const path = resolve(values.out);
   await mkdir(dirname(path), { recursive: true });
   await writeFile(path, JSON.stringify(result, null, 2) + "\n");
 }
-console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}).`);
+console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows, ${result.route.checkpoints.length} traversal checkpoints, a fixed camera row, the ${result.route.deepestFall.distance} px drop shake, pogo ledge, the measured run, jump and dash profile, ${result.corners.length} corner cases, controller input, impact timing, ${result.vessel.poses} Vessel poses, the lit Ring crossing (${result.ring.surfaces} raised surfaces, ${result.ring.lights.zero}/${result.ring.lights.full} lights), the wall jump (${result.wallJump.climb240.kicks} kicks up a 240 px face), the Narthex hub route (${result.hub.checkpoints.length} checkpoints, ${result.hub.doors.length} doors, ${result.hub.wallJumps} wall jumps, zero Relics) and ${result.npcs.length} NPC conversations (${result.npcs.map(n => `${n.id} ${n.topics} topics`).join(", ")}), the ${result.prologue.panels}-panel prologue and ${result.prologue.confessions} Confessions.`);

@@ -456,3 +456,8 @@
   - New [STORY](../docs/design/STORY.md); [WORLD](../docs/design/WORLD.md) has the new premise and map.
   - `narrative.js` is rewritten: new titles (Bound Archangel, Crusader of the Gilded Order, Blindfolded Archivist), new standing questions (including Cassian's "The Sins"), and Maelis's heartbeat now runs from clockwork to a human pulse.
   - The verifier's plot keywords are updated. A narrative critic round asked for one more round; all 17 findings are applied. [Review](../docs/reviews/m02b-npcs.md#narrative-revision-owner-2026-12-05)
+- **Story follow-ups and prologue** (owner, 2026-12-05):
+  - Relic altars by each arch are approved. The sealing was ten years ago. Cassian's arc is tool, then pride, then guilt.
+  - Seven Confessions, one per wing (`CONFESSIONS`), each with its own reply from Roland, and `ROLAND_COUNTERSIGN` after the seventh.
+  - New `src/game/prologue.js`: a seven-panel prologue in the Church's version, as a DOM overlay. It fades in panel by panel, asks before skipping, and plays once per browser (`?prologue` replays it).
+  - The verifier checks the prologue and the Confessions. A critic round was run, and every finding is applied. [Review](../docs/reviews/m02b-npcs.md#story-follow-ups-and-the-prologue-owner-2026-12-05)

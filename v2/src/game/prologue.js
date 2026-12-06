@@ -1,0 +1,50 @@
+// The prologue shown before the descent: the world as the common folk know it, which is the
+// Church's version (docs/design/STORY.md). The truth (a demon on the throne, heroes not traitors)
+// is left for the NPCs and the Confessions to reveal.
+//
+// Each panel fades in; a press finishes the fade, then turns the panel. Cancel asks once
+// (`confirmSkip`), and a second cancel skips to the end.
+// `art` names the panel's picture slot (placeholder tints until the owner picks the art route).
+
+export const PROLOGUE = [
+  { art: "war", text: "For an age, heaven and the Abyss made war upon the world. Angels fell burning in the fields, and demons climbed from the deep places to meet them." },
+  { art: "reliquary", text: "The faithful fled to the Grand Reliquary, and the Church stood between them and the dark. At its head stood His Eminence, the Archbishop." },
+  { art: "victory", text: "Under his banners the tide was turned. The Abyss was driven back below, and the bells of the Reliquary rang for a year." },
+  { art: "betrayal", text: "Then seven of his champions turned traitor. Ten years ago, corrupted by the very Sins they had sworn to fight, they struck at His Eminence in his own sanctum and sealed him behind the Great Door." },
+  { art: "wings", text: "The seven hid themselves in seven wings below, each behind a seal of their own sin: Wrath, Pride, Gluttony, Sloth, Greed, Envy and Lust. Their followers were rounded up and punished, as traitors must be." },
+  { art: "vessel", text: "While the seven live, the Door stays shut. So the Church's smith was commanded to make a servant who could walk where no mortal could. A saint of linen and salt. A Vessel." },
+  { art: null, final: true, text: "You were sworn at your forging to the Church's service. Go down into the seven wings and put the heretical traitors to death.\nFulfil the purpose for which you were made." },
+];
+
+export const FADE_MS = 900;      // each panel fades in over this long
+export const FINAL_MS = 1600;    // the closing charge fades in slower
+
+export class Prologue {
+  constructor(panels = PROLOGUE) {
+    Object.assign(this, { panels, index: 0, age: 0, done: false, instant: false, press: false, skip: false, confirmSkip: false });
+  }
+
+  get panel() { return this.panels[this.index] ?? null; }
+  get fade() { return this.panel?.final ? FINAL_MS : FADE_MS; }
+  // 0 to 1: how far the current panel has faded in.
+  get alpha() { return this.instant ? 1 : Math.min(1, this.age / this.fade); }
+
+  // input: { confirm, cancel } as fresh presses; ms: real time since the last step.
+  step(input, ms) {
+    if (this.done) return;
+    if (this.skip || input.cancel) {
+      this.skip = false;
+      if (this.confirmSkip) { this.done = true; return; }
+      this.confirmSkip = true;
+    }
+    const confirm = input.confirm || this.press;
+    this.press = false;
+    if (confirm) this.confirmSkip = false;
+    this.age += ms;
+    if (!confirm) return;
+    if (this.alpha < 1) { this.age = this.fade; return; }
+    this.index++;
+    this.age = 0;
+    if (this.index >= this.panels.length) this.done = true;
+  }
+}

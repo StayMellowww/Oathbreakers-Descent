@@ -1,6 +1,6 @@
 # World and room map
 
-A demon sits behind the Great Door at the foot of the Reliquary, sealed there with the seven heroes who tore his Sins from him. His Church sends the Vessel to kill those heroes, the seven Keepers, and open the Door. Each Relic impaled opens a wing and takes armour from the Vessel; each Keeper killed breaks one of the Door's seven locks. The five Confessions, countersigned by Roland, prove the Archbishop a usurper. The full canon is in [STORY](STORY.md); it replaces the V1 oath premise ([V1 narrative and cast](../../../docs/NARRATIVE_AND_NPCS.md)).
+A demon sits behind the Great Door at the foot of the Reliquary, sealed there with the seven heroes who tore his Sins from him. His Church sends the Vessel to kill those heroes, the seven Keepers, and open the Door. Each Relic impaled opens a wing and takes armour from the Vessel; each Keeper killed breaks one of the Door's seven locks. The seven Confessions (one per wing), countersigned by Roland, prove the Archbishop a usurper. The full canon is in [STORY](STORY.md); it replaces the V1 oath premise ([V1 narrative and cast](../../../docs/NARRATIVE_AND_NPCS.md)).
 
 ## Narthex
 
@@ -24,21 +24,21 @@ In Milestone 2b, build the Ring crossing as a single 640×360 screen with a fixe
                 Vespera at the Door · then the Archbishop (Ending B)
 ```
 
-The Ring moves below and becomes the centre of the Door (owner direction 2026-12-05). Proposal, not yet built: the lift reaches the Door from the start, so the Vessel can watch its seven locks break as Keepers fall, and each arch gets its own Relic altar, and the matching socket in the Door's Ring fills and glows when a Relic is impaled there. The hub's centre room keeps its approved art as the Narthex crossing until the hub rework. After the Door opens, Vespera guards it; Ending B continues to the Archbishop. See [STORY](STORY.md#the-finale).
+The Ring moves below and becomes the centre of the Door (owner direction 2026-12-05). Approved by the owner (2026-12-05), not yet built: each arch gets its own Relic altar, and the matching socket in the Door's Ring fills and glows when a Relic is impaled there. Proposal: the lift reaches the Door from the start, so the Vessel can watch its seven locks break as Keepers fall. The hub's centre room keeps its approved art as the Narthex crossing until the hub rework. After the Door opens, Vespera guards it; Ending B continues to the Archbishop. See [STORY](STORY.md#the-finale).
 
 ## Seven wings
 
-Read each row from its Narthex arch to its Keeper. Every listed route link supports travel both ways outside an active encounter. The active trial ends in a committed victory and a return to the crossing, or a checkpoint retry on death. A cleared wing remains explorable for missed Confessions. Room names and new spatial arrangements below are design proposals. Keeper identities, Confession assignments and pairing keys come from V1.
+Read each row from its Narthex arch to its Keeper. Every listed route link supports travel both ways outside an active encounter. The active trial ends in a committed victory and a return to the crossing, or a checkpoint retry on death. A cleared wing remains explorable for missed Confessions. Room names and new spatial arrangements below are design proposals. Keeper identities and pairing keys come from V1. Confessions are one per wing (owner, 2026-12-05): C1–C7 in wing order, the texts in STORY.
 
 | ID · wing | Main room route | Side room and return | Keeper and material cues |
 | --- | --- | --- | --- |
-| 0 · Iron Cinder-Quarry | Furnace Walk → Slag Stairs ↓ → Offering Floor → Cinder-Anvil | C1 in the Assayer's Loft above Slag Stairs, with a stair and bell route. Assay flue to 4. | Malakor. Indigo quarry stone, iron rivets, amber slag and copper haze. |
-| 1 · Gilded Spire | Pilgrim Landing → Bell Shaft ↑ → Choir Landing → Gilded Spire trial | C2 in the Choir Archive on a base-jump loop off the landing. Rope walk to 3. | Aurelia. Pale distance, cold height, gilded iron and stained-glass shafts. |
-| 2 · Osseous Maw | Rib Walk → Cistern Steps ↓ → Offering Table → Gullet-Vault | Cistern lever exposes a return stair. Linen cartway to 6. | Vorag. Stone ribs, drained channels, wax and muted bile. |
-| 3 · Clockwork Cloister | Sundial Court → Counterweight Stair ↑ → Sleeping Gallery → Dormitory | C3 in the Keeper's Workshop off the gallery. Rope walk to 1. | Obediah. Bronze bells, iron chain and dusty indigo light. |
-| 4 · Vault of Gilded Sorrow | Counting Hall → Balance Bridge → Hoard Descent ↓ → Hoard Chamber | C4 in the Ledger Room off the bridge. Assay flue to 0. | Midas-Vane. Obsidian plinths, dull brass and narrow gold light. |
-| 5 · Mirror-Spire Gardens | Pale Terrace → Reflecting Stair ↑ → Mirror Court → Shattered Hall | Silvered corridor links the terrace and court from two entrances. | Syrinx. Pale flora, indigo reflections and cold silver highlights. |
-| 6 · Ruby Sanctum | Votive Aisle → Candle Tiers ↓ → Pyre Altar → Heart-Forge | C5 in the Votive Niche off Candle Tiers. Linen cartway to 2. | Ignis. Layered crimson cloth, white wax, soot and amber wicks. |
+| 0 · Iron Cinder-Quarry | Furnace Walk → Slag Stairs ↓ → Offering Floor → Cinder-Anvil | C1 (Yseld) in the Assayer's Loft above Slag Stairs, with a stair and bell route. Assay flue to 4. | Malakor. Indigo quarry stone, iron rivets, amber slag and copper haze. |
+| 1 · Gilded Spire | Pilgrim Landing → Bell Shaft ↑ → Choir Landing → Gilded Spire trial | C2 (Ansel) in the Choir Archive on a base-jump loop off the landing. Rope walk to 3. | Aurelia. Pale distance, cold height, gilded iron and stained-glass shafts. |
+| 2 · Osseous Maw | Rib Walk → Cistern Steps ↓ → Offering Table → Gullet-Vault | C3 (Brann) in the drained channel below Cistern Steps. Cistern lever exposes a return stair. Linen cartway to 6. | Vorag. Stone ribs, drained channels, wax and muted bile. |
+| 3 · Clockwork Cloister | Sundial Court → Counterweight Stair ↑ → Sleeping Gallery → Dormitory | C4 (Obediah) in the Keeper's Workshop off the gallery. Rope walk to 1. | Obediah. Bronze bells, iron chain and dusty indigo light. |
+| 4 · Vault of Gilded Sorrow | Counting Hall → Balance Bridge → Hoard Descent ↓ → Hoard Chamber | C5 (Odile) in the Ledger Room off the bridge. Assay flue to 0. | Midas-Vane. Obsidian plinths, dull brass and narrow gold light. |
+| 5 · Mirror-Spire Gardens | Pale Terrace → Reflecting Stair ↑ → Mirror Court → Shattered Hall | C6 (Syrinx) behind a false mirror in Mirror Court. Silvered corridor links the terrace and court from two entrances. | Syrinx. Pale flora, indigo reflections and cold silver highlights. |
+| 6 · Ruby Sanctum | Votive Aisle → Candle Tiers ↓ → Pyre Altar → Heart-Forge | C7 (Perrin) in the Votive Niche off Candle Tiers. Linen cartway to 2. | Ignis. Layered crimson cloth, white wax, soot and amber wicks. |
 
 Keep stable passage IDs `0-4` (assay flue), `1-3` (rope walk), `2-6` (linen cartway), and `5-5` (silvered corridor). Author persistent latches and distinct portal landings at both ends. The demo includes the Narthex and Wrath only, with the paired full-game passage sealed.
 

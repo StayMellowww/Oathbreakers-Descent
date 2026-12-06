@@ -6,6 +6,7 @@ import { Practice } from "./game/practice.js";
 import { ROOM_IDS } from "./game/rooms.js";
 import { VIEWS } from "./engine/renderer.js";
 import { figurePlace } from "./game/npc-rig.js";
+import { Prologue } from "./game/prologue.js";
 
 const canvas = document.querySelector("#game");
 const error = document.querySelector("#error");
@@ -20,6 +21,10 @@ const speechTyped = document.querySelector("#speech-typed");
 const speechFull = document.querySelector("#speech-full");
 const topicList = document.querySelector("#topics");
 const talkHint = document.querySelector("#talk-hint");
+const prologueBox = document.querySelector("#prologue");
+const prologueArt = document.querySelector("#prologue-art");
+const prologueText = document.querySelector("#prologue-text");
+const prologueHint = document.querySelector("#prologue-hint");
 const query = new URLSearchParams(location.search);
 const verify = query.has("verify");
 const keyboardHelp = controls.textContent;
@@ -29,6 +34,11 @@ const gameplayKeys = new Set([
   "Space", "KeyJ", "KeyK", "KeyQ", "KeyU", "KeyC", "KeyM", "KeyL", "ShiftLeft", "ShiftRight",
   "KeyV", "KeyR", "KeyG",
 ]);
+// The prologue plays before the game, unless a room is asked for (?prologue forces it).
+// It plays once per browser (localStorage); ?prologue always plays it.
+const seenKey = "oathbreaker.prologueSeen";
+const showPrologue = !verify && (query.has("prologue") || (!query.has("room") && !safeGet(seenKey)));
+function safeGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
 const startRoom = ROOM_IDS.includes(query.get("room")) ? query.get("room") : "chamber";
 
 const ROOM_LABELS = {
@@ -53,6 +63,7 @@ function start() {
   const test = { paused: false, frame: null, drawing: null };
   let audioPending = null;
   let shownRoom, shownDevice, shownHealth;
+  let prologue = showPrologue ? new Prologue() : null, prologueShown = { index: -1, device: null }, lastNow = null;
   const shownTalk = { talk: null, page: null, shown: -1, menu: null, choice: -1, layout: "", device: null };
 
   // The dialogue box follows the presentation rectangle; --u is one logical pixel in CSS pixels.
@@ -168,7 +179,14 @@ function start() {
   dialogue.addEventListener("click", () => { if (game.talk && !game.talk.menu) game.talk.press = true; canvas.focus({ preventScroll: true }); });
   document.querySelector("#reset").addEventListener("click", reset);
   canvas.addEventListener("pointerdown", unlockAudio);
+  prologueBox.addEventListener("click", () => { if (prologue) prologue.press = true; canvas.focus({ preventScroll: true }); });
   addEventListener("keydown", event => {
+    if (prologue && !event.repeat && (event.code === "Escape" || event.code === "Enter")) {
+      event.preventDefault();
+      if (event.code === "Escape") prologue.skip = true;
+      else prologue.press = true;
+      return;
+    }
     if (game.talk && !event.repeat && (event.code === "Escape" || event.code === "Enter" || /^Digit[1-9]$/.test(event.code))) {
       event.preventDefault();
       if (event.code === "Escape") game.talk.closed = true;
@@ -208,9 +226,44 @@ function start() {
   });
   canvas.addEventListener("webglcontextrestored", () => { error.hidden = true; });
 
+  // The prologue overlay: one panel at a time over a black frame. The game waits behind it.
+  function renderPrologue() {
+    if (prologue.index !== prologueShown.index) {
+      const panel = prologue.panel;
+      prologueShown.index = prologue.index;
+      prologueBox.classList.toggle("final", Boolean(panel.final));
+      prologueArt.hidden = !panel.art;
+      prologueArt.dataset.art = panel.art ?? "";
+      prologueText.textContent = panel.text;
+      prologueBox.hidden = false;
+    }
+    prologueBox.style.setProperty("--fade", prologue.alpha.toFixed(3));
+    const hintKey = `${input.device}:${prologue.confirmSkip}`;
+    if (hintKey !== prologueShown.device) {
+      prologueShown.device = hintKey;
+      const keys = input.device === "keyboard" ? ["Space or J", "Esc"] : ["A", "B"];
+      prologueHint.textContent = prologue.confirmSkip ? `Press ${keys[1]} again to skip · ${keys[0]} to continue` : `${keys[0]} to continue · ${keys[1]} to skip`;
+    }
+  }
+
+  function stepPrologue(now) {
+    for (const event of input.poll(now)) input.queuePad(event);
+    const s = input.sample();
+    prologue.instant = reduced.matches;
+    prologue.step({ confirm: s.jump || s.command === "attack", cancel: s.command === "dash" }, Math.min(100, now - (lastNow ?? now)));
+    if (!prologue.done) return renderPrologue();
+    prologue = null;
+    prologueBox.hidden = true;
+    try { localStorage.setItem(seenKey, "1"); } catch { /* private mode: it plays again next time */ }
+    input.clear();
+    clock.reset();
+    canvas.focus({ preventScroll: true });
+  }
+
   function frame(now) {
     requestAnimationFrame(frame);
-    if (renderer.lost || document.hidden) return;
+    if (renderer.lost || document.hidden) { lastNow = null; return; }
+    if (prologue) { stepPrologue(now); lastNow = now; return; }
     const workStart = performance.now();
     let simulationMs = 0;
     game.instantText = reduced.matches;

@@ -9,7 +9,7 @@ import {
 import { FIGURES } from "./npc-rig.js";
 
 // Campaign fields read here: kills (unique Keeper deaths), gates (Relics given), pages
-// (Confessions found, 0-4), presented, rolandRedeemed, witness. `pageTitle(i)` names a page.
+// (Confession ids found, 0-6), presented, rolandRedeemed, witness. `pageTitle(i)` names a page.
 export function conversation(id, s, pageTitle = null) {
   const k = Math.min(s.kills.length, 7), loss = s.gates.filter(Boolean).length;
   const view = { k, loss, pages: s.pages };
@@ -34,7 +34,7 @@ export function conversation(id, s, pageTitle = null) {
   }
   if (id === "roland" && s.presented.length) {
     const n = s.presented.length;
-    topics.push(["Challenge the roll", ROLAND_CHALLENGE[s.witness ? 3 : s.rolandRedeemed ? 2 : n < 3 ? 0 : 1]]);
+    topics.push(["Challenge the roll", ROLAND_CHALLENGE[s.witness ? 3 : s.rolandRedeemed ? 2 : n < 4 ? 0 : 1]]);
   }
   if (id === "roland" && s.rolandRedeemed) topics.push(["Ask where he stands", s.witness
     ? "“Beside you. Not behind a desk, and not behind an order.”"

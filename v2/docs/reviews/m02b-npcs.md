@@ -158,3 +158,47 @@ The verifier's plot check now looks for: the Abyss, the Archbishop, the demon, t
   - Cassian's lantern line now says "the first Vessel", and he "followed" the recipe.
 
 The `r7` captures still show the earlier text; the box and its 260-character limit are unchanged.
+
+## Story follow-ups and the prologue (owner, 2026-12-05)
+
+Owner decisions:
+- Relics are impaled at **altars by each wing's arch** (approved; not yet built).
+- The sealing was **ten years ago**.
+- **Cassian's arc runs tool, then pride, then guilt.** At K1–3 he is proud of his work ("Best work I ever did"). At K4 he hears the heartbeat and the pride turns. From K5 on it is guilt.
+- **There are seven Confessions**, one per wing. Followers of each hero left them, except Sloth's and Envy's, which the heroes Obediah and Syrinx wrote themselves. `CONFESSIONS` in `narrative.js` holds the item text. Roland has a reply for each page and countersigns after the seventh, whatever the order. The table is in [STORY](../design/STORY.md#mechanics-in-the-story).
+- **A prologue before the game**, telling the Church's version.
+
+**Prologue.** [`src/game/prologue.js`](../../src/game/prologue.js) holds seven panels: war, the Reliquary, victory, the betrayal ten years ago, the seven wings, the Vessel, and the closing charge (adapted from the owner's wording):
+
+> You were sworn at your forging to the Church's service. Go down into the seven wings and put the heretical traitors to death.
+> Fulfil the purpose for which you were made.
+
+How it plays:
+- It is a DOM overlay over black. Each panel fades in, and the charge fades in slower and in gold. Space, J, Enter or a click finishes the fade, then turns the panel.
+- Esc or B asks first ("Press Esc again to skip"), and a second press skips. Reduced motion shows panels whole.
+- It plays once per browser, before the default start, and `?prologue` replays it. Picture slots are tinted placeholders until the art route is chosen.
+
+Captures are in [`m02b/prologue/`](m02b/prologue/), taken before the critic round's wording changes. The verifier now checks the prologue:
+- fade, then turn;
+- the skip confirmation;
+- that it tells the Church's version only;
+- the seven Confessions in wing order, each with a reply.
+
+### Critic round (one more round; all findings applied)
+
+- **Perrin's reply** assumed his page came last. The "every page says the same" line moved to `ROLAND_COUNTERSIGN`.
+- **Stale "five" counts** in STORY, WORLD, STATUS and PORTING are fixed. "Ten years" is now in STORY. The arch altars are marked as approved.
+- **Cassian's "Who are you?"** no longer claims the Vessel came back before it has gone down.
+- **Roland's replies now stay inside his job** (muster roll, transport):
+  - Brann was struck off as "lost to plague".
+  - Odile's transport was signed a week after she copied the ledger.
+  - The Syrinx reply no longer contradicts itself.
+  - The Yseld reply now reads "remains, for the smith".
+- **How the pages reached sealed wings** is now written in STORY: followers hid them in their hero's hall on the way back up.
+- **Confession text:**
+  - Ansel's ring is "on a hand that was never his", and the page is now "Ansel's Hymnal".
+  - Obediah's page no longer hints at a puzzle.
+  - Odile's tithes are "in coin: none. In souls: four hundred and six".
+- **Roland's "The vanguard"** says "for transport to the hospital before trial". His K4 line then lands as the reveal.
+- **The closing charge** sets up the forging oath behind the title, with British "Fulfil".
+- **Skipping** asks first and is remembered. Panel 4 is shorter.

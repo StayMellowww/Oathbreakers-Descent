@@ -71,7 +71,10 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
     - [x] Critic round 1 (one more round): every finding applied. NPCs now read a separate campaign record, so the practice build's stripped Vessel no longer skews their lines. Also: plot gaps and contradictions fixed, a true anvil, Maelis's blindfold, and the box drops below a high speaker. Captures `docs/reviews/m02b/npc/r6/`.
     - [x] Critic rounds 2 and 3: findings applied; round 3 cleared it for owner review.
     - [x] Narrative revision from the owner's lore notes (2026-12-05): the Archbishop, the Great Door with the Ring at its centre, Sins as weight, the new titles and arcs. [STORY](docs/design/STORY.md). Dialogue rewritten; one narrative critic round, all findings applied. [Review](docs/reviews/m02b-npcs.md#narrative-revision-owner-2026-12-05)
-    - [ ] Owner review of the NPCs and the revised dialogue (play `/v2/?room=west-walk` and `?room=choir-gallery`). To confirm: Relics impaled at altars at each arch, with the matching socket on the Door's Ring lighting up (the Ring moved below); the Archbishop's true name (still open).
+    - [x] Story follow-ups (owner, 2026-12-05): arch altars approved, ten years, Cassian's pride stage, seven Confessions with Roland's replies. [Review](docs/reviews/m02b-npcs.md#story-follow-ups-and-the-prologue-owner-2026-12-05)
+    - [x] Prologue (Church's version, seven panels, skip confirmation, plays once). Critic round applied.
+    - [ ] Prologue art: the owner must choose a route. Shipping generated panels needs an exception to AGENTS.md ("generated media never ships"; only the title background is exempt). Estimate: 6 panels × 4 FLUX.2 Flash Edit candidates (≈ $0.24) plus 6 × 2 Nano Banana Edit (≈ $0.48), ≈ $0.72.
+    - [ ] Owner review of the NPCs, revised dialogue and prologue (play `/v2/?prologue`, `?room=west-walk`, `?room=choir-gallery`). Still open: the Archbishop's true name.
     - [ ] Inventory shell.
     - [ ] Hub ambience (audio beds, falling ash, door and edge fades; the anvil clang).
     - [ ] Malakor V1 baseline traces.
@@ -81,8 +84,8 @@ Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](
 
 ## Open items
 
-- Hub rework for the new story: the Ring moves to the Great Door below the lift, and each arch gets a Relic altar (proposal). Room hints in `main.js` still say "Ring".
-- The Confession presentation flow isn't built. Key Roland's responses by page id, and play `ROLAND_COUNTERSIGN` after the fifth page.
+- Hub rework for the new story: the Ring moves to the Great Door below the lift, and each arch gets a Relic altar (owner-approved). After the prologue the game still starts in the grey Practice Chamber; it should start in the Narthex once the campaign flow exists. Room hints in `main.js` still say "Ring".
+- The Confession presentation flow isn't built. Key Roland's responses by page id, and play `ROLAND_COUNTERSIGN` after the seventh page.
 
 - Layered-backdrop polish the critic deferred (graves in the Undercroft pool, the glow on foundations, the West far band): [review](docs/reviews/m02b-hub.md#layered-backdrops-and-the-graveyard-foreground).
 - Hub look, still open after the detail, backdrop and fill passes: falling ash and sparse lower floor faces. Doors still cut with no fade.

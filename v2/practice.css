@@ -66,3 +66,28 @@ html.capture header, html.capture footer { display: none; }
 #topics li.selected::before { content: "›"; color: #e6cf98; }
 #talk-hint { margin-top: calc(var(--u, 2px) * 3); font: italic max(10px, 0.72em) system-ui, sans-serif; color: #7b7392; text-align: right; }
 .reader-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Prologue: one panel at a time over black, before the game. --fade (0-1) is the panel's fade-in.
+   Picture slots are tinted placeholders until the art is chosen (STORY.md). */
+#prologue {
+  position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(12px, 3vh, 28px); padding: 4vh 6vw; background: #000; cursor: pointer;
+  font: clamp(14px, 2.4vh, 22px) / 1.55 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; color: #dcd6e6;
+}
+#prologue[hidden] { display: none; }
+#prologue-art, #prologue-text { opacity: var(--fade, 1); }
+#prologue-art {
+  width: min(78vw, 120vh); aspect-ratio: 16 / 7; max-height: 52vh;
+  border: 1px solid #2c2638; outline: 1px solid #0a0812; outline-offset: 3px;
+  background: radial-gradient(ellipse at 50% 60%, var(--tint, #3a3050) 0%, #0c0a12 70%);
+}
+#prologue-art[hidden] { display: none; }
+#prologue-art[data-art="war"] { --tint: #6a2a1e; }
+#prologue-art[data-art="reliquary"] { --tint: #6b5a2e; }
+#prologue-art[data-art="victory"] { --tint: #7a6a48; }
+#prologue-art[data-art="betrayal"] { --tint: #4a1a2a; }
+#prologue-art[data-art="wings"] { --tint: #2a2a4a; }
+#prologue-art[data-art="vessel"] { --tint: #4a4660; }
+#prologue-text { max-width: 38em; text-align: center; white-space: pre-line; text-wrap: pretty; }
+#prologue.final #prologue-text { font-size: 1.2em; color: #e6cf98; letter-spacing: 0.02em; }
+#prologue-hint { position: absolute; right: 1.2em; bottom: 0.9em; font: italic max(10px, 0.6em) system-ui, sans-serif; color: #6b6480; }

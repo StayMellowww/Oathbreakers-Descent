@@ -19,6 +19,11 @@
     <section class="viewport" aria-label="Game">
       <canvas id="game" width="640" height="360" tabindex="0" aria-label="Oathbreaker's Descent practice area" aria-describedby="controls"></canvas>
       <p id="error" role="alert" hidden></p>
+      <div id="prologue" role="dialog" aria-label="Prologue" hidden>
+        <div id="prologue-art" aria-hidden="true"></div>
+        <p id="prologue-text" aria-live="polite"></p>
+        <p id="prologue-hint"></p>
+      </div>
       <div id="dialogue" role="dialog" aria-labelledby="speaker" hidden>
         <h2 id="speaker"><span id="speaker-name"></span> <small id="speaker-title"></small></h2>
         <p id="speech"><span id="speech-typed" aria-hidden="true"></span><span id="speech-full" class="reader-only" aria-live="polite"></span></p>
