@@ -571,10 +571,33 @@ function conversations() {
   // After the seventh Keeper, Vespera's perch holds only her warning.
   const late = conversation("vespera", { kills: [0, 1, 2, 3, 4, 5, 6], gates: [], pages: [], presented: [] });
   assert.deepEqual([late.pages, late.topics.length], [[FINAL_WARNING], 0]);
-  // The standing questions carry the plot: each idea is told by at least one NPC.
-  const told = Object.values(ASK).flat().map(([, line]) => line.toLowerCase()).join(" ");
-  for (const idea of ["abyss", "archbishop", "demon", "seven heroes", "sins", "great door", "seven keepers", "relic", "weaker", "vanguard", "alive", "oathbreak", "warrant", "remembrance", "confessions", "countersign", "roland", "cannot disobey"])
-    assert(told.includes(idea), `The NPCs' standing questions explain "${idea}"`);
+  // Trust (owner, 2026-12-06): at a first meeting the NPCs keep to the Church's version, so the
+  // prologue holds; topics open as Keepers fall and Confessions are found, and by late game the
+  // NPCs together tell the whole plot.
+  const ids = ["vespera", "cassian", "roland", "maelis"];
+  const said = campaign => ids.map(id => { const c = conversation(id, campaign); return [...c.pages, ...c.topics.map(t => t[1])].join(" "); }).join(" ").toLowerCase();
+  const stage = (k, p, loss = 0) => ({ kills: Array.from({ length: k }, (_, i) => i), gates: ["censer", "wings", "chalice", "aegis", "crown", "veil", "lantern"].slice(0, loss), pages: Array.from({ length: p }, (_, i) => i), presented: [] });
+  const first = said(stage(0, 0));
+  for (const secret of ["demon", "not traitors", "usurper", "no man", "pours them out", "countersign", "alive when", "thing on the archbishop's throne"])
+    assert(!first.includes(secret), `At a first meeting no NPC gives away "${secret}"`);
+  const ladder = [stage(0, 0), stage(1, 0, 1), stage(1, 1, 1), stage(2, 2, 2), stage(4, 4, 4), stage(6, 7, 7)];
+  for (const id of ids) {
+    // Roland moves only with the pages presented to him, so his ladder presents what was found.
+    const counts = ladder.map(c => conversation(id, id === "roland" ? { ...c, presented: c.pages.slice(0, 6) } : c).topics.length);
+    assert(counts.every((n, i) => i === 0 || n >= counts[i - 1]) && counts.at(-1) > counts[0], `${id} opens up as the Vessel progresses: ${counts.join(", ")} topics`);
+  }
+  assert(!said(stage(1, 1, 1)).includes("demon"), "One Keeper and one page do not yet reveal the demon");
+  // A player who kills Keepers but finds no Confessions earns no one's confidence.
+  for (const [k, loss] of [[1, 1], [4, 4], [6, 7]]) {
+    const lines = said(stage(k, 0, loss));
+    for (const secret of ["demon", "not traitors", "usurper", "no man", "thing behind", "thing on the archbishop's throne", "false miracles", "countersign", "never asked why", "can no longer make the word fit"])
+      assert(!lines.includes(secret), `With ${k} Keepers and no Confessions, no NPC gives away "${secret}"`);
+  }
+  assert(said(stage(2, 2, 2)).includes("demon"), "Two Keepers and two pages earn Vespera's truth");
+  const told = said(stage(6, 7, 7));
+  for (const idea of ["abyss", "archbishop", "demon", "seven heroes", "sins", "great door", "keepers", "relic", "weaker", "vanguard", "alive", "oathbreak", "warrant", "remembrance", "confessions", "countersign", "roland", "cannot disobey"])
+    assert(told.includes(idea), `Late in the game the NPCs explain "${idea}"`);
+  assert(!/[“”]/.test(Object.values(ASK).flat().map(t => t[1]).join("")), "Dialogue carries no quotation marks");
   for (const lines of [...Object.values(ASK).flat().map(t => t[1])]) assert(lines.length <= 260, `Line fits the box: ${lines.slice(0, 40)}`);
   return report;
 }

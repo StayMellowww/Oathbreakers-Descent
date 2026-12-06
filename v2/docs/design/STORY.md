@@ -73,6 +73,20 @@ Before the game, a short prologue tells the world as the common folk know it: th
 
 ## Dialogue rules
 
-- NPC talk makes the plot plain; occasional old-fashioned phrasing is fine. Cryptic writing belongs in item and lore cards.
-- Each NPC has standing questions that carry the plot; the verifier checks that together they mention the Abyss, the Archbishop, the demon, the seven heroes, the Sins, the Great Door, the seven Keepers, Relics and weakening, the vanguard taken alive, the oathbreaker and the warrant, Remembrances, the Confessions, the countersignature, Roland and Vespera's binding.
+- When an NPC tells the plot, they tell it plainly; occasional old-fashioned phrasing is fine. Cryptic writing belongs in item and lore cards.
+- Lines carry no quotation marks (owner, 2026-12-06).
+- **Trust comes with progress** (owner, 2026-12-06). At a first meeting the NPCs keep to the Church's version, so the prologue holds, and each acts in character. Topics open as Keepers fall and Confessions are found. Some topics have a guarded answer and an open one under the same label.
+
+### What each NPC reveals, and when
+
+| Stage | Vespera (honest, bound, wary of the Church's Vessel) | Cassian (proud craftsman, parrots the edict) | Roland (rigid loyalist) | Maelis (kind, careful archivist) |
+| --- | --- | --- | --- | --- |
+| New game | Little: the war, her perch, the Door's seven locks (the Church's own account). Won't discuss the Archbishop with his sworn Vessel. | The craft: who he is, the Relics, the Keepers as traitors, the Sins in the Church's framing | The orders, the warrant, the vanguard as accomplices; bring him any papers. He stays stiff, whatever the Keeper count, until a Confession is presented. | Guarded: records keep what they're told; look behind the carved saints' faces and read what you find yourself; the Keepers as the records name them |
+| First Keeper fallen | | The forge and Remembrances | | |
+| First Confession found | | | | Opens up: Ignis and her blindfold, the Keepers were heroes, the seven Confessions and where they hide, take them to Roland |
+| Two Keepers and two Confessions | Opens up: her binding to the Office, the demon on the throne, the seven heroes and his Sins; her memories of Aurelia and Ignis | | | |
+| Four Keepers, or four Relics given | Her collar: proof he never held the Office would free her, from a witness the Church can't dismiss (with four Keepers or four pages) | Guilt: the Sins are the Archbishop's and the Vessel is the bucket; the Vessel is made from the vanguard's breath, taken alive | | The hum below (also needs two Confessions) |
+| Confessions presented | | | His doubts surface (greetings, Relic memories); each page moves him; after the seventh he countersigns | |
+
+The verifier checks that a first meeting gives away none of the secrets (demon, usurper, "not traitors", the Sins' purpose, the vanguard taken alive, the countersignature). It also checks a player who kills Keepers but finds no Confessions: no one confides in them. It checks that every NPC's topics grow as the Vessel progresses, and that late in the game the NPCs together tell the whole plot.
 - The text lives in [`src/game/narrative.js`](../../src/game/narrative.js).

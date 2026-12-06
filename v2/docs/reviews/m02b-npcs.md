@@ -280,3 +280,34 @@ The owner asked for three remakes and for the text to match each scene. They fla
 - **Seam fix** (≈ $0.12): an edit of image 3 that repaints only the sky. Of the three results, I picked image 3, whose sky blends from the holy light into the storm. Its figures are the critic-cleared ones, unchanged.
 - **Text:** every panel now matches its scene: the last bridge, light from the heavens, the last fires, seven doors with followers in chains, and Cassian stringing a saint of black linen on his frame among his notes. STORY now says black linen.
 - **In the browser:** the miracle, Vessel and descent panels were checked, with no console errors. The verifier passes.
+
+## Trust-gated dialogue (owner, 2026-12-06)
+
+The owner approved the NPC figures: "NPCs look good". They asked for two dialogue changes:
+- no quotation marks;
+- information revealed as the player progresses and gathers Confessions, because every NPC gave everything away at once and discredited the prologue. NPCs should act in character, be wary at first, and open up as they earn trust.
+
+**What changed.**
+- All quotation marks wrapping lines are gone. Quoted words inside a line, such as ‘accomplice’, stay.
+- `ASK` topics are gated by trust, measured by Keepers fallen, Relics given, Confessions found and Confessions presented. Some labels have a guarded answer and an open one.
+- Relic memories, Roland's greetings and Roland's sacrifice lines follow the same gates.
+- The ladder is in [STORY](../design/STORY.md#what-each-npc-reveals-and-when).
+
+**Verifier.**
+- At a first meeting, and for a player with Keepers but no Confessions, no NPC says any secret: demon, usurper, "not traitors", the thing behind the Door, false miracles, the countersignature, or Roland's doubts.
+- Every NPC's topics grow along the ladder. Roland's grow with the pages presented to him.
+- Vespera's truth needs two Keepers and two pages.
+- Late in the game the NPCs together tell the whole plot.
+
+**Critic round.** One narrative reviewer walked the campaign stages. It found no leak at a new game, but several in lines the first pass had not gated. All were applied:
+
+| Finding | Severity | Action |
+| --- | --- | --- |
+| Roland's greetings and Relic lines doubted with Keepers fallen, not Confessions presented | must-fix | Stiff greetings and sacrifice lines until the first page is presented; his memories wait for it too |
+| Roland's Yseld reply said he knowingly entered the living as remains, against "I never asked why" | should-fix | He entered them "on an order I did not read" |
+| Maelis opened up at two Keepers with no pages, while her arches topic was still guarded | should-fix | She opens up on the first page only |
+| Sacrifice lines leaked: Maelis's "thing behind the Door" and Vespera's "leash" | should-fix | Neutral lines |
+| Vespera's two-Keeper greeting said she tried to keep the Door shut | should-fix | "Ask me how when you are less his" |
+| Where Confessions hide was said only in one greeting, and the topic needed a page first | should-fix | Maelis's guarded records topic now points to the carved saints' faces |
+| Vespera's soldiers' words topic was warm before trust | nit | A guarded variant |
+| The verifier checked secrets only at a new game | nit | It now also checks the no-Confessions track |

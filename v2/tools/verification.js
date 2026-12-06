@@ -62,7 +62,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       // talk:<room>:<npc>:<typing|full|menu>[:zero]. The Vessel stands beside the NPC, presses Up,
       // and the conversation runs to the requested point. Every Relic is worn, and the campaign is
       // new, unless :zero, which strips the Vessel and records a late campaign (every Relic given,
-      // six Keepers fallen).
+      // six Keepers fallen, every Confession found).
       const [, id, who, at = "full", zero] = name.split(":");
       game.enter(id);
       if (zero !== "zero") player.state.gates = [];
@@ -70,6 +70,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         // A reachable late state: every Relic given, six Keepers fallen, the seventh trial paid.
         gates: ["censer", "wings", "chalice", "aegis", "crown", "veil", "lantern"],
         kills: ["wrath", "pride", "gluttony", "sloth", "greed", "envy"],
+        pages: [0, 1, 2, 3, 4, 5, 6], // every Confession found, so every NPC trusts the Vessel
       });
       const npc = game.room.npcs.find(n => n.id === who);
       const side = { cassian: 1, maelis: 1, roland: 1, vespera: -1 }[who] ?? 1;

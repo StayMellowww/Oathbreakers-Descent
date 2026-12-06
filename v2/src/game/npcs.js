@@ -2,8 +2,8 @@
 // src/game/npcs.js), and the talk state that runs on the simulation tick so the verifier can drive
 // it. The DOM overlay in main.js only draws what this state holds.
 import {
-  ASK, FINAL_WARNING, HEART, MAELIS_HUM, MAELIS_READ, NAMES, RELIC_REACTIONS, RELIC_TOPICS,
-  ROLAND_CHALLENGE, ROLAND_REDEEMED_LINE, ROLAND_WITNESS_LINE, SACRIFICE_STAGES, STAGES, TITLES,
+  ASK, confides, FINAL_WARNING, HEART, MAELIS_HUM, MAELIS_READ, NAMES, RELIC_REACTIONS, RELIC_TOPICS,
+  ROLAND_CHALLENGE, ROLAND_REDEEMED_LINE, ROLAND_STIFF, VESPERA_LOWER_ROAD_GUARDED, ROLAND_WITNESS_LINE, SACRIFICE_STAGES, STAGES, TITLES,
   VESPERA_LOWER_ROAD, VESPERA_TREMBLING,
 } from "./narrative.js";
 import { FIGURES } from "./npc-rig.js";
@@ -12,33 +12,35 @@ import { FIGURES } from "./npc-rig.js";
 // (Confession ids found, 0-6), presented, rolandRedeemed, witness. `pageTitle(i)` names a page.
 export function conversation(id, s, pageTitle = null) {
   const k = Math.min(s.kills.length, 7), loss = s.gates.filter(Boolean).length;
-  const view = { k, loss, pages: s.pages };
+  const view = { k, loss, p: s.pages.length, n: s.presented.length };
   if (id === "vespera" && k === 7) return { pages: [FINAL_WARNING], topics: [], title: "The Empty Perch" };
   const band = loss === 0 ? null : loss < 4 ? "early" : loss < 7 ? "late" : "all";
   const greeting = id === "roland" && s.rolandRedeemed
     ? [STAGES.roland[k], s.witness ? ROLAND_WITNESS_LINE : ROLAND_REDEEMED_LINE]
-    : [STAGES[id][k]];
-  const pages = [...greeting, band && SACRIFICE_STAGES[id][band]].filter(Boolean);
+    : [id === "roland" && !view.n && ROLAND_STIFF.greetings[k] || STAGES[id][k]];
+  const sacrifice = band && (id === "roland" && !view.n && ROLAND_STIFF[band] || SACRIFICE_STAGES[id][band]);
+  const pages = [...greeting, sacrifice].filter(Boolean);
 
   const topics = ASK[id].filter(([, , when]) => !when || when(view)).map(([label, line]) => [label, line]);
-  for (const relic of ["wings", "lantern"]) if (s.gates.includes(relic)) topics.push(RELIC_REACTIONS[id][relic]);
-  for (const [who, relic, label, line] of RELIC_TOPICS) if (who === id && s.gates.includes(relic)) topics.push([label, line]);
+  const trusted = confides[id](view);
+  for (const relic of ["wings", "lantern"]) if (trusted && s.gates.includes(relic)) topics.push(RELIC_REACTIONS[id][relic]);
+  for (const [who, relic, label, line] of RELIC_TOPICS) if (trusted && who === id && s.gates.includes(relic)) topics.push([label, line]);
   if (id === "vespera") {
     if (loss >= 5) topics.push(VESPERA_TREMBLING);
-    if (s.pages.length) topics.push(VESPERA_LOWER_ROAD);
+    if (s.pages.length) topics.push(trusted ? VESPERA_LOWER_ROAD : VESPERA_LOWER_ROAD_GUARDED);
   }
   if (id === "maelis") {
     topics.push(["Listen to my heart", HEART[loss]]);
-    if (loss >= 4) topics.push(MAELIS_HUM);
-    if (pageTitle) for (const i of s.pages) topics.push([`Read her ${pageTitle(i)}`, `“${pageTitle(i)}. ${MAELIS_READ}”`]);
+    if (loss >= 4 && s.pages.length >= 2) topics.push(MAELIS_HUM);
+    if (pageTitle) for (const i of s.pages) topics.push([`Read her ${pageTitle(i)}`, `${pageTitle(i)}. ${MAELIS_READ}`]);
   }
   if (id === "roland" && s.presented.length) {
     const n = s.presented.length;
     topics.push(["Challenge the roll", ROLAND_CHALLENGE[s.witness ? 3 : s.rolandRedeemed ? 2 : n < 4 ? 0 : 1]]);
   }
   if (id === "roland" && s.rolandRedeemed) topics.push(["Ask where he stands", s.witness
-    ? "“Beside you. Not behind a desk, and not behind an order.”"
-    : "“My name is under theirs on every page. Carry them below with you. His authority will not stand against them.”"]);
+    ? "Beside you. Not behind a desk, and not behind an order."
+    : "My name is under theirs on every page. Carry them below with you. His authority will not stand against them."]);
   const title = id === "roland" ? (s.witness ? "Sworn Witness" : s.rolandRedeemed ? "Penitent Ally" : TITLES.roland) : TITLES[id];
   return { pages, topics, title };
 }
