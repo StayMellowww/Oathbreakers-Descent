@@ -232,3 +232,17 @@ The owner asked for a pixel style that reads less as AI, a workshop scene instea
   - descent 2: the Vessel seen from behind at the head of the stair, with a calm sky above. The stair has no visible support; that is tolerated in a cutscene.
 - **In the browser:** the charge first sat over the Vessel. It now sits in the sky above it (`margin-top: 7vh`, art anchored at 70%). There are no console errors, and the verifier passes with seven panels.
 - **Deferred:** a tighter Vessel match (grey-violet hood, void face) if the owner wants it, and a new betrayal panel once the Keepers are designed.
+
+### Prologue from the owner's mockups
+
+The owner sent five pixel-art mockups (a battle, the aftermath, the retreat, the victory and the final descent) and asked for a new order:
+defeat, retreat, the miracle, victory, betrayal, wings, the Vessel, descent. The Vessel is now black.
+
+- **Mockups ship as panels.** That is the closest possible match. The 2×2 grid was split along its 2 px divider, which ffmpeg luminance reads found at row 468–470 and column 835–836. The quadrants are 832×466 and the aftermath is 1672×941.
+- **Text:** "mankind" replaces "men". The retreat calls the Reliquary mankind's final stronghold. The new miracle panel reads "Then came the miracle. Under the Archbishop's banners mankind marched out again…". Victory has the people kneeling and calling him their saviour.
+- **Round 4** (≈ $0.24): wings and the Vessel, three each, with the mockups as the style references.
+- **Independent critic:**
+  - wings 2 has exactly seven chained doors. One marcher in the column wears a halo, and prisoners and torchbearers look alike. wings 3 had five doors.
+  - vessel 1 has a black Vessel with a void face, a faint halo and the smith seen from behind (white-haired; bald and bearded isn't clear). vessel 2 was a collage of the battle mockup. vessel 3 had letter-like marks and the smith in profile.
+- **Betrayal** keeps its round-3 placeholder art, as the owner asked. It is 21:9, so it is cropped at the sides in the 16:9 frame.
+- **In the browser:** the Vessel panel and the full-screen descent were checked, with the charge in the sky above the walking Vessel. There are no console errors, and the verifier passes with eight panels.

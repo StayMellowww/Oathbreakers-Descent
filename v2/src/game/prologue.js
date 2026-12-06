@@ -4,20 +4,21 @@
 //
 // Each panel fades in; a press finishes the fade, then turns the panel. Cancel asks once
 // (`confirmSkip`), and a second cancel skips to the end.
-// `art` names the panel's picture: v2/assets/prologue/<art>.webp (generated, shipped by owner
-// exception; sources and picks in docs/reviews/m02b/prologue/).
+// `art` names the panel's picture: v2/assets/prologue/<art>.webp (the owner's mockups, or
+// generated in their style; shipped by owner exception; sources and picks in docs/reviews/m02b/prologue/).
 
 export const PROLOGUE = [
-  { art: "war", text: "For an age, Heaven and Hell made war upon the world. The armies of men fell beside the angels who led them, left burning in the fields as ever more demons climbed from the Abyss to meet them." },
-  { art: "reliquary", text: "The faithful fled to the Grand Reliquary, and the Church stood between them and the dark. At its head stood His Eminence, the Archbishop." },
-  { art: "victory", text: "Under his banners the tide was turned. The Abyss was driven back below, and the bells of the Reliquary rang for a year." },
+  { art: "aftermath", text: "For an age, Heaven and Hell made war upon the world. The armies of mankind fell beside the angels who led them, left burning in the fields as ever more demons climbed from the Abyss to meet them." },
+  { art: "reliquary", text: "The last of the faithful fled to the Grand Reliquary, mankind's final stronghold, and the Church stood between them and the dark. At its head stood His Eminence, the Archbishop." },
+  { art: "miracle", text: "Then came the miracle. Under the Archbishop's banners mankind marched out again, the angels beside them, and the demons were driven back into the Abyss." },
+  { art: "victory", text: "The war was won. The people knelt before the Reliquary and called him their saviour, and its bells rang for a year." },
   // PLACEHOLDER ART: the betrayal panel shows the seven heroes before their designs are final
   // (pre- or post-corruption, boss forms). Replace it once the Keepers are designed (STATUS.md).
   { art: "betrayal", placeholder: true, text: "Then seven of his champions turned traitor. Ten years ago, corrupted by the very Sins they had sworn to fight, they struck at His Eminence in his own sanctum and sealed him behind the Great Door." },
   { art: "wings", text: "The seven hid themselves in seven wings below, each behind a seal of their own sin: Wrath, Pride, Gluttony, Sloth, Greed, Envy and Lust. Their followers were rounded up and punished, as traitors must be." },
   { art: "vessel", text: "While the seven live, the Door stays shut. So the Church's smith was commanded to make a servant who could walk where no mortal could. A saint of linen and salt. A Vessel." },
-  // The closing charge sits centred over the Vessel starting down the stair into the Abyss,
-  // where the game begins (after the V1 title card).
+  // The closing charge sits centred over the Vessel starting down into the Abyss, where the game
+  // begins (the owner's final-card mockup).
   { art: "descent", final: true, text: "You were sworn at your forging to the Church's service. Go down into the seven wings and put the heretical traitors to death.\nFulfil the purpose for which you were made." },
 ];
 

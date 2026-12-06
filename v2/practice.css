@@ -77,12 +77,13 @@ html.capture header, html.capture footer { display: none; }
 #prologue[hidden] { display: none; }
 #prologue-art, #prologue-text { opacity: var(--fade, 1); }
 #prologue-art {
-  width: min(78vw, 120vh); aspect-ratio: 16 / 7; max-height: 52vh;
+  width: min(78vw, 100vh); aspect-ratio: 16 / 9; max-height: 56vh;
   border: 1px solid #2c2638; outline: 1px solid #0a0812; outline-offset: 3px;
   background: radial-gradient(ellipse at 50% 60%, var(--tint, #3a3050) 0%, #0c0a12 70%) center / cover no-repeat;
 }
 #prologue-art[hidden] { display: none; }
-#prologue-art[data-art="war"] { --tint: #6a2a1e; }
+#prologue-art[data-art="aftermath"] { --tint: #6a2a1e; }
+#prologue-art[data-art="miracle"] { --tint: #5a3a5e; }
 #prologue-art[data-art="reliquary"] { --tint: #6b5a2e; }
 #prologue-art[data-art="victory"] { --tint: #7a6a48; }
 #prologue-art[data-art="betrayal"] { --tint: #4a1a2a; }

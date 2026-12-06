@@ -472,3 +472,8 @@
   - A new full-screen `descent` panel shows the Vessel at the head of the stair into the Abyss, with the charge centred above it in the sky.
   - The betrayal panel is marked as placeholder art until the Keepers are designed.
   - An independent critic picked one of three candidates per panel. ≈ $0.84 in FAL. [Review](../docs/reviews/m02b-npcs.md#prologue-restyle-owner-pixel-art)
+- **Prologue from the owner's mockups:**
+  - Eight panels, reordered: mankind's defeat (aftermath), the retreat to the Reliquary, the miracle (mankind fights back with the Church), victory, betrayal (placeholder), the seven wings, the Vessel, and the descent.
+  - Five panels are the owner's mockups, cropped from `refs/owner-concepts/`.
+  - Wings and the Vessel were regenerated in that style, with the Vessel in black. Critic-picked, ≈ $0.24.
+  - Panels are 16:9 now. The verifier also checks "mankind" and "miracle". [Review](../docs/reviews/m02b-npcs.md#prologue-from-the-owners-mockups)

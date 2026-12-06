@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-05",
+  "note": "Owner mockups (refs/owner-concepts/prologue-mockups-grid.webp, prologue-mockup-aftermath.webp) ship directly as aftermath, reliquary, miracle, victory and descent. Only wings and vessel are generated here, in the mockups' style; the Vessel in black.",
+  "endpoint": "fal-ai/nano-banana/edit",
+  "cost_usd": 0.24,
+  "images": 6,
+  "refs": ["https://v3b.fal.media/files/b/0ab54594/OWhiB2pYmiWGB1CFZJP76_prologue-mockups-grid.webp", "https://v3b.fal.media/files/b/0ab54594/QGbnVN9PST8tTG7xSpyhT_prologue-mockup-aftermath.webp", "vessel also: refs/owner-concepts/prologue-workshop-style.webp"],
+  "requests": { "wings": "01a248ee-5117-7780-826f-b2243f8044de", "vessel": "01a248ee-5209-7fa2-9c75-6e8ad222f41c" },
+  "size": "1344x768"
+}

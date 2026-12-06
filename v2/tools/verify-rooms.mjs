@@ -596,7 +596,7 @@ function prologueCheck() {
   skip.step({ cancel: true }, 16);
   assert(skip.done, "A second cancel skips the prologue");
   const told = PROLOGUE.map(x => x.text.toLowerCase()).join(" ");
-  for (const idea of ["heaven and hell", "archbishop", "seven", "traitor", "great door", "ten years", "vessel", "fulfil the purpose"])
+  for (const idea of ["heaven and hell", "mankind", "miracle", "archbishop", "seven", "traitor", "great door", "ten years", "vessel", "fulfil the purpose"])
     assert(told.includes(idea), `The prologue tells "${idea}"`);
   assert(PROLOGUE.at(-1).final && !told.includes("demon on the throne"), "The prologue keeps the Church's version");
   for (const { art } of PROLOGUE) if (art) assert(existsSync(new URL(`../assets/prologue/${art}.webp`, import.meta.url)), `Prologue art ${art}.webp exists`);
