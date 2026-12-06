@@ -1,0 +1,1485 @@
+{
+ "name": "Malakor (V1)",
+ "source": "src/game/bosses/malakor.js at 538773c",
+ "tickRate": 60,
+ "arena": {
+  "left": 984,
+  "right": 1368,
+  "top": 88,
+  "floor": 216,
+  "width": 384,
+  "height": 128,
+  "note": "Arena-local x from the left wall, rise above the floor; V2 scales distances by 4/3"
+ },
+ "boss": {
+  "hp": 150,
+  "body": [
+   66,
+   111
+  ],
+  "startX": 260,
+  "staggerThreshold": 24,
+  "hittable": "only in recovery or stagger",
+  "movement": "none outside the crowd disengage (96 px hop away after 73 ticks of contact)",
+  "phaseTwoAt": "50% HP",
+  "order": "fixed list, each move followed by the Spilling Slag rite"
+ },
+ "player": {
+  "body": [
+   10,
+   20
+  ],
+  "stance": "standing still, no input"
+ },
+ "runs": [
+  {
+   "standX": 56,
+   "transitionAt": 897,
+   "endTick": 2272,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "hook",
+     "name": "Hook",
+     "tellStart": 59,
+     "tell": 30,
+     "active": 10,
+     "recovery": 54,
+     "firstActive": 89,
+     "lastActive": 98,
+     "hazardIds": [
+      "hook"
+     ],
+     "reach": [
+      202,
+      16,
+      260,
+      24
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 154,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 184,
+     "lastActive": 255,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "stamp",
+     "name": "Stamp",
+     "tellStart": 311,
+     "tell": 32,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 343,
+     "lastActive": 366,
+     "hazardIds": [
+      "stamp-wave--n",
+      "stamp-wave-n"
+     ],
+     "reach": [
+      182,
+      0,
+      338,
+      6
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 422,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 452,
+     "lastActive": 523,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "censer-slam",
+     "name": "Censer Slam",
+     "tellStart": 579,
+     "tell": 42,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 621,
+     "lastActive": 644,
+     "hazardIds": [
+      "censer-impact",
+      "censer-wave--n",
+      "censer-wave-n",
+      "molten-n"
+     ],
+     "reach": [
+      -5,
+      0,
+      140,
+      22
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 700,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 730,
+     "lastActive": 801,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "furnace",
+     "name": "Furnace",
+     "tellStart": 946,
+     "tell": 40,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 986,
+     "lastActive": 1009,
+     "hazardIds": [
+      "furnace-n"
+     ],
+     "reach": [
+      28,
+      0,
+      260,
+      12
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 1065,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 1095,
+     "lastActive": 1166,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "censer-slam",
+     "name": "Censer Slam",
+     "tellStart": 1222,
+     "tell": 42,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 1264,
+     "lastActive": 1287,
+     "hazardIds": [
+      "censer-impact",
+      "censer-wave--n",
+      "censer-wave-n",
+      "molten-n"
+     ],
+     "reach": [
+      -5,
+      0,
+      140,
+      22
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 1343,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 1373,
+     "lastActive": 1444,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "hook",
+     "name": "Hook",
+     "tellStart": 1500,
+     "tell": 30,
+     "active": 10,
+     "recovery": 54,
+     "firstActive": 1530,
+     "lastActive": 1539,
+     "hazardIds": [
+      "hook"
+     ],
+     "reach": [
+      202,
+      16,
+      260,
+      24
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 1595,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 1625,
+     "lastActive": 1696,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "stamp",
+     "name": "Stamp",
+     "tellStart": 1752,
+     "tell": 32,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 1784,
+     "lastActive": 1807,
+     "hazardIds": [
+      "stamp-wave--n",
+      "stamp-wave-n"
+     ],
+     "reach": [
+      182,
+      0,
+      338,
+      6
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 1863,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 1893,
+     "lastActive": 1964,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 8,
+     "id": "hook-reversed",
+     "name": "Hook",
+     "tellStart": 2020,
+     "tell": 30,
+     "active": 10,
+     "recovery": 54,
+     "firstActive": 2050,
+     "lastActive": 2059,
+     "hazardIds": [
+      "hook"
+     ],
+     "reach": [
+      260,
+      16,
+      318,
+      24
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 9,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 2115,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 2145,
+     "lastActive": 2216,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 184,
+     "id": "furnace-rite-0",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 452,
+     "id": "furnace-rite-0",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 621,
+     "id": "censer-impact",
+     "damage": 12,
+     "phase": 1
+    },
+    {
+     "tick": 621,
+     "id": "censer-wave--1",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 621,
+     "id": "censer-wave-1",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 621,
+     "id": "molten-2-1",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 730,
+     "id": "furnace-rite-0",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 986,
+     "id": "furnace-0",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1095,
+     "id": "furnace-rite-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1264,
+     "id": "censer-impact",
+     "damage": 12,
+     "phase": 2
+    },
+    {
+     "tick": 1264,
+     "id": "censer-wave--1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1264,
+     "id": "censer-wave-1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1264,
+     "id": "molten-5-1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1373,
+     "id": "furnace-rite-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1625,
+     "id": "furnace-rite-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1893,
+     "id": "furnace-rite-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2145,
+     "id": "furnace-rite-0",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 192,
+   "transitionAt": 897,
+   "endTick": 2272,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "hook",
+     "name": "Hook",
+     "tellStart": 59,
+     "tell": 30,
+     "active": 10,
+     "recovery": 54,
+     "firstActive": 89,
+     "lastActive": 98,
+     "hazardIds": [
+      "hook"
+     ],
+     "reach": [
+      202,
+      16,
+      260,
+      24
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 154,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 184,
+     "lastActive": 255,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "stamp",
+     "name": "Stamp",
+     "tellStart": 311,
+     "tell": 32,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 343,
+     "lastActive": 366,
+     "hazardIds": [
+      "stamp-wave--n",
+      "stamp-wave-n"
+     ],
+     "reach": [
+      182,
+      0,
+      338,
+      6
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 422,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 452,
+     "lastActive": 523,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "censer-slam",
+     "name": "Censer Slam",
+     "tellStart": 579,
+     "tell": 42,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 621,
+     "lastActive": 644,
+     "hazardIds": [
+      "censer-impact",
+      "censer-wave--n",
+      "censer-wave-n",
+      "molten-n"
+     ],
+     "reach": [
+      108,
+      0,
+      276,
+      22
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 700,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 730,
+     "lastActive": 801,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "furnace",
+     "name": "Furnace",
+     "tellStart": 946,
+     "tell": 40,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 986,
+     "lastActive": 1009,
+     "hazardIds": [
+      "furnace-n"
+     ],
+     "reach": [
+      28,
+      0,
+      260,
+      12
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 1065,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 1095,
+     "lastActive": 1166,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "censer-slam",
+     "name": "Censer Slam",
+     "tellStart": 1222,
+     "tell": 42,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 1264,
+     "lastActive": 1287,
+     "hazardIds": [
+      "censer-impact",
+      "censer-wave--n",
+      "censer-wave-n",
+      "molten-n"
+     ],
+     "reach": [
+      108,
+      0,
+      276,
+      22
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 1343,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 1373,
+     "lastActive": 1444,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "hook",
+     "name": "Hook",
+     "tellStart": 1500,
+     "tell": 30,
+     "active": 10,
+     "recovery": 54,
+     "firstActive": 1530,
+     "lastActive": 1539,
+     "hazardIds": [
+      "hook"
+     ],
+     "reach": [
+      202,
+      16,
+      260,
+      24
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 1595,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 1625,
+     "lastActive": 1696,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "stamp",
+     "name": "Stamp",
+     "tellStart": 1752,
+     "tell": 32,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 1784,
+     "lastActive": 1807,
+     "hazardIds": [
+      "stamp-wave--n",
+      "stamp-wave-n"
+     ],
+     "reach": [
+      182,
+      0,
+      338,
+      6
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 1863,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 1893,
+     "lastActive": 1964,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 8,
+     "id": "hook-reversed",
+     "name": "Hook",
+     "tellStart": 2020,
+     "tell": 30,
+     "active": 10,
+     "recovery": 54,
+     "firstActive": 2050,
+     "lastActive": 2059,
+     "hazardIds": [
+      "hook"
+     ],
+     "reach": [
+      260,
+      16,
+      318,
+      24
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 9,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 2115,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 2145,
+     "lastActive": 2216,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": -1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 362,
+     "id": "stamp-wave--1",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 621,
+     "id": "censer-impact",
+     "damage": 12,
+     "phase": 1
+    },
+    {
+     "tick": 621,
+     "id": "censer-wave--1",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 621,
+     "id": "censer-wave-1",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 621,
+     "id": "molten-2-1",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 1264,
+     "id": "censer-impact",
+     "damage": 12,
+     "phase": 2
+    },
+    {
+     "tick": 1264,
+     "id": "censer-wave--1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1264,
+     "id": "censer-wave-1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1264,
+     "id": "molten-5-1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1803,
+     "id": "stamp-wave--1",
+     "damage": 6,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 316,
+   "transitionAt": 897,
+   "endTick": 2272,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "hook",
+     "name": "Hook",
+     "tellStart": 59,
+     "tell": 30,
+     "active": 10,
+     "recovery": 54,
+     "firstActive": 89,
+     "lastActive": 98,
+     "hazardIds": [
+      "hook"
+     ],
+     "reach": [
+      260,
+      16,
+      318,
+      24
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 154,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 184,
+     "lastActive": 255,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "stamp",
+     "name": "Stamp",
+     "tellStart": 311,
+     "tell": 32,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 343,
+     "lastActive": 366,
+     "hazardIds": [
+      "stamp-wave--n",
+      "stamp-wave-n"
+     ],
+     "reach": [
+      182,
+      0,
+      338,
+      6
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 422,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 452,
+     "lastActive": 523,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "censer-slam",
+     "name": "Censer Slam",
+     "tellStart": 579,
+     "tell": 42,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 621,
+     "lastActive": 644,
+     "hazardIds": [
+      "censer-impact",
+      "censer-wave--n",
+      "censer-wave-n",
+      "molten-n"
+     ],
+     "reach": [
+      232,
+      0,
+      390,
+      22
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 700,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 730,
+     "lastActive": 801,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "furnace",
+     "name": "Furnace",
+     "tellStart": 946,
+     "tell": 40,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 986,
+     "lastActive": 1009,
+     "hazardIds": [
+      "furnace-n"
+     ],
+     "reach": [
+      124,
+      0,
+      356,
+      12
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 1065,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 1095,
+     "lastActive": 1166,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "censer-slam",
+     "name": "Censer Slam",
+     "tellStart": 1222,
+     "tell": 42,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 1264,
+     "lastActive": 1287,
+     "hazardIds": [
+      "censer-impact",
+      "censer-wave--n",
+      "censer-wave-n",
+      "molten-n"
+     ],
+     "reach": [
+      232,
+      0,
+      390,
+      22
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 1343,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 1373,
+     "lastActive": 1444,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "hook",
+     "name": "Hook",
+     "tellStart": 1500,
+     "tell": 30,
+     "active": 10,
+     "recovery": 54,
+     "firstActive": 1530,
+     "lastActive": 1539,
+     "hazardIds": [
+      "hook"
+     ],
+     "reach": [
+      260,
+      16,
+      318,
+      24
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 1595,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 1625,
+     "lastActive": 1696,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "stamp",
+     "name": "Stamp",
+     "tellStart": 1752,
+     "tell": 32,
+     "active": 24,
+     "recovery": 54,
+     "firstActive": 1784,
+     "lastActive": 1807,
+     "hazardIds": [
+      "stamp-wave--n",
+      "stamp-wave-n"
+     ],
+     "reach": [
+      182,
+      0,
+      338,
+      6
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 1863,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 1893,
+     "lastActive": 1964,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 8,
+     "id": "hook-reversed",
+     "name": "Hook",
+     "tellStart": 2020,
+     "tell": 30,
+     "active": 10,
+     "recovery": 54,
+     "firstActive": 2050,
+     "lastActive": 2059,
+     "hazardIds": [
+      "hook"
+     ],
+     "reach": [
+      202,
+      16,
+      260,
+      24
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 9,
+     "id": "rite-wrath",
+     "name": "Spilling Slag",
+     "tellStart": 2115,
+     "tell": 30,
+     "active": 72,
+     "recovery": 54,
+     "firstActive": 2145,
+     "lastActive": 2216,
+     "hazardIds": [
+      "furnace-rite-n"
+     ],
+     "reach": [
+      27,
+      0,
+      357,
+      52
+     ],
+     "bossX": 260,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 89,
+     "id": "hook",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 208,
+     "id": "furnace-rite-3",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 358,
+     "id": "stamp-wave-1",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 476,
+     "id": "furnace-rite-3",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 621,
+     "id": "censer-impact",
+     "damage": 12,
+     "phase": 1
+    },
+    {
+     "tick": 621,
+     "id": "censer-wave--1",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 621,
+     "id": "censer-wave-1",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 621,
+     "id": "molten-2-1",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 754,
+     "id": "furnace-rite-3",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 887,
+     "id": "hook",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 986,
+     "id": "furnace-0",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1119,
+     "id": "furnace-rite-3",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1264,
+     "id": "censer-impact",
+     "damage": 12,
+     "phase": 2
+    },
+    {
+     "tick": 1264,
+     "id": "censer-wave--1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1264,
+     "id": "censer-wave-1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1264,
+     "id": "molten-5-1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1397,
+     "id": "furnace-rite-3",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1530,
+     "id": "hook",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1649,
+     "id": "furnace-rite-3",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1799,
+     "id": "stamp-wave-1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1917,
+     "id": "furnace-rite-3",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2169,
+     "id": "furnace-rite-3",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  }
+ ]
+}

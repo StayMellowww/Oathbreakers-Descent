@@ -39,6 +39,8 @@ Keep 60 Hz, 100 ms coyote, 120 ms jump buffer, 0.5 release cut, dash duration an
 
 ## Boss baseline gate
 
+**Changed 2026-12-06 (owner):** bosses are redesigned, not ported. See [BOSSES](design/BOSSES.md). Each V1 trace is now a record of what the Keeper was, not a timing target, and the exact-replay comparison below no longer applies. Malakor's trace: [baselines/malakor-v1](reviews/baselines/malakor-v1.md).
+
 By the Milestone 2b handoff and before any Milestone 3 port work, record Malakor on the unchanged V1 source snapshot. Repeat for Aurelia, Vorag, Obediah, Midas-Vane, Syrinx and Ignis before each Milestone 4 port and for Vespera before her Milestone 5 port. Use the V1 production player, arena and encounter logic.
 
 Record the source revision, fixed 60 Hz input sequence, initial position and equipment, arena bounds, RNG state where applicable, and the first encounter tick. For each attack and phase, save a machine-readable trace of first tell tick, first and last active hitbox ticks, actual contact and damage ticks, and recovery windows. Include per-tick player and boss positions, projectile and moving hazard trajectories, and geometry changes such as gates and final-phase floor fractures where applicable. Capture both an avoidance replay and a deliberate hit where useful. Commit the inputs, traces and replay instructions under `v2/docs/reviews/baselines/`. Check repeatability, then replay V2 with the same input ticks and scaled starting geometry, comparing exact timing and trajectories normalized to arena-local units. Record intended differences and measure their impact before tuning.
