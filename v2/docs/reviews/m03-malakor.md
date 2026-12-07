@@ -65,3 +65,29 @@ Every tell ran its full length before the move was active, and every move left a
 - **Round 2** ([critic-r2](m03/boss/critic-r2.md)): 11 of 16 landed, 5 partly. 8 new must-fixes: the hood point under the raised arms, fists hidden behind the head, a faint hack smear, ember cracks pairing into chevrons, the returning sweep's hook past the wall, a stun star on the wall, a stale rain capture, and a solid brand blob. All applied in round 3.
 - **Round 3** ([critic-r3](m03/boss/critic-r3.md)): 6 of 8 landed. 2 new must-fixes: the hood point still touching the arms in the overhead tells, and the hack smear on the leading side of the blow. The critic judged both small enough to check against fresh captures without another full round. Both applied in `r4/`: the hands now sit well back so the arm crosses the hood's base and the point stands clear, and the smear trails the blow under the hammer. **Ready for owner review.**
 - **Nice-to-haves left:** the dormant capture is at the top of the swing, so its strike sparks are not shown (the code draws them on the anvil cue); the defeated hammer head; the charge hood's width; a rim down his back near the right tower; mail texture; a flatter Brand Leap sigil; the red-lit cloth in the pull.
+
+## Owner playtest fixes (2026-12-06)
+
+The owner played 3.6 and raised three things. All three are fixed; the fight's numbers and the Warden's behaviour are unchanged.
+
+- **The portcullis did not line up with the wall.** It hung centred on the door in front of the winch housing, and the generic hub door arch hung there too. The arena's west door is now a pointed doorway cut into the winch housing (x 10–32, 44 px tall, a dark recess with a violet glow and springing blocks), and the gate drops inside it: its bars start at the arch's curve, so the sealed door fills the opening and nothing stands proud of the wall. The generic door art is skipped for that door (`gates: [1]`).
+- **Death went back to the hub, not to the candle.** The checkpoint was only set by resting (Up at the shrine), and practice (`?room=`) had no checkpoint at all. Now reaching the shrine kindles it: walking up to it lights a candle, makes it the checkpoint and saves, without needing to rest. Practice keeps its own lit shrine the same way, and a death or a reset goes back to it. The save gains a `shrines` list (the shrines lit); a record saved before it loads with none lit.
+- **The shrine** (owner: a shrine with a cross, where you light a candle to remember the fallen). The rest station is rebuilt: a pointed niche with a hood moulding and an iron cross, a stepped altar with a relief cross, two iron rails of votive candles and the kneeler. The candles stand cold until the Vessel arrives. Then the Vessel's tall candle at the front lights first in a burst of sparks, and the flame passes along the rails one by one. The room's light turns from a faint violet to a warm glow. Resting still restores Wards, brings regular enemies back and flares the candles.
+- **The Wardens' weapon was confusing**: it looked like a rake on a pole that grew when slammed down, and the owner does not want a rake. It is now a short haft in a mailed fist, with a rim-lit chain whose links turn as they go, and a spiked slag-iron weight whose eye faces the chain. A rim-lit arm is drawn from shoulder to fist in every pose:
+  - at rest it hangs and swings with the stride;
+  - in the tell the arm is bent out past the hood, fist raised, and the weight whirls in a circle forward of the fist, warm from the first turn and heating, with its blur traced;
+  - in the sweep it is flung rolling along the floor, the chain paying out from the fist to the floor and along it;
+  - then it is reeled in, the slack gathering in the fist;
+  - in the punish the hood drops 7 px, the slit dims, and a loop of slack chain lies on the floor to the weight.
+
+  The reach now reads as a thrown weight, and it teaches Malakor's Chain-Sweep. The lock note in `refs/locked/README.md` carries the owner's override.
+
+**Proof:** `wrathTeachers` in the verifier now also checks the shrine. It starts cold. Reaching it kindles it, sets the checkpoint and saves without resting, and a death returns there. A practice death returns to the shrine, not the start. A record saved before the shrines loads. The full verifier passes.
+
+**Captures:** `m03/playtest/r1/` to `r4/`: the door open and sealed; the shrine cold, kindling and lit; the Warden's six beats, zero-Relic light and the terrace.
+
+**Critic rounds:**
+- **Round 1** ([critic-r1](m03/playtest/critic-r1.md)): the door read except the gate covering the arch ring. The shrine read, but the lighting order didn't show: a capture bug carried a lit shrine between stages, the prompt covered the cross, and the flames merged. The Warden had no rake any more but didn't read yet: the ball floated in the tell, the arms never moved, the heat glints made a face, the patrol weight sat on the floor, and the recover pose was flat. All fixed.
+- **Round 2** ([critic-r2](m03/playtest/critic-r2.md)): the door ready. Six of ten fixes landed, three partly. New: lit votives glowed top to bottom, the tell arm was a rim line and the haft cap a T, no chain in the first whirl, the chain read as a rod on the floor and rungs on the rise, and the weight's eye stayed on top like a bomb's fuse. All fixed.
+- **Round 3** ([critic-r3](m03/playtest/critic-r3.md)): four of five landed. The shrine is ready. One must-fix: in the tell's first turn the chain stood straight up over the haft (mace on a staff). The whirl is now centred forward of the fist and the weight is warm from the first turn (`r4/`). One spike now sits on top, so no pair reads as ears. **Ready for owner review.**
+- **Nice-to-haves left:** a grip in the sweep fist; a lighter forearm fill in the tell; hiding the Up prompt once the shrine is lit (kept for now, since it is the rest prompt); a clearer kneeler beside the altar.

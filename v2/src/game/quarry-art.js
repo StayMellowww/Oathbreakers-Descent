@@ -20,6 +20,10 @@ import { chevron, door } from "./hub-art.js";
 import { REST_TICKS, restAt } from "./practice.js";
 import { drawMalakor, drawMalakorEffects, malakorLights } from "./malakor-art.js";
 import { ARENA } from "./malakor.js";
+import { WARDEN } from "./actors.js";
+
+// The Cinder-Anvil's way out, cut through the west winch housing (its face is the wall at x 32).
+const ARENA_DOOR = { x0: 10, x1: 32, h: 44 };
 
 // Quarry stone: the hub's indigo, a touch warmer and rougher, with a copper-lit lip.
 export const QUARRY = {
@@ -266,20 +270,56 @@ function fallenVessel(rect, x, feet, seed, ringY) {
   rect(wx + 3 * d, ringY, 1, 1, IRON.dark, { z: 0.4 });
 }
 
-// The rest shrine by the west door: a gothic niche with a saint's relief over a stone altar, a
-// candle burning on it and a kneeler (the rest station proper is Milestone 3.5).
-function shrine(rect, x, feet, tick) {
-  const m = { z: 0.4 };
-  arch(rect, x - 15, feet - 66, 30, 40, QUARRY.dark, m);
-  arch(rect, x - 12, feet - 63, 24, 37, [0.20, 0.19, 0.32], m);
-  rect(x - 2, feet - 52, 4, 12, QUARRY.light, m);
-  rect(x - 4, feet - 56, 8, 4, QUARRY.light, m);
-  rect(x - 18, feet - 26, 36, 26, QUARRY.base, m);
-  rect(x - 18, feet - 26, 36, 2, QUARRY.lip, { ...m, ny: -0.8 });
-  for (const dx of [-12, 6]) rect(x + dx, feet - 20, 6, 14, QUARRY.dark, m);
-  rect(x + 6, feet - 33, 2, 7, WAXEN, { z: 0.39 });
-  const f = 0.85 + 0.15 * hash(x, Math.floor(tick / 4));
-  rect(x + 6, feet - 35, 2, 2, [1.0, 0.62, 0.26], { z: 0.39, e: 1.3 * f });
+// The rest shrine by the west door (3.5, rebuilt after the owner's 3.6 review): a stepped stone
+// altar under a gothic niche, an iron cross standing in the niche, and a two-tier iron stand of
+// votive candles for the Vessels who went down before. Cold until the Vessel reaches it; then its
+// own candle lights at the front and the flame passes along the stand, one wick at a time, and
+// the shrine stays lit as its checkpoint. A kneeler before it for the rest.
+const VOTIVES = [[-12, -31], [-8, -31], [-4, -31], [4, -31], [8, -31], [12, -31], [-10, -37], [-6, -37], [6, -37], [10, -37]];
+function shrine(rect, x, feet, tick, state = { lit: false, since: Infinity }) {
+  const m = { z: 0.4 }, STONE = QUARRY.base, CUT = QUARRY.light, DARK = QUARRY.dark;
+  const FLAME = [1.0, 0.62, 0.26], CORE = [1.0, 0.9, 0.62], COLD = [0.34, 0.31, 0.30];
+  // The niche: an outer frame with a lit edge, a deep recess and a hood moulding.
+  arch(rect, x - 20, feet - 84, 40, 58, DARK, m);
+  arch(rect, x - 18, feet - 82, 36, 56, QUARRY.lipShade, m);
+  arch(rect, x - 16, feet - 80, 32, 54, [0.10, 0.09, 0.16], m);
+  rect(x - 22, feet - 28, 44, 2, QUARRY.lip, { ...m, ny: -0.8 });
+  // The iron cross standing in the niche, a lit edge on its left and its top, rivets at the joins.
+  const cx = x, cy = feet - 74, IRONC = [0.20, 0.20, 0.27], IRONL = [0.56, 0.54, 0.68];
+  rect(cx - 2, cy, 4, 38, IRONC, m); rect(cx - 2, cy, 1, 38, IRONL, m); rect(cx - 2, cy, 4, 1, IRONL, m);
+  rect(cx - 9, cy + 8, 18, 4, IRONC, m); rect(cx - 9, cy + 8, 18, 1, IRONL, m); rect(cx - 9, cy + 8, 1, 4, IRONL, m);
+  for (const [dx, dy] of [[0, 9], [-7, 9], [7, 9], [0, 2], [0, 30]]) rect(cx + dx, cy + dy, 1, 1, RIVET, m);
+  rect(cx - 5, cy + 36, 10, 2, IRONC, m); // its foot on the altar
+  // The altar: a slab over a carved front, on two steps.
+  rect(x - 20, feet - 28, 40, 4, CUT, m); rect(x - 20, feet - 28, 40, 1, QUARRY.lip, { ...m, ny: -0.8 });
+  rect(x - 17, feet - 24, 34, 16, STONE, m);
+  rect(x - 13, feet - 21, 26, 10, DARK, m);                       // the carved panel
+  rect(x - 1, feet - 20, 2, 8, CUT, m); rect(x - 4, feet - 18, 8, 2, CUT, m); // a cross in relief
+  rect(x - 22, feet - 8, 44, 4, STONE, m); rect(x - 22, feet - 8, 44, 1, CUT, { ...m, ny: -0.7 });
+  rect(x - 25, feet - 4, 50, 4, STONE, m); rect(x - 25, feet - 4, 50, 1, CUT, { ...m, ny: -0.7 });
+  // The candle stand: two iron rails on the slab, the stubs of earlier candles along them.
+  rect(x - 14, feet - 29, 28, 1, IRONC, { z: 0.395 }); rect(x - 12, feet - 35, 24, 1, IRONC, { z: 0.395 });
+  for (const dx of [-14, 13]) rect(x + dx, feet - 35, 1, 7, IRONC, { z: 0.395 });
+  rect(x - 6, feet - 30, 3, 1, WAXEN, { z: 0.395 }); rect(x + 15, feet - 29, 2, 1, WAXEN, { z: 0.395 }); // wax run down
+  const step = 7; // ticks for the flame to pass from one wick to the next
+  const litAt = i => state.lit && state.since >= 8 + i * step;
+  VOTIVES.forEach(([dx, dy], i) => {
+    const h = 3 + (i * 7) % 3, top = feet + dy + 1 - h;
+    rect(x + dx, top, 2, h, litAt(i) ? [0.60, 0.46, 0.28] : [0.42, 0.38, 0.33], { z: 0.395 }); // ochre wax; only the flame is bright
+    if (litAt(i)) {
+      const f = 0.8 + 0.2 * hash(i + x, Math.floor(tick / 4));
+      // A thin flame over each wick, 1 px wide so the row stays a row of candles, not a strip.
+      rect(x + dx + (i % 2), top - 3, 1, 3, FLAME, { z: 0.394, e: 0.65 * f }); rect(x + dx + (i % 2), top - 1, 1, 1, CORE, { z: 0.393, e: 0.9 * f });
+    } else rect(x + dx + (i % 2), top - 1, 1, 1, COLD, { z: 0.394 }); // a cold black wick
+  });
+  // The Vessel's own candle, tall at the front centre: it lights first.
+  rect(x - 1, feet - 36, 3, 8, WAXEN, { z: 0.394 }); rect(x - 1, feet - 36, 1, 8, [1.0, 0.95, 0.85], { z: 0.394 });
+  if (state.lit) {
+    const f = 0.85 + 0.15 * hash(x, Math.floor(tick / 4)), burst = Math.max(0, 1 - state.since / 30);
+    rect(x - 1, feet - 40, 3, 4, FLAME, { z: 0.393, e: (1.3 + burst) * f }); rect(x, feet - 39, 1, 2, CORE, { z: 0.392, e: 1.6 * f });
+    if (burst > 0) for (let i = 0; i < 4; i++) rect(x - 3 + hash(i, state.since) * 6, feet - 42 - state.since * 0.4 - i * 2, 1, 1, CORE, { z: 0.392, e: burst * 1.4 });
+  } else rect(x, feet - 37, 1, 1, COLD, { z: 0.393 });
+  // The kneeler.
   rect(x + 26, feet - 6, 12, 6, TIMBER.base, { z: 0.23 });
   rect(x + 26, feet - 6, 12, 1, TIMBER.light, { z: 0.23 });
   rect(x + 27, feet - 2, 2, 2, TIMBER.dark, { z: 0.23 });
@@ -585,7 +625,7 @@ const ROOMS = {
       masonry(rect, { x: 680, y: 30, w: 272, h: 258 }, { z: 0.405, o: 0, seed: 5, tone: { ...QUARRY, base: [0.14, 0.13, 0.22] }, course: 12, lip: false });
       // The arena door is the room's east door: drawn here instead of the hub door arch.
       arenaDoor(rect, 920, 288, tick);
-      shrine(rect, 100, 312, tick);
+      shrine(rect, 100, 312, tick, room.shrineState);
       quarrySolids(rect, room, this.lips, this.seed);
       // Earlier Vessels, chained by the arena door. They went down; none came back.
       for (const [x, s] of [[712, 1], [736, 2], [766, 3], [826, 4], [852, 5], [876, 6]]) fallenVessel(rect, x, 288, s, 262 - (s % 3) * 5);
@@ -596,6 +636,7 @@ const ROOMS = {
     },
   },
   "cinder-anvil": {
+    gates: [1], // the way out has its own doorway in the winch housing
     sky: [0.30, 0.24, 0.38], seed: 61, light: { ...DEEP, ambient: [0.16, 0.12, 0.18], fogCentre: [0.92, 0.58, 0.44], fogFocus: [0.5, 0.7] },
     lanterns: [],
     furnaces: [],
@@ -605,6 +646,7 @@ const ROOMS = {
       bridgeCracks(rect, 32, 608, 296, 24, tick);
       winch(rect, 8, 32, 40, 296, 1, tick);
       winch(rect, 608, 632, 40, 296, -1, tick);
+      doorway(rect, ARENA_DOOR, 296);
       if (room.anvilBroken) brokenAnvil(rect, 320, 296, tick - room.anvilBroken);
       else anvilAltar(rect, 320, 272);
       girder(rect, 32, 608, 16, 10, 0.25);
@@ -623,6 +665,7 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   rect(camX, 0, 640, 360, spec.sky, { z: 1 });
   paintBackdrop(at, room, tick);
   const ctx = { lips, lanterns: spec.lanterns.map(l => ({ kind: "chain", ...l })), furnaces: spec.furnaces, kilns: spec.kilns ?? [], windows: spec.windows ?? [], seed: spec.seed };
+  room.shrineState = { lit: Boolean(game.shrineLit?.(room.id)), since: game.kindledAt?.room === room.id ? tick - game.kindledAt.tick : Infinity };
   if (spec.windows) {
     // Timber walls with window openings: draw the wall around the windows only.
     const clipped = (x, y, w, h, c, m) => {
@@ -640,9 +683,9 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
     if (h.kind === "drip") slagDrip(rect, h, room.age, spec.dripTop ?? 24);
     else if (h.kind === "cart") slagCart(rect, h, tick);
   }
-  if (room.rest && !game.resting && restAt(room, player)) chevron(rect, { x: room.rest.x, mode: "enter" }, room.rest.feet - 70, tick, true);
+  if (room.rest && !game.resting && restAt(room, player)) chevron(rect, { x: room.rest.x, mode: "enter" }, room.rest.feet - 96, tick, true);
   for (const a of room.actors ?? []) if (a.kind === "malakor") drawMalakorEffects(rect, a, tick);
-  for (const d of room.doors) if (room.sealed) portcullis(rect, d, tick - (room.sealedAt ?? tick));
+  for (const d of room.doors) if (room.sealed) portcullis(rect, d, tick - (room.sealedAt ?? tick), ARENA_DOOR);
   else if (!spec.gates?.includes(d.id)) door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
   for (const l of ctx.lanterns) hangingLantern(rect, l, tick);
   batch.layer(0.15, 0);
@@ -691,8 +734,12 @@ export function quarryLighting(game, spec = ROOMS[game.room.id], camX = game.cam
   if (room.id === "offering-floor") {
     world.push({ x: 920, y: 240, radius: 120, color: EMBER, intensity: 1.2, shadow: false });
     world.push({ x: 796, y: 276, radius: 70, color: WARM, intensity: 1.1, shadow: false });
-    const rest = game.resting ? 1 - game.resting.age / REST_TICKS : 0;
-    world.push({ x: 106, y: 276, radius: 60 + 40 * rest, color: WARM, intensity: 1.0 + 2.0 * rest, shadow: false });
+    // The shrine: a faint cold glow until its candle is lit, then a steady warm light that flares
+    // as the flame passes along the stand and again when the Vessel rests.
+    const rest = game.resting ? 1 - game.resting.age / REST_TICKS : 0, lit = room.shrineState?.lit;
+    const spread = lit ? Math.max(0, 1 - (room.shrineState.since ?? Infinity) / 60) : 0;
+    world.push(lit ? { x: 100, y: 250, radius: 80 + 30 * Math.max(rest, spread), color: WARM, intensity: 1.2 + 0.8 * Math.max(rest, spread), shadow: false }
+      : { x: 100, y: 262, radius: 50, color: [0.62, 0.60, 0.86], intensity: 0.5, shadow: false });
   }
   for (const a of room.actors ?? []) {
     if (a.kind === "malakor") world.push(...malakorLights(a));
@@ -770,9 +817,11 @@ function line(rect, x0, y0, x1, y1, color, m, gap = 1) {
 
 // The Slag Warden (refs/locked/slag-warden.png and its lock note): a hooded quarry guard in
 // indigo iron with a rust-brown apron, an iron cage over a lit slit for a face, and a flat
-// toothed rake head on a chain at the end of its haft. Beats: the drag (patrol), the rake
-// reared back over the shoulder with its teeth going white-hot (the tell), the head flung
-// along the floor trailing slag sparks (the sweep), then bent over it (the punish).
+// a short haft with a heavy chain and a spiked slag-iron weight on its end (owner, 2026-12-06:
+// not a rake). Beats: the weight swinging on its chain (patrol), whirled overhead and going
+// white-hot (the tell), flung out rolling along the floor with the chain paying out behind it,
+// trailing slag sparks (the sweep), reeled back in (retract), then bent over the slack chain
+// (the punish).
 function drawWarden(rect, actor, tick) {
   if (!actor.alive && Math.floor(actor.dying / 3) % 2) return;
   const f = actor.face, x = Math.round(actor.x), F = Math.round(actor.feet), st = actor.state ?? "patrol";
@@ -780,12 +829,12 @@ function drawWarden(rect, actor, tick) {
   const m = { z: 0.15 };
   // P: a rect at a forward offset dx from the centre (mirrored when facing left).
   const X = dx => x + f * dx;
-  const lean = st === "tell" ? -2 : st === "sweep" || st === "retract" ? 1 : st === "recover" ? 3 : 0;
+  const lean = st === "tell" ? -2 : st === "sweep" || st === "retract" ? 1 : st === "recover" ? 4 : 0;
   const bob = st === "patrol" && Math.floor(actor.age / 10) % 2 ? 1 : 0;
-  const top = F - 30 + bob + (st === "recover" ? 2 : 0);
+  const top = F - 30 + bob + (st === "recover" ? 7 : 0);
   // The body from its sprite (facing right, centre column 10); the upper body leans with the beat.
   WARDEN_SPRITE.forEach((line, r) => {
-    const shift = r <= 15 ? lean : 0, y = F - 30 + r + (r <= 24 ? bob : 0) + (st === "recover" && r <= 15 ? 3 : st === "recover" && r <= 24 ? 1 : 0);
+    const shift = r <= 15 ? lean : 0, y = F - 30 + r + (r <= 24 ? bob : 0) + (st === "recover" && r <= 15 ? 7 : st === "recover" && r <= 24 ? 2 : 0);
     for (let col = 0; col < line.length;) {
       const ch = line[col];
       let len = 1;
@@ -793,44 +842,121 @@ function drawWarden(rect, actor, tick) {
       if (ch !== ".") {
         const [color, e] = WARDEN_INK[ch];
         const dx = col - 10 + shift;
-        rect(f > 0 ? x + dx : x - dx - len, y, len, 1, ch === "s" ? color : c(color), e ? { z: 0.15, e: ch === "s" && !actor.alive ? 0.2 : e } : m);
+        rect(f > 0 ? x + dx : x - dx - len, y, len, 1, ch === "s" ? color : c(color), e ? { z: 0.15, e: ch === "s" && (!actor.alive || st === "recover") ? 0.25 : e } : m);
       }
       col += len;
     }
   });
-  // The haft, its chain and the rake head.
+  // A short iron-banded haft in the fist, a heavy chain and the flat toothed head on its end.
+  // The chain is what makes the reach read: it hangs, it whirls, it pays out along the floor.
   const glow = st === "tell" ? actor.timer / 30 : 0;
-  const head = (hx, hy, hot) => {
-    const teeth = hot > 0 ? HOT_WHITE : W_LIT, mm = hot > 0 ? { z: 0.15, e: 0.3 + 1.2 * hot } : m;
-    rect(hx - 5, hy, 10, 3, c(W_IRON), m); rect(hx - 5, hy, 10, 1, c(W_RIM), { z: 0.15, e: 0.2 });
-    for (const t of [-5, -2, 1, 4]) rect(hx + t, hy + 3, 1, 2, flash ? W_FLASH : teeth, mm);
+  const CH = c([0.64, 0.62, 0.78]), CH_DARK = c([0.30, 0.30, 0.42]);
+  // Links along a sagging path from a to b: a lit oval link, then a dark side-on one.
+  const chain = (a, b, sag, lit = 0.12) => {
+    const n = Math.max(2, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 2.5));
+    for (let i = 0; i <= n; i++) {
+      const t = i / n, px = Math.round(a.x + (b.x - a.x) * t), py = Math.round(a.y + (b.y - a.y) * t + sag * 4 * t * (1 - t));
+      // Rim-lit like the Warden's own edge so the chain holds on light and dark ground alike.
+      // Links turn as they go: a flat oval seen from above, then one side-on, each lit on top.
+      const y2 = py + (hash(i, a.x) > 0.75 ? -1 : 0);
+      if (i % 2) { rect(px, y2 - 1, 1, 2, CH, { z: 0.15, e: lit + 0.2 }); rect(px + 1, y2, 1, 1, CH_DARK, m); }
+      else { rect(px - 1, y2, 3, 1, CH, { z: 0.15, e: lit + 0.25 }); rect(px, y2, 1, 1, CH_DARK, m); rect(px - 1, y2 + 1, 3, 1, CH_DARK, m); }
+    }
   };
-  const hand = { x: X(st === "tell" ? 0 : 7 + lean), y: st === "tell" ? top + 10 : F - 14 };
+  // The weight: a spiked ball of slag-iron (centre hy + 1, 5 px round), dark-edged so it holds
+  // against the hall, grey iron lit from above, eight even spikes, and when hot one jagged crack.
+  const head = (hx, hy, hot, spin = 0, to = null) => {
+    const cy = hy + 1, hotm = { z: 0.15, e: 0.25 + 0.9 * hot };
+    const rows = [[-5, 4], [-4, 8], [-3, 10], [-2, 10], [-1, 12], [0, 12], [1, 12], [2, 10], [3, 10], [4, 8], [5, 4]];
+    for (const [dy, w] of rows) rect(hx - w / 2, cy + dy, w, 1, c(W_DARK), m);           // the dark rim
+    for (const [dy, w] of rows.slice(1, -1)) {
+      rect(hx - (w - 2) / 2, cy + dy, w - 2, 1, c(dy < -1 ? W_LIT : dy > 1 ? [0.24, 0.24, 0.34] : [0.40, 0.40, 0.54]), dy < -1 ? { z: 0.15, e: 0.14 } : m);
+    }
+    rect(hx - 3, cy - 3, 3, 1, c(W_RIM), { z: 0.15, e: 0.3 });           // the highlight, up and to one side
+    rect(hx - 4, cy - 2, 1, 1, c(W_RIM), { z: 0.15, e: 0.3 });
+    for (let k = 0; k < 8; k++) {                                        // eight even spikes
+      const an = spin + (k * Math.PI) / 4, ca = Math.cos(an), sa = Math.sin(an);
+      rect(Math.round(hx + ca * 5.6 - 0.5), Math.round(cy + sa * 5.6 - 0.5), 1, 1, c(W_IRON), m);
+      rect(Math.round(hx + ca * 7 - 0.5), Math.round(cy + sa * 7 - 0.5), 1, 1, c(hot > 0.6 ? SLAG.glow : W_LIT), hot > 0.6 ? hotm : { z: 0.15, e: 0.14 });
+    }
+    const eye = ringAt(hx, hy, to);                                      // the eye, where the chain is fixed
+    rect(eye.x - 1, eye.y - 1, 2, 2, c(W_LIT), { z: 0.15, e: 0.2 });
+    if (hot > 0) for (const [dx, dy] of [[2, -2], [1, -1], [1, 0], [0, 1], [-1, 2], [-1, 3]]) rect(hx + dx, cy + dy, 1, 1, SLAG.hot, hotm); // one crack
+  };
+  // The eye of a weight centred at (hx, hy + 1), turned toward the point its chain runs to.
+  const ringAt = (hx, hy, to) => {
+    const cy = hy + 1;
+    if (!to) return { x: hx, y: cy - 6 };
+    const d = Math.hypot(to.x - hx, to.y - cy) || 1;
+    return { x: Math.round(hx + ((to.x - hx) / d) * 6), y: Math.round(cy + ((to.y - cy) / d) * 6) };
+  };
+  // The arm: a mailed sleeve from the shoulder to the fist, drawn over the body.
+  const arm = (sx, sy, hand, elbow = null) => {
+    // Shoulder to elbow to fist, 3 px of mail with a pale rim on its outer side.
+    const el = elbow ?? { x: Math.round((sx + hand.x) / 2), y: Math.round((sy + hand.y) / 2) };
+    for (const [p, q] of [[{ x: sx, y: sy }, el], [el, hand]]) {
+      for (const o of [-1, 0, 1]) line(rect, p.x + o, p.y, q.x + o, q.y, c(o ? W_IRON : [0.40, 0.40, 0.56]), m);
+      line(rect, p.x - f * 2, p.y, q.x - f * 2, q.y, c(W_RIM), { z: 0.15, e: 0.3 });
+    }
+    rect(el.x - 1, el.y - 1, 3, 3, c(W_LIT), { z: 0.15, e: 0.15 });      // the elbow cop
+    rect(hand.x - 2, hand.y - 1, 4, 4, c(W_IRON), m); rect(hand.x - 2, hand.y - 1, 4, 1, c(W_RIM), { z: 0.15, e: 0.3 }); // the fist
+  };
+  const shoulder = { x: X(4 + lean), y: top + 11 };
+  const haft = (hand, dx, dy) => {
+    line(rect, hand.x + 1, hand.y, hand.x + dx + 1, hand.y + dy, c(W_DARK), m);
+    line(rect, hand.x, hand.y, hand.x + dx, hand.y + dy, c(TIMBER.light), { z: 0.15, e: 0.2 });
+    rect(hand.x + dx, hand.y + dy, 1, 1, c(W_LIT), { z: 0.15, e: 0.25 });  // the ring the chain hangs from         // the iron cap the chain hangs from
+    return { x: hand.x + dx, y: hand.y + dy };
+  };
   if (st === "tell") {
-    const tip = { x: X(-12), y: top - 12 };
-    line(rect, hand.x, hand.y, tip.x, tip.y, c(TIMBER.light), m);
-    const sway = Math.round(Math.sin(actor.timer * 0.4));
-    line(rect, tip.x, tip.y, tip.x + sway, tip.y + 4, c(STRAP.light), m, 2);
-    head(tip.x + sway, tip.y + 5, glow);
-    if (glow > 0.5) rect(tip.x + sway - 1, tip.y + 2, 3, 2, HOT_WHITE, { z: 0.15, e: 1.5 * glow });
+    // The fist raised over the hood, the head whirling round it and heating as it goes.
+    // The arm bent out past the hood's front so it reads against the hall, not the cowl.
+    const hand = { x: X(9 + lean), y: top - 7 }, end = haft(hand, 0, -6);
+    arm(X(5 + lean), top + 12, hand, { x: X(15 + lean), y: top + 4 });
+    const a = actor.timer * 0.42, R = 20;
+    // The circle is centred forward of the fist, so the chain always leaves the haft at a slant.
+    const o = { x: end.x + f * 9, y: end.y };
+    const h = { x: Math.round(o.x + f * Math.cos(a) * R), y: Math.round(o.y + Math.sin(a) * R * 0.6) };
+    for (let k = 1; k <= 5; k++) {                                       // the blur of its circle
+      const b = a - k * 0.22;
+      rect(Math.round(o.x + f * Math.cos(b) * R), Math.round(o.y + Math.sin(b) * R * 0.6) + 2, 2, 1, glow > 0.4 ? SLAG.glow : CH, { z: 0.15, e: 0.1 + 0.5 * glow * (1 - k / 6) });
+    }
+    chain(end, ringAt(h.x, h.y + 1, end), 0);
+    head(h.x, h.y + 1, 0.25 + 0.75 * glow, a, end); // warm from the first turn, so it holds against the hall
   } else if (st === "sweep" || st === "retract") {
-    const tip = { x: X(16), y: F - 8 }, hx = X(10 + (actor.rake ?? 0) + 4);
-    line(rect, hand.x, hand.y, tip.x, tip.y, c(TIMBER.light), m);
-    const link = { z: 0.15, e: 0.15 };
-    line(rect, tip.x, tip.y, X(18), F - 3, c(STRAP.light), link, 2);
-    line(rect, X(18), F - 3, hx, F - 3, c(STRAP.light), link, 2);
-    head(hx, F - 6, st === "sweep" ? 0.4 : 0);
+    // Flung: the chain runs from the fist down to the floor and out along it to the head.
+    const back = st === "retract" ? Math.round(3 * (1 - actor.timer / WARDEN.back)) : 0;
+    const hand = { x: X(10 + lean - back), y: F - 14 }, end = haft(hand, f * 3, 2);
+    arm(shoulder.x, shoulder.y, hand);
+    const ground = { x: X(14 - back), y: F - 3 }, hx = X(10 + (actor.rake ?? 0) + 4);
+    chain(end, ground, 0, 0.18);
+    const toward = { x: hx - f * 12, y: F - 5 }, eye = ringAt(hx, F - 7, toward);
+    if (Math.abs(eye.x - ground.x) > 3) chain(ground, eye, 0, 0.18);
+    if (st === "retract") chain({ x: hand.x - f, y: hand.y + 1 }, { x: hand.x - f * 5, y: hand.y + 1 }, 6); // the gathered slack
+    head(hx, F - 7, st === "sweep" ? 0.4 : 0, f * (actor.rake ?? 0) / 5, toward);
     if (st === "sweep") for (let d = 4; d < (actor.rake ?? 0); d += 2) {
       const k = d / Math.max(1, actor.rake);
       if (hash(d, Math.floor(tick / 2)) < 0.45 - 0.35 * k) continue;
       rect(X(10 + d), F - 1 - Math.floor(hash(tick, d) * (1 + 4 * k)), k > 0.8 ? 2 : 1, 1, k > 0.6 ? SLAG.hot : SLAG.glow, { z: 0.15, e: 0.6 + 1.0 * k });
     }
+  } else if (st === "recover") {
+    // Bent over, the chain lying slack across the floor to the head.
+    const hand = { x: X(10 + lean), y: F - 9 }, end = haft(hand, f * 3, 2), hx = X(28);
+    arm(shoulder.x, shoulder.y, hand);
+    chain(end, { x: X(15), y: F - 2 }, 0);
+    chain({ x: X(15), y: F - 2 }, { x: X(21), y: F - 2 }, -5);            // a loop of slack on the floor
+    const toward = { x: hx - f * 12, y: F - 4 }, eye = ringAt(hx, F - 7, toward);
+    chain({ x: X(21), y: F - 2 }, eye, 0);
+    head(hx, F - 7, Math.max(0, 0.5 * (1 - actor.timer / 24)), 0, toward);
   } else {
-    const down = st === "recover";
-    const tip = { x: X(down ? 17 : 14), y: down ? F - 4 : F - 10 };
-    line(rect, hand.x, hand.y + (down ? 3 : 0), tip.x, tip.y, c(TIMBER.light), m);
-    line(rect, tip.x, tip.y, X(down ? 21 : 16), F - 5, c(STRAP.light), m, 2);
-    head(X(down ? 21 : 16), F - 6, down ? Math.max(0, 0.5 * (1 - actor.timer / 24)) : 0);
+    // The patrol: the head hangs on a short chain from the haft and swings with the stride.
+    // Held up and forward so the weight hangs clear of the floor and the front leg.
+    const hand = { x: X(9 + lean), y: F - 17 + bob }, end = haft(hand, f * 4, -5);
+    const sway = Math.round(Math.sin(actor.age * 0.12) * 2);
+    const h = { x: X(17) + sway, y: F - 10 };
+    arm(shoulder.x, shoulder.y + bob, hand);
+    head(h.x, h.y, 0, sway * 0.3, end);
+    chain(end, ringAt(h.x, h.y, end), 0);
   }
   // The Vessel's eye sees the sweep's reach while it tells: a faint scorch along the floor.
   if (st === "tell" && actor.timer > 10) {
@@ -841,21 +967,39 @@ function drawWarden(rect, actor, tick) {
 export const ACTOR_ART = { warden: drawWarden, malakor: drawMalakor };
 
 // The boss seal: an iron portcullis dropping over the door (fast, then a bounce).
-function portcullis(rect, d, age) {
-  const w = 28, h = 48, x0 = Math.round(d.x - w / 2), drop = Math.min(1, age / 10), bounce = age >= 10 && age < 16 ? Math.round(Math.sin((age - 10) / 6 * Math.PI) * 3) : 0;
-  const bottom = Math.round(d.feet - (1 - drop) * h) - bounce, top = d.feet - h - 4, m = { z: 0.14 };
-  rect(x0 - 3, top - 4, w + 6, 4, IRON.dark, m);
-  rect(x0 - 3, top - 4, w + 6, 1, IRON.light, m);
-  // The doorway's violet glow stays behind the bars; the bars carry a lit edge.
-  rect(x0, top, w, bottom - top, [0.30, 0.26, 0.46], { z: 0.141, e: 0.25 });
-  for (let x = x0; x < x0 + w; x += 6) {
-    rect(x, top, 2, bottom - top, [0.20, 0.20, 0.27], m);
-    rect(x, top, 1, bottom - top, [0.52, 0.50, 0.64], m);
+function portcullis(rect, d, age, way) {
+  const w = way.x1 - way.x0, h = way.h, x0 = way.x0, drop = Math.min(1, age / 10), bounce = age >= 10 && age < 16 ? Math.round(Math.sin((age - 10) / 6 * Math.PI) * 3) : 0;
+  const top = d.feet - h, bottom = Math.round(d.feet - (1 - drop) * h) - bounce, m = { z: 0.14 };
+  const spring = top + 10, half = w / 2, mid = x0 + half;
+  // The bars rise into the arch: each starts where the arch's curve meets it.
+  const archTop = x => { const d = Math.abs(x + 1 - mid) / half; return Math.round(spring - (spring - top) * Math.sqrt(Math.max(0, 1 - d * d))); };
+  for (let x = x0 + 1; x < x0 + w - 1; x += 5) {
+    const t = Math.min(archTop(x) + 2, bottom - 1); // clear of the arch ring, which stays drawn
+    rect(x, t, 2, bottom - t, [0.20, 0.20, 0.27], m);
+    rect(x, t, 1, bottom - t, [0.52, 0.50, 0.64], m);
     rect(x, bottom - 3, 2, 3, IRON.dark, m);
     rect(x, bottom, 2, 1, [0.55, 0.53, 0.62], m);
   }
-  for (const y of [top + 10, top + 26, bottom - 10]) if (y < bottom - 2) rect(x0 - 1, y, w + 1, 2, IRON.dark, m);
+  for (const y of [spring + 2, top + 26, bottom - 9]) if (y < bottom - 2) rect(x0 + 1, y, w - 2, 2, IRON.dark, m);
   if (age < 14) for (let i = 0; i < 6; i++) rect(x0 + hash(i, age) * w, d.feet - 2 - hash(age, i) * 6, 1, 1, [1, 0.8, 0.5], { z: 0.13, e: 1.2 });
+}
+
+// The arena's way out, cut through the west winch housing: a dark passage with the Offering
+// Floor's violet light at its far end, under a riveted iron lintel. The portcullis drops in it.
+function doorway(rect, way, feet) {
+  const w = way.x1 - way.x0, top = feet - way.h, spring = top + 10, m = { z: 0.185, o: 1 };
+  // A pointed arch: full width below the springing line, narrowing to a point above it.
+  const half = w / 2, mid = way.x0 + half;
+  for (let y = top; y < feet; y++) {
+    const k = y < spring ? (y - top) / (spring - top) : 1, hw = Math.round(half * Math.sqrt(k * (2 - k)));
+    if (hw <= 0) continue;
+    rect(mid - hw, y, hw * 2, 1, [0.035, 0.03, 0.05], m);
+    if (hw > 3 && y > top + 4) rect(mid - hw + 3, y, hw * 2 - 6, 1, [0.32, 0.27, 0.50], { z: 0.186, e: 0.24 });
+    rect(mid - hw - 1, y, 1, 1, y < spring ? STRAP.light : IRON.dark, m);
+    rect(mid + hw, y, 1, 1, STRAP.light, { ...m, nx: 0.7, e: 0.06 });
+  }
+  for (const x of [way.x0 - 2, way.x1 - 1]) rect(x, spring, 3, 2, IRON.base, m); // the springing blocks
+  rect(way.x0, feet - 2, w, 2, [0.16, 0.15, 0.20], m);
 }
 
 // The anvil-altar after his first phase-two slam: split in two, embers in the break.

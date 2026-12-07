@@ -101,6 +101,38 @@ export class Practice {
     if (died) this.save();
   }
 
+  // The shrines whose candle the Vessel has lit (story: saved in the record).
+  get litShrines() { return this.story ? (this.story.shrines ??= []) : [...(this.kindled ??= new Set())]; }
+  shrineLit(id) { return this.litShrines.includes(id); }
+
+  // Reaching a shrine lights the Vessel's candle for the fallen there and makes it the checkpoint
+  // (a death returns here), without kneeling. Up at it kneels to rest.
+  kindle(station) {
+    const { room } = this, point = { room: room.id, x: station.x, feet: station.feet };
+    const fresh = !this.shrineLit(room.id);
+    if (this.story) {
+      if (fresh) this.story.shrines.push(room.id);
+      const c = this.story.checkpoint;
+      if (fresh || c.room !== point.room || c.x !== point.x) { this.story.checkpoint = point; this.save(); }
+    } else {
+      this.kindled.add(room.id);
+      this.shrine = point;
+    }
+    if (fresh) { this.kindledAt = { tick: this.tick, room: room.id }; this.cue("kindle", { x: station.x }); }
+  }
+
+  // Practice only: back to the lit shrine with full Wards, as the story's respawn does.
+  respawnAtShrine() {
+    const { room, x, feet } = this.shrine;
+    this.cleared = new Set(this.bossesDown ??= new Set());
+    this.player = new Player({ gates: RELICS.map(relic => relic.id), spent: {}, slots: [0, null], active: 0, hp: 3, soul: 0 }, this.cue);
+    this.enter(room);
+    this.player.place(x, feet);
+    this.camera.reset(this.room, this.player);
+    this.fallApex = feet;
+    this.safe = { x, feet };
+  }
+
   // Rest at the room's rest station: full Wards, the regular enemies back (WORLD), and in the
   // story the station becomes the checkpoint and the record is saved.
   rest(station) {
@@ -111,10 +143,8 @@ export class Practice {
     this.cleared = new Set(this.bossesDown ??= new Set());
     room.actors = spawnActors(room, this.cleared);
     this.resting = { age: 0, x: station.x };
-    if (this.story) {
-      this.story.checkpoint = { room: room.id, x: station.x, feet: station.feet };
-      this.save();
-    }
+    this.kindle(station);
+    if (this.story) this.save();
     this.lastRest = { tick: this.tick, room: room.id, x: station.x };
     this.safe = { x: player.x, feet: player.feet };
     this.cue("rest");
@@ -138,8 +168,11 @@ export class Practice {
   reset() {
     // The story's reset (R) returns to the checkpoint without counting a death.
     if (this.story) return this.respawn(false);
+    // Practice keeps its lit shrine: a death or a reset goes back to it.
+    if (this.shrine) return this.respawnAtShrine();
     this.cleared = new Set();
     this.bossesDown = new Set();
+    this.kindled = new Set();
     this.player = new Player({
       gates: RELICS.map(relic => relic.id), spent: {}, slots: [0, null], active: 0, hp: 3, soul: 0,
     }, this.cue);
@@ -313,6 +346,8 @@ export class Practice {
     stepTarget(target, player);
     this.stepActors();
     stepHazards(this);
+    const shrine = player.hp > 0 ? restAt(room, player) : null;
+    if (shrine && (!this.shrineLit(room.id) || (this.story ? this.story.checkpoint.room !== room.id || this.story.checkpoint.x !== shrine.x : this.shrine?.room !== room.id))) this.kindle(shrine);
 
     if (player.b.grounded) {
       if (!grounded) {

@@ -23,6 +23,7 @@ export function newCampaign() {
     slots: [0, null], active: 0,
     hp: CONFIG.masksByLoss[0], soul: 0,
     checkpoint: { room: START_ROOM, x: null, feet: null },
+    shrines: [],                     // rooms whose shrine candle the Vessel has lit
     elapsedTicks: 0, deaths: 0, ending: null,
   };
 }
@@ -57,6 +58,8 @@ export function validate(s) {
     (s.slots[0] !== null && s.slots[0] === s.slots[1]) || ![0, 1].includes(s.active) || !owned(s, s.slots[s.active])) fail("weapons");
   const c = s.checkpoint;
   if (!c || !ROOM_IDS.includes(c.room) || !point(c.x) || !point(c.feet) || (c.x === null) !== (c.feet === null)) fail("checkpoint");
+  s.shrines ??= []; // records saved before the shrines (3.6) have none lit
+  if (!Array.isArray(s.shrines) || !unique(s.shrines) || s.shrines.some(id => !ROOM_IDS.includes(id))) fail("shrines");
   if (!counter(s.revision) || !counter(s.elapsedTicks) || !counter(s.deaths)) fail("counters");
   if (s.ending !== null && (s.kills.length !== WINGS || !["A", "B"].includes(s.ending?.id))) fail("ending");
   if (!Number.isFinite(s.hp) || !Number.isFinite(s.soul)) fail("health");

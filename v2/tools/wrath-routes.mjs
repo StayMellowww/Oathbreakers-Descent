@@ -11,7 +11,7 @@ import { MOVE } from "../src/engine/physics.js";
 import { arrivalAt, buildRoom } from "../src/game/rooms.js";
 import { CART, DRIP } from "../src/game/hazards.js";
 import { caps } from "../src/game/progression.js";
-import { Saves, memoryStore, newCampaign } from "../src/engine/storage.js";
+import { Saves, memoryStore, newCampaign, validate } from "../src/engine/storage.js";
 import { Practice, REST_TICKS } from "../src/game/practice.js";
 import { WARDEN } from "../src/game/actors.js";
 import { hubDriver } from "./hub-routes.mjs";
@@ -45,7 +45,7 @@ export function teacherMoves(d) {
     throw new Error(`walk(${x}) in ${id} did not settle at ${p().x},${p().feet}`);
   }
   // Fight a Slag Warden on the Vessel's floor: close to striking range, jump straight up as its
-  // tell ends so the rake runs underneath, then strike while it stands bent over the rake.
+  // tell ends so the weight runs underneath, then strike while it stands bent over the chain.
   function duel(id) {
     const swings = { jumps: 0, strikes: 0 };
     for (let i = 0; i < 4000; i++) {
@@ -300,7 +300,7 @@ export function wrathTeachers() {
       if (wj.state === "recover") recover++;
     }
     assert(jumped && j.player.hp === 3, "Jumping as the tell ends clears the sweep");
-    assert(recover >= 40, "The Warden stands bent over its rake long enough to punish");
+    assert(recover >= 40, "The Warden stands bent over its chain long enough to punish");
     out.wardenTell = { tell: WARDEN.tell, recover: WARDEN.recover, reach: WARDEN.reach, height: WARDEN.height };
   }
 
@@ -331,6 +331,32 @@ export function wrathTeachers() {
     g.travel({ to: "furnace-walk", door: 2 });
     assert(g.room.actors.some(a => a.id === "warden-floor" && a.alive), "Dying brings the Warden back");
     out.rest = { checkpoint: saved.checkpoint, deaths: disk.load().deaths };
+  }
+
+  // The shrine: walking up to it kindles a candle, saves the checkpoint without resting, and a death
+  // comes back to it; practice (?room=) keeps its own lit shrine the same way. A record saved
+  // before the shrines (3.6) loads with none lit.
+  {
+    const disk = new Saves(memoryStore()), persist = r => disk.write(r);
+    const rec = newCampaign(); rec.checkpoint = { room: "offering-floor", x: 200, feet: 312 };
+    const g = new Practice(() => {}, "ring", { campaign: rec, persist });
+    assert(!g.shrineLit("offering-floor"), "The shrine starts cold");
+    for (let i = 0; i < 200 && !g.shrineLit("offering-floor"); i++) g.step({ move: -1 });
+    const saved = disk.load();
+    assert(g.shrineLit("offering-floor") && saved.shrines.includes("offering-floor"), "Reaching the shrine kindles its candle and saves it");
+    assert(saved.checkpoint.room === "offering-floor" && saved.checkpoint.x === g.room.rest.x, "A kindled shrine is the checkpoint without resting");
+    g.travel({ to: "furnace-walk", door: 2 });
+    g.player.hp = 0; g.step({ move: 0 });
+    assert(g.room.id === "offering-floor" && g.player.x === g.room.rest.x, "Death returns the Vessel to the kindled shrine");
+    const p = new Practice(() => {}, "offering-floor");
+    p.player.place(130, 312);
+    for (let i = 0; i < 60 && !p.shrine; i++) p.step({ move: -1 });
+    assert(p.shrine?.room === "offering-floor", "Practice kindles the shrine too");
+    p.enter("furnace-walk"); p.player.hp = 0; p.step({ move: 0 });
+    assert(p.room.id === "offering-floor" && p.player.x === p.room.rest.x, "A practice death returns to the shrine, not the start");
+    const old = newCampaign(); delete old.shrines;
+    assert.deepEqual(validate(old).shrines, [], "A record saved before the shrines loads with none lit");
+    out.shrine = { kindleTick: g.kindledAt?.tick };
   }
 
   // The slag cart: standing on the rail costs a Ward; a pogo off its heap crosses it.

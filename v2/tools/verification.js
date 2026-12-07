@@ -53,6 +53,8 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       if (zero !== "zero") player.state.gates = [];
       player.place(Number(x), Number(feet));
       player.b.facing = 1;
+      // Each stage starts with the shrines cold: a shrine lit by an earlier stage would carry over.
+      if (!game.story) { game.kindled = new Set(); game.kindledAt = null; game.shrine = null; }
       for (let i = 0; i < ticks; i++) game.step({ move: 0 });
       camera.reset(game.room, player);
       test.drawing = renderer.draw(game);

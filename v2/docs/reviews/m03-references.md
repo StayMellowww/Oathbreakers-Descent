@@ -20,7 +20,7 @@ An independent critic viewed every image ([full review with coordinates](m03/ref
 
 | Subject | Locked as | Notes |
 | --- | --- | --- |
-| Slag Warden | `refs/locked/slag-warden.png` (`warden-c`) | Three clear beats. Use a flat toothed rake, not its reaper-like pick; no amber on the armour; indigo iron and a rust apron so it never reads as a big Vessel. |
+| Slag Warden | `refs/locked/slag-warden.png` (`warden-c`) | Three clear beats. Use a flat toothed rake, not its reaper-like pick (owner override 2026-12-06: no rake; a spiked weight on a chain from a short haft); no amber on the armour; indigo iron and a rust apron so it never reads as a big Vessel. |
 | Malakor turnaround | `refs/locked/malakor-turn.png` (`turn-b`) | The only true side profile, about 0.65 wide to tall. The sheet's scale to the Vessel is 1:4.4; the game is 1:6. |
 | Malakor tells | `refs/locked/malakor-tells.png` (round 2 `r2-c`), pose guide only | Round 1 failed (design drift, halos, hero eyes, a charge at 70–75% height). Round 2 matches the turnaround but still shows three poses and a tall charge. Sweep and crouch from `r2-c`; the kneel from `r2-d` frame 3; the Brand Charge is drawn in code at 36 of 96 px. |
 | Furnace Walk | `refs/locked/wrath-furnace-walk.png` (`b`) | Every chain hangs from a truss; amber only in furnace mouths and grates. |

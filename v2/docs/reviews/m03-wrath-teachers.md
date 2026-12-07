@@ -39,3 +39,10 @@ Captures: `docs/reviews/m03/teachers/r1/` (first pass), `r2/`, `r3/`. New captur
 - **Round 1** (builder): the Warden read as a dark block in the dim hall and the drips were too small. Redrawn as a sprite with a rim light; drips, marks and splash enlarged.
 - **Round 2** ([critic-r2](m03/teachers/critic-r2.md)): cart and rest station pass. Must-fixes: a bigger tell (rake above the hood) and a distinct recover pose, a real barred slit, rim light for the dark terrace, drip warnings that outshine the decorative cracks, and a stray pixel in the shared Up chevron. All applied in round 3.
 - **Round 3** ([critic-r3](m03/teachers/critic-r3.md)): all must-fixes landed, no new ones. **Ready for owner review.** Nice-to-haves left: dim the slit during the punish, centre the drop's body, sink the marks into the floor top, the pauldrons, clearer sweep chain links and a flatter cart heap top.
+
+## Changed after the owner's playtest (2026-12-06)
+
+- **The Warden's weapon** is no longer a rake (owner): it is a short haft with a heavy chain and a spiked slag-iron weight, whirled overhead in the tell and flung rolling along the floor in the sweep. The behaviour and every number above are unchanged.
+- **The rest station** is now a shrine with a cross and votive candles. Reaching it kindles it, which makes it the checkpoint and saves without resting; practice keeps its own lit shrine. Resting works as before.
+
+Details and proof: [the 3.6 review](m03-malakor.md#owner-playtest-fixes-2026-12-06).

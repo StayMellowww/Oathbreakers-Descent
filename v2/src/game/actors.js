@@ -20,7 +20,8 @@ export const KINDS = {
   // Walks back and forth, turning at walls and ledges. 2 hits.
   walker: { w: 14, h: 18, hp: 40, contact: 1, speed: 0.5, think: patrol },
   // The Slag Warden (3.5, docs/design/BOSSES.md lead-up): a riveted ground patrol with a slow,
-  // readable rake sweep along the floor, the Chain-Sweep in miniature. 4 Oathblade hits.
+  // readable sweep of a spiked weight on a chain along the floor, the Chain-Sweep in miniature.
+  // 4 Oathblade hits.
   warden: { w: 20, h: 28, hp: 80, contact: 1, speed: 0.4, think: warden },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
   malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
@@ -28,9 +29,10 @@ export const KINDS = {
 };
 
 // The Warden's sweep, in ticks and px. It senses the Vessel on its own floor in front of it,
-// holds its ground, rears the rake back (the tell), then runs the rake head along the floor from
-// its front edge (8 px tall) until the rake's reach, a wall or the floor's end. The rake comes
-// back harmlessly and the Warden stands bent over it (the punish), then waits out a cooldown.
+// holds its ground, whirls its spiked weight overhead (the tell), then flings it along the floor on
+// its chain from its front edge (8 px tall) until the chain's reach, a wall or the floor's end. It
+// reels the weight back harmlessly and stands bent over the slack chain (the punish), then waits
+// out a cooldown. (Named rake in the code from the 3.5 lock; the owner ruled it is not a rake.)
 export const WARDEN = {
   tell: 30, speed: 6, reach: 84, hold: 4, back: 10, recover: 48, cooldown: 24,
   sense: 104, band: 40, turn: 24, height: 8,
@@ -118,7 +120,7 @@ function solidAt(map, x, y) {
   for (const t of map.query(x, y, 1, 1)) if (x >= t.x && x < t.x + t.w && y >= t.y && y < t.y + t.h) return true;
   return false;
 }
-// How far the rake runs from the Warden's front edge before a wall or the floor's end.
+// How far the weight runs from the Warden's front edge before a wall or the floor's end.
 export function rakeReach(actor, map) {
   const front = actor.face > 0 ? actor.b.x + actor.b.w : actor.b.x;
   let d = 0;
@@ -129,7 +131,7 @@ export function rakeReach(actor, map) {
   }
   return d;
 }
-// The rake's hit box while it runs along the floor (null when it is not out).
+// The weight's hit box while it runs along the floor (null when it is not out).
 export function sweepBox(actor) {
   if (actor.state !== "sweep" || !actor.rake) return null;
   const front = actor.face > 0 ? actor.b.x + actor.b.w : actor.b.x;
