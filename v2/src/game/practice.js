@@ -8,7 +8,7 @@ import { arrivalAt, buildRoom, doorAt, poolAt, portalAt, verticalExitAt } from "
 import { CONFIG } from "../config.js";
 import { caps } from "./progression.js";
 import { Actor, KINDS, actorKey, spawnActors } from "./actors.js";
-import { CLAIM, LOCK_TICKS, RITE, altarAt, altarConversation, gateBarred } from "./altar.js";
+import { CLAIM, LOCK_CUE, LOCK_TICKS, RITE, altarAt, altarConversation, gateBarred } from "./altar.js";
 import { stepHazards } from "./hazards.js";
 import { FORGED_LINE, FORGING, forgeTopic } from "./forge.js";
 import { SAINT, emptyNiche, pageConversation, pageTitle, presentTopics, saintAt } from "./confessions.js";
@@ -308,7 +308,8 @@ export class Practice {
         this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT * 2, then: () => this.arriveAtRing() };
       }
     }
-    if (this.lockBreak && ++this.lockBreak.age >= LOCK_TICKS) {
+    if (this.lockBreak && ++this.lockBreak.age === LOCK_CUE) this.cue("lock-break");
+    if (this.lockBreak && this.lockBreak.age >= LOCK_TICKS) {
       const { wing } = this.lockBreak;
       this.lockBreak = null;
       if (this.story) { if (!this.story.locks.includes(wing)) this.story.locks.push(wing); this.save(); }

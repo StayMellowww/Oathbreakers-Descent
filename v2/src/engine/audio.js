@@ -5,7 +5,10 @@ import { SHAKE_FALL_START } from "./camera.js";
 // keeps its procedural voice as the fallback until the files are decoded, or if they fail to load.
 export const AUDIO_PATH = "./assets/audio/";
 export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "land-heavy", "quill-1", "quill-2", "music-title", "music-hub-organ", "music-hub-choir",
-  "bed-narthex", "bed-walk", "bed-choir", "bed-undercroft"];
+  "bed-narthex", "bed-walk", "bed-choir", "bed-undercroft", "bed-quarry", "bed-furnace", "music-malakor",
+  // 3.9: the Wrath wing, the Keeper, the altar and the rewards (see RECORDED).
+  "malakor-slam", "malakor-sweep", "malakor-charge", "malakor-wall", "malakor-roar", "malakor-hack", "malakor-stagger",
+  "warden-tell", "warden-sweep", "impale", "chains", "lock-break", "boss-seal", "anvil-break", "claim", "saint", "kindle"];
 // Each hub room's ambience bed and its level (the walks are recorded hotter: open wind and falls).
 export const BEDS = {
   ring: { name: "bed-narthex", level: 0.9 },
@@ -13,6 +16,13 @@ export const BEDS = {
   "east-walk": { name: "bed-walk", level: 0.2 },
   "choir-gallery": { name: "bed-choir", level: 0.9 },
   undercroft: { name: "bed-undercroft", level: 0.9 },
+  // The Wrath wing (3.9): the furnace's roar where the fires are, the quarry's wind and stone between.
+  "furnace-walk": { name: "bed-furnace", level: 0.75 },
+  "slag-stairs": { name: "bed-quarry", level: 0.75 },
+  "slag-stairs-foot": { name: "bed-quarry", level: 0.75 },
+  "assayers-loft": { name: "bed-quarry", level: 0.75 },
+  "offering-floor": { name: "bed-furnace", level: 0.75 },
+  "cinder-anvil": { name: "bed-furnace", level: 0.6 },
 };
 export const BED_FADE = 1.2;      // seconds to crossfade between rooms' beds
 export const ANVIL_REACH = 520;   // px: beyond this Cassian's anvil is not heard
@@ -21,10 +31,70 @@ export const ANVIL_REACH = 520;   // px: beyond this Cassian's anvil is not hear
 // in, plays through once, and the next waits a long while (seconds below).
 export const MUSIC_TITLE = { name: "music-title", level: 0.6 };
 export const HUB_LAYERS = ["music-hub-organ", "music-hub-choir"];
+// The hub's rooms: their beds and the occasional hub layers (the wing's rooms have beds only).
+export const HUB_ROOMS = ["ring", "west-walk", "east-walk", "choir-gallery", "undercroft"];
+// A Keeper's theme loops from his reveal until he falls, then fades (3.9).
+export const MUSIC_BOSS = { malakor: { name: "music-malakor", level: 0.55, fadeIn: 1.5, fadeOut: 4 } };
+// Cues with a recorded file (3.9): [level, rate jitter], the jitter on cues that repeat in a fight.
+// Until the file is decoded, or if it fails to load, the cue's FOLEY voice plays instead.
+export const RECORDED = {
+  "malakor-slam": [0.85, 0.03], "malakor-sweep": [0.8, 0.05], "malakor-charge": [0.75, 0.03], "malakor-wall": [0.85, 0.03],
+  "malakor-roar": [0.8, 0], "malakor-hack": [0.7, 0.06], "malakor-stagger": [0.75, 0.03],
+  "warden-tell": [0.6, 0.04], "warden-sweep": [0.7, 0.06], "impale": [0.8, 0], "chains": [0.7, 0], "lock-break": [0.8, 0],
+  "boss-seal": [0.8, 0], "anvil-break": [0.85, 0], "claim": [0.7, 0], "saint": [0.6, 0], "kindle": [0.55, 0.04],
+};
 export const HUB_LAYER_LEVEL = 0.3;
 export const HUB_FIRST_GAP = [15, 15], HUB_GAP = [70, 140];
 const between = ([lo, hi], r = Math.random()) => lo + (hi - lo) * r;
 export const QUILL_REACH = 260;   // px: Roland's quill is a quiet sound, heard only near his desk
+
+// Milestone 3.9: a procedural voice for every Wrath wing, Keeper, altar and reward cue, so none falls
+// back to the bare hiss. Each stays the fallback once a recorded file exists for it. `a` is the
+// CathedralAudio; tells are low and rising so the ear hears the wind-up before the blow.
+export const FOLEY = {
+  "warden-tell": (a) => { a.hiss(1800, 600, .10, .35); a.glide(180, 120, .05, 0, .3, "triangle"); },
+  "warden-sweep": (a) => { a.hiss(2600, 300, .22, .28); a.tone(140, .06, 0, .2, "triangle", a.combat); a.tone(420, .02, .05, .15, "sine", a.combat); },
+  "cart-bump": (a) => { a.tone(70, .08, 0, .25, "triangle", a.combat); a.hiss(800, 200, .12, .2); a.tone(210, .03, .01, .15, "sine", a.combat); },
+  "drip": (a, d) => {
+    const near = 1 - Math.min(1, (d.distance ?? 0) / 420);
+    if (near > 0) a.glide(1400, 700, .03 * near, 0, .09, "sine");
+  },
+  // The phase-two second sweep's retell is 12 ticks, so its growl is short and higher.
+  "malakor-sweep-tell": (a, d) => d.second ? (a.glide(120, 95, .05, 0, .18, "sawtooth"), a.hiss(700, 300, .08, .16)) : (a.glide(90, 70, .05, 0, .45, "sawtooth"), a.hiss(500, 200, .08, .4)),
+  "malakor-slam-tell": (a) => { a.glide(60, 110, .05, 0, .5, "sawtooth"); a.hiss(300, 900, .08, .5); },
+  "malakor-charge-tell": (a) => { a.hiss(300, 900, .10, .5); a.glide(55, 80, .05, 0, .5, "sawtooth"); },
+  "malakor-hack-tell": (a) => { a.tone(220, .05, 0, .2, "triangle", a.combat); a.hiss(3000, 1500, .08, .2); },
+  "malakor-sweep": (a) => { a.hiss(1800, 180, .35, .4); a.tone(110, .06, 0, .3, "triangle", a.combat); },
+  "malakor-slam": (a) => { a.tone(45, .16, 0, .8, "sine", a.combat); a.tone(68, .09, 0, .6, "triangle", a.combat); a.hiss(1200, 60, .35, .6); },
+  "malakor-charge": (a) => { a.hiss(400, 120, .30, .7); a.glide(70, 50, .06, 0, .7, "sawtooth"); },
+  "malakor-wall": (a) => { a.tone(52, .16, 0, .9, "sine", a.combat); a.tone(260, .05, 0, .4, "triangle", a.combat); a.tone(410, .03, .005, .35, "sine", a.combat, 6); a.hiss(2000, 120, .3, .5); },
+  "malakor-hack": (a) => { a.hiss(4200, 600, .30, .2); a.tone(330, .07, 0, .3, "triangle", a.combat); a.tone(495, .04, .004, .25, "sine", a.combat); },
+  "malakor-scrape": (a) => { a.hiss(2200, 1400, .14, .18); },
+  "malakor-roar": (a) => { a.glide(130, 70, .08, 0, 1.1, "sawtooth"); a.glide(195, 105, .04, .02, 1.1, "sawtooth"); a.hiss(700, 180, .18, 1.0); },
+  "malakor-stagger": (a) => { a.glide(160, 60, .08, 0, .7, "triangle"); a.tone(174, .05, 0, .3, "triangle", a.combat); a.hiss(920, 170, .18, .3); },
+  "malakor-leap": (a) => { a.hiss(300, 1200, .15, .3); },
+  "malakor-column": (a) => { a.glide(300, 900, .05, 0, .5, "sine"); a.hiss(1600, 4000, .12, .5); },
+  "malakor-rain": (a) => { a.hiss(3000, 2000, .08, .3); a.tone(880, .02, .05, .2, "sine", a.combat); },
+  "anvil-break": (a) => { a.hiss(3000, 200, .40, .5); a.tone(60, .12, 0, .6, "sine", a.combat); a.tone(420, .05, 0, .3, "triangle", a.combat); a.tone(633, .03, .006, .25, "sine", a.combat); },
+  "boss-seal": (a) => { a.tone(41, .16, 0, 1.2, "sine", a.combat); a.hiss(600, 80, .30, .9); a.tone(1400, .02, .05, .3, "sine", a.combat); },
+  "boss-start": (a) => { for (const [hz, l] of [[55, .07], [65.4, .05], [82.4, .05], [110, .03]]) a.tone(hz, l, 0, 1.8, "sawtooth", a.combat); },
+  "boss-defeated": (a) => { [220, 165, 110].forEach((hz, i) => a.tone(hz, .05, i * .25, 1.6, "sine", a.combat)); },
+  "kindle": (a) => { a.hiss(400, 2400, .15, .5); a.tone(330, .03, .1, .8, "sine", a.combat); a.tone(495, .02, .15, .8, "sine", a.combat); },
+  "rest": (a) => { [196, 247, 294].forEach((hz, i) => a.tone(hz, .03, i * .06, 1.6, "sine", a.combat)); },
+  "forge": (a) => { a.glide(220, 440, .04, 0, .5, "sine"); a.hiss(800, 2400, .08, .5); },
+  "hammer": (a) => {
+    if (a.sample(Math.random() < 0.5 ? "anvil-1" : "anvil-2", 0.75, 0.94 + Math.random() * 0.04)) return;
+    FOLEY_CLANG(a);
+  },
+  "saint": (a) => { a.hiss(500, 250, .18, .7); a.tone(80, .04, 0, .7, "triangle", a.combat); a.tone(880, .02, .6, 1.0, "sine", a.combat); a.tone(1320, .012, .65, .8, "sine", a.combat); },
+  "present": (a) => { a.hiss(5000, 3000, .08, .25); a.tone(523, .02, .15, .8, "sine", a.combat); },
+  "claim": (a) => { a.glide(110, 220, .06, 0, 2.4, "sine"); a.glide(165, 330, .04, .1, 2.3, "sine"); a.tone(440, .02, .4, 2.0, "sine", a.combat); },
+  "impale": (a) => { a.tone(70, .14, 0, .5, "sine", a.combat); a.hiss(2400, 300, .30, .35); a.tone(1175, .04, .02, 1.2, "sine", a.combat); },
+  // A creak as the lock heats, then the crack 0.69 s in, on its snap (altar.js LOCK_CRACK).
+  "lock-break": (a) => { a.glide(90, 140, .03, 0, .6, "sawtooth"); a.tone(55, .12, .69, .8, "sine", a.combat); a.hiss(2600, 300, .30, .5, .69); a.tone(370, .05, .71, .6, "triangle", a.combat); a.tone(555, .03, .72, .5, "sine", a.combat, 5); },
+  "chains": (a) => { a.hiss(5000, 1500, .25, .6); [1400, 1900, 2600].forEach((hz, i) => a.tone(hz, .02, i * .05, .25, "sine", a.combat)); },
+};
+const FOLEY_CLANG = a => { a.hiss(3600, 520, .16, .13); a.tone(312, .075, 0, .22, "triangle", a.combat); a.tone(587, .048, .004, .18, "sine", a.combat, 4); };
 
 export class CathedralAudio {
   constructor() {
@@ -39,6 +109,7 @@ export class CathedralAudio {
     this.nextLayerAt = null; // context time the next hub layer may start
     this.layerStep = 0;
     this.scene = null;
+    this.bossTrack = null;   // a Keeper's theme, while his fight runs
   }
 
   // A music track on the music bus, faded in over fade seconds.
@@ -64,13 +135,17 @@ export class CathedralAudio {
     track.source.stop(now + fade + 0.05);
   }
 
-  // Called every frame with "title" (prologue and title screen), "hub" (a hub room) or null.
+  // Called every frame with "title" (prologue and title screen), "hub" (a hub room), "boss:<id>"
+  // (a Keeper's fight, from his reveal to his fall) or null.
   setScene(scene) {
     this.scene = scene;
     if (!this.context || this.context.state !== "running") return;
     const now = this.context.currentTime;
     if (scene === "title" && !this.music && this.samples[MUSIC_TITLE.name]) this.music = this.startTrack(MUSIC_TITLE.name, MUSIC_TITLE.level, true, 3);
     if (scene !== "title" && this.music) { this.stopTrack(this.music, 3); this.music = null; }
+    const boss = scene?.startsWith("boss:") ? MUSIC_BOSS[scene.slice(5)] : null;
+    if (this.bossTrack && this.bossTrack.name !== boss?.name) { this.stopTrack(this.bossTrack, this.bossTrack.fadeOut); this.bossTrack = null; }
+    if (boss && !this.bossTrack && this.samples[boss.name]) this.bossTrack = { ...this.startTrack(boss.name, boss.level, true, boss.fadeIn), fadeOut: boss.fadeOut };
     if (scene !== "hub") {
       // The schedule is kept, so stepping out of the hub and back does not bring a layer in sooner.
       if (this.layer) { this.stopTrack(this.layer, 3); this.layer = null; }
@@ -227,16 +302,25 @@ export class CathedralAudio {
     return node;
   }
 
-  hiss(from, to, level, duration) {
+  // A tone whose pitch slides from one frequency to another (growls, roars, rising shimmers).
+  glide(from, to, level, delay, duration, type) {
+    const node = this.tone(from, level, delay, duration, type, this.combat);
+    const at = this.context.currentTime + delay;
+    node.frequency.setValueAtTime(from, at);
+    node.frequency.exponentialRampToValueAtTime(to, at + duration);
+  }
+
+  hiss(from, to, level, duration, delay = 0) {
     const node = this.context.createBufferSource();
     node.buffer = this.noise;
     const filter = this.context.createBiquadFilter();
     filter.type = "bandpass";
     filter.Q.value = 0.85;
-    filter.frequency.setValueAtTime(from, this.context.currentTime);
-    filter.frequency.exponentialRampToValueAtTime(to, this.context.currentTime + duration);
+    const at = this.context.currentTime + delay;
+    filter.frequency.setValueAtTime(from, at);
+    filter.frequency.exponentialRampToValueAtTime(to, at + duration);
     node.connect(filter);
-    this.voice(node, filter, level, 0, duration, this.combat);
+    this.voice(node, filter, level, delay, duration, this.combat);
   }
 
   play(cue, detail = {}) {
@@ -265,6 +349,9 @@ export class CathedralAudio {
       this.sample("land-heavy", 0.35 + 0.55 * depth, 1.08 - 0.16 * depth);
       return;
     }
+    const recorded = RECORDED[cue];
+    if (recorded && this.sample(cue, recorded[0], 1 + (Math.random() * 2 - 1) * recorded[1])) return;
+    if (FOLEY[cue]) { FOLEY[cue](this, detail); return; }
     if (cue === "bell" || cue === "altar") {
       const root = cue === "altar" ? 147 : 220;
       [[0.5,.18,1.2],[1,.2,1.8],[2.01,.12,1.2],[2.76,.08,.92],[4.15,.045,.66],[5.42,.022,.46]].forEach(([partial,level,duration],i)=>

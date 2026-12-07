@@ -203,7 +203,7 @@ export function malakorThink(a, game) {
       if (c.dir > 0 && c.d >= Math.min(M.sweep.reach, c.max)) { c.d = Math.min(M.sweep.reach, c.max); c.dir = -1; }
       if (c.dir < 0 && c.d <= 0) {
         a.chain = null;
-        if (a.phase === 2 && !a.chainSecond) { a.chainSecond = true; go(a, "sweepTell"); }
+        if (a.phase === 2 && !a.chainSecond) { a.chainSecond = true; go(a, "sweepTell"); game.cue("malakor-sweep-tell", { second: true }); }
         else { a.chainSecond = false; go(a, "gather"); }
       }
       break;

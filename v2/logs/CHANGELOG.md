@@ -586,3 +586,13 @@
 - **Proof** in `tools/forge-routes.mjs` (run by the verifier): both forge choices persisted across a reload, no spend twice, a failed save, the held forging, Armory equip saved and swung, the saint saved as found and a failed save keeping it shut, the Tally read in the inventory, presented and persisted.
 - Captures `docs/reviews/m03/forge/r1/`–`r3/`. Independent critic: three rounds. [Review](../docs/reviews/m03-forge.md)
 - **Owner approval (2026-12-06):** 3.8 approved as reviewed, with the builder's choices (the forge story-only, three-row forge menus without Leave, the saint at x 416 in the Assayer's Loft, Roland's present topics first, the Ember drawn Soul-violet).
+
+## 2026-12-07 · Milestone 3.9: cues and music
+
+- **A voice for every cue** (`FOLEY` in `src/engine/audio.js`): 33 procedural voices for the Warden, the cart and drips, Malakor's tells and blows, the seal, reveal and fall, the anvil-altar, the shrine, the forge, the saint, presenting, the claim, the ritual and the lock break. No emitted cue falls through to the bare hiss. The phase-two sweep's retell now has its own cue (`malakor.js`). `hiss` takes an optional delay.
+- **Recordings** (owner-approved FAL batch, about $1.28): 17 effects from ElevenLabs Sound Effects v3, two candidates each, picked by measurement. They are trimmed, faded, set to −16 LUFS and shipped as mono Opus; `RECORDED` gives each one's level and rate jitter, and each keeps its procedural fallback. Originals are in `refs/locked/audio/`, and provenance is in `assets/audio/README.md`.
+- **The lock break sounds** (`altar.js` `LOCK_CUE`, `practice.js`): a creak, then the crack on the lock's snap.
+- **Wing beds:** furnace (the Furnace Walk, the Offering Floor and the Cinder-Anvil) and quarry (the Slag Stairs and the Assayer's Loft), as 29 s seamless loops.
+- **Malakor's theme** (ElevenLabs Music v2.5, one candidate): an 83 s seamless loop from his reveal until he falls, then a 4 s fade. It ends the hub layer. `main.js` sets the scene from the room and the revealed Keeper.
+- **Proof** in `tools/cue-routes.mjs` (run by the verifier): every cue voiced; the recorded cues listed, shipped, with fallbacks and played at their levels; a bed in each wing room; the lock's crack timed and heard once; the theme's start, loop and fade; and the fight's cue schedule. All new files decode in Chrome. [Review](../docs/reviews/m03-cues.md)
+- Awaiting the owner's audible check.

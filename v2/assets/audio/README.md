@@ -36,3 +36,36 @@ Generated with **ElevenLabs Music v2.5** (`elevenlabs/music/v2.5` on FAL) after 
 Music plays on its own bus. The title theme loops at `MUSIC_TITLE.level`; hub layers play once at `HUB_LAYER_LEVEL`, first after `HUB_FIRST_GAP` seconds in the hub, then alternating with `HUB_GAP` seconds of silence. Music has no procedural fallback.
 
 Levels and rules live in `audio.js`: `BEDS` (per-room bed and level, crossfaded over `BED_FADE`), `ANVIL_REACH` (the clang fades with distance from the anvil), and the heavy landing, which plays louder and lower the deeper the fall past `SHAKE_FALL_START`.
+
+## Milestone 3.9: the Wrath wing, Malakor and the rewards
+
+Generated on 2026-12-07 after the owner approved the batch ("Let's just go with 1 malakor theme (along with everything else listed) for the time being"). One theme on **ElevenLabs Music v2.5** (90 s, $0.90). Two candidates of each effect and bed came from **ElevenLabs Sound Effects v3**: 17 effects at 69 s and 2 beds at 120 s, so 189 s for about $0.38. The batch came to about $1.28. The chosen originals are in [`refs/locked/audio/`](../../refs/locked/audio/); the rejected candidates were not kept.
+
+The picks were made by measurement, not by ear. For effects that meant a clear onset and a short tail; the louder take where the other was near silent (the Warden's sweep); and a build-up kept for tells and swells. For beds it meant the steadier level. Every recorded cue keeps its procedural voice (`FOLEY` in `audio.js`) as the fallback until its file is decoded. `RECORDED` gives each cue's level and its rate jitter. None of these sounds has been heard by the owner yet.
+
+| File | Cue | Source | Prompt (abridged) | Settings | Processing |
+| --- | --- | --- | --- | --- | --- |
+| `malakor-slam.ogg` | `malakor-slam` | slam-b | Colossal armoured giant slams a huge iron weight into a stone floor, earth-shaking boom | 2 s, influence 0.5 | from 0.03 s, 1.47 s |
+| `malakor-sweep.ogg` | `malakor-sweep` | sweep-a | Heavy iron chain swung in a wide arc, fast whoosh with rattling links | 1.5 s | from 0.45 s, 0.75 s |
+| `malakor-charge.ogg` | `malakor-charge` | charge-a | Armoured giant charging, iron boots pounding stone, chain dragging | 2 s | from 0.5 s, 1.0 s |
+| `malakor-wall.ogg` | `malakor-wall` | wall-a | Huge armoured body crashing into a stone wall, stones cracking | 2 s | from 0.15 s, 1.29 s |
+| `malakor-roar.ogg` | `malakor-roar` | roar-a | Monstrous deep roar from inside an iron helmet, metallic echo | 3 s | from 0.15 s, 1.9 s |
+| `malakor-hack.ogg` | `malakor-hack` | hack-b | Heavy executioner's axe chopping hard into stone | 1 s | 0.45 s |
+| `malakor-stagger.ogg` | `malakor-stagger` | stagger-a | Armoured giant collapsing to one knee, plate clatter, heavy thud | 2 s | from 0.45 s, 0.85 s |
+| `warden-tell.ogg` | `warden-tell` | wtell-a | Iron chain wound up and rattled before a swing | 1.5 s | from 0.2 s, 1.15 s |
+| `warden-sweep.ogg` | `warden-sweep` | wsweep-a | Spiked iron weight on a chain swinging past | 1 s | from 0.2 s, 0.7 s |
+| `impale.ogg` | `impale` | impale-a | A jewel driven onto an iron spike, metallic thunk, long ringing chime | 2 s | from 0.1 s, 1.2 s |
+| `chains.ogg` | `chains` | chains-a | Heavy iron chains bursting apart and falling | 2.5 s | from 0.4 s, 1.2 s |
+| `lock-break.ogg` | `lock-break` | lock-b | Heavy iron padlock cracking and snapping open | 2 s | from 0.55 s, 1.15 s (creak, then the crack at 0.69 s) |
+| `boss-seal.ogg` | `boss-seal` | seal-a | Massive iron portcullis slamming shut, booming in a stone hall | 2.5 s | from 0.09 s, 1.46 s |
+| `anvil-break.ogg` | `anvil-break` | anvilbreak-a | Huge iron anvil cracking and splitting under a blow | 2 s | from 0.08 s, 1.02 s |
+| `claim.ogg` | `claim` | claim-a | Glowing spirit energy drawn out of a body, rising shimmer, resonant hum | 3 s | from 0.4 s, 2.2 s |
+| `saint.ogg` | `saint` | saint-a | Carved stone face on a statue swinging open on a hinge, grinding stone | 2.5 s | from 0.3 s, 2.1 s |
+| `kindle.ogg` | `kindle` | kindle-a | Shrine brazier flame igniting, soft whoosh, gentle crackle | 2 s | from 0.15 s, 1.55 s |
+| `bed-quarry.ogg` | Slag Stairs (both), Assayer's Loft | quarry-a | Deep underground iron quarry: wind through tunnels, distant hammering, falling gravel | 30 s, loop, influence 0.4 | 1 s equal-power seam crossfade (29 s loop) |
+| `bed-furnace.ogg` | Furnace Walk, Offering Floor, Cinder-Anvil | furnace-b | Vast furnace hall: low roaring fire, crackling embers, distant clanks, deep rumble | 30 s, loop, influence 0.4 | as above |
+| `music-malakor.ogg` | Malakor's theme, from his reveal until he falls | music-malakor-a | Dark heavy boss theme for a ruined-cathedral game: a slow relentless march, low brass and war drums, anvil strikes on the beat, organ in a minor key, low string drones, no ending so it can loop; no vocals | 90 s, instrumental | 83.2 s loop: seam at 85.17 s, 2 s equal-power crossfade into the start, fixed −4 dB, stereo 96 kb/s |
+
+Every effect has a 5 ms fade-in and a fade-out over the last 35% of its length (at most 0.3 s). It is set to −16 LUFS, measured over the cut with 0.5 s of silence padded on, with a limiter at 0.95, then encoded as mono Opus at 64 kb/s. The beds are stereo Opus at 48 kb/s and play at 0.75 (0.6 under the theme in the Cinder-Anvil). The theme plays at `MUSIC_BOSS.malakor.level` (0.55), fades in over 1.5 s and fades out over 4 s when he falls.
+
+The lock-break cue is new in 3.9. It fires `LOCK_CUE` (11) ticks into the lock break on the Ring, so the recording's crack lands on the lock's snap at tick 52 (`LOCK.shake`).

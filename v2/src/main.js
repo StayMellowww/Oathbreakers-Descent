@@ -1,4 +1,4 @@
-import { BEDS, CathedralAudio } from "./engine/audio.js";
+import { BEDS, CathedralAudio, HUB_ROOMS } from "./engine/audio.js";
 import { GameClock } from "./engine/clock.js";
 import { Input } from "./engine/input.js";
 import { Renderer } from "./engine/renderer.js";
@@ -590,10 +590,12 @@ function start() {
     requestAnimationFrame(frame);
     if (renderer.lost || document.hidden) { lastNow = null; return; }
     if (prologue) { audio.setScene("title"); stepPrologue(now); lastNow = now; return; }
-    // Each hub room has its ambience bed, and the hub has its occasional music.
-    const hub = game.room.id in BEDS;
-    audio.setBed(hub ? game.room.id : null);
-    audio.setScene(hub ? "hub" : null);
+    // Each room with a bed plays it; the hub has its occasional music, and a Keeper his theme from
+    // his reveal until he falls.
+    const hub = HUB_ROOMS.includes(game.room.id);
+    const keeper = game.room.actors?.find(a => a.kind === "malakor" && a.revealed && !a.spent && a.state !== "defeated");
+    audio.setBed(game.room.id in BEDS ? game.room.id : null);
+    audio.setScene(hub ? "hub" : keeper ? "boss:malakor" : null);
     if (inventory) {
       stepInventory(now);
       if (inventory) test.drawing = renderer.draw(game, { profile: false });

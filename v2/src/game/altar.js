@@ -16,6 +16,9 @@ export const RITE = { ticks: 150, rise: 34, hang: 56, drive: 64, chains: 84 };
 export const CLAIM = { delay: 130, ticks: 150 };
 // Back at the Ring, the Keeper's lock on it cracks, holds, and falls away.
 export const LOCK_TICKS = 100;
+// Its sound starts LOCK_CUE ticks in: the recording's creak, then its crack 0.69 s (41 ticks) later,
+// on the lock's snap (ring-art LOCK.shake, 52).
+export const LOCK_CUE = 11, LOCK_CRACK = 41;
 
 export const KEEPER_NAMES = ["Malakor", "Aurelia", "Vorag", "Obediah", "Midas-Vane", "Syrinx", "Ignis"];
 export const SIN_NAMES = ["Wrath", "Pride", "Gluttony", "Sloth", "Greed", "Envy", "Lust"];
