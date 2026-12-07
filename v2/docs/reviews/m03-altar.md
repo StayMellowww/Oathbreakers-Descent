@@ -70,3 +70,7 @@ Run by the verifier (`tools/verify-rooms.mjs`, from `tools/altar-routes.mjs`), w
   - The Fifth Link's rim is more yellow than orange.
   - The bars have no light edge.
   - The Vessel covers the altar while the menu is open.
+
+## Owner decision
+
+**Approved (2026-12-06)**, with the builder's choices above.
