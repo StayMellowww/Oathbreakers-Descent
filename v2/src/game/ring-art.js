@@ -504,9 +504,8 @@ export function paintRing({ batch, rect, game, lips, paintPlayer }) {
     if (d.mode === "enter") door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
   }
   ironFence(rect, 226, 374, 280);
-  ringBand(rect, filled, tick);
-  ringLocks(rect, game, tick);
-  ringVeil(rect, filled.size, tick);
+  // The Reliquary Ring has gone down to the Great Door (owner, 2026-12-07): the crossing keeps its
+  // font, statue and fence, and the Ring is drawn only on the Door (door-art.js).
   font(rect, tick);
   statue(rect, 540, 224);
   banner(rect, 67, 0, 12, 70, tick, 0.5);
@@ -550,16 +549,6 @@ export function lighting(game, filled = new Set(game.player.state.gates)) {
   lights.push({ x: 578, y: 70, radius: 110, color: [0.95, 0.55, 0.26], intensity: 0.6, shadow: false });
   lights.push({ x: 607, y: 206, radius: 80, color: WARM, intensity: 1.6, shadow: false });
   lights.push({ x: 541, y: 214, radius: 48, color: WARM, intensity: 1.2 * flicker(9), shadow: false });
-  const b = game.lockBreak;
-  if (b && b.age >= LOCK.heat - 20 && b.age < LOCK.shake + 30) {
-    const p = lockPosition(b.wing), k = b.age < LOCK.shake ? (b.age - LOCK.heat + 20) / 36 : 1 - (b.age - LOCK.shake) / 30;
-    lights.push({ x: p.x, y: p.y, radius: 50 + (b.age >= LOCK.shake ? 40 : 0), color: [1.0, 0.72, 0.42], intensity: 0.8 + 2.4 * Math.max(0, k), shadow: false });
-  }
-  RELICS.forEach((relic, i) => {
-    if (!filled.has(relic.id)) return;
-    const s = socketPosition(i);
-    lights.push({ x: s.x, y: s.y, radius: 44, color: RELIC_GLOW[relic.id], intensity: 1.4, shadow: false });
-  });
   // The Vessel's own light: faint and cool, or the Lantern of Lust's warm pool while it is worn.
   lights.push(heroLight(player));
   return {

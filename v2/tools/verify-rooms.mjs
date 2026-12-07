@@ -381,7 +381,8 @@ function roomHeights() {
 }
 
 // Reliquary Ring: one fixed screen, every standing surface reachable by a 32 px rise from one
-// below it, the art returns a bounded lighting record, and the sockets follow the sacrificed Relics.
+// below it, and the art returns a bounded lighting record. The Ring itself is on the Great Door now,
+// so the crossing casts no socket lights whatever the Relics.
 function ringCrossing() {
   const room = buildRoom("ring");
   assert.equal(room.width, 640, "The Ring crossing is one fixed screen wide");
@@ -417,8 +418,8 @@ function ringCrossing() {
   assert(zero.lighting && zero.lighting.lights.length <= 32, "The Ring must return at most 32 lights");
   game.player.state.gates = [];
   const full = paint();
-  assert.equal(zero.lighting.lights.length - full.lighting.lights.length, 7,
-    "Seven socket lights when every Relic is sacrificed; the Vessel's own light in both states");
+  assert.equal(zero.lighting.lights.length, full.lighting.lights.length,
+    "No socket lights in the crossing: the Ring is on the Great Door; the Vessel's own light in both states");
   const own = l => l.lights.find(light => light.personal);
   assert(own(zero.lighting) && own(full.lighting).radius > own(zero.lighting).radius, "The Lantern enlarges the Vessel's always-on light");
   return { rows: room.height / 8, surfaces: surfaces.length, lights: { zero: zero.lighting.lights.length, full: full.lighting.lights.length }, rects: full.rects };

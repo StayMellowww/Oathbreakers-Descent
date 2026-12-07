@@ -69,9 +69,15 @@ Step 4.2 of [M4-BUILD](../design/M4-BUILD.md): the Abyssal lift working from a N
 ## Builder's choices for the owner
 
 - **The hall is two screens wide** (approved with 4.1): the cage and the bridge on the first screen, the stair and the Door on the second.
-- **The Ring stays in the crossing until 4.3.** The Door shows the Ring's state, drawn from the save. Moving the Ring to the Door and breaking locks there is 4.3.
+- **The Ring is on the Door alone.** The owner asked for it to be taken out of the crossing (see Owner fixes). Breaking each lock at the Door after a claim is 4.3. Until then, a claim's lock break plays in the crossing with no Ring to show it: the lock still breaks in the save, and the Door shows it broken.
 - **The Door is read with Up** at its seam, like the stations, rather than by a prompt on approach.
 - **The hall shares the Undercroft's ambient bed** (quieter, at 0.75) until the Door gets its own music.
 - **The hall is a checkpoint room:** arriving by lift saves there, so a reload never strands the Vessel in the shaft.
 - **Lift timings:** 60 ticks to leave and 84 to arrive (2.4 s in all). The gate takes 12 ticks and the veil 24. Up starts it, and nothing else does.
 - **The stair** is walked as a slope (house rule), so at 1× it reads close to a ramp.
+
+## Owner fixes (2026-12-07)
+
+- **The Door hall's far layer was floating.** The chapel, the tree and the rubble stood behind the bridge with only mist under them down to the river. They now stand on a rock bank that runs into the river. The bank's ends step down in small ledges, and a broken lighter lip marks the waterline.
+- **The Ring is gone from the crossing.** The Narthex crossing keeps its font, statue, fence and great window, and casts no socket lights. The verifier now checks that the crossing's lights do not change with the Relics.
+- **Critic check:** Pass ([critic-fix1](m04/door/critic-fix1.md), captures [fix1](m04/door/fix1/)). Two of its Shoulds were applied: the bank's ledges and its waterline lip. The third, the fence posts, was checked against the code: they were already evenly spaced every 37 px, so nothing was changed.

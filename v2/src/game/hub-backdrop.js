@@ -1146,6 +1146,21 @@ const RECIPES = {
         const { t } = L;
         cliff(L.L, -1, [[0, 96], [110, 116], [190, 102], [262, 126]], t, 5301, { rootLen: 56 });
         roots(L.L, 140, 560, 0, 110, t, 5302);
+        // The island the chapel and tree stand on: a rock bank from under their feet down into the
+        // river, its face darkening toward the water, roots hanging over the waterline.
+        for (let x = 226; x < 490; x += 2) {
+          const edge = Math.min(x - 226, 490 - x), top = 303 + Math.round(Math.sin(x * 0.09) * 1.5) + Math.max(0, 8 - edge / 2);
+          L.L(x, top, 2, 322 - top, t.body, t.m);
+          L.L(x, 312 + Math.round(Math.sin(x * 0.21) * 2), 2, 10, t.deep, t.m);
+          if (hash(x, 5306) < 0.12) L.L(x, 314, 1, 6 + Math.floor(hash(x, 5307) * 6), t.deep, t.m);
+          // A broken lighter lip where the stone meets the river.
+          if (hash(x >> 2, 5308) < 0.7) L.L(x, 317, 2, 1, t.rim, t.m);
+        }
+        // Small ledges stepping the bank's ends down, so neither end is a sheer wall.
+        for (const [x, y, w] of [[218, 309, 8], [212, 314, 6], [490, 309, 8], [498, 314, 6]]) {
+          L.L(x, y, w, 322 - y, t.body, t.m);
+          L.L(x, y, w, 1, t.rim, t.m);
+        }
         chapel(L.L, 404, 61, 306, 96, t, 5303, { broken: true, windows: 2, lit: 0.5 });
         tree(L.L, 300, 306, 92, t, 5304);
         rubble(L.L, 250, 400, 306, t, 5305);

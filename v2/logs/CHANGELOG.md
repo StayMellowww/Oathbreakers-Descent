@@ -655,3 +655,7 @@
   - the hub route rides down to the Door and back up (54 checkpoints, 10 doors).
 - **Captures and critics:** capture scenes and the stage flags `keepers<n>`, `locks<n>`, `gates<n>` and `ride<n>` were added. Three critic rounds were run, and every Must is fixed. [Review](../docs/reviews/m04-door.md)
 - **Shared code:** `ring-art.js` draws the Ring at any centre, the `waterfall` function gained the sheet mode, and the hanging moss and foreground strands stay off the Door's facade.
+- **Owner fixes:**
+  - The Door hall's far chapel, tree and rubble now stand on a rock bank that runs into the river, instead of floating over the mist.
+  - The Reliquary Ring is taken out of the Narthex crossing and now appears only on the Great Door. The crossing's light check is updated to match.
+  - One critic check: Pass.
