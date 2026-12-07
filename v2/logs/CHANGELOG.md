@@ -618,3 +618,9 @@
   - the lift reaches the Door from the start;
   - a few FAL studies come first.
 - Build order with the 4.1 FAL estimate (≈ $0.20) in [M4-BUILD](../docs/design/M4-BUILD.md); WORLD updated. Nothing is spent yet.
+
+## 2026-12-07 · Milestone 4.1 Door references
+
+- Ran the owner-approved FAL batch: three Nano Banana Door studies and six FLUX.2 Flash Edit studies (four halls, two opened Doors), ≈ $0.20. Candidates and a contact sheet in `docs/reviews/m04/refs/`.
+- An independent critic counted medallions and locks in each and picked the locks: door-a for the Ring, door-b for the leaves, door-c for the lit glow, hall-d for the hall layout, open-a for the opening. Locked in `refs/locked/` with notes. [Review](../docs/reviews/m04-references.md)
+- Builder's choice for the owner: the Door hall is two screens wide, so the Door keeps the Ring's real size.

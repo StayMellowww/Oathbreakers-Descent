@@ -79,6 +79,16 @@ Picked by an independent critic; the full notes with image coordinates are in [c
 - **Malakor tells:** no sheet has four poses or a low enough charge. Bend the slam crouch's knees about twice as far; build the charge bent double at 36 of 96 px; the kneel has one hammer laid flat in front and a lower bowed head. When he bends, the visor must stay a slit, never a dot. One hammer only; no amber chevrons on the shafts.
 - **All four rooms:** they are side-on in the game, not perspective floors; indigo stone and copper haze, not grey stone and white fog; no particle flecks.
 
+## Great Door lock notes (critic, 2026-12-07)
+
+Picked by an independent critic for Milestone 4.1; the full notes with image coordinates are in [critic-r1.md](../../docs/reviews/m04/refs/critic-r1.md), the review in [m04-references](../../docs/reviews/m04-references.md).
+- **The Door (`door-ring.png`, door-a):** the Ring centred on the seam of the two leaves, its seven locks spaced round it from the top as `lockPosition` places them, at the game's `RING.outer` of 50, with the seven socket bosses of `ring-crossing.png` (door-a has none). Not door-a's steel-blue padlocks.
+- **The leaves (`door-leaves.png`, door-b):** two flat plank leaves with iron straps and a hard seam; a chain runs from each lock to a leaf or jamb, so the locks visibly hold the door shut. Not door-b's six-lock count.
+- **The medallions (`door-lit.png`, door-c, glow only):** seven in door-a's arc. Two states only: unlit, a dark iron disc with a dim mauve glyph and no glow; lit, door-c's full amber blaze.
+- **The locks:** the game's own lock, squat dark indigo iron about 9×8 px, lit lavender on the top and left edges. Never gold, brass or steel. Amber only while a lock heats and breaks; a broken lock leaves its sprung shackle on the rim.
+- **The hall (`door-hall.png`, hall-d):** side-on. The cage lands on a ledge at the left, a bridge crosses the chasm past a fall, a walkable stair climbs to the Door terrace at the right. The Door is drawn at full scale, so the hall is two screens wide. Cyan becomes indigo and mauve haze; falls are pale lilac-white and pour from a visible ledge, teal only in a pool. The bridge needs a pier or an arch under its open span. Add frosted moss, roots and crystal sprigs. The cage rail runs up past the frame top. Follow the depth recipe above.
+- **The Door opened (`door-open.png`, open-a, for 4.4):** the Ring split at the seam, one half on each leaf; all seven medallions blaze; the chains lie fallen and the sprung shackles stay on the Ring halves, not a pile of padlocks. Leaves flat and rigid. Beyond them a dark indigo passage ends at a sealed gate, not a violet portal.
+
 ## Audio
 
 [`audio/`](audio/) holds the mp3 originals of the shipped sounds: the chosen ElevenLabs Sound Effects v3 takes, and all five ElevenLabs Music v2.5 pieces, two of them unused title candidates. [`assets/audio/`](../../assets/audio/README.md) lists each prompt, setting and processing step. Unlike the images above, these ship after trimming, normalising and loop crossfading (owner exception: effects 2026-12-05, music 2026-12-06).
