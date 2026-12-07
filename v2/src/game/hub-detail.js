@@ -97,6 +97,8 @@ function drawHangingMoss(rect, room) {
     if (low && hash(c >> 2, r, 41) < 0.4) continue;
     // The Ring deck meets its arcade flush: no fringe hangs into the arch heads.
     if (low && room.id === "ring") continue;
+    // No fringe over the Great Door's facade: the archivolt and medallions stand clear of the vault.
+    if (room.greatDoor && Math.abs(c * 8 + 4 - room.greatDoor.x) < 120 && r < 4) continue;
     const open = !low && !solid(c, r + 2) && !solid(c, r + 3);
     rect(c * 8, y, 8, 1, MOSS_PALE, pale);
     const bump = Math.floor(hash(c, r, 38) * 5);

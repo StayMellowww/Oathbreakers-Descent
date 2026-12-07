@@ -16,6 +16,8 @@ export const BEDS = {
   "east-walk": { name: "bed-walk", level: 0.2 },
   "choir-gallery": { name: "bed-choir", level: 0.9 },
   undercroft: { name: "bed-undercroft", level: 0.9 },
+  // The Great Door hall (4.2) shares the Undercroft's deep water and stone, a little quieter.
+  "door-hall": { name: "bed-undercroft", level: 0.75 },
   // The Wrath wing (3.9): the furnace's roar where the fires are, the quarry's wind and stone between.
   "furnace-walk": { name: "bed-furnace", level: 0.75 },
   "slag-stairs": { name: "bed-quarry", level: 0.75 },
@@ -52,6 +54,10 @@ export const QUILL_REACH = 260;   // px: Roland's quill is a quiet sound, heard 
 // back to the bare hiss. Each stays the fallback once a recorded file exists for it. `a` is the
 // CathedralAudio; tells are low and rising so the ear hears the wind-up before the blow.
 export const FOLEY = {
+  // The Abyssal lift (4.2): the gate's clank, then the winch's long chain rattle under a low drone;
+  // on arrival the cage settles with a heavy knock and the gate's lift.
+  "lift": (a) => { a.tone(160, .08, 0, .25, "triangle", a.combat); a.hiss(2200, 900, .10, .2); a.glide(48, 40, .05, .2, 1.0, "sawtooth"); for (let k = 0; k < 8; k++) a.hiss(3200, 1800, .05, .08, .25 + k * .11); },
+  "lift-stop": (a) => { a.tone(62, .12, 0, .45, "sine", a.combat); a.hiss(900, 200, .12, .25); a.tone(190, .05, .2, .3, "triangle", a.combat); },
   "warden-tell": (a) => { a.hiss(1800, 600, .10, .35); a.glide(180, 120, .05, 0, .3, "triangle"); },
   "warden-sweep": (a) => { a.hiss(2600, 300, .22, .28); a.tone(140, .06, 0, .2, "triangle", a.combat); a.tone(420, .02, .05, .15, "sine", a.combat); },
   "cart-bump": (a) => { a.tone(70, .08, 0, .25, "triangle", a.combat); a.hiss(800, 200, .12, .2); a.tone(210, .03, .01, .15, "sine", a.combat); },

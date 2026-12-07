@@ -1,0 +1,57 @@
+// The Great Door (Milestone 4.2; owner decisions 2026-12-07 in docs/design/M4-BUILD.md). Two
+// leaves stand on the dais at the east end of the Door hall. The Reliquary Ring is set across their
+// seam, and its seven locks chain them shut, one for each Keeper. The seven Sin medallions arch above
+// the door, each lit when its Keeper has fallen. Everything is drawn from the save: a socket holds
+// the Relic impaled for it, a lock is broken once the Vessel has seen it break, a medallion burns once
+// its Keeper is dead. The opening (all seven locks broken) is step 4.4.
+import { RELICS } from "./armory.js";
+import { KEEPER_NAMES, SIN_NAMES } from "./altar.js";
+
+// World px. The leaves are 2 × half wide; the pointed head's apex is `height` above the threshold.
+export const GREAT_DOOR = {
+  x: 1056, feet: 240, half: 64, height: 172, spring: 112,
+  ring: { x: 1056, y: 166 },             // the Ring's centre, on the seam
+  arc: { x: 1056, y: 150, r: 114, step: 38, size: 15 }, // the medallions' arc
+  reach: 14,                            // Up within this of the seam reads the Door
+};
+
+// Medallion i (a Sin, in wing order) on the arc, in the same order as the Ring's locks: Wrath at the
+// apex, then clockwise down the east side (1-3) and back up the west side (4-6).
+export function medallionPosition(i) {
+  const { x, y, r, step } = GREAT_DOOR.arc, t = (i < 4 ? i : i - 7) * step * Math.PI / 180;
+  return { x: Math.round(x + Math.sin(t) * r), y: Math.round(y - Math.cos(t) * r) };
+}
+
+// What the save says the Door shows: sockets filled (Relic ids), locks broken and medallions lit
+// (wings). Practice reads its session's wins.
+export function doorState(game) {
+  return {
+    sockets: new Set(game.player.state.gates.filter(Boolean)),
+    locks: new Set(game.locksBroken),
+    lit: new Set(game.keepersDown),
+  };
+}
+
+// The Vessel standing at the leaves' seam on the dais.
+export function greatDoorAt(room, player) {
+  if (!room.greatDoor || !player.b.grounded) return null;
+  const d = room.greatDoor;
+  return Math.abs(player.feet - d.feet) < 2 && Math.abs(player.x - d.x) <= GREAT_DOOR.reach ? d : null;
+}
+
+const list = names => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+
+// Up at the Door: what it is and how far the Vessel has come, said plainly.
+export function doorConversation(game) {
+  const { sockets, locks, lit } = doorState(game);
+  const broken = locks.size, held = RELICS.filter(r => sockets.has(r.id)).length;
+  const pages = ["The Great Door. The Reliquary Ring is set across the seam of its two leaves, and seven locks on the Ring chain them shut, one for each Keeper."];
+  if (!broken) pages.push("None of the locks is broken yet. A lock breaks when its Keeper dies.");
+  else if (broken < 7) pages.push(`${broken} of the seven locks ${broken === 1 ? "is" : "are"} broken: ${list([...locks].sort().map(w => `${KEEPER_NAMES[w]}'s`))}. ${7 - broken} still hold.`);
+  else pages.push("All seven locks are broken.");
+  pages.push(lit.size
+    ? `Over the door, the medallion${lit.size === 1 ? "" : "s"} of ${list([...lit].sort().map(w => SIN_NAMES[w]))} burn${lit.size === 1 ? "s" : ""}. The others are dark.`
+    : "Over the door, seven medallions are dark, one for each Sin.");
+  pages.push(held ? `${held} of the Ring's seven sockets ${held === 1 ? "holds" : "hold"} a Relic.` : "The Ring's seven sockets are empty.");
+  return { name: "The Great Door", title: "Seven locks", silent: true, pages, topics: [] };
+}

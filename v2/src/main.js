@@ -90,7 +90,8 @@ const ROOM_LABELS = {
   "west-walk": "West Walk · Cassian's forge · Maelis on the balcony: wall-jump the pier · Ring to the east",
   "east-walk": "East Walk · Lust's arch on the bridge · Greed's arch atop the statue tier · Ring to the west",
   "choir-gallery": "Choir Gallery · Vespera's perch on the bridge: wall-jump a pier · Pride, Envy · Roland's desk · Up at a stair: Ring",
-  undercroft: "Undercroft · Gluttony on the bridge · Sloth on the quay · the Abyssal lift is sealed · Up at the stair: Ring",
+  undercroft: "Undercroft · Gluttony on the bridge · Sloth on the quay · Up at the lift's cage: down to the Great Door · Up at the stair: Ring",
+  "door-hall": "The Great Door · Up at the Door to read it · Up at the lift's cage: back to the Undercroft",
 };
 
 if (verify) document.documentElement.classList.add("capture");

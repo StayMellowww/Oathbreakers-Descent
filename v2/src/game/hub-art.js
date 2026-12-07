@@ -17,6 +17,8 @@ import { arch, archSpans, banner, candle, chain, flora, hangingLantern, hash, IR
 import { pierced as pierceWall, solids as drawSolids, windowTracery } from "./ring-art.js";
 import { dressSolids, stairRubble, supportShelves, wallRelief } from "./hub-dressing.js";
 import { backdropBands, paintBackdrop } from "./hub-backdrop.js";
+import { cageFront, liftShaft, wellMask } from "./lift-art.js";
+import { greatDoorLights, paintGreatDoor } from "./door-art.js";
 import {
   cacheShared, candleCluster, cathedralBand, ceilingMasses, cobwebs, cracksAndChips, crystalClumps, faceMoss,
   addWater, ash, foreFoliage, frostCrust, hangingMoss, motes, rubble, setDetailView, stainedGlass, wallCrack, wallIvy, waterFor,
@@ -297,7 +299,7 @@ export function door(rect, d, tick, near, { cueOnly = false } = {}) {
 
 // UI cue: a soft chevron over an enter door while the Vessel stands at it.
 export function chevron(rect, d, top, tick, near) {
-  if (d.mode === "enter" && near) {
+  if ((d.mode === "enter" || d.mode === "lift") && near) {
     const bob = Math.round(Math.sin(tick * 0.12));
     rect(d.x - 5, top - 12 + bob, 11, 7, [0.03, 0.03, 0.05], { z: 0.1 });
     for (let i = 0; i < 3; i++) rect(d.x - 2 + i, top - 9 + bob + (i === 1 ? -1 : 0), 1, 1, [0.92, 0.88, 1.0], { z: 0.1, e: 0.8 });
@@ -705,30 +707,7 @@ const ROOMS = {
       rect(612, 32, 14, 256, STONE.dark, { z: 0.3 });
       rect(612, 32, 1, 256, STONE.lipShade, { z: 0.3, nx: -0.6 });
       solids(rect, room, this.lips);
-      // The Abyssal lift: rails, a pulley wheel and a sealed cage with seven dark marks.
-      const lx = room.lift.x, lf = room.lift.feet, m = { z: 0.24 };
-      rect(lx - 32, 32, 64, 6, IRON.base, m);
-      rect(lx - 32, 38, 64, 1, IRON.light, m);
-      rect(lx - 26, 38, 3, lf - 38, IRON.light, m);
-      rect(lx + 23, 38, 3, lf - 38, IRON.light, m);
-      rect(lx - 26, 38, 1, lf - 38, STONE.lipShade, { ...m, nx: -0.6 });
-      for (let a = 0; a < 40; a++) {
-        const t = a / 40 * Math.PI * 2;
-        rect(Math.round(lx + Math.cos(t) * 12), Math.round(64 + Math.sin(t) * 12), 2, 2, IRON.light, m);
-      }
-      chain(rect, lx - 10, 64, lf - 50);
-      chain(rect, lx + 10, 64, lf - 50);
-      rect(lx - 22, lf - 52, 44, 3, IRON.light, m);
-      rect(lx - 20, lf - 49, 40, 49, [0.05, 0.06, 0.09], { z: 0.245 });
-      for (let bx = lx - 20; bx < lx + 22; bx += 5) rect(bx, lf - 49, 1, 49, IRON.light, m);
-      rect(lx - 24, lf - 3, 48, 3, IRON.base, m);
-      rect(lx - 24, lf - 3, 48, 1, STONE.lip, { ...m, ny: -0.85 });
-      // Seal: seven dark sockets ringed on the gate, one for each Keeper still standing.
-      for (let i = 0; i < 7; i++) {
-        const t = -Math.PI / 2 + i * Math.PI * 2 / 7;
-        rect(Math.round(lx - 1 + Math.cos(t) * 9), Math.round(lf - 28 + Math.sin(t) * 9), 3, 3, [0.30, 0.24, 0.44], { z: 0.239, e: 0.25 });
-      }
-      rect(lx - 2, lf - 30, 4, 4, [0.55, 0.45, 0.80], { z: 0.239, e: 0.45 });
+      // The Abyssal lift is drawn by paintHub (lift-art.js), as in the Door hall.
       balustrade(rect, 244, 490, 288);
       balustrade(rect, 550, 620, 288);
       candleCluster(rect, 120, 200, tick, 8, 3);
@@ -736,6 +715,85 @@ const ROOMS = {
       banner(rect, 128, 56, 10, 60, tick, 0.9);
       banner(rect, 700, 56, 10, 54, tick, 2.2);
       for (const [x, top, bottom] of [[200, 32, 120], [470, 32, 100], [760, 32, 90]]) chain(rect, x, top, bottom);
+      return { near: at(1.25) };
+    },
+  },
+  // The Great Door hall (4.2): the lift's shaft cut into the west rock, a bridge on one pier over the
+  // chasm, a ruined arcade wall behind the terrace, and the Door group on its dais (door-art.js).
+  "door-hall": {
+    sky: [0.30, 0.28, 0.46], seed: 23, crownSkip: [[40, 128], [880, 1240]],
+    lanterns: [
+      { x: 170, top: 280, at: 260, kind: "post" },
+      { x: 270, top: 24, at: 150, kind: "chain" },
+      { x: 440, top: 24, at: 170, kind: "chain" },
+      { x: 784, top: 280, at: 260, kind: "post" },
+      { x: 676, top: 24, at: 120, kind: "chain" },
+    ],
+    extraLights: [
+      { x: 84, y: 120, radius: 110, color: [0.62, 0.60, 0.90], intensity: 0.9, shadow: false },
+      { x: 360, y: 230, radius: 160, color: [0.66, 0.64, 0.92], intensity: 0.7, shadow: false },
+    ],
+    lights: (game, tick) => greatDoorLights(game, tick),
+    light: {
+      ambient: [0.14, 0.14, 0.24], fogTop: [0.30, 0.29, 0.48], fogBottom: [0.09, 0.09, 0.17],
+      fogCentre: [0.68, 0.66, 0.88], fogFocus: [0.3, 0.4], fogStrength: 0.9,
+      shaft: [0.3, 0.3, 12, 0.18], mist: 0.7, bloom: 1.0, bloomThreshold: 0.7,
+    },
+    paint({ rect, at, room, tick, game }) {
+      const near = { z: 0.42 }, rock = [0.085, 0.08, 0.14], shaftDark = [0.11, 0.105, 0.17];
+      // The west rock the lift's shaft is cut into, its face ragged toward the chasm.
+      cacheShared(rect, "door-hall:west-rock", rect => {
+        for (let y = 0; y < 280; y += 2) {
+          const edge = 186 + Math.round(Math.sin(y * 0.07) * 6 + hash(y >> 3, 61) * 10);
+          rect(8, y, edge - 8, 2, rock, near);
+          rect(edge - 2, y, 2, 2, NEAR, { ...near, nx: 0.6 });
+        }
+        rect(50, 0, 68, 280, shaftDark, near);
+        rect(50, 0, 2, 280, NEAR, { ...near, nx: 0.6 });
+        rect(116, 0, 2, 280, NEAR_DARK, near);
+        // The shaft's lining: coursed stone, darker toward its back.
+        for (let y = 6, row = 0; y < 280; y += 8, row++) {
+          rect(52, y, 64, 1, NEAR_DARK, near);
+          for (let bx = 52 + (row % 2) * 8; bx < 116; bx += 16) rect(bx, y - 7, 1, 7, NEAR_DARK, near);
+        }
+        for (let k = 0; k < 30; k++) {
+          const x = 10 + Math.floor(hash(k, 62) * 170), y = Math.floor(hash(k, 63) * 270);
+          if (x > 46 && x < 120) continue;
+          rect(x, y, 3 + Math.floor(hash(k, 64) * 8), 1, NEAR, near);
+        }
+      });
+      wallIvy(rect, 130, 190, 40, 9, []);
+      // The ruined arcade wall behind the terrace, its lancets open on the abyss, its top broken.
+      pierced(rect, 520, 884, 96, 280, [
+        { x: 548, y: 132, w: 44, h: 124 },
+        { x: 626, y: 116, w: 56, h: 140, mullion: true },
+        { x: 716, y: 132, w: 44, h: 124 },
+        { x: 800, y: 150, w: 40, h: 106, glow: [0.30, 0.28, 0.44], glowE: 0.1 },
+      ], NEAR_DARK, near);
+      for (let x = 520; x < 884; x += 6) {
+        const h = Math.floor(hash(x, 65) * 18) + (hash(x, 66) > 0.7 ? 14 : 0);
+        rect(x, 96 - h, 6, h, NEAR_DARK, near);
+      }
+      wallIvy(rect, 520, 700, 96, 10, []);
+      wallCrack(rect, 700, 100, 60, 11);
+      // The east rock beyond the facade.
+      rect(1234, 0, 40, 280, rock, near);
+      solids(rect, room, this.lips);
+      // Under the bridge: two arches springing from the landing, the pier and the terrace.
+      bridgeArch(rect, 192, 328, 296, 40);
+      bridgeArch(rect, 376, 512, 296, 40);
+      balustrade(rect, 196, 508, 280);
+      balustrade(rect, 520, 796, 280);
+      balustrade(rect, 120, 186, 280);
+      // Hanging chains from the vault over the chasm, one festooned.
+      for (const [x, top, bottom] of [[330, 20, 150], [520, 30, 110], [860, 30, 90]]) chain(rect, x, top, bottom);
+      candleCluster(rect, 136, 280, tick, 50, 3);
+      candleCluster(rect, 528, 280, tick, 51, 3);
+      candleCluster(rect, 790, 280, tick, 52, 4);
+      // A banner on the west rock, pinned under a bracket in the stone.
+      rect(144, 54, 18, 3, IRON.base, { z: 0.24 });
+      banner(rect, 148, 56, 10, 60, tick, 0.7);
+      paintGreatDoor(rect, game, tick);
       return { near: at(1.25) };
     },
   },
@@ -754,7 +812,8 @@ export function paintHub({ batch, rect, game, lips, paintPlayer }) {
   // Narrow stepping stones inside a pool keep their tops clear for landing.
   lips = lips.filter(l => !room.pools.some(p => l.x < p.x1 && l.x + l.w > p.x0 && (l.y > p.line || l.w < 40)));
   const ctx = { lips, lanterns: spec.lanterns };
-  const { near } = spec.paint.call(ctx, { rect, at, room, tick });
+  const { near } = spec.paint.call(ctx, { rect, at, room, tick, game });
+  if (room.lift) liftShaft(rect, room.lift, game.rideOffset ?? 0, tick);
   // Detail derived from the collision grid: cracks, moss, rubble, webs and crystal flora.
   cracksAndChips(rect, room);
   hangingMoss(rect, room);
@@ -781,6 +840,8 @@ export function paintHub({ batch, rect, game, lips, paintPlayer }) {
   }
   for (const d of room.doors) {
     const near = player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2;
+    // The lift's cage is its door: only the Up cue, over the cage's roof lamp, and none while riding.
+    if (d.mode === "lift") { if (!game.ride && !game.talk) chevron(rect, d, d.feet - 58, tick, near); continue; }
     door(rect, d, tick, near, { cueOnly: room.arches.some(a => Math.abs(a.x - d.x) < 4 && a.feet === d.feet) });
   }
   lanterns(rect, spec.lanterns, tick);
@@ -791,9 +852,16 @@ export function paintHub({ batch, rect, game, lips, paintPlayer }) {
   ash(rect, 0, room.width, -8, 360, game.reducedMotion ? 0 : tick, Math.round(room.width / 16), room.width + 7);
   batch.layer(0.15, 0);
   paintPlayer();
+  // Riding, the cage's gate drops across the Vessel; in the Undercroft the quay closes over the cage.
+  if (room.lift) {
+    cageFront(rect, room.lift, game.rideOffset ?? 0, game.ride);
+    if (room.id === "undercroft") wellMask(rect, room.lift, game.rideOffset ?? 0);
+  }
+  ctx.front?.();
   framing(rect, near, room);
   ceilingMasses(rect, room, spec.seed, room.id === "undercroft" ? 30 : room.id === "choir-gallery" ? 14 : 6, spec.crownSkip);
-  foreFoliage(near, room, spec.seed, room.id !== "undercroft");
+  // No hanging strands in the Undercroft, or in the Door hall, where they would cross the facade.
+  foreFoliage(near, room, spec.seed, room.id !== "undercroft" && !room.greatDoor);
   return hubLighting(game, spec, camX);
 }
 
@@ -805,7 +873,7 @@ export function hubLighting(game, spec = ROOMS[game.room.id], camX = game.camera
     const p = lanternAt(l, tick);
     return { x: p.x, y: p.y + 5, radius: 150, color: WARM, intensity: 2.4 * flicker(i), shadow: true };
   });
-  world.push(...spec.extraLights, ...npcLights(room, tick), ...altarLights(game), ...forgingLights(game));
+  world.push(...spec.extraLights, ...(spec.lights?.(game, tick) ?? []), ...npcLights(room, tick), ...altarLights(game), ...forgingLights(game));
   for (const a of room.arches) world.push({ x: a.x, y: a.feet - 10, radius: 60, color: KEEPER_HUE[a.id], intensity: archState(game, a).open ? 1.6 : 1.0, shadow: false });
   for (const d of room.doors) if (d.mode === "walk") world.push({ x: d.x, y: d.feet - 18, radius: 60, color: PALE, intensity: 0.7, shadow: false });
   const lights = world

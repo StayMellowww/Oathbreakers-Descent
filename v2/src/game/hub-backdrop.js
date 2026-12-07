@@ -767,21 +767,22 @@ export const SLAG = { fall: [0.62, 0.22, 0.06], foam: [1.0, 0.62, 0.26] };
 // fixed columns, so the edges never jog. A foam lip at the spout, a rounded mist puff at the foot,
 // a foam band and spreading ripples.
 // `pal` swaps the colours: the quarry pours molten slag ({ fall: SLAG, foam: SLAG_HOT }).
-function waterfall(L, x, top, bottom, w, tick, z, seed, e = 0.3, { fall: FALL = FALL_WATER, foam: FOAM = FOAM_WATER } = {}) {
+function waterfall(L, x, top, bottom, w, tick, z, seed, e = 0.3, { fall: FALL = FALL_WATER, foam: FOAM = FOAM_WATER } = {}, soft = false) {
   const foam = mix(FALL, FOAM, 0.7), cx = Math.round(x + w / 2), span = bottom - top;
+  if (soft) return sheetFall(L, x, top, bottom, w, tick, z, seed, e, FALL, FOAM, soft);
   L(x, top, w, span, mul(FALL, 0.62), { z, e: e * 0.35 });
   L(x + 1, top, w - 2, span, mul(FALL, 0.88), { z, e: e * 0.75 });
   const hx = x + Math.max(1, Math.round(w * 0.33)), hw = w >= 10 ? 2 : 1;
   L(hx, top, hw, span, mix(FALL, FOAM, 0.12), { z, e: e * 0.9 });
   // Streaks: fixed columns, each dash its own length, start and speed, so they never line up
   // like a painted road line. Only their vertical offset moves.
-  const cols = [...new Set([hx, x + w - 3])].filter(c => c > x && c < x + w - 1);
+  const cols = [...new Set(soft ? [x + 2, hx, cx + 1, x + w - 3] : [hx, x + w - 3])].filter(c => c > x && c < x + w - 1);
   cols.forEach((c, i) => {
-    const n = Math.ceil(span / 14);
+    const n = Math.ceil(span / (soft ? 9 : 14));
     for (let k = 0; k < n; k++) {
       const len = 3 + Math.floor(hash(seed, i, k) ** 2 * 16), speed = 1.6 + hash(seed, i, k + 30) * 1.2;
       const y = Math.round((hash(seed, i, k + 9) * span + tick * speed) % span);
-      if (hash(seed, i, k + 50) < 0.3) continue;
+      if (hash(seed, i, k + 50) < (soft ? 0.15 : 0.3)) continue;
       L(c, top + y, 1, Math.min(len, span - y), FOAM, { z, e: e * 1.3 });
     }
   });
@@ -805,6 +806,43 @@ function waterfall(L, x, top, bottom, w, tick, z, seed, e = 0.3, { fall: FALL = 
   const p = (tick * 0.15) % 21, rr = Math.round(w / 2 + 5 + p), fade = { z, e: e * 0.6 * (1 - p / 21) };
   L(cx - rr, bottom + 2, 4, 1, foam, fade);
   L(cx + rr - 4, bottom + 2, 4, 1, foam, fade);
+}
+
+// A spilled fall (the Door hall's): water leaving a broken channel lip as a sheet that curves out and
+// down, widens as it drops (about 1 px every 30), and wobbles at its edges row by row. Streaks start
+// staggered so no two columns line up. A mist puff breaks over the near deck at `soft` (a y), and
+// the water runs on to a cold pool at the bottom.
+function sheetFall(L, x, top, bottom, w, tick, z, seed, e, FALL, FOAM, mistY) {
+  const span = bottom - top, w0 = w - 2;
+  const edge = (y, side) => Math.round((hash(seed, y >> 1, side, Math.floor(tick / 6)) - 0.5) * 2);
+  for (let j = 0; j < span; j++) {
+    const y = top + j, curl = j < 6 ? Math.round((6 - j) * 0.5) : 0;
+    const half = (w0 + Math.floor(j / 30)) / 2, cx = x + w / 2 - curl;
+    const l = Math.round(cx - half) + edge(y, 0), r = Math.round(cx + half) + edge(y, 1);
+    L(l, y, r - l, 1, mul(FALL, 0.8), { z, e: e * 0.6 });
+    L(l, y, 1, 1, mul(FALL, 0.55), { z, e: e * 0.3 });
+    L(r - 1, y, 1, 1, mul(FALL, 0.55), { z, e: e * 0.3 });
+    L(Math.round(cx - 1), y, 2, 1, mix(FALL, FOAM, 0.25), { z, e: e * 0.9 });
+  }
+  // Streaks: four columns, each with its own phase and speed.
+  for (let c = 0; c < 4; c++) {
+    const n = Math.ceil(span / 11), speed = 1.4 + c * 0.35, phase = hash(seed, c, 81) * span;
+    for (let k = 0; k < n; k++) {
+      if (hash(seed, c, k, 82) < 0.2) continue;
+      const yy = Math.round((phase + k * 11 + hash(seed, c, k, 83) * 6 + tick * speed) % span), j = yy;
+      const half = (w0 + Math.floor(j / 30)) / 2, sx = Math.round(x + w / 2 - half + 2 + c * (half * 2 - 4) / 3);
+      L(sx, top + yy, 1, Math.min(3 + Math.floor(hash(seed, c, k, 84) * 8), span - yy), FOAM, { z, e: e * 1.2 });
+    }
+  }
+  // The lip's dark mouth over the water's head.
+  L(x - 2, top - 1, w + 2, 1, [0.06, 0.06, 0.10], { z, e: 0 });
+  // Mist breaking over the near deck, then the pool.
+  if (mistY !== true) for (let px = -14; px < 14; px += 2) {
+    const hgt = Math.round(6 * (1 - Math.abs(px) / 14) + Math.sin(px * 0.6 + tick * 0.05) * 1.5);
+    if (hgt > 1) L(x + w / 2 + px, mistY - hgt, 2, hgt, mul(FALL, 0.85), { z, e: e * 0.35 });
+  }
+  L(x + w / 2 - w * 2, bottom, w * 4, 3, [0.36, 0.48, 0.62], { z, e: e * 0.5 });
+  L(x + w / 2 - w, bottom, w * 2, 1, FOAM, { z, e });
 }
 
 // A still pool or river band with glints drifting along it.
@@ -1061,6 +1099,65 @@ const RECIPES = {
     ],
     pool: [0.30, 0.50, 0.56],
   },
+  // The Great Door hall (4.2, refs/locked/door-hall.png): a cavern at the foot of the lift, opening
+  // west of the Door onto the abyss. Far spires above; a drowned city of towers in the deep haze; the
+  // rift's cliff walls carved with crypt fronts, an aqueduct across the rift with its middle span
+  // broken and a pale fall pouring through the break; near ruins, a grown-in tree, hanging roots and
+  // a river far below. Indigo and mauve haze, not the studies' cyan; the fall is pale lilac.
+  "door-hall": {
+    body: [0.36, 0.34, 0.54],
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[60, 30, -40], [150, 40, -80], [250, 26, 10], [330, 44, -90], [430, 30, -20], [520, 38, -60], [610, 30, 0], [670, 26, -30]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 5100, [[90, 19, 128], [150, 25, 96], [215, 21, 136, 1], [300, 27, 76], [380, 19, 146], [450, 23, 104, 1], [530, 25, 88], [620, 21, 124], [690, 17, 150, 1]], 280);
+        mist(L.L, 0, 720, 232);
+      },
+      L => {
+        const { t } = L;
+        cliff(L.L, -1, [[0, 150], [90, 166], [160, 158], [232, 178]], t, 5201, { rootLen: 40 });
+        cliff(L.L, 1, [[0, 612], [80, 598], [150, 606], [230, 592]], t, 5202, { rootLen: 40 });
+        // Crypt fronts carved into both rift walls, one lit.
+        for (const [x, y, n, s] of [[92, 104, 2, 1], [618, 124, 3, 2]]) {
+          L.L(x - 4, y, n * 22 + 6, 4, t.body, t.m);
+          L.L(x - 4, y, n * 22 + 6, 1, t.rim, t.m);
+          for (let k = 0; k < n; k++) {
+            pierShaft(L.L, x + k * 22, y + 4, 5, y + 44, t, 1, false);
+            lancet(L.L, x + k * 22 + 5, y + 6, 17, 38, k === 0 && s === 2 ? t.glow : t.deep, k === 0 && s === 2 ? { z: t.z, e: 0.1 } : t.m);
+          }
+          pierShaft(L.L, x + n * 22, y + 4, 5, y + 44, t, 1, false);
+          L.L(x - 4, y + 44, n * 22 + 14, 3, t.body, t.m);
+          L.L(x - 4, y + 44, n * 22 + 14, 1, t.rim, t.m);
+          frostMoss(L.L, x - 4, x + n * 22 + 10, y + 44, t, 5210 + s);
+        }
+        // The aqueduct across the rift, its middle span fallen; the fall pours through the break.
+        aqueduct(L.L, 176, 592, 150, 360, t, 5203, { bay: 46, pier: 9, tiers: 1, gap: [360, 404], ends: [true, true] });
+        // The channel's broken end juts over the gap as a lip the water spills from.
+        L.L(358, 143, 16, 4, t.body, t.m);
+        L.L(358, 143, 16, 1, t.rim, t.m);
+        L.L(371, 147, 3, 2, t.body, t.m);
+        L.L(360, 146, 13, 1, t.deep, t.m);
+        roots(L.L, 186, 356, 158, 34, t, 5204);
+        roots(L.L, 408, 584, 158, 30, t, 5205);
+        mist(L.L, 0, 800, 292);
+      },
+      L => {
+        const { t } = L;
+        cliff(L.L, -1, [[0, 96], [110, 116], [190, 102], [262, 126]], t, 5301, { rootLen: 56 });
+        roots(L.L, 140, 560, 0, 110, t, 5302);
+        chapel(L.L, 404, 61, 306, 96, t, 5303, { broken: true, windows: 2, lit: 0.5 });
+        tree(L.L, 300, 306, 92, t, 5304);
+        rubble(L.L, 250, 400, 306, t, 5305);
+        riverBed(L.L, 0, 900, 318, t);
+      },
+    ],
+    hang: [[290, 84, "cage"], [470, 64, "lamp"]],
+    water: [
+      { depth: 2, falls: [[362, 148, 320, 12, 280]] },
+      { depth: 3, falls: [], river: [0, 900, 318, 1] },
+    ],
+  },
   // ---- The Iron Cinder-Quarry (Milestone 3.4): indigo quarry stone under copper haze. The
   // cathedral still stands far above the cut; quarry benches step down both sides, timber
   // derricks lean over them, aqueducts carry water across the cut and slag pours from channels.
@@ -1291,10 +1388,10 @@ export function paintBackdrop(at, room, tick) {
     }, d.f);
     const x0 = viewLeft(d.f) - 20, x1 = x0 + 680;
     for (const w of recipe.water.filter(w => w.depth === i)) {
-      for (const [k, [x, top, bottom, width]] of (w.falls ?? []).entries()) {
+      for (const [k, [x, top, bottom, width, soft]] of (w.falls ?? []).entries()) {
         if (x + width < x0 || x > x1) continue;
         if (w.slag) waterfall(L, x, top, bottom, width, tick, Math.max(0.5, t.z - 0.12), room.width + k * 7 + i, 0.5, SLAG);
-        else waterfall(L, x, top, bottom, width, tick, Math.max(0.5, t.z - 0.16), room.width + k * 7 + i);
+        else waterfall(L, x, top, bottom, width, tick, Math.max(0.5, t.z - 0.16), room.width + k * 7 + i, 0.3, undefined, soft);
       }
       if (w.river) river(L, w.river[0], w.river[1], w.river[2], tick, w.slag ? { ...t, water: SLAG.foam } : t, room.width + i, w.river[3]);
     }

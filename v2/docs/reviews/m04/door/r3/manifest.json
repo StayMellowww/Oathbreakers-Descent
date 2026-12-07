@@ -1,0 +1,2332 @@
+{
+  "entry": "/v2/?verify",
+  "browser": "Chrome/158.0.8127.108",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "os": "win32 10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+  "memoryGiB": 32,
+  "gpu": {
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9818"
+      }
+    ],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)",
+    "requestedSoftware": false
+  },
+  "normalEntry": {
+    "title": "Oathbreaker's Descent · Practice",
+    "playerCanvas": true,
+    "verifyHook": false,
+    "errorVisible": false
+  },
+  "captures": [
+    {
+      "scene": "lift-quay",
+      "label": "Undercroft: the Abyssal lift's cage at rest on the quay, the Vessel at it",
+      "file": "lift-quay-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "undercroft",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 900,
+          "feet": 232,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 44,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 13686,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.399999976158142,
+          "cpuMs": 1.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lift-sink",
+      "label": "Undercroft: the ride down, the gate shut and the cage sinking into its well",
+      "file": "lift-sink-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "undercroft",
+        "tick": 81,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 900,
+          "feet": 232,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 61,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 13793,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.0999999940395355,
+          "cpuMs": 1.2999999821186066
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lift-descend",
+      "label": "Door hall: the cage coming down the shaft with the Vessel in it",
+      "file": "lift-descend-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 136,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 84,
+          "feet": 280,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 77,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 10165,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2,
+          "cpuMs": 2.0999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lift-landed",
+      "label": "Door hall: the cage landed, its gate lifting",
+      "file": "lift-landed-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 181,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 84,
+          "feet": 280,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 92,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 10382,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.9000000059604645,
+          "cpuMs": 2
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "hall-west",
+      "label": "Door hall, west: the lift landing and the bridge over the chasm",
+      "file": "hall-west-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 150,
+          "feet": 280,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 108,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 10372,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.9000000059604645,
+          "cpuMs": 2.0999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "hall-bridge",
+      "label": "Door hall: on the bridge, the fall through the broken aqueduct",
+      "file": "hall-bridge-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 100,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 280,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 124,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 10683,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.800000011920929,
+          "cpuMs": 2
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "hall-stair",
+      "label": "Door hall: the stair up to the dais",
+      "file": "hall-stair-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 490,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 810,
+          "feet": 272,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 140,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 39547,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.699999988079071,
+          "cpuMs": 2.699999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lift-quay",
+      "label": "Undercroft: the Abyssal lift's cage at rest on the quay, the Vessel at it",
+      "file": "lift-quay-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "undercroft",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 900,
+          "feet": 232,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 158,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 13686,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1,
+          "cpuMs": 1
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lift-sink",
+      "label": "Undercroft: the ride down, the gate shut and the cage sinking into its well",
+      "file": "lift-sink-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "undercroft",
+        "tick": 81,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 900,
+          "feet": 232,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 172,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 13793,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1,
+          "cpuMs": 1
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lift-descend",
+      "label": "Door hall: the cage coming down the shaft with the Vessel in it",
+      "file": "lift-descend-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 136,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 84,
+          "feet": 280,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 187,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 10165,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5999999940395355,
+          "cpuMs": 1.699999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lift-landed",
+      "label": "Door hall: the cage landed, its gate lifting",
+      "file": "lift-landed-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 181,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 84,
+          "feet": 280,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 202,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 10382,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            }
+          ],
+          "prepCpuMs": 2.100000023841858,
+          "cpuMs": 2.2000000178813934
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "hall-west",
+      "label": "Door hall, west: the lift landing and the bridge over the chasm",
+      "file": "hall-west-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 150,
+          "feet": 280,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 216,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 10372,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.699999988079071,
+          "cpuMs": 2.899999976158142
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "hall-bridge",
+      "label": "Door hall: on the bridge, the fall through the broken aqueduct",
+      "file": "hall-bridge-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 100,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 280,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 231,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 10683,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.9000000059604645,
+          "cpuMs": 2
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "hall-stair",
+      "label": "Door hall: the stair up to the dais",
+      "file": "hall-stair-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 490,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 810,
+          "feet": 272,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 245,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 39547,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.5,
+          "cpuMs": 2.7000000178813934
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lift-quay",
+      "label": "Undercroft: the Abyssal lift's cage at rest on the quay, the Vessel at it",
+      "file": "lift-quay-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "undercroft",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 900,
+          "feet": 232,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 261,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 13686,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 0.800000011920929,
+          "cpuMs": 0.9000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lift-sink",
+      "label": "Undercroft: the ride down, the gate shut and the cage sinking into its well",
+      "file": "lift-sink-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "undercroft",
+        "tick": 81,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 900,
+          "feet": 232,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 275,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 13793,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            }
+          ],
+          "prepCpuMs": 0.800000011920929,
+          "cpuMs": 0.9000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lift-descend",
+      "label": "Door hall: the cage coming down the shaft with the Vessel in it",
+      "file": "lift-descend-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 136,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 84,
+          "feet": 280,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 290,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 10165,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.800000011920929,
+          "cpuMs": 1.9000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lift-landed",
+      "label": "Door hall: the cage landed, its gate lifting",
+      "file": "lift-landed-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 181,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 84,
+          "feet": 280,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 304,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 10382,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.9000000059604645,
+          "cpuMs": 1.9000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "hall-west",
+      "label": "Door hall, west: the lift landing and the bridge over the chasm",
+      "file": "hall-west-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 150,
+          "feet": 280,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 318,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 10372,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.800000011920929,
+          "cpuMs": 1.9000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "hall-bridge",
+      "label": "Door hall: on the bridge, the fall through the broken aqueduct",
+      "file": "hall-bridge-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 100,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 280,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 332,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 10683,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.699999988079071,
+          "cpuMs": 1.7999999821186066
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "hall-stair",
+      "label": "Door hall: the stair up to the dais",
+      "file": "hall-stair-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "door-hall",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 490,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 810,
+          "feet": 272,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 346,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 39547,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.19999998807907104
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.5999999940395355,
+          "cpuMs": 2.7999999821186066
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    }
+  ],
+  "keyboard": {
+    "before": 76,
+    "after": 91
+  },
+  "audio": {
+    "initial": "locked",
+    "afterInput": "running",
+    "mutedWithKey": true,
+    "unmutedWithKey": true
+  },
+  "viewportChecks": [
+    {
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 358,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 360,
+          "scale": 1
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 9,
+        "rects": 39547,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.10000002384185791
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 2.399999976158142,
+        "cpuMs": 2.5999999940395355
+      }
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "dpr": 2,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 360,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 720,
+          "scale": 2
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 9,
+        "rects": 39547,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.19999998807907104
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 2.5999999940395355,
+        "cpuMs": 2.7999999821186066
+      }
+    },
+    {
+      "width": 683,
+      "height": 384,
+      "dpr": 2,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 362,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 43,
+          "y": 24,
+          "width": 1280,
+          "height": 720,
+          "scale": 2
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 9,
+        "rects": 39547,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.10000002384185791
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 2.7999999821186066,
+        "cpuMs": 3
+      }
+    },
+    {
+      "width": 1024,
+      "height": 360,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 364,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 192,
+          "y": 0,
+          "width": 640,
+          "height": 360,
+          "scale": 1
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 9,
+        "rects": 39547,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 2.600000023841858,
+        "cpuMs": 2.800000011920929
+      }
+    },
+    {
+      "width": 420,
+      "height": 240,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 367,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 2,
+          "width": 420,
+          "height": 236,
+          "scale": 0.65625
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 9,
+        "rects": 39547,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0.10000002384185791
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 2.5999999940395355,
+        "cpuMs": 2.800000011920929
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 369,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "scale": 3
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 9,
+        "rects": 39547,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.20000001788139343
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 2.5,
+        "cpuMs": 2.7000000178813934
+      }
+    }
+  ],
+  "windowChecks": {
+    "ring": {
+      "whole": 1,
+      "views": 1,
+      "share": 1,
+      "cut": []
+    },
+    "east-walk": {
+      "whole": 33,
+      "views": 33,
+      "share": 1,
+      "cut": []
+    },
+    "choir-gallery": {
+      "whole": 21,
+      "views": 33,
+      "share": 0.64,
+      "cut": [
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320
+      ]
+    }
+  },
+  "fallChecks": {
+    "ring": [
+      {
+        "x": 234,
+        "y": 63,
+        "camX": 0,
+        "visible": 0.82
+      },
+      {
+        "x": 398,
+        "y": 71,
+        "camX": 0,
+        "visible": 0.73
+      }
+    ],
+    "west-walk": [
+      {
+        "x": 346,
+        "y": 73,
+        "camX": 0,
+        "visible": 1
+      }
+    ],
+    "east-walk": [
+      {
+        "x": 390,
+        "y": 100,
+        "camX": 60,
+        "visible": 0.87
+      },
+      {
+        "x": 482,
+        "y": 100,
+        "camX": 60,
+        "visible": 1
+      },
+      {
+        "x": 574,
+        "y": 100,
+        "camX": 60,
+        "visible": 0.86
+      },
+      {
+        "x": 160,
+        "y": 237,
+        "camX": 60,
+        "visible": 0.53
+      }
+    ],
+    "choir-gallery": [
+      {
+        "x": 194,
+        "y": 151,
+        "camX": 120,
+        "visible": 0
+      },
+      {
+        "x": 418,
+        "y": 167,
+        "camX": 120,
+        "visible": 1
+      }
+    ],
+    "undercroft": [
+      {
+        "x": 463,
+        "y": 166,
+        "camX": 0,
+        "visible": 0.97
+      }
+    ]
+  },
+  "shakeChecks": {
+    "ring-full 0,-7": 0,
+    "ring-full 0,7": 0,
+    "ring-full -6,0": 0,
+    "ring-full 6,0": 0,
+    "hub:west-walk:320:0 0,-7": 0,
+    "hub:west-walk:320:0 0,7": 0,
+    "hub:west-walk:320:0 -6,0": 0,
+    "hub:west-walk:320:0 6,0": 0,
+    "hub:east-walk:320:0 0,-7": 0,
+    "hub:east-walk:320:0 0,7": 0,
+    "hub:east-walk:320:0 -6,0": 0,
+    "hub:east-walk:320:0 6,0": 0,
+    "hub:choir-gallery:320:0 0,-7": 0,
+    "hub:choir-gallery:320:0 0,7": 0,
+    "hub:choir-gallery:320:0 -6,0": 0,
+    "hub:choir-gallery:320:0 6,0": 0,
+    "hub:undercroft:320:0 0,-7": 0,
+    "hub:undercroft:320:0 0,7": 0,
+    "hub:undercroft:320:0 -6,0": 0,
+    "hub:undercroft:320:0 6,0": 0,
+    "shaft 0,-7": 0,
+    "shaft 0,7": 0,
+    "shaft -6,0": 0,
+    "shaft 6,0": 0
+  },
+  "profile": null,
+  "status": {
+    "consoleErrors": [],
+    "glErrors": [],
+    "warnings": [],
+    "network": {
+      "local": [
+        "/v2/",
+        "/v2/practice.css",
+        "/v2/src/main.js",
+        "/v2/src/engine/audio.js",
+        "/v2/src/engine/clock.js",
+        "/v2/src/engine/input.js",
+        "/v2/src/engine/renderer.js",
+        "/v2/src/game/practice.js",
+        "/v2/src/game/rooms.js",
+        "/v2/src/game/npc-rig.js",
+        "/v2/src/game/prologue.js",
+        "/v2/src/game/title-art.js",
+        "/v2/src/game/inventory.js",
+        "/v2/src/game/armory.js",
+        "/v2/src/engine/storage.js",
+        "/v2/src/game/progression.js",
+        "/v2/src/game/actors.js",
+        "/v2/src/game/malakor.js",
+        "/v2/src/game/altar.js",
+        "/v2/src/game/altar-art.js",
+        "/v2/src/game/forge.js",
+        "/v2/src/engine/camera.js",
+        "/v2/src/engine/physics.js",
+        "/v2/src/config.js",
+        "/v2/src/game/greybox-art.js",
+        "/v2/src/game/hazards.js",
+        "/v2/src/game/greybox-grids.js",
+        "/v2/src/game/hub-grids.js",
+        "/v2/src/game/door-grids.js",
+        "/v2/src/game/wrath-grids.js",
+        "/v2/src/game/vessel-rig.js",
+        "/v2/src/game/narrative.js",
+        "/v2/src/game/player.js",
+        "/v2/src/game/npcs.js",
+        "/v2/src/game/confessions.js",
+        "/v2/src/game/weapons.js",
+        "/v2/src/game/lift.js",
+        "/v2/src/game/door.js",
+        "/v2/src/game/materials.js",
+        "/v2/src/game/ring-art.js",
+        "/v2/src/game/hub-art.js",
+        "/v2/src/game/quarry-art.js",
+        "/v2/src/game/levels/arenas.js",
+        "/v2/src/game/hub-backdrop.js",
+        "/v2/src/game/hub-detail.js",
+        "/v2/src/game/hub-dressing.js",
+        "/v2/src/game/forge-art.js",
+        "/v2/src/game/lift-art.js",
+        "/v2/src/game/door-art.js",
+        "/v2/src/game/malakor-art.js",
+        "/v2/src/game/confession-art.js",
+        "/v2/assets/prologue/aftermath.webp",
+        "/v2/assets/prologue/reliquary.webp",
+        "/v2/assets/prologue/miracle.webp",
+        "/v2/assets/prologue/victory.webp",
+        "/v2/assets/prologue/betrayal.webp",
+        "/v2/assets/prologue/wings.webp",
+        "/v2/assets/prologue/vessel.webp",
+        "/v2/assets/prologue/descent.webp",
+        "/v2/",
+        "/v2/tools/verification.js",
+        "/v2/assets/audio/swing-1.ogg",
+        "/v2/assets/audio/swing-2.ogg",
+        "/v2/assets/audio/anvil-1.ogg",
+        "/v2/assets/audio/anvil-2.ogg",
+        "/v2/assets/audio/door.ogg",
+        "/v2/assets/audio/land-heavy.ogg",
+        "/v2/assets/audio/quill-1.ogg",
+        "/v2/assets/audio/quill-2.ogg",
+        "/v2/assets/audio/bed-narthex.ogg",
+        "/v2/assets/audio/bed-walk.ogg",
+        "/v2/assets/audio/bed-choir.ogg",
+        "/v2/assets/audio/bed-undercroft.ogg",
+        "/v2/assets/audio/bed-quarry.ogg",
+        "/v2/assets/audio/bed-furnace.ogg",
+        "/v2/assets/audio/malakor-slam.ogg",
+        "/v2/assets/audio/malakor-sweep.ogg",
+        "/v2/assets/audio/malakor-charge.ogg",
+        "/v2/assets/audio/malakor-wall.ogg",
+        "/v2/assets/audio/malakor-roar.ogg",
+        "/v2/assets/audio/malakor-hack.ogg",
+        "/v2/assets/audio/malakor-stagger.ogg",
+        "/v2/assets/audio/warden-tell.ogg",
+        "/v2/assets/audio/warden-sweep.ogg",
+        "/v2/assets/audio/impale.ogg",
+        "/v2/assets/audio/chains.ogg",
+        "/v2/assets/audio/lock-break.ogg",
+        "/v2/assets/audio/boss-seal.ogg",
+        "/v2/assets/audio/anvil-break.ogg",
+        "/v2/assets/audio/claim.ogg",
+        "/v2/assets/audio/saint.ogg",
+        "/v2/assets/audio/kindle.ogg",
+        "/v2/assets/audio/music-title.ogg",
+        "/v2/assets/audio/music-hub-organ.ogg",
+        "/v2/assets/audio/music-hub-choir.ogg",
+        "/v2/assets/audio/music-malakor.ogg"
+      ],
+      "external": [],
+      "failed": []
+    }
+  }
+}

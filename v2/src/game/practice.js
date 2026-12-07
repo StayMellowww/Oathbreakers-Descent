@@ -15,10 +15,12 @@ import { SAINT, emptyNiche, pageConversation, pageTitle, presentTopics, saintAt 
 import { conversation } from "./npcs.js";
 import { equipWeapon } from "./weapons.js";
 import { owned } from "../engine/storage.js";
+import { LIFT, rideOffset, rideVeil } from "./lift.js";
+import { doorConversation, greatDoorAt } from "./door.js";
 
 // Rooms where the story Vessel's place is saved on arrival (until rest stations exist, 3.5): the
-// Narthex is safe ground, so arriving in it is a checkpoint.
-export const CHECKPOINT_ROOMS = new Set(["ring", "west-walk", "east-walk", "choir-gallery", "undercroft"]);
+// Narthex is safe ground, so arriving in it is a checkpoint. So is the Great Door hall (4.2).
+export const CHECKPOINT_ROOMS = new Set(["ring", "west-walk", "east-walk", "choir-gallery", "undercroft", "door-hall"]);
 
 // Solid ground or a shelf directly under (x, feet).
 function footing(room, x, feet) {
@@ -379,12 +381,13 @@ export class Practice {
     this.talk = null;
     this.fade = null;
     this.resting = null;
-    this.rite = this.claim = this.lockBreak = this.forging = this.saintOpen = null;
+    this.rite = this.claim = this.lockBreak = this.forging = this.saintOpen = this.ride = null;
     if (id === "ring") this.beginLockBreak();
   }
 
   // 0 (clear) to 1 (black): how far the frame is veiled by a door or edge fade.
   get veil() {
+    if (this.ride) return rideVeil(this.ride);
     const f = this.fade;
     if (!f) return 0;
     const t = Math.min(1, f.age / f.length);
@@ -414,6 +417,36 @@ export class Practice {
     this.checkpoint();
     if (this.room.id === "ring") this.beginLockBreak();
   }
+
+  // Up at the lift's cage: the Vessel steps to the cage's centre and stands still; the gate drops and
+  // the cage leaves (lift.js). The room changes once the frame is black.
+  beginRide(door) {
+    const { player } = this;
+    player.place(door.x, door.feet);
+    player.b.vx = 0;
+    player.action = null;
+    this.ride = { phase: "leave", age: 0, dir: door.ride, door, from: this.room.id };
+    this.cue("lift", { dir: door.ride });
+  }
+
+  // A ride's tick: the Vessel held in the cage. At the end of the leave the room changes (saved as a
+  // door arrival would be) and the cage arrives; at the end of the arrival the Vessel is free.
+  stepRide() {
+    const r = this.ride;
+    r.age++;
+    if (r.phase === "leave" && r.age >= LIFT.leave) {
+      this.travel(r.door);
+      this.fade = null;
+      this.ride = { phase: "arrive", age: 0, dir: r.dir, door: r.door, from: r.from };
+    } else if (r.phase === "arrive" && r.age === LIFT.arrive - LIFT.gate) this.cue("lift-stop");
+    else if (r.phase === "arrive" && r.age >= LIFT.arrive) {
+      this.lastRide = { tick: this.tick, from: r.from, to: this.room.id };
+      this.ride = null;
+    }
+  }
+
+  // The cage's drawn offset from its floor during a ride (px, + down); 0 at rest.
+  get rideOffset() { return rideOffset(this.ride, this.player.feet); }
 
   // Carry the body, velocity and fall apex across a stacked-room edge.
   cross(id, edge) {
@@ -477,6 +510,13 @@ export class Practice {
     const feet = player.feet;
     this.tick++;
     if (this.story) this.story.elapsedTicks++;
+    // Riding the lift: nothing moves but the cage.
+    if (this.ride) {
+      this.stepRide();
+      this.upHeld = Boolean(input.up);
+      this.downHeld = Boolean(input.down);
+      return 0;
+    }
     // Fading out through a door: the Vessel waits at the door; the room changes once it is black.
     if (this.fade?.kind === "out") {
       if (++this.fade.age >= this.fade.length) {
@@ -519,7 +559,14 @@ export class Practice {
       // The altar, or the barred arch beside it (Up there asks the altar).
       const barred = npc || station ? null : room.doors.find(d => gateBarred(this, d) && player.b.grounded && Math.abs(player.feet - d.feet) < 2 && Math.abs(player.x - d.x) <= 10);
       const altar = npc || station ? null : altarAt(room, player) ?? (barred ? room.altars.find(a => a.wing === barred.wing) : null);
-      if (saint) {
+      const great = npc || station || saint || altar ? null : greatDoorAt(room, player);
+      if (great) {
+        this.talk = new Talk({ id: "great-door", x: great.x, feet: great.feet, face: -1 }, this.campaign, this.cue, doorConversation(this));
+        player.b.facing = 1;
+        player.b.vx = 0;
+        talking = true;
+        input = { move: 0 };
+      } else if (saint) {
         if (!this.openSaint(saint) && this.campaign.pages.includes(saint.page)) this.talk = new Talk({ id: "saint", x: saint.x, feet: saint.feet, face: -1 }, this.campaign, this.cue, emptyNiche(saint));
         player.b.facing = saint.x >= player.x ? 1 : -1;
         player.b.vx = 0;
@@ -586,6 +633,7 @@ export class Practice {
       if (gateBarred(this, door)) door = null;
       const edge = portal || door ? null : verticalExitAt(room, player);
       if (portal) this.enter(portal.destination, true);
+      else if (door?.mode === "lift") this.beginRide(door);
       else if (door) {
         this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT, door };
         this.cue("door");

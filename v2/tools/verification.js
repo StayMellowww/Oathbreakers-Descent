@@ -63,6 +63,13 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       if (flags.includes("kills") || claim !== null) record.gates[0] ??= paid ?? "censer";
       if (flags.includes("kills")) record.kills = [0];
       if (flags.includes("locks")) record.locks = [0];
+      // 4.2: :keepers<n>, :locks<n> and :gates<n> give the first n wings' kills, broken locks and
+      // impaled Relics, for the Great Door's states.
+      const first = n => Array.from({ length: n }, (_, i) => i);
+      const kn = num("keepers"), ln = num("locks"), gn = num("gates");
+      if (kn !== null) record.kills = first(kn);
+      if (ln !== null) record.locks = first(ln);
+      if (gn !== null) record.gates = RELICS.map((r, i) => i < gn ? r.id : null);
       // 3.8: :spent-weapon / :spent-ember spends Malakor's Remembrance; :slots-1 equips the Chain-Whip
       // in slot II (:active-1 swings it); :pages finds Yseld's Tally; :presented shows it to Roland.
       const spent = flags.find(f => f.startsWith("spent-"))?.slice(6);
@@ -135,7 +142,8 @@ export function installVerification({ game, renderer, clock, audio, test }) {
     }
     if (name.startsWith("hub:")) {
       // Hub stages: hub:<room>:<x>:<feet>[:zero], with every Relic worn unless :zero.
-      // An optional t<n> field runs n ticks instead of 40 (to catch an NPC mid-action).
+      // An optional t<n> field runs n ticks instead of 40 (to catch an NPC mid-action); ride<n>
+      // then presses Up at the lift and runs n ticks of the ride (4.2).
       const [, id, x, feet, ...flags] = name.split(":");
       const zero = flags.includes("zero") ? "zero" : null;
       const ticks = Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 40);
@@ -146,7 +154,9 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       // Each stage starts with the shrines cold: a shrine lit by an earlier stage would carry over.
       if (!game.story) { game.kindled = new Set(); game.kindledAt = null; game.shrine = null; }
       for (let i = 0; i < ticks; i++) game.step({ move: 0 });
-      camera.reset(game.room, player);
+      const ride = Number(flags.find(f => /^ride\d+$/.test(f))?.slice(4) ?? -1);
+      if (ride >= 0) { game.step({ move: 0, up: true }); for (let i = 0; i < ride; i++) game.step({ move: 0 }); }
+      camera.reset(game.room, game.player);
       test.drawing = renderer.draw(game);
       collectErrors();
       return;

@@ -371,6 +371,20 @@ async function capture() {
     ["talk-roland-menu", "Talking to Roland: his topics", "talk:choir-gallery:roland:menu"],
     ["talk-maelis-zero", "Talking to Maelis with every Relic given: the long topic list", "talk:west-walk:maelis:menu:zero"],
     ["talk-vespera-menu", "Talking to Vespera: her topics, the box below her perch", "talk:choir-gallery:vespera:menu"],
+    // Milestone 4.2: the Abyssal lift and the Great Door hall.
+    ["lift-quay", "Undercroft: the Abyssal lift's cage at rest on the quay, the Vessel at it", "hub:undercroft:900:232"],
+    ["lift-sink", "Undercroft: the ride down, the gate shut and the cage sinking into its well", "hub:undercroft:900:232:ride40"],
+    ["lift-descend", "Door hall: the cage coming down the shaft with the Vessel in it", "hub:undercroft:900:232:ride95"],
+    ["lift-landed", "Door hall: the cage landed, its gate lifting", "hub:undercroft:900:232:ride140"],
+    ["hall-west", "Door hall, west: the lift landing and the bridge over the chasm", "hub:door-hall:150:280"],
+    ["hall-bridge", "Door hall: on the bridge, the fall through the broken aqueduct", "hub:door-hall:420:280"],
+    ["hall-stair", "Door hall: the stair up to the dais", "hub:door-hall:810:272"],
+    ["door-sealed", "The Great Door at the start: sockets empty, seven locks whole, medallions dark", "story:door-hall:980:240:gates0"],
+    ["door-one", "One Keeper down: Wrath's medallion lit, his lock broken, the Censer in its socket", "story:door-hall:980:240:keepers1:locks1:gates1"],
+    ["door-pending", "Wrath fallen, his lock not yet broken (the break comes in 4.3)", "story:door-hall:980:240:keepers1:gates1"],
+    ["door-four", "Four Keepers down: four medallions lit, four locks broken, four sockets filled", "story:door-hall:980:240:keepers4:locks4:gates4"],
+    ["door-six", "Six Keepers down, one lock left holding the leaves", "story:door-hall:980:240:keepers6:locks6:gates6"],
+    ["door-read", "Up at the Door: the plain account of its locks", "story:door-hall:1056:240:keepers1:locks1:gates1:talk1"],
   ];
   const stages = values.scene ? availableStages.filter(([scene]) => values.scene.includes(scene)) : availableStages;
   if (values.scene?.some(scene => !availableStages.some(([id]) => id === scene))) {

@@ -625,3 +625,33 @@
 - An independent critic counted medallions and locks in each and picked the locks: door-a for the Ring, door-b for the leaves, door-c for the lit glow, hall-d for the hall layout, open-a for the opening. Locked in `refs/locked/` with notes. [Review](../docs/reviews/m04-references.md)
 - Builder's choice for the owner: the Door hall is two screens wide, so the Door keeps the Ring's real size.
 - The owner approved 4.1 (2026-12-07), with the Door hall two screens wide.
+
+## 2026-12-07 · Milestone 4.2 The Great Door level
+
+- **The Abyssal lift works from a New Game** (`lift.js`, `lift-art.js`). Up at the Undercroft's cage rides down to the new Door hall and back up:
+  - 60 ticks to leave, 84 to arrive;
+  - the gate drops and lifts, the frame fades, and the Vessel is held in the cage;
+  - the cue `lift` sounds as it starts and `lift-stop` as it lands;
+  - each arrival is a saved checkpoint.
+
+  The cage has a domed roof and sinks into a riveted iron well in the quay.
+- **The Door hall** (`door-hall`, 160×45, two screens; `door-grids.js`) has:
+  - the lift landing;
+  - a bridge with a pier;
+  - a ruined arcade;
+  - a walkable stair up to the dais;
+  - candle stands;
+  - a blind arcade on the dais face;
+  - swag chains, banners and guardians.
+
+  Its backdrop shows a broken aqueduct whose fall spills from the channel's lip as a tapered sheet (`sheetFall`).
+- **The Great Door** (`door.js`, `door-art.js`) has two strapped leaves and the Ring across the seam with its seven sockets and seven locks.
+  - Each intact lock is chained taut to a staple on the frame, and each broken one has its chain fallen in a heap.
+  - The seven Sin medallions are in lock order and light when their Keeper falls.
+  - All of it is drawn from the save, and practice reads the session's wins.
+  - Up at the Door gives a plain account of it.
+- **The verifier**:
+  - `tools/door-routes.mjs` covers the lift from a New Game and seven Door save states (glyphs, locks, chains, sockets, lights and text);
+  - the hub route rides down to the Door and back up (54 checkpoints, 10 doors).
+- **Captures and critics:** capture scenes and the stage flags `keepers<n>`, `locks<n>`, `gates<n>` and `ride<n>` were added. Three critic rounds were run, and every Must is fixed. [Review](../docs/reviews/m04-door.md)
+- **Shared code:** `ring-art.js` draws the Ring at any centre, the `waterfall` function gained the sheet mode, and the hanging moss and foreground strands stay off the Door's facade.

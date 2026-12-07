@@ -38,10 +38,11 @@ const LANTERNS = [
 
 const lanternPosition = swingLantern;
 
-export function socketPosition(i) {
+// Positions take the Ring's centre: the crossing's (RING) or the Great Door's (4.2, door-art.js).
+export function socketPosition(i, at = RING) {
   const t = -Math.PI / 2 + i * Math.PI * 2 / RING.sockets;
   const r = (RING.outer + RING.inner) / 2;
-  return { x: Math.round(RING.x + Math.cos(t) * r), y: Math.round(RING.y + Math.sin(t) * r) };
+  return { x: Math.round(at.x + Math.cos(t) * r), y: Math.round(at.y + Math.sin(t) * r) };
 }
 
 // A wall from x0..x1, y0..y1 with pointed-arch openings cut through it (only wall pixels are drawn).
@@ -260,16 +261,19 @@ function ironFence(rect, x0, x1, feet) {
   }
 }
 
-function ring(rect, filled, tick) {
-  const { x, y, outer, inner } = RING;
+// The Ring's iron band and its seven sockets, centred on `at`; `stand` adds the crossing's legs and plinth.
+export function ringBand(rect, filled, tick, at = RING, stand = at === RING) {
+  const { outer, inner } = RING, { x, y } = at;
   const mid = (outer + inner) / 2, half = (outer - inner) / 2;
   const m = { z: 0.22, o: 1 };
   // Stand: two splayed legs and a plinth on the deck.
-  for (const side of [-1, 1]) {
-    for (let j = 0; j < 30; j++) rect(x + side * (14 + j * 0.45) - 1, y + 28 + j, 3, 1, IRON.base, m);
+  if (stand) {
+    for (const side of [-1, 1]) {
+      for (let j = 0; j < 30; j++) rect(x + side * (14 + j * 0.45) - 1, y + 28 + j, 3, 1, IRON.base, m);
+    }
+    rect(x - 16, 274, 32, 6, STONE.base, m);
+    rect(x - 16, 274, 32, 1, STONE.lip, { ...m, ny: -0.85 });
   }
-  rect(x - 16, 274, 32, 6, STONE.base, m);
-  rect(x - 16, 274, 32, 1, STONE.lip, { ...m, ny: -0.85 });
   // Iron band with radial normals: outer half faces out, inner half faces in.
   for (let dy = -outer; dy <= outer; dy++) {
     let run = null;
@@ -288,7 +292,7 @@ function ring(rect, filled, tick) {
   }
   // Seven sockets: an iron collar each, glowing with the Relic sacrificed into it.
   RELICS.forEach((relic, i) => {
-    const s = socketPosition(i);
+    const s = socketPosition(i, at);
     for (let dy = -5; dy <= 5; dy++) for (let dx = -5; dx <= 5; dx++) {
       const d = Math.hypot(dx, dy);
       if (d <= 5.4 && d >= 3.2) rect(s.x + dx, s.y + dy, 1, 1, d > 4.6 ? IRON.dark : IRON.light, { ...m, nx: dx / 8, ny: dy / 8 });
@@ -313,15 +317,15 @@ function ring(rect, filled, tick) {
 // binding held by the seven Keepers (STORY). When a Keeper falls the lock glows from within,
 // shakes, snaps and falls away; a broken lock leaves only the open shackle on the rim.
 export const LOCK = { heat: 36, shake: 52, gone: 100 };
-export function lockPosition(i) {
+export function lockPosition(i, at = RING) {
   const t = -Math.PI / 2 + i * Math.PI * 2 / RING.sockets;
-  return { x: Math.round(RING.x + Math.cos(t) * (RING.outer + 3)), y: Math.round(RING.y + Math.sin(t) * (RING.outer + 3)) + 6, t };
+  return { x: Math.round(at.x + Math.cos(t) * (RING.outer + 3)), y: Math.round(at.y + Math.sin(t) * (RING.outer + 3)) + 6, t };
 }
-function locks(rect, game, tick) {
+export function ringLocks(rect, game, tick, at = RING) {
   const broken = game.locksBroken ?? [], b = game.lockBreak, m = { z: 0.215 };
   const HOT = [1.0, 0.82, 0.55], RIM = [0.74, 0.72, 0.88], BODY = [0.30, 0.28, 0.40];
   for (let i = 0; i < RING.sockets; i++) {
-    const p = lockPosition(i), out = [Math.cos(p.t), Math.sin(p.t)];
+    const p = lockPosition(i, at), out = [Math.cos(p.t), Math.sin(p.t)];
     const breaking = b?.wing === i ? b.age : null, gone = broken.includes(i) || (breaking !== null && breaking >= LOCK.shake);
     if (gone) {
       // The shackle left hooked over the rim, sprung open: its left leg hangs, its right leg is
@@ -363,9 +367,9 @@ function locks(rect, game, tick) {
 }
 
 // A faint veil shimmers inside the Ring, thicker with every Relic it holds.
-function veil(rect, count, tick) {
+export function ringVeil(rect, count, tick, at = RING) {
   if (!count) return;
-  const { x, y, inner } = RING;
+  const { inner } = RING, { x, y } = at;
   const phase = Math.floor(tick / 6);
   for (let dy = -inner + 3; dy < inner - 2; dy++) for (let dx = -inner + 3; dx < inner - 2; dx++) {
     if (Math.hypot(dx, dy) > inner - 3) continue;
@@ -500,9 +504,9 @@ export function paintRing({ batch, rect, game, lips, paintPlayer }) {
     if (d.mode === "enter") door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
   }
   ironFence(rect, 226, 374, 280);
-  ring(rect, filled, tick);
-  locks(rect, game, tick);
-  veil(rect, filled.size, tick);
+  ringBand(rect, filled, tick);
+  ringLocks(rect, game, tick);
+  ringVeil(rect, filled.size, tick);
   font(rect, tick);
   statue(rect, 540, 224);
   banner(rect, 67, 0, 12, 70, tick, 0.5);

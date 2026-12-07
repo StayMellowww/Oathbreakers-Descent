@@ -3,6 +3,7 @@ import { rect, TileMap } from "../engine/physics.js";
 import { makeHazards } from "./hazards.js";
 import { chamberGrid, ringGrid, shaftFloorGrid, shaftHeadGrid } from "./greybox-grids.js";
 import { choirGalleryGrid, eastWalkGrid, undercroftGrid, westWalkGrid } from "./hub-grids.js";
+import { doorHallGrid } from "./door-grids.js";
 import {
   assayersLoftGrid, cinderAnvilGrid, furnaceWalkGrid, offeringFloorGrid, slagStairsFootGrid, slagStairsHeadGrid,
 } from "./wrath-grids.js";
@@ -76,13 +77,28 @@ const layouts = {
     pools: [{ x0: 216, x1: 688, line: 300 }],
   },
   // Undercroft: the public stair down from the Ring deck, Gluttony's arch on the water bridge,
-  // Sloth's arch on the quay and the Abyssal lift, sealed until the seven Keepers fall.
+  // Sloth's arch on the quay and the Abyssal lift, which runs down to the Great Door from the start
+  // (owner, 2026-12-07). A lift door rides (lift.js): ride +1 goes down, -1 up.
   undercroft: {
     name: "Undercroft", grid: undercroftGrid, art: "hub",
-    doors: { 1: { to: "ring", door: 5, mode: "enter", face: 1 } },
+    doors: {
+      1: { to: "ring", door: 5, mode: "enter", face: 1 },
+      2: { to: "door-hall", door: 1, mode: "lift", ride: 1, face: -1 },
+    },
     npcs: [],
     arches: [{ id: "gluttony", x: 520, feet: 288 }, { id: "sloth", x: 752, feet: 232 }],
-    lift: { x: 896, feet: 232 },
+    lift: { x: 900, feet: 232, top: 32 },
+  },
+  // Milestone 4.2: the Great Door hall at the foot of the Abyssal lift (M4-BUILD, refs/locked/door-*.png),
+  // two screens wide. The cage lands at the west end, a bridge on one pier crosses the chasm, and a
+  // walked stair climbs to the dais where the Great Door stands with the Ring across its seam.
+  "door-hall": {
+    name: "The Great Door", grid: doorHallGrid, art: "hub",
+    doors: { 1: { to: "undercroft", door: 2, mode: "lift", ride: -1, face: 1 } },
+    npcs: [], arches: [],
+    lift: { x: 84, feet: 280, top: -8 },
+    greatDoor: { x: 1056, feet: 240 },
+    keepClear: [[1056, 90], [906, 26], [1206, 26]],
   },
   // Milestone 3.4: the Wrath wing, the Iron Cinder-Quarry (docs/design/WORLD.md, BOSSES.md §5).
   // `climbs` is the route sidecar: every rise taller than a base jump on the zero-Relic route,
@@ -173,6 +189,7 @@ export function buildRoom(id) {
     returnGuide: layout.returnGuide, above: layout.above, below: layout.below, art: layout.art ?? null,
     doors: [], npcs: (layout.npcs ?? []).map(npc => ({ ...npc })), arches: (layout.arches ?? []).map(a => ({ ...a })),
     lift: layout.lift ?? null, wing: layout.wing ?? null, climbs: layout.climbs ?? [],
+    greatDoor: layout.greatDoor ?? null,
     // Relic altars by paid arches (3.7): { wing, x, feet }.
     altars: (layout.altars ?? []).map(a => ({ ...a })),
     // Carved saints' faces with a Confession behind (3.8): { page, x, feet }.
@@ -252,6 +269,6 @@ export function poolAt(room, player) {
 export function arrivalAt(room, doorId) {
   const door = room.doors.find(d => d.id === doorId);
   if (!door) throw new Error(`Room ${room.id} has no door ${doorId}`);
-  const inward = door.mode === "walk" ? -door.face : door.face;
+  const inward = door.mode === "walk" ? -door.face : door.face; // enter and lift doors face their way
   return { x: door.mode === "walk" ? door.x + inward * 20 : door.x, feet: door.feet, facing: inward };
 }

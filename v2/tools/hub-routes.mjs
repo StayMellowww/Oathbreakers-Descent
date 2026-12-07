@@ -6,7 +6,7 @@ import { MOVE, TileMap, stepBody, perTick } from "../src/engine/physics.js";
 import { MAX_ROOM_ROWS, buildRoom } from "../src/game/rooms.js";
 import { Practice } from "../src/game/practice.js";
 
-export const HUB_ROOMS = ["ring", "west-walk", "east-walk", "choir-gallery", "undercroft"];
+export const HUB_ROOMS = ["ring", "west-walk", "east-walk", "choir-gallery", "undercroft", "door-hall"];
 const DECEL = MOVE.runDecel / 3600;
 
 // `soulFree`: Soul gained on the way (from fighting) does not fail a checkpoint.
@@ -75,6 +75,15 @@ export function hubDriver(game = new Practice(() => {}, "ring"), { soulFree = fa
     settle();
   }
   function enter() { settle(); input(1, 0, { up: true }); input(2, 0); }
+  // Up at the lift's cage: ride it to the other end and wait until the Vessel is free.
+  function ride(to) {
+    settle();
+    const from = game.room.id;
+    input(1, 0, { up: true });
+    assert(game.ride, `Up at the cage in ${from} starts the ride`);
+    for (let i = 0; i < 400 && game.ride; i++) input(1, 0);
+    assert.equal(game.room.id, to, `The lift from ${from} arrives in ${to}`);
+  }
   function through(dir) { for (let i = 0; i < 200 && !doors.length; i++) input(1, dir); }
   function mark(label, room, feet, x = null) {
     settle();
@@ -92,12 +101,12 @@ export function hubDriver(game = new Practice(() => {}, "ring"), { soulFree = fa
     assert(doors.length > count, `Expected a door into ${to} from ${game.room.id} at ${p().x},${p().feet}`);
     assert.equal(game.room.id, to);
   }
-  return { game, input, walk, leap, hop, climb, descend, wallClimb, enter, mark, door, settle, checkpoints, replay, cameraYs, doors, get wallJumps() { return wallJumps; } };
+  return { game, input, walk, leap, hop, climb, descend, wallClimb, enter, mark, door, ride, settle, checkpoints, replay, cameraYs, doors, get wallJumps() { return wallJumps; } };
 }
 
 export function hubRoute() {
   const d = hubDriver();
-  const { walk, leap, hop, climb, descend, wallClimb, enter, mark, door, input } = d;
+  const { walk, leap, hop, climb, descend, wallClimb, enter, mark, door, ride, input } = d;
   mark("Ring deck", "ring", 280);
   // Ring → West Walk through the terrace door.
   walk(128); wallClimb(-1, 224); mark("Ring terrace by wall jumps", "ring", 224);
@@ -182,7 +191,18 @@ export function hubRoute() {
   climb(570, 600); mark("Quay step", "undercroft", 256);
   climb(620, 650); mark("Quay", "undercroft", 232);
   walk(752); mark("Sloth's arch", "undercroft", 232, 752);
-  walk(896); mark("Abyssal lift (sealed)", "undercroft", 232, 896);
+  // The Abyssal lift (4.2) runs from the start: down to the Great Door hall, across the bridge and up
+  // the walked stair to the Door, which reads its locks, then back to the cage and up.
+  walk(900); mark("Abyssal lift's cage", "undercroft", 232, 900);
+  ride("door-hall"); mark("Door hall: out of the cage", "door-hall", 280, 84);
+  walk(780); mark("Door hall: across the bridge", "door-hall", 280, 780);
+  walk(1056); mark("The Great Door's dais, by walking up the stair", "door-hall", 240, 1056);
+  input(1, 0, { up: true });
+  assert.equal(d.game.talk?.id, "great-door", "Up at the Great Door reads it");
+  input(1, 0, { command: "dash" }); input(2, 0);
+  assert(!d.game.talk, "Dash leaves the Door's account");
+  walk(84); mark("Door hall: back at the cage, down the stair and over the bridge", "door-hall", 280, 84);
+  ride("undercroft"); mark("Undercroft: back from the Door", "undercroft", 232, 900);
   descend(250, 288);
   walk(100); mark("Undercroft stair top, walked", "undercroft", 200);
   walk(36);
@@ -234,6 +254,7 @@ export function hubRooms() {
     assert(room.height <= MAX_ROOM_ROWS * 8, `${id} exceeds one screen`);
     for (const d of room.doors) {
       const target = buildRoom(d.to);
+      if (d.mode === "lift") assert(target.doors.find(t => t.id === d.door)?.ride === -d.ride, `${id}'s lift rides the other way from ${d.to}`);
       const back = target.doors.find(t => t.id === d.door);
       assert(back, `${id} door ${d.id} leads to a missing door ${d.to}#${d.door}`);
       assert.equal(back.to, id, `${d.to}#${d.door} must lead back to ${id}`);
