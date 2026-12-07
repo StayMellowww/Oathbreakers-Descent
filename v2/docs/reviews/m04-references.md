@@ -42,3 +42,7 @@ Locked in [`refs/locked/`](../../refs/locked/README.md#great-door-lock-notes-cri
 ## Builder's choice for the owner
 
 - **The hall is two screens wide.** The critic found the Door in hall-d far too small (about 30 game px). At the Ring's real size the Door and the lift landing cannot share one 640 px screen, so the hall is planned at 1280 px: the cage and the bridge on the first screen, the terrace, stair and Door on the second. The camera already scrolls rooms sideways. If the owner prefers one screen, the Ring would shrink below the crossing's size.
+
+## Owner approval (2026-12-07)
+
+The owner approved 4.1 as reviewed, with the Door hall two screens wide. 4.2 waits for the owner.
