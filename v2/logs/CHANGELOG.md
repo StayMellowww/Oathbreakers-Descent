@@ -659,3 +659,4 @@
   - The Door hall's far chapel, tree and rubble now stand on a rock bank that runs into the river, instead of floating over the mist.
   - The Reliquary Ring is taken out of the Narthex crossing and now appears only on the Great Door. The crossing's light check is updated to match.
   - One critic check: Pass.
+- The owner approved 4.2 (2026-12-07).

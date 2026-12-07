@@ -81,3 +81,7 @@ Step 4.2 of [M4-BUILD](../design/M4-BUILD.md): the Abyssal lift working from a N
 - **The Door hall's far layer was floating.** The chapel, the tree and the rubble stood behind the bridge with only mist under them down to the river. They now stand on a rock bank that runs into the river. The bank's ends step down in small ledges, and a broken lighter lip marks the waterline.
 - **The Ring is gone from the crossing.** The Narthex crossing keeps its font, statue, fence and great window, and casts no socket lights. The verifier now checks that the crossing's lights do not change with the Relics.
 - **Critic check:** Pass ([critic-fix1](m04/door/critic-fix1.md), captures [fix1](m04/door/fix1/)). Two of its Shoulds were applied: the bank's ledges and its waterline lip. The third, the fence posts, was checked against the code: they were already evenly spaced every 37 px, so nothing was changed.
+
+## Owner approval (2026-12-07)
+
+The owner approved 4.2 as reviewed, with the owner fixes and the builder's choices. 4.3 waits for the owner.
