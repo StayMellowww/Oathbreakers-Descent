@@ -16,6 +16,7 @@ import { Practice, REST_TICKS } from "../src/game/practice.js";
 import { WARDEN } from "../src/game/actors.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { malakorBot } from "./malakor-routes.mjs";
+import { CLAIM } from "../src/game/altar.js";
 
 const DECEL = MOVE.runDecel / 3600;
 
@@ -178,6 +179,22 @@ export function wrathRoute() {
   assert(!room().sealed, "The seal lifts when he kneels");
   settle();
   mark("Malakor kneels", "cinder-anvil", 296);
+
+  // The claim (3.7): his line, then 2,500 ms of the claim with the Vessel held still, then the
+  // Ring, where his lock breaks. The wing stays open after: the Vessel goes back down to the
+  // arena and walks the route home past him, kneeling and spent.
+  wait(() => d.game.claim, 400);
+  const claimFrom = d.game.tick, claimX = p().x;
+  wait(() => d.game.fade?.kind === "out", 400);
+  assert.equal(d.game.tick - claimFrom, CLAIM.ticks - 1, "The claim runs 2,500 ms, then fades to the Ring");
+  assert.equal(p().x, claimX, "The Vessel stands still through the claim");
+  wait(() => room().id === "ring" && !d.game.fade, 200);
+  assert.equal(d.game.lockBreak?.wing, 0, "Back at the Ring, Malakor's lock breaks");
+  wait(() => !d.game.lockBreak, 200);
+  d.game.travel({ to: "cinder-anvil", door: 1 });
+  settle();
+  const spent = room().actors.find(a => a.kind === "malakor");
+  assert(spent?.spent && !spent.alive, "Back in the arena, Malakor kneels spent");
 
   // Back: the Cinder-Anvil to the Wrath arch.
   walk(200); mark("Bridge", "cinder-anvil", 296);

@@ -11,6 +11,7 @@
 import { drawNpc, drawTalkCue, npcLights } from "./npc-rig.js";
 import { speakerAt } from "./npcs.js";
 import { heroLight } from "./armory.js";
+import { altarLights, archChains, archState, paintAltars } from "./altar-art.js";
 import { arch, archSpans, banner, candle, chain, flora, hangingLantern, hash, IRON, lantern, STONE, spire, swingLantern, WAX, CLOTH } from "./materials.js";
 import { pierced as pierceWall, solids as drawSolids, windowTracery } from "./ring-art.js";
 import { dressSolids, stairRubble, supportShelves, wallRelief } from "./hub-dressing.js";
@@ -304,8 +305,11 @@ export function chevron(rect, d, top, tick, near) {
   }
 }
 
-// A Keeper's trial arch, sealed: a tall pointed portal, iron bars, a veil and the Keeper's hue.
-function trialArch(rect, a, tick) {
+const ease = t => t * t * (3 - 2 * t);
+// A Keeper's trial arch: a tall pointed portal, a veil and the Keeper's hue. Sealed (wings not
+// built yet) or barred (a paid gate not yet paid, 3.7) it has iron bars, the barred one chained;
+// as the ritual opens it the bars draw up into the arch; open, the veil burns brighter.
+function trialArch(rect, a, tick, state = { sealed: true }) {
   const hue = KEEPER_HUE[a.id], m = { z: 0.26 };
   const x = a.x - 22, top = a.feet - 64;
   rect(x - 4, a.feet - 4, 52, 4, STONE.base, m);
@@ -319,15 +323,30 @@ function trialArch(rect, a, tick) {
     const span = spans[j];
     if (!span) continue;
     for (let i = span[0]; i < span[1]; i += 2) {
-      if (hash(i, j, Math.floor((tick + i * 3) / 10)) > 0.035) continue;
-      rect(x + 4 + i, top + 5 + j, 1, 1, hue, { z: 0.26, e: 0.3 });
+      if (hash(i, j, Math.floor((tick + i * 3) / 10)) > (state.open ? 0.09 : 0.035)) continue;
+      rect(x + 4 + i, top + 5 + j, 1, 1, hue, { z: 0.26, e: state.open ? 0.55 : 0.3 });
     }
   }
-  for (let bx = x + 9; bx < x + 38; bx += 6) rect(bx, top + 12, 2, 52, IRON.base, m);
-  rect(x + 5, top + 30, 34, 2, IRON.base, m);
+  if (state.open) {
+    // Open: steps going down into the wing, lit faintly from below.
+    for (let st = 0; st < 5; st++) rect(x + 8 + st * 2, a.feet - 6 - st * 3, 28 - st * 4, 1, hue.map(v => v * 0.5), { z: 0.261, e: 0.06 * (5 - st) });
+  } else {
+    const lift = state.opening === undefined ? 0 : ease(state.opening), len = Math.round(52 * (1 - lift));
+    if (len > 0) {
+      for (let bx = x + 9; bx < x + 38; bx += 6) {
+        rect(bx, top + 12, 2, len, IRON.base, m); rect(bx, top + 12, 1, len, [0.40, 0.38, 0.50], { ...m, e: 0.08 });
+        if (lift > 0) { rect(bx, top + 12 + len, 2, 1, IRON.light, { ...m, e: 0.15 }); rect(bx, top + 13 + len, 1, 1, IRON.light, m); } // the gate's spiked foot, rising
+      }
+      if (len > 20) { rect(x + 5, top + 30, 34, 2, IRON.base, m); rect(x + 5, top + 30, 34, 1, [0.40, 0.38, 0.50], { ...m, e: 0.08 }); }
+    }
+  }
   rect(x + 6, a.feet - 6, 32, 1, hue, { z: 0.26, e: 0.5 });
-  // Keystone sigil.
-  rect(a.x - 2, top - 2, 4, 5, hue.map(v => v * 0.7), { z: 0.26, e: 0.45 });
+  // Keystone sigil: on a paid arch's keystone, the Sin's flame that its altar also bears.
+  if (Number.isInteger(a.wing)) {
+    const e = state.open ? 0.9 : 0.45;
+    rect(a.x - 3, top + 1, 7, 1, hue, { z: 0.26, e: e * 0.6 });
+    for (const [dx, dy, h] of [[-2, -2, 3], [-1, -4, 5], [0, -5, 6], [1, -3, 4], [2, -1, 2]]) rect(a.x + dx, top + dy, 1, h, hue, { z: 0.26, e });
+  } else rect(a.x - 2, top - 2, 4, 5, hue.map(v => v * 0.7), { z: 0.26, e: 0.45 });
 }
 
 // NPC stations: the prop each character works at. The figures are drawn by npc-rig.js.
@@ -742,7 +761,8 @@ export function paintHub({ batch, rect, game, lips, paintPlayer }) {
   crystalClumps(rect, room, lips, tick);
   frostCrust(rect, room, lips, tick);
   ctx.overlay?.();
-  for (const a of room.arches) trialArch(rect, a, tick);
+  for (const a of room.arches) { const s = archState(game, a); trialArch(rect, a, tick, s); archChains(rect, a, s, tick, room.altars?.find(al => al.wing === a.wing)); }
+  paintAltars(rect, game);
   for (const [i, a] of room.arches.entries()) {
     candleCluster(rect, a.x - 32, a.feet, tick, 20 + i * 2, 3);
     candleCluster(rect, a.x + 32, a.feet, tick, 21 + i * 2, 3);
@@ -779,8 +799,8 @@ export function hubLighting(game, spec = ROOMS[game.room.id], camX = game.camera
     const p = lanternAt(l, tick);
     return { x: p.x, y: p.y + 5, radius: 150, color: WARM, intensity: 2.4 * flicker(i), shadow: true };
   });
-  world.push(...spec.extraLights, ...npcLights(room, tick));
-  for (const a of room.arches) world.push({ x: a.x, y: a.feet - 10, radius: 60, color: KEEPER_HUE[a.id], intensity: 1.0, shadow: false });
+  world.push(...spec.extraLights, ...npcLights(room, tick), ...altarLights(game));
+  for (const a of room.arches) world.push({ x: a.x, y: a.feet - 10, radius: 60, color: KEEPER_HUE[a.id], intensity: archState(game, a).open ? 1.6 : 1.0, shadow: false });
   for (const d of room.doors) if (d.mode === "walk") world.push({ x: d.x, y: d.feet - 18, radius: 60, color: PALE, intensity: 0.7, shadow: false });
   const lights = world
     .map(l => ({ ...l, x: l.x - camX }))

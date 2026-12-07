@@ -24,6 +24,7 @@ export function newCampaign() {
     hp: CONFIG.masksByLoss[0], soul: 0,
     checkpoint: { room: START_ROOM, x: null, feet: null },
     shrines: [],                     // rooms whose shrine candle the Vessel has lit
+    locks: [],                       // wings whose lock on the Ring the Vessel has seen break
     elapsedTicks: 0, deaths: 0, ending: null,
   };
 }
@@ -60,6 +61,8 @@ export function validate(s) {
   if (!c || !ROOM_IDS.includes(c.room) || !point(c.x) || !point(c.feet) || (c.x === null) !== (c.feet === null)) fail("checkpoint");
   s.shrines ??= []; // records saved before the shrines (3.6) have none lit
   if (!Array.isArray(s.shrines) || !unique(s.shrines) || s.shrines.some(id => !ROOM_IDS.includes(id))) fail("shrines");
+  s.locks ??= []; // records saved before 3.7 have seen no lock break
+  if (!wings(s.locks) || s.locks.some(i => !s.kills.includes(i))) fail("locks");
   if (!counter(s.revision) || !counter(s.elapsedTicks) || !counter(s.deaths)) fail("counters");
   if (s.ending !== null && (s.kills.length !== WINGS || !["A", "B"].includes(s.ending?.id))) fail("ending");
   if (!Number.isFinite(s.hp) || !Number.isFinite(s.soul)) fail("health");

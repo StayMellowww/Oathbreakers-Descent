@@ -1,0 +1,4223 @@
+{
+  "entry": "/v2/?verify",
+  "browser": "Chrome/158.0.8127.108",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "os": "win32 10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+  "memoryGiB": 32,
+  "gpu": {
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9818"
+      }
+    ],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)",
+    "requestedSoftware": false
+  },
+  "normalEntry": {
+    "title": "Oathbreaker's Descent · Practice",
+    "playerCanvas": true,
+    "verifyHook": false,
+    "errorVisible": false
+  },
+  "captures": [
+    {
+      "scene": "altar-barred",
+      "label": "West Walk: the Wrath arch barred and chained, its altar cold (story, nothing given)",
+      "file": "altar-barred-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 380,
+          "feet": 296,
+          "health": 8,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 44,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 18561,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.699999988079071,
+          "cpuMs": 1.7999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-practice",
+      "label": "West Walk: the practice build, the arch open",
+      "file": "altar-practice-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 110,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 430,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 60,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 20157,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.7000000029802322,
+          "cpuMs": 1.7999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-menu",
+      "label": "The altar's choice: the Relics still worn",
+      "file": "altar-menu-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 29,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 466,
+          "feet": 296,
+          "health": 8,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 76,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 18563,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.29999999701976776
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.7000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-confirm",
+      "label": "The altar's confirmation: what the Wings of Pride take with them",
+      "file": "altar-confirm-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 87,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 466,
+          "feet": 296,
+          "health": 8,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 93,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 18559,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.29999999701976776
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.7999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-rite-rise",
+      "label": "The ritual: the Relic rising out of the Vessel",
+      "file": "altar-rite-rise-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 24,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 109,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 18581,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.7000000029802322,
+          "cpuMs": 1.7999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-rite-hang",
+      "label": "The ritual: the Relic over the spike",
+      "file": "altar-rite-hang-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 54,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 125,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 18585,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.6000000089406967
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-rite-drive",
+      "label": "The ritual: driven onto the spike, the column of light",
+      "file": "altar-rite-drive-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 70,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 140,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 18804,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-rite-chains",
+      "label": "The ritual: the chains falling, the bars drawing up",
+      "file": "altar-rite-chains-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 100,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 158,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 18596,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-paid",
+      "label": "West Walk: the Wings impaled on the spike, the arch open",
+      "file": "altar-paid-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 40,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 174,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 18445,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.199999988079071,
+          "cpuMs": 1.2999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "claim-sin",
+      "label": "The claim: Malakor's Sin drawn into the Vessel",
+      "file": "claim-sin-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 170,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 190,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8002,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.6000000089406967,
+          "cpuMs": 1.7000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "claim-link",
+      "label": "The claim: the Fifth Link rising to the Vessel",
+      "file": "claim-link-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 250,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 206,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 7953,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.3999999910593033,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lock-crack",
+      "label": "Back at the Ring: Malakor's lock cracking",
+      "file": "lock-crack-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "ring",
+        "tick": 30,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 236,
+          "feet": 280,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 223,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 13,
+          "rects": 20009,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.2999999970197678,
+          "cpuMs": 3.3999999910593033
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lock-fall",
+      "label": "Back at the Ring: the lock falling away",
+      "file": "lock-fall-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "ring",
+        "tick": 72,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 236,
+          "feet": 280,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 240,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 13,
+          "rects": 20030,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.7000000029802322,
+          "cpuMs": 1.7999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lock-broken",
+      "label": "The Ring after: Malakor's lock gone, the Wings' socket lit",
+      "file": "lock-broken-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "ring",
+        "tick": 40,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 236,
+          "feet": 280,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 257,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 12,
+          "rects": 20010,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.7999999970197678,
+          "cpuMs": 1.8999999910593033
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "malakor-spent",
+      "label": "Cinder-Anvil after the claim: Malakor kneeling cold",
+      "file": "malakor-spent-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 40,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 274,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 7916,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.3999999910593033,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-barred",
+      "label": "West Walk: the Wrath arch barred and chained, its altar cold (story, nothing given)",
+      "file": "altar-barred-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 380,
+          "feet": 296,
+          "health": 8,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 291,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 18561,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.6000000089406967
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-practice",
+      "label": "West Walk: the practice build, the arch open",
+      "file": "altar-practice-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 110,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 430,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 310,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 20157,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.3999999910593033,
+          "cpuMs": 1.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-menu",
+      "label": "The altar's choice: the Relics still worn",
+      "file": "altar-menu-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 29,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 466,
+          "feet": 296,
+          "health": 8,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 324,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 18563,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.199999988079071,
+          "cpuMs": 1.3999999910593033
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-confirm",
+      "label": "The altar's confirmation: what the Wings of Pride take with them",
+      "file": "altar-confirm-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 87,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 466,
+          "feet": 296,
+          "health": 8,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 341,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 18559,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.300000011920929,
+          "cpuMs": 1.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-rite-rise",
+      "label": "The ritual: the Relic rising out of the Vessel",
+      "file": "altar-rite-rise-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 24,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 356,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 18581,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-rite-hang",
+      "label": "The ritual: the Relic over the spike",
+      "file": "altar-rite-hang-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 54,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 373,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 18585,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.6000000089406967
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-rite-drive",
+      "label": "The ritual: driven onto the spike, the column of light",
+      "file": "altar-rite-drive-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 70,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 390,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 18804,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.7000000029802322,
+          "cpuMs": 1.9000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-rite-chains",
+      "label": "The ritual: the chains falling, the bars drawing up",
+      "file": "altar-rite-chains-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 100,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 404,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 18596,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-paid",
+      "label": "West Walk: the Wings impaled on the spike, the arch open",
+      "file": "altar-paid-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 40,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 418,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 18445,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "claim-sin",
+      "label": "The claim: Malakor's Sin drawn into the Vessel",
+      "file": "claim-sin-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 170,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 432,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8002,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "claim-link",
+      "label": "The claim: the Fifth Link rising to the Vessel",
+      "file": "claim-link-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 250,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 446,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 7953,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.19999998807907104
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.300000011920929,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lock-crack",
+      "label": "Back at the Ring: Malakor's lock cracking",
+      "file": "lock-crack-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "ring",
+        "tick": 30,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 236,
+          "feet": 280,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 460,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 13,
+          "rects": 20009,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.7000000029802322,
+          "cpuMs": 1.7000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lock-fall",
+      "label": "Back at the Ring: the lock falling away",
+      "file": "lock-fall-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "ring",
+        "tick": 72,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 236,
+          "feet": 280,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 475,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 13,
+          "rects": 20030,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.6000000089406967,
+          "cpuMs": 1.7000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lock-broken",
+      "label": "The Ring after: Malakor's lock gone, the Wings' socket lit",
+      "file": "lock-broken-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "ring",
+        "tick": 40,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 236,
+          "feet": 280,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 489,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 12,
+          "rects": 20010,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.29999999701976776
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.7000000029802322,
+          "cpuMs": 2
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "malakor-spent",
+      "label": "Cinder-Anvil after the claim: Malakor kneeling cold",
+      "file": "malakor-spent-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 40,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 505,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 7916,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.300000011920929,
+          "cpuMs": 1.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-barred",
+      "label": "West Walk: the Wrath arch barred and chained, its altar cold (story, nothing given)",
+      "file": "altar-barred-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 380,
+          "feet": 296,
+          "health": 8,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 522,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 18561,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5999999940395355,
+          "cpuMs": 1.7000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-practice",
+      "label": "West Walk: the practice build, the arch open",
+      "file": "altar-practice-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 110,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 430,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 536,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 20157,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-menu",
+      "label": "The altar's choice: the Relics still worn",
+      "file": "altar-menu-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 29,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 466,
+          "feet": 296,
+          "health": 8,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 550,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 18563,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.29999999701976776
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.7000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-confirm",
+      "label": "The altar's confirmation: what the Wings of Pride take with them",
+      "file": "altar-confirm-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 87,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 466,
+          "feet": 296,
+          "health": 8,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 566,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 18559,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2000000029802322,
+          "cpuMs": 1.2000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-rite-rise",
+      "label": "The ritual: the Relic rising out of the Vessel",
+      "file": "altar-rite-rise-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 24,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 580,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 18581,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-rite-hang",
+      "label": "The ritual: the Relic over the spike",
+      "file": "altar-rite-hang-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 54,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 594,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 18585,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-rite-drive",
+      "label": "The ritual: driven onto the spike, the column of light",
+      "file": "altar-rite-drive-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 70,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 608,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 18804,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.20000000298023224
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.6000000089406967
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-rite-chains",
+      "label": "The ritual: the chains falling, the bars drawing up",
+      "file": "altar-rite-chains-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 100,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 622,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 18596,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000059604645,
+          "cpuMs": 1.6000000089406967
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "altar-paid",
+      "label": "West Walk: the Wings impaled on the spike, the arch open",
+      "file": "altar-paid-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "west-walk",
+        "tick": 40,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 440,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 636,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 18445,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            }
+          ],
+          "prepCpuMs": 1.2999999970197678,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "claim-sin",
+      "label": "The claim: Malakor's Sin drawn into the Vessel",
+      "file": "claim-sin-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 170,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 650,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8002,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.6000000089406967,
+          "cpuMs": 1.7000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "claim-link",
+      "label": "The claim: the Fifth Link rising to the Vessel",
+      "file": "claim-link-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 250,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 420,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 664,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 7953,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2000000029802322,
+          "cpuMs": 1.300000011920929
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lock-crack",
+      "label": "Back at the Ring: Malakor's lock cracking",
+      "file": "lock-crack-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "ring",
+        "tick": 30,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 236,
+          "feet": 280,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 677,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 13,
+          "rects": 20009,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.6000000089406967,
+          "cpuMs": 1.7000000029802322
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lock-fall",
+      "label": "Back at the Ring: the lock falling away",
+      "file": "lock-fall-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "ring",
+        "tick": 72,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 236,
+          "feet": 280,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 690,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 13,
+          "rects": 20030,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.10000000894069672
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.6000000089406967
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "lock-broken",
+      "label": "The Ring after: Malakor's lock gone, the Wings' socket lit",
+      "file": "lock-broken-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "ring",
+        "tick": 40,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 236,
+          "feet": 280,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 704,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 12,
+          "rects": 20010,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.800000011920929,
+          "cpuMs": 1.9000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "malakor-spent",
+      "label": "Cinder-Anvil after the claim: Malakor kneeling cold",
+      "file": "malakor-spent-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "cinder-anvil",
+        "tick": 40,
+        "seed": 0,
+        "relics": 6,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 296,
+          "health": 7,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 718,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 7916,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2000000029802322,
+          "cpuMs": 1.2999999970197678
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    }
+  ],
+  "keyboard": {
+    "before": 76,
+    "after": 91
+  },
+  "audio": {
+    "initial": "locked",
+    "afterInput": "running",
+    "mutedWithKey": true,
+    "unmutedWithKey": true
+  },
+  "viewportChecks": [
+    {
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 730,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 360,
+          "scale": 1
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 6,
+        "rects": 7916,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 1.300000011920929,
+        "cpuMs": 1.300000011920929
+      }
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "dpr": 2,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 732,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 720,
+          "scale": 2
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 6,
+        "rects": 7916,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 1.3999999910593033,
+        "cpuMs": 1.3999999910593033
+      }
+    },
+    {
+      "width": 683,
+      "height": 384,
+      "dpr": 2,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 734,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 43,
+          "y": 24,
+          "width": 1280,
+          "height": 720,
+          "scale": 2
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 6,
+        "rects": 7916,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 1.4000000059604645,
+        "cpuMs": 1.5
+      }
+    },
+    {
+      "width": 1024,
+      "height": 360,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 736,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 192,
+          "y": 0,
+          "width": 640,
+          "height": 360,
+          "scale": 1
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 6,
+        "rects": 7916,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 1.3999999910593033,
+        "cpuMs": 1.5
+      }
+    },
+    {
+      "width": 420,
+      "height": 240,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 738,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 2,
+          "width": 420,
+          "height": 236,
+          "scale": 0.65625
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 6,
+        "rects": 7916,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 1.5,
+        "cpuMs": 1.6000000089406967
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 740,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "scale": 3
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 6,
+        "rects": 7916,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 1.5,
+        "cpuMs": 1.5
+      }
+    }
+  ],
+  "windowChecks": {
+    "ring": {
+      "whole": 1,
+      "views": 1,
+      "share": 1,
+      "cut": []
+    },
+    "east-walk": {
+      "whole": 33,
+      "views": 33,
+      "share": 1,
+      "cut": []
+    },
+    "choir-gallery": {
+      "whole": 21,
+      "views": 33,
+      "share": 0.64,
+      "cut": [
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320
+      ]
+    }
+  },
+  "fallChecks": {
+    "ring": [
+      {
+        "x": 234,
+        "y": 63,
+        "camX": 0,
+        "visible": 0.82
+      },
+      {
+        "x": 398,
+        "y": 71,
+        "camX": 0,
+        "visible": 0.73
+      }
+    ],
+    "west-walk": [
+      {
+        "x": 346,
+        "y": 73,
+        "camX": 0,
+        "visible": 1
+      }
+    ],
+    "east-walk": [
+      {
+        "x": 390,
+        "y": 100,
+        "camX": 60,
+        "visible": 0.87
+      },
+      {
+        "x": 482,
+        "y": 100,
+        "camX": 60,
+        "visible": 1
+      },
+      {
+        "x": 574,
+        "y": 100,
+        "camX": 60,
+        "visible": 0.86
+      },
+      {
+        "x": 160,
+        "y": 237,
+        "camX": 60,
+        "visible": 0.53
+      }
+    ],
+    "choir-gallery": [
+      {
+        "x": 194,
+        "y": 151,
+        "camX": 120,
+        "visible": 0
+      },
+      {
+        "x": 418,
+        "y": 167,
+        "camX": 120,
+        "visible": 1
+      }
+    ],
+    "undercroft": [
+      {
+        "x": 463,
+        "y": 166,
+        "camX": 0,
+        "visible": 0.97
+      }
+    ]
+  },
+  "shakeChecks": {
+    "ring-full 0,-7": 0,
+    "ring-full 0,7": 0,
+    "ring-full -6,0": 0,
+    "ring-full 6,0": 0,
+    "hub:west-walk:320:0 0,-7": 0,
+    "hub:west-walk:320:0 0,7": 0,
+    "hub:west-walk:320:0 -6,0": 0,
+    "hub:west-walk:320:0 6,0": 0,
+    "hub:east-walk:320:0 0,-7": 0,
+    "hub:east-walk:320:0 0,7": 0,
+    "hub:east-walk:320:0 -6,0": 0,
+    "hub:east-walk:320:0 6,0": 0,
+    "hub:choir-gallery:320:0 0,-7": 0,
+    "hub:choir-gallery:320:0 0,7": 0,
+    "hub:choir-gallery:320:0 -6,0": 0,
+    "hub:choir-gallery:320:0 6,0": 0,
+    "hub:undercroft:320:0 0,-7": 0,
+    "hub:undercroft:320:0 0,7": 0,
+    "hub:undercroft:320:0 -6,0": 0,
+    "hub:undercroft:320:0 6,0": 0,
+    "shaft 0,-7": 0,
+    "shaft 0,7": 0,
+    "shaft -6,0": 0,
+    "shaft 6,0": 0
+  },
+  "profile": null,
+  "status": {
+    "consoleErrors": [],
+    "glErrors": [],
+    "warnings": [],
+    "network": {
+      "local": [
+        "/v2/",
+        "/v2/practice.css",
+        "/v2/src/main.js",
+        "/v2/src/engine/audio.js",
+        "/v2/src/engine/clock.js",
+        "/v2/src/engine/input.js",
+        "/v2/src/engine/renderer.js",
+        "/v2/src/game/practice.js",
+        "/v2/src/game/rooms.js",
+        "/v2/src/game/npc-rig.js",
+        "/v2/src/game/prologue.js",
+        "/v2/src/game/title-art.js",
+        "/v2/src/game/inventory.js",
+        "/v2/src/engine/storage.js",
+        "/v2/src/game/progression.js",
+        "/v2/src/game/actors.js",
+        "/v2/src/game/malakor.js",
+        "/v2/src/game/altar.js",
+        "/v2/src/game/altar-art.js",
+        "/v2/src/engine/physics.js",
+        "/v2/src/engine/camera.js",
+        "/v2/src/config.js",
+        "/v2/src/game/hazards.js",
+        "/v2/src/game/greybox-grids.js",
+        "/v2/src/game/hub-grids.js",
+        "/v2/src/game/wrath-grids.js",
+        "/v2/src/game/armory.js",
+        "/v2/src/game/player.js",
+        "/v2/src/game/npcs.js",
+        "/v2/src/game/greybox-art.js",
+        "/v2/src/game/vessel-rig.js",
+        "/v2/src/game/narrative.js",
+        "/v2/src/game/materials.js",
+        "/v2/src/game/ring-art.js",
+        "/v2/src/game/hub-art.js",
+        "/v2/src/game/quarry-art.js",
+        "/v2/src/game/levels/arenas.js",
+        "/v2/src/game/weapons.js",
+        "/v2/src/game/hub-backdrop.js",
+        "/v2/src/game/hub-detail.js",
+        "/v2/src/game/hub-dressing.js",
+        "/v2/src/game/malakor-art.js",
+        "/v2/assets/prologue/aftermath.webp",
+        "/v2/assets/prologue/reliquary.webp",
+        "/v2/assets/prologue/miracle.webp",
+        "/v2/assets/prologue/victory.webp",
+        "/v2/assets/prologue/betrayal.webp",
+        "/v2/assets/prologue/wings.webp",
+        "/v2/assets/prologue/vessel.webp",
+        "/v2/assets/prologue/descent.webp",
+        "/v2/",
+        "/v2/tools/verification.js",
+        "/v2/assets/audio/swing-1.ogg",
+        "/v2/assets/audio/swing-2.ogg",
+        "/v2/assets/audio/anvil-1.ogg",
+        "/v2/assets/audio/anvil-2.ogg",
+        "/v2/assets/audio/door.ogg",
+        "/v2/assets/audio/land-heavy.ogg",
+        "/v2/assets/audio/quill-1.ogg",
+        "/v2/assets/audio/quill-2.ogg",
+        "/v2/assets/audio/bed-narthex.ogg",
+        "/v2/assets/audio/bed-walk.ogg",
+        "/v2/assets/audio/bed-choir.ogg",
+        "/v2/assets/audio/bed-undercroft.ogg",
+        "/v2/assets/audio/music-title.ogg",
+        "/v2/assets/audio/music-hub-organ.ogg",
+        "/v2/assets/audio/music-hub-choir.ogg"
+      ],
+      "external": [],
+      "failed": []
+    }
+  }
+}

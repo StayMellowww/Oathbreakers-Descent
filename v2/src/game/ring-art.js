@@ -309,6 +309,59 @@ function ring(rect, filled, tick) {
   });
 }
 
+// The seven locks (3.7): a Keeper's lock hangs from the Ring's rim outside each socket, the Door's
+// binding held by the seven Keepers (STORY). When a Keeper falls the lock glows from within,
+// shakes, snaps and falls away; a broken lock leaves only the open shackle on the rim.
+export const LOCK = { heat: 36, shake: 52, gone: 100 };
+export function lockPosition(i) {
+  const t = -Math.PI / 2 + i * Math.PI * 2 / RING.sockets;
+  return { x: Math.round(RING.x + Math.cos(t) * (RING.outer + 3)), y: Math.round(RING.y + Math.sin(t) * (RING.outer + 3)) + 6, t };
+}
+function locks(rect, game, tick) {
+  const broken = game.locksBroken ?? [], b = game.lockBreak, m = { z: 0.215 };
+  const HOT = [1.0, 0.82, 0.55], RIM = [0.74, 0.72, 0.88], BODY = [0.30, 0.28, 0.40];
+  for (let i = 0; i < RING.sockets; i++) {
+    const p = lockPosition(i), out = [Math.cos(p.t), Math.sin(p.t)];
+    const breaking = b?.wing === i ? b.age : null, gone = broken.includes(i) || (breaking !== null && breaking >= LOCK.shake);
+    if (gone) {
+      // The shackle left hooked over the rim, sprung open: its left leg hangs, its right leg is
+      // swung out and bent, and nothing hangs below it.
+      const sx = p.x, sy = p.y;
+      rect(sx - 4, sy - 9, 1, 8, IRON.dark, m); rect(sx - 3, sy - 9, 1, 8, RIM, { ...m, e: 0.5 });
+      rect(sx - 2, sy - 10, 4, 1, RIM, { ...m, e: 0.55 }); rect(sx - 2, sy - 11, 4, 1, IRON.dark, m); rect(sx + 2, sy - 9, 1, 2, RIM, { ...m, e: 0.5 });
+      rect(sx + 3, sy - 7, 1, 1, RIM, { ...m, e: 0.45 }); rect(sx + 4, sy - 6, 1, 2, RIM, { ...m, e: 0.4 });
+      rect(sx - 3, sy - 1, 1, 1, [0.55, 0.30, 0.16], { ...m, e: 0.2 });   // the snapped end, still warm
+      if (breaking === null || breaking >= LOCK.gone) continue;
+    }
+    const shake = !gone && breaking !== null && breaking >= LOCK.heat ? (tick % 2 ? 1 : -1) : 0;
+    const x = p.x + shake, y = p.y;
+    if (!gone) {
+      // The shackle: a hoop over the rim, down into the body hanging below it.
+      rect(x - 3, y - 9, 1, 6, IRON.base, m); rect(x + 2, y - 9, 1, 6, IRON.base, m);
+      rect(x - 2, y - 10, 4, 1, RIM, { ...m, e: 0.14 }); rect(x - 3, y - 9, 1, 1, RIM, { ...m, e: 0.14 });
+      // The body: a squat iron padlock, lit along its top and left, dark on its right.
+      rect(x - 4, y - 4, 9, 8, BODY, m);
+      rect(x - 4, y - 4, 9, 1, RIM, { ...m, e: 0.18 }); rect(x - 4, y - 3, 1, 7, RIM, { ...m, e: 0.08 });
+      rect(x + 4, y - 3, 1, 7, IRON.dark, m); rect(x - 4, y + 3, 9, 1, IRON.dark, m);
+      const heat = breaking !== null ? Math.min(1, breaking / LOCK.heat) : 0;
+      rect(x, y - 2, 1, 2, heat > 0 ? HOT : [0.02, 0.02, 0.03], heat > 0 ? { ...m, e: 0.3 + 1.6 * heat } : m);   // the keyhole
+      rect(x - 1, y, 3, 1, heat > 0 ? HOT : [0.02, 0.02, 0.03], heat > 0 ? { ...m, e: 0.3 + 1.6 * heat } : m);
+      if (heat > 0.5) { rect(x - 3, y + 1, 2, 1, HOT, { ...m, e: 1.4 * heat }); rect(x + 2, y - 3, 1, 2, HOT, { ...m, e: 1.2 * heat }); }
+    } else {
+      // Snapped: the two halves of the body and a spray of sparks fall away.
+      const s = breaking - LOCK.shake, g = 0.09;
+      for (const [side, spin] of [[-1, 0.7], [1, 1.1]]) {
+        const hx = p.x + side * (3 + s * 0.6 * spin) + out[0] * s * 0.5, hy = p.y + out[1] * s * 0.5 - s * 0.9 + g * s * s;
+        rect(Math.round(hx) - 2, Math.round(hy) - 2, 4, 5, BODY, m); rect(Math.round(hx) - 2, Math.round(hy) - 2, 4, 1, RIM, { ...m, e: 0.15 });
+      }
+      for (let k = 0; k < 14; k++) {
+        const u = s / 30, a = hash(k, i) * Math.PI * 2, v = 10 + hash(i, k) * 20;
+        if (u < 1) rect(Math.round(p.x + Math.cos(a) * v * u), Math.round(p.y + Math.sin(a) * v * u + 10 * u * u), 1, 1, HOT, { z: 0.21, e: 1.5 * (1 - u) });
+      }
+    }
+  }
+}
+
 // A faint veil shimmers inside the Ring, thicker with every Relic it holds.
 function veil(rect, count, tick) {
   if (!count) return;
@@ -448,6 +501,7 @@ export function paintRing({ batch, rect, game, lips, paintPlayer }) {
   }
   ironFence(rect, 226, 374, 280);
   ring(rect, filled, tick);
+  locks(rect, game, tick);
   veil(rect, filled.size, tick);
   font(rect, tick);
   statue(rect, 540, 224);
@@ -492,6 +546,11 @@ export function lighting(game, filled = new Set(game.player.state.gates)) {
   lights.push({ x: 578, y: 70, radius: 110, color: [0.95, 0.55, 0.26], intensity: 0.6, shadow: false });
   lights.push({ x: 607, y: 206, radius: 80, color: WARM, intensity: 1.6, shadow: false });
   lights.push({ x: 541, y: 214, radius: 48, color: WARM, intensity: 1.2 * flicker(9), shadow: false });
+  const b = game.lockBreak;
+  if (b && b.age >= LOCK.heat - 20 && b.age < LOCK.shake + 30) {
+    const p = lockPosition(b.wing), k = b.age < LOCK.shake ? (b.age - LOCK.heat + 20) / 36 : 1 - (b.age - LOCK.shake) / 30;
+    lights.push({ x: p.x, y: p.y, radius: 50 + (b.age >= LOCK.shake ? 40 : 0), color: [1.0, 0.72, 0.42], intensity: 0.8 + 2.4 * Math.max(0, k), shadow: false });
+  }
   RELICS.forEach((relic, i) => {
     if (!filled.has(relic.id)) return;
     const s = socketPosition(i);

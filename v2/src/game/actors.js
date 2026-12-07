@@ -7,7 +7,7 @@
 // Each kind supplies its numbers and an optional `think(actor, game)` that steers it; the
 // Slag Warden (3.5) and Malakor (3.6) are kinds. Two plain kinds live here for the verifier.
 import { MOVE, hitsBox, perTick, rect } from "../engine/physics.js";
-import { M as MALAKOR, malakorDefeated, malakorGuarded, malakorInit, malakorThink } from "./malakor.js";
+import { M as MALAKOR, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
 
 export const KNOCK_SPEED = 2.4;   // px per tick at the first tick of a knockback
 export const KNOCK_TICKS = 8;
@@ -25,7 +25,7 @@ export const KINDS = {
   warden: { w: 20, h: 28, hp: 80, contact: 1, speed: 0.4, think: warden },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
   malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
-    think: malakorThink, onDeath: malakorDefeated, init: malakorInit, guarded: malakorGuarded },
+    think: malakorThink, onDeath: malakorDefeated, init: malakorInit, guarded: malakorGuarded, spend: malakorSpend },
 };
 
 // The Warden's sweep, in ticks and px. It senses the Vessel on its own floor in front of it,
@@ -196,7 +196,12 @@ function warden(actor, game) {
 }
 
 // The actors to place in a room: its authored specs, less those cleared this life.
-export function spawnActors(room, cleared) {
-  return (room.actorSpecs ?? []).filter(s => !cleared.has(actorKey(room.id, s.id))).map(s => new Actor(s));
+export function spawnActors(room, cleared, spent = new Set()) {
+  // A fallen Keeper (`spent`) is placed as he was left, kneeling and out of the fight (3.7).
+  return (room.actorSpecs ?? []).flatMap(s => {
+    const key = actorKey(room.id, s.id);
+    if (spent.has(key) && KINDS[s.kind].spend) { const a = new Actor(s); KINDS[s.kind].spend(a, room); return [a]; }
+    return cleared.has(key) || spent.has(key) ? [] : [new Actor(s)];
+  });
 }
 export const actorKey = (roomId, id) => `${roomId}:${id}`;

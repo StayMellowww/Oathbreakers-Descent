@@ -21,6 +21,7 @@ import { REST_TICKS, restAt } from "./practice.js";
 import { drawMalakor, drawMalakorEffects, malakorLights } from "./malakor-art.js";
 import { ARENA } from "./malakor.js";
 import { WARDEN } from "./actors.js";
+import { claimLights, drawClaim } from "./altar-art.js";
 
 // The Cinder-Anvil's way out, cut through the west winch housing (its face is the wall at x 32).
 const ARENA_DOOR = { x0: 10, x1: 32, h: 44 };
@@ -685,6 +686,7 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   }
   if (room.rest && !game.resting && restAt(room, player)) chevron(rect, { x: room.rest.x, mode: "enter" }, room.rest.feet - 96, tick, true);
   for (const a of room.actors ?? []) if (a.kind === "malakor") drawMalakorEffects(rect, a, tick);
+  drawClaim(rect, game);
   for (const d of room.doors) if (room.sealed) portcullis(rect, d, tick - (room.sealedAt ?? tick), ARENA_DOOR);
   else if (!spec.gates?.includes(d.id)) door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
   for (const l of ctx.lanterns) hangingLantern(rect, l, tick);
@@ -743,6 +745,7 @@ export function quarryLighting(game, spec = ROOMS[game.room.id], camX = game.cam
   }
   for (const a of room.actors ?? []) {
     if (a.kind === "malakor") world.push(...malakorLights(a));
+    if (a.spec.boss) world.push(...claimLights(game));
     if (a.kind === "warden" && a.alive && a.state === "tell") world.push({ x: a.x - a.face * 12, y: a.feet - 42, radius: 50, color: [1.0, 0.86, 0.66], intensity: 1.6 * (a.timer / 30), shadow: false });
   }
   for (const h of room.hazards ?? []) {

@@ -272,11 +272,24 @@ export function malakorThink(a, game) {
 
 export function malakorDefeated(a, game) {
   a.dying = Infinity; // he stays, kneeling, for the Censer (3.7)
-  a.state = "defeated"; a.timer = 0; a.defeatedAt = game.tick;
+  a.state = "defeated"; a.timer = 0; a.defeatedAt = game.tick; a.defeatAge = a.age; // the kneel starts now, drawn or not
   a.chain = null; a.landing = a.impact = null; a.waves = []; a.drops = []; a.sigils = [];
   place(a, a.x, ARENA.floor, M.h);
   game.room.sealed = false;
   game.cue("boss-defeated", { boss: "malakor" });
+}
+
+// A Keeper already fallen (3.7): he kneels where the fight left him, cold, his Sin drawn out of
+// him. Out of the fight for good: no frame, no seal, no contact, nothing to strike.
+// The anvil-altar he broke in the fight stays broken.
+export function malakorSpend(a, room) {
+  Object.assign(a, { alive: false, hp: 0, lastHp: 0, dying: Infinity, state: "defeated", timer: 0, spent: true, cold: 1, defeatedAt: -Infinity, defeatAge: -Infinity });
+  place(a, a.x, ARENA.floor, M.h);
+  if (room && !room.anvilBroken) {
+    const [c0, c1] = ARENA.anvil.cols, [r0, r1] = ARENA.anvil.rows;
+    for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) room.map.cells.delete(`${c},${r}`);
+    room.anvilBroken = -Infinity;
+  }
 }
 
 // Out of reach: kneeling at his work before the reveal, and through the roar (the burst of the
@@ -301,6 +314,7 @@ export const CARD_TICKS = 150, LINE_DELAY = 70;
 export function bossFrame(game) {
   const a = game.room.actors?.find(x => x.kind === "malakor");
   if (!a) return null;
+  if (a.spent) return null;
   if (a.state === "defeated") return game.tick - a.defeatedAt >= LINE_DELAY ? { mode: "line", fill: 0, overheated: false, line: MALAKOR_LAST_LINE } : { mode: "bar", fill: 0, overheated: true };
   if (!a.revealed) return null;
   return { mode: game.tick - a.revealed < CARD_TICKS ? "card" : "bar", fill: Math.max(0, a.hp / a.maxHp), overheated: a.phase === 2 };

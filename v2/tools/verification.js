@@ -2,6 +2,9 @@
 import { backdropKey, fallRects, greatWindowRect } from "../src/game/hub-backdrop.js";
 import { speakerX } from "../src/game/npcs.js";
 import { ARENA } from "../src/game/malakor.js";
+import { newCampaign } from "../src/engine/storage.js";
+import { CLAIM } from "../src/game/altar.js";
+import { RELICS } from "../src/game/armory.js";
 function statistics(values) {
   if (values.length === 0) return null;
   const sorted = [...values].sort((a, b) => a - b);
@@ -20,6 +23,8 @@ export function installVerification({ game, renderer, clock, audio, test }) {
   function stage(name) {
     test.paused = true;
     clock.reset();
+    // A story stage leaves a record on the game; every stage starts from the practice build.
+    if (game.story) Object.assign(game, { story: null, persist: null, campaign: null, shrine: null });
     game.reset();
     game.tick = 0;
     const { player, camera } = game;
@@ -39,6 +44,53 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       player.b.facing = 1;
       for (let i = 0; i < 40; i++) game.step({ move: 0 });
       camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("story:")) {
+      // Story stages (3.7): story:<room>:<x>:<feet>[:paid-<relic>][:kills][:locks][:t<n>] with a
+      // fresh campaign record (every Relic worn unless given), saved nowhere. Beats:
+      // :rite<n> impales the Relic named by paid- (or the Censer) n ticks ago; :talk<n> opens the
+      // altar and presses confirm n times; :claim<n> fells Malakor and runs n ticks of the claim;
+      // a Ring stage with :kills and no :locks shows the lock break (:t<n> ticks into it).
+      const [, id, x, feet, ...flags] = name.split(":");
+      const num = key => { const f = flags.find(f => f.startsWith(key) && /\d+$/.test(f)); return f ? Number(f.slice(key.length)) : null; };
+      const paid = flags.find(f => f.startsWith("paid-"))?.slice(5) ?? null, rite = num("rite"), talk = num("talk"), claim = num("claim");
+      const record = newCampaign();
+      if (paid && rite === null) record.gates[0] = paid;
+      if (flags.includes("kills") || claim !== null) record.gates[0] ??= paid ?? "censer";
+      if (flags.includes("kills")) record.kills = [0];
+      if (flags.includes("locks")) record.locks = [0];
+      record.checkpoint = { room: id, x: Number(x), feet: Number(feet) };
+      game.begin(record, () => ({ ok: true }));
+      game.tick = 0;
+      const still = n => { for (let i = 0; i < n; i++) game.step({ move: 0 }); };
+      if (rite !== null) {
+        const altar = game.room.altars[0];
+        game.impale(altar, paid ?? "censer");
+        still(rite);
+      } else if (talk !== null) {
+        still(4); game.step({ move: 0, up: true }); still(2);
+        for (let i = 0; i < talk; i++) { game.step({ move: 0, jump: true }); still(2); }
+        // :confirm-<relic> picks that Relic from the list and reads on to the confirmation's choices.
+        const confirm = flags.find(f => f.startsWith("confirm-"))?.slice(8);
+        if (confirm) {
+          game.talk.pick = game.talk.topics.findIndex(t => t[0] === RELICS.find(r => r.id === confirm).name); still(2);
+          for (let i = 0; i < 40 && game.talk && !game.talk.menu; i++) { game.step({ move: 0, jump: true }); still(2); }
+        }
+        still(Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 60));
+      } else if (claim !== null) {
+        const m = game.room.actors.find(a => a.kind === "malakor");
+        m.state = "ready"; m.revealed = 1; m.hp = 0; m.react(game);
+        // The fight all but always breaks the anvil-altar (his first phase-two slam at the latest).
+        const [c0, c1] = ARENA.anvil.cols, [r0, r1] = ARENA.anvil.rows;
+        for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) game.room.map.cells.delete(`${c},${r}`);
+        game.room.anvilBroken = -Infinity;
+        still(CLAIM.delay + claim);
+      } else still(Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 40));
+      camera.reset(game.room, player);
+      game.player.b.facing = 1;
       test.drawing = renderer.draw(game);
       collectErrors();
       return;

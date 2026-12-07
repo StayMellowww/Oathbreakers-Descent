@@ -20,6 +20,7 @@ const IRONHEAD = { base: [0.40, 0.40, 0.48], lit: [0.74, 0.72, 0.84], dark: [0.1
 const HAFT = { base: [0.28, 0.18, 0.13], lit: [0.46, 0.32, 0.22], dark: [0.10, 0.07, 0.05] };
 const CHAIN = [0.52, 0.50, 0.64], CHAIN_DARK = [0.18, 0.18, 0.24], RIVET = [0.86, 0.82, 0.94];
 const AMBER = [1.0, 0.60, 0.20], HOT = [1.0, 0.86, 0.60], WHITE = [1.0, 0.96, 0.90], SLAG = [0.62, 0.26, 0.07];
+const DEAD = [0.20, 0.18, 0.21], DEAD_SLIT = [0.07, 0.06, 0.07]; // cold iron, once the claim has drawn his Sin out
 const RIM = 0.14; // the lit edges glow faintly so he reads against the dim hall, as the Warden does
 const VOID = [0.015, 0.012, 0.02];
 
@@ -315,9 +316,10 @@ export function drawMalakor(rect, a, tick) {
   }
   for (const [x, y] of [[-12, -24], [-4, -26], [6, -25], [16, -12], [17, -18], [15, -24], [16, -6]]) dot(T([x, y]), RIVET);
   // Ember cracks: brighter as he takes damage; in phase two the chestplate has burst open.
-  const fading = a.state === "defeated" ? Math.max(0, 1 - (a.age - (a.defeatAge ?? a.age)) / 60) : pose.dim ? 0.4 : 1;
+  // Cold (his Sin drawn out by the claim, 3.7): the cracks are dead iron and the slit a dull line.
+  const fading = a.cold ? 0 : a.state === "defeated" ? Math.max(0, 1 - (a.age - (a.defeatAge ?? a.age)) / 60) : pose.dim ? 0.4 : 1;
   const crackE = (0.25 + heat * 1.1) * fading;
-  const crack = pts => { for (let i = 0; i + 1 < pts.length; i++) for (const q of segmentDots(T(pts[i]), T(pts[i + 1]))) dot(q, heat > 0.6 && fading > 0.5 ? HOT : fading < 0.5 ? SLAG : AMBER, { z: 0.15, e: crackE }); };
+  const crack = pts => { for (let i = 0; i + 1 < pts.length; i++) for (const q of segmentDots(T(pts[i]), T(pts[i + 1]))) dot(q, a.cold ? DEAD : heat > 0.6 && fading > 0.5 ? HOT : fading < 0.5 ? SLAG : AMBER, { z: 0.15, e: crackE }); };
   crack([[6, -23], [8, -19], [7, -16]]); crack([[8, -19], [12, -17]]);   // a Y across the breast
   crack([[-5, -22], [-3, -19], [-4, -16], [-1, -13]]);                  // a single jagged split lower down
   if (a.phase === 2) {
@@ -335,7 +337,7 @@ export function drawMalakor(rect, a, tick) {
     poly(segment(top, end, 3), IRONHEAD);
     const band = [lerp(top[0], end[0], 0.35), lerp(top[1], end[1], 0.35)];
     px(band[0] - 1, band[1], 3, 1, IRONHEAD.base);
-    brandHead(P, end, 0.25 + heat * 0.5, false);
+    brandHead(P, end, a.cold ? 0 : 0.25 + heat * 0.5, false, a.cold);
   }
   // Gorget, then the hood: pointed, the cowl's mouth black, the wide amber slit across it. With
   // the hammer overhead the arms pass behind the hood, so it is drawn after them.
@@ -351,10 +353,10 @@ export function drawMalakor(rect, a, tick) {
   // A lit rim along the hood's crown, so the point holds against arms raised behind it.
   for (const [p0, p1] of [[[-14, -17], [-10, -24]], [[-10, -24], [-5, -32]], [[-5, -32], [1, -28]]]) for (const q of segmentDots(H(p0), H(p1))) dot(q, HOOD.lit, { z: 0.15, e: RIM * 1.5 });
   const dying = a.state === "defeated" ? (a.age - (a.defeatAge ?? a.age)) / 60 : 0;
-  const slitE = a.state === "defeated" ? Math.max(0.12, 1.2 - dying) : pose.dim ? 0.45 : a.alive ? 1.2 + heat * 0.4 : 0.2;
+  const slitE = a.cold ? 0.04 : a.state === "defeated" ? Math.max(0.12, 1.2 - dying) : pose.dim ? 0.45 : a.alive ? 1.2 + heat * 0.4 : 0.2;
   // The slit runs level across the mouth (8 px), whatever the hood's tilt.
   const s0 = H([5, -9]);
-  for (let i = 0; i < 8; i++) px(s0[0] + i, s0[1], 1, 2, i > 5 ? HOT : AMBER, { z: 0.15, e: slitE });
+  for (let i = 0; i < 8; i++) px(s0[0] + i, s0[1], 1, 2, a.cold ? DEAD_SLIT : i > 5 ? HOT : AMBER, { z: 0.15, e: a.cold ? 0 : slitE });
   };
 
   // The near arm with the hammer (or the brand), and the great pauldron over it.
@@ -387,7 +389,7 @@ export function drawMalakor(rect, a, tick) {
   poly(segment(add(pc, [-7, 10.5]), add(pc, [8, 10.5]), 3), PLATE);
   for (let i = 0; i < 7; i++) { const ang = Math.PI + (i / 6) * Math.PI; dot([pc[0] + Math.cos(ang) * 8.5, pc[1] + Math.sin(ang) * 6.5], RIVET); }
   px(pc[0] - 5, pc[1] - 6, 5, 1, PLATE.lit, { z: 0.15, ny: -0.9 });
-  if (heat > 0.5) dot(add(pc, [3, 2]), AMBER, { z: 0.15, e: crackE });
+  if (heat > 0.5 && !a.cold) dot(add(pc, [3, 2]), AMBER, { z: 0.15, e: crackE });
   drawHead();
   // The fist that holds the hammer stays in front of the hood and chest.
   if (pose.brand !== "hand" && !pose.hammerFlat) poly(circle(fh[0], fh[1], 5, 4.5, 10), PLATE);
@@ -426,10 +428,10 @@ export function drawMalakor(rect, a, tick) {
 }
 
 // The brand's head: a ring with a bar through it, like the sigils it burns into the floor.
-function brandHead(P, c, glow, hot) {
-  const { px } = P, m = { z: 0.15, e: glow }, ring = hot ? HOT : AMBER, x = c[0] - 2, y = c[1] - 2;
+function brandHead(P, c, glow, hot, dead = false) {
+  const { px } = P, m = { z: 0.15, e: glow }, ring = dead ? DEAD : hot ? HOT : AMBER, x = c[0] - 2, y = c[1] - 2;
   px(x + 1, y, 2, 1, ring, m); px(x + 1, y + 3, 2, 1, ring, m); px(x, y + 1, 1, 2, ring, m); px(x + 3, y + 1, 1, 2, ring, m);
-  px(x - 1, y + 1.5, 6, 1, hot ? WHITE : SLAG, { z: 0.15, e: glow * (hot ? 1.2 : 0.8) });
+  px(x - 1, y + 1.5, 6, 1, dead ? DEAD : hot ? WHITE : SLAG, { z: 0.15, e: glow * (hot ? 1.2 : 0.8) });
 }
 
 // The sweep's whipping end: lifted off the floor, bright links, a white-hot hook at the tip and a

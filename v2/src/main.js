@@ -13,6 +13,8 @@ import { Saves, newCampaign } from "./engine/storage.js";
 import { caps } from "./game/progression.js";
 import { KINDS } from "./game/actors.js";
 import { bossFrame } from "./game/malakor.js";
+import { KEEPER_NAMES, REMEMBRANCE_NAMES } from "./game/altar.js";
+import { CLAIM_BEATS } from "./game/altar-art.js";
 
 // Prologue panels: generated art, shipped by owner exception (AGENTS.md). Sources in
 // docs/reviews/m02b/prologue/.
@@ -50,6 +52,8 @@ const bossBar = document.querySelector("#boss-bar");
 const bossFill = document.querySelector("#boss-fill");
 const bossLoss = document.querySelector("#boss-loss");
 const bossLine = document.querySelector("#boss-line");
+const claimBox = document.querySelector("#claim");
+const claimName = document.querySelector("#claim-name");
 const titleContext = titleCanvas.getContext("2d");
 // The transparent title buttons sit over the rows the title canvas draws.
 titleButtons.forEach((button, i) => {
@@ -125,6 +129,20 @@ function start() {
 
   // The boss frame: the name card at the turn, the bar through the fight, the last line after.
   let bossShown = "";
+  // The claim banner: the Keeper's Remembrance named as it rises to the Vessel (3.7).
+  let claimShown = "";
+  function renderClaim() {
+    const c = game.claim, show = c && c.age >= CLAIM_BEATS.link[0];
+    const key = show ? `${c.wing}|${Math.min(1, (c.age - CLAIM_BEATS.link[0]) / 30).toFixed(1)}` : "";
+    if (key === claimShown) return;
+    claimShown = key;
+    claimBox.hidden = !show;
+    if (!show) return;
+    placeDialogue();
+    claimName.textContent = `${KEEPER_NAMES[c.wing]}'s Remembrance · ${REMEMBRANCE_NAMES[c.wing]}`;
+    claimBox.style.opacity = String(Math.min(1, (c.age - CLAIM_BEATS.link[0]) / 30));
+  }
+
   function renderBoss() {
     const f = bossFrame(game);
     if (f) placeDialogue();
@@ -394,7 +412,7 @@ function start() {
   }
 
   function openInventory() {
-    if (inventory || prologue || game.talk) return;
+    if (inventory || prologue || game.talk || game.rite || game.claim || game.lockBreak) return;
     inventory = new Inventory(inventoryLast.tab, inventoryLast.selection);
     inventoryPress = {};
     Object.assign(shownInventory, { tab: -1, key: "", selected: null, device: null });
@@ -541,6 +559,7 @@ function start() {
     renderLabels();
     renderTalk();
     renderBoss();
+    renderClaim();
     test.drawing = renderer.draw(game, { profile: Boolean(test.frame) });
     test.frame?.({ now, cpuMs: performance.now() - workStart, simulationMs, drawing: test.drawing });
   }

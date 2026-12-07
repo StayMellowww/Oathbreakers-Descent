@@ -40,13 +40,16 @@ const layouts = {
     name: "West Walk", grid: westWalkGrid, art: "hub",
     doors: {
       1: { to: "ring", door: 1, mode: "walk", face: 1 },
-      // The Wrath arch: an enter door into the Iron Cinder-Quarry. WORLD puts it by the Font;
-      // it stands in the forge hall until the Narthex rework (3.7, Milestone 4).
-      2: { to: "furnace-walk", door: 1, mode: "enter", face: -1 },
+      // The Wrath arch: an enter door into the Iron Cinder-Quarry, in the forge hall (owner,
+      // 2026-12-06). A paid gate (3.7): in the story it stays barred until a Relic is impaled on
+      // its altar (`wing` names the gate in the record's `gates`).
+      2: { to: "furnace-walk", door: 1, mode: "enter", face: -1, wing: 0 },
     },
     npcs: [{ id: "cassian", name: "Cassian", station: "forge", x: 600, feet: 296, face: -1 },
       { id: "maelis", name: "Maelis", station: "confessional", x: 96, feet: 152, face: 1 }],
-    arches: [{ id: "wrath", x: 412, feet: 296 }],
+    arches: [{ id: "wrath", x: 412, feet: 296, wing: 0 }],
+    // The Wrath arch's Relic altar (3.7), on the hall floor east of the arch, clear of the slab.
+    altars: [{ wing: 0, x: 466, feet: 296 }],
   },
   // East walk: Lust's arch on the bridge; Greed's arch on the statue tier's top step, reached up
   // the mid ledge (56 px) and tier (64 px) faces by wall jumps. Two hanging slabs reach west from
@@ -167,6 +170,8 @@ export function buildRoom(id) {
     returnGuide: layout.returnGuide, above: layout.above, below: layout.below, art: layout.art ?? null,
     doors: [], npcs: (layout.npcs ?? []).map(npc => ({ ...npc })), arches: (layout.arches ?? []).map(a => ({ ...a })),
     lift: layout.lift ?? null, wing: layout.wing ?? null, climbs: layout.climbs ?? [],
+    // Relic altars by paid arches (3.7): { wing, x, feet }.
+    altars: (layout.altars ?? []).map(a => ({ ...a })),
     // Enemies authored for the room: { id, kind, x, feet, face } (actors.js spawns them).
     actorSpecs: (layout.actors ?? []).map(spec => ({ ...spec })),
     // Timing hazards (hazards.js), rebuilt with the room, and the rest station { x, feet }.

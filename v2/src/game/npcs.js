@@ -50,7 +50,7 @@ export function conversation(id, s, pageTitle = null) {
 export const TALK_RANGE = 24;            // px either side of the drawn figure
 export const LETTERS_PER_TICK = 0.6;     // V1 typed one letter per 28 ms
 const CHIME_TICKS = 7;                   // at most one voice chime per 7 ticks
-const LEAVE = "Leave";
+export const LEAVE = "Leave";
 
 // Where the figure stands: its station mark plus the rig's offset.
 export const speakerX = npc => npc.x + (FIGURES[npc.id]?.dx ?? 0);
@@ -63,11 +63,13 @@ export function speakerAt(room, player) {
 
 // One conversation. `page` is the line on screen; `age` counts ticks since it began typing.
 // Topics show once the greeting pages are read; picking one shows its line, then the topics return.
+// A topic's line may instead be an action (a function given the Talk), which can set new pages and
+// topics: the Relic altar (altar.js) builds its choice and confirmation that way. `c` replaces the
+// NPC conversation for a speaker that is not an NPC.
 export class Talk {
-  constructor(npc, campaign, cue = () => {}) {
-    const c = conversation(npc.id, campaign);
+  constructor(npc, campaign, cue = () => {}, c = conversation(npc.id, campaign)) {
     Object.assign(this, {
-      npc, id: npc.id, name: NAMES[npc.id] ?? npc.name, title: c.title, cue,
+      npc, id: npc.id, name: c.name ?? NAMES[npc.id] ?? npc.name, title: c.title, cue, silent: Boolean(c.silent),
       queue: [...c.pages], topics: [...c.topics, [LEAVE, null]], heard: new Set(),
       choice: 0, menu: false, page: null, age: 0, lastChime: -CHIME_TICKS, closed: false, pick: null, press: false,
     });
@@ -91,6 +93,7 @@ export class Talk {
   choose(i) {
     const [label, line] = this.topics[i];
     if (label === LEAVE) { this.closed = true; return; }
+    if (typeof line === "function") { this.choice = 0; line(this); return; }
     this.heard.add(label);
     this.choice = i;
     this.queue = [line];
@@ -113,7 +116,7 @@ export class Talk {
       const before = this.shown;
       this.age++;
       const now = this.shown;
-      if (now > before && /\p{L}/u.test(this.letters[now - 1]) && this.age - this.lastChime >= CHIME_TICKS) {
+      if (!this.silent && now > before && /\p{L}/u.test(this.letters[now - 1]) && this.age - this.lastChime >= CHIME_TICKS) {
         this.lastChime = this.age;
         this.cue(`voice:${this.id}`);
       }

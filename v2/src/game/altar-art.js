@@ -1,0 +1,309 @@
+// Milestone 3.7 art: the Relic altar by a paid arch, the arch's chains, and the ritual. Drawn in
+// code (AGENTS.md). The altar stands on the hall floor beside its arch: a stepped plinth with the
+// Sin's sigil carved in its face and an iron spike out of its top, on which a given Relic stays
+// impaled, glowing in its own colour.
+import { RITE, altarAt, gateBarred } from "./altar.js";
+import { hash, IRON, STONE } from "./materials.js";
+import { RELIC_GLOW } from "./ring-art.js";
+
+const WRATH = [1.0, 0.36, 0.14];
+const SIGIL = [WRATH]; // the carved sigil's colour, per wing as the other altars arrive
+const ease = t => t * t * (3 - 2 * t);
+
+// What the arch beside a paid altar shows: barred (the story, unpaid), opening (the ritual's
+// chains phase), or open. Arches with no altar (wings not built yet) stay sealed as before.
+export function archState(game, a) {
+  if (!Number.isInteger(a.wing)) return { sealed: true };
+  const door = game.room.doors.find(d => d.wing === a.wing);
+  const rite = game.rite?.wing === a.wing ? game.rite : null;
+  if (rite && rite.age < RITE.chains) return { barred: true };
+  if (rite) return { opening: Math.min(1, (rite.age - RITE.chains) / 26), age: rite.age - RITE.chains };
+  return gateBarred(game, door) ? { barred: true } : { open: true };
+}
+
+// The Relic given at an altar (or being given), and how far the ritual has carried it.
+function given(game, altar) {
+  const rite = game.rite?.wing === altar.wing ? game.rite : null;
+  const id = rite?.relic ?? game.story?.gates[altar.wing] ?? null;
+  return id ? { id, rite } : null;
+}
+
+// A Relic as a faceted gem (7 px) with a dark outline, in its own colour: a lit upper facet, a
+// darker lower one, a glint. Pale Relics are toned down so the bloom keeps their shape.
+function relicGem(rect, x, y, id, bright = 1) {
+  const c = RELIC_GLOW[id] ?? WRATH, pale = Math.min(...c) > 0.6, e = (pale ? 0.35 : 0.7) * bright;
+  const body = pale ? c.map(v => v * 0.82) : c, low = body.map(v => v * 0.55), OUT = [0.03, 0.025, 0.04];
+  // Outline: a diamond 9 wide and 9 tall.
+  for (let k = 0; k < 9; k++) { const w = 9 - 2 * Math.abs(k - 4); rect(x - (w >> 1), y - 4 + k, w, 1, OUT, { z: 0.141 }); }
+  // Body: a diamond 7 by 7, the upper half lit, the lower half shaded.
+  for (let k = 0; k < 7; k++) { const w = 7 - 2 * Math.abs(k - 3); rect(x - (w >> 1), y - 3 + k, w, 1, k < 3 ? body : k === 3 ? body.map(v => v * 0.85) : low, { z: 0.14, e: k < 4 ? e : e * 0.5 }); }
+  rect(x - 1, y - 2, 1, 2, c.map(v => Math.min(1, v * 0.4 + 0.62)), { z: 0.139, e: 1.6 * e }); // the glint
+  rect(x, y - 3, 1, 1, c.map(v => Math.min(1, v * 0.4 + 0.62)), { z: 0.139, e: 1.2 * e });
+}
+
+// The altar: a broad stepped plinth with an overhanging slab, the Sin's sigil carved in its face,
+// and an iron spike, rim-lit so it holds against the hall wall.
+function altar(rect, a, game) {
+  const { tick } = game, x = a.x, F = a.feet, m = { z: 0.25 }, RIM = [0.62, 0.60, 0.76];
+  rect(x - 16, F - 3, 32, 3, STONE.base, m); rect(x - 16, F - 3, 32, 1, STONE.lip, { ...m, ny: -0.8 });
+  rect(x - 14, F - 6, 28, 3, STONE.base, m); rect(x - 14, F - 6, 28, 1, STONE.lip, { ...m, ny: -0.8 });
+  rect(x - 11, F - 22, 22, 16, STONE.base, m);
+  rect(x - 11, F - 22, 1, 16, STONE.lip, { ...m, nx: -0.7 }); rect(x + 10, F - 22, 1, 16, STONE.dark, m);
+  rect(x - 8, F - 19, 16, 11, STONE.dark, m);
+  rect(x - 8, F - 19, 16, 1, STONE.lipShade, m);
+  // The Sin's sigil carved in the panel: for Wrath, a flame over an anvil's face.
+  // Cold and carved (dark) until a Relic is given; then it burns in the Sin's colour.
+  const lit = given(game, a) ? 0.9 : 0, sc = lit ? SIGIL[0] : [0.13, 0.09, 0.09];
+  rect(x - 5, F - 10, 10, 1, sc, { z: 0.25, e: lit * 0.6 });
+  rect(x - 3, F - 11, 6, 1, sc, { z: 0.25, e: lit * 0.6 });
+  for (const [dx, dy, h] of [[-2, -14, 3], [-1, -16, 5], [0, -18, 7], [1, -15, 4], [2, -13, 2]]) rect(x + dx, F + dy, 1, h, sc, { z: 0.25, e: lit });
+  if (!lit) for (const [dx, dy] of [[-2, -14], [0, -18], [2, -13]]) rect(x + dx, F + dy, 1, 1, STONE.lip, { z: 0.249 }); // the carving's lit edge
+  // The slab, overhanging, with a lit front edge.
+  rect(x - 14, F - 25, 28, 3, STONE.lip, { ...m, ny: -0.8 });
+  rect(x - 14, F - 22, 28, 1, STONE.dark, m);
+  // The spike: an iron collar, then a blade tapering to a point 24 px over the slab.
+  rect(x - 4, F - 28, 8, 3, IRON.base, m); rect(x - 4, F - 28, 8, 1, RIM, { ...m, e: 0.12 });
+  for (const rx of [-3, 2]) rect(x + rx, F - 27, 1, 1, IRON.light, m);
+  for (let k = 0; k < 24; k++) {
+    const y = F - 29 - k, w = k < 8 ? 3 : k < 17 ? 2 : 1, x0 = x - (w > 1 ? 1 : 0);
+    rect(x0, y, w, 1, IRON.base, m);
+    rect(x0, y, 1, 1, RIM, { ...m, e: 0.14 });                      // the lit edge
+    if (w > 1) rect(x0 + w - 1, y, 1, 1, IRON.dark, m);
+  }
+  // The Relic on the spike once given, its glow on the slab below.
+  const g = given(game, a);
+  if (g && (!g.rite || g.rite.age >= RITE.drive)) {
+    const flare = g.rite ? Math.max(0, 1 - (g.rite.age - RITE.drive) / 40) : 0;
+    const pulse = 0.85 + 0.15 * Math.sin(tick * 0.05);
+    relicGem(rect, x, F - 38, g.id, pulse + flare);
+    rect(x - 10, F - 25, 20, 1, RELIC_GLOW[g.id], { z: 0.249, e: 0.2 * pulse });
+  }
+  // The Up cue over the altar while the Vessel stands at it.
+  if (!game.talk && !game.rite && altarAt(game.room, game.player) === a) {
+    const bob = Math.round(Math.sin(tick * 0.12)), top = F - 66;
+    rect(x - 5, top + bob, 11, 7, [0.03, 0.03, 0.05], { z: 0.1 });
+    for (let i = 0; i < 3; i++) rect(x - 2 + i, top + 3 + bob + (i === 1 ? -1 : 0), 1, 1, [0.92, 0.88, 1.0], { z: 0.1, e: 0.8 });
+    rect(x - 3, top + 4 + bob, 1, 1, [0.92, 0.88, 1.0], { z: 0.1, e: 0.8 });
+    rect(x + 1, top + 4 + bob, 1, 1, [0.92, 0.88, 1.0], { z: 0.1, e: 0.8 });
+  }
+}
+
+// The ritual: the Relic rises out of the Vessel, crosses to hang over the spike, and is driven
+// down onto it in a flash; a column of its light stands over the altar and fades.
+function rite(rect, game) {
+  const r = game.rite;
+  if (!r) return;
+  const a = game.room.altars.find(x => x.wing === r.wing), { player, tick } = game;
+  const c = RELIC_GLOW[r.relic] ?? WRATH, F = a.feet;
+  const from = { x: player.x, y: player.feet - 11 }, over = { x: a.x, y: F - 62 }, on = { x: a.x, y: F - 38 };
+  let p = null;
+  if (r.age < RITE.rise) { const t = ease(r.age / RITE.rise); p = { x: from.x, y: from.y - 18 * t }; }
+  else if (r.age < RITE.hang) { const t = ease((r.age - RITE.rise) / (RITE.hang - RITE.rise)); p = { x: from.x + (over.x - from.x) * t, y: from.y - 18 + (over.y - from.y + 18) * t - 10 * Math.sin(t * Math.PI) }; }
+  else if (r.age < RITE.drive) { const t = (r.age - RITE.hang) / (RITE.drive - RITE.hang); p = { x: over.x, y: over.y + (on.y - over.y) * t * t }; }
+  if (p) {
+    relicGem(rect, Math.round(p.x), Math.round(p.y), r.relic, 1.4);
+    // A thread of its light back to the Vessel while it leaves it, then a short trail.
+    for (let k = 1; k <= 6; k++) {
+      const q = r.age < RITE.rise ? { x: from.x, y: p.y + k * 3 } : { x: p.x + (from.x - p.x) * k * 0.04, y: p.y + (r.age >= RITE.hang ? -k * 3 : k) };
+      rect(Math.round(q.x), Math.round(q.y), 1, 1, c, { z: 0.14, e: 0.8 * (1 - k / 7) });
+    }
+  }
+  const since = r.age - RITE.drive;
+  if (since >= 0 && since < 46) {
+    const k = 1 - since / 46;
+    // The column of light over the altar, and the ring of the strike spreading along the floor.
+    // A column 9 px wide: a white core, the Relic's colour either side, fading out at its edges
+    // and its top, narrowing as it fades.
+    const top = F - 150, bottom = F - 40, half = Math.max(1, Math.round(4 * k + 0.5));
+    for (let dx = -half; dx <= half; dx++) {
+      const edge = Math.abs(dx) / (half + 0.5), col = Math.abs(dx) < 1 ? c.map(v => Math.min(1, v * 0.3 + 0.75)) : c;
+      for (let y = top; y < bottom; y += 4) {
+        if (y < top + 24 && hash(dx, y, Math.floor(tick / 4)) > (y - top) / 24) continue; // the top breaks up into motes
+        const up = Math.pow((y - top) / (bottom - top), 1.6), flick = 0.8 + 0.2 * hash(dx + 9, y, Math.floor(tick / 3));
+        rect(a.x + dx, y, 1, 4, col, { z: 0.14, e: (Math.abs(dx) < 1 ? 1.8 : 1.1) * k * (1 - edge * 0.8) * up * flick });
+      }
+    }
+    const spread = Math.round(since * 2.2);
+    rect(a.x - spread, F - 1, 3, 1, c, { z: 0.14, e: k });
+    rect(a.x + spread - 2, F - 1, 3, 1, c, { z: 0.14, e: k });
+    for (let i = 0; i < 10; i++) {
+      const t = since / 30, dx = (hash(i, 1) - 0.5) * 50 * t, dy = -30 * t * (0.5 + hash(i, 2)) + 22 * t * t;
+      if (t < 1) rect(Math.round(a.x + dx), Math.round(F - 38 + dy), 1, 1, c.map(v => Math.min(1, v + 0.3)), { z: 0.14, e: 1.4 * (1 - t) });
+    }
+  }
+}
+
+// The chains across a barred arch, and their burst as it opens. The arch's inner opening is 36 px
+// wide from a.x - 18, its springing about 34 px over the floor. A third chain runs from the
+// padlock's hasp along the floor to the altar's foot, tying the lock to the altar that opens it.
+const CH = { link: [0.62, 0.60, 0.74], rim: [0.86, 0.84, 0.96], dark: [0.10, 0.09, 0.13], hole: [0.02, 0.02, 0.03] };
+function chainLink(rect, x, y, upright, z = 0.255, lit = 1) {
+  if (upright) { rect(x - 1, y - 1, 3, 3, CH.dark, { z }); rect(x - 1, y - 1, 3, 1, CH.rim, { z, e: 0.35 * lit }); rect(x, y, 1, 1, CH.hole, { z: z - 0.0005 }); }
+  else { rect(x - 1, y, 3, 1, CH.link, { z, e: 0.2 * lit }); rect(x - 1, y + 1, 3, 1, CH.dark, { z }); }
+}
+export function archChains(rect, a, state, tick, altar = null) {
+  const F = a.feet, x0 = a.x - 18, x1 = a.x + 18, lx = a.x, ly = F - 31;
+  if (state.barred) {
+    for (const [ya, yb] of [[F - 48, F - 12], [F - 12, F - 48]]) {
+      const n = 22;
+      for (let i = 0; i <= n; i++) {
+        const t = i / n;
+        chainLink(rect, Math.round(x0 + (x1 - x0) * t), Math.round(ya + (yb - ya) * t + 3 * Math.sin(t * Math.PI)), i % 2 === 0);
+      }
+    }
+    // The floor chain: from the hasp down the jamb and along the floor to the altar's foot.
+    if (altar) {
+      const pts = [[lx + 5, ly + 6], [x1 + 2, F - 14], [x1 + 4, F - 3], [altar.x - 17, F - 3], [altar.x - 15, F - 6]];
+      let n = 0;
+      for (let s2 = 0; s2 + 1 < pts.length; s2++) {
+        const [ax, ay] = pts[s2], [bx, by] = pts[s2 + 1], len = Math.max(Math.abs(bx - ax), Math.abs(by - ay));
+        for (let d = 0; d < len; d += 3) chainLink(rect, Math.round(ax + (bx - ax) * d / len), Math.round(ay + (by - ay) * d / len), (n++) % 2 === 0, 0.205, 1.8);
+      }
+      // The staple in the altar's foot: an iron loop with a lit top, the last link through it.
+      rect(altar.x - 17, F - 9, 4, 5, CH.dark, { z: 0.204 }); rect(altar.x - 17, F - 9, 4, 1, CH.rim, { z: 0.204, e: 0.5 });
+      rect(altar.x - 17, F - 8, 1, 4, CH.link, { z: 0.204, e: 0.3 }); rect(altar.x - 16, F - 7, 2, 2, CH.hole, { z: 0.2035 });
+    }
+    // The padlock: an 11 by 10 body under a 7 wide shackle, rim-lit, the keyhole glowing in the
+    // Sin's colour like the altar's sigil.
+    rect(lx - 4, ly - 8, 2, 7, CH.link, { z: 0.254, e: 0.25 }); rect(lx + 3, ly - 8, 2, 7, CH.dark, { z: 0.254 });
+    rect(lx - 3, ly - 9, 7, 1, CH.rim, { z: 0.254, e: 0.4 }); rect(lx - 4, ly - 8, 1, 1, CH.rim, { z: 0.254, e: 0.4 });
+    rect(lx - 5, ly - 1, 11, 10, IRON.base, { z: 0.254 });
+    rect(lx - 5, ly - 1, 11, 1, CH.rim, { z: 0.254, e: 0.45 }); rect(lx - 5, ly, 1, 9, CH.link, { z: 0.254, e: 0.22 });
+    rect(lx + 5, ly, 1, 9, CH.dark, { z: 0.254 }); rect(lx - 4, ly + 8, 10, 1, CH.dark, { z: 0.254 });
+    const glow = 0.7 + 0.3 * Math.sin(tick * 0.06);
+    rect(lx, ly + 2, 1, 3, WRATH, { z: 0.253, e: glow }); rect(lx - 1, ly + 2, 3, 1, WRATH, { z: 0.253, e: glow });
+    rect(lx, ly + 5, 1, 1, WRATH, { z: 0.253, e: glow * 0.6 });
+  } else if (state.opening !== undefined && state.age < 60) {
+    const g = state.age;
+    // The padlock bursts: its halves fly apart, links spray out and fall, bounce once and lie.
+    for (const side of [-1, 1]) {
+      const hx = lx + side * (4 + g * 1.2), hy = Math.min(F - 4, ly - g * 1.4 + 0.12 * g * g);
+      rect(Math.round(hx) - 2, Math.round(hy) - 2, 5, 6, IRON.base, { z: 0.254 }); rect(Math.round(hx) - 2, Math.round(hy) - 2, 5, 1, CH.rim, { z: 0.254, e: 0.4 });
+    }
+    for (let i = 0; i < 22; i++) {
+      const vx = (hash(i, 5) - 0.5) * 3.2, vy = -1 - hash(i, 6) * 2.4, sx = lx + (hash(i, 3) - 0.5) * 30, sy = F - 46 + hash(i, 4) * 34;
+      let y = sy + vy * g + 0.12 * g * g, x = sx + vx * g;
+      if (y > F - 3) { const over = y - (F - 3); y = F - 3 - Math.max(0, 6 - over * 0.5); }
+      chainLink(rect, Math.round(x), Math.round(Math.min(F - 3, y)), i % 2 === 0);
+    }
+    // Sparks and a flash where the lock was.
+    for (let i = 0; i < 16; i++) {
+      const u = g / 22, ang = hash(i, 8) * Math.PI * 2, v = 12 + hash(i, 9) * 22;
+      if (u < 1) rect(Math.round(lx + Math.cos(ang) * v * u), Math.round(ly + 3 + Math.sin(ang) * v * u + 14 * u * u), 1, 1, [1, 0.82, 0.5], { z: 0.25, e: 1.6 * (1 - u) });
+    }
+    if (g < 12) rect(lx - 4, ly - 2, 9, 9, [1, 0.86, 0.6], { z: 0.25, e: 2 * (1 - g / 12) });
+    // The floor chain goes slack and dark.
+    // The floor chain snaps at the hasp and its free end whips down and lies slack on the floor.
+    if (altar) {
+      const fall = Math.min(1, g / 14);
+      for (let d = x1 + 4; d < altar.x - 16; d += 3) chainLink(rect, d, F - 3, ((d - x1) / 3 | 0) % 2 === 0, 0.205, 1.8 * (1 - 0.6 * fall));
+      for (let k = 0; k < 6; k++) { const t = k / 6; chainLink(rect, Math.round(x1 + 2 - 8 * t * fall + (lx + 5 - x1 - 2) * t * (1 - fall)), Math.round(F - 3 - (F - 3 - ly - 6) * t * (1 - fall)), k % 2 === 0, 0.205, 1.8 * (1 - 0.6 * fall)); }
+      if (g < 10) for (let i = 0; i < 5; i++) rect(lx + 5 + i, ly + 6 + (i & 1), 1, 1, [1, 0.82, 0.5], { z: 0.2, e: 1.5 * (1 - g / 10) });
+    }
+  }
+}
+
+export function paintAltars(rect, game) {
+  for (const a of game.room.altars ?? []) altar(rect, a, game);
+  rite(rect, game);
+}
+
+// Lights for altars (world coordinates): a given Relic's glow, and the ritual's flash and column.
+export function altarLights(game) {
+  const out = [];
+  for (const a of game.room.altars ?? []) {
+    const g = given(game, a);
+    if (g && (!g.rite || g.rite.age >= RITE.drive)) out.push({ x: a.x, y: a.feet - 38, radius: 56, color: RELIC_GLOW[g.id], intensity: 1.3, shadow: false });
+  }
+  const r = game.rite;
+  if (r) {
+    const a = game.room.altars.find(x => x.wing === r.wing), c = RELIC_GLOW[r.relic];
+    if (r.age < RITE.drive) out.push({ x: r.age < RITE.rise ? game.player.x : a.x, y: a.feet - 34, radius: 50, color: c, intensity: 1.4, shadow: false });
+    else { const k = Math.max(0, 1 - (r.age - RITE.drive) / 46); if (k > 0) out.push({ x: a.x, y: a.feet - 50, radius: 90 + 60 * k, color: c, intensity: 1 + 3 * k, shadow: false }); }
+  }
+  return out;
+}
+
+
+// The claim (3.7), over a Keeper kneeling: his Sin leaves him as a stream of embers that curves
+// into the Vessel, and his Remembrance (for Malakor, the fifth link of his chain) lifts off the
+// floor, hangs over him, and drifts down into the Vessel's hands.
+const SIN = [1.0, 0.34, 0.12], SIN_HOT = [1.0, 0.72, 0.42];
+const LINK = { base: [0.20, 0.18, 0.24], rim: [0.42, 0.40, 0.50], glow: [1.0, 0.56, 0.24] };
+export const CLAIM_BEATS = { sin: [0, 104], link: [56, 150] };
+
+function claimPoints(game) {
+  const c = game.claim, a = game.room.actors?.find(x => x.spec.boss);
+  if (!c || !a) return null;
+  const p = game.player;
+  return {
+    c, a, chest: { x: a.x + a.face * 6, y: a.feet - 34 }, vessel: { x: p.x, y: p.feet - 10 },
+    floorLink: { x: a.x - a.face * 34, y: a.feet - 3 }, over: { x: (a.x + p.x) / 2, y: a.feet - 112 },
+  };
+}
+
+// Where the Remembrance is at claim age t.
+function linkAt(k, t) {
+  const [l0, l1] = CLAIM_BEATS.link, u = Math.max(0, Math.min(1, (t - l0) / (l1 - l0)));
+  const rise = Math.min(1, u / 0.45), down = Math.max(0, (u - 0.45) / 0.55);
+  const r = ease(rise), d = ease(down);
+  const x = k.floorLink.x + (k.over.x - k.floorLink.x) * r + (k.vessel.x - k.over.x) * d;
+  const y = k.floorLink.y + (k.over.y - k.floorLink.y) * r + (k.vessel.y - 4 - k.over.y) * d;
+  return { x: Math.round(x), y: Math.round(y), u };
+}
+
+export function drawClaim(rect, game) {
+  const k = claimPoints(game);
+  if (!k) return;
+  const t = k.c.age, { tick } = game;
+  // The Sin: embers leaving his chest along curving paths, each arriving at the Vessel.
+  const [s0, s1] = CLAIM_BEATS.sin;
+  for (let i = 0; i < 70; i++) {
+    const start = s0 + hash(i, 1) * (s1 - s0 - 30), life = 26 + hash(i, 2) * 10, u = (t - start) / life;
+    if (u < 0 || u > 1) continue;
+    const bow = (hash(i, 3) - 0.5) * 70, e = ease(u);
+    const x = k.chest.x + (k.vessel.x - k.chest.x) * e, y = k.chest.y + (k.vessel.y - k.chest.y) * e - Math.sin(u * Math.PI) * (24 + bow * 0.4);
+    const ex = Math.round(x + Math.sin(u * Math.PI) * bow * 0.2), ey = Math.round(y);
+    rect(ex, ey, 2, 2, u > 0.8 ? SIN_HOT : SIN, { z: 0.14, e: 1.3 + 0.7 * u });
+    rect(ex - Math.sign(k.vessel.x - k.chest.x) * 2, ey + 1, 2, 1, SIN, { z: 0.141, e: 0.6 });   // its tail
+  }
+  // The Vessel takes it in: a red seam of light around it while the stream lands.
+  const take = t > s0 + 20 && t < s1 + 10 ? Math.min(1, (t - s0 - 20) / 30) * Math.min(1, (s1 + 10 - t) / 20) : 0;
+  if (take > 0) for (let i = 0; i < 10; i++) {
+    const ang = i / 10 * Math.PI * 2 + tick * 0.08;
+    rect(Math.round(k.vessel.x + Math.cos(ang) * 8), Math.round(k.vessel.y + Math.sin(ang) * 10), 1, 1, SIN, { z: 0.14, e: 0.9 * take });
+  }
+  // The fifth link: an oval iron link, rim-lit, a warm glow at its heart.
+  if (t >= CLAIM_BEATS.link[0]) {
+    const l = linkAt(k, t), glow = 0.5 + 0.5 * Math.sin(tick * 0.2);
+    // An upright oval iron link, 8 wide and 12 tall, 2 px thick, its hole open; an ember rim on
+    // its outer edge, iron within, a dark inner edge so the hole reads.
+    for (let dy = -6; dy < 6; dy++) {
+      const v = (dy + 0.5) / 6, outer = Math.round(4 * Math.sqrt(Math.max(0, 1 - v * v)) + 0.3), inner = Math.abs(v) < 0.62 ? outer - 2 : 0;
+      if (outer <= 0) continue;
+      for (const side of [-1, 1]) {
+        if (inner > 0) {
+          const xo = side < 0 ? l.x - outer : l.x + inner;
+          rect(side < 0 ? xo : xo + 1, l.y + dy, 1, 1, LINK.glow, { z: 0.14, e: 0.7 + 0.5 * glow });         // the ember rim
+          rect(side < 0 ? xo + 1 : xo, l.y + dy, 1, 1, dy < 0 ? LINK.rim : LINK.base, { z: 0.14, e: 0.05 }); // the iron
+        }
+      }
+      if (inner <= 0) {
+        rect(l.x - outer, l.y + dy, outer * 2, 1, dy < 0 ? LINK.rim : LINK.base, { z: 0.14, e: 0.05 });
+        rect(l.x - outer + 1, dy < 0 ? l.y + dy - 1 : l.y + dy + 1, Math.max(1, outer * 2 - 2), 1, LINK.glow, { z: 0.1395, e: 0.7 + 0.5 * glow }); // the ember rim
+      }
+    }
+    if (l.u > 0 && l.u < 1) for (let j = 1; j < 5; j++) rect(Math.round(l.x + (hash(j, Math.floor(tick / 3)) - 0.5) * 6), l.y + 6 + j * 2, 1, 1, LINK.glow, { z: 0.14, e: 0.6 * (1 - j / 5) });
+    if (l.u >= 1) for (let i = 0; i < 8; i++) rect(k.vessel.x + Math.round(Math.cos(i) * 6), k.vessel.y - 4 + Math.round(Math.sin(i) * 6), 1, 1, LINK.glow, { z: 0.14, e: 1.4 });
+  }
+}
+
+export function claimLights(game) {
+  const k = claimPoints(game);
+  if (!k) return [];
+  const t = k.c.age, out = [];
+  const [s0, s1] = CLAIM_BEATS.sin;
+  if (t < s1) out.push({ x: k.vessel.x, y: k.vessel.y, radius: 60, color: SIN, intensity: 1.2 * Math.min(1, (t - s0) / 30), shadow: false });
+  if (t >= CLAIM_BEATS.link[0]) { const l = linkAt(k, t); out.push({ x: l.x, y: l.y, radius: 50, color: LINK.glow, intensity: 1.5, shadow: false }); }
+  return out;
+}

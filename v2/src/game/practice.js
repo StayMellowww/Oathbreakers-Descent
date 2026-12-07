@@ -7,7 +7,8 @@ import { hammerLands, quillStarts } from "./npc-rig.js";
 import { arrivalAt, buildRoom, doorAt, poolAt, portalAt, verticalExitAt } from "./rooms.js";
 import { CONFIG } from "../config.js";
 import { caps } from "./progression.js";
-import { Actor, actorKey, spawnActors } from "./actors.js";
+import { Actor, KINDS, actorKey, spawnActors } from "./actors.js";
+import { CLAIM, LOCK_TICKS, RITE, altarAt, altarConversation, gateBarred } from "./altar.js";
 import { stepHazards } from "./hazards.js";
 
 // Rooms where the story Vessel's place is saved on arrival (until rest stations exist, 3.5): the
@@ -141,13 +142,112 @@ export class Practice {
     player.b.vx = 0;
     player.action = null;
     this.cleared = new Set(this.bossesDown ??= new Set());
-    room.actors = spawnActors(room, this.cleared);
+    room.actors = this.spawn(room);
     this.resting = { age: 0, x: station.x };
     this.kindle(station);
     if (this.story) this.save();
     this.lastRest = { tick: this.tick, room: room.id, x: station.x };
     this.safe = { x: player.x, feet: player.feet };
     this.cue("rest");
+  }
+
+  // The room's actors for this life. A fallen Keeper (the story's kills, or a practice win this
+  // session) is placed kneeling and spent rather than brought back to fight.
+  spawn(room) {
+    const spent = new Set();
+    for (const s of room.actorSpecs ?? []) {
+      const key = actorKey(room.id, s.id);
+      if (KINDS[s.kind].boss && (this.bossesDown?.has(key) || this.keepersDown.includes(room.wing))) spent.add(key);
+    }
+    return spawnActors(room, this.cleared, spent);
+  }
+
+  // Keepers fallen: the story's kills, or the practice build's wins this session.
+  get keepersDown() { return this.story ? this.story.kills : [...(this.practiceKills ??= new Set())]; }
+  // Locks on the Ring the Vessel has seen break.
+  get locksBroken() { return this.story ? (this.story.locks ??= []) : [...(this.practiceLocks ??= new Set())]; }
+
+  // Impale a Relic on a paid arch's altar (the altar's confirm calls this). The record is saved
+  // before the ritual's first frame, so a reload in the middle of it finds the gate paid; if the
+  // save fails nothing is given. Returns whether the Relic was taken.
+  impale(altar, id) {
+    const record = this.story, { player } = this;
+    if (!record || record.gates[altar.wing] || record.gates.includes(id)) return false;
+    const before = { gate: record.gates[altar.wing], checkpoint: record.checkpoint };
+    record.gates[altar.wing] = id;
+    record.checkpoint = { room: this.room.id, x: player.x, feet: player.feet };
+    const cap = caps(record);
+    player.hp = Math.min(player.hp, cap.hp);
+    player.soul = Math.min(player.soul, cap.soul);
+    const result = this.save();
+    if (result && result.ok === false) {
+      record.gates[altar.wing] = before.gate;
+      record.checkpoint = before.checkpoint;
+      return false;
+    }
+    player.b.vx = 0;
+    player.action = null;
+    this.rite = { age: 0, wing: altar.wing, relic: id, x: altar.x, feet: altar.feet };
+    this.cue("altar", { x: altar.x });
+    return true;
+  }
+
+  // A Keeper brought to his knees: once his line has shown, the claim begins. The story saves the
+  // victory and a Ring checkpoint before its first frame (a reload during the claim resumes at the
+  // Ring with the Keeper fallen and his lock still to break).
+  beginClaim(actor) {
+    const wing = this.room.wing, record = this.story;
+    if (record) {
+      if (!record.kills.includes(wing)) record.kills.push(wing);
+      record.checkpoint = { room: "ring", x: null, feet: null };
+      this.player.hp = caps(record).hp;
+      this.save();
+    } else (this.practiceKills ??= new Set()).add(wing);
+    this.player.b.vx = 0;
+    this.player.action = null;
+    this.claim = { age: 0, wing, x: actor.x, feet: actor.feet };
+    this.cue("claim", { wing });
+  }
+
+  // After the claim: to the Ring, where the Keeper's lock breaks.
+  arriveAtRing() {
+    this.enter("ring");
+    this.fade = { kind: "in", age: 0, length: DOOR_FADE_IN };
+  }
+
+  // At the Ring: the first fallen Keeper whose lock the Vessel has not yet seen break.
+  beginLockBreak() {
+    const wing = this.keepersDown.find(k => !this.locksBroken.includes(k));
+    if (wing !== undefined && !this.lockBreak) this.lockBreak = { age: 0, wing };
+  }
+
+  // The scripted beats (ritual, claim, lock break) advance here; while one runs the Vessel stands still.
+  stepRites() {
+    if (this.rite) {
+      const r = this.rite;
+      r.age++;
+      if (r.age === RITE.drive) this.cue("impale", { x: r.x });
+      if (r.age === RITE.chains) this.cue("chains", { x: r.x });
+      if (r.age >= RITE.ticks) this.rite = null;
+    }
+    const keeper = this.claim ? null : this.room.actors?.find(a => a.spec.boss && a.state === "defeated" && !a.spent && Number.isFinite(a.defeatedAt));
+    if (keeper && !this.keepersDown.includes(this.room.wing) && this.tick - keeper.defeatedAt >= CLAIM.delay) this.beginClaim(keeper);
+    if (this.claim) {
+      const c = this.claim;
+      c.age++;
+      if (c.age === CLAIM.ticks) {
+        const keeperNow = this.room.actors?.find(a => a.spec.boss);
+        if (keeperNow) keeperNow.cold = 1; // the Sin drawn out of him
+        this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT * 2, then: () => this.arriveAtRing() };
+      }
+    }
+    if (this.lockBreak && ++this.lockBreak.age >= LOCK_TICKS) {
+      const { wing } = this.lockBreak;
+      this.lockBreak = null;
+      if (this.story) { if (!this.story.locks.includes(wing)) this.story.locks.push(wing); this.save(); }
+      else this.practiceLocks.add(wing);
+    }
+    return Boolean(this.rite || this.claim || this.lockBreak);
   }
 
   // Write the story record: the Vessel's place in a checkpoint room, its Soul and active slot.
@@ -186,7 +286,7 @@ export class Practice {
   enter(id, fromPortal = false) {
     this.room = buildRoom(id);
     this.target = this.room.target;
-    this.room.actors = spawnActors(this.room, this.cleared);
+    this.room.actors = this.spawn(this.room);
     const { spawn, portals } = this.room;
     const portal = portals[0];
     const x = id === "chamber" && fromPortal ? portal.center - 28 : spawn.x;
@@ -201,6 +301,8 @@ export class Practice {
     this.talk = null;
     this.fade = null;
     this.resting = null;
+    this.rite = this.claim = this.lockBreak = null;
+    if (id === "ring") this.beginLockBreak();
   }
 
   // 0 (clear) to 1 (black): how far the frame is veiled by a door or edge fade.
@@ -217,7 +319,7 @@ export class Practice {
   travel(door) {
     this.room = buildRoom(door.to);
     this.target = this.room.target;
-    this.room.actors = spawnActors(this.room, this.cleared);
+    this.room.actors = this.spawn(this.room);
     const arrival = arrivalAt(this.room, door.door);
     this.player.place(arrival.x, arrival.feet);
     this.player.b.facing = arrival.facing;
@@ -232,6 +334,7 @@ export class Practice {
     this.resting = null;
     this.fade = { kind: "in", age: 0, length: DOOR_FADE_IN };
     this.checkpoint();
+    if (this.room.id === "ring") this.beginLockBreak();
   }
 
   // Carry the body, velocity and fall apex across a stacked-room edge.
@@ -239,7 +342,7 @@ export class Practice {
     const from = this.room;
     this.room = buildRoom(id);
     this.target = this.room.target;
-    this.room.actors = spawnActors(this.room, this.cleared);
+    this.room.actors = this.spawn(this.room);
     const shift = edge === "bottom" ? -from.height : this.room.height;
     this.player.b.y += shift;
     this.fallApex += shift;
@@ -298,7 +401,10 @@ export class Practice {
     if (this.story) this.story.elapsedTicks++;
     // Fading out through a door: the Vessel waits at the door; the room changes once it is black.
     if (this.fade?.kind === "out") {
-      if (++this.fade.age >= this.fade.length) this.travel(this.fade.door);
+      if (++this.fade.age >= this.fade.length) {
+        if (this.fade.door) this.travel(this.fade.door);
+        else { const then = this.fade.then; this.fade = null; then(); }
+      }
       return 0;
     }
     if (this.fade && ++this.fade.age >= this.fade.length) this.fade = null;
@@ -310,7 +416,8 @@ export class Practice {
     // During the drowning lock the Vessel stands still, but held buttons are still tracked, so a
     // button held through the lock is not a fresh press when it ends.
     if (this.resting && ++this.resting.age >= REST_TICKS) this.resting = null;
-    const locked = this.lock > 0 || Boolean(this.resting);
+    // A ritual, claim or lock break holds the Vessel still too.
+    const locked = this.stepRites() || this.lock > 0 || Boolean(this.resting);
     if (this.lock > 0) this.lock--;
     const upPressed = !locked && Boolean(input.up) && !this.upHeld;
     const downPressed = Boolean(input.down) && !this.downHeld;
@@ -331,7 +438,16 @@ export class Practice {
       input = { move: 0 };
     } else if (upPressed) {
       const npc = speakerAt(room, player), station = npc ? null : restAt(room, player);
-      if (station) {
+      // The altar, or the barred arch beside it (Up there asks the altar).
+      const barred = npc || station ? null : room.doors.find(d => gateBarred(this, d) && player.b.grounded && Math.abs(player.feet - d.feet) < 2 && Math.abs(player.x - d.x) <= 10);
+      const altar = npc || station ? null : altarAt(room, player) ?? (barred ? room.altars.find(a => a.wing === barred.wing) : null);
+      if (altar) {
+        this.talk = new Talk({ id: "altar", x: altar.x, feet: altar.feet, face: -1 }, this.campaign, this.cue, altarConversation(this, altar));
+        player.b.facing = altar.x >= player.x ? 1 : -1;
+        player.b.vx = 0;
+        talking = true;
+        input = { move: 0 };
+      } else if (station) {
         this.rest(station);
         input = { move: 0 };
       } else if (npc) {
@@ -382,7 +498,8 @@ export class Practice {
     } else {
       const portal = portalAt(room, player);
       // No door during the fade-in from the last one, so a quick second press cannot flash the frame.
-      const door = portal || room.sealed || this.fade?.kind === "in" ? null : doorAt(room, player, upPressed && !talking && !this.resting);
+      let door = portal || room.sealed || this.fade?.kind === "in" ? null : doorAt(room, player, upPressed && !talking && !this.resting);
+      if (gateBarred(this, door)) door = null;
       const edge = portal || door ? null : verticalExitAt(room, player);
       if (portal) this.enter(portal.destination, true);
       else if (door) {
