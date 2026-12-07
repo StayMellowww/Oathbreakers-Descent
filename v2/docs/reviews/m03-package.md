@@ -143,3 +143,7 @@ Fixed:
 - **Should:** the mid-ritual reload in `altar-routes.mjs` ran after the ritual. It now reloads while the ritual is still running.
 
 Nice-to-haves left open: the story run does not walk home. The critic also read the broken lock's shackle as floating. Checked at 8× (`lock-broken-1x.png`), its left leg runs down into the socket ring with the snapped end inside it, so it hangs hooked on the rim as designed in 3.7. It is left as it is, for the owner to judge.
+
+## Owner approval (2026-12-07)
+
+The owner approved Milestone 3 as reviewed ("Approve Milestone 3"). The approval covers 3.4 and 3.5, which had none recorded of their own. The open items above carry forward. Milestone 4 (Regions) waits for the owner to start it.

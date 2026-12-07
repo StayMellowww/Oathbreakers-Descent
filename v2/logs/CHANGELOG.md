@@ -607,3 +607,4 @@
 - The mid-ritual reload in `altar-routes.mjs` now happens while the ritual is still running. The fall's capture shows the anvil broken.
 - One critic round: Pass after fixes, all fixed. [Package](../docs/reviews/m03-package.md)
 - Awaiting the owner's review of Milestone 3.
+- **Owner approval (2026-12-07):** Milestone 3 approved ("Approve Milestone 3"), covering 3.4 and 3.5, which had no approval of their own. The open nice-to-haves carry forward to a polish pass. Milestone 4 waits for the owner.
