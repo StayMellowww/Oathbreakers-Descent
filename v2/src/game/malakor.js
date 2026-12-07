@@ -27,6 +27,11 @@ export const M = {
   rain: { mark: 24, pool: 90, w: 16, impactH: 12, impactTicks: 4, clear: 40, count: 3 },
   stagger: { hits: 5, window: 120, kneel: 70 },
   ready: 18, roar: 60,
+  // His body as drawn (owner, 2026-12-07: the 64 px box ran past his back to the chain). Reach in px
+  // from his centre, measured from the art with the hammer and chain left out (tools/malakor-
+  // extent.mjs): standing he is about 19 behind and 24 in front. Kneeling he spreads to 32 behind,
+  // and bent in the charge he reaches 29 behind. The 64 px box (w) still moves and places him.
+  body: { back: 20, front: 24, kneel: { back: 32, front: 32 }, charge: { back: 28, front: 32 } },
   reveal: { trigger: 112, stop: 30, rise: 70, turn: 90, glare: 130 },
 };
 
@@ -290,6 +295,13 @@ export function malakorSpend(a, room) {
     for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) room.map.cells.delete(`${c},${r}`);
     room.anvilBroken = -Infinity;
   }
+}
+
+// The box that hurts on contact and takes the Vessel's blows: his drawn body, not his 64 px footprint.
+export function malakorBox(a) {
+  const r = a.state === "kneel" ? M.body.kneel : a.state === "charge" ? M.body.charge : M.body;
+  const left = a.face > 0 ? r.back : r.front, right = a.face > 0 ? r.front : r.back;
+  return rect(a.x - left, a.b.y, left + right, a.b.h);
 }
 
 // Out of reach: kneeling at his work before the reveal, and through the roar (the burst of the

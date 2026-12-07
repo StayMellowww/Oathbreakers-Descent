@@ -595,4 +595,5 @@
 - **Wing beds:** furnace (the Furnace Walk, the Offering Floor and the Cinder-Anvil) and quarry (the Slag Stairs and the Assayer's Loft), as 29 s seamless loops.
 - **Malakor's theme** (ElevenLabs Music v2.5, one candidate): an 83 s seamless loop from his reveal until he falls, then a 4 s fade. It ends the hub layer. `main.js` sets the scene from the room and the revealed Keeper.
 - **Proof** in `tools/cue-routes.mjs` (run by the verifier): every cue voiced; the recorded cues listed, shipped, with fallbacks and played at their levels; a bed in each wing room; the lock's crack timed and heard once; the theme's start, loop and fade; and the fight's cue schedule. All new files decode in Chrome. [Review](../docs/reviews/m03-cues.md)
-- Awaiting the owner's audible check.
+- **Owner approval (2026-12-07):** 3.9 approved after listening.
+- **Malakor's body box fitted to his drawing** (owner, 2026-12-07): the box that hurts and takes blows ran 13 px past his back, almost to his chain. It now reaches 20 px behind his centre and 24 in front, as drawn (`malakorBox`, `spec.box`). Kneeling and charging have their own measured reach. His 64 px footprint still moves him. Proved by `tools/malakor-extent.mjs` in the verifier.

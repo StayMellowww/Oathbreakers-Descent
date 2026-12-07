@@ -49,6 +49,10 @@ The full verifier passes.
 - **No one has listened.** The audible check in M3-BUILD's proof column is the owner's, and the picks were made by measurement.
 - No visual change was made in this step, so it had no critic rounds.
 
-## Owner review
+## Owner approval (2026-12-07)
 
-Awaiting the owner's audible check. Play the Wrath wing from the West Walk arch, fight Malakor in the Cinder-Anvil, then go through the altar, the claim and the lock break on the Ring, the forge and the saint in the Assayer's Loft. 3.10 waits for approval.
+The owner approved 3.9 after listening, with one fix outside audio: Malakor's hitbox ran past his back all the way to his chain. Behind him, the Vessel was hurt without touching his body, and had to swing at the air to hit him.
+
+**The fix** (`malakorBox` in `malakor.js`, `spec.box` in `actors.js`): the box that hurts on contact and takes the Vessel's blows is now his drawn body, not his 64 px footprint, which still moves and places him. Measured from the art with the hammer and chain left out (`tools/malakor-extent.mjs`), he stands about 19 px behind his centre and 24 px in front. The box now reaches 20 behind and 24 in front, against 32 each way before. Kneeling it reaches 32 behind and 32 in front, and bent in the charge 28 behind and 32 in front, as drawn. The verifier now checks that the box meets his drawn back and front within 3 px. It also checks that a Vessel 2 px behind his back is clear, where the old box would have hurt one 8 px away. The fight routes still pass.
+
+3.10 waits for the owner.

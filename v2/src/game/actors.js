@@ -7,7 +7,7 @@
 // Each kind supplies its numbers and an optional `think(actor, game)` that steers it; the
 // Slag Warden (3.5) and Malakor (3.6) are kinds. Two plain kinds live here for the verifier.
 import { MOVE, hitsBox, perTick, rect } from "../engine/physics.js";
-import { M as MALAKOR, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
+import { M as MALAKOR, malakorBox, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
 
 export const KNOCK_SPEED = 2.4;   // px per tick at the first tick of a knockback
 export const KNOCK_TICKS = 8;
@@ -25,7 +25,7 @@ export const KINDS = {
   warden: { w: 20, h: 28, hp: 80, contact: 1, speed: 0.4, think: warden },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
   malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
-    think: malakorThink, onDeath: malakorDefeated, init: malakorInit, guarded: malakorGuarded, spend: malakorSpend },
+    think: malakorThink, onDeath: malakorDefeated, init: malakorInit, guarded: malakorGuarded, spend: malakorSpend, box: malakorBox },
 };
 
 // The Warden's sweep, in ticks and px. It senses the Vessel on its own floor in front of it,
@@ -53,7 +53,7 @@ export class Actor {
 
   get x() { return this.b.x + this.b.w / 2; }
   get feet() { return this.b.y + this.b.h; }
-  get box() { return rect(this.b.x, this.b.y, this.b.w, this.b.h); }
+  get box() { return this.spec.box ? this.spec.box(this) : rect(this.b.x, this.b.y, this.b.w, this.b.h); }
   // A kind may be out of reach for a while (Malakor before the reveal and through the roar).
   get canTakeHit() { return this.alive && !this.spec.guarded?.(this); }
   // Gone from the room: dead and faded out.
