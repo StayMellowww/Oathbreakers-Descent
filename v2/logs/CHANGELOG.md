@@ -608,3 +608,13 @@
 - One critic round: Pass after fixes, all fixed. [Package](../docs/reviews/m03-package.md)
 - Awaiting the owner's review of Milestone 3.
 - **Owner approval (2026-12-07):** Milestone 3 approved ("Approve Milestone 3"), covering 3.4 and 3.5, which had no approval of their own. The open nice-to-haves carry forward to a polish pass. Milestone 4 waits for the owner.
+
+## 2026-12-07 · Milestone 4 started: the Great Door first
+
+- The owner started Milestone 4, beginning with the Great Door level at the foot of the Abyssal lift, and supplied a concept (`refs/owner-concepts/great-door.webp`).
+- Owner decisions:
+  - the Ring is set across the seam of the Door's two leaves, its seven locks chaining them shut, with the Sin medallions above;
+  - after each claim the lock breaks at the Door;
+  - the lift reaches the Door from the start;
+  - a few FAL studies come first.
+- Build order with the 4.1 FAL estimate (≈ $0.20) in [M4-BUILD](../docs/design/M4-BUILD.md); WORLD updated. Nothing is spent yet.

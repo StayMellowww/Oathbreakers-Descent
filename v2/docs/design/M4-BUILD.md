@@ -1,0 +1,35 @@
+# Milestone 4 · build order
+
+The owner started Milestone 4 on 2026-12-07, asking to begin with the final underground area, the Great Door level at the foot of the Abyssal lift. Scope and evidence are [PLAN](../PLAN.md)'s Milestone 4 row; the Door and the finale are in [WORLD](WORLD.md) and [STORY](STORY.md#the-finale). PLAN orders the regions first. The owner moved the Door level to the front, because every wing's ending now plays there.
+
+## Owner decisions (2026-12-07)
+
+- **The guide** is the owner's concept, [`refs/owner-concepts/great-door.webp`](../../refs/owner-concepts/great-door.webp). It shows a pointed great door at the top of a stair, seven glowing Sin medallions arched over it, a hooded guardian statue on each side, banners, hanging chains, candles and a balustraded terrace, with a far spired landscape through the side arches.
+- **The Ring binds the leaves.** The great door is two leaves, and the Reliquary Ring is set across their seam at the centre, holding them shut. Its seven locks chain the leaves together. The seven Sin medallions arch above, each lighting when its Keeper falls. When all seven locks are broken, the Ring splits and the leaves open.
+- **The lock breaks at the Door.** After a Keeper's claim, the fade goes to the Great Door hall, where that Keeper's lock cracks and falls. The Vessel then takes the lift back up. Every wing ends in the same place.
+- **The lift reaches the Door from the start.** The Vessel can ride down at any time to see the sealed Door and its seven locks.
+- **A few FAL studies** come first, to settle the hall and the Door at 640×360 (estimate below).
+
+## Steps
+
+Steps run in this order. Each ends with verifier checks; visual steps get two or three critic rounds; the owner approves each step before the next starts.
+
+| # | Step | Builds | Needs FAL | Proof |
+| --- | --- | --- | --- | --- |
+| 4.1 | Door references | Studies of the Door hall and the lift landing from the owner's concept, at the game's framing and palette; critic picks; locks in `refs/locked/` | yes, estimate below | Candidates, critic pick, locks |
+| 4.2 | The Great Door level | The Abyssal lift working (the Undercroft's cage rides down and back, with doors at each end). The Door hall: lift landing, terrace, stair, guardian statues, chains, candles and backdrop. The great door with the Ring across its seam (seven sockets, seven locks) and the seven Sin medallions, all drawn from the save. | no | Route both ways (Undercroft ↔ Door hall) at zero Relics; every lock/socket/medallion state drawn from a save; captures; critic rounds |
+| 4.3 | Moving the Ring | The Narthex crossing loses the Ring and gains the resting font and statue (WORLD), keeping its approved room and art. Each Relic impaled fills its socket on the Door's Ring. After the claim, the fade goes to the Door hall, the lock breaks there, and the Vessel rides back up. Saves keep working: a record from Milestone 3 still loads, its lock already broken. | no | The 3.7 altar, claim and lock proofs moved to the Door; the campaign run now ends at the Door and rides home; old-save load; captures; critic rounds |
+| 4.4 | The Door opening | With all seven locks broken: the Ring splits, the chains fall, the medallions blaze and the leaves open onto the threshold beyond, with Vespera's arena left sealed for Milestone 5. A save that holds seven kills opens it. | maybe (motion study) | Staged seven-lock save; the opening sequence traced and captured; it is never offered early |
+| 4.5 onward | The regions | One wing at a time, each repeating 3.3–3.9: references, rooms, teachers and regular enemies (WORLD), the Keeper (V1 baseline first), the altar, the Confession, the forge offering, cues and music. Paired passages are built once both ends exist. The order of the six wings is the owner's call, at 4.5. | yes, per wing | PLAN's Milestone 4 evidence, per wing |
+| last | Review package | Every wing reviewed before the next (PLAN), then the whole of Milestone 4 | no | PLAN's evidence list |
+
+## FAL estimate for 4.1 (rates checked 2026-12-07)
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| The Door with the Ring across the seam of its two leaves, seven locks chaining them, the medallions above: at 640×360 framing in the game's indigo palette | Nano Banana Edit ($0.0398 an image), from the owner's concept | 3 | $0.12 |
+| The whole Door hall: lift landing at one side, the terrace, the stair to the Door, the statues, at the hub rooms' framing | FLUX.2 Flash Edit ($0.005 per processed MP, about $0.013 an image at 1280×720 from the concept) | 4 | $0.05 |
+| The Door opened (the Ring split, the leaves apart), for 4.4 | FLUX.2 Flash Edit | 2 | $0.03 |
+| **Total** | | 9 | **≈ $0.20** |
+
+Nothing is spent until the owner approves this estimate.
