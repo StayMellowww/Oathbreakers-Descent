@@ -8,13 +8,15 @@ import { VIEWS } from "./engine/renderer.js";
 import { figurePlace } from "./game/npc-rig.js";
 import { PROLOGUE, Prologue, TITLE_OPTIONS } from "./game/prologue.js";
 import { drawTitle, menuRow, TITLE_H, TITLE_W } from "./game/title-art.js";
-import { EMPTY, Inventory, TABS, entries, stats } from "./game/inventory.js";
+import { EMPTY, EQUIP_CHOICES, Inventory, TABS, entries, owned, stats } from "./game/inventory.js";
+import { WEAPONS } from "./game/armory.js";
 import { Saves, newCampaign } from "./engine/storage.js";
 import { caps } from "./game/progression.js";
 import { KINDS } from "./game/actors.js";
 import { bossFrame } from "./game/malakor.js";
 import { KEEPER_NAMES, REMEMBRANCE_NAMES } from "./game/altar.js";
 import { CLAIM_BEATS } from "./game/altar-art.js";
+import { FORGING, weaponOf } from "./game/forge.js";
 
 // Prologue panels: generated art, shipped by owner exception (AGENTS.md). Sources in
 // docs/reviews/m02b/prologue/.
@@ -54,6 +56,7 @@ const bossLoss = document.querySelector("#boss-loss");
 const bossLine = document.querySelector("#boss-line");
 const claimBox = document.querySelector("#claim");
 const claimName = document.querySelector("#claim-name");
+const claimHead = document.querySelector("#claim small");
 const titleContext = titleCanvas.getContext("2d");
 // The transparent title buttons sit over the rows the title canvas draws.
 titleButtons.forEach((button, i) => {
@@ -131,16 +134,25 @@ function start() {
   let bossShown = "";
   // The claim banner: the Keeper's Remembrance named as it rises to the Vessel (3.7).
   let claimShown = "";
+  // The same banner names what the forge made as it rises to the Vessel (3.8).
   function renderClaim() {
-    const c = game.claim, show = c && c.age >= CLAIM_BEATS.link[0];
-    const key = show ? `${c.wing}|${Math.min(1, (c.age - CLAIM_BEATS.link[0]) / 30).toFixed(1)}` : "";
+    const c = game.claim, f = game.forging;
+    const banner = c && c.age >= CLAIM_BEATS.link[0]
+      ? { head: "Remembrance claimed", name: `${KEEPER_NAMES[c.wing]}'s Remembrance · ${REMEMBRANCE_NAMES[c.wing]}`, fade: (c.age - CLAIM_BEATS.link[0]) / 30 }
+      : f && f.age >= FORGING.rise
+        ? f.choice === "weapon"
+          ? { head: "Forged", name: weaponOf(f.wing).name, fade: (f.age - FORGING.rise) / 24 }
+          : { head: "Ember", name: "+2 maximum Soul", fade: (f.age - FORGING.rise) / 24 }
+        : null;
+    const key = banner ? `${banner.head}|${banner.name}|${Math.min(1, banner.fade).toFixed(1)}` : "";
     if (key === claimShown) return;
     claimShown = key;
-    claimBox.hidden = !show;
-    if (!show) return;
+    claimBox.hidden = !banner;
+    if (!banner) return;
     placeDialogue();
-    claimName.textContent = `${KEEPER_NAMES[c.wing]}'s Remembrance · ${REMEMBRANCE_NAMES[c.wing]}`;
-    claimBox.style.opacity = String(Math.min(1, (c.age - CLAIM_BEATS.link[0]) / 30));
+    claimHead.textContent = banner.head;
+    claimName.textContent = banner.name;
+    claimBox.style.opacity = String(Math.min(1, banner.fade));
   }
 
   function renderBoss() {
@@ -270,15 +282,22 @@ function start() {
     if (event.target.closest("#inventory-close")) inventoryPress.close = true;
     else if (tab && inventory) inventory.pickTab = Number(tab.dataset.tab);
     else if (item && inventory) inventory.pick = Number(item.dataset.item);
+    const slot = event.target.closest("[data-slot]");
+    if (slot && inventory) {
+      if (inventory.equip) inventory.pickSlot = Number(slot.dataset.slot);
+      else if (inventory.tabId === "armory") inventoryPress.confirm = true;
+    }
   });
   addEventListener("keydown", event => {
     if (inventory) {
       // Q/E or ←/→ (A/D) change tab; ↑/↓ (W/S) choose; I or Esc closes.
       const press = { KeyI: "close", Escape: "close", KeyQ: "prev", KeyE: "next", ArrowLeft: "prev", KeyA: "prev",
-        ArrowRight: "next", KeyD: "next", ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down" }[event.code];
+        ArrowRight: "next", KeyD: "next", ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down",
+        Enter: "confirm", Space: "confirm", KeyJ: "confirm" }[event.code];
       if (press || gameplayKeys.has(event.code)) event.preventDefault();
       // A held ↑/↓ repeats; tabs and closing take one press each.
       if (press && !(event.repeat && press !== "up" && press !== "down")) inventoryPress[press] = true;
+      // In the Armory's slot choice, I closes the choice rather than the inventory.
       if (event.code === "KeyV" && !event.repeat) toggleSound();
       input.device = "keyboard";
       return;
@@ -412,7 +431,7 @@ function start() {
   }
 
   function openInventory() {
-    if (inventory || prologue || game.talk || game.rite || game.claim || game.lockBreak) return;
+    if (inventory || prologue || game.talk || game.rite || game.claim || game.lockBreak || game.forging || game.saintOpen) return;
     inventory = new Inventory(inventoryLast.tab, inventoryLast.selection);
     inventoryPress = {};
     Object.assign(shownInventory, { tab: -1, key: "", selected: null, device: null });
@@ -432,24 +451,31 @@ function start() {
     canvas.focus({ preventScroll: true });
   }
 
+  // The Armory's hands on the game: which row may be equipped, and the equip itself (saved in the story).
+  const armory = {
+    ownedAt: i => owned(game.player.state, i) ? i : null,
+    slots: () => game.player.state.slots,
+    equip: (slot, id) => game.equip(slot, id),
+  };
+
   function stepInventory(now) {
     // Pad: View/Start or B closes, LB/RB or ←/→ change tab, ↑/↓ choose.
     for (const event of input.poll(now)) {
-      const press = { 8: "close", 9: "close", 1: "close", 4: "prev", 5: "next", left: "prev", right: "next", up: "up", down: "down" }[event];
+      const press = { 8: "close", 9: "close", 1: "close", 0: "confirm", 4: "prev", 5: "next", left: "prev", right: "next", up: "up", down: "down" }[event];
       if (press) inventoryPress[press] = true;
     }
     const press = inventoryPress;
     inventoryPress = {};
     const lists = {};
     const list = id => lists[id] ??= entries(id, game.player.state, game.campaign);
-    inventory.step(press, id => list(id).length);
+    inventory.step(press, id => list(id).length, armory);
     if (inventory.closed) return closeInventory();
     renderInventory(list(inventory.tabId));
   }
 
   function renderInventory(items = entries(inventory.tabId, game.player.state, game.campaign)) {
     placeDialogue();
-    const key = items.map(e => `${e.id}:${e.status}`).join("|");
+    const key = items.map(e => `${e.id}:${e.status}`).join("|") + `|${inventory.equip ? `${inventory.equip.id}:${inventory.equip.choice}` : "-"}`;
     if (!inventoryTabs.childElementCount) inventoryTabs.append(...TABS.map((t, i) => {
       const b = document.createElement("button");
       Object.assign(b, { type: "button", textContent: t.label, id: `inventory-tab-${i}` });
@@ -499,6 +525,14 @@ function start() {
         else if (bottom > inventoryList.scrollTop + inventoryList.clientHeight) inventoryList.scrollTop = bottom - inventoryList.clientHeight;
       });
       inventoryDetail.replaceChildren(...detail(items[selected], inventory.tabId));
+      shownInventory.equip = null;
+    }
+    // The slot choice (or the slots, with how to equip) under an Armory weapon.
+    const equipKey = inventory.tabId === "armory" && items[selected] ? `${selected}|${game.player.state.slots.join(",")}|${inventory.equip ? inventory.equip.choice : "-"}|${input.device}` : "";
+    if (equipKey !== shownInventory.equip) {
+      shownInventory.equip = equipKey;
+      inventoryDetail.querySelector(".item-slots")?.remove();
+      if (equipKey) inventoryDetail.querySelector(".item-effect").after(slotsPanel(items[selected]));
     }
     if (input.device !== shownInventory.device) {
       shownInventory.device = input.device;
@@ -506,6 +540,30 @@ function start() {
         ? "Q/E or ←/→ change tab · ↑/↓ choose · I or Esc to return"
         : `${input.glyphs[4]}/${input.glyphs[5]} change tab · D-pad to choose · ${input.glyphs[1]} to return`;
     }
+  }
+
+  // Slot I and Slot II under an Armory weapon: what each holds, and, while choosing, which is chosen.
+  function slotsPanel(e) {
+    const panel = document.createElement("div"), slots = game.player.state.slots, choosing = inventory.equip;
+    panel.className = "item-slots";
+    EQUIP_CHOICES.forEach((label, i) => {
+      if (i === 2 && !choosing) return;
+      const b = document.createElement("button");
+      b.type = "button";
+      b.dataset.slot = i;
+      b.textContent = i === 2 ? label : `${label} · ${WEAPONS[slots[i]]?.name ?? "Empty"}`;
+      b.classList.toggle("chosen", Boolean(choosing) && choosing.choice === i);
+      b.disabled = !choosing && !owned(game.player.state, e.id);
+      panel.append(b);
+    });
+    const hint = document.createElement("p");
+    hint.className = "item-note";
+    const confirm = input.device === "keyboard" ? "Enter" : input.glyphs[0];
+    hint.textContent = !owned(game.player.state, e.id) ? "Not yet forged."
+      : choosing ? `↑/↓ choose a slot · ${confirm} to equip · ${input.device === "keyboard" ? "Esc" : input.glyphs[1]} to cancel`
+        : `${confirm} to equip it to a slot. Swap between the two slots with ${input.device === "keyboard" ? "Q" : input.glyphs[4]} in play.`;
+    panel.append(hint);
+    return panel;
   }
 
   function detail(e, tab) {
@@ -564,6 +622,19 @@ function start() {
     test.frame?.({ now, cpuMs: performance.now() - workStart, simulationMs, drawing: test.drawing });
   }
 
+  // Capture hooks: open the inventory at a tab and row (and a slot being chosen), or close it.
+  test.inventory = (tab, row, choice = null) => {
+    renderClaim();
+    dialogue.hidden = true; shownTalk.talk = null;
+    if (!inventory) openInventory();
+    if (!inventory) return;
+    inventory.tab = tab;
+    inventory.selection[tab] = row;
+    inventory.equip = choice === null ? null : { id: row, choice };
+    renderInventory();
+    document.activeElement?.blur?.(); // no focus ring in the capture
+  };
+  test.closeInventory = () => { if (inventory) closeInventory(); document.activeElement?.blur?.(); };
   if (verify) {
     import("../tools/verification.js").then(({ installVerification }) =>
       installVerification({ game, renderer, clock, audio, test }));

@@ -1,6 +1,6 @@
 // The inventory shell (Milestone 2b): three tabs that read the Vessel's state and the campaign.
-// It is read-only for now; equipping, the forge and presenting Confessions come with Milestone 3
-// (docs/PLAN.md). Item text ports V1's catalogue (src/game/lore.js) and may be cryptic
+// The Armory equips owned weapons to slot I or II (3.8); the forge and presenting Confessions
+// happen at Cassian and Roland. Item text ports V1's catalogue (src/game/lore.js) and may be cryptic
 // (docs/design/STORY.md, dialogue rules); mechanics come from the V2 constants.
 import { RELICS, WEAPONS } from "./armory.js";
 import { CONFESSIONS } from "./narrative.js";
@@ -94,9 +94,10 @@ export function entries(tab, state, campaign) {
       id: CONFESSIONS[i].id, icon: "confession", title: CONFESSIONS[i].title, kind: "Confession",
       status: campaign.presented.includes(i) ? "Presented to Roland" : "Unpresented",
       effect: `Hidden in the ${KEEPERS[i].sin} wing by ${CONFESSIONS[i].author}.`, lore: CONFESSIONS[i].text,
+      note: campaign.presented.includes(i) ? null : "Sir Roland asked for any papers in a soldier's hand. Show it to him at his desk in the Choir Gallery.",
     })),
     ...campaign.kills.map(i => ({
-      id: `R${i + 1}`, icon: "remembrance", title: `${KEEPERS[i].name}'s Remembrance — ${REMEMBRANCES[i][0]}`, kind: "Keeper's Remembrance",
+      id: `R${i + 1}`, icon: "remembrance", title: REMEMBRANCES[i][0], kind: `${KEEPERS[i].name}'s Remembrance`,
       status: state.spent?.[i] === "weapon" ? "Forged" : state.spent?.[i] === "ember" ? "Consumed" : "Unspent",
       effect: `Cassian can forge it into the ${WEAPONS[i + 1].name}, or it can be consumed for +2 maximum Soul.`, lore: REMEMBRANCES[i][1],
     })),
@@ -119,20 +120,29 @@ export function stats(player) {
   ];
 }
 
-// The open inventory. Input per step, as fresh presses: { prev, next, up, down, close }.
+// The slot choice for equipping: Slot I, Slot II, then Cancel.
+export const EQUIP_CHOICES = ["Slot I", "Slot II", "Cancel"];
+
+// The open inventory. Input per step, as fresh presses: { prev, next, up, down, close, confirm }.
+// `armory` (optional) gives the weapon id an Armory row may equip (owned) and applies an equip:
+// { ownedAt(i) -> id | null, slots() -> [a, b], equip(slot, id) -> bool }.
 export class Inventory {
   constructor(tab = 0, selection = TABS.map(() => 0)) {
     this.tab = tab;
     this.selection = [...selection];
     this.closed = false;
-    this.pick = null;    // a clicked entry index
-    this.pickTab = null; // a clicked tab index
+    this.pick = null;     // a clicked entry index
+    this.pickTab = null;  // a clicked tab index
+    this.pickSlot = null; // a clicked slot choice
+    this.equip = null;    // { id, choice } while choosing a slot for an Armory weapon
+    this.equipped = null; // the last equip made: { id, slot, ok }
   }
 
   get tabId() { return TABS[this.tab].id; }
 
-  step(input, count) {
+  step(input, count, armory = null) {
     if (this.closed) return;
+    if (this.equip) return this.stepEquip(input, armory);
     if (input.close) { this.closed = true; return; }
     if (this.pickTab !== null) { this.tab = this.pickTab; this.pickTab = null; }
     if (input.prev) this.tab = (this.tab + TABS.length - 1) % TABS.length;
@@ -143,5 +153,23 @@ export class Inventory {
     if (n && input.up) i = (i + n - 1) % n;
     if (n && input.down) i = (i + 1) % n;
     this.selection[this.tab] = i;
+    if (input.confirm && armory && this.tabId === "armory") {
+      const id = armory.ownedAt(i);
+      if (id === null) return;
+      const slots = armory.slots();
+      this.equip = { id, choice: slots[1] === null && slots[0] !== id ? 1 : slots[0] === id ? 1 : 0 };
+    }
+  }
+
+  stepEquip(input, armory) {
+    const e = this.equip;
+    if (input.close) { this.equip = null; return; }
+    if (this.pickSlot !== null) { e.choice = this.pickSlot; this.pickSlot = null; input = { ...input, confirm: true }; }
+    if (input.up) e.choice = (e.choice + EQUIP_CHOICES.length - 1) % EQUIP_CHOICES.length;
+    if (input.down) e.choice = (e.choice + 1) % EQUIP_CHOICES.length;
+    if (!input.confirm) return;
+    this.equip = null;
+    if (e.choice === 2 || !armory) return;
+    this.equipped = { id: e.id, slot: e.choice, ok: armory.equip(e.choice, e.id) };
   }
 }

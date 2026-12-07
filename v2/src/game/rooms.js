@@ -128,6 +128,9 @@ const layouts = {
   },
   "assayers-loft": {
     name: "The Assayer's Loft", grid: assayersLoftGrid, art: "quarry", wing: 0, below: "slag-stairs",
+    // A carved saint on the loft's back wall, between the second and third windows; Yseld's Tally is
+    // hidden behind its face (3.8).
+    saints: [{ page: 0, x: 416, feet: 320 }],
   },
   "offering-floor": {
     name: "Offering Floor", grid: offeringFloorGrid, art: "quarry", wing: 0,
@@ -172,6 +175,8 @@ export function buildRoom(id) {
     lift: layout.lift ?? null, wing: layout.wing ?? null, climbs: layout.climbs ?? [],
     // Relic altars by paid arches (3.7): { wing, x, feet }.
     altars: (layout.altars ?? []).map(a => ({ ...a })),
+    // Carved saints' faces with a Confession behind (3.8): { page, x, feet }.
+    saints: (layout.saints ?? []).map(s => ({ ...s })),
     // Enemies authored for the room: { id, kind, x, feet, face } (actors.js spawns them).
     actorSpecs: (layout.actors ?? []).map(spec => ({ ...spec })),
     // Timing hazards (hazards.js), rebuilt with the room, and the rest station { x, feet }.

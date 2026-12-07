@@ -157,6 +157,42 @@ function paintVessel(rect, player, tick) {
   drawVesselEffects(rect, player.x, player.feet, facing, pose.fx, tick, "back");
   rig.draw(rect, player, facing, vesselFittings(player));
   drawVesselEffects(rect, player.x, player.feet, facing, pose.fx, tick, "front");
+  paintTechniques(rect, player);
+}
+
+// Technique entities in flight (3.8 draws the two weapons the Wrath wing can hold): the
+// Oathblade's seal splinter, a violet shard; the Chain-Whip's lash, the chain run out from the
+// Vessel's hand to a hot hook and drawn back.
+const LASH = { link: [0.62, 0.60, 0.72], rim: [0.90, 0.88, 0.98], hot: [1.0, 0.84, 0.62] };
+function paintTechniques(rect, player) {
+  for (const e of player.effects ?? []) {
+    if (e.done) continue;
+    if (e.kind === "splinter") {
+      const x = Math.round(e.x), y = Math.round(e.y), f = e.face;
+      rect(x - (f > 0 ? 4 : 0), y, 5, 1, [0.80, 0.64, 1.0], { z: 0.14, e: 1 });
+      rect(x - (f > 0 ? 2 : -1), y - 1, 2, 3, [0.58, 0.38, 0.93], { z: 0.141, e: 0.8 });
+      for (let k = 1; k <= 3; k++) rect(x - f * (4 + k * 3), y, 2, 1, [0.36, 0.18, 0.66], { z: 0.141, e: 0.6 - k * 0.15 });
+    }
+    if (e.kind === "lash") {
+      // Open oval links alternating with edge-on ones, sagging between the hand and the hook, so it
+      // reads as a chain and never as a rake's even teeth.
+      const from = player.x + e.face * 3, to = Math.round(e.x), y = Math.round(e.y), dir = Math.sign(to - from) || e.face;
+      const span = Math.max(1, Math.abs(to - from));
+      let n = 0;
+      for (let x = from; dir > 0 ? x < to - dir * 3 : x > to - dir * 3; x += dir * 3.5, n++) {
+        const px = Math.round(x), py = y + Math.round(Math.sin(Math.abs(x - from) / span * Math.PI) * 3);
+        if (n % 2) rect(px - 1, py, 3, 1, LASH.rim, { z: 0.14, e: 0.55 });
+        else {
+          rect(px - 1, py - 1, 3, 1, LASH.rim, { z: 0.14, e: 0.55 }); rect(px - 1, py + 1, 3, 1, LASH.link, { z: 0.14, e: 0.3 });
+          rect(px - 2, py, 1, 1, LASH.link, { z: 0.14, e: 0.35 }); rect(px + 2, py, 1, 1, LASH.link, { z: 0.14, e: 0.35 });
+        }
+      }
+      // The hook: a hot shank curling back toward the Vessel, its barb pointed home.
+      rect(to - dir * 2, y, 3, 1, LASH.hot, { z: 0.139, e: 1.2 });
+      rect(to + dir, y - 3, 1, 3, LASH.hot, { z: 0.139, e: 1.2 });
+      rect(to, y - 4, 1, 1, LASH.hot, { z: 0.139, e: 1 }); rect(to - dir, y - 3, 1, 1, LASH.hot, { z: 0.139, e: 0.9 });
+    }
+  }
 }
 
 // The grey-box stand-in for an actor kind without its own art: an ink body with a pale eye slit

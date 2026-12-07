@@ -10,6 +10,11 @@ import { caps } from "./progression.js";
 import { Actor, KINDS, actorKey, spawnActors } from "./actors.js";
 import { CLAIM, LOCK_TICKS, RITE, altarAt, altarConversation, gateBarred } from "./altar.js";
 import { stepHazards } from "./hazards.js";
+import { FORGED_LINE, FORGING, forgeTopic } from "./forge.js";
+import { SAINT, emptyNiche, pageConversation, pageTitle, presentTopics, saintAt } from "./confessions.js";
+import { conversation } from "./npcs.js";
+import { equipWeapon } from "./weapons.js";
+import { owned } from "../engine/storage.js";
 
 // Rooms where the story Vessel's place is saved on arrival (until rest stations exist, 3.5): the
 // Narthex is safe ground, so arriving in it is a checkpoint.
@@ -192,6 +197,68 @@ export class Practice {
     return true;
   }
 
+  // Spend a Remembrance at Cassian's forge (the forge's confirm calls this): saved before the
+  // forging is seen; a failed save spends nothing. Returns whether it was spent.
+  forge(wing, choice) {
+    const record = this.story;
+    if (!record || !record.kills.includes(wing) || record.spent[wing] || !["weapon", "ember"].includes(choice)) return false;
+    record.spent[wing] = choice;
+    const result = this.save();
+    if (result && result.ok === false) { delete record.spent[wing]; return false; }
+    const npc = this.room.npcs.find(n => n.id === "cassian");
+    this.player.b.vx = 0;
+    this.player.action = null;
+    this.forging = { age: 0, wing, choice, x: npc.x + 14, feet: npc.feet };
+    this.cue("forge", { x: npc.x });
+    return true;
+  }
+
+  // Equip an owned weapon in slot 0 or 1 (the Armory calls this); the story saves it. A failed
+  // save puts the slots back. Returns whether it was equipped.
+  equip(slot, id) {
+    const state = this.player.state, before = { slots: [...state.slots], active: state.active };
+    try { equipWeapon(state, slot, id, owned); } catch { return false; }
+    this.player.active = state.active;
+    const result = this.save();
+    if (result && result.ok === false) { Object.assign(state, before); this.player.active = before.active; return false; }
+    this.cue("swap");
+    return true;
+  }
+
+  // Up at a carved saint's face: it swings aside and its page is kept (the story saves it first;
+  // if the save fails the face stays shut). Then the page is read in the dialogue box.
+  openSaint(saint) {
+    const pages = this.campaign.pages;
+    if (pages.includes(saint.page)) return false;
+    pages.push(saint.page);
+    const result = this.save();
+    if (result && result.ok === false) { pages.splice(pages.indexOf(saint.page), 1); this.note = "The face would not move: the game could not be saved."; return false; }
+    this.player.b.vx = 0;
+    this.player.action = null;
+    this.saintOpen = { age: 0, saint };
+    this.cue("saint", { x: saint.x });
+    return true;
+  }
+
+  // Present a found page to Sir Roland: saved before his reply. The seventh redeems him.
+  present(i) {
+    const record = this.campaign;
+    if (!record.pages.includes(i) || record.presented.includes(i)) return false;
+    record.presented.push(i);
+    record.rolandRedeemed = record.presented.length === 7;
+    const result = this.save();
+    if (result && result.ok === false) { record.presented.pop(); record.rolandRedeemed = false; return false; }
+    this.cue("present");
+    return true;
+  }
+
+  // The talk for an NPC, with the forge (Cassian) and the pages to present (Roland).
+  npcTalk(npc) {
+    const c = conversation(npc.id, this.campaign, pageTitle);
+    const extra = npc.id === "cassian" ? [forgeTopic(this)].filter(Boolean) : npc.id === "roland" ? presentTopics(this) : [];
+    return new Talk(npc, this.campaign, this.cue, { ...c, topics: [...extra, ...c.topics] });
+  }
+
   // A Keeper brought to his knees: once his line has shown, the claim begins. The story saves the
   // victory and a Ring checkpoint before its first frame (a reload during the claim resumes at the
   // Ring with the Keeper fallen and his lock still to break).
@@ -247,7 +314,17 @@ export class Practice {
       if (this.story) { if (!this.story.locks.includes(wing)) this.story.locks.push(wing); this.save(); }
       else this.practiceLocks.add(wing);
     }
-    return Boolean(this.rite || this.claim || this.lockBreak);
+    if (this.forging && ++this.forging.age >= FORGING.ticks) {
+      const { wing, choice } = this.forging, npc = this.room.npcs.find(n => n.id === "cassian");
+      this.forging = null;
+      this.talk = new Talk(npc, this.campaign, this.cue, { pages: [FORGED_LINE[choice](wing)], topics: [] });
+    } else if (this.forging && FORGING.blows.includes(this.forging.age)) { this.cue("hammer", { x: this.forging.x }); this.camera.hit(1, false); }
+    if (this.saintOpen && ++this.saintOpen.age >= SAINT.draw) {
+      const { saint } = this.saintOpen;
+      this.saintOpen = null;
+      this.talk = new Talk({ id: "saint", x: saint.x, feet: saint.feet, face: -1 }, this.campaign, this.cue, pageConversation(this, saint));
+    }
+    return Boolean(this.rite || this.claim || this.lockBreak || this.forging || this.saintOpen);
   }
 
   // Write the story record: the Vessel's place in a checkpoint room, its Soul and active slot.
@@ -301,7 +378,7 @@ export class Practice {
     this.talk = null;
     this.fade = null;
     this.resting = null;
-    this.rite = this.claim = this.lockBreak = null;
+    this.rite = this.claim = this.lockBreak = this.forging = this.saintOpen = null;
     if (id === "ring") this.beginLockBreak();
   }
 
@@ -437,11 +514,17 @@ export class Practice {
       talking = true;
       input = { move: 0 };
     } else if (upPressed) {
-      const npc = speakerAt(room, player), station = npc ? null : restAt(room, player);
+      const npc = speakerAt(room, player), station = npc ? null : restAt(room, player), saint = npc || station ? null : saintAt(room, player);
       // The altar, or the barred arch beside it (Up there asks the altar).
       const barred = npc || station ? null : room.doors.find(d => gateBarred(this, d) && player.b.grounded && Math.abs(player.feet - d.feet) < 2 && Math.abs(player.x - d.x) <= 10);
       const altar = npc || station ? null : altarAt(room, player) ?? (barred ? room.altars.find(a => a.wing === barred.wing) : null);
-      if (altar) {
+      if (saint) {
+        if (!this.openSaint(saint) && this.campaign.pages.includes(saint.page)) this.talk = new Talk({ id: "saint", x: saint.x, feet: saint.feet, face: -1 }, this.campaign, this.cue, emptyNiche(saint));
+        player.b.facing = saint.x >= player.x ? 1 : -1;
+        player.b.vx = 0;
+        talking = Boolean(this.talk);
+        input = { move: 0 };
+      } else if (altar) {
         this.talk = new Talk({ id: "altar", x: altar.x, feet: altar.feet, face: -1 }, this.campaign, this.cue, altarConversation(this, altar));
         player.b.facing = altar.x >= player.x ? 1 : -1;
         player.b.vx = 0;
@@ -451,7 +534,7 @@ export class Practice {
         this.rest(station);
         input = { move: 0 };
       } else if (npc) {
-        this.talk = new Talk(npc, this.campaign, this.cue);
+        this.talk = this.npcTalk(npc);
         player.b.facing = speakerX(npc) >= player.x ? 1 : -1;
         player.b.vx = 0;
         talking = true;

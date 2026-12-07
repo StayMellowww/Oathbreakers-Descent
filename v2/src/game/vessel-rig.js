@@ -5,7 +5,7 @@
 // 16 px tall on the 8×16 body. The hood point and the cape hem trail every motion; each leg is two
 // bones; a sculpt pass lights the hood brow and shades the trailing edges; a black outline wraps
 // the body. Local space faces right: x grows forward, y grows down, feet rest on y = 0.
-import { WEAPONS } from "./armory.js";
+import { WEAPONS, primaryShape } from "./armory.js";
 
 export const VESSEL_PALETTE = {
   k: [0.035, 0.03, 0.05],   // outline
@@ -359,6 +359,45 @@ function crescent(put, { t, fade = 0, dir = 0 }) {
   }
 }
 
+// The Chain-Whip's strike (3.8): the chain drawn along the weapon's own hit shape, link by link
+// (upright links lit along their top, flat links between), a hot hook at its tip; in the recovery
+// it is drawn back into the hand. Local space from the chest (y -8), forward to +x, or up.
+const CHAIN = { link: [0.62, 0.60, 0.72], rim: [0.90, 0.88, 0.98], hot: [1.0, 0.84, 0.62] };
+function chainStrike(put, { frame, up, back = 0 }) {
+  const w = WEAPONS[1], shape = primaryShape(w, Math.max(1, Math.min(w.frames[1], frame)), 0, -8, 1)?.shape;
+  if (!shape) return;
+  const caps = Array.isArray(shape) ? shape : [shape];
+  const turn = (x, y) => up ? [y + 8, -x - 8] : [x, y];
+  const pts = [[0, -8], ...caps.map(c => [c.ex, c.ey])];
+  // Walk the chain's length, shortened as it is drawn back.
+  let total = 0;
+  const segs = [];
+  for (let i = 0; i + 1 < pts.length; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); segs.push(l); total += l; }
+  const reach = total * (1 - back);
+  let walked = 0, n = 0, tip = pts[0];
+  for (let i = 0; i < segs.length; i++) {
+    const [ax, ay] = pts[i], [bx, by] = pts[i + 1];
+    for (let d = 0; d < segs[i] && walked + d < reach; d += 3.5, n++) {
+      const k = d / segs[i], [x, y] = turn(ax + (bx - ax) * k, ay + (by - ay) * k);
+      tip = [x, y];
+      if (n < 1) continue; // out of the fist
+      // Open oval links alternating with edge-on ones; a violet arc smear under the live sweep.
+      if (n % 2) { put(x - 1, y, CHAIN.rim, { e: 0.55 }); put(x, y, CHAIN.rim, { e: 0.55 }); put(x + 1, y, CHAIN.rim, { e: 0.55 }); }
+      else {
+        put(x - 1, y - 1, CHAIN.rim, { e: 0.55 }); put(x, y - 1, CHAIN.rim, { e: 0.55 }); put(x + 1, y - 1, CHAIN.rim, { e: 0.55 });
+        put(x - 2, y, CHAIN.link, { e: 0.35 }); put(x + 2, y, CHAIN.link, { e: 0.35 });
+        put(x - 1, y + 1, CHAIN.link, { e: 0.3 }); put(x, y + 1, CHAIN.link, { e: 0.3 }); put(x + 1, y + 1, CHAIN.link, { e: 0.3 });
+      }
+      if (back === 0) put(up ? x - 3 : x, up ? y : y + 3, FX.deep, { e: 0.45 });
+    }
+    walked += segs[i];
+  }
+  // The hook at the tip, hot while the strike is live, and a short smear behind it.
+  const [hx, hy] = tip, hot = back === 0;
+  put(hx, hy, hot ? CHAIN.hot : CHAIN.rim, { e: hot ? 1.2 : 0.4 }); put(hx + (up ? 1 : 1), hy - 1, hot ? CHAIN.hot : CHAIN.rim, { e: hot ? 1 : 0.3 }); put(hx + 1, hy + 1, CHAIN.rim, { e: 0.4 });
+  if (hot) for (let i = 1; i <= 3; i++) put(up ? hx : hx - i * 2, up ? hy + i * 2 : hy, FX.deep, { e: 0.5 - i * 0.12 });
+}
+
 // Four-point star, `size` 1–3.
 function star(put, x, y, size, color) {
   put(x, y, color, { e: 1 });
@@ -394,6 +433,7 @@ export function drawVesselEffects(rect, x, feet, facing, fx, tick, layer = "fron
   }
   if (layer !== "front") return;
   if (fx.kind === "crescent") crescent(put, fx);
+  if (fx.kind === "chain") chainStrike(put, fx);
   if (fx.kind === "cast") {
     star(put, 8, -15, fx.age % 12 < 6 ? 3 : 2, FX.spark);
     star(put, 6, -9, 1, FX.bright);
@@ -426,7 +466,10 @@ export function vesselPose(player, tick) {
     if (a.age <= wind) return make(b.grounded ? "windup" : "apex");
     const t = (a.age - wind) / active;
     const fade = t <= 1 ? 0 : Math.min(1, (a.age - wind - active) / Math.max(1, Math.min(5, recover)));
-    const fx = fade < 1 ? { kind: "crescent", t: Math.min(1, t), fade, dir: a.up ? -Math.PI / 2 : 0 } : null;
+    const chain = WEAPONS[a.id]?.shape === "links";
+    const fx = chain
+      ? (a.age - wind <= active + 6 ? { kind: "chain", frame: a.age - wind, up: a.up, back: Math.max(0, (a.age - wind - active) / 6) } : null)
+      : fade < 1 ? { kind: "crescent", t: Math.min(1, t), fade, dir: a.up ? -Math.PI / 2 : 0 } : null;
     return make(a.up ? "upstrike" : b.grounded ? "strike" : "air", { fx, slash: t <= 1 ? { t, up: a.up } : null });
   }
   if (a?.kind === "pogo") return make("pogo", { fx: a.age < 10 ? { kind: "crescent", t: Math.min(1, a.age / 3), fade: Math.max(0, (a.age - 5) / 5), dir: Math.PI / 2 } : null });

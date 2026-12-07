@@ -209,9 +209,9 @@ export const CONFESSIONS = [
 // Roland's reply to each page, keyed by page id (whatever order they are presented in).
 // ROLAND_COUNTERSIGN follows whichever page is presented seventh.
 export const ROLAND_CONFESSION_RESPONSES = [
-  "Yseld came back up with four others breathing. I entered all five as ‘remains, for the smith,’ on an order I did not read. She watched me write it.",
+  "Yseld came back up with four others breathing. I entered all five as remains, for the smith, on an order I did not read. She watched me write it.",
   "Ansel says it wore His Eminence's ring. I kissed that ring at my knighting. Then I locked his cart from the outside and called it a transport detail.",
-  "Brann stood the catacomb watch. When he stopped reporting, I struck him off as ‘lost to plague.’ I never asked to see a body.",
+  "Brann stood the catacomb watch. When he stopped reporting, I struck him off as lost to plague. I never asked to see a body.",
   "Obediah built this cathedral. I entered him as a traitor without a second thought. He was trying to stop a clock that ate men.",
   "Odile's ledger. I signed her transport a week after she copied it. Her daughter is still on my roll, as a traitor's dependent.",
   "An assassin's word counts for little in a court. She says her blade found no man in him. I stood at his door for years and never once looked at his face.",
@@ -220,7 +220,7 @@ export const ROLAND_CONFESSION_RESPONSES = [
 export const ROLAND_COUNTERSIGN = "That is all seven. Every page says the same: no traitors, only seven heroes and a demon on the throne. I am done with his warrant. Give me the pen.";
 export const ROLAND_CHALLENGE = [
   "It is my signature. I dispute the charge it carries.",
-  "It is the date too. I dispute the word ‘accomplice.’",
+  "It is the date too. I dispute the word accomplice.",
   "There is no one left to cross-examine but me.",
   "I will not dispute the pages. I dispute the order that made them necessary.",
 ];

@@ -171,6 +171,7 @@ html.capture header, html.capture footer { display: none; }
 #inventory-detail .item-effect { margin: 0.5em 0; color: #e8e0f0; }
 #inventory-detail .item-lore { margin: 0.6em 0 0; padding-left: 0.8em; border-left: 2px solid #3a3150; font-style: italic; color: #a79fbd; }
 #inventory-detail .item-note, #inventory-detail .inventory-empty { color: #8f86a6; font-style: italic; }
+#inventory-detail .item-lore + .item-note { margin-top: 0.9em; font-style: normal; color: #b79a62; }
 .item-measures { display: grid; gap: 0.15em; font-size: 0.85em; }
 .item-measures div { display: grid; grid-template-columns: 5.5em 1fr 7.5em; gap: 0.6em; align-items: center; }
 .item-measures .bar { height: 0.45em; background: #1c1828; }
@@ -220,3 +221,9 @@ html.capture header, html.capture footer { display: none; }
 #claim[hidden] { display: none; }
 #claim small { font: max(10px, calc(var(--u, 2px) * 6.5)) "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: 0.14em; color: #b8a7c8; }
 #claim p { margin: calc(var(--u, 2px) * 2) 0 0; font: max(14px, calc(var(--u, 2px) * 12)) / 1.2 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: 0.06em; }
+/* The Armory's slots (3.8): what each holds, and the slot being chosen. */
+#inventory-detail .item-slots { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.3em; margin: 0.5em 0; }
+#inventory-detail .item-slots button { font: inherit; text-align: left; padding: 0.25em 0.6em; color: #d8cfe6; background: #1c1828; border: 1px solid #3a3150; cursor: pointer; }
+#inventory-detail .item-slots button.chosen { color: #f2deae; border-color: #b79a62; background: #2a2236; }
+#inventory-detail .item-slots button:disabled { color: #6f6886; cursor: default; }
+#inventory-detail .item-slots .item-note { grid-column: 1 / -1; margin: 0; font-size: 0.85em; }

@@ -22,6 +22,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
 
   function stage(name) {
     test.paused = true;
+    test.closeInventory?.();
     clock.reset();
     // A story stage leaves a record on the game; every stage starts from the practice build.
     if (game.story) Object.assign(game, { story: null, persist: null, campaign: null, shrine: null });
@@ -62,11 +63,45 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       if (flags.includes("kills") || claim !== null) record.gates[0] ??= paid ?? "censer";
       if (flags.includes("kills")) record.kills = [0];
       if (flags.includes("locks")) record.locks = [0];
+      // 3.8: :spent-weapon / :spent-ember spends Malakor's Remembrance; :slots-1 equips the Chain-Whip
+      // in slot II (:active-1 swings it); :pages finds Yseld's Tally; :presented shows it to Roland.
+      const spent = flags.find(f => f.startsWith("spent-"))?.slice(6);
+      if (spent) { record.gates[0] ??= "censer"; record.kills = [0]; record.spent = { 0: spent }; }
+      if (flags.includes("slots-1")) record.slots = [0, 1];
+      if (flags.includes("active-1")) record.active = 1;
+      if (flags.includes("pages") || flags.includes("presented")) record.pages = [0];
+      if (flags.includes("presented")) record.presented = [0];
       record.checkpoint = { room: id, x: Number(x), feet: Number(feet) };
       game.begin(record, () => ({ ok: true }));
       game.tick = 0;
       const still = n => { for (let i = 0; i < n; i++) game.step({ move: 0 }); };
-      if (rite !== null) {
+      const press = key => { game.step({ move: 0, [key]: true }); still(1); };
+      const toMenu = () => { for (let i = 0; i < 80 && game.talk && !game.talk.menu; i++) press("jump"); };
+      const pick = label => { const i = game.talk.topics.findIndex(t => t[0].startsWith(label)); if (i < 0) throw new Error(`No topic ${label}`); game.talk.pick = i; still(2); };
+      const forge = num("forge"), saint = num("saint"), swing = num("swing"), lash = num("lash");
+      const forgeChoice = flags.find(f => f === "forge-weapon" || f === "forge-ember")?.slice(6) ?? "weapon";
+      if (forge !== null) {
+        game.forge(0, forgeChoice);
+        still(forge);
+      } else if (flags.includes("forgemenu") || flags.some(f => f.startsWith("forgeconfirm-")) || flags.includes("present")) {
+        // Up at the NPC (Cassian or Roland), read to the topics, then the forge's choice (and its
+        // confirmation), or present the Tally and hear his reply.
+        still(4); press("up"); toMenu();
+        if (flags.includes("present")) { pick("Present"); toMenu(); }
+        else {
+          pick("Open the forge"); toMenu();
+          const c = flags.find(f => f.startsWith("forgeconfirm-"))?.slice(13);
+          if (c) { pick(c === "ember" ? "Burn it for" : "Forge the"); toMenu(); }
+        }
+        still(Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 10));
+      } else if (saint !== null) {
+        still(4); press("up"); still(saint);
+      } else if (swing !== null || lash !== null) {
+        still(4);
+        game.player.soul = 99;
+        game.step({ move: 0, command: swing !== null ? "attack" : "technique" });
+        still((swing ?? lash) - 1);
+      } else if (rite !== null) {
         const altar = game.room.altars[0];
         game.impale(altar, paid ?? "censer");
         still(rite);
@@ -89,8 +124,11 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         game.room.anvilBroken = -Infinity;
         still(CLAIM.delay + claim);
       } else still(Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 40));
-      camera.reset(game.room, player);
-      game.player.b.facing = 1;
+      camera.reset(game.room, game.player);
+      if (swing === null && lash === null) game.player.b.facing = 1;
+      // :inv<tab>-<row>[-e<choice>] opens the inventory there (and the slot choice).
+      const inv = flags.map(f => /^inv(\d)-(\d)(?:-e(\d))?$/.exec(f)).find(Boolean);
+      if (inv) test.inventory?.(Number(inv[1]), Number(inv[2]), inv[3] === undefined ? null : Number(inv[3]));
       test.drawing = renderer.draw(game);
       collectErrors();
       return;
