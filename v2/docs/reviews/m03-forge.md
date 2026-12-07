@@ -67,3 +67,7 @@ Captures `docs/reviews/m03/forge/r1/`–`r3/`. The scenes are the forge menu and
 - The Armory's 5 Soul could read as a cost rather than a gain.
 - The critic suggested more motion polish on the link's flight, the whip's rise and the swing smear.
 - The captures come from two paths: records-tally shows Soul 0/92 because it was staged after the Ember, and the Armory captures show 0/90 because they were staged after the weapon. Both totals are correct.
+
+## Owner approval (2026-12-06)
+
+The owner approved 3.8 as reviewed, with the builder's choices above. The Nice to have items stay open for later polish. 3.9 waits for the owner.

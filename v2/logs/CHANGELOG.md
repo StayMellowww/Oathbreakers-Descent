@@ -585,3 +585,4 @@
 - **Capture tool:** story stages reset the camera to the live player (it followed the one from before `begin()`). New flags for forge, saint, swing, lash, present and inventory stages.
 - **Proof** in `tools/forge-routes.mjs` (run by the verifier): both forge choices persisted across a reload, no spend twice, a failed save, the held forging, Armory equip saved and swung, the saint saved as found and a failed save keeping it shut, the Tally read in the inventory, presented and persisted.
 - Captures `docs/reviews/m03/forge/r1/`–`r3/`. Independent critic: three rounds. [Review](../docs/reviews/m03-forge.md)
+- **Owner approval (2026-12-06):** 3.8 approved as reviewed, with the builder's choices (the forge story-only, three-row forge menus without Leave, the saint at x 416 in the Assayer's Loft, Roland's present topics first, the Ember drawn Soul-violet).
