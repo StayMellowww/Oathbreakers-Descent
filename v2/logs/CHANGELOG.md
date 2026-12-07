@@ -597,3 +597,13 @@
 - **Proof** in `tools/cue-routes.mjs` (run by the verifier): every cue voiced; the recorded cues listed, shipped, with fallbacks and played at their levels; a bed in each wing room; the lock's crack timed and heard once; the theme's start, loop and fade; and the fight's cue schedule. All new files decode in Chrome. [Review](../docs/reviews/m03-cues.md)
 - **Owner approval (2026-12-07):** 3.9 approved after listening.
 - **Malakor's body box fitted to his drawing** (owner, 2026-12-07): the box that hurts and takes blows ran 13 px past his back, almost to his chain. It now reaches 20 px behind his centre and 24 in front, as drawn (`malakorBox`, `spec.box`). Kneeling and charging have their own measured reach. His 64 px footprint still moves him. Proved by `tools/malakor-extent.mjs` in the verifier.
+
+## 2026-12-07 · Milestone 3.10: review package
+
+- **The whole first boss in one story run** (`tools/campaign-routes.mjs`, run by the verifier): New Game from the title, the Ring to the West Walk, the Censer given at the Wrath altar, the wing with its teachers, Malakor fought to his knees, the claim, and back to the Ring as his lock breaks. That is 37 checkpoints, 190 s of play, no Ward lost. Continue from the title then reads the save back and finds it all kept.
+- **`startFromTitle`** (`engine/storage.js`): New Game and Continue now start through one function, which `main.js` and the proof both call. New Game erases the old save, begins and saves. Checked in Chrome.
+- `wrathRoute({ game })` runs the 3.4 route on a story save, and the hub driver checks worn Relics against the Vessel's own count.
+- **Traces rerun** after the hitbox fix (`tools/malakor-traces.mjs`, `docs/reviews/m03/package/traces.json`). The win now takes 72 s with 26 hits and 1 stagger, and its hit count counts every hit landed. **The heaviest sequence was reprofiled:** CPU p95 1.8 ms, GPU p95 3.9 ms, 6 draw calls, no long frames. **42 scenes captured** in run order.
+- The mid-ritual reload in `altar-routes.mjs` now happens while the ritual is still running. The fall's capture shows the anvil broken.
+- One critic round: Pass after fixes, all fixed. [Package](../docs/reviews/m03-package.md)
+- Awaiting the owner's review of Milestone 3.

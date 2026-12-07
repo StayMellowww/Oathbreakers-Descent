@@ -10,7 +10,7 @@ export const HUB_ROOMS = ["ring", "west-walk", "east-walk", "choir-gallery", "un
 const DECEL = MOVE.runDecel / 3600;
 
 // `soulFree`: Soul gained on the way (from fighting) does not fail a checkpoint.
-export function hubDriver(game = new Practice(() => {}, "ring"), { soulFree = false } = {}) {
+export function hubDriver(game = new Practice(() => {}, "ring"), { soulFree = false, worn = 0 } = {}) {
   const checkpoints = [], replay = [], cameraYs = new Set(), doors = [];
   let wallJumps = 0;
   const p = () => game.player;
@@ -81,7 +81,7 @@ export function hubDriver(game = new Practice(() => {}, "ring"), { soulFree = fa
     assert.equal(game.room.id, room, `${label}: in ${game.room.id}`);
     assert(Math.abs(p().feet - feet) < 1e-6, `${label}: feet ${p().feet}, expected ${feet}`);
     if (x !== null) assert(Math.abs(p().x - x) <= 12, `${label}: x ${p().x}, expected ${x}`);
-    assert.equal(p().wornCount, 0, label);
+    assert.equal(p().wornCount, worn, label);
     if (!soulFree) assert.equal(p().soul, 0, label);
     checkpoints.push({ label, room, x: +p().x.toFixed(2), feet: p().feet, tick: game.tick });
   }

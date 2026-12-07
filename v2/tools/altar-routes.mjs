@@ -74,11 +74,10 @@ export function altarChecks() {
     const x = g.player.x;
     for (let i = 0; i < RITE.ticks - 4; i++) g.step({ move: 1, jump: i % 2 === 0, up: i % 3 === 0, command: i % 5 ? null : "attack" });
     assert(g.rite && g.player.x === x && g.room.id === "west-walk", "Nothing moves the Vessel or opens a door during the ritual");
-    still(g, 6);
-    assert(!g.rite, `The ritual lasts ${RITE.ticks} ticks`);
-
     // A reload in the middle of the ritual finds the gate paid and the arch open.
     const reload = story(disk.load(), disk);
+    still(g, 6);
+    assert(!g.rite, `The ritual lasts ${RITE.ticks} ticks`);
     assert.equal(reload.room.id, "west-walk", "A reload during the ritual resumes beside the altar");
     atArch(reload); press(reload, "up"); still(reload, 40);
     assert.equal(reload.room.id, "furnace-walk", "Paid, the arch opens");

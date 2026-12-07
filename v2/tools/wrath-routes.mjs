@@ -98,14 +98,18 @@ export function teacherMoves(d) {
 
 export const WRATH_ROOMS = ["furnace-walk", "slag-stairs", "slag-stairs-foot", "assayers-loft", "offering-floor", "cinder-anvil"];
 
-export function wrathRoute() {
-  const d = hubDriver(new Practice(() => {}, "west-walk"), { soulFree: true });
+// `game`: a story game already standing at the Wrath arch with its gate paid (the Milestone 3
+// campaign proof); the route then runs to the lock breaking on the Ring and stops there.
+export function wrathRoute({ game = null } = {}) {
+  const story = Boolean(game);
+  const d = hubDriver(game ?? new Practice(() => {}, "west-walk"), { soulFree: true, worn: game?.player.wornCount ?? 0 });
   const { leap, climb, descend, wallClimb, enter, door, settle, input } = d;
   const { walk, duel, pogoCart, rest, wait } = teacherMoves(d);
   const room = () => d.game.room, p = () => d.game.player;
   const used = [], teachers = [];
   // Every checkpoint also proves no Ward was lost on the way.
-  const mark = (label, ...rest) => { d.mark(label, ...rest); assert.equal(p().hp, 3, `${label}: a Ward was lost`); };
+  const wards = p().hp;
+  const mark = (label, ...rest) => { d.mark(label, ...rest); assert.equal(p().hp, wards, `${label}: a Ward was lost`); };
   // A named wall climb: stand 2 px off the face at its foot, then kick up it to its top.
   function named(name) {
     const c = room().climbs.find(c => c.name === name);
@@ -125,8 +129,8 @@ export function wrathRoute() {
   }
 
   // Out: the West Walk's forge hall to the Wrath arch.
-  mark("West Walk terrace", "west-walk", 224);
-  descend(600, 296); walk(412);
+  if (!story) { mark("West Walk terrace", "west-walk", 224); descend(600, 296); }
+  walk(412);
   mark("Wrath arch", "west-walk", 296, 412);
   door(enter, "furnace-walk");
   mark("Furnace Walk landing", "furnace-walk", 240, 52);
@@ -191,6 +195,7 @@ export function wrathRoute() {
   wait(() => room().id === "ring" && !d.game.fade, 200);
   assert.equal(d.game.lockBreak?.wing, 0, "Back at the Ring, Malakor's lock breaks");
   wait(() => !d.game.lockBreak, 200);
+  if (story) return { checkpoints: d.checkpoints, doors: d.doors, teachers, wallJumps: d.wallJumps, ticks: d.game.tick, driver: d };
   d.game.travel({ to: "cinder-anvil", door: 1 });
   settle();
   const spent = room().actors.find(a => a.kind === "malakor");

@@ -360,7 +360,7 @@ async function capture() {
     ["boss-roar", "Overheat: the roar, the chestplate burst", "boss:roar:16:250:p2"],
     ["boss-p2-rain", "Phase two: drops falling from the chains, the anvil broken", "boss:ready:4:330:p2:rain:broken"],
     ["boss-leap-sigil", "Brand Leap: the sigils and a column", "boss:leapPause:4:140:x320:p2:sigil:broken"],
-    ["boss-defeated", "Defeated: kneeling, head bowed, the hammer flat", "boss:defeated:80:380"],
+    ["boss-defeated", "Defeated: kneeling, head bowed, the hammer flat", "boss:defeated:80:380:broken"],
     ["boss-zero", "Malakor's slam tell with every Relic given, the hero light only", "boss:slamTell:26:250:zero"],
     ["npc-roland", "Choir Gallery: Roland turned to the Vessel at the muster desk", "hub:choir-gallery:858:288"],
     ["npc-cassian-work", "West Walk: Cassian's hammer landing on the anvil, the Vessel away", "hub:west-walk:400:296:t270"],

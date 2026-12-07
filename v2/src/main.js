@@ -10,7 +10,7 @@ import { PROLOGUE, Prologue, TITLE_OPTIONS } from "./game/prologue.js";
 import { drawTitle, menuRow, TITLE_H, TITLE_W } from "./game/title-art.js";
 import { EMPTY, EQUIP_CHOICES, Inventory, TABS, entries, owned, stats } from "./game/inventory.js";
 import { WEAPONS } from "./game/armory.js";
-import { Saves, newCampaign } from "./engine/storage.js";
+import { Saves, startFromTitle } from "./engine/storage.js";
 import { caps } from "./game/progression.js";
 import { KINDS } from "./game/actors.js";
 import { bossFrame } from "./game/malakor.js";
@@ -416,12 +416,7 @@ function start() {
       if (!result.ok) { error.textContent = `The game could not be saved. ${result.reason}`; error.hidden = false; }
       return result;
     };
-    if (prologue.result === "continue") game.begin(saves.load() ?? newCampaign(), persist);
-    else {
-      saves.erase();
-      game.begin(newCampaign(), persist);
-      game.save();
-    }
+    startFromTitle(game, saves, prologue.result, persist);
     prologue = null;
     prologueBox.hidden = true;
     try { localStorage.setItem(seenKey, "1"); } catch { /* private mode: it plays again next time */ }

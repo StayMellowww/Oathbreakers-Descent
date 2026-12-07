@@ -194,7 +194,7 @@ export function malakorWin(ticks = 9000) {
   const log = [];
   run(game, malakorBot(game, { strike: true }), ticks, log, () => boss.state === "defeated");
   const lost = log.reduce((n, l) => n + l.lost, 0);
-  return { ticks: game.tick, lost, defeated: boss.state === "defeated", hits: boss.hits.length, staggers: boss.staggers, moves: boss.moves.length, trace: traceMoves(log, boss.moves), boss, game, log };
+  return { ticks: game.tick, lost, defeated: boss.state === "defeated", hits: log.filter((l, i) => i > 0 && l.hp < log[i - 1].hp).length, staggers: boss.staggers, moves: boss.moves.length, trace: traceMoves(log, boss.moves), boss, game, log };
 }
 
 // The Back-Hack, staged: the bot avoids the fight to the first slam's pull, then the Vessel is

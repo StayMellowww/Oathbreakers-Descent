@@ -29,6 +29,17 @@ export function newCampaign() {
   };
 }
 
+// The title's choice, as the game starts it: Continue resumes the saved record at its checkpoint;
+// New Game erases the save, starts a fresh campaign in the Narthex and saves it at once.
+export function startFromTitle(game, saves, result, persist) {
+  if (result === "continue") game.begin(saves.load() ?? newCampaign(), persist);
+  else {
+    saves.erase();
+    game.begin(newCampaign(), persist);
+    game.save();
+  }
+}
+
 export const owned = (s, id) => id === 0 || (Number.isInteger(id) && id >= 1 && id <= WINGS && s.spent[id - 1] === "weapon");
 
 export function caps(s) {

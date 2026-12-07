@@ -1,0 +1,592 @@
+{
+ "avoidance": [
+  {
+   "phase": 1,
+   "ticks": 2600,
+   "moves": 20,
+   "lost": 0,
+   "seen": [
+    "sweep",
+    "charge",
+    "turn",
+    "slam"
+   ]
+  },
+  {
+   "phase": 2,
+   "ticks": 2600,
+   "moves": 15,
+   "lost": 0,
+   "seen": [
+    "sweep",
+    "charge",
+    "turn",
+    "slam",
+    "leap"
+   ]
+  }
+ ],
+ "win": {
+  "ticks": 4319,
+  "seconds": 72,
+  "moves": 32,
+  "hits": 26,
+  "staggers": 1,
+  "lost": 0
+ },
+ "hack": [
+  {
+   "phase": 1,
+   "move": "hack",
+   "lost": 0
+  },
+  {
+   "phase": 2,
+   "move": "hack",
+   "lost": 0
+  }
+ ],
+ "table": [
+  {
+   "move": "sweep",
+   "count": 25,
+   "tell": "30–42",
+   "active": "29–114",
+   "punish": "20–30"
+  },
+  {
+   "move": "charge",
+   "count": 4,
+   "tell": "36",
+   "active": "108–118",
+   "punish": "100"
+  },
+  {
+   "move": "slam",
+   "count": 21,
+   "tell": "32",
+   "active": "45–94",
+   "punish": "33–50"
+  },
+  {
+   "move": "leap",
+   "count": 4,
+   "tell": "56",
+   "active": "136–208",
+   "punish": "50"
+  },
+  {
+   "move": "hack",
+   "count": 2,
+   "tell": "18",
+   "active": "7",
+   "punish": "16–24"
+  }
+ ],
+ "moves": [
+  {
+   "move": "sweep",
+   "tick": 162,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "charge",
+   "tick": 300,
+   "phase": 1,
+   "tell": 36,
+   "active": 108,
+   "punish": 100,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 577,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 715,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 855,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 993,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 1154,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 1292,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 1432,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 1570,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 1731,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "charge",
+   "tick": 1869,
+   "phase": 1,
+   "tell": 36,
+   "active": 118,
+   "punish": 100,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 2156,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 2294,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 2434,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 234,
+   "phase": 2,
+   "tell": 42,
+   "active": 86,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "move": "charge",
+   "tick": 396,
+   "phase": 2,
+   "tell": 36,
+   "active": 108,
+   "punish": 100,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 667,
+   "phase": 2,
+   "tell": 42,
+   "active": 60,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 803,
+   "phase": 2,
+   "tell": 32,
+   "active": 45,
+   "punish": 33,
+   "complete": true
+  },
+  {
+   "move": "leap",
+   "tick": 920,
+   "phase": 2,
+   "tell": 56,
+   "active": 188,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 1128,
+   "phase": 2,
+   "tell": 42,
+   "active": 104,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 1308,
+   "phase": 2,
+   "tell": 32,
+   "active": 45,
+   "punish": 33,
+   "complete": true
+  },
+  {
+   "move": "leap",
+   "tick": 1425,
+   "phase": 2,
+   "tell": 56,
+   "active": 208,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 1633,
+   "phase": 2,
+   "tell": 42,
+   "active": 104,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 1813,
+   "phase": 2,
+   "tell": 32,
+   "active": 45,
+   "punish": 33,
+   "complete": true
+  },
+  {
+   "move": "leap",
+   "tick": 1930,
+   "phase": 2,
+   "tell": 56,
+   "active": 203,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 2138,
+   "phase": 2,
+   "tell": 42,
+   "active": 104,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 2318,
+   "phase": 2,
+   "tell": 32,
+   "active": 45,
+   "punish": 33,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 162,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "charge",
+   "tick": 300,
+   "phase": 1,
+   "tell": 36,
+   "active": 108,
+   "punish": 100,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 577,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 717,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 855,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 995,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 1133,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 1273,
+   "phase": 1,
+   "tell": 30,
+   "active": 41,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 1393,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 1554,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 1692,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 1832,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 1970,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 2110,
+   "phase": 1,
+   "tell": 30,
+   "active": 39,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 2228,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 2389,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 2527,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 2667,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 2805,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 2945,
+   "phase": 1,
+   "tell": 30,
+   "active": 59,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 3083,
+   "phase": 1,
+   "tell": 32,
+   "active": 68,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 3223,
+   "phase": 1,
+   "tell": 30,
+   "active": 29,
+   "punish": 30,
+   "complete": true
+  },
+  {
+   "move": "leap",
+   "tick": 3619,
+   "phase": 2,
+   "tell": 56,
+   "active": 136,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 3827,
+   "phase": 2,
+   "tell": 32,
+   "active": 94,
+   "punish": 33,
+   "complete": true
+  },
+  {
+   "move": "sweep",
+   "tick": 3944,
+   "phase": 2,
+   "tell": 42,
+   "active": 114,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "move": "slam",
+   "tick": 4134,
+   "phase": 2,
+   "tell": 32,
+   "active": 45,
+   "punish": 33,
+   "complete": true
+  },
+  {
+   "move": "hack",
+   "tick": 855,
+   "phase": 1,
+   "tell": 18,
+   "active": 7,
+   "punish": 24,
+   "complete": true
+  },
+  {
+   "move": "hack",
+   "tick": 920,
+   "phase": 2,
+   "tell": 18,
+   "active": 7,
+   "punish": 16,
+   "complete": true
+  }
+ ]
+}
