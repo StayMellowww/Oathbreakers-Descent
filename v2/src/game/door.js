@@ -15,6 +15,22 @@ export const GREAT_DOOR = {
   reach: 14,                            // Up within this of the seam reads the Door
 };
 
+// The opening (4.4), in ticks from its start: the medallions blaze to full, the Ring cracks and
+// splits at the seam, the leaves swing in on their hinges carrying a half of the Ring each, and the
+// threshold stands open. `rumble` is when the leaves start to move (the sound and the shake).
+export const OPENING = { blaze: 40, split: 72, swing: 168, ticks: 200, rumble: 72, leaf: 0.35 };
+
+// How far the opening has gone at age a: blaze 0..1, split 0..1, swing 0..1 (eased).
+export function openingPhase(age) {
+  const { blaze, split, swing } = OPENING, clamp = v => Math.max(0, Math.min(1, v));
+  const ease = t => t * t * (3 - 2 * t);
+  return {
+    blaze: clamp(age / blaze),
+    split: ease(clamp((age - blaze) / (split - blaze))),
+    swing: ease(clamp((age - split) / (swing - split))),
+  };
+}
+
 // Where the Vessel stands to watch a lock break after a claim: on the dais, west of the Door's jamb
 // and clear of its chains.
 export const DOOR_WATCH = { x: 956, feet: 240 };
@@ -39,6 +55,7 @@ export function doorState(game) {
     sockets: new Set(game.player.state.gates.filter(Boolean)),
     locks: new Set(game.locksBroken),
     lit: new Set(game.keepersDown),
+    open: Boolean(game.doorOpened),
   };
 }
 
@@ -55,6 +72,11 @@ const list = names => names.length < 2 ? names.join("") : `${names.slice(0, -1).
 export function doorConversation(game) {
   const { sockets, locks, lit } = doorState(game);
   const broken = locks.size, held = RELICS.filter(r => sockets.has(r.id)).length;
+  if (doorState(game).open) return { name: "The Great Door", title: "Open", silent: true, topics: [], pages: [
+    "The Great Door stands open. All seven locks are broken, and the Reliquary Ring is split in two, half on each leaf.",
+    "Over the door, all seven medallions burn.",
+    "Beyond the threshold a passage runs down to a sealed gate. It does not open yet.",
+  ] };
   const pages = ["The Great Door. The Reliquary Ring is set across the seam of its two leaves, and seven locks on the Ring chain them shut, one for each Keeper."];
   if (!broken) pages.push("None of the locks is broken yet. A lock breaks when its Keeper dies.");
   else if (broken < 7) pages.push(`${broken} of the seven locks ${broken === 1 ? "is" : "are"} broken: ${list([...locks].sort().map(w => `${KEEPER_NAMES[w]}'s`))}. ${7 - broken} still hold.`);

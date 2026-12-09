@@ -676,3 +676,17 @@
   - the Door states include the fallen-but-unbroken state.
 - **Captures and critics:** the lock-break captures moved to the Door. Two critic rounds were run: Pass. [Review](../docs/reviews/m04-ring.md)
 - The owner approved 4.3 (2026-12-09).
+
+## 2026-12-09 · Milestone 4.4 The Door opening
+
+- **With all seven locks broken, the Great Door opens** once the Vessel stands before it with the Door in view. The opening runs for 200 ticks and holds the Vessel still:
+  - the seven medallions blaze, with rays;
+  - the Ring cracks and splits at the seam, with light through the seam behind it;
+  - the leaves swing in on their hinges, each carrying its half of the Ring, gems and sprung shackles included, on a lit iron arc;
+  - the camera rumbles.
+- **Beyond the leaves:** a dark indigo passage with receding vault ribs and steps runs to a sealed gate. Vespera's arena stays sealed for Milestone 5.
+- **Sound:** two new procedural voices, `door-blaze` and `door-open`.
+- **The save** gains `opened`. Older records load with it false, and an open Door with fewer than seven locks is rejected. A reload finds the Door open and never replays the opening. Up at the open Door gives a plain account.
+- It was drawn from the locked open-a reference; no motion study was bought.
+- **The verifier**: the new `openingChecks` covers the seven-lock save, the phase order, the hold, the sounds, the light budget, the save and reload, six locks staying shut, the seventh lock breaking first, practice, and the save validation. The Door-state proof reads the all-seven Door as open.
+- **Captures and critics:** six captures (open-blaze, -split, -swing, -done, -read and -six). Three critic rounds were run. [Review](../docs/reviews/m04-open.md)

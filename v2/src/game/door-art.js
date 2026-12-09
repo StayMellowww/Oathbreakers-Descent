@@ -5,8 +5,8 @@
 // The Ring, its sockets and locks are the crossing's own art (ring-art.js) at the Door's centre; the
 // locks are the game's dark iron padlocks, never gold. Everything shown comes from the save (door.js).
 import { RELICS } from "./armory.js";
-import { GREAT_DOOR, doorState, medallionPosition } from "./door.js";
-import { LOCK, RELIC_GLOW, lockPosition, ringBand, ringLocks, socketPosition } from "./ring-art.js";
+import { GREAT_DOOR, OPENING, doorState, medallionPosition, openingPhase } from "./door.js";
+import { LOCK, RELIC_GLOW, RING, lockPosition, ringBand, ringLocks, socketPosition } from "./ring-art.js";
 import { arch, archSpans, banner, chain, hash, IRON, STONE } from "./materials.js";
 import { candleCluster } from "./hub-detail.js";
 
@@ -220,7 +220,7 @@ function chainHeap(rect, hx, feet, since = null) {
 // One Sin's medallion on the facade: a spiked iron frame lit lavender on its top and left, a disc and
 // the Sin's glyph at 2 px a cell. Dark, the disc is cold iron and the glyph dim mauve, with no glow;
 // lit (its Keeper dead), the disc burns amber and the glyph shines.
-function medallion(rect, i, lit, tick) {
+function medallion(rect, i, lit, tick, blaze = 0, rays = blaze) {
   const { x, y } = medallionPosition(i), R = GREAT_DOOR.arc.size, m = { z: 0.27 };
   rect(x - 4, y + R + 2, 9, 4, IRON.dark, m);
   for (let k = 0; k < 8; k++) {
@@ -230,7 +230,12 @@ function medallion(rect, i, lit, tick) {
       rect(Math.round(x + Math.cos(t) * r), Math.round(y + Math.sin(t) * r), w, w, r >= R + 3 && litSide ? FRAME_LIT : IRON.base, m);
     }
   }
-  const pulse = 0.9 + 0.1 * Math.sin(tick * 0.06 + i * 1.3);
+  // Blazing (the Door opening), the disc and glyph burn hotter and a corona of rays stands round it.
+  const pulse = (0.9 + 0.1 * Math.sin(tick * 0.06 + i * 1.3)) * (1 + 0.8 * blaze);
+  if (lit && rays > 0) for (let k = 0; k < 16; k++) {
+    const t = k * Math.PI / 8 + tick * 0.01, len = Math.round((3 + (k % 2) * 3) * rays);
+    for (let r = R + 6; r < R + 6 + len; r++) rect(Math.round(x + Math.cos(t) * r), Math.round(y + Math.sin(t) * r), 1, 1, AMBER, { z: 0.27, e: 0.6 * blaze * (1 - (r - R - 6) / (len + 1)) });
+  }
   for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
     const d = Math.hypot(dx, dy);
     if (d > R + 0.4) continue;
@@ -384,6 +389,52 @@ function daisFace(rect) {
   }
 }
 
+// ---- The opening (4.4) ---------------------------------------------------------------------------
+
+// Through the open leaves: a dark indigo passage. Its pointed vault recedes in ribbed rings, each
+// narrower and darker; the floor rises in shallow steps to a sealed gate at the end, iron bars under
+// a pointed head with a dim seal on them. It is lit only faintly, from beyond the gate.
+const DEEP = [0.05, 0.045, 0.11], RIB = [0.27, 0.24, 0.44], RIB_LIT = [0.44, 0.40, 0.66];
+function passage(rect, glow) {
+  const { x, feet, half, height } = GREAT_DOOR, m = { z: 0.32 };
+  arch(rect, x - half, feet - height, half * 2, height, DEEP, m);
+  for (let d = 1; d <= 5; d++) {
+    const k = 1 - d * 0.13, w = Math.round(half * 2 * k), h = Math.round(height * (1 - d * 0.11)), base = feet - d * 3;
+    const dim = 1 - d * 0.12;
+    arch(rect, x - (w >> 1) - 1, base - h - 1, w + 2, h + 1, RIB.map(v => v * dim), { z: 0.32 + d * 0.01 });
+    arch(rect, x - (w >> 1), base - h, w, h, DEEP.map(v => v * (1 - d * 0.08)), { z: 0.32 + d * 0.01 });
+    rect(x - (w >> 1), base - 1, w, 1, RIB_LIT.map(v => v * dim), { z: 0.32 + d * 0.01, ny: -0.8 });
+  }
+  // The sealed gate at the end.
+  const gw = 40, gh = 70, gx = x - gw / 2, gb = feet - 18;
+  arch(rect, gx - 3, gb - gh - 3, gw + 6, gh + 3, RIB, { z: 0.4 });
+  arch(rect, gx, gb - gh, gw, gh, [0.10, 0.08, 0.20], { z: 0.4, e: 0.05 * glow });
+  for (let bx = gx + 3; bx < gx + gw - 2; bx += 5) rect(bx, gb - gh + 14, 2, gh - 14, IRON.base, { z: 0.39 });
+  for (const by of [gb - 46, gb - 22]) rect(gx + 1, by, gw - 2, 2, IRON.base, { z: 0.39 });
+  for (let a = 0; a < 24; a++) {
+    const t = a / 24 * Math.PI * 2;
+    rect(Math.round(x + Math.cos(t) * 7), Math.round(gb - 34 + Math.sin(t) * 7), 1, 1, FRAME_LIT, { z: 0.39, e: 0.2 * glow });
+  }
+  rect(x - 1, gb - 37, 3, 6, FRAME_LIT, { z: 0.39, e: 0.25 * glow });
+}
+
+// A rect that draws onto a swinging leaf. Each leaf turns inward on its hinge at the jamb: at k (1
+// shut, OPENING.leaf fully open) its face is foreshortened toward the hinge, its far edge drawn a
+// little shorter (perspective), and it darkens as it turns from the hall's light. `split` first moves
+// each half of anything on the seam apart (the Ring cracking in two).
+function onLeaves(rect, k, split = 0, dark = 0.3, grade = true) {
+  const { x, feet, half, height } = GREAT_DOOR, mid = feet - height / 2;
+  return (rx, ry, w, h, c, m) => {
+    const side = rx + w / 2 < x ? -1 : 1, hinge = x + side * half, shift = side * split;
+    const a = rx + shift, b = rx + w + shift;
+    const na = hinge + (a - hinge) * k, nb = hinge + (b - hinge) * k;
+    const u = Math.min(1, Math.abs((a + b) / 2 - hinge) / (half * 2)), squash = 1 - 0.22 * (1 - k) * u;
+    const ny = mid + (ry - mid) * squash, nh = Math.max(1, Math.round(h * squash));
+    const shade = (1 - dark * (1 - k) / (1 - OPENING.leaf)) * (grade ? 1 - 0.3 * u * (1 - k) / (1 - OPENING.leaf) : 1);
+    rect(Math.round(Math.min(na, nb)), Math.round(ny), Math.max(1, Math.round(Math.abs(nb - na))), nh, c.map(v => v * (k >= 1 ? 1 : shade)), m);
+  };
+}
+
 // The whole Door group on the dais: facade, guardians, archivolt, leaves, the Ring with its sockets
 // and locks, the chains to the leaves, the medallions, banners, hung chains and candles.
 export function paintGreatDoor(rect, game, tick) {
@@ -400,14 +451,47 @@ export function paintGreatDoor(rect, game, tick) {
   guardian(rect, x - 150, feet, 1);
   guardian(rect, x + 150, feet, -1);
   archivolt(rect);
-  leaves(rect);
-  for (let i = 0; i < 7; i++) medallion(rect, i, lit.has(i), tick);
+  // Opening (game.opening) or open (the save): the phases of 4.4.
+  const ph = doorState(game).open ? { blaze: 1, split: 1, swing: 1 } : game.opening ? openingPhase(game.opening.age) : null;
+  const k = ph ? 1 - (1 - OPENING.leaf) * ph.swing : 1, apart = ph ? Math.round(ph.split * 4) : 0;
+  if (ph && ph.swing > 0) passage(rect, ph.swing);
+  leaves(k < 1 ? onLeaves(rect, k) : rect);
+  // Each turned leaf's free edge, lit: the thickness of the plank door catching the hall's light.
+  if (k < 1) for (const s of [-1, 1]) {
+    const { x: dx, feet: df, half, height } = GREAT_DOOR, hinge = dx + s * half, fx = Math.round(hinge + (dx - hinge) * k);
+    const mid = df - height / 2, squash = 1 - 0.22 * (1 - k) * 0.5, top = Math.round(mid + (df - height + 4 - mid) * squash), bot = Math.round(mid + (df - mid) * squash);
+    rect(s < 0 ? fx : fx - 3, top, 3, bot - top, WOOD_LIGHT, { z: 0.245, nx: -0.6 * s });
+    rect(s < 0 ? fx + 2 : fx - 3, top + 8, 1, bot - top - 8, [0.66, 0.42, 0.32], { z: 0.245, e: 0.22 });
+    rect(s < 0 ? fx + 2 : fx - 3, top, 1, 8, [0.44, 0.30, 0.26], { z: 0.245, e: 0.1 });
+  }
+  // While the Ring splits, light shows through the seam behind it.
+  if (ph && ph.split > 0 && ph.swing < 0.25) {
+    const { x: sx, feet: sf, height } = GREAT_DOOR, e = 0.9 * ph.split * Math.max(0, 1 - ph.swing * 4);
+    rect(sx - 1, sf - height + 30, 2, height - 30, [0.62, 0.56, 0.86], { z: 0.245, e });
+  }
+  // Blazing while the Door opens; once it stands open they settle to a steady, brighter glow.
+  const settled = doorState(game).open && !game.opening;
+  for (let i = 0; i < 7; i++) medallion(rect, i, lit.has(i), tick, settled ? 0.4 : ph?.blaze ?? 0, settled ? 0 : ph?.blaze ?? 0);
   // A lock breaking now: its chain lets go at the snap; the Ring's own art heats and springs it.
   const breaking = game.lockBreak ?? null, fallen = new Set(locks);
   if (breaking && breaking.age >= LOCK.shake + FALL) fallen.add(breaking.wing);
   lockChains(rect, fallen, tick, breaking);
-  ringBand(rect, sockets, tick, ring, false);
-  ringLocks(rect, { locksBroken: [...locks], lockBreak: breaking }, tick, ring);
+  const onRing = ph ? onLeaves(rect, k, apart, 0.1) : rect;
+  ringBand(onRing, sockets, tick, ring, false);
+  // Split, each half of the band gets a lit inner rim and a dark outer edge, so it reads as an iron arc
+  // on its turned leaf (not a dark band lost on dark wood).
+  if (ph && ph.split > 0) {
+    const sock = [0, 1, 2, 3, 4, 5, 6].map(i => socketPosition(i, ring)), onRim = onLeaves(rect, k, apart, 0, false);
+    for (let dy = -RING.outer; dy <= RING.outer; dy++) for (let dx = -RING.outer; dx <= RING.outer; dx++) {
+      if (!dx) continue;
+      const d = Math.hypot(dx, dy), px = ring.x + dx, py = ring.y + dy;
+      const rim = Math.abs(d - RING.inner) < 0.7, edge = Math.abs(d - RING.outer) < 0.7;
+      if (!rim && !edge) continue;
+      if (sock.some(s => Math.abs(s.x - px) < 6 && Math.abs(s.y - py) < 6)) continue;
+      onRim(px, py, 1, 1, rim ? [0.56, 0.46, 0.64] : [0.34, 0.28, 0.42], { z: 0.218, e: rim ? 0.3 : 0.1 });
+    }
+  }
+  ringLocks(onRing, { locksBroken: [...locks], lockBreak: breaking }, tick, ring);
   candleCluster(rect, x - 118, feet, tick, 41, 4);
   candleCluster(rect, x + 118, feet, tick, 42, 4);
   candleStand(rect, x - 188, feet, 46, tick, 43);
@@ -419,7 +503,10 @@ export function paintGreatDoor(rect, game, tick) {
 export function greatDoorLights(game, tick) {
   const { sockets, lit } = doorState(game);
   const { x, feet, ring } = GREAT_DOOR, lights = [];
-  for (const i of lit) { const p = medallionPosition(i); lights.push({ x: p.x, y: p.y, radius: 48, color: AMBER, intensity: 0.9, shadow: false, medallion: i }); }
+  const ph = doorState(game).open ? { blaze: 1, swing: 1 } : game.opening ? openingPhase(game.opening.age) : { blaze: 0, swing: 0 };
+  for (const i of lit) { const p = medallionPosition(i); lights.push({ x: p.x, y: p.y, radius: 48 + 22 * ph.blaze, color: AMBER, intensity: 0.9 + 0.8 * ph.blaze, shadow: false, medallion: i }); }
+  // A faint cold light from beyond the sealed gate once the leaves part.
+  if (ph.swing > 0) lights.push({ x, y: feet - 40, radius: 90, color: [0.55, 0.50, 0.95], intensity: 0.9 * ph.swing, shadow: false, passage: true });
   // The breaking lock glows as it heats and flares at the snap.
   const b = game.lockBreak;
   if (b && b.age >= LOCK.heat - 20 && b.age < LOCK.shake + 30) {

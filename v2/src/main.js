@@ -427,7 +427,7 @@ function start() {
   }
 
   function openInventory() {
-    if (inventory || prologue || game.talk || game.rite || game.claim || game.lockBreak || game.forging || game.saintOpen) return;
+    if (inventory || prologue || game.talk || game.rite || game.claim || game.lockBreak || game.opening || game.forging || game.saintOpen) return;
     inventory = new Inventory(inventoryLast.tab, inventoryLast.selection);
     inventoryPress = {};
     Object.assign(shownInventory, { tab: -1, key: "", selected: null, device: null });

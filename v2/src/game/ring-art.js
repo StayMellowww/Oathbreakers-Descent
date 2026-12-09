@@ -279,6 +279,9 @@ export function ringBand(rect, filled, tick, at = RING, stand = at === RING) {
     let run = null;
     const flush = () => { if (run) rect(run.x, y + dy, run.w, 1, run.c, run.m); run = null; };
     for (let dx = -outer; dx <= outer; dx++) {
+      // Runs never cross the centre line, so each half of the band can be drawn apart (the Door's
+      // Ring splits at its seam, 4.4).
+      if (dx === 0) flush();
       const d = Math.hypot(dx, dy);
       if (d > outer + 0.5 || d < inner - 0.5) { flush(); continue; }
       const k = Math.max(-1, Math.min(1, (d - mid) / half));

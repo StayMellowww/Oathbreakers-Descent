@@ -386,6 +386,13 @@ async function capture() {
     ["door-pending", "Wrath fallen and his lock breaking as the Door comes into view", "story:door-hall:980:240:keepers1:gates1:t30"],
     ["door-four", "Four Keepers down: four medallions lit, four locks broken, four sockets filled", "story:door-hall:980:240:keepers4:locks4:gates4"],
     ["door-six", "Six Keepers down, one lock left holding the leaves", "story:door-hall:980:240:keepers6:locks6:gates6"],
+    // Milestone 4.4: the Door opening (a seven-lock save standing before it), and the Door open.
+    ["open-blaze", "All seven locks broken: the medallions blaze", "story:door-hall:956:240:keepers7:locks7:gates7:t34"],
+    ["open-split", "The Ring cracks and splits at the seam, light behind it", "story:door-hall:956:240:keepers7:locks7:gates7:t66"],
+    ["open-swing", "The leaves swing in, a half of the Ring on each", "story:door-hall:956:240:keepers7:locks7:gates7:t120"],
+    ["open-done", "The Great Door open: the passage and the sealed gate beyond", "story:door-hall:956:240:keepers7:locks7:gates7:opened"],
+    ["open-read", "Up at the open Door: its account", "story:door-hall:1056:240:keepers7:locks7:gates7:opened:talk1"],
+    ["open-six", "Six locks broken: the Door stays shut", "story:door-hall:956:240:keepers6:locks6:gates6"],
     ["door-read", "Up at the Door: the plain account of its locks", "story:door-hall:1056:240:keepers1:locks1:gates1:talk1"],
   ];
   const stages = values.scene ? availableStages.filter(([scene]) => values.scene.includes(scene)) : availableStages;

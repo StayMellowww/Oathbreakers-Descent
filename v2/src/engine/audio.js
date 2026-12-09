@@ -57,6 +57,9 @@ export const FOLEY = {
   // The Abyssal lift (4.2): the gate's clank, then the winch's long chain rattle under a low drone;
   // on arrival the cage settles with a heavy knock and the gate's lift.
   "lift": (a) => { a.tone(160, .08, 0, .25, "triangle", a.combat); a.hiss(2200, 900, .10, .2); a.glide(48, 40, .05, .2, 1.0, "sawtooth"); for (let k = 0; k < 8; k++) a.hiss(3200, 1800, .05, .08, .25 + k * .11); },
+  // The Great Door (4.4): the medallions flaring to full, then the leaves grinding open.
+  "door-blaze": (a) => { a.glide(220, 440, .08, 0, .9, "sine"); a.tone(660, .03, .3, .6, "sine", a.combat); },
+  "door-open": (a) => { a.tone(41, .2, 0, 1.6, "sine", a.combat); a.glide(70, 52, .1, 0, 1.6, "triangle"); a.hiss(400, 120, .1, 1.4); a.tone(110, .05, .9, .5, "triangle", a.combat); },
   "lift-stop": (a) => { a.tone(62, .12, 0, .45, "sine", a.combat); a.hiss(900, 200, .12, .25); a.tone(190, .05, .2, .3, "triangle", a.combat); },
   "warden-tell": (a) => { a.hiss(1800, 600, .10, .35); a.glide(180, 120, .05, 0, .3, "triangle"); },
   "warden-sweep": (a) => { a.hiss(2600, 300, .22, .28); a.tone(140, .06, 0, .2, "triangle", a.combat); a.tone(420, .02, .05, .15, "sine", a.combat); },

@@ -8,7 +8,7 @@ import { RELICS } from "../src/game/armory.js";
 import { Practice } from "../src/game/practice.js";
 import { LIFT, gateOpen } from "../src/game/lift.js";
 import { LOCK_TICKS } from "../src/game/altar.js";
-import { doorState, medallionPosition } from "../src/game/door.js";
+import { DOOR_WATCH, OPENING, doorState, medallionPosition, openingPhase } from "../src/game/door.js";
 import { DOOR_INK, paintGreatDoor, stapleFor } from "../src/game/door-art.js";
 import { GREAT_DOOR } from "../src/game/door.js";
 import { lockPosition, socketPosition } from "../src/game/ring-art.js";
@@ -139,10 +139,12 @@ export function doorChecks() {
     assert(lighting.lights.length <= 32, "The Door hall keeps within 32 lights");
     assert.equal(lighting.lights.filter(x => x.medallion !== undefined).length, k, "A light for each lit medallion");
     // Up at the Door: what it is, said plainly, with the counts from the save.
+    // Seven locks broken: the Door opens first (4.4), then reads open.
+    if (g.opening) still(g, OPENING.ticks);
     g.player.place(GREAT_DOOR.x, GREAT_DOOR.feet); still(g, 2); press(g, "up");
     assert.equal(g.talk?.id, "great-door", "Up at the Door reads it");
     const pages = [g.talk.page, ...g.talk.queue].join(" ");
-    assert(pages.includes("seven locks on the Ring chain them shut"), "It says what holds the Door");
+    assert(l < 7 ? pages.includes("seven locks on the Ring chain them shut") : pages.includes("stands open"), l < 7 ? "It says what holds the Door" : "With seven locks broken it says the Door stands open");
     assert(l === 0 ? pages.includes("None of the locks is broken") : l === 7 ? pages.includes("All seven locks are broken") : pages.includes(`${l} of the seven locks`), `It counts the broken locks (${l})`);
     assert(k ? pages.includes("burn") : pages.includes("seven medallions are dark"), "It says which medallions burn");
     assert(!/["“”]/.test(pages), "No quotation marks");
@@ -186,4 +188,67 @@ export function oldSaveChecks() {
   for (let i = 0; i < 900 && !g.lockBreak; i++) g.step({ move: 1 });
   assert(!g.lockBreak, "It never breaks twice");
   return { walked };
+}
+
+// 4.4: the Door opening. A save with all seven locks broken, standing before the Door, opens it: the
+// medallions blaze, the Ring splits, the leaves swing in. The Vessel is held still throughout, the two
+// sounds play once each, the opening is saved at its end and never plays again, and the Door is drawn
+// open from the save. Six broken locks never open it; seven kills with the last lock still whole break
+// that lock first, then open the Door. Practice opens it too. A record can't claim an open Door with
+// fewer than seven locks.
+export function openingChecks() {
+  const all = { gates: RELICS.map(r => r.id), kills: first(7), locks: first(7) };
+  const { g, disk, cues } = campaign("door-hall", DOOR_WATCH.x, DOOR_WATCH.feet, all);
+  g.step({ move: 0 });
+  assert(g.opening?.age === 1, "Before the Door with seven locks broken, it begins to open");
+  const x = g.player.x, trace = [];
+  while (g.opening && trace.length < 400) {
+    g.step({ move: 1, jump: trace.length % 3 === 0, command: trace.length % 7 ? null : "attack" });
+    if (!g.opening) break; // the tick it ends, the Vessel is free again
+    trace.push(openingPhase(g.opening.age));
+    assert.equal(g.player.x, x, "Nothing moves the Vessel while the Door opens");
+    if (trace.length === 100) {
+      const lights = paintGreybox({ layer() {}, rect() {} }, g, 640, 360).lights;
+      assert(lights.length <= 32 && lights.some(l => l.passage), "Mid-opening: within 32 lights, the passage lit");
+    }
+  }
+  assert.equal(trace.length + 2, OPENING.ticks, `The opening runs ${OPENING.ticks} ticks (its first and last tick outside the trace)`);
+  for (const k of ["blaze", "split", "swing"]) assert(trace.every((p, i) => !i || p[k] >= trace[i - 1][k]) && trace.at(-1)[k] === 1, `Its ${k} only moves forward, to the end`);
+  assert(trace.findIndex(p => p.split > 0) > trace.findIndex(p => p.blaze === 1) - 1 && trace.findIndex(p => p.swing > 0) >= trace.findIndex(p => p.split === 1), "Blaze, then split, then swing");
+  assert(cues.filter(c => c === "door-blaze").length === 1 && cues.filter(c => c === "door-open").length === 1, "Each sound plays once");
+  assert(disk.load().opened === true, "The opening is saved");
+  still(g, 30);
+  assert(!g.opening, "It never plays twice");
+  // Reloaded: open from the first frame, with its passage light and account.
+  const back = new Practice(() => {}, "ring", { campaign: disk.load(), persist: r => disk.write(r) });
+  still(back, 3);
+  assert(back.room.id === "door-hall" && back.doorOpened && !back.opening, "A reload finds the Door open");
+  assert(doorState(back).open, "The Door reads open from the save");
+  const lights = paintGreybox({ layer() {}, rect() {} }, back, 640, 360).lights;
+  assert(lights.some(l => l.passage) && lights.filter(l => l.medallion !== undefined).length === 7, "Open: the passage lit and all seven medallions burning");
+  back.player.place(GREAT_DOOR.x, GREAT_DOOR.feet); still(back, 2); press(back, "up");
+  const pages = [back.talk.page, ...back.talk.queue].join(" ");
+  assert(pages.includes("stands open") && pages.includes("sealed gate") && !/["“”]/.test(pages), "Up at the open Door says so plainly");
+  back.talk.closed = true; still(back, 2);
+
+  // Six locks: never opens.
+  const six = campaign("door-hall", DOOR_WATCH.x, DOOR_WATCH.feet, { gates: RELICS.map((r, i) => i < 6 ? r.id : null), kills: first(6), locks: first(6) }).g;
+  still(six, 300);
+  assert(!six.opening && !six.doorOpened, "Six broken locks leave the Door shut");
+  // Seven kills, the last lock still whole: that lock breaks first, then the Door opens.
+  const late = campaign("door-hall", DOOR_WATCH.x, DOOR_WATCH.feet, { gates: RELICS.map(r => r.id), kills: first(7), locks: first(6) }).g;
+  still(late, 1);
+  assert(late.lockBreak?.wing === 6 && !late.opening, "The seventh lock breaks before anything opens");
+  still(late, LOCK_TICKS + 1);
+  assert(late.opening, "then the Door opens");
+  // Practice: the session's seven breaks open it.
+  const p = new Practice(() => {}, "door-hall");
+  p.practiceKills = new Set(first(7)); p.practiceLocks = new Set(first(7));
+  p.player.place(DOOR_WATCH.x, DOOR_WATCH.feet); p.camera.reset(p.room, p.player);
+  still(p, OPENING.ticks + 2);
+  assert(p.doorOpened, "Practice opens the Door too");
+  // A record can't hold an open Door with fewer than seven locks.
+  const bad = newCampaign(); Object.assign(bad, { gates: RELICS.map(r => r.id), kills: first(7), locks: first(6), opened: true });
+  assert.throws(() => new Saves(memoryStore()).write(bad), /door/, "An open Door needs all seven locks");
+  return { ticks: OPENING.ticks, phases: { blaze: OPENING.blaze, split: OPENING.split, swing: OPENING.swing } };
 }

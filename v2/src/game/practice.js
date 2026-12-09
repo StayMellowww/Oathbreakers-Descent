@@ -16,7 +16,7 @@ import { conversation } from "./npcs.js";
 import { equipWeapon } from "./weapons.js";
 import { owned } from "../engine/storage.js";
 import { LIFT, rideOffset, rideVeil } from "./lift.js";
-import { DOOR_WATCH, doorConversation, doorInView, greatDoorAt } from "./door.js";
+import { DOOR_WATCH, OPENING, doorConversation, doorInView, greatDoorAt } from "./door.js";
 
 // Rooms where the story Vessel's place is saved on arrival (until rest stations exist, 3.5): the
 // Narthex is safe ground, so arriving in it is a checkpoint. So is the Great Door hall (4.2).
@@ -171,6 +171,8 @@ export class Practice {
 
   // Keepers fallen: the story's kills, or the practice build's wins this session.
   get keepersDown() { return this.story ? this.story.kills : [...(this.practiceKills ??= new Set())]; }
+  // Whether the Great Door has opened: the story's record, or the practice session's.
+  get doorOpened() { return this.story ? Boolean(this.story.opened) : Boolean(this.practiceOpened); }
   // Locks on the Ring the Vessel has seen break.
   get locksBroken() { return this.story ? (this.story.locks ??= []) : [...(this.practiceLocks ??= new Set())]; }
 
@@ -318,6 +320,23 @@ export class Practice {
     // A lock still to break breaks once the Vessel, standing, has the Door in view (after a claim, or
     // on the first visit after an older save's claim), never in the dark or in the cage.
     if (!this.lockBreak && this.room.greatDoor && !this.fade && !this.ride && !this.talk && this.player.b.grounded && doorInView(this.camera)) this.beginLockBreak();
+    // With all seven locks broken and the Door still shut, it opens (4.4), under the same conditions.
+    // Never before: six broken locks leave it shut.
+    if (!this.lockBreak && !this.opening && !this.doorOpened && this.room.greatDoor && this.locksBroken.length === 7 && !this.fade && !this.ride && !this.talk && this.player.b.grounded && doorInView(this.camera)) {
+      this.opening = { age: 0 };
+      this.cue("door-blaze");
+    }
+    if (this.opening) {
+      const o = this.opening;
+      o.age++;
+      if (o.age === OPENING.rumble) { this.cue("door-open"); this.camera.hit(1, true); }
+      if (o.age > OPENING.rumble && o.age < OPENING.swing && o.age % 12 === 0) this.camera.hit(1, false);
+      if (o.age >= OPENING.ticks) {
+        this.opening = null;
+        if (this.story) { this.story.opened = true; this.save(); }
+        else this.practiceOpened = true;
+      }
+    }
     if (this.lockBreak && ++this.lockBreak.age === LOCK_CUE) this.cue("lock-break");
     if (this.lockBreak && this.lockBreak.age >= LOCK_TICKS) {
       const { wing } = this.lockBreak;
@@ -335,7 +354,7 @@ export class Practice {
       this.saintOpen = null;
       this.talk = new Talk({ id: "saint", x: saint.x, feet: saint.feet, face: -1 }, this.campaign, this.cue, pageConversation(this, saint));
     }
-    return Boolean(this.rite || this.claim || this.lockBreak || this.forging || this.saintOpen);
+    return Boolean(this.rite || this.claim || this.lockBreak || this.opening || this.forging || this.saintOpen);
   }
 
   // Write the story record: the Vessel's place in a checkpoint room, its Soul and active slot.
@@ -389,7 +408,7 @@ export class Practice {
     this.talk = null;
     this.fade = null;
     this.resting = null;
-    this.rite = this.claim = this.lockBreak = this.forging = this.saintOpen = this.ride = null;
+    this.rite = this.claim = this.lockBreak = this.opening = this.forging = this.saintOpen = this.ride = null;
   }
 
   // 0 (clear) to 1 (black): how far the frame is veiled by a door or edge fade.

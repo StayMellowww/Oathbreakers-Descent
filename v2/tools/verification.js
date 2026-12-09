@@ -70,6 +70,8 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       if (kn !== null) record.kills = first(kn);
       if (ln !== null) record.locks = first(ln);
       if (gn !== null) record.gates = RELICS.map((r, i) => i < gn ? r.id : null);
+      // 4.4: :opened stages a record whose Great Door has already opened.
+      if (flags.includes("opened")) record.opened = true;
       // 3.8: :spent-weapon / :spent-ember spends Malakor's Remembrance; :slots-1 equips the Chain-Whip
       // in slot II (:active-1 swings it); :pages finds Yseld's Tally; :presented shows it to Roland.
       const spent = flags.find(f => f.startsWith("spent-"))?.slice(6);
