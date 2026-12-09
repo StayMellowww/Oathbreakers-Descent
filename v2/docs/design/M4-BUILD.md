@@ -33,3 +33,30 @@ Steps run in this order. Each ends with verifier checks; visual steps get two or
 | **Total** | | 9 | **≈ $0.20** |
 
 Nothing is spent until the owner approves this estimate.
+
+## 4.5 · Gilded Spire (owner, 2026-12-09)
+
+The owner chose the Gilded Spire (wing 1, Aurelia, Pride) as the first of the six wings. It repeats Milestone 3's steps 3.3–3.9 for this wing:
+
+- **4.5a references:** Choir Sentinel, Bell Moth, Aurelia, and the four rooms.
+- **4.5b the wing rooms:** Pilgrim Landing, Bell Shaft (up), Choir Landing, and the Gilded Spire trial, with the Choir Archive side room (C2, Ansel).
+- **4.5c teachers and the two regular enemies.**
+- **4.5d Aurelia:** the V1 baseline first, then the BOSSES design (an aerial fight in a vertical belfry, reached by wall jumps).
+- **4.5e the altar, the Confession and the forge offering.**
+- **4.5f cues and music.**
+- **The wing review.**
+
+The rope walk to the Clockwork Cloister stays sealed until that wing exists.
+
+### FAL estimate for 4.5a (rates checked 2026-12-09)
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| Choir Sentinel: side view and guard/strike pose, from the locked Vessel sheet for scale | Nano Banana Edit ($0.0398 an image) | 4 | $0.16 |
+| Bell Moth: side view and dive tell | Nano Banana Edit | 4 | $0.16 |
+| Aurelia: turnaround and standing body (2–3× the Vessel) | Nano Banana Edit | 4 | $0.16 |
+| Aurelia: tell poses (wing beat, dive, hymn cast, grounded stagger) | Nano Banana Edit | 4 | $0.16 |
+| Spire rooms: Pilgrim Landing, Bell Shaft, Choir Landing, Gilded Spire trial, 3 each, from the locked descent and Wrath room studies | FLUX.2 Flash Edit (about $0.013 an image) | 12 | $0.16 |
+| **Total** | | 28 | **≈ $0.80** |
+
+No motion clips are planned. Nothing is spent until the owner approves this estimate.
