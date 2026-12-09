@@ -1,0 +1,362 @@
+{
+ "batch": "Milestone 4.5a Gilded Spire reference studies, round 1",
+ "date": "2026-12-09",
+ "approved": "owner, 2026-12-09 (Approve the batch, about $0.80)",
+ "inputs": {
+  "characters": "v2/refs/owner-concepts/vessel-simplified.png",
+  "rooms": "v2/refs/locked/descent-choir-gallery.png"
+ },
+ "outputs": [
+  {
+   "file": "sentinel-a.png",
+   "subject": "sentinel",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00b9-7b51-ae39-b06390896310",
+   "sha256": "46609f7c1bfbccfc8fec27ccdd50e963c451e8a32192b6450b1e694c081839f6",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "sentinel-b.png",
+   "subject": "sentinel",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00b9-7b51-ae39-b06390896310",
+   "sha256": "ea199ccb43c6b9bc2322f76808d6c846ec25f22ba6ae97cfda071d818acb8f4b",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "sentinel-c.png",
+   "subject": "sentinel",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00b9-7b51-ae39-b06390896310",
+   "sha256": "da60e70fa129932b845d6d428f69526b8f306d83c7b989016bd6f5f98932eca2",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "sentinel-d.png",
+   "subject": "sentinel",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00b9-7b51-ae39-b06390896310",
+   "sha256": "f991fc874143e130afef0a302e1b615968a946e7c03954e286a97dff190d563b",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "bell-moth-a.png",
+   "subject": "bell-moth",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00b3-7140-b518-fab465162264",
+   "sha256": "6c98ae1a56eccf99abd74285f59e40924e8ad901498779d03c56ada16e039430",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "bell-moth-b.png",
+   "subject": "bell-moth",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00b3-7140-b518-fab465162264",
+   "sha256": "a185c01ad1ead7a66e825401fc00da68c03b70c298c1d7d89372b495fe4a9911",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "bell-moth-c.png",
+   "subject": "bell-moth",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00b3-7140-b518-fab465162264",
+   "sha256": "80d77f6890e3f46495062b92b89e04259a929296352f593851fcc3fe07a93d09",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "bell-moth-d.png",
+   "subject": "bell-moth",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00b3-7140-b518-fab465162264",
+   "sha256": "6da995f7d31cb2ebf780f443cd2738333760db1556b749bbdb4cfb312be38630",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "aurelia-turn-a.png",
+   "subject": "aurelia-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00f2-7281-ab0f-4813c4cb803d",
+   "sha256": "3bf3b06c213f9b46d59e3e0e78086a99cb2bd5ceebad0abf77def654272febf6",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "aurelia-turn-b.png",
+   "subject": "aurelia-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00f2-7281-ab0f-4813c4cb803d",
+   "sha256": "d27c40274e05c59497f9e66cd58d04ab9e55a16c0ef4fd418bbff5d3e609f3cc",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "aurelia-turn-c.png",
+   "subject": "aurelia-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00f2-7281-ab0f-4813c4cb803d",
+   "sha256": "4628bf1e8dd6102da904857db52d5e66eb3785038a014123d7106108c5966020",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "aurelia-turn-d.png",
+   "subject": "aurelia-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00f2-7281-ab0f-4813c4cb803d",
+   "sha256": "d7d5a34ab6e274fdca865dca69e5313c6b1ae5d9b8ab23315575babf83555ff7",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "aurelia-tells-a.png",
+   "subject": "aurelia-tells",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00f7-7fc1-8ba0-4d73df0ec28b",
+   "sha256": "ac25651a0ec851af5573bae59fe5ddedb25f9e47bf36cbe563bff07f7519e0a2",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "aurelia-tells-b.png",
+   "subject": "aurelia-tells",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00f7-7fc1-8ba0-4d73df0ec28b",
+   "sha256": "93c0a2e3009b7df04040de25ad89bf3e91d8888cb34f7cedc10d9d2230e7b1f3",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "aurelia-tells-c.png",
+   "subject": "aurelia-tells",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00f7-7fc1-8ba0-4d73df0ec28b",
+   "sha256": "f0c1f39a6ad9707b4bfe38bd2466b27ef27e0b70c64bc56d910e5750fb968f52",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "aurelia-tells-d.png",
+   "subject": "aurelia-tells",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a25d2f-00f7-7fc1-8ba0-4d73df0ec28b",
+   "sha256": "77b658025e0b1816bedab96eeb89b263d58346631558832f458cba7050b6e89d",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "pilgrim-landing-a.png",
+   "subject": "pilgrim-landing",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a25d2f-00f9-73b3-b4a7-088d6ca2e289",
+   "sha256": "f4c269f91caa90ab9b8a0b12f57c0de1ff6e1a4d07be6be6e3a1d41477332195",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "pilgrim-landing-b.png",
+   "subject": "pilgrim-landing",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a25d2f-00f9-73b3-b4a7-088d6ca2e289",
+   "sha256": "2341761d34b604e5d878f5000f04e6e0ef739864eb3b3a7f99d978acb9b5d42e",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "pilgrim-landing-c.png",
+   "subject": "pilgrim-landing",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a25d2f-00f9-73b3-b4a7-088d6ca2e289",
+   "sha256": "c326022ca9d39b1d6059763e2a97dc4aab179cbb7d812420cdb8a1b381dfa7d3",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "bell-shaft-a.png",
+   "subject": "bell-shaft",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a25d2f-00f3-77f1-9b27-f840e9803c3e",
+   "sha256": "118825882342f1fe928ef6c00316f68db15e871fee4ae32b2742bef1bb7a113b",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "bell-shaft-b.png",
+   "subject": "bell-shaft",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a25d2f-00f3-77f1-9b27-f840e9803c3e",
+   "sha256": "a6f36d60519b1f456dc708dee59fc5738e4ccdb01da900075757140a440efe4e",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "bell-shaft-c.png",
+   "subject": "bell-shaft",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a25d2f-00f3-77f1-9b27-f840e9803c3e",
+   "sha256": "56cdf91a9cfc7270eaec76496b6c2707ae7b85e6593cc6294b5408228f53c1e0",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "choir-landing-a.png",
+   "subject": "choir-landing",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a25d2f-00f7-7fc1-8ba0-4d684b527377",
+   "sha256": "15944c4241ae39f67c4edc6bd6085eab43c719a9ae1e3fa1bd6acab5e9892e36",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "choir-landing-b.png",
+   "subject": "choir-landing",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a25d2f-00f7-7fc1-8ba0-4d684b527377",
+   "sha256": "c4ab74d8ed1a3a3bc7cb2d5d6512803d45b9fad4ac093bf50fafabedf1dc09e1",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "choir-landing-c.png",
+   "subject": "choir-landing",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a25d2f-00f7-7fc1-8ba0-4d684b527377",
+   "sha256": "56eb311abe939a49e11685add2765efe1efabab0520d46c4f2bf17fb4880b44a",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "spire-trial-a.png",
+   "subject": "spire-trial",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a25d2f-00f6-7ec0-8669-feb26cf949e6",
+   "sha256": "de70a705444d9d91fcf443480f950ce80e9f4eafedb3960b1044b83683cbc1eb",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "spire-trial-b.png",
+   "subject": "spire-trial",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a25d2f-00f6-7ec0-8669-feb26cf949e6",
+   "sha256": "0d6efb9326798679d89de666a18e8548389c7b3d80265fbda685783931c8cfb3",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "spire-trial-c.png",
+   "subject": "spire-trial",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a25d2f-00f6-7ec0-8669-feb26cf949e6",
+   "sha256": "1a797c1e103beadeab80a66fa5497dd6fafb6b1b55bf0af2af0172e6982bc6e0",
+   "size": [
+    1344,
+    768
+   ]
+  }
+ ],
+ "cost_usd": {
+  "nano_banana": {
+   "images": 16,
+   "total": 0.6368
+  },
+  "flux2_flash": {
+   "images": 12,
+   "approx_total": 0.16
+  },
+  "total_approx": 0.8
+ },
+ "settings": {
+  "fal-ai/nano-banana/edit": {
+   "num_images": 4,
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  },
+  "fal-ai/flux-2/flash/edit": {
+   "num_images": 3,
+   "image_size": [
+    1344,
+    768
+   ],
+   "guidance_scale": 2.5,
+   "output_format": "png",
+   "seeds": {
+    "pilgrim-landing": 2026120901,
+    "bell-shaft": 2026120904,
+    "choir-landing": 2026120907,
+    "spire-trial": 2026120910
+   }
+  }
+ },
+ "prompts": {
+  "sentinel": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Draw a NEW enemy on a plain dark indigo background: the Choir Sentinel, a gold-armoured cathedral choir guard about twice the hero's height, tall and narrow, in a long pale choir robe under a gilded breastplate and tall gilded helm shaped like a closed bell with a thin cold-white eye slit (no face), a small gilded mantle like folded metal feathers, holding a long gilded halberd with a bell-shaped blade. Show it three times side by side at the same scale: standing guard side view; winding up with the halberd raised high and a cold white glint at its edge; mid-strike with the halberd thrust far forward at chest height. A small copy of the hero stands beside it for scale. Gothic dark pixel-art game sprite style, ink silhouette, pale gold and cold ivory on indigo shadow, clean readable shapes, flat ground line, no text, no labels.",
+  "bell-moth": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Draw a NEW flying enemy on a plain dark indigo background: the Bell Moth, a pale moth about the hero's size whose body is a small tarnished brass bell hanging under two broad dusty ivory wings with faint gold vein patterns, a clapper dangling beneath like a stinger, two small cold-white eye dots. Show it three times side by side at the same scale: hovering side view with wings spread; the tell, wings folded high and the bell glowing faintly gold as it rears back; diving down at a steep angle with wings swept back. A small copy of the hero stands on the ground for scale. Gothic dark pixel-art game sprite style, ink silhouette, pale ivory and dull gold on indigo, clean readable shapes, no text, no labels.",
+  "aurelia-turn": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Draw a NEW boss on a plain dark indigo background: Aurelia, the Choir-Seraph, Keeper of Pride, a proud fallen angel about three times the hero's height, slender and tall, hovering just above the ground. She wears a long pale ivory choir robe with gilded trim, a gilded breastplate, and a tall gilded veil-helm that hides her face except for a cold white glow; a cracked gilded halo floats behind her head; four great wings of gilded metal feathers, the upper pair spread wide, the lower pair wrapped around her legs; she holds a long gilded processional staff topped with a small bell. Show a turnaround: side view facing left, front view, back view, all the same scale, with a small copy of the hero beside her for scale. Gothic dark pixel-art game sprite style, ink silhouette, pale gold and cold ivory with indigo shadow, clean readable shapes, flat ground line, no text, no labels.",
+  "aurelia-tells": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero). Draw a NEW boss pose sheet on a plain dark indigo background: Aurelia, the Choir-Seraph, a tall fallen angel in a pale ivory choir robe and gilded breastplate, a veil-helm hiding her face except a cold white glow, a cracked gilded halo, great wings of gilded metal feathers, a long gilded bell-topped staff. Four poses in a row, side view facing left, same scale: 1) a huge wing beat, wings swept down hard, rising into the air; 2) diving steeply down and forward with wings folded back and the staff pointed ahead like a spear; 3) hovering with arms raised and the staff held high, singing, rings of cold white light spreading from the bell; 4) grounded and staggered on one knee, wings drooping and crumpled, the halo flickering, defeated. Gothic dark pixel-art game sprite style, ink silhouette, pale gold and cold ivory with indigo shadow, strong readable silhouettes for each pose, flat ground line, no text, no labels, no numbers.",
+  "pilgrim-landing": "Keep this image's painting style, layered depth, fog bands between depths and dark stone foreground frame, side-on view. Change the place to the Pilgrim Landing at the foot of a gilded cathedral spire: a broad flat stone landing runs left to right across the lower third, with worn pilgrim steps, gilded iron railings, tall pointed stained-glass windows throwing pale cold shafts of light, faded gold banners, and through high arches a vast pale distance of cloud and far spires far below; cold height, pale haze, gold only in gilding and window light. No people, no statues, no text, no green.",
+  "bell-shaft": "Keep this image's painting style, layered depth, fog bands between depths and dark stone foreground frame, side-on view. Change the place to the Bell Shaft of a gilded cathedral spire: a tall narrow vertical stone shaft rising upward, with sheer facing walls for wall-jumping, small stone ledges and wooden beams at staggered heights, great bronze bells hanging from heavy beams high above, bell ropes hanging down, narrow stained-glass slits casting pale cold shafts of light, a side bay with a dark alcove; cold height, pale haze, gold only in gilding, bells and window light. No people, no statues, no text, no green.",
+  "choir-landing": "Keep this image's painting style, layered depth, fog bands between depths and dark stone foreground frame, side-on view. Change the place to the Choir Landing high in a gilded cathedral spire: a broad flat stone floor runs left to right, rows of empty carved choir stalls, a tall gilded lectern, organ pipes rising into gloom, a shrine niche at the left and a sealed gilded door at the right, a small archive doorway above reached by a stone ledge, great stained-glass rose window casting pale cold light; cold height, pale haze, gold only in gilding and window light. No people, no statues, no text, no green.",
+  "spire-trial": "Keep this image's painting style, layered depth, fog bands between depths and dark stone foreground frame, side-on view. Change the place to the Gilded Spire belfry, a boss arena: a tall open vertical belfry at the top of a cathedral spire, a flat stone floor at the bottom, sheer stone walls on both sides for wall-jumping, a few small ledges, an enormous gilded bell hanging high in the centre from great beams, open pointed arches showing a vast pale sky and clouds far below, broken stained glass, gilded iron ribs of the spire roof converging overhead; cold height, pale haze, gold only in gilding and the bell. No people, no statues, no text, no green."
+ }
+}

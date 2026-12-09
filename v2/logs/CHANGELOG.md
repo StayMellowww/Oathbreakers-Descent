@@ -691,3 +691,12 @@
 - **The verifier**: the new `openingChecks` covers the seven-lock save, the phase order, the hold, the sounds, the light budget, the save and reload, six locks staying shut, the seventh lock breaking first, practice, and the save validation. The Door-state proof reads the all-seven Door as open.
 - **Captures and critics:** six captures (open-blaze, -split, -swing, -done, -read and -six). Three critic rounds were run. [Review](../docs/reviews/m04-open.md)
 - The owner approved 4.4 (2026-12-09).
+
+## 2026-12-09 · Milestone 4.5a Gilded Spire references
+
+- The owner chose the Gilded Spire as the first of the six wings, and approved the reference batch (about $0.80).
+- **The batch:** 28 studies, about $0.77.
+  - 16 Nano Banana Edit images: Choir Sentinel, Bell Moth, Aurelia's turnaround and her tells.
+  - 12 FLUX.2 Flash Edit images: Pilgrim Landing, Bell Shaft, Choir Landing and the Gilded Spire trial.
+- **The picks:** an independent critic picked one study for every subject. The picks are locked in `refs/locked/` with their notes. [Review](../docs/reviews/m04-spire-references.md)
+- **Open for the owner:** Aurelia's halo, and an optional round 2 for her tells (about $0.16).

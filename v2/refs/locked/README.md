@@ -89,6 +89,19 @@ Picked by an independent critic for Milestone 4.1; the full notes with image coo
 - **The hall (`door-hall.png`, hall-d):** side-on. The cage lands on a ledge at the left, a bridge crosses the chasm past a fall, a walkable stair climbs to the Door terrace at the right. The Door is drawn at full scale, so the hall is two screens wide. Cyan becomes indigo and mauve haze; falls are pale lilac-white and pour from a visible ledge, teal only in a pool. The bridge needs a pier or an arch under its open span. Add frosted moss, roots and crystal sprigs. The cage rail runs up past the frame top. Follow the depth recipe above.
 - **The Door opened (`door-open.png`, open-a, for 4.4):** the Ring split at the seam, one half on each leaf; all seven medallions blaze; the chains lie fallen and the sprung shackles stay on the Ring halves, not a pile of padlocks. Leaves flat and rigid. Beyond them a dark indigo passage ends at a sealed gate, not a violet portal.
 
+## Gilded Spire lock notes (critic, 2026-12-09)
+
+Picked by an independent critic for 4.5a; the full notes with image coordinates are in [critic-r1.md](../../docs/reviews/m04/spire/refs/critic-r1.md), the review in [m04-spire-references](../../docs/reviews/m04-spire-references.md).
+- **Choir Sentinel (`spire-sentinel.png`, sentinel-d):** three beats: guard, overhead wind-up, and a low lunge-sweep at hip height. Use sentinel-c's T-shaped visor, not a plain slit (that is Malakor's). No halo and no lavender crescent: those are the Vessel's.
+- **Bell Moth (`spire-bell-moth.png`, bell-moth-d):** the tell is the bell tipping mouth-forward and lighting, drawn as a 1 px rim brightening, not a soft glow. Two cold-gold eyes or none, never one white dot. The dive is built in code from bell-moth-b's clapper used as a stinger.
+- **Aurelia (`aurelia-turn.png`, turn-c):** her body, gear and palette come from here in every pose: the arched-bell staff, gold cuirass, cream robe with a gold hem, and wings from the shoulders. About 5× the Vessel. Its side view is really 3/4, so the true profile is drawn in code. Not the Vessel's thorned lavender halo, and no eye dots in a dark hood.
+- **Aurelia tells (`aurelia-tells.png`, tells-b, pose guide only):** dive, hymn and stagger shapes from tells-b; the wing beat from round 1's tells-a frame 1 (wings spread flat). Its palette, staff head, face and dark tendrils drift from the turnaround and are not copied.
+- **Pilgrim Landing (`spire-pilgrim-landing.png`, b):** three arches frame the far gilded spire over a cloud sea, with banners hung from the vault and a gold balustrade.
+- **Bell Shaft (`spire-bell-shaft.png`, c):** one gilded frame on brackets carries every bell. Bracket ledges zigzag up both walls as the wall-jump ladder, with one lancet as the light shaft. Its right niche, emptied, becomes the Bell Moth's side bay.
+- **Choir Landing (`spire-choir-landing.png`, c):** a raised slab over an open tracery undercroft (the base-jump loop), and a gilded Archive door.
+- **Spire trial (`spire-trial.png`, a):** the bell hangs by straps from a beam set into the vault. Stack it two or three storeys into a vertical belfry.
+- **All four rooms:** side-on, not perspective; no statues, figures, microphones, snow flecks or floating shards. The pale haze is lilac-white over indigo stone, not grey; falls come only from visible spouts; frosted lilac-grey moss and ruins as in the Descent recipe.
+
 ## Audio
 
 [`audio/`](audio/) holds the mp3 originals of the shipped sounds: the chosen ElevenLabs Sound Effects v3 takes, and all five ElevenLabs Music v2.5 pieces, two of them unused title candidates. [`assets/audio/`](../../assets/audio/README.md) lists each prompt, setting and processing step. Unlike the images above, these ship after trimming, normalising and loop crossfading (owner exception: effects 2026-12-05, music 2026-12-06).
