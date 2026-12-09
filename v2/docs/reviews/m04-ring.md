@@ -61,3 +61,7 @@ Waived, by design:
 - **Older claims break when the Door is in view**, not at the lift landing (with the Door two screens away), so the break is always seen.
 - **The medallion burns from the kill**, as in 4.2, so it is already lit when the lock breaks.
 - **The room keeps its id** `ring` (saves and routes), and is named Narthex Crossing.
+
+## Owner approval (2026-12-09)
+
+The owner approved 4.3 as reviewed, with the builder's choices. 4.4 waits for the owner.

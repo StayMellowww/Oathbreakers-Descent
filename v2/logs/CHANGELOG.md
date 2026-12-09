@@ -675,3 +675,4 @@
   - the new `oldSaveChecks` covers a Milestone 3 record and a claim saved before 4.3;
   - the Door states include the fallen-but-unbroken state.
 - **Captures and critics:** the lock-break captures moved to the Door. Two critic rounds were run: Pass. [Review](../docs/reviews/m04-ring.md)
+- The owner approved 4.3 (2026-12-09).
