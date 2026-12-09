@@ -700,3 +700,4 @@
   - 12 FLUX.2 Flash Edit images: Pilgrim Landing, Bell Shaft, Choir Landing and the Gilded Spire trial.
 - **The picks:** an independent critic picked one study for every subject. The picks are locked in `refs/locked/` with their notes. [Review](../docs/reviews/m04-spire-references.md)
 - **Owner decisions:** Aurelia's halo is a cracked white ring of light, and there is no round 2 for her tells.
+- The owner approved 4.5a (2026-12-09).
