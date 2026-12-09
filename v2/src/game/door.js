@@ -15,6 +15,16 @@ export const GREAT_DOOR = {
   reach: 14,                            // Up within this of the seam reads the Door
 };
 
+// Where the Vessel stands to watch a lock break after a claim: on the dais, west of the Door's jamb
+// and clear of its chains.
+export const DOOR_WATCH = { x: 956, feet: 240 };
+
+// Whether the whole Door (leaves and Ring) is on screen for a camera.
+export function doorInView(camera) {
+  const { x, half } = GREAT_DOOR;
+  return camera.x <= x - half - 8 && camera.x + 640 >= x + half + 8;
+}
+
 // Medallion i (a Sin, in wing order) on the arc, in the same order as the Ring's locks: Wrath at the
 // apex, then clockwise down the east side (1-3) and back up the west side (4-6).
 export function medallionPosition(i) {

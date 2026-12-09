@@ -7,6 +7,7 @@
 // striking in the punish), pogoes over the slag cart, waits out the drips, and rests at the
 // Offering Floor's station, without losing a Ward.
 import assert from "node:assert/strict";
+import { DOOR_WATCH } from "../src/game/door.js";
 import { MOVE } from "../src/engine/physics.js";
 import { arrivalAt, buildRoom } from "../src/game/rooms.js";
 import { CART, DRIP } from "../src/game/hazards.js";
@@ -185,15 +186,17 @@ export function wrathRoute({ game = null } = {}) {
   mark("Malakor kneels", "cinder-anvil", 296);
 
   // The claim (3.7): his line, then 2,500 ms of the claim with the Vessel held still, then the
-  // Ring, where his lock breaks. The wing stays open after: the Vessel goes back down to the
+  // Great Door (4.3), where his lock breaks on the Door's Ring. The wing stays open after: the Vessel goes back down to the
   // arena and walks the route home past him, kneeling and spent.
   wait(() => d.game.claim, 400);
   const claimFrom = d.game.tick, claimX = p().x;
   wait(() => d.game.fade?.kind === "out", 400);
-  assert.equal(d.game.tick - claimFrom, CLAIM.ticks - 1, "The claim runs 2,500 ms, then fades to the Ring");
+  assert.equal(d.game.tick - claimFrom, CLAIM.ticks - 1, "The claim runs 2,500 ms, then fades to the Great Door");
   assert.equal(p().x, claimX, "The Vessel stands still through the claim");
-  wait(() => room().id === "ring" && !d.game.fade, 200);
-  assert.equal(d.game.lockBreak?.wing, 0, "Back at the Ring, Malakor's lock breaks");
+  wait(() => room().id === "door-hall" && !d.game.fade, 200);
+  assert(p().x === DOOR_WATCH.x && p().feet === DOOR_WATCH.feet && p().b.facing === 1, "After the claim the Vessel stands on the dais before the Great Door");
+  wait(() => d.game.lockBreak, 2);
+  assert.equal(d.game.lockBreak?.wing, 0, "At the Great Door, Malakor's lock breaks");
   wait(() => !d.game.lockBreak, 200);
   if (story) return { checkpoints: d.checkpoints, doors: d.doors, teachers, wallJumps: d.wallJumps, ticks: d.game.tick, driver: d };
   d.game.travel({ to: "cinder-anvil", door: 1 });

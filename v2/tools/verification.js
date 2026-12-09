@@ -54,7 +54,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       // fresh campaign record (every Relic worn unless given), saved nowhere. Beats:
       // :rite<n> impales the Relic named by paid- (or the Censer) n ticks ago; :talk<n> opens the
       // altar and presses confirm n times; :claim<n> fells Malakor and runs n ticks of the claim;
-      // a Ring stage with :kills and no :locks shows the lock break (:t<n> ticks into it).
+      // a Door hall stage with :kills and no :locks shows the lock break (:t<n> ticks into it).
       const [, id, x, feet, ...flags] = name.split(":");
       const num = key => { const f = flags.find(f => f.startsWith(key) && /\d+$/.test(f)); return f ? Number(f.slice(key.length)) : null; };
       const paid = flags.find(f => f.startsWith("paid-"))?.slice(5) ?? null, rite = num("rite"), talk = num("talk"), claim = num("claim");

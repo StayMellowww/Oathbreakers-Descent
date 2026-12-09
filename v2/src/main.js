@@ -86,7 +86,7 @@ const ROOM_LABELS = {
   chamber: "Practice Chamber · Descent to the right",
   shaft: "Shaft Head · Drop through the pit · Chamber door on the left",
   "shaft-floor": "Shaft Floor · Climb the west stair back to the pit",
-  ring: "Reliquary Ring · Walk doors west and east · Up at the stairs: Choir Gallery above, Undercroft below · G cycles debug views",
+  ring: "Narthex crossing (the Ring is on the Great Door now) · Walk doors west and east · Up at the stairs: Choir Gallery above, Undercroft below · G cycles debug views",
   "west-walk": "West Walk · Cassian's forge · Maelis on the balcony: wall-jump the pier · Ring to the east",
   "east-walk": "East Walk · Lust's arch on the bridge · Greed's arch atop the statue tier · Ring to the west",
   "choir-gallery": "Choir Gallery · Vespera's perch on the bridge: wall-jump a pier · Pride, Envy · Roland's desk · Up at a stair: Ring",

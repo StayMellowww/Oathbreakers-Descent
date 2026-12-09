@@ -356,7 +356,16 @@ export function ringLocks(rect, game, tick, at = RING) {
       const s = breaking - LOCK.shake, g = 0.09;
       for (const [side, spin] of [[-1, 0.7], [1, 1.1]]) {
         const hx = p.x + side * (3 + s * 0.6 * spin) + out[0] * s * 0.5, hy = p.y + out[1] * s * 0.5 - s * 0.9 + g * s * s;
-        rect(Math.round(hx) - 2, Math.round(hy) - 2, 4, 5, BODY, m); rect(Math.round(hx) - 2, Math.round(hy) - 2, 4, 1, RIM, { ...m, e: 0.15 });
+        // Each half still glows at its torn edge and leaves a short hot smear above it, so it reads
+        // as falling debris, not as another lock.
+        // The two halves fall at different rates, each tilted away from the centre (a stepped 4 x 5
+        // body), so they never pair up as a matched set.
+        const fx = Math.round(hx), fy = Math.round(hy + (side > 0 ? 3 + s * 0.08 : 0)), cool = Math.max(0, 1 - s / 48);
+        rect(fx - 2, fy - 2 + (side > 0 ? 1 : 0), 2, 4, BODY, m);
+        rect(fx, fy - 2 + (side > 0 ? 0 : 1), 2, 4, BODY, m);
+        rect(fx - 2, fy + 2, 4, 1, IRON.dark, m);
+        rect(side < 0 ? fx + 1 : fx - 2, fy - 1, 1, 3, HOT, { ...m, e: 0.3 + 0.7 * cool });
+        rect(side < 0 ? fx + 1 : fx - 2, fy - 4, 1, 3, [0.55, 0.30, 0.16], { ...m, e: 0.25 * cool });
       }
       for (let k = 0; k < 14; k++) {
         const u = s / 30, a = hash(k, i) * Math.PI * 2, v = 10 + hash(i, k) * 20;

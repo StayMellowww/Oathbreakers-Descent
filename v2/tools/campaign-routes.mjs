@@ -63,9 +63,19 @@ export function campaignRoute() {
   still(game, RITE.ticks + 2);
   assert(!game.rite && game.player.wornCount === worn - 1 && game.player.hp === caps(game.story).hp, "After the ritual the Vessel wears one Relic fewer, with the Wards it leaves");
 
-  // The wing, Malakor, the claim and the lock on the Ring (tools/wrath-routes.mjs, on this game).
+  // The wing, Malakor, the claim and the lock breaking on the Great Door (tools/wrath-routes.mjs, on
+  // this game).
   const wing = wrathRoute({ game });
-  assert.equal(game.room.id, "ring", "The run ends back at the Ring");
+  assert(game.room.id === "door-hall" && game.locksBroken.includes(0), "The claim ends at the Great Door, Malakor's lock broken");
+  // Home: from the dais down the stair and over the bridge to the cage, up the lift, and up the
+  // Undercroft's stair to the Narthex.
+  const h = wing.driver;
+  h.walk(84); h.mark("Door hall: at the cage after the lock breaks", "door-hall", 280, 84);
+  h.ride("undercroft"); h.mark("Undercroft: up from the Door", "undercroft", 232, 900);
+  h.descend(250, 288); h.walk(100); h.mark("Undercroft stair top", "undercroft", 200);
+  h.walk(36); h.door(h.enter, "ring");
+  h.mark("The Narthex, home from the Door", "ring", 280, 164);
+  assert.equal(game.room.id, "ring", "The run ends back in the Narthex");
   const saved = disk.load();
   assert(saved.kills.includes(0) && saved.locks.includes(0) && saved.gates[0] === "censer", "The victory, the paid gate and the broken lock are saved");
   assert(saved.checkpoint.room === "ring" && !(0 in saved.spent) && saved.deaths === 0, "Saved at the Ring with the Remembrance unspent and no deaths");

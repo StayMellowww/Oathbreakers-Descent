@@ -2,6 +2,7 @@
 // ritual, paid-gate resume and retry, the Remembrance claim (and a reload during it), the lock on
 // the Ring breaking once, and the fallen Keeper staying down. Story Vessels throughout, saved to a
 // memory store so each reload reads exactly what was written.
+import { DOOR_WATCH } from "../src/game/door.js";
 import assert from "node:assert/strict";
 import { CONFIG } from "../src/config.js";
 import { RELICS } from "../src/game/armory.js";
@@ -128,27 +129,33 @@ export function altarChecks() {
     while (!g.claim && ticks < 400) { still(g, 1); ticks++; }
     assert.equal(ticks, CLAIM.delay, `The claim begins ${CLAIM.delay} ticks after the kneel, once his line has shown`);
     const saved = disk.load();
-    assert(saved.kills.includes(0) && saved.checkpoint.room === "ring" && saved.locks.length === 0, "The victory and a Ring checkpoint are saved as the claim begins");
+    assert(saved.kills.includes(0) && saved.checkpoint.room === "door-hall" && saved.checkpoint.x === DOOR_WATCH.x && saved.locks.length === 0, "The victory and a checkpoint before the Great Door are saved as the claim begins");
     assert.equal(bossFrame(g)?.mode, "line", "His line shows over the claim");
 
-    // A reload during the claim: the Ring, the lock still to break, and it breaks once.
+    // A reload during the claim: before the Great Door, the lock still to break, and it breaks once.
     const reload = story(disk.load(), disk);
-    assert(reload.room.id === "ring" && reload.lockBreak?.wing === 0, "A reload during the claim resumes at the Ring, his lock about to break");
+    still(reload, 1);
+    assert(reload.room.id === "door-hall" && reload.player.x === DOOR_WATCH.x && reload.lockBreak?.wing === 0, "A reload during the claim resumes before the Great Door, his lock breaking");
     still(reload, LOCK_TICKS + 2);
     assert.deepEqual(disk.load().locks, [0], "The lock break is saved once seen");
-    reload.travel({ to: "west-walk", door: 1 }); reload.travel({ to: "ring", door: 1 });
+    reload.travel({ to: "undercroft", door: 2 }); reload.travel({ to: "door-hall", door: 1 });
+    reload.player.place(DOOR_WATCH.x, DOOR_WATCH.feet); reload.camera.reset(reload.room, reload.player); still(reload, 3);
     assert(!reload.lockBreak, "A broken lock does not break again");
 
     // The claim itself, run out in the first session (its saves now conflict with the reload's,
     // as two tabs would; the checks read the session).
     const x = g.player.x;
     let claimTicks = 0;
-    // Its 2,500 ms, then the fade to black on the way to the Ring.
+    // Its 2,500 ms, then the fade to black on the way down to the Great Door.
     while (g.fade?.kind !== "out" && claimTicks < 400) { g.step({ move: 1, jump: true }); claimTicks++; }
     assert.equal(g.claim.age, CLAIM.ticks, "The claim runs 2,500 ms");
     assert.equal(g.player.x, x, "The Vessel stands still through the claim");
-    for (let i = 0; i < 80 && (g.room.id !== "ring" || g.fade); i++) still(g, 1);
-    assert(g.room.id === "ring" && g.lockBreak?.wing === 0, "After the claim the Vessel is at the Ring and the lock breaks");
+    for (let i = 0; i < 80 && (g.room.id !== "door-hall" || g.fade); i++) still(g, 1);
+    still(g, 1);
+    assert(g.room.id === "door-hall" && g.player.x === DOOR_WATCH.x && g.lockBreak?.wing === 0, "After the claim the Vessel is before the Great Door and the lock breaks");
+    // The Door shows it: taut until the snap, then the chain falls and the lock is gone.
+    still(g, LOCK_TICKS + 2);
+    assert(!g.lockBreak && g.locksBroken.includes(0), "The lock is broken");
     out.claim = { delay: CLAIM.delay, ticks: CLAIM.ticks, lock: LOCK_TICKS };
   }
 

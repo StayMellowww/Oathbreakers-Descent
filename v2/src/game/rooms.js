@@ -25,7 +25,7 @@ const layouts = {
   // through it outward (face is the outward direction); an "enter" door opens on an Up press and
   // the arrival faces `face`. Each door names the room and door it leads to.
   ring: {
-    name: "Reliquary Ring", grid: ringGrid, art: "ring",
+    name: "Narthex Crossing", grid: ringGrid, art: "ring",
     keepClear: [[300, 72], [381, 34], [540, 30]], // the Ring, the font, the Keeper statue
     doors: {
       1: { to: "west-walk", door: 1, mode: "walk", face: -1 },

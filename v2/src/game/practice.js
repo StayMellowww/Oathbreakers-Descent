@@ -16,7 +16,7 @@ import { conversation } from "./npcs.js";
 import { equipWeapon } from "./weapons.js";
 import { owned } from "../engine/storage.js";
 import { LIFT, rideOffset, rideVeil } from "./lift.js";
-import { doorConversation, greatDoorAt } from "./door.js";
+import { DOOR_WATCH, doorConversation, doorInView, greatDoorAt } from "./door.js";
 
 // Rooms where the story Vessel's place is saved on arrival (until rest stations exist, 3.5): the
 // Narthex is safe ground, so arriving in it is a checkpoint. So is the Great Door hall (4.2).
@@ -262,13 +262,13 @@ export class Practice {
   }
 
   // A Keeper brought to his knees: once his line has shown, the claim begins. The story saves the
-  // victory and a Ring checkpoint before its first frame (a reload during the claim resumes at the
-  // Ring with the Keeper fallen and his lock still to break).
+  // victory and a checkpoint before the Great Door before its first frame (a reload during the claim
+  // resumes at the Door with the Keeper fallen and his lock still to break).
   beginClaim(actor) {
     const wing = this.room.wing, record = this.story;
     if (record) {
       if (!record.kills.includes(wing)) record.kills.push(wing);
-      record.checkpoint = { room: "ring", x: null, feet: null };
+      record.checkpoint = { room: "door-hall", x: DOOR_WATCH.x, feet: DOOR_WATCH.feet };
       this.player.hp = caps(record).hp;
       this.save();
     } else (this.practiceKills ??= new Set()).add(wing);
@@ -278,13 +278,18 @@ export class Practice {
     this.cue("claim", { wing });
   }
 
-  // After the claim: to the Ring, where the Keeper's lock breaks.
-  arriveAtRing() {
-    this.enter("ring");
+  // After the claim: down to the Great Door, the Vessel standing on the dais before it, where the
+  // Keeper's lock breaks. The Vessel takes the lift home itself.
+  arriveAtDoor() {
+    this.enter("door-hall");
+    this.player.place(DOOR_WATCH.x, DOOR_WATCH.feet);
+    this.player.b.facing = 1;
+    this.camera.reset(this.room, this.player);
+    this.safe = { x: this.player.x, feet: this.player.feet };
     this.fade = { kind: "in", age: 0, length: DOOR_FADE_IN };
   }
 
-  // At the Ring: the first fallen Keeper whose lock the Vessel has not yet seen break.
+  // Before the Door: the first fallen Keeper whose lock the Vessel has not yet seen break.
   beginLockBreak() {
     const wing = this.keepersDown.find(k => !this.locksBroken.includes(k));
     if (wing !== undefined && !this.lockBreak) this.lockBreak = { age: 0, wing };
@@ -307,9 +312,12 @@ export class Practice {
       if (c.age === CLAIM.ticks) {
         const keeperNow = this.room.actors?.find(a => a.spec.boss);
         if (keeperNow) keeperNow.cold = 1; // the Sin drawn out of him
-        this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT * 2, then: () => this.arriveAtRing() };
+        this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT * 2, then: () => this.arriveAtDoor() };
       }
     }
+    // A lock still to break breaks once the Vessel, standing, has the Door in view (after a claim, or
+    // on the first visit after an older save's claim), never in the dark or in the cage.
+    if (!this.lockBreak && this.room.greatDoor && !this.fade && !this.ride && !this.talk && this.player.b.grounded && doorInView(this.camera)) this.beginLockBreak();
     if (this.lockBreak && ++this.lockBreak.age === LOCK_CUE) this.cue("lock-break");
     if (this.lockBreak && this.lockBreak.age >= LOCK_TICKS) {
       const { wing } = this.lockBreak;
@@ -382,7 +390,6 @@ export class Practice {
     this.fade = null;
     this.resting = null;
     this.rite = this.claim = this.lockBreak = this.forging = this.saintOpen = this.ride = null;
-    if (id === "ring") this.beginLockBreak();
   }
 
   // 0 (clear) to 1 (black): how far the frame is veiled by a door or edge fade.
@@ -415,7 +422,6 @@ export class Practice {
     this.resting = null;
     this.fade = { kind: "in", age: 0, length: DOOR_FADE_IN };
     this.checkpoint();
-    if (this.room.id === "ring") this.beginLockBreak();
   }
 
   // Up at the lift's cage: the Vessel steps to the cage's centre and stands still; the gate drops and

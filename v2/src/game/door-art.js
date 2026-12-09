@@ -6,7 +6,7 @@
 // locks are the game's dark iron padlocks, never gold. Everything shown comes from the save (door.js).
 import { RELICS } from "./armory.js";
 import { GREAT_DOOR, doorState, medallionPosition } from "./door.js";
-import { RELIC_GLOW, lockPosition, ringBand, ringLocks, socketPosition } from "./ring-art.js";
+import { LOCK, RELIC_GLOW, lockPosition, ringBand, ringLocks, socketPosition } from "./ring-art.js";
 import { arch, archSpans, banner, chain, hash, IRON, STONE } from "./materials.js";
 import { candleCluster } from "./hub-detail.js";
 
@@ -159,25 +159,59 @@ function linkLine(rect, x0, y0, x1, y1, m) {
 // The chains that hold the leaves. An intact lock is chained taut to its staple on the frame. A
 // broken lock's chain has fallen: a short end still hangs from the staple, and the rest lies coiled
 // on the dais below it.
-function lockChains(rect, locks, tick) {
+// A lock breaking (game.lockBreak) keeps its chain taut until the snap, then the chain drops from the
+// Ring to the dais over FALL ticks before it lies in its heap.
+const FALL = 16;
+function lockChains(rect, locks, tick, breaking = null) {
   const { ring, feet, x } = GREAT_DOOR, m = { z: 0.24 };
   for (let i = 0; i < 7; i++) {
     const s = stapleFor(i), p = lockPosition(i, ring);
+    const since = breaking?.wing === i ? breaking.age - LOCK.shake : null;
+    if (since !== null && since >= 0 && since < FALL) {
+      // Falling: torn from the staple and the Ring at once, the whole length drops under gravity to the
+      // dais, where it lands in its heap.
+      const u = (since + 1) / FALL, low = Math.max(s.y, p.y - 8), dy = Math.round((feet - 4 - low) * u * u);
+      rect(s.x - 3, s.y - 3, 7, 6, IRON.dark, m);
+      rect(s.x - 2, s.y - 2, 5, 4, IRON.base, m);
+      linkLine(rect, s.x, s.y + dy, p.x, p.y - 8 + dy, m);
+      continue;
+    }
     // The staple: an iron eye leaded into the stone.
     rect(s.x - 3, s.y - 3, 7, 6, IRON.dark, m);
     rect(s.x - 2, s.y - 2, 5, 4, IRON.base, m);
     rect(s.x - 2, s.y - 2, 5, 1, IRON.light, m);
     if (!locks.has(i)) { linkLine(rect, s.x, s.y, p.x, p.y - 8, m); continue; }
     linkLine(rect, s.x, s.y + 3, s.x + Math.round(Math.sin(tick * 0.03 + i)), s.y + 9, m);
-    // The fallen length, heaped on the threshold under its side of the Ring.
-    const hx = i === 0 ? x + 6 : p.x + (s.x > x ? 6 : -6), hm = { z: 0.21 };
-    // A mound of links four courses high (8 px), lit on top, with one end trailing off it.
-    for (const [w, dy] of [[17, 2], [14, 4], [9, 6], [5, 8]]) for (let k = 0; k < w; k += 3) {
-      rect(hx - (w >> 1) + k, feet - dy, 3, 2, IRON.dark, hm);
-      rect(hx - (w >> 1) + k, feet - dy, 2, 1, LINK_LIGHT, hm);
-      rect(hx - (w >> 1) + k + 1, feet - dy + 1, 1, 1, LINK, hm);
+    // The fallen length, heaped on the threshold under its lock.
+    chainHeap(rect, heapX(i), feet, since === null ? null : since - FALL);
+  }
+}
+
+// Where a lock's fallen chain lies: straight under the lock, a little toward its own side.
+function heapX(i) {
+  const { ring, x } = GREAT_DOOR, p = lockPosition(i, ring);
+  return i === 0 ? x : p.x + (p.x > x ? 4 : -4);
+}
+
+// A heap of chain on the dais: three courses of links (about 16 x 6 px), each link lit lavender on
+// its top edge, on a dark contact shadow, with one end trailing off. Just landed (`since` ticks), a
+// mauve puff of dust rises round it.
+function chainHeap(rect, hx, feet, since = null) {
+  const m = { z: 0.21 };
+  rect(hx - 10, feet - 1, 21, 1, [0.03, 0.03, 0.05], m);
+  for (const [w, dy] of [[17, 3], [12, 5], [7, 7]]) for (let k = 0; k < w; k += 3) {
+    const lx = hx - (w >> 1) + k;
+    rect(lx, feet - dy, 3, 2, LINK, m);
+    rect(lx, feet - dy, 3, 1, FRAME_LIT, { ...m, e: 0.12 });
+    rect(lx + 2, feet - dy + 1, 1, 1, IRON.dark, m);
+  }
+  linkLine(rect, hx + 9, feet - 2, hx + 16, feet - 1, m);
+  if (since !== null && since >= 0 && since < 8) {
+    const u = since / 8;
+    for (let k = -3; k <= 3; k++) {
+      const h = Math.max(1, Math.round((3 - Math.abs(k)) * (1 - u) + 2 * u));
+      rect(hx + k * Math.round(4 + 6 * u), feet - 3 - Math.round(5 * u) - h, 3, h, [0.56, 0.50, 0.70], { z: 0.2, e: 0.1 * (1 - u) });
     }
-    linkLine(rect, hx + 7, feet - 2, hx + 14, feet - 1, hm);
   }
 }
 
@@ -368,9 +402,12 @@ export function paintGreatDoor(rect, game, tick) {
   archivolt(rect);
   leaves(rect);
   for (let i = 0; i < 7; i++) medallion(rect, i, lit.has(i), tick);
-  lockChains(rect, locks, tick);
+  // A lock breaking now: its chain lets go at the snap; the Ring's own art heats and springs it.
+  const breaking = game.lockBreak ?? null, fallen = new Set(locks);
+  if (breaking && breaking.age >= LOCK.shake + FALL) fallen.add(breaking.wing);
+  lockChains(rect, fallen, tick, breaking);
   ringBand(rect, sockets, tick, ring, false);
-  ringLocks(rect, { locksBroken: [...locks], lockBreak: null }, tick, ring);
+  ringLocks(rect, { locksBroken: [...locks], lockBreak: breaking }, tick, ring);
   candleCluster(rect, x - 118, feet, tick, 41, 4);
   candleCluster(rect, x + 118, feet, tick, 42, 4);
   candleStand(rect, x - 188, feet, 46, tick, 43);
@@ -383,6 +420,12 @@ export function greatDoorLights(game, tick) {
   const { sockets, lit } = doorState(game);
   const { x, feet, ring } = GREAT_DOOR, lights = [];
   for (const i of lit) { const p = medallionPosition(i); lights.push({ x: p.x, y: p.y, radius: 48, color: AMBER, intensity: 0.9, shadow: false, medallion: i }); }
+  // The breaking lock glows as it heats and flares at the snap.
+  const b = game.lockBreak;
+  if (b && b.age >= LOCK.heat - 20 && b.age < LOCK.shake + 30) {
+    const p = lockPosition(b.wing, ring), k = b.age < LOCK.shake ? (b.age - LOCK.heat + 20) / 36 : 1 - (b.age - LOCK.shake) / 30;
+    lights.push({ x: p.x, y: p.y, radius: 50 + (b.age >= LOCK.shake ? 40 : 0), color: [1.0, 0.72, 0.42], intensity: 0.8 + 2.4 * Math.max(0, k), shadow: false, breaking: b.wing });
+  }
   RELICS.forEach((relic, i) => {
     if (!sockets.has(relic.id)) return;
     const s = socketPosition(i, ring);

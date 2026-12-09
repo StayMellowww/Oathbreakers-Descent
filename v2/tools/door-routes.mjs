@@ -7,6 +7,7 @@ import assert from "node:assert/strict";
 import { RELICS } from "../src/game/armory.js";
 import { Practice } from "../src/game/practice.js";
 import { LIFT, gateOpen } from "../src/game/lift.js";
+import { LOCK_TICKS } from "../src/game/altar.js";
 import { doorState, medallionPosition } from "../src/game/door.js";
 import { DOOR_INK, paintGreatDoor, stapleFor } from "../src/game/door-art.js";
 import { GREAT_DOOR } from "../src/game/door.js";
@@ -98,10 +99,16 @@ export function doorChecks() {
   const states = [];
   // kills, locks broken, Relics given: a fresh game; one Keeper down; one fallen but his lock not yet
   // seen to break (the break moves to the Door in 4.3); four; six; Relics given with no kills; all seven.
-  for (const [k, l, r] of [[0, 0, 0], [1, 1, 1], [1, 0, 1], [4, 4, 4], [6, 6, 6], [0, 0, 3], [7, 7, 7]]) {
+  for (let [k, l, r] of [[0, 0, 0], [1, 1, 1], [1, 0, 1], [4, 4, 4], [6, 6, 6], [0, 0, 3], [7, 7, 7]]) {
     const gates = RELICS.map((relic, i) => i < r ? relic.id : null);
     const { g } = campaign("door-hall", 1000, 240, { kills: first(k), locks: first(l), gates });
     still(g, 2);
+    // A Keeper fallen whose lock has not broken: standing before the Door, it breaks now, once.
+    if (k > l) {
+      assert.equal(g.lockBreak?.wing, l, `Before the Door, the fallen Keeper's lock breaks (${k} kills, ${l} locks)`);
+      still(g, LOCK_TICKS + 2);
+      l = k;
+    }
     const s = doorState(g);
     assert(same([...s.lit], first(k)) && same([...s.locks], first(l)) && same([...s.sockets], gates.filter(Boolean)), `The Door reads the save (${k} kills, ${l} locks, ${r} Relics)`);
     const rects = drawn(g);
@@ -147,4 +154,36 @@ export function doorChecks() {
   p.practiceKills = new Set([0]); p.practiceLocks = new Set([0]);
   assert(doorState(p).lit.has(0) && doorState(p).locks.has(0), "In practice the session's win lights Wrath's medallion and breaks his lock");
   return { states };
+}
+
+// 4.3: older saves. A record from Milestone 3 loads with its lock already broken, and the Door shows
+// it so. A record saved during a claim before 4.3 (its checkpoint at the Ring, the lock still to
+// break) loads in the Narthex with nothing breaking there; the lock breaks the first time the Vessel
+// sees the Door, once, with its light, and the Door is drawn mid-break.
+export function oldSaveChecks() {
+  const m3 = campaign("ring", 300, 280, { gates: ["censer", null, null, null, null, null, null], kills: [0], locks: [0] });
+  still(m3.g, 3);
+  assert(m3.g.room.id === "ring" && !m3.g.lockBreak, "A Milestone 3 record loads in the Narthex");
+  assert(doorState(m3.g).locks.has(0) && doorState(m3.g).lit.has(0), "Its lock is already broken and Wrath's medallion burns");
+
+  const disk = new Saves(memoryStore()), record = newCampaign();
+  Object.assign(record, { gates: ["censer", null, null, null, null, null, null], kills: [0], locks: [], checkpoint: { room: "ring", x: null, feet: null } });
+  disk.write(record);
+  const g = new Practice(() => {}, "ring", { campaign: disk.load(), persist: r => disk.write(r) });
+  still(g, 30);
+  assert(g.room.id === "ring" && !g.lockBreak, "A claim saved before 4.3 resumes in the Narthex; no lock breaks there");
+  g.travel({ to: "door-hall", door: 1 }); still(g, 40);
+  assert(!g.lockBreak, "Nor at the lift landing, with the Door off screen");
+  let walked = 0;
+  for (; walked < 900 && !g.lockBreak; walked++) g.step({ move: 1 });
+  assert(g.lockBreak?.wing === 0 && g.camera.x + 640 >= GREAT_DOOR.x + GREAT_DOOR.half, "The lock breaks once the whole Door is in view");
+  for (let i = 0; i < 60 && g.lockBreak.age < 40; i++) g.step({ move: 0 });
+  const lights = paintGreybox({ layer() {}, rect() {} }, g, 640, 360).lights;
+  assert(lights.some(l => l.breaking === 0), "The breaking lock glows on the Door");
+  still(g, 80);
+  assert(!g.lockBreak && same(disk.load().locks, [0]), "The break is saved");
+  g.travel({ to: "undercroft", door: 2 }); g.travel({ to: "door-hall", door: 1 });
+  for (let i = 0; i < 900 && !g.lockBreak; i++) g.step({ move: 1 });
+  assert(!g.lockBreak, "It never breaks twice");
+  return { walked };
 }
