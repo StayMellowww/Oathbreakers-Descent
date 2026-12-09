@@ -660,3 +660,18 @@
   - The Reliquary Ring is taken out of the Narthex crossing and now appears only on the Great Door. The crossing's light check is updated to match.
   - One critic check: Pass.
 - The owner approved 4.2 (2026-12-07).
+
+## 2026-12-09 · Milestone 4.3 Moving the Ring
+
+- **The Reliquary Ring now lives only on the Great Door.**
+  - A claim now saves a checkpoint on the Door's dais and fades down to the Door hall instead of the crossing.
+  - The Keeper's lock then breaks on the Door's Ring: it heats, cracks and snaps; its chain falls whole to the dais and heaps with a dust puff; the shackle springs open; and the halves fall away as hot debris.
+  - The Vessel takes the lift home itself.
+- **When a pending lock breaks.** It breaks only while the Vessel stands with the whole Door in view, never during a fade or inside the cage. A claim saved before 4.3 therefore breaks its lock the first time the Door is seen.
+- **The Narthex crossing** has lost the Ring and its socket and lock lights. It is named Narthex Crossing, and its room id (`ring`) and the save format are unchanged.
+- **The verifier**:
+  - the altar, claim and Wrath-route proofs now end at the Door;
+  - the campaign run rides home from the Door to the Narthex (41 checkpoints);
+  - the new `oldSaveChecks` covers a Milestone 3 record and a claim saved before 4.3;
+  - the Door states include the fallen-but-unbroken state.
+- **Captures and critics:** the lock-break captures moved to the Door. Two critic rounds were run: Pass. [Review](../docs/reviews/m04-ring.md)

@@ -42,7 +42,17 @@ Step 4.3 of [M4-BUILD](../design/M4-BUILD.md). The Reliquary Ring now lives only
 
 ## Critic rounds
 
-CRITIC
+- **Round 1** ([critic-r1](m04/ring/critic-r1.md), captures [r1](m04/ring/r1/)): Pass after fixes. The heat, crack, snap and sprung shackle read on the Door at least as well as on the old Ring, and the Narthex reads as complete without it. The Must: the fallen chain heap did not read at 1x.
+  - It is now three courses of lavender-lit links on a contact shadow, straight under the lock, with a dust puff as it lands.
+  - The snapped chain also falls whole from the staple to the dais.
+  - The Vessel watches from x 956, clear of the chains.
+  - The falling lock halves have hot torn edges.
+- **Round 2** ([critic-r2](m04/ring/critic-r2.md), captures [r2](m04/ring/r2/)): Pass, with no Musts. Its one optional Should was applied: the two falling halves read like a pair of candles, so they now fall staggered and tilted, hot only on their torn edges. That fix was checked by the builder in the r2 lock-fall capture.
+
+Waived, by design:
+- The top socket keeps a red-orange glow after the break. That is the impaled Censer's own Relic glow, not lock heat.
+- The sprung shackle stays on the rim, as approved in Milestone 3.
+- The Narthex's centre is left bare, as the owner asked when the Ring was removed.
 
 ## Builder's choices for the owner
 
