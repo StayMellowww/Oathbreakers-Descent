@@ -35,7 +35,9 @@ An independent critic viewed every image at full size ([full review with coordin
 
 ## Open for the owner
 
-- **Aurelia's halo.** The critic advises a thin, intact cold-gold ring, not the Vessel's thorned lavender one, with a gold visor and one vertical pale-gold slit for her face. The prompt asked for a cracked gilded halo; the owner decides.
-- **A round 2 for Aurelia's tells** (optional, 4 Nano Banana Edit images, about $0.16) would give one sheet drawn on her turnaround. The batch's approval covers about $0.03 more, so this needs a new yes. Without it, her tells are built from tells-a frame 1 and tells-b frames 2–4, with her body redrawn from turn-c.
+## Owner decisions (2026-12-09)
+
+- **Aurelia's halo is a cracked white ring of light:** not the Vessel's thorned lavender halo, and not gold.
+- **No round 2.** Her tells are built from tells-a frame 1 and tells-b frames 2–4, with her body redrawn from turn-c. 4.5a spent about $0.77.
 
 No generated pixels ship. These guide the code-drawn Sentinel, Moth, Aurelia and rooms in the next steps of 4.5.

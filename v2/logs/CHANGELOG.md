@@ -699,4 +699,4 @@
   - 16 Nano Banana Edit images: Choir Sentinel, Bell Moth, Aurelia's turnaround and her tells.
   - 12 FLUX.2 Flash Edit images: Pilgrim Landing, Bell Shaft, Choir Landing and the Gilded Spire trial.
 - **The picks:** an independent critic picked one study for every subject. The picks are locked in `refs/locked/` with their notes. [Review](../docs/reviews/m04-spire-references.md)
-- **Open for the owner:** Aurelia's halo, and an optional round 2 for her tells (about $0.16).
+- **Owner decisions:** Aurelia's halo is a cracked white ring of light, and there is no round 2 for her tells.
