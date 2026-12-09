@@ -690,3 +690,4 @@
 - It was drawn from the locked open-a reference; no motion study was bought.
 - **The verifier**: the new `openingChecks` covers the seven-lock save, the phase order, the hold, the sounds, the light budget, the save and reload, six locks staying shut, the seventh lock breaking first, practice, and the save validation. The Door-state proof reads the all-seven Door as open.
 - **Captures and critics:** six captures (open-blaze, -split, -swing, -done, -read and -six). Three critic rounds were run. [Review](../docs/reviews/m04-open.md)
+- The owner approved 4.4 (2026-12-09).
