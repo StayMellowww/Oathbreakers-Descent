@@ -3,7 +3,7 @@
 import { hitsBox, rect } from "../engine/physics.js";
 
 export const A = {
-  hp: 840, halfHp: 420, ward: 8, seal: 112, left: 32, right: 608, bell: 320, listenHem: 176,
+  hp: 1080, halfHp: 540, ward: 8, seal: 112, left: 32, right: 608, bell: 320, listenHem: 176,
   floor: 312, step: 80, high: 72, ledge: 48, perch: 68, hemGap: 4,
   roof: 16, roofEnd: 90, clearance: 40,
   // Flight: top speed and how hard she gathers and sheds it, the height of her arc between perches.

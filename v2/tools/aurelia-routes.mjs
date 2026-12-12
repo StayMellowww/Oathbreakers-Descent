@@ -131,7 +131,7 @@ export function clearAurelia(g, mode = "recovery", trace = null) {
     });
   }
   assert.equal(a.state, "defeated", JSON.stringify({ state: a.state, hp: a.hp, uses, hits, x: p.x, feet: p.feet }));
-  assert.equal(Object.values(hits).reduce((sum, n) => sum + n, 0), 42);
+  assert.equal(Object.values(hits).reduce((sum, n) => sum + n, 0), A.hp / 20);
   assert(states.has("phase") && states.has("ascent") && uses.descent && uses.reply, JSON.stringify({ uses, hits }));
   assert(!g.room.sealed && !g.claim);
   if (mode === "pursuit") assert(refused && uses.dive && a.staggers && intercepts && (!p.has("wings") || wingsUsed));
@@ -439,7 +439,7 @@ function retry() {
     const jump = gap > 0 && guard.state === "tell" && guard.timer === SENTINEL.tell - 6;
     return { move: Number(gap < 0 || gap > 52 || !g.player.b.grounded || jump || guard.state === "recover"), jump };
   });
-  assert.equal(g.player.hp, hp); assert(!g.room.sealed && boss(g).hp === 840 && !bossFrame(g));
+  assert.equal(g.player.hp, hp); assert(!g.room.sealed && boss(g).hp === A.hp && !bossFrame(g));
   const ticks = g.tick - start;
   clearAurelia(g);
   // Leave through the actual door and come back, past the Wrath claim's automatic delay.
@@ -669,6 +669,34 @@ function mashing() {
   return left;
 }
 
+// The length she is tuned to: a practised player who reacts late, takes two cuts an opening at
+// most and lets about one in seven go by. The design asks for 100 to 115 seconds.
+function learnedPace() {
+  const times = [11, 222, 3333, 44444, 555555, 6666, 77, 888].map(seed => {
+    const g = atDoor(false), a = boss(g), hp = g.player.hp, clock = new GameClock();
+    let now = 0, from = 0, left = 0;
+    const chance = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+    clock.advance(0, () => 0);
+    while (a.alive && now < 240000) {
+      now += STEP_MS;
+      clock.advance(now, () => {
+        const input = answer(g, "recovery"), before = a.hp;
+        if (a.state === "tell" && a.timer === 1) left = chance() < 0.15 ? 0 : 2;
+        if (left <= 0 || a.timer < 10) delete input.command;
+        if (!from && a.state !== "dormant") from = now;
+        const stop = g.step(input);
+        if (a.hp < before) left--;
+        return stop;
+      });
+    }
+    assert(!a.alive && g.player.hp === hp);
+    return (now - from) / 1000;
+  });
+  const mean = times.reduce((sum, s) => sum + s, 0) / times.length;
+  assert(mean >= 100 && mean <= 115, `A practised clear takes ${mean.toFixed(1)} s`);
+  return +mean.toFixed(1);
+}
+
 export function aureliaChecks() {
   const clears = [];
   for (const wings of [false, true]) for (const mode of ["single", "recovery", "pursuit"]) {
@@ -676,8 +704,9 @@ export function aureliaChecks() {
     assert.equal(g.player.soul, 0); assert.equal(g.player.wornCount, Number(wings)); assert.equal(g.player.weapon, 0);
     clears.push({ wings, ...clearAurelia(g, mode) });
   }
+  const pace = learnedPace();
   avoidance(); nativeReply(); nativeShapes(); cueSchedule(); staggerWindow();
-  return { clears, seals: sealChecks(), standing: standingSweep(), windows: moveWindows(), claims: claims(), thresholds: thresholds(),
+  return { clears, pace, seals: sealChecks(), standing: standingSweep(), windows: moveWindows(), claims: claims(), thresholds: thresholds(),
     roof: roofAndWings(), mashing: mashing(), retryTicks: retry() };
 }
 
