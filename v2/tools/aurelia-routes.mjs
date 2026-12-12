@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import { drawAurelia } from "../src/game/aurelia-art.js";
+import { LIVE } from "../src/game/aurelia-fx.js";
 import { SENTINEL } from "../src/game/spire-actors.js";
 import { GameClock } from "../src/engine/clock.js";
 import { CathedralAudio, FOLEY } from "../src/engine/audio.js";
@@ -561,28 +562,57 @@ function roofAndWings() {
   return runs;
 }
 
+// The art against the rules, on the native pixel grid. Live ink (the colours kept for shapes that
+// can hurt) is drawn only while a strike is live, never leaves its damage boxes, and reaches all
+// four sides of each, so the picture is the hitbox. Runs every move through a whole exchange.
+const ink = a => { const rows = []; drawAurelia((x, y, w, h, c) => {
+  const X = Math.round(x), Y = Math.round(y); rows.push([X, Y, Math.round(x + w) - X, Math.round(y + h) - Y, c]); // as the renderer snaps it
+}, a); return rows; };
+function liveInk(a) {
+  const boxes = aureliaHazards(a), live = ink(a).filter(r => LIVE.has(r[4])), where = `${a.move}/${a.state}/${a.timer}`;
+  if (!boxes.length) { assert.equal(live.length, 0, `Live ink with nothing live: ${where}`); return 0; }
+  const within = ([x, y, w, h], b) => x >= Math.round(b.x) && y >= Math.round(b.y) && x + w <= Math.round(b.x + b.w) && y + h <= Math.round(b.y + b.h);
+  for (const r of live) assert(boxes.some(b => within(r, b)), `Live ink outside its box: ${where} ${r.slice(0, 4)} ${JSON.stringify(boxes)}`);
+  for (const b of boxes) {
+    const mine = live.filter(r => within(r, b)), x0 = Math.min(...mine.map(r => r[0])), y0 = Math.min(...mine.map(r => r[1]));
+    const x1 = Math.max(...mine.map(r => r[0] + r[2])), y1 = Math.max(...mine.map(r => r[1] + r[3]));
+    assert.deepEqual([x0, y0, x1, y1], [b.x, b.y, b.x + b.w, b.y + b.h].map(Math.round), `Live ink falls short: ${where}`);
+  }
+  return 1;
+}
 function nativeReply() {
-  // Sample the actual stand-in rectangles on the native pixel grid, with no HUD or audio.
-  // The gold top edge names the half. Both red vertical edges during the strike must
-  // coincide with the collision rectangle; all live ink stays within it.
   for (const side of [-1, 1]) for (const u of [4, 24, 24.01, 51.99]) {
     const g = exchange(fromWall(side, u), 152, 2, "hymn"), a = boss(g);
     a.replyDue = true; const expected = u <= 24 ? 0 : 1;
     pose(g, "reply"); assert.equal(a.half, expected);
     const left = Math.min(fromWall(side, expected * 24), fromWall(side, expected * 24 + 24));
-    const calls = () => {
-      const rows = []; drawAurelia((x, y, w, h, c) => rows.push([x, y, w, h, c]), a);
-      return rows;
-    };
-    const live = r => r[4][0] === 1 && r[4][1] === .32;
-    assert(!calls().some(live));
-    assert(calls().some(([x,y,w,h]) => x === left && w === 24 && y + h === 152));
-    until(g, () => a.state === "active", () => answer(g, "avoid"));
-    const area = calls().filter(live);
-    assert(area.some(([x,y,w,h]) => x === left && y === 96 && w === 24 && h === 1));
-    assert(area.every(([x,y,w,h]) => x >= left && x + w <= left + 24 && y >= 96 && y + h <= 152));
-    until(g, () => a.state === "recover"); assert(!calls().some(live));
+    // The warning names the half on its own lip before anything is live.
+    assert(ink(a).some(([x, y, w, h]) => x === left && w === 24 && y === 152 && h === 1));
+    until(g, () => { liveInk(a); return a.state === "active"; }, () => answer(g, "avoid"));
+    until(g, () => { liveInk(a); return a.state === "recover"; });
   }
+}
+function nativeShapes() {
+  const seen = {};
+  for (const mode of ["single", "pursuit"]) {
+    const g = atDoor(false), a = boss(g);
+    for (let i = 0; i < 12000 && a.alive; i++) { g.step(answer(g, mode)); if (a.alive && liveInk(a)) seen[a.move] = (seen[a.move] ?? 0) + 1; }
+    assert(!a.alive);
+  }
+  // Her Dive onto the floor and onto a ledge, in each phase, at a whole and a fractional centre.
+  for (const phase of [1, 2]) for (const [x, feet] of [[200, A.floor], [417.4, A.floor], [fromWall(1, 20.3), 232]]) {
+    const g = exchange(x, feet, phase, "hymn"), a = boss(g); a.missed = true; pose(g, "dive");
+    until(g, () => { liveInk(a); return a.state === "active"; });
+    until(g, () => { if (liveInk(a)) seen.dive = 1; g.player.hp = 3; return a.state !== "active"; });
+  }
+  // An unanswered Hymn on the floor and on a ledge.
+  for (const feet of [A.floor, 232]) {
+    const g = exchange(fromWall(-1, 40), feet, 1, "wing"), a = boss(g);
+    until(g, () => a.state === "active"); assert.equal(a.move, "hymn");
+    until(g, () => { liveInk(a); g.player.hp = 3; return a.state !== "active"; });
+    seen.hymn = (seen.hymn ?? 0) + 1;
+  }
+  assert.deepEqual(Object.keys(seen).sort(), ["descent", "dive", "hymn", "reply", "wing"]);
 }
 
 function cueSchedule() {
@@ -641,7 +671,7 @@ export function aureliaChecks() {
     assert.equal(g.player.soul, 0); assert.equal(g.player.wornCount, Number(wings)); assert.equal(g.player.weapon, 0);
     clears.push({ wings, ...clearAurelia(g, mode) });
   }
-  avoidance(); nativeReply(); cueSchedule(); staggerWindow();
+  avoidance(); nativeReply(); nativeShapes(); cueSchedule(); staggerWindow();
   return { clears, seals: sealChecks(), standing: standingSweep(), windows: moveWindows(), claims: claims(), thresholds: thresholds(),
     roof: roofAndWings(), mashing: mashing(), retryTicks: retry() };
 }

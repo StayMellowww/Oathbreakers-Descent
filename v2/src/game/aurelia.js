@@ -170,6 +170,10 @@ function finish(a, game) {
 }
 
 function recover(a, game) {
+  if (a.move === "dive" || a.move === "descent") {
+    Object.assign(a.struck, { landed: a.age, x: a.x, surface: a.move === "dive" ? a.surface : A.floor });
+    game.camera?.jolt(4);
+  }
   // Hits made while kneeling or before the next completed attack cannot chain staggers.
   if (!a.staggerArmed) { a.staggerArmed = true; a.hits.length = 0; }
   go(a, "recover");
@@ -179,7 +183,7 @@ function recover(a, game) {
 
 function ascend(a, game, claimed) {
   a.missed = !claimed; a.ascentFrom = a.feet;
-  if (claimed) { game.cue("aurelia-claim"); game.cue("aurelia-silence"); }
+  if (claimed) { a.claim = { at: a.age, x: game.player.x, y: a.surface - A.step, side: a.side }; game.cue("aurelia-claim"); game.cue("aurelia-silence"); }
   go(a, "ascent");
   rise(a);
 }
@@ -239,6 +243,9 @@ function fight(a, game) {
         if (a.timer < a.deadline) break;
       } else if (a.timer <= timing(a, "tell")) break;
       go(a, "active"); game.cue(`aurelia-${a.move}-strike`);
+      // Where and when the blow fell, for the dust and feathers that outlast it.
+      a.struck = { move: a.move, at: a.age, live: A[a.move].active?.[a.phase - 1] ?? A[a.move].active ?? 0, x: a.x, feet: a.feet, face: a.face, side: a.side, surface: a.surface };
+      if (a.move !== "dive") game.camera?.jolt(a.move === "wing" ? 2 : 3);
       active(a, game); break;
     case "active": active(a, game); break;
     case "ascent":

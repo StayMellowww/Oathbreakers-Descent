@@ -11,6 +11,7 @@
 //                     lectern; the rest shrine; the sealed gilded door to the belfry
 //   Choir Archive     the book presses and the reading gallery between its end walls
 //   Gilded Spire      the open belfry: three arches onto the sky, the great bell on its straps
+import { aureliaTremor } from "./aurelia-fx.js";
 import { hash } from "./materials.js";
 import { REST_TICKS } from "./practice.js";
 
@@ -423,14 +424,21 @@ export const SPIRE_ROOMS = {
       for (let x = 92; x < 548; x += 12) rect(x, 147, 5, 4, NEAR_DARK, sm);
       rect(88, 142, 464, 5, NEAR, sm);
       rect(88, 144, 464, 1, GILT.dark, { ...sm, e: 0.06 });
-      giltBeam(rect, 32, 608, 14, 12, 0.32);
+      // Stone that Aurelia sounds shakes where it stands: the roof beam here, the galleries below.
+      const keeper = room.actors?.find(a => a.kind === "aurelia"), tremor = aureliaTremor(keeper, tick);
+      giltBeam(rect, 32, 608, 14 + (tremor.find(q => q.roof)?.dy ?? 0), 12, 0.32);
       // The headstock and straps.
       const bm = { z: 0.31 };
       for (const sx of [306, 331]) { rect(sx, 26, 3, 14, TIMBER.light, bm); rect(sx, 30, 3, 1, GILT.base, { ...bm, e: 0.15 }); rect(sx, 36, 3, 1, GILT.base, { ...bm, e: 0.15 }); }
       rect(298, 38, 44, 6, TIMBER.base, bm); rect(298, 38, 44, 1, TIMBER.light, bm); rect(298, 43, 44, 1, GILT.dark, bm);
-      bronzeBell(rect, 320, 44, 64, 0.31, Math.sin(tick * 0.012) * 0.4);
+      bronzeBell(rect, 320, 44, 64, 0.31, Math.sin(tick * 0.012) * 0.4 + (tremor.some(q => q.roof) ? Math.sin(tick * 0.12) * 1.2 : 0));
       // Every gallery is corbelled out of the belfry's side walls.
-      spireSolids(rect, room, this.lips, this.seed, kit, [[24, 32, 0, 312], [608, 616, 0, 312]]);
+      const shaken = tremor.filter(q => !q.roof);
+      const stone = !shaken.length ? rect : (x, y, w, h, c, m) => {
+        const q = w <= 48 && shaken.find(q => y >= q.y && y < q.y + 31 && (q.side < 0 ? x >= 32 && x + w <= 80 : x >= 560 && x + w <= 608));
+        return q ? rect(x + q.dx, y + q.dy, w, h, c, m) : rect(x, y, w, h, c, m);
+      };
+      spireSolids(stone, room, this.lips, this.seed, kit, [[24, 32, 0, 312], [608, 616, 0, 312]]);
       // The way out, cut through the west wall: a dark passage lit violet from the choir.
       const m = { z: 0.185, o: 1 };
       for (let y = 268; y < 312; y++) {

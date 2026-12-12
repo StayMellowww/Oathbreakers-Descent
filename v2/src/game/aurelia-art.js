@@ -6,7 +6,8 @@
 // She is a jointed figure painted into a small pixel buffer, part over part, then outlined and
 // written out as runs. Every joint chases its pose instead of jumping to it, the robe trails her
 // flight, and the wings beat harder the more lift she needs.
-import { A, aureliaHazards, aureliaMark, fromWall } from "./aurelia.js";
+import { A } from "./aurelia.js";
+import { aureliaEffectLights, drawAureliaEffects } from "./aurelia-fx.js";
 
 // ---- Palette: [base, lit, dark] and how much each glows on its own in the dim belfry -------------
 const mat = (base, lit, dark, e = 0.2) => ({ base, lit, dark, e });
@@ -119,13 +120,13 @@ function poseOf(a) {
       if (!live) set({ lean: -0.16, wing: 1.25 + 0.15 * Math.min(1, t / 20), open: 1.25, sweep: 1, beat: 0, hx: 7, hy: -34, staff: 0, fx: 6, fy: -38, bow: -0.1 });
       else set({ lean: 0.34, wing: -0.75, open: 1.3, sweep: 1, beat: 0, hx: 8, hy: -32, staff: 0.1, fx: -10, fy: -30, snap: 0.5 });
     } else if (a.move === "dive") {
-      set(live ? { lean: 1.5, legs: 0.9, bow: 0.2, wing: 1.5, open: 0.35, sweep: -0.9, beat: 0, hx: 8, hy: -12, staff: lerp(1.6, 2.9, clamp((a.surface - a.feet - 6) / 30, 0, 1)), grip: 0.55, fx: 2, fy: -14, drop: 14, snap: 0.35 }
-        : { lean: 1.15, legs: 0.75, bow: 0.2, wing: 1.35, open: 0.6, sweep: -0.7, beat: 0.05, hx: 12, hy: -18, staff: 2.7, grip: 0.4, fx: 4, fy: -18, drop: 12 });
+      set(live ? { lean: 1.5, legs: 0.9, bow: 0.2, wing: 1.5, open: 0.35, sweep: -0.9, beat: 0, hx: -2, hy: -13 - clamp(6 - (a.surface - a.feet), 0, 6), staff: 2.95, grip: 0.9, fx: 2, fy: -14, drop: 14, snap: 0.35 }
+        : { lean: 1.15, legs: 0.75, bow: 0.2, wing: 1.35, open: 0.6, sweep: -0.7, beat: 0.05, hx: 2, hy: -20, staff: 2.95, grip: 0.8, fx: 6, fy: -18, drop: 12 });
     } else if (a.move === "hymn") set({ lean: -0.12, bow: -0.22, wing: 0.9, open: 1.1, beat: 0.22, rate: 0.09, hx: 14, hy: -50, staff: 0.0, grip: 0.45, fx: -15, fy: -58 });
-    else if (a.move === "reply") set(live ? { lean: 0.26, wing: 0.5, hx: 17, hy: -28, staff: 1.75, grip: 0.3, snap: 0.5 } : { lean: -0.1, wing: 1.0, hx: 12, hy: -40, staff: 0.9 + 0.25 * Math.min(1, t / 24), grip: 0.35, beat: 0.16, fx: 4, fy: -38 });
+    else if (a.move === "reply") set(live ? { lean: 0.26, wing: 0.5, hx: a.half ? 12 : 17, hy: -26, staff: 1.95, grip: a.half ? 0.76 : 0.42, snap: 0.5 } : { lean: -0.1, wing: 1.0, hx: 12, hy: -40, staff: 0.9 + 0.25 * Math.min(1, t / 24), grip: 0.35, beat: 0.16, fx: 4, fy: -38 });
     else if (a.move === "descent") {
       const k = clamp((a.feet - A.descent.start) / (A.descent.skim - A.descent.start), 0, 1);
-      set(live ? { lean: lerp(1.0, 1.35, 1 - k), legs: 1.15, bow: -0.35, wing: lerp(1.45, 0.45, k), open: lerp(0.6, 1.15, k), sweep: -0.75, beat: 0.06 + 0.2 * k, rate: 0.2, hx: 16, hy: -18, staff: 1.75, grip: 0.4, fx: -2, fy: -18, drop: 12 }
+      set(live ? { lean: lerp(1.0, 1.35, 1 - k), legs: 1.15, bow: -0.35, wing: lerp(1.45, 0.45, k), open: lerp(0.6, 1.15, k), sweep: -0.75, beat: 0.06 + 0.2 * k, rate: 0.2, hx: -5, hy: -12 - clamp(6 - (A.floor - a.feet), 0, 6), staff: 2.7, grip: 0.92, fx: 8, fy: -14, drop: 12 }
         : { lean: 1.3, legs: 1.0, bow: -0.55, wing: 0.12, open: 0.7, sweep: -0.8, beat: 0.06, rate: 0.08, hx: 15, hy: -14, staff: 1.2, grip: 0.4, fx: 2, fy: -8, drop: 14 });
     }
   } else if (s === "recover") {
@@ -190,7 +191,6 @@ function wing(S, root, r, s, far) {
 
 // ---- The figure -----------------------------------------------------------------------------------
 export function drawAurelia(rect, a, tick) {
-  drawStandIns(rect, a);
   const r = rigOf(a), turn = Math.abs(r.yaw) < 0.25 ? 0.25 : Math.abs(r.yaw), face = r.yaw >= 0 ? 1 : -1, S = sheet(face);
   const sq = ([x, y]) => [x * lerp(0.55, 1, turn), y];
   const bob = a.alive && a.state !== "stagger" ? -Math.sin(r.phase) * Math.min(3, r.beat * 5) : 0;
@@ -256,7 +256,9 @@ export function drawAurelia(rect, a, tick) {
   wing(S, T([-3, -13]), r, -lerp(0.6, 1, turn), false);
   const farArm = T([4, -13]), nearArm = T([-3, -13]);
   // The staff stays in her forward hand, on the far side of the body.
-  staff(); sleeve(farArm, handAt, -1, true);
+  const slung = r.grip > 0.7 && a.move !== "reply"; // diving, the bell hangs below her, in front of the robe
+  if (!slung) staff();
+  sleeve(farArm, handAt, -1, true);
   S.fill(under, ROBE_IN); S.fill(skirt, ROBE);
   for (const [f, from] of [[-0.66, 0.34], [-0.2, 0.2]]) for (let k = from; k < 0.97; k += 0.03) S.dot(...at(k, f * rear(k) + Math.sin(k * 5 + f * 9) * 0.7), ROBE.dark, 0.14);
   for (const f of [-0.4]) for (let k = 0.4; k < 0.9; k += 0.03) S.dot(...at(k, f * rear(k)), ROBE.lit, 0.42);
@@ -267,6 +269,7 @@ export function drawAurelia(rect, a, tick) {
     // Embroidery over the hem: a running scroll, as on the sheet.
     const w = Math.abs(Math.sin(u * 0.8)); S.dot(...at(h - 0.13 - 0.07 * w, u), GOLD.base, 0.24); if (w > 0.93) S.dot(...at(h - 0.27, u), GOLD.base, 0.24);
   }
+  if (slung) staff();
   // Cuirass, belt and gorget.
   S.fill([[-6, 2], [0.5, 4.5], [6, 1], [4, -4], [6, -7], [7.6, -10], [6.6, -13], [4, -15.4], [-4, -15.4], [-6, -11], [-4.4, -4]].map(T), GOLD);
   S.fill(oval(...T([2.6, -10]), 3.6, 2.8, 14, r.lean), { ...GOLD, dark: [0.58, 0.41, 0.21] }); S.dot(...T([4, -11.4]), LIGHT, 0.5);
@@ -282,6 +285,9 @@ export function drawAurelia(rect, a, tick) {
   if (!raised) sleeve(nearArm, freeAt, 1, false);
   S.fill(oval(...T([-3.4, -13.4]), 4.8, 4.2, 14, r.lean), GOLD); S.dot(...T([-4.6, -15.4]), LIGHT, 0.7); S.line(T([-7.4, -11.6]), T([0.4, -11.2]), GOLD.dark, 0.14);
 
+  // Where the bell hangs in the room, for the sound that leaves it.
+  const mouth = O(0, 7); r.bell = [Math.round(a.x) + face * mouth[0], Math.round(a.feet + bob) + mouth[1]];
+  drawAureliaEffects(rect, a, r.bell);
   S.outline();
   S.flush(rect, Math.round(a.x), Math.round(a.feet + bob), a.flash > 0 && a.alive);
 }
@@ -290,19 +296,5 @@ export function drawAurelia(rect, a, tick) {
 export function aureliaLights(a) {
   if (a.spent) return [];
   const halo = a.rig?.halo ?? 1;
-  return [{ x: a.x, y: a.feet - 70, radius: 88, color: [1, 0.95, 0.86], intensity: 0.5 * halo, shadow: false }];
-}
-
-// ---- Stand-ins for the attacks (the next stage draws these) ----------------------------------------
-const gold = [0.88, 0.66, 0.30], white = [1, 0.97, 0.91], red = [1, 0.32, 0.23], flat = { z: 0.14, e: 0.38 };
-function drawStandIns(rect, a) {
-  const paint = (x, y, w, h, color) => rect(x, y, w, h, color, flat);
-  if (a.state === "tell" || a.state === "build") {
-    const mark = aureliaMark(a);
-    if (mark) paint(mark.x, mark.y + mark.h - 1, mark.w, 1, gold);
-    if (a.move === "hymn") paint(Math.min(fromWall(a.side, 0), fromWall(a.side, A.ledge)), a.surface - A.step, A.ledge, 2, white);
-  }
-  for (const b of aureliaHazards(a)) {
-    paint(b.x, b.y, b.w, 1, red); paint(b.x, b.y + b.h - 1, b.w, 1, red); paint(b.x, b.y, 1, b.h, red); paint(b.x + b.w - 1, b.y, 1, b.h, red);
-  }
+  return [...aureliaEffectLights(a, a.rig?.bell), { x: a.x, y: a.feet - 70, radius: 88, color: [1, 0.95, 0.86], intensity: 0.5 * halo, shadow: false }];
 }
