@@ -54,6 +54,22 @@ export const QUILL_REACH = 260;   // px: Roland's quill is a quiet sound, heard 
 // back to the bare hiss. Each stays the fallback once a recorded file exists for it. `a` is the
 // CathedralAudio; tells are low and rising so the ear hears the wind-up before the blow.
 export const FOLEY = {
+  "aurelia-seal": a => { a.hiss(720, 180, .12, .24); a.tone(98, .08, 0, .35, "triangle", a.combat); },
+  "aurelia-wing-tell": a => a.hiss(4200, 1700, .13, .12),
+  "aurelia-wing-strike": a => a.hiss(1800, 140, .22, .28),
+  "aurelia-dive-tell": a => a.tone(494, .09, 0, .13, "triangle", a.combat),
+  "aurelia-dive-strike": a => a.glide(390, 98, .11, 0, .30, "triangle"),
+  "aurelia-hymn-tell": a => { a.stopHymn(); a.hymn = a.tone(330, .065, 0, Infinity, "triangle", a.combat); },
+  "aurelia-hymn-strike": a => { a.stopHymn(); a.glide(247, 165, .12, 0, .85, "triangle"); },
+  "aurelia-claim": a => a.tone(660, .06, 0, .14, "sine", a.combat),
+  "aurelia-silence": a => { a.stopHymn(); a.hiss(850, 160, .04, .05); },
+  "aurelia-reply-tell": a => a.hiss(1300, 3100, .10, .22),
+  "aurelia-reply-strike": a => a.tone(554, .12, 0, .45, "triangle", a.combat),
+  "aurelia-descent-tell": a => a.hiss(430, 1800, .10, .45),
+  "aurelia-descent-strike": a => { a.tone(123, .13, 0, 1.3, "triangle", a.combat); a.tone(370, .06, 0, .9, "sine", a.combat); },
+  "aurelia-phase": a => { a.tone(147, .12, 0, .85, "sine", a.combat); a.tone(440, .07, .02, 1.1, "sine", a.combat); },
+  "aurelia-stagger": a => a.glide(233, 117, .08, 0, .35, "triangle"),
+  "aurelia-defeat": a => { a.stopHymn(); a.glide(196, 98, .09, 0, .8, "sine"); },
   // The Abyssal lift (4.2): the gate's clank, then the winch's long chain rattle under a low drone;
   // on arrival the cage settles with a heavy knock and the gate's lift.
   "lift": (a) => { a.tone(160, .08, 0, .25, "triangle", a.combat); a.hiss(2200, 900, .10, .2); a.glide(48, 40, .05, .2, 1.0, "sawtooth"); for (let k = 0; k < 8; k++) a.hiss(3200, 1800, .05, .08, .25 + k * .11); },
@@ -154,9 +170,15 @@ export class CathedralAudio {
   // Called every frame with "title" (prologue and title screen), "hub" (a hub room), "boss:<id>"
   // (a Keeper's fight, from his reveal to his fall) or null.
   setScene(scene) {
+    if (this.scene !== scene) { this.stopHymn(); this.nextSpireNote = 0; }
     this.scene = scene;
     if (!this.context || this.context.state !== "running") return;
     const now = this.context.currentTime;
+    if (scene === "boss:aurelia" && !this.muted && now >= this.nextSpireNote) {
+      this.tone(110, .025, 0, 1.4, "sine", this.musicBus);
+      this.tone(165, .016, 0, 1.0, "sine", this.musicBus);
+      this.nextSpireNote = now + 3;
+    }
     if (scene === "title" && !this.music && this.samples[MUSIC_TITLE.name]) this.music = this.startTrack(MUSIC_TITLE.name, MUSIC_TITLE.level, true, 3);
     if (scene !== "title" && this.music) { this.stopTrack(this.music, 3); this.music = null; }
     const boss = scene?.startsWith("boss:") ? MUSIC_BOSS[scene.slice(5)] : null;
@@ -274,7 +296,12 @@ export class CathedralAudio {
     if (!this.loading) this.loading = this.load();
   }
 
+  stopHymn() {
+    if (this.hymn) { this.hymn.stop(); this.hymn = null; }
+  }
+
   setMuted(muted) {
+    if (muted) this.stopHymn();
     this.muted = muted;
     if (this.master) this.master.gain.setTargetAtTime(muted ? 0 : 0.54, this.context.currentTime, 0.02);
   }
@@ -296,7 +323,7 @@ export class CathedralAudio {
     const amp = context.createGain();
     amp.gain.setValueAtTime(0.0001, start);
     amp.gain.exponentialRampToValueAtTime(level, start + 0.012);
-    amp.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+    if (Number.isFinite(duration)) amp.gain.exponentialRampToValueAtTime(0.0001, start + duration);
     output.connect(amp).connect(bus);
     this.voices.add(source);
     source.onended = () => {
@@ -306,7 +333,7 @@ export class CathedralAudio {
       this.voices.delete(source);
     };
     source.start(start);
-    source.stop(start + duration + 0.01);
+    if (Number.isFinite(duration)) source.stop(start + duration + 0.01);
   }
 
   tone(hz, level, delay, duration, type, bus, cents = 0) {

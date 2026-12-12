@@ -159,12 +159,15 @@ function start() {
   function renderBoss() {
     const f = bossFrame(game);
     if (f) placeDialogue();
-    const key = f ? `${f.mode}|${f.fill.toFixed(3)}|${f.overheated}|${f.line ?? ""}` : "";
+    const key = f ? `${f.name}|${f.mode}|${f.fill.toFixed(3)}|${f.overheated}|${f.line ?? ""}` : "";
     if (key === bossShown) return;
     bossShown = key;
     bossBox.hidden = !f || f.mode === "line";
     bossLine.hidden = !f?.line;
     if (!f) return;
+    document.querySelector("#boss-name span").textContent = f.name;
+    document.querySelector("#boss-name small").textContent = f.title;
+    bossBar.setAttribute("aria-label", `${f.name}'s health`);
     bossBox.classList.toggle("card", f.mode === "card");
     bossBox.classList.toggle("overheated", f.overheated);
     bossFill.style.width = `${f.fill * 100}%`;
@@ -589,9 +592,9 @@ function start() {
     // Each room with a bed plays it; the hub has its occasional music, and a Keeper his theme from
     // his reveal until he falls.
     const hub = HUB_ROOMS.includes(game.room.id);
-    const keeper = game.room.actors?.find(a => a.kind === "malakor" && a.revealed && !a.spent && a.state !== "defeated");
+    const keeper = game.room.actors?.find(a => a.spec.boss && a.revealed && a.alive);
     audio.setBed(game.room.id in BEDS ? game.room.id : null);
-    audio.setScene(hub ? "hub" : keeper ? "boss:malakor" : null);
+    audio.setScene(hub ? "hub" : keeper ? `boss:${keeper.kind}` : null);
     if (inventory) {
       stepInventory(now);
       if (inventory) test.drawing = renderer.draw(game, { profile: false });

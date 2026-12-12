@@ -324,10 +324,11 @@ export const CARD_TICKS = 150, LINE_DELAY = 70;
 // What the boss frame shows this tick (main.js draws it in the DOM): nothing before the turn, the
 // name card for 150 ticks from the glare, the bar while he fights, and his line once he kneels.
 export function bossFrame(game) {
-  const a = game.room.actors?.find(x => x.kind === "malakor");
+  const a = game.room.actors?.find(x => x.spec.frame);
   if (!a) return null;
   if (a.spent) return null;
-  if (a.state === "defeated") return game.tick - a.defeatedAt >= LINE_DELAY ? { mode: "line", fill: 0, overheated: false, line: MALAKOR_LAST_LINE } : { mode: "bar", fill: 0, overheated: true };
+  const { name, title, line } = a.spec.frame;
+  if (a.state === "defeated") return game.tick - a.defeatedAt >= LINE_DELAY ? { mode: "line", name, title, fill: 0, overheated: false, line } : { mode: "bar", name, title, fill: 0, overheated: true };
   if (!a.revealed) return null;
-  return { mode: game.tick - a.revealed < CARD_TICKS ? "card" : "bar", fill: Math.max(0, a.hp / a.maxHp), overheated: a.phase === 2 };
+  return { name, title, mode: game.tick - a.revealed < CARD_TICKS ? "card" : "bar", fill: Math.max(0, a.hp / a.maxHp), overheated: a.phase === 2 };
 }

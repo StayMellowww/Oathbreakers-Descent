@@ -12,6 +12,7 @@ import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
 import { MOTH, SENTINEL, sentinelBox } from "../src/game/spire-actors.js";
 import { arrivalAt } from "../src/game/rooms.js";
+import { clearAurelia } from "./aurelia-routes.mjs";
 
 export const SPIRE_ROOMS = ["pilgrim-landing", "bell-shaft", "bell-shaft-head", "choir-landing", "choir-archive", "spire-trial"];
 
@@ -232,10 +233,18 @@ export function spireRoute() {
   duels.sentinel = foes.sentinel("sentinel-slab"); mark("The Choir Sentinel felled", "choir-landing", 272);
   door(() => walk(958), "spire-trial");
   mark("The Gilded Spire", "spire-trial", 312, 56);
+  duels.aurelia = clearAurelia(d.game);
+  // The complete traversal still proves every climb and drop after the live duel.
+  // Return to the floor before taking the first named climb.
+  walk(140); settle();
   named("Belfry west wall, low corbel");
   walk(140); mark("Belfry floor", "spire-trial", 312);
   named("Belfry east wall, low corbel");
   walk(500); mark("Belfry floor again", "spire-trial", 312);
+  for (const side of ["east", "west"]) {
+    for (const tier of ["low", "middle", "high"]) named(`Belfry ${side} wall, ${tier} corbel`);
+    walk(side === "west" ? 140 : 500); mark(`Down from the ${side} high corbel`, "spire-trial", 312);
+  }
 
   // Back: the belfry to Pride's arch.
   door(() => walk(0), "choir-landing");

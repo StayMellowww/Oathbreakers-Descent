@@ -23,6 +23,7 @@ import { drawMalakor, drawMalakorEffects, malakorLights } from "./malakor-art.js
 import { ARENA } from "./malakor.js";
 import { WARDEN } from "./actors.js";
 import { drawMoth, drawSentinel, spireActorLights } from "./spire-actors-art.js";
+import { drawAurelia } from "./aurelia-art.js";
 import { claimLights, drawClaim } from "./altar-art.js";
 import { paintSaints, saintLights } from "./confession-art.js";
 
@@ -979,7 +980,7 @@ function drawWarden(rect, actor, tick) {
     for (let d = 12; d < reach; d += 6) rect(X(10 + d), F - 1, 2, 1, SLAG.glow, { z: 0.15, e: 0.15 * glow });
   }
 }
-export const ACTOR_ART = { warden: drawWarden, malakor: drawMalakor, sentinel: drawSentinel, moth: drawMoth };
+export const ACTOR_ART = { warden: drawWarden, malakor: drawMalakor, sentinel: drawSentinel, moth: drawMoth, aurelia: drawAurelia };
 
 // The boss seal: an iron portcullis dropping over the door (fast, then a bounce).
 function portcullis(rect, d, age, way) {
