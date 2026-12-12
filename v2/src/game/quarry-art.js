@@ -23,7 +23,7 @@ import { drawMalakor, drawMalakorEffects, malakorLights } from "./malakor-art.js
 import { ARENA } from "./malakor.js";
 import { WARDEN } from "./actors.js";
 import { drawMoth, drawSentinel, spireActorLights } from "./spire-actors-art.js";
-import { drawAurelia } from "./aurelia-art.js";
+import { aureliaLights, drawAurelia } from "./aurelia-art.js";
 import { claimLights, drawClaim } from "./altar-art.js";
 import { paintSaints, saintLights } from "./confession-art.js";
 
@@ -766,6 +766,7 @@ export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.cam
   }
   world.push(...saintLights(game));
   world.push(...spireActorLights(room));
+  for (const a of room.actors ?? []) if (a.kind === "aurelia") world.push(...aureliaLights(a));
   if (spec.lights) world.push(...spec.lights(game));
   for (const d of room.doors) if (d.mode === "walk" && !spec.gates?.includes(d.id)) world.push({ x: d.x, y: d.feet - 18, radius: 60, color: [0.62, 0.60, 0.86], intensity: 0.7, shadow: false });
   const lights = world

@@ -5,6 +5,7 @@ import { ARENA } from "../src/game/malakor.js";
 import { newCampaign } from "../src/engine/storage.js";
 import { CLAIM } from "../src/game/altar.js";
 import { RELICS } from "../src/game/armory.js";
+import { drawAurelia } from "../src/game/aurelia-art.js";
 function statistics(values) {
   if (values.length === 0) return null;
   const sorted = [...values].sort((a, b) => a - b);
@@ -133,7 +134,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         game.room.anvilBroken = -Infinity;
         still(CLAIM.delay + claim);
       } else still(Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 40));
-      camera.reset(game.room, game.player);
+      game.camera.reset(game.room, game.player);
       if (swing === null && lash === null) game.player.b.facing = 1;
       // :inv<tab>-<row>[-e<choice>] opens the inventory there (and the slot choice).
       const inv = flags.map(f => /^inv(\d)-(\d)(?:-e(\d))?$/.exec(f)).find(Boolean);
@@ -158,7 +159,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       for (let i = 0; i < ticks; i++) game.step({ move: 0 });
       const ride = Number(flags.find(f => /^ride\d+$/.test(f))?.slice(4) ?? -1);
       if (ride >= 0) { game.step({ move: 0, up: true }); for (let i = 0; i < ride; i++) game.step({ move: 0 }); }
-      camera.reset(game.room, game.player);
+      game.camera.reset(game.room, game.player);
       test.drawing = renderer.draw(game);
       collectErrors();
       return;
@@ -331,6 +332,16 @@ export function installVerification({ game, renderer, clock, audio, test }) {
 
   window.__oathM1 = {
     stage,
+    // Play recorded inputs on from the staged moment and draw where they end (capture.mjs --film).
+    play(commands) {
+      for (const command of commands) {
+        game.step(command);
+        for (const a of game.room.actors) if (a.kind === "aurelia") drawAurelia(() => {}, a, game.tick); // her joints move every tick
+      }
+      game.camera.reset(game.room, game.player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+    },
     // Landing shake at its 7 px cap, both ways: count edge pixels nothing was drawn into (depth 0),
     // which show as a bright line at the top or bottom of the frame.
     // The landing and strike shakes move the presented frame (renderer.js). Draw a scene still and

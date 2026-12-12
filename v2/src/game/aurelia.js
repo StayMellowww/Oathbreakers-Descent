@@ -5,19 +5,24 @@ import { hitsBox, rect } from "../engine/physics.js";
 export const A = {
   hp: 840, halfHp: 420, ward: 8, seal: 112, left: 32, right: 608, bell: 320, listenHem: 176,
   floor: 312, step: 80, high: 72, ledge: 48, perch: 68, hemGap: 4,
-  roof: 16, roofEnd: 90, approachSpeed: 4, clearance: 32, close: 80,
-  standing: [26, 60], flying: [24, 40], folded: [32, 24], kneeling: [24, 30],
+  roof: 16, roofEnd: 90, clearance: 40,
+  // Flight: top speed and how hard she gathers and sheds it, the height of her arc between perches.
+  fly: { max: 4.8, push: 0.26, climb: 4.4, lift: 0.3, arc: 20, reach: 8 }, close: 80,
+  standing: [26, 60], flying: [24, 52], folded: [32, 24], kneeling: [24, 30],
   wing: { tell: [32, 28], cue: [7, 6], active: [8, 9], recover: [46, 40], width: 68, height: [10, 12], inset: 32 },
   dive: { tell: [42, 36], cue: [8, 7], active: [18, 15], recover: [50, 42], tip: 6 },
   hymn: { tell: [36, 34], cue: [9, 8], deadline: 112, near: 44, run: 2, hover: 44, height: 64, active: 60, ascent: 24, recover: [66, 56] },
   reply: { tell: [34, 34], cue: [7, 7], active: [10, 10], height: 56, recover: [44, 44] },
   descent: { tell: [74, 74], cue: [10, 8], start: 44, skim: 288, speed: 2.5, settle: 16, recover: [60, 52] },
-  phaseBeat: 42, stagger: { hits: 5, window: 108, ticks: 54 }, brake: 5,
+  phaseBeat: 42, stagger: { hits: 5, window: 108, ticks: 54 },
 };
 export const AURELIA_FRAME = { name: "Aurelia", title: "Choir-Seraph", line: "I remember the boy's voice." };
 
 const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
 const toward = (v, to, by) => v + clamp(to - v, -by, by);
+const ease = k => k * k * (3 - 2 * k);
+// A speed that gathers by `push` a tick and is shed in time to stop on the mark.
+const glide = (v, gap, max, push) => toward(v, Math.sign(gap) * Math.min(Math.abs(gap), max, Math.sqrt(2 * push * Math.abs(gap))), push * 1.6);
 const sideOf = x => x <= A.bell ? -1 : 1;
 export const fromWall = (side, u) => side < 0 ? A.left + u : A.right - u;
 const distance = (side, x) => Math.abs(x - fromWall(side, 0));
@@ -29,7 +34,7 @@ function place(a, x, feet, [w, h]) {
 
 export function aureliaInit(a) {
   Object.assign(a, { state: "dormant", phase: 1, foot: A.floor, footSide: -1, last: null,
-    move: null, revealed: 0, staggers: 0, staggerArmed: true, replyDue: false });
+    move: null, revealed: 0, staggers: 0, staggerArmed: true, replyDue: false, vx: 0, vy: 0 });
 }
 
 // The body and these rectangles are the only live shapes. The art uses this exact list.
@@ -77,7 +82,7 @@ function destination(a, p) {
   if (move === "dive") {
     const half = A.folded[0] / 2;
     x = s === A.floor ? clamp(p.x, A.left + half, A.right - half) : fromWall(side, clamp(distance(side, p.x), half, A.ledge - half));
-    feet = s - A.clearance;
+    feet = Math.max(s - A.clearance, A.roof + A.folded[1]);
   }
   // She sings from above the support, over a grounded blade: climb to her, or jump for a cut.
   if (move === "hymn") feet = s - A.hymn.hover;
@@ -88,7 +93,7 @@ function destination(a, p) {
 function beginTell(a, game, d) {
   const p = game.player;
   Object.assign(a, { side: d.side, surface: d.s, face: d.side, sounded: false, missed: false });
-  if (a.move === "dive") a.face = Math.sign(p.x - a.x) || a.face;
+  if (a.move === "dive") { a.face = Math.sign(p.x - a.x) || a.face; a.plungeFrom = d.feet; }
   if (a.move === "descent") a.face = -a.side;
   if (a.move === "reply") a.half = Number(distance(a.side, p.x) > A.ledge / 2);
   if (a.move === "hymn") {
@@ -106,21 +111,25 @@ function approach(a, game) {
   if (!phaseFlight && a.move !== "reply" && (a.foot === A.high || p.feet <= A.high)) a.move = a.last === "descent" ? "dive" : "descent";
   const d = destination(a, p);
   const shape = !phaseFlight && (a.move === "dive" || a.move === "descent") ? A.folded : A.flying;
-  const across = Math.abs(a.x - d.x) > A.approachSpeed, height = Math.min(a.feet, d.s - A.clearance, d.feet);
-  let x = a.x, feet = a.feet;
-  if (across && feet > height) feet = toward(feet, height, A.approachSpeed);
-  else if (across) x = toward(x, d.x, A.approachSpeed);
-  else {
-    x = d.x;
-    feet = toward(feet, d.feet, A.approachSpeed);
-  }
-  a.face = Math.sign(d.x - a.x) || d.side;
+  // She lifts first, swings across in an arc, and settles onto the mark: nothing in her flight
+  // starts, turns or stops at once.
+  const F = A.fly, gap = d.x - a.x, far = Math.abs(gap), cruise = Math.min(d.s - A.clearance, d.feet);
+  const high = Math.max(A.roof + shape[1], cruise - Math.min(F.arc, far * 0.12));
+  const low = clamp((a.feet - cruise) / 12, 0, 1), near = clamp(1 - far / 18, 0, 1);
+  a.vx = glide(a.vx, gap, F.max * (far > 18 ? 1 - low : 1), F.push);
+  a.vy = glide(a.vy, high + (d.feet - high) * ease(near) - a.feet, F.climb, F.lift);
+  let x = a.x + a.vx, feet = a.feet + a.vy;
+  const chased = Math.abs(d.x - (a.aimX ?? d.x)) > 0.5; a.aimX = d.x;
+  const there = Math.abs(d.x - x) < (chased ? F.reach : 0.6) && Math.abs(d.feet - feet) < 0.6;
+  if (there) { feet = d.feet; if (!chased) x = d.x; }
+  if (far > 12) a.face = Math.sign(gap);
   // Lift away folded if standing up would grow the robe into a passing Vessel.
   if ((shape[0] > a.b.w || shape[1] > a.b.h) && hitsBox(rect(x - shape[0] / 2, feet - shape[1], ...shape), p.b)) {
     place(a, x, feet, [a.b.w, a.b.h]); return;
   }
   place(a, x, feet, shape);
-  if (x === d.x && feet === d.feet) {
+  if (there) {
+    a.vx = a.vy = 0; a.aimX = undefined;
     if (phaseFlight) phaseBeat(a, game);
     else beginTell(a, game, d);
   }
@@ -177,7 +186,7 @@ function ascend(a, game, claimed) {
 
 function rise(a) {
   const to = a.surface - A.step - A.hemGap;
-  place(a, a.x, a.ascentFrom + (to - a.ascentFrom) * a.timer / A.hymn.ascent, A.flying);
+  place(a, a.x, a.ascentFrom + (to - a.ascentFrom) * ease(a.timer / A.hymn.ascent), A.flying);
 }
 
 function active(a, game) {
@@ -190,15 +199,21 @@ function active(a, game) {
     if (t >= travel + A.descent.settle) {
       place(a, fromWall(-a.side, A.perch), A.floor, A.folded); recover(a, game);
     } else {
-      const hem = A.descent.start + (A.descent.skim - A.descent.start) * Math.min(1, dx / half)
+      const hem = A.descent.start + (A.descent.skim - A.descent.start) * ease(Math.min(1, dx / half))
         + (A.floor - A.descent.skim) * Math.max(0, t - travel) / A.descent.settle;
       place(a, start - a.side * dx, hem, A.folded);
     }
   } else if (t > timing(a, "active")) recover(a, game);
-  else if (a.move === "dive") place(a, a.x, a.surface - A.clearance * (1 - t / timing(a, "active")), A.folded);
+  else if (a.move === "dive") place(a, a.x, a.surface - (a.surface - a.plungeFrom) * (1 - (t / timing(a, "active")) ** 2), A.folded);
 }
 
 export function aureliaThink(a, game) {
+  const from = [a.x, a.feet];
+  fight(a, game);
+  a.flown = { vx: a.x - from[0], vy: a.feet - from[1] }; // how she really moved this tick, for the art
+}
+
+function fight(a, game) {
   const p = game.player;
   // A post-movement recoil can lift a grounded body off its supporting tile this tick.
   const standing = p.b.grounded && p.feet >= A.high && p.feet <= A.floor && (A.floor - p.feet) % A.step === 0;
@@ -256,8 +271,10 @@ export function aureliaDefeated(a, game) {
   game.cue("aurelia-defeat");
 }
 export function aureliaFall(a) {
-  const feet = toward(a.feet, A.floor, A.brake);
+  const from = a.feet;
+  const feet = toward(a.feet, A.floor, clamp((A.floor - a.feet) * 0.08, 0.5, Math.min(4, 0.5 + a.timer++ * 0.12)));
   place(a, a.x, feet, feet === A.floor ? A.kneeling : A.flying);
+  a.flown = { vx: 0, vy: a.feet - from };
 }
 export function aureliaSpend(a) {
   Object.assign(a, { alive: false, spent: true, hp: 0, lastHp: 0, dying: Infinity, state: "defeated" });

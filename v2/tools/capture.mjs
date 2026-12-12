@@ -19,6 +19,8 @@ const { values } = parseArgs({
     scene: { type: "string", multiple: true },
     "profile-scene": { type: "string", default: "shaft" },
     software: { type: "boolean", default: false },
+    // --film inputs.json: { stage, commands, every } films recorded inputs, one picture per `every` ticks.
+    film: { type: "string" },
   },
 });
 const frameCount = Number(values.frames);
@@ -435,6 +437,19 @@ async function capture() {
   const stages = values.scene ? availableStages.filter(([scene]) => values.scene.includes(scene)) : availableStages;
   if (values.scene?.some(scene => !availableStages.some(([id]) => id === scene))) {
     throw Error(`Use --scene with ${availableStages.map(([id]) => id).join(", ")}.`);
+  }
+  if (values.film) {
+    const { stage, commands, every } = JSON.parse(await readFile(values.film, "utf8"));
+    await viewport(640, 360, 1);
+    await evaluate(`window.__oathM1.stage(${JSON.stringify(stage)})`);
+    for (let i = 0; i * every < commands.length; i++) {
+      await evaluate(`window.__oathM1.play(${JSON.stringify(commands.slice(i * every, (i + 1) * every))})`);
+      await evaluate(nextFrame);
+      const { data } = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+      await writeFile(join(out, `film-${String(i).padStart(4, "0")}.png`), Buffer.from(data, "base64"));
+    }
+    console.log(`Filmed ${commands.length} ticks in ${out}.`);
+    return;
   }
   const captures = [];
   const captureSizes = [
