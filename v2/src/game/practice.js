@@ -281,6 +281,12 @@ export class Practice {
     this.cue("claim", { wing });
   }
 
+  // A Keeper on his knees whose claim has not begun.
+  get unclaimed() {
+    return !this.room || this.claim || this.keepersDown.includes(this.room.wing) ? null
+      : this.room.actors?.find(a => a.spec.claim && a.state === "defeated" && !a.spent && Number.isFinite(a.defeatedAt)) ?? null;
+  }
+
   // After the claim: down to the Great Door, the Vessel standing on the dais before it, where the
   // Keeper's lock breaks. The Vessel takes the lift home itself.
   arriveAtDoor() {
@@ -307,13 +313,14 @@ export class Practice {
       if (r.age === RITE.chains) this.cue("chains", { x: r.x });
       if (r.age >= RITE.ticks) this.rite = null;
     }
-    const keeper = this.claim ? null : this.room.actors?.find(a => a.spec.claim && a.state === "defeated" && !a.spent && Number.isFinite(a.defeatedAt));
-    if (keeper && !this.keepersDown.includes(this.room.wing) && this.tick - keeper.defeatedAt >= CLAIM.delay) this.beginClaim(keeper);
+    const keeper = this.unclaimed;
+    if (keeper && this.tick - keeper.defeatedAt >= CLAIM.delay) this.beginClaim(keeper);
     if (this.claim) {
       const c = this.claim;
       c.age++;
+      const keeperNow = this.room.actors?.find(a => a.spec.boss);
+      if (keeperNow) keeperNow.drained = c.age / CLAIM.ticks;
       if (c.age === CLAIM.ticks) {
-        const keeperNow = this.room.actors?.find(a => a.spec.boss);
         if (keeperNow) keeperNow.cold = 1; // the Sin drawn out of him
         this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT * 2, then: () => this.arriveAtDoor() };
       }
@@ -374,6 +381,9 @@ export class Practice {
   }
 
   reset() {
+    // A Keeper on his knees has already lost: R goes to his claim, not back past it.
+    const won = this.unclaimed;
+    if (won) return this.beginClaim(won);
     // The story's reset (R) returns to the checkpoint without counting a death.
     if (this.story) return this.respawn(false);
     // Practice keeps its lit shrine: a death or a reset goes back to it.
@@ -645,6 +655,10 @@ export class Practice {
       player.hitStopMs = 0;
       camera.hit(player.impactX, stop >= 85);
     }
+    // A win is never lost: dying to the fight's last blow, or leaving before the Keeper's line is done,
+    // begins the claim at once. (Otherwise he would stay down with no Remembrance saved.)
+    const won = this.unclaimed;
+    if (won && player.hp <= 0) { player.hp = caps(this.story ?? player.state).hp; this.beginClaim(won); }
     const pool = player.hp > 0 ? poolAt(room, player) : null;
     if (pool) this.drown(pool);
     if (player.hp <= 0) {
@@ -657,6 +671,7 @@ export class Practice {
       // No door during the fade-in from the last one, so a quick second press cannot flash the frame.
       let door = portal || room.sealed || this.fade?.kind === "in" ? null : doorAt(room, player, upPressed && !talking && !this.resting);
       if (gateBarred(this, door)) door = null;
+      if (door && won) { if (!this.claim) this.beginClaim(won); door = null; }
       const edge = portal || door ? null : verticalExitAt(room, player);
       if (portal) this.enter(portal.destination, true);
       else if (door?.mode === "lift") this.beginRide(door);

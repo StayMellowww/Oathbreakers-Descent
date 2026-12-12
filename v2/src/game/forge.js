@@ -17,6 +17,7 @@ export const unspent = record => record.kills.filter(w => !record.spent[w]);
 export const weaponOf = wing => WEAPONS[wing + 1];
 // A Remembrance's name inside a sentence (the Fifth Link, not The Fifth Link).
 const named = wing => REMEMBRANCE_NAMES[wing].replace(/^The /, "the ");
+const pair = wing => /Blades$/.test(weaponOf(wing).name); // the one weapon that is two
 
 // Cassian's forge topic (story only, once a Keeper has fallen): the choice and its confirmations,
 // built on the Talk as the altar's are.
@@ -32,7 +33,7 @@ export function forgeTopic(game) {
     }
     if (held.length === 1) return offer(game, talk, held[0]);
     talk.queue = ["Which Remembrance shall I work?"];
-    talk.topics = [...held.map(w => [`${KEEPER_NAMES[w]}'s ${REMEMBRANCE_NAMES[w]}`, t => offer(game, t, w)]), [LEAVE, null]];
+    talk.topics = [...held.map(w => [`${KEEPER_NAMES[w]}'s ${REMEMBRANCE_NAMES[w].replace(/^The /, "")}`, t => offer(game, t, w)]), [LEAVE, null]];
     talk.next();
   }];
 }
@@ -53,7 +54,7 @@ function offer(game, talk, wing) {
 function confirm(game, talk, wing, choice) {
   const name = named(wing), weapon = weaponOf(wing).name, soul = caps(game.story).soul;
   talk.queue = [choice === "weapon"
-    ? `Forge the ${weapon} from ${name}? The Remembrance is spent for good. The weapon is yours to equip from the Armory.`
+    ? `Forge the ${weapon} from ${name}? The Remembrance is spent for good. ${pair(wing) ? "The blades are" : "The weapon is"} yours to equip from the Armory.`
     : `Burn ${name} for an Ember? Your maximum Soul rises from ${soul} to ${soul + 2}, for good, and no weapon will ever be forged from it.`];
   talk.topics = [
     ["Keep the Remembrance", t => offer(game, t, wing)],
@@ -69,6 +70,6 @@ function confirm(game, talk, wing, choice) {
 
 // What Cassian says once the forging is done.
 export const FORGED_LINE = {
-  weapon: wing => `There. The ${weaponOf(wing).name}, out of ${named(wing)}. Equip it from your Armory, and mind you don't swing it at my bellows.`,
-  ember: wing => `There. ${REMEMBRANCE_NAMES[wing]} is in you now, burning low. You'll carry a little more Soul for it. A waste of good iron, if you ask me.`,
+  weapon: wing => `There. The ${weaponOf(wing).name}, out of ${named(wing)}. Equip ${pair(wing) ? "them" : "it"} from your Armory, and mind you don't swing ${pair(wing) ? "them" : "it"} at my bellows.`,
+  ember: wing => `There. ${REMEMBRANCE_NAMES[wing]} is in you now, burning low. You'll carry a little more Soul for it. ${wing === 0 ? "A waste of good iron, if you ask me." : "A waste of good work, if you ask me."}`,
 };

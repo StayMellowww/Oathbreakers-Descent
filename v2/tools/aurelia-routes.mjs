@@ -386,7 +386,7 @@ function thresholds() {
         assert.equal(bossFrame(g).line, "I remember the boy's voice.");
         for (let i = 0; i < 160; i++) g.step(idle);
         assert.equal(heard.filter(n => n === "aurelia-defeat").length, 1);
-        assert(!g.claim && !g.room.sealed && !g.keepersDown.length && !g.locksBroken.length);
+        assert(g.claim?.wing === 1 && !g.room.sealed && g.keepersDown.join() === "1" && !g.locksBroken.length);
       } else {
         assert.equal(a.phase, 1, key);
         let recovered = was === "recover" || was === "stagger", silenceTicks = Number(was === "recover");
@@ -442,13 +442,16 @@ function retry() {
   assert.equal(g.player.hp, hp); assert(!g.room.sealed && boss(g).hp === A.hp && !bossFrame(g));
   const ticks = g.tick - start;
   clearAurelia(g);
-  // Leave through the actual door and come back, past the Wrath claim's automatic delay.
+  // Walk for the door at once: the win is kept however fast the Vessel leaves (4.5e), the claim
+  // begins, and after it the belfry holds her spent.
   until(g, () => g.player.b.grounded && g.player.feet === A.floor, () => ({ move: Math.sign(A.bell - g.player.x) }));
-  until(g, () => g.room.id === "choir-landing", () => ({ move: -1 }));
-  until(g, () => !g.fade);
-  until(g, () => g.room.id === "spire-trial", () => ({ move: 1 }));
+  until(g, () => g.claim, () => ({ move: -1 }));
+  assert.equal(g.room.id, "spire-trial"); assert.deepEqual(record.kills, [1]);
+  until(g, () => record.locks.length);
+  assert.deepEqual(record.locks, [1]); assert.equal(g.room.id, "door-hall");
+  g.travel({ to: "spire-trial", door: 1 });
   for (let i = 0; i < 200; i++) g.step({ move: 1 });
-  assert(boss(g).spent && !g.room.sealed && !bossFrame(g) && !g.claim && !record.kills.length && !record.locks.length);
+  assert(boss(g).spent && !g.room.sealed && !bossFrame(g) && !g.claim);
   assert.equal(g.player.hp, hp); assert.equal(record.deaths, 1);
   return ticks;
 }

@@ -160,9 +160,9 @@ function paintVessel(rect, player, tick) {
   paintTechniques(rect, player);
 }
 
-// Technique entities in flight (3.8 draws the two weapons the Wrath wing can hold): the
-// Oathblade's seal splinter, a violet shard; the Chain-Whip's lash, the chain run out from the
-// Vessel's hand to a hot hook and drawn back.
+// Technique entities in flight (one drawing per weapon as its wing is built): the Oathblade's seal
+// splinter, a violet shard; the Chain-Whip's lash, the chain run out from the Vessel's hand to a hot
+// hook and drawn back; the Wing-Blades' two angled feathers, gilt with a violet wake.
 const LASH = { link: [0.62, 0.60, 0.72], rim: [0.90, 0.88, 0.98], hot: [1.0, 0.84, 0.62] };
 function paintTechniques(rect, player) {
   for (const e of player.effects ?? []) {
@@ -172,6 +172,12 @@ function paintTechniques(rect, player) {
       rect(x - (f > 0 ? 4 : 0), y, 5, 1, [0.80, 0.64, 1.0], { z: 0.14, e: 1 });
       rect(x - (f > 0 ? 2 : -1), y - 1, 2, 3, [0.58, 0.38, 0.93], { z: 0.141, e: 0.8 });
       for (let k = 1; k <= 3; k++) rect(x - f * (4 + k * 3), y, 2, 1, [0.36, 0.18, 0.66], { z: 0.141, e: 0.6 - k * 0.15 });
+    }
+    if (e.kind === "feather") {
+      const n = Math.hypot(e.vx, e.vy) || 1, ux = e.vx / n, uy = e.vy / n, seen = new Set();
+      const put = (u, v, c, glow) => { const px = Math.round(e.x + ux * u - uy * v), py = Math.round(e.y + uy * u + ux * v), key = `${px},${py}`; if (seen.has(key)) return; seen.add(key); rect(px, py, 1, 1, c, { z: 0.14, e: glow }); };
+      for (let u = 5; u >= -6; u -= 0.5) { put(u, 0, [1.0, 0.94, 0.76], 1); if (u < 3 && u > -5) for (const s of [-1, 1]) { put(u, s, [0.96, 0.76, 0.40], 0.7); if (u < 1 && u > -4 && Math.round(u) % 2) put(u, s * 2, [0.62, 0.44, 0.24], 0.4); } }
+      for (let k = 0; k < 5; k++) if ((k + e.age) % 3) put(-8 - k * 2, 0, [0.58, 0.38, 0.93], 0.7 - k * 0.13);
     }
     if (e.kind === "lash") {
       // Open oval links alternating with edge-on ones, sagging between the hand and the hook, so it

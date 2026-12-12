@@ -12,6 +12,8 @@ import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
 import { MOTH, SENTINEL, sentinelBox } from "../src/game/spire-actors.js";
 import { arrivalAt } from "../src/game/rooms.js";
+import { CLAIM } from "../src/game/altar.js";
+import { DOOR_WATCH } from "../src/game/door.js";
 import { clearAurelia } from "./aurelia-routes.mjs";
 
 export const SPIRE_ROOMS = ["pilgrim-landing", "bell-shaft", "bell-shaft-head", "choir-landing", "choir-archive", "spire-trial"];
@@ -158,8 +160,11 @@ export function spireEnemies() {
   return out;
 }
 
-export function spireRoute() {
-  const d = hubDriver(new Practice(() => {}, "choir-gallery"), { soulFree: true });
+// `game`: a story run standing at Pride's paid arch (pride-routes.mjs); it stops when the claim has
+// brought it to the Great Door and Aurelia's lock is broken.
+export function spireRoute({ game = null } = {}) {
+  const story = Boolean(game);
+  const d = hubDriver(game ?? new Practice(() => {}, "choir-gallery"), { soulFree: true, worn: game?.player.wornCount ?? 0 });
   const { leap, climb, wallClimb, enter, door, settle, input } = d;
   const { walk, rest } = teacherMoves(d), foes = spireMoves(d), duels = {};
   const room = () => d.game.room, p = () => d.game.player;
@@ -183,8 +188,10 @@ export function spireRoute() {
   }
 
   // Out: up Pride's tier to the arch.
-  mark("Choir Gallery floor", "choir-gallery", 288);
-  walk(104); wallClimb(1, 160); mark("Pride's tier by wall jumps", "choir-gallery", 160);
+  if (!story) {
+    mark("Choir Gallery floor", "choir-gallery", 288);
+    walk(104); wallClimb(1, 160); mark("Pride's tier by wall jumps", "choir-gallery", 160);
+  }
   walk(164); mark("Pride's arch", "choir-gallery", 160, 164);
   door(enter, "pilgrim-landing");
   mark("Pilgrim Landing, the arch door", "pilgrim-landing", 288, 52);
@@ -234,8 +241,19 @@ export function spireRoute() {
   door(() => walk(958), "spire-trial");
   mark("The Gilded Spire", "spire-trial", 312, 56);
   duels.aurelia = clearAurelia(d.game);
-  // The complete traversal still proves every climb and drop after the live duel.
-  // Return to the floor before taking the first named climb.
+  // The claim (4.5e): the Vessel held still, then the Great Door, where her lock breaks.
+  const until = (done, limit) => { for (let i = 0; i < limit && !done(); i++) input(1, 0); assert(done(), "The claim did not arrive"); };
+  until(() => d.game.claim, 400);
+  const claimX = p().x;
+  until(() => { assert(room().id !== "spire-trial" || p().x === claimX, "Held still through the claim"); return room().id === "door-hall" && d.game.lockBreak; }, CLAIM.ticks + 120);
+  assert(p().x === DOOR_WATCH.x && d.game.lockBreak.wing === 1, "At the Great Door, Aurelia's lock breaks");
+  until(() => !d.game.lockBreak, 200);
+  if (story) return { checkpoints: d.checkpoints, doors: d.doors, duels, wallJumps: d.wallJumps, ticks: d.game.tick, driver: d };
+  // Back in the belfry she kneels spent, and the complete traversal still proves every climb and drop.
+  d.game.travel({ to: "spire-trial", door: 1 });
+  settle();
+  const spent = room().actors.find(a => a.kind === "aurelia");
+  assert(spent?.spent && spent.cold && !spent.alive, "Back in the belfry, Aurelia kneels spent");
   walk(140); settle();
   named("Belfry west wall, low corbel");
   walk(140); mark("Belfry floor", "spire-trial", 312);

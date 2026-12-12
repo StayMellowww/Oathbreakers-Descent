@@ -22,6 +22,8 @@ export const LOCK_CUE = 11, LOCK_CRACK = 41;
 
 export const KEEPER_NAMES = ["Malakor", "Aurelia", "Vorag", "Obediah", "Midas-Vane", "Syrinx", "Ignis"];
 export const SIN_NAMES = ["Wrath", "Pride", "Gluttony", "Sloth", "Greed", "Envy", "Lust"];
+// The Keeper's own word: Aurelia, Syrinx and Ignis are women (STORY).
+export const keeperHis = wing => [1, 5, 6].includes(wing) ? "her" : "his";
 // The Remembrance each Keeper leaves (inventory.js holds the full cards).
 export const REMEMBRANCE_NAMES = ["The Fifth Link", "The Low Note", "Supper Token", "Quiet Clapper", "Bent Penny", "Back of the Glass", "Wick End"];
 
@@ -53,10 +55,10 @@ export function altarConversation(game, altar) {
   }
   const record = game.story, paid = record.gates[wing];
   if (paid) {
-    const relic = RELICS.find(r => r.id === paid);
+    const relic = RELICS.find(r => r.id === paid), fixed = `The ${relic.name} ${relic.id === "wings" ? "are" : "is"} fixed on the spike.`;
     return { ...base, pages: [record.kills.includes(wing)
-      ? `The ${relic.name} is fixed on the spike. ${keeper} has fallen, and his lock on the Ring is broken.`
-      : `The ${relic.name} is fixed on the spike. The ${sin} arch stands open.`], topics: [] };
+      ? `${fixed} ${keeper} has fallen, and ${keeperHis(wing)} lock on the Ring is broken.`
+      : `${fixed} The ${sin} arch stands open.`], topics: [] };
   }
   const worn = RELICS.filter(r => !record.gates.includes(r.id));
   const intro = [

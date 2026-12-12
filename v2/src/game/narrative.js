@@ -163,8 +163,8 @@ export const ASK = {
 
 export const RELIC_REACTIONS = {
   vespera: {
-    wings: ["The feather at the arch", "You gave up the Wings to reach Aurelia, Keeper of Pride. She was my sister-in-arms in the war, a choir-seraph. She would not sing his new hymns. I knew those feathers before you ever wore them."],
-    lantern: ["The last wick", "You gave up the Lantern to reach Ignis, Keeper of Lust. She heard his true voice through her grille and burned out her eyes rather than see him. I used to watch her little light from my window."],
+    wings: ["The feather at the arch", "You gave up the Wings. Those were Aurelia's feathers first, the Keeper of Pride. She was my sister-in-arms in the war, a choir-seraph. She would not sing his new hymns. I knew those feathers before you ever wore them."],
+    lantern: ["The last wick", "You gave up the Lantern. That light was Ignis's first, the Keeper of Lust. She heard his true voice through her grille and burned out her eyes rather than see him. I used to watch her little light from my window."],
   },
   cassian: {
     wings: ["The feather seams", "Those feathers were stitched into your shoulders for balance. I told myself they were decoration. Your body knew better than I did."],
@@ -210,7 +210,7 @@ export const CONFESSIONS = [
 // ROLAND_COUNTERSIGN follows whichever page is presented seventh.
 export const ROLAND_CONFESSION_RESPONSES = [
   "Yseld came back up with four others breathing. I entered all five as remains, for the smith, on an order I did not read. She watched me write it.",
-  "Ansel says it wore His Eminence's ring. I kissed that ring at my knighting. Then I locked his cart from the outside and called it a transport detail.",
+  "Ansel says the thing on the throne wore His Eminence's ring. I kissed that ring at my knighting. Then I locked Ansel's cart from the outside and called it a transport detail.",
   "Brann stood the catacomb watch. When he stopped reporting, I struck him off as lost to plague. I never asked to see a body.",
   "Obediah built this cathedral. I entered him as a traitor without a second thought. He was trying to stop a clock that ate men.",
   "Odile's ledger. I signed her transport a week after she copied it. Her daughter is still on my roll, as a traitor's dependent.",

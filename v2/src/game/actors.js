@@ -30,7 +30,7 @@ export const KINDS = {
   moth: { w: MOTH.w, h: MOTH.h, hp: MOTH.hp, contact: 1, heavy: true, kinematic: true, think: mothThink, init: mothInit },
   aurelia: { w: A.standing[0], h: A.standing[1], hp: A.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: AURELIA_FRAME, init: aureliaInit, think: aureliaThink, onDeath: aureliaDefeated, fallen: aureliaFall,
-    guarded: a => a.state === "dormant", spend: aureliaSpend },
+    guarded: a => a.state === "dormant", spend: aureliaSpend, claim: true },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
   malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: { name: "Malakor", title: "The Iron Executioner", line: MALAKOR_LAST_LINE }, claim: true,

@@ -70,12 +70,12 @@ function measures(w) {
 // also strips Relics from the Vessel's body (Practice.reset) without giving them, shown as such.
 export function entries(tab, state, campaign) {
   if (tab === "relics") return RELICS.map((relic, i) => {
-    const given = campaign.gates.includes(relic.id), stripped = !given && state.gates.includes(relic.id), keeper = KEEPERS[i];
+    const given = campaign.gates.includes(relic.id), stripped = !given && state.gates.includes(relic.id), gate = KEEPERS[campaign.gates.indexOf(relic.id)];
     return {
       id: relic.id, icon: `relic-${relic.id}`, title: relic.name, kind: "Sacred Relic",
-      status: given ? `Impaled · ${keeper.sin} arch` : stripped ? "Stripped (practice)" : "Worn",
+      status: given ? `Impaled · ${gate.sin} arch` : stripped ? "Stripped (practice)" : "Worn",
       effect: given ? `Lost: ${relic.loss}.`
-        : `Grants: ${relic.loss}. Impaled at the ${keeper.sin} arch, it rings ${keeper.name}'s seal open and the gift is lost.`,
+        : `Grants: ${relic.loss}. Impaled at an arch's altar, it rings that Keeper's seal open and the gift is lost.`,
       note: stripped ? "The practice build takes it off the Vessel to train the routes without it. In the story it is still unspent." : null,
       lore: RELIC_LORE[i],
     };

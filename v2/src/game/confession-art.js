@@ -5,6 +5,7 @@
 import { SAINT, saintAt } from "./confessions.js";
 import { hash, STONE } from "./materials.js";
 
+const GILT = [0.96, 0.78, 0.42];
 const PAGE = [0.86, 0.78, 0.60], PAGE_DARK = [0.56, 0.46, 0.32], CORD = [0.52, 0.16, 0.12], SEAM = [0.86, 0.84, 1.0];
 const HOLLOW = [0.03, 0.025, 0.035];
 const ease = t => t * t * (3 - 2 * t);
@@ -105,7 +106,14 @@ function saint(rect, s, game) {
   if (st.drawing > 0 && st.page > 0) {
     const p = game.player, t = ease(st.drawing), px = Math.round(hx + (p.x - hx) * t), py = Math.round(hy + (p.feet - 16 - hy) * t - 10 * Math.sin(t * Math.PI));
     rect(px - 4, py - 6, 9, 12, PAGE, { z: 0.14, e: 0.4 }); rect(px + 4, py - 6, 1, 12, PAGE_DARK, { z: 0.14 });
-    rect(px - 4, py, 9, 1, CORD, { z: 0.139 });
+    if (s.page === 1) {
+      // Ansel's Hymnal is a small bound book: a dark cover round its pages, a spine, a clasp.
+      rect(px - 6, py - 7, 13, 14, [0.05, 0.03, 0.06], { z: 0.1405 });
+      rect(px - 5, py - 6, 9, 12, [0.30, 0.13, 0.17], { z: 0.1395, e: 0.3 }); rect(px - 5, py - 6, 2, 12, [0.46, 0.22, 0.24], { z: 0.139, e: 0.35 });
+      rect(px + 4, py - 5, 2, 10, PAGE, { z: 0.139, e: 0.4 }); for (let k = -4; k < 5; k += 2) rect(px + 4, py + k, 2, 1, PAGE_DARK, { z: 0.1385 });
+      rect(px, py - 4, 1, 7, GILT, { z: 0.1385, e: 0.7 }); rect(px - 1, py - 2, 3, 1, GILT, { z: 0.1385, e: 0.7 });
+      rect(px + 3, py + 1, 3, 1, GILT, { z: 0.138, e: 0.5 });
+    } else rect(px - 4, py, 9, 1, CORD, { z: 0.139 });
     for (let i = 0; i < 4; i++) rect(px - 4 + Math.round(hash(i, Math.floor(tick / 3)) * 9), py + 8 + i, 1, 1, PAGE, { z: 0.14, e: 0.5 * (1 - i / 4) });
   }
   // The Up cue while the Vessel stands at a shut face.

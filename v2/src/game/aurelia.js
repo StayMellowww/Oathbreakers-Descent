@@ -284,6 +284,6 @@ export function aureliaFall(a) {
   a.flown = { vx: 0, vy: a.feet - from };
 }
 export function aureliaSpend(a) {
-  Object.assign(a, { alive: false, spent: true, hp: 0, lastHp: 0, dying: Infinity, state: "defeated" });
+  Object.assign(a, { alive: false, spent: true, cold: 1, phase: 2, hp: 0, lastHp: 0, dying: Infinity, state: "defeated", defeatedAt: -Infinity });
   place(a, a.x, A.floor, A.kneeling);
 }

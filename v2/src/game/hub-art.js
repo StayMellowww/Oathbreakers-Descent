@@ -11,7 +11,7 @@
 import { drawNpc, drawTalkCue, npcLights } from "./npc-rig.js";
 import { speakerAt } from "./npcs.js";
 import { heroLight } from "./armory.js";
-import { altarLights, archChains, archState, paintAltars } from "./altar-art.js";
+import { altarLights, archChains, archState, keystoneWings, paintAltars } from "./altar-art.js";
 import { forgeHammerTick, forgingLights, paintForging } from "./forge-art.js";
 import { arch, archSpans, banner, candle, chain, flora, hangingLantern, hash, IRON, lantern, STONE, spire, swingLantern, WAX, CLOTH } from "./materials.js";
 import { pierced as pierceWall, solids as drawSolids, windowTracery } from "./ring-art.js";
@@ -347,8 +347,9 @@ function trialArch(rect, a, tick, state = { sealed: true }) {
   // Keystone sigil: on a paid arch's keystone, the Sin's flame that its altar also bears.
   if (Number.isInteger(a.wing)) {
     const e = state.open ? 0.9 : 0.45;
-    rect(a.x - 3, top + 1, 7, 1, hue, { z: 0.26, e: e * 0.6 });
-    for (const [dx, dy, h] of [[-2, -2, 3], [-1, -4, 5], [0, -5, 6], [1, -3, 4], [2, -1, 2]]) rect(a.x + dx, top + dy, 1, h, hue, { z: 0.26, e });
+    if (a.wing === 1) keystoneWings(rect, a.x, top - 3, hue, e * 0.6);
+    else rect(a.x - 3, top + 1, 7, 1, hue, { z: 0.26, e: e * 0.6 });
+    if (a.wing !== 1) for (const [dx, dy, h] of [[-2, -2, 3], [-1, -4, 5], [0, -5, 6], [1, -3, 4], [2, -1, 2]]) rect(a.x + dx, top + dy, 1, h, hue, { z: 0.26, e });
   } else rect(a.x - 2, top - 2, 4, 5, hue.map(v => v * 0.7), { z: 0.26, e: 0.45 });
 }
 
@@ -826,8 +827,8 @@ export function paintHub({ batch, rect, game, lips, paintPlayer }) {
   for (const a of room.arches) { const s = archState(game, a); trialArch(rect, a, tick, s); archChains(rect, a, s, tick, room.altars?.find(al => al.wing === a.wing)); }
   paintAltars(rect, game);
   for (const [i, a] of room.arches.entries()) {
-    candleCluster(rect, a.x - 32, a.feet, tick, 20 + i * 2, 3);
-    candleCluster(rect, a.x + 32, a.feet, tick, 21 + i * 2, 3);
+    // An altar stands in place of the candles on its side.
+    for (const [k, x] of [a.x - 32, a.x + 32].entries()) if (!room.altars?.some(al => Math.abs(al.x - x) < 18)) candleCluster(rect, x, a.feet, tick, 20 + k + i * 2, 3);
   }
   for (const n of room.npcs) station(rect, n, tick, Boolean(game.forging));
   const loss = player.state.gates.filter(Boolean).length;

@@ -59,11 +59,12 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       const [, id, x, feet, ...flags] = name.split(":");
       const num = key => { const f = flags.find(f => f.startsWith(key) && /\d+$/.test(f)); return f ? Number(f.slice(key.length)) : null; };
       const paid = flags.find(f => f.startsWith("paid-"))?.slice(5) ?? null, rite = num("rite"), talk = num("talk"), claim = num("claim");
-      const record = newCampaign();
-      if (paid && rite === null) record.gates[0] = paid;
-      if (flags.includes("kills") || claim !== null) record.gates[0] ??= paid ?? "censer";
-      if (flags.includes("kills")) record.kills = [0];
-      if (flags.includes("locks")) record.locks = [0];
+      // :w<n> makes it wing n's Keeper, page, Remembrance and weapon (4.5e); Wrath's without it.
+      const record = newCampaign(), W = num("w") ?? 0;
+      if (paid && rite === null) record.gates[W] = paid;
+      if (flags.includes("kills") || claim !== null) record.gates[W] ??= paid ?? RELICS[W].id;
+      if (flags.includes("kills")) record.kills = [W];
+      if (flags.includes("locks")) record.locks = [W];
       // 4.2: :keepers<n>, :locks<n> and :gates<n> give the first n wings' kills, broken locks and
       // impaled Relics, for the Great Door's states.
       const first = n => Array.from({ length: n }, (_, i) => i);
@@ -76,11 +77,11 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       // 3.8: :spent-weapon / :spent-ember spends Malakor's Remembrance; :slots-1 equips the Chain-Whip
       // in slot II (:active-1 swings it); :pages finds Yseld's Tally; :presented shows it to Roland.
       const spent = flags.find(f => f.startsWith("spent-"))?.slice(6);
-      if (spent) { record.gates[0] ??= "censer"; record.kills = [0]; record.spent = { 0: spent }; }
-      if (flags.includes("slots-1")) record.slots = [0, 1];
+      if (spent) { record.gates[W] ??= RELICS[W].id; record.kills = [W]; record.spent = { [W]: spent }; }
+      if (flags.includes("slots-1")) record.slots = [0, W + 1];
       if (flags.includes("active-1")) record.active = 1;
-      if (flags.includes("pages") || flags.includes("presented")) record.pages = [0];
-      if (flags.includes("presented")) record.presented = [0];
+      if (flags.includes("pages") || flags.includes("presented")) record.pages = [W];
+      if (flags.includes("presented")) record.presented = [W];
       record.checkpoint = { room: id, x: Number(x), feet: Number(feet) };
       game.begin(record, () => ({ ok: true }));
       game.tick = 0;
@@ -91,7 +92,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       const forge = num("forge"), saint = num("saint"), swing = num("swing"), lash = num("lash");
       const forgeChoice = flags.find(f => f === "forge-weapon" || f === "forge-ember")?.slice(6) ?? "weapon";
       if (forge !== null) {
-        game.forge(0, forgeChoice);
+        game.forge(W, forgeChoice);
         still(forge);
       } else if (flags.includes("forgemenu") || flags.some(f => f.startsWith("forgeconfirm-")) || flags.includes("present")) {
         // Up at the NPC (Cassian or Roland), read to the topics, then the forge's choice (and its
@@ -126,12 +127,13 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         }
         still(Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 60));
       } else if (claim !== null) {
-        const m = game.room.actors.find(a => a.kind === "malakor");
+        const m = game.room.actors.find(a => a.spec.boss);
         m.state = "ready"; m.revealed = 1; m.hp = 0; m.react(game);
+        if (W) m.phase = 2; else {
         // The fight all but always breaks the anvil-altar (his first phase-two slam at the latest).
         const [c0, c1] = ARENA.anvil.cols, [r0, r1] = ARENA.anvil.rows;
         for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) game.room.map.cells.delete(`${c},${r}`);
-        game.room.anvilBroken = -Infinity;
+        game.room.anvilBroken = -Infinity; }
         still(CLAIM.delay + claim);
       } else still(Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 40));
       game.camera.reset(game.room, game.player);

@@ -84,7 +84,10 @@ function sheet(face) {
       if (!was[i] && (was[i - 1] || was[i + 1] || was[i - W] || was[i + W])) ink[i] = line;
     }
   }
-  function flush(rect, x, y, white, below = H) { // below: rows under the hem that stone hides
+  // below: rows under the hem that stone hides. cold: 0 to 1, as her Pride is drawn out of her the
+  // gold goes to dull brass and the cloth to ash, and nothing on her glows.
+  function flush(rect, x, y, white, below = H, cold = 0) {
+    if (cold > 0) tones = tones.map(([c, e]) => { const g = (c[0] * 0.4 + c[1] * 0.4 + c[2] * 0.2) * 0.62, w = 0.8 * cold; return [[lerp(c[0], g, w), lerp(c[1], g, w), lerp(c[2], g * 1.12, w)], e * (1 - 0.85 * cold)]; });
     for (let j = 0; j < Math.min(H, OY + below); j++) for (let i = 0; i < W;) {
       const t = ink[j * W + i]; let n = 1;
       if (!t) { i++; continue; }
@@ -143,7 +146,10 @@ function poseOf(a) {
   else if (s === "stagger" || s === "defeated") {
     const down = s === "stagger" || a.feet >= A.floor - 0.5;
     if (down) set({ lean: 0.42, legs: -0.1, bow: 0.5, wing: -0.5, open: 0.5, sweep: 0.55, beat: 0.03, rate: 0.06, hx: 15, hy: -9, staff: 1.54, grip: 0.4, fx: 7, fy: -12, drop: 20, halo: s === "defeated" ? 0.35 : 0.6 });
-    else set({ lean: 0.12, bow: 0.35, wing: 1.1, open: 1.3, sweep: 0.9, beat: 0.1, rate: 0.12, halo: 0.6 });
+    // Fallen for good, her weight goes out of her: the bell lies on the stone and the wings with it.
+    if (s === "defeated" && down) set({ wing: -0.72, open: 0.42, beat: 0.015, hy: -8, staff: 1.64, grip: 0.4 });
+    if (a.cold && down) set({ beat: 0 });
+    if (!down) set({ lean: 0.12, bow: 0.35, wing: 1.1, open: 1.3, sweep: 0.9, beat: 0.1, rate: 0.12, halo: 0.6 });
   }
   // Under the vault she ducks: her body sinks and tips, and the wings level out, so the stone never
   // hides her face.
@@ -207,15 +213,17 @@ export function drawAurelia(rect, a, tick) {
 
   // The ring of light behind her head, broken; the crack opens at half health.
   const hc = Hd([-1.5, -8]), ring = 11, shards = a.phase === 2 ? 3 : 1, glow = r.halo;
+  const gone = a.cold ? 1 : a.drained ?? 0;
   const halo = () => {
     for (let k = 0; k < 64; k++) {
       const w = k / 64 * Math.PI * 2, cut = [[0.75, 0.13 * shards], [2.6, 0.06 * shards], [4.3, 0.05 * shards]].some(([c, h]) => Math.abs(w - c) < h);
       if (cut) continue;
+      if (k < gone * 84) continue; // as her Pride is drawn out, the ring goes out round its length
       const slip = a.phase === 2 && w > 0.75 && w < 2.6 ? 1.5 : 0;
       S.dot(hc[0] + Math.cos(w) * (ring + slip), hc[1] + Math.sin(w) * (ring + slip), LIGHT, 1.15 * glow);
     }
     // Hairline cracks run in from the break.
-    S.dot(hc[0] + Math.cos(0.5) * 9.6, hc[1] + Math.sin(0.5) * 9.6, LIGHT, 0.7 * glow); S.dot(hc[0] + Math.cos(2.85) * 9.6, hc[1] + Math.sin(2.85) * 9.6, LIGHT, 0.7 * glow);
+    if (gone < 0.1) { S.dot(hc[0] + Math.cos(0.5) * 9.6, hc[1] + Math.sin(0.5) * 9.6, LIGHT, 0.7 * glow); S.dot(hc[0] + Math.cos(2.85) * 9.6, hc[1] + Math.sin(2.85) * 9.6, LIGHT, 0.7 * glow); }
   };
 
   // Wings: the far one reaches forward when they spread and folds back with the other in flight.
@@ -234,6 +242,7 @@ export function drawAurelia(rect, a, tick) {
     S.dot(...O(0, 13.4), GOLD.lit, 0.6);
     const swing = clamp(-r.tx * 0.05, -0.5, 0.5), B = ([u, v]) => { const q = rot([u, v], swing); return O(q[0], 11 - q[1]); };
     S.fill([[-1.4, 0], [1.4, 0], [2.4, 4], [4, 8], [-4, 8], [-2.4, 4]].map(B), GOLD, { glow: 0.15 }); S.dot(...B([0, 8.8]), GOLD.lit, 0.8);
+    if (gone > 0.36) for (const [u, v] of [[2, 8], [3, 8], [4, 8], [2, 7], [3, 7], [3, 6], [1, 8]]) S.dot(...B([u, v]), INK, 0); // where the Low Note broke from it
   };
 
   // Robe: a skirt swung from the waist, its hem trailing her flight, gold at the hem and the
@@ -297,7 +306,7 @@ export function drawAurelia(rect, a, tick) {
   const mouth = O(0, 7); r.bell = [Math.round(a.x) + face * mouth[0], Math.round(a.feet + bob) + mouth[1]];
   drawAureliaEffects(rect, a, r.bell, [Math.round(a.x) + face * hc[0], Math.round(a.feet + bob) + hc[1]]);
   S.outline();
-  S.flush(rect, Math.round(a.x), Math.round(a.feet + bob), a.flash > 0 && a.alive, down ? 0 : undefined);
+  S.flush(rect, Math.round(a.x), Math.round(a.feet + bob), a.flash > 0 && a.alive, down ? 0 : undefined, a.cold ? 1 : a.drained ?? 0);
   drawAureliaTip(rect, a);
 }
 

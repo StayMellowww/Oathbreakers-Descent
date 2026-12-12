@@ -394,8 +394,8 @@ export const SPIRE_ROOMS = {
       const openings = [{ x: 255, y: 50, w: 50, h: 150, mullion: true }, { x: 471, y: 40, w: 50, h: 140, mullion: true }, { x: 655, y: 50, w: 50, h: 150, mullion: true }];
       kit.pierced(rect, 160, 800, 16, 320, openings, NEAR, { z: 0.42 });
       for (const [i, o] of openings.entries()) glassPanes(rect, { ...o, rows: kit.archSpans(o.w, o.h) }, 89 + i, 0.3);
-      // The presses stand on the floor between the windows and the openings.
-      bookPress(rect, 168, 120, 64, 200, 1);
+      // The presses stand on the floor between the windows and the openings; the west corner is the
+      // carved saint's (confession-art.js).
       bookPress(rect, 326, 140, 52, 180, 2);
       bookPress(rect, 728, 120, 64, 200, 3);
       giltBeam(rect, 160, 800, 16, 8, 0.4);

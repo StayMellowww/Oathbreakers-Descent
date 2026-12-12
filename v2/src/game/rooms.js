@@ -80,6 +80,8 @@ const layouts = {
     npcs: [{ id: "vespera", name: "Vespera", station: "perch", x: 480, feet: 120, face: -1 },
       { id: "roland", name: "Roland", station: "desk", x: 872, feet: 288, face: -1 }],
     arches: [{ id: "pride", x: 164, feet: 160, wing: 1 }, { id: "envy", x: 744, feet: 184 }],
+    // Pride's Relic altar (4.5e), on the tier's east end beside the arch.
+    altars: [{ wing: 1, x: 200, feet: 160 }],
     pools: [{ x0: 216, x1: 688, line: 300 }],
   },
   // Undercroft: the public stair down from the Ring deck, Gluttony's arch on the water bridge,
@@ -215,6 +217,9 @@ const layouts = {
   },
   "choir-archive": {
     name: "The Choir Archive", grid: choirArchiveGrid, art: "spire", wing: 1, below: "choir-landing",
+    // A carved saint in the archive's west corner, across the opening from the way on; Ansel's
+    // Hymnal is hidden behind its face (4.5e).
+    saints: [{ page: 1, x: 200, feet: 320 }],
   },
   "spire-trial": {
     name: "The Gilded Spire", grid: spireTrialGrid, art: "spire", wing: 1,

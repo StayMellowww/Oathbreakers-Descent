@@ -398,6 +398,44 @@ function chainStrike(put, { frame, up, back = 0 }) {
   if (hot) for (let i = 1; i <= 3; i++) put(up ? hx : hx - i * 2, up ? hy + i * 2 : hy, FX.deep, { e: 0.5 - i * 0.12 });
 }
 
+// The Wing-Blades' strike (4.5e): two feather blades, one falling on the first beat and the other
+// rising back through it on the second, each drawn along the weapon's own arc (9 to 20 px from the
+// chest) with a gilt edge, barbs behind it and a violet smear where it has been.
+const FEATHER = { edge: [1.0, 0.93, 0.74], gold: [0.96, 0.76, 0.40], dark: [0.52, 0.36, 0.18], grip: [0.34, 0.24, 0.42], hand: [0.90, 0.88, 0.98], sleeve: [0.13, 0.11, 0.19] };
+function bladeStrike(put, { frame, up, ground }) {
+  // On its feet the low cut stops at the floor, 7 px under the chest; in the air it goes the whole way.
+  const w = WEAPONS[2], lo = (w.angles[0] + 10) * Math.PI / 180, hi = ground && !up ? Math.asin(6 / (w.range - 2)) : w.angles[1] * Math.PI / 180, done = new Set();
+  const dot = (angle, r, c, e) => {
+    // From the hand, 3 px before the chest, and still ending at the weapon's own reach.
+    const x = 3 + Math.cos(angle) * (r - 2), y = -8 + Math.sin(angle) * (r - 2), [px, py] = up ? [y + 8, -x - 8] : [x, y], key = `${Math.round(px)},${Math.round(py)}`;
+    if (done.has(key) || (ground && py > -1)) return; done.add(key); put(px, py, c, { e });
+  };
+  // The other blade of the pair, held back behind the hip while its twin cuts.
+  if (!up && frame <= 7) for (let i = 0; i < 12; i++) {
+    const x = -5 - i, y = -7 - Math.round(i * 0.7);
+    if (i < 3) { put(x, y, i === 1 ? FEATHER.hand : FEATHER.grip, { e: i === 1 ? 0.6 : 0.2 }); continue; }
+    put(x, y, FEATHER.edge, { e: 0.7 }); if (i < 11) put(x, y + 1, FEATHER.gold, { e: 0.45 }); if (i < 9) put(x, y + 2, i % 3 ? FEATHER.gold : FEATHER.dark, { e: 0.35 }); if (i < 8 && i % 3) put(x, y + 3, FEATHER.dark, { e: 0.25 });
+  }
+  for (const [beat, from, to] of [[1, hi, lo], [0, lo, hi]]) {
+    const t = frame - beat * 4; if (t < 1 || t > 7) continue;
+    const k = Math.min(1, t / 2), now = from + (to - from) * k, dir = Math.sign(to - from), fade = Math.max(0, (t - 2) / 5);
+    // The blade itself while it cuts, leaning back along its sweep toward the tip.
+    if (t <= 3) for (let r = 4; r <= w.range; r += 0.5) {
+      const lean = now - dir * ((r - 5) / 16) ** 2 * (beat || !ground ? 0.35 : 0.12);
+      // The sleeve out from the robe, the pale hand closed on the grip.
+      if (r < 8) { const held = r >= 6; dot(lean, r, held ? FEATHER.hand : FEATHER.sleeve, held ? 0.6 : 0.05); dot(lean - dir / 4, r, held ? FEATHER.grip : FEATHER.sleeve, 0.1); continue; }
+      dot(lean, r, FEATHER.edge, 1.1);
+      const barb = r < 10 ? 2 : (r % 4 < 1 ? 2 : 4.4) * Math.min(1, (w.range + 1 - r) / 5 + 0.2);
+      for (let v = 1; v <= barb; v++) dot(lean - dir * v / r, r, v < 3 ? FEATHER.gold : FEATHER.dark, v < 3 ? 0.65 : 0.35);
+    }
+    // Its smear: thin feather lines that break up and go.
+    for (const [r, c, e] of [[w.range - 1, FX.edge, 0.9], [w.range - 3, FEATHER.gold, 0.6], [w.range - 6, FX.bright, 0.6], [w.range - 9, FX.deep, 0.45]]) {
+      const reach = (now - from) * (1 - fade * 0.8), n = Math.ceil(Math.abs(reach) * r);
+      for (let i = 0; i < n; i++) { const q = i / n; if (hash(i >> 1, r + beat * 31) > q * 0.55 + 0.5 - fade * 0.6 && q < 0.95) { const a = now - reach * q; if (hash(i, r) > 0.35 + fade * 0.5) dot(a, r, c, e * (1 - q) * (1 - fade * 0.6)); } }
+    }
+  }
+}
+
 // Four-point star, `size` 1–3.
 function star(put, x, y, size, color) {
   put(x, y, color, { e: 1 });
@@ -434,6 +472,7 @@ export function drawVesselEffects(rect, x, feet, facing, fx, tick, layer = "fron
   if (layer !== "front") return;
   if (fx.kind === "crescent") crescent(put, fx);
   if (fx.kind === "chain") chainStrike(put, fx);
+  if (fx.kind === "blades") bladeStrike(put, fx);
   if (fx.kind === "cast") {
     star(put, 8, -15, fx.age % 12 < 6 ? 3 : 2, FX.spark);
     star(put, 6, -9, 1, FX.bright);
@@ -467,7 +506,9 @@ export function vesselPose(player, tick) {
     const t = (a.age - wind) / active;
     const fade = t <= 1 ? 0 : Math.min(1, (a.age - wind - active) / Math.max(1, Math.min(5, recover)));
     const chain = WEAPONS[a.id]?.shape === "links";
-    const fx = chain
+    const fx = WEAPONS[a.id]?.shape === "wing"
+      ? (a.age - wind <= active + 5 ? { kind: "blades", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
+      : chain
       ? (a.age - wind <= active + 6 ? { kind: "chain", frame: a.age - wind, up: a.up, back: Math.max(0, (a.age - wind - active) / 6) } : null)
       : fade < 1 ? { kind: "crescent", t: Math.min(1, t), fade, dir: a.up ? -Math.PI / 2 : 0 } : null;
     return make(a.up ? "upstrike" : b.grounded ? "strike" : "air", { fx, slash: t <= 1 ? { t, up: a.up } : null });

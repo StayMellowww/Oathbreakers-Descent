@@ -219,6 +219,8 @@ html.capture header, html.capture footer { display: none; }
   transition: opacity 0.4s linear;
 }
 #claim[hidden] { display: none; }
+#claim { isolation: isolate; }
+#claim::before { content: ""; position: absolute; inset: -18% -14%; z-index: -1; background: radial-gradient(closest-side, rgb(6 5 12 / 0.78), rgb(6 5 12 / 0.5) 55%, transparent); }
 #claim small { font: max(10px, calc(var(--u, 2px) * 6.5)) "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: 0.14em; color: #b8a7c8; }
 #claim p { margin: calc(var(--u, 2px) * 2) 0 0; font: max(14px, calc(var(--u, 2px) * 12)) / 1.2 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: 0.06em; }
 /* The Armory's slots (3.8): what each holds, and the slot being chosen. */

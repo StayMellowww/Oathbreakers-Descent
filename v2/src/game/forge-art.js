@@ -4,6 +4,7 @@
 // a white-hot mote that arcs into the Vessel's chest. Drawn in code (AGENTS.md).
 import { FORGING } from "./forge.js";
 import { hash } from "./materials.js";
+import { lowNote, wingBlades } from "./pride-art.js";
 
 const IRON = [0.24, 0.22, 0.28], IRON_RIM = [0.62, 0.58, 0.70], RED = [0.78, 0.20, 0.10], HOT = [1.0, 0.56, 0.22], WHITE = [1.0, 0.90, 0.70];
 const EMBER_RIM = [0.86, 0.44, 0.18];
@@ -70,6 +71,10 @@ function whip(rect, x, y, spin, glow) {
 export function paintForging(rect, game) {
   const f = game.forging;
   if (!f) return;
+  // The Remembrance on the anvil and the weapon off it, by wing: Malakor's link and the
+  // Chain-Whip, Aurelia's bell shard and the Wing-Blades.
+  const piece = (x, y, heat) => f.wing === 1 ? lowNote(rect, x, y, { heat, tick: game.tick }) : link(rect, x, y, heat);
+  const weapon = f.wing === 1 ? wingBlades : whip;
   const { tick, player } = game, t = f.age, anvil = { x: f.x - 2, y: f.feet - 22 };
   const vessel = { x: player.x, y: player.feet - 14 };
   const [b0, , b2] = FORGING.blows;
@@ -79,9 +84,9 @@ export function paintForging(rect, game) {
     const at = k => { const u = ease(Math.max(0, k) / (b0 - 4)); return [Math.round(vessel.x + (anvil.x - vessel.x) * u), Math.round(vessel.y + (anvil.y - vessel.y) * u - 22 * Math.sin(u * Math.PI))]; };
     for (let k = 1; k <= 5; k++) { const [tx, ty] = at(t - k * 2); rect(tx, ty, 1, 1, EMBER_RIM, { z: 0.141, e: 0.8 * (1 - k / 6) }); }
     const [lx, ly] = at(t);
-    link(rect, lx, ly, 0);
+    piece(lx, ly, 0);
   } else if (t < FORGING.rise) {
-    link(rect, anvil.x, anvil.y, Math.min(1, (t - b0 + 4) / (b2 - b0 + 8)));
+    piece(anvil.x, anvil.y, Math.min(1, (t - b0 + 4) / (b2 - b0 + 8)));
   }
   // Each blow: a white star where the hammer lands and a wide fan of sparks.
   for (const b of FORGING.blows) {
@@ -104,7 +109,7 @@ export function paintForging(rect, game) {
     const u = ease(Math.min(1, (t - FORGING.rise) / (FORGING.ticks - FORGING.rise - 16))), arrived = t >= FORGING.ticks - 16;
     const x = Math.round(anvil.x + (vessel.x - anvil.x) * u), y = Math.round(anvil.y - 34 * Math.sin(u * Math.PI) + (vessel.y - anvil.y) * u);
     if (f.choice === "weapon") {
-      if (!arrived) whip(rect, x, y - 10, tick * 0.12, 1 - u * 0.7);
+      if (!arrived) weapon(rect, x, y - 10, tick * 0.12, 1 - u * 0.7);
     } else if (!arrived) {
       // The Ember: a Soul-violet flame with a white core and a halo, trailing sparks.
       rect(x - 2, y - 2, 5, 5, SOUL, { z: 0.138, e: 1.8 });
