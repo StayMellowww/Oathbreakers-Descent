@@ -163,6 +163,25 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       collectErrors();
       return;
     }
+    if (name.startsWith("aurelia:")) {
+      // aurelia:<move>:<state>:<timer>:<vessel x>:<feet>[:p2][:zero] plays her fight, the Vessel
+      // standing still, up to that tick of that move.
+      const [, move, state, timer, vx, feet, ...flags] = name.split(":");
+      game.enter("spire-trial");
+      if (!flags.includes("zero")) player.state.gates = [];
+      player.place(Number(vx), Number(feet));
+      const a = game.room.actors.find(a => a.kind === "aurelia"), side = Number(vx) <= 320 ? -1 : 1;
+      game.step({ move: 0 });
+      Object.assign(a, { state: "approach", timer: 1, move, last: "wing", side, surface: Number(feet), phase: flags.includes("p2") ? 2 : 1, revealed: -1000 });
+      if (a.phase === 2) a.hp = a.maxHp / 2;
+      game.room.sealed = true; game.room.sealedAt = -100;
+      for (let i = 0; i < 900 && !(a.move === move && a.state === state && a.timer >= Number(timer)); i++) { player.hp = 3; game.step({ move: 0 }); }
+      if (a.move !== move || a.state !== state) throw new Error(`Aurelia never reached ${name}`);
+      camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
     if (name.startsWith("boss:")) {
       // Boss stages: boss:<state>:<timer>:<vessel x>[:p2][:zero][:x<boss x>][:f<-1|1>] pose
       // Malakor in the Cinder-Anvil at one beat of a move, with that move's effects in place.

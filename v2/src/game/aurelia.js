@@ -9,7 +9,7 @@ export const A = {
   standing: [26, 60], flying: [24, 40], folded: [32, 24], kneeling: [24, 30],
   wing: { tell: [32, 28], cue: [7, 6], active: [8, 9], recover: [46, 40], width: 68, height: [10, 12], inset: 32 },
   dive: { tell: [42, 36], cue: [8, 7], active: [18, 15], recover: [50, 42], tip: 6 },
-  hymn: { tell: [36, 34], cue: [9, 8], deadline: 112, near: 44, run: 2, height: 64, active: 60, ascent: 24, recover: [66, 56] },
+  hymn: { tell: [36, 34], cue: [9, 8], deadline: 112, near: 44, run: 2, hover: 44, height: 64, active: 60, ascent: 24, recover: [66, 56] },
   reply: { tell: [34, 34], cue: [7, 7], active: [10, 10], height: 56, recover: [44, 44] },
   descent: { tell: [74, 74], cue: [10, 8], start: 44, skim: 288, speed: 2.5, settle: 16, recover: [60, 52] },
   phaseBeat: 42, stagger: { hits: 5, window: 108, ticks: 54 }, brake: 5,
@@ -79,6 +79,8 @@ function destination(a, p) {
     x = s === A.floor ? clamp(p.x, A.left + half, A.right - half) : fromWall(side, clamp(distance(side, p.x), half, A.ledge - half));
     feet = s - A.clearance;
   }
+  // She sings from above the support, over a grounded blade: climb to her, or jump for a cut.
+  if (move === "hymn") feet = s - A.hymn.hover;
   if (move === "descent") feet = A.descent.start;
   return { side, s, x, feet };
 }
@@ -110,8 +112,6 @@ function approach(a, game) {
   else if (across) x = toward(x, d.x, A.approachSpeed);
   else {
     x = d.x;
-    // A conductor arriving over occupied floor keeps her hem overhead until the claim.
-    if (!phaseFlight && a.move === "hymn" && d.s === A.floor && distance(d.side, p.x) >= A.perch - (shape[0] + p.b.w) / 2) d.feet = d.s - A.clearance;
     feet = toward(feet, d.feet, A.approachSpeed);
   }
   a.face = Math.sign(d.x - a.x) || d.side;
@@ -215,9 +215,6 @@ export function aureliaThink(a, game) {
     case "approach": approach(a, game); break;
     case "tell":
     case "build":
-      if (a.move === "hymn" && distance(a.side, p.x) < A.perch - (a.b.w + p.b.w) / 2) {
-        place(a, a.x, toward(a.feet, a.surface - A.hemGap, A.approachSpeed), A.flying);
-      }
       if (a.timer === timing(a, "cue")) game.cue(`aurelia-${a.move}-tell`);
       if (a.move === "hymn" && p.landedAt === p.tick && p.b.grounded && p.feet === a.surface - A.step && sideOf(p.x) === a.side) {
         ascend(a, game, true); break;

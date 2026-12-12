@@ -616,6 +616,24 @@ function cueSchedule() {
   assert(heard.some(([n]) => n === "aurelia-seal") && !audio.hymn && !a.alive);
 }
 
+// Trading blows must lose: a Vessel that stands by her and only cuts (and, at best, jumps the first
+// gust) never climbs, and falls with her above half health. With her hem in reach through the
+// Hymn this player won in 19 seconds.
+function mashing() {
+  const left = [];
+  for (const jumps of [false, true]) for (const wings of [false, true]) {
+    const g = atDoor(wings), a = boss(g), p = g.player;
+    for (let i = 0; i < 3600 && a.alive && p.hp > 0 && g.room.id === "spire-trial"; i++) {
+      const dir = Math.sign(a.x - p.x) || 1, reach = Math.abs(a.x - p.x) <= a.b.w / 2 + 24 && Math.abs(p.feet - a.feet) < 40;
+      const jump = jumps && a.move === "wing" && a.state === "tell" && a.timer === 24, cut = !p.action && reach;
+      g.step({ move: cut && p.b.facing !== dir ? dir : steer(p, a.x - dir * 27), jump, command: cut ? "attack" : undefined });
+    }
+    assert(a.alive && (p.hp <= 0 || g.room.id !== "spire-trial") && a.hp > A.halfHp, `Mashing leaves her at ${a.hp} with ${p.hp} Wards`);
+    left.push(a.hp);
+  }
+  return left;
+}
+
 export function aureliaChecks() {
   const clears = [];
   for (const wings of [false, true]) for (const mode of ["single", "recovery", "pursuit"]) {
@@ -625,7 +643,7 @@ export function aureliaChecks() {
   }
   avoidance(); nativeReply(); cueSchedule(); staggerWindow();
   return { clears, seals: sealChecks(), standing: standingSweep(), windows: moveWindows(), claims: claims(), thresholds: thresholds(),
-    roof: roofAndWings(), retryTicks: retry() };
+    roof: roofAndWings(), mashing: mashing(), retryTicks: retry() };
 }
 
 // Optional review trace, one JSON record per simulation tick with the actual inputs and boxes.
