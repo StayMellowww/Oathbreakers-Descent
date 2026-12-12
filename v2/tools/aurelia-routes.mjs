@@ -578,6 +578,11 @@ function liveInk(a) {
     const x1 = Math.max(...mine.map(r => r[0] + r[2])), y1 = Math.max(...mine.map(r => r[1] + r[3]));
     assert.deepEqual([x0, y0, x1, y1], [b.x, b.y, b.x + b.w, b.y + b.h].map(Math.round), `Live ink falls short: ${where}`);
   }
+  // The bell she is drawn holding is where her bell strikes.
+  if (a.move === "dive" || a.move === "descent") {
+    const b = boxes.at(-1), off = Math.hypot(a.rig.bell[0] - b.x - b.w / 2, a.rig.bell[1] - b.y - b.h / 2);
+    assert(off <= 7, `Her bell is ${off.toFixed(1)} px from its damage: ${where}`);
+  }
   return 1;
 }
 function nativeReply() {

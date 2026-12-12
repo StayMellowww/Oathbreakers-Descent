@@ -7,7 +7,7 @@
 // written out as runs. Every joint chases its pose instead of jumping to it, the robe trails her
 // flight, and the wings beat harder the more lift she needs.
 import { A } from "./aurelia.js";
-import { aureliaEffectLights, drawAureliaEffects } from "./aurelia-fx.js";
+import { aureliaEffectLights, drawAureliaEffects, drawAureliaTip } from "./aurelia-fx.js";
 
 // ---- Palette: [base, lit, dark] and how much each glows on its own in the dim belfry -------------
 const mat = (base, lit, dark, e = 0.2) => ({ base, lit, dark, e });
@@ -111,7 +111,8 @@ function poseOf(a) {
   else if (s === "approach" || s === "phaseApproach" || s === "ascent") {
     // She leans into her speed and trails her robe; climbing beats the wings hard, falling spreads them.
     const go = clamp(speed / 4.8, -1, 1), up = clamp(rise / 4.4, -1, 1);
-    set({ lean: 0.05 + go * 0.46, legs: go * 0.62, bow: -go * 0.30, sweep: 0.9 - Math.abs(go) * 1.5, wing: 0.62 + Math.max(0, -up) * 0.5,
+    const caught = s === "ascent" && !a.missed && t < 12 ? 1 - t / 12 : 0; // the claim stops her voice in her throat
+    set({ lean: 0.05 + go * 0.46 - caught * 0.3, legs: go * 0.62, bow: -go * 0.30 + caught * 0.9, sweep: 0.9 - Math.abs(go) * 1.5, wing: 0.62 + Math.max(0, -up) * 0.5,
       beat: 0.42 + Math.max(0, up) * 0.52 + Math.abs(go) * 0.12, rate: 0.17 + Math.max(0, up) * 0.17 + Math.abs(go) * 0.04,
       staff: 0.04 + go * 0.5, hx: 13 - go * 2, hy: -33, fx: -8 - go * 3, fy: -25 });
   } else if (s === "tell" || s === "active") {
@@ -127,14 +128,16 @@ function poseOf(a) {
     else if (a.move === "descent") {
       const k = clamp((a.feet - A.descent.start) / (A.descent.skim - A.descent.start), 0, 1);
       set(live ? { lean: lerp(1.0, 1.35, 1 - k), legs: 1.15, bow: -0.35, wing: lerp(1.45, 0.45, k), open: lerp(0.6, 1.15, k), sweep: -0.75, beat: 0.06 + 0.2 * k, rate: 0.2, hx: -5, hy: -12 - clamp(6 - (A.floor - a.feet), 0, 6), staff: 2.7, grip: 0.92, fx: 8, fy: -14, drop: 12 }
-        : { lean: 1.3, legs: 1.0, bow: -0.55, wing: 0.12, open: 0.7, sweep: -0.8, beat: 0.06, rate: 0.08, hx: 15, hy: -14, staff: 1.2, grip: 0.4, fx: 2, fy: -8, drop: 14 });
+        : { lean: 1.3, legs: 1.0, bow: -0.4, wing: 0, open: 0.7, sweep: -0.8, beat: 0.05, rate: 0.08, fx: 2, fy: -8, drop: 17,
+          ...(t < A.descent.tell[a.phase - 1] - 22 ? { hx: 15, hy: -14, staff: 1.2, grip: 0.4 } : { hx: -5, hy: -12, staff: 2.7, grip: 0.92, snap: 0.3 }) });
     }
   } else if (s === "recover") {
     if (a.move === "wing") set({ lean: 0.2, bow: 0.3, wing: 0.05, open: 0.9, beat: 0.1, rate: 0.1, fx: -14, fy: -36, hx: 10, hy: -30 });
     else if (a.move === "dive" || a.move === "descent") set({ lean: 0.85, legs: 0.35, bow: 0.25, wing: 0.15, open: 0.8, sweep: -0.1, beat: 0.07, rate: 0.08, hx: 14, hy: -21, staff: 2.85, grip: 0.87, fx: 10, fy: -17, drop: 12 });
     else if (a.move === "hymn") set({ lean: -0.08, bow: -0.3, wing: 0.7, beat: 0.2, rate: 0.09, hx: 13, hy: -36, fx: 12 + Math.sin(t * 0.12) * 3, fy: -46 + Math.cos(t * 0.12) * 5 });
     else set({ lean: 0.12, hx: 13, hy: -32, staff: 0.5, beat: 0.2 });
-  } else if (s === "phase") set({ lean: -0.2, bow: -0.35, wing: 1.2, open: 1.2, beat: 0.04, hx: 12, hy: -38, fx: 9, fy: -52, halo: 1.25 });
+  } else if (s === "phase") set(t < 16 ? { lean: 0.3, bow: 0.5, wing: -0.95, open: 0.45, sweep: 0.5, beat: 0, hx: 8, hy: -30, staff: 0, fx: 8, fy: -36, halo: 1.4, snap: 0.28 } // she folds over the missing note
+    : { lean: -0.22, bow: -0.4, wing: 0.42, open: 1.45, sweep: 1, beat: 0.08, hx: 16, hy: -40, staff: 0.15, fx: -15, fy: -46, halo: 1.3, snap: 0.4 });
   else if (s === "stagger" || s === "defeated") {
     const down = s === "stagger" || a.feet >= A.floor - 0.5;
     if (down) set({ lean: 0.42, legs: -0.1, bow: 0.5, wing: -0.5, open: 0.5, sweep: 0.55, beat: 0.03, rate: 0.06, hx: 15, hy: -6, staff: 1.54, grip: 0.4, fx: 7, fy: -12, drop: 20, halo: s === "defeated" ? 0.35 : 0.6 });
@@ -142,8 +145,10 @@ function poseOf(a) {
   }
   // Under the vault she ducks: her body sinks and tips, and the wings level out, so the stone never
   // hides her face.
+  const reply = a.move === "reply" && (s === "tell" || s === "active");
+  if (reply) { p.sweep = -0.5; p.wing = Math.max(p.wing, 0.6); } // the near wing clears the half she names
   const squeeze = a.move === "descent" && (s === "tell" || s === "active") ? 0 : clamp((A.roof + 80 - a.feet) / 24, 0, 1);
-  if (squeeze) for (const [key, to] of Object.entries({ drop: 16, lean: 0.5, legs: 0.55, bow: -0.1, wing: -0.1, beat: 0.16, hx: 15, hy: -18, staff: 1.25, grip: 0.5, fx: -2, fy: -14 })) p[key] = lerp(p[key], to, squeeze);
+  if (squeeze) for (const [key, to] of Object.entries(reply ? { drop: 12, lean: s === "active" ? 0.5 : 0.1, legs: 0.3, wing: 0.1, beat: 0.1, ...(s === "tell" ? { hx: 14, hy: -30, staff: 1.15, grip: 0.45 } : {}) } : { drop: 16, lean: 0.5, legs: 0.55, bow: -0.1, wing: -0.1, beat: 0.16, hx: 15, hy: -18, staff: 1.25, grip: 0.5, fx: -2, fy: -14 })) p[key] = lerp(p[key], to, squeeze);
   return p;
 }
 // Every joint chases its target. The rig lives on the actor, advanced by the ticks since the last
@@ -237,7 +242,8 @@ export function drawAurelia(rect, a, tick) {
   const ang = k => r.legs * k * 1.2 + r.tx * 0.03 * k;
   // Down on the stone the cloth pools on it instead of passing through.
   const down = a.state === "stagger" || a.state === "defeated" && a.feet >= A.floor - 0.5 || a.state === "recover" && (a.move === "dive" || a.move === "descent");
-  const at = (k, u) => { const q = add(spine(k), rot([u * (down ? 1.25 : 1), 0], ang(k) * 0.8)); if (down) q[1] = Math.min(q[1], -0.5); return q; };
+  const at = (k, u) => { const q = add(spine(k), rot([u * (down ? 1.25 : 1), 0], ang(k) * 0.8)); if (down) q[1] = Math.min(q[1], -0.5); else if (diving) q[1] = Math.min(q[1], deck); return q; };
+  const diving = a.state === "active" && (a.move === "dive" || a.move === "descent"), deck = (a.move === "dive" ? a.surface : A.floor) - a.feet - 0.5;
   const K = [0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1];
   const hem = u => 1 + 0.05 * Math.sin(u * 0.75 + r.phase * 0.6) + 0.13 * clamp(-u / 15, 0, 1) ** 2;
   const skirt = [...K.map(k => at(k, front(k))), ...[8, 5, 2, -1, -4, -7, -10, -13, -16, -19].map(u => at(hem(u), u)), ...[...K].reverse().slice(1).map(k => at(k, -rear(k)))];
@@ -287,9 +293,10 @@ export function drawAurelia(rect, a, tick) {
 
   // Where the bell hangs in the room, for the sound that leaves it.
   const mouth = O(0, 7); r.bell = [Math.round(a.x) + face * mouth[0], Math.round(a.feet + bob) + mouth[1]];
-  drawAureliaEffects(rect, a, r.bell);
+  drawAureliaEffects(rect, a, r.bell, [Math.round(a.x) + face * hc[0], Math.round(a.feet + bob) + hc[1]]);
   S.outline();
   S.flush(rect, Math.round(a.x), Math.round(a.feet + bob), a.flash > 0 && a.alive);
+  drawAureliaTip(rect, a);
 }
 
 // Her ring lights the stone round her; the bell gathers light through a tell.

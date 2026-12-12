@@ -431,9 +431,9 @@ export const SPIRE_ROOMS = {
       const bm = { z: 0.31 };
       for (const sx of [306, 331]) { rect(sx, 26, 3, 14, TIMBER.light, bm); rect(sx, 30, 3, 1, GILT.base, { ...bm, e: 0.15 }); rect(sx, 36, 3, 1, GILT.base, { ...bm, e: 0.15 }); }
       rect(298, 38, 44, 6, TIMBER.base, bm); rect(298, 38, 44, 1, TIMBER.light, bm); rect(298, 43, 44, 1, GILT.dark, bm);
-      bronzeBell(rect, 320, 44, 64, 0.31, Math.sin(tick * 0.012) * 0.4 + (tremor.some(q => q.roof) ? Math.sin(tick * 0.12) * 1.2 : 0));
+      bronzeBell(rect, 320, 44, 64, 0.31, Math.sin(tick * 0.012) * 0.4 + (tremor.some(q => q.roof || q.bell) ? Math.sin(tick * 0.12) * 1.2 : 0));
       // Every gallery is corbelled out of the belfry's side walls.
-      const shaken = tremor.filter(q => !q.roof);
+      const shaken = tremor.filter(q => q.side);
       const stone = !shaken.length ? rect : (x, y, w, h, c, m) => {
         const q = w <= 48 && shaken.find(q => y >= q.y && y < q.y + 31 && (q.side < 0 ? x >= 32 && x + w <= 80 : x >= 560 && x + w <= 608));
         return q ? rect(x + q.dx, y + q.dy, w, h, c, m) : rect(x, y, w, h, c, m);
