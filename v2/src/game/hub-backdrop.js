@@ -890,6 +890,30 @@ function tagged(L, i) {
 const BODY = [0.44, 0.43, 0.64];
 // The quarry's depths: indigo stone warmed toward copper, its fog bands copper, the sky darker.
 const QUARRY_BODY = [0.46, 0.40, 0.58], QUARRY_BAND = [0.62, 0.46, 0.50], QUARRY_SKY = [0.7, 0.02, 0.55, 0.66];
+// The Gilded Spire (4.5b): high above the descent, pale and cold. Lilac-white haze over indigo stone,
+// the fog bands a cloud sea that the far towers stand in; gold only in the far spire's lit glass.
+const SPIRE_BODY = [0.52, 0.50, 0.70], SPIRE_BAND = [0.82, 0.80, 0.96], SPIRE_SKY = [0.9, 0.02, 0.42, 0.8];
+const spirePal = { body: SPIRE_BODY, bandColour: SPIRE_BAND, skyBand: SPIRE_SKY };
+
+// The far gilded spire (4.5b): a tall cathedral spire on its tower, lit gold from inside its
+// lancets, standing up out of the cloud sea at the massif depth. Pinnacles at its shoulders.
+function giltSpire(L, cx, base, t, seed, h = 330, fade = 212) {
+  tower(L, cx, base, 25, h, t, seed, { tiers: 8, run: 7, glow: 0.7, lit: 0.6, cross: true });
+  for (const side of [-1, 1]) tower(L, cx + side * 22, base, 9, h * 0.55, t, seed + side, { tiers: 4, run: 4, glow: 0.3, buttress: false });
+  // The gilding: gold up the spire's lit edge and cross, and lancets lit gold from inside.
+  const gold = { z: t.z - 0.1, e: 0.5 }, glass = { z: t.z - 0.1, e: 0.7 }, GOLD = [0.92, 0.70, 0.32], top = base - h;
+  for (let y = 0; y < 77; y++) L(cx - Math.round(11 * y / 77) - 1, top - 77 + y, 1, 1, GOLD, gold);
+  L(cx, top - 84, 1, 9, GOLD, gold); L(cx - 2, top - 81, 5, 1, GOLD, gold);
+  L(cx - 13, top, 27, 1, GOLD, gold);
+  // Inside the tower's own paired lancets (tower(): 8 tiers, 25 px wide), and only above `fade`,
+  // where its foot goes into the cloud.
+  const tier = Math.floor((h - 8) / 8), wh = Math.max(6, tier - 7);
+  for (let k = 0; k < 8; k++) {
+    const y = top + 12 + k * tier;
+    if (y + wh > fade) break;
+    for (const wx of [cx - 9, cx + 4]) { L(wx + 2, y + 1, 2, 1, GOLD, glass); L(wx + 1, y + 2, 4, wh - 3, GOLD, glass); }
+  }
+}
 
 const RECIPES = {
   // The Reliquary Ring: one fixed screen; the near walls leave x 160-470 open. The great window
@@ -1382,6 +1406,194 @@ const RECIPES = {
     ],
   },
 };
+
+// ---- The Gilded Spire (Milestone 4.5b) -------------------------------------------------------
+Object.assign(RECIPES, {
+  // Pilgrim Landing: through the arcade, the cloud sea far below; the far gilded spire stands up out
+  // of it with the tower city's tops; an aqueduct on the crags pours into the cloud through its
+  // broken span; a broken chapel and a frosted tree on the near crag.
+  "pilgrim-landing": {
+    ...spirePal,
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[70, 36, -40], [290, 24, 64], [560, 26, 48], [690, 24, 70]]),
+      L => {
+        const { t } = L;
+        giltSpire(L.L, 470, 300, t, 4501, 140); // its cross just below the middle arch's glass
+        towerCity(L.L, t, 4510, [[110, 19, 214], [190, 15, 236, 1], [300, 21, 206], [610, 19, 220, 1], [680, 23, 200]]);
+        mist(L.L, 0, 760, 226);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 552, 900, 160, 360, t, 4522, { bay: 44, pier: 9, tiers: 1, spouts: [579, 667], ends: [true, false] });
+        aqueduct(L.L, 60, 250, 150, 360, t, 4523, { bay: 44, pier: 9, tiers: 1, spouts: [219], ends: [false, true] });
+        mist(L.L, 0, 900, 258);
+      },
+      L => {
+        const { t } = L;
+        // Standing just below the arches' sills (y 240), so each shows whole from its foot up.
+        chapel(L.L, 146, 45, 262, 92, t, 4531, { broken: true, windows: 2, lit: 0.35 });
+        tree(L.L, 268, 262, 92, t, 4536);
+        tree(L.L, 424, 262, 78, t, 4537);
+        chapel(L.L, 590, 51, 262, 88, t, 4532, { broken: true, windows: 2, lit: 0.35 });
+        tree(L.L, 520, 262, 96, t, 4533);
+        rubble(L.L, 120, 760, 262, t, 4535);
+        mist(L.L, 0, 1000, 264);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[575, 168, 258, 9], [663, 168, 258, 9], [215, 158, 258, 9]] }],
+  },
+  // Bell Shaft: seen through the shaft's lancets, the spire's own flank and the far towers, a
+  // flank aqueduct pouring past into the cloud.
+  "bell-shaft": {
+    ...spirePal,
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[140, 40, -70], [500, 44, -80]]),
+      L => {
+        const { t } = L;
+        giltSpire(L.L, 338, 300, t, 4541, 360);
+        towerCity(L.L, t, 4545, [[120, 17, 220], [520, 21, 210, 1]]);
+        mist(L.L, 0, 700, 232);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 200, 600, 140, 360, t, 4551, { bay: 46, pier: 9, tiers: 1, spouts: [305], ends: [true, true] });
+        mist(L.L, 0, 700, 262);
+      },
+      L => {
+        const { t } = L;
+        tree(L.L, 538, 252, 84, t, 4561);
+        tree(L.L, 338, 290, 80, t, 4563);
+        rubble(L.L, 280, 360, 290, t, 4562);
+        mist(L.L, 0, 700, 302);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[301, 148, 262, 9]] }],
+  },
+  "bell-shaft-head": {
+    ...spirePal,
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[160, 36, -60], [420, 40, -80]]),
+      L => {
+        const { t } = L;
+        giltSpire(L.L, 338, 360, t, 4571, 300, 194);
+        mist(L.L, 0, 700, 214);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 200, 440, 180, 360, t, 4581, { bay: 46, pier: 8, tiers: 1, spouts: [305], ends: [true, true] });
+        mist(L.L, 0, 700, 248);
+      },
+      L => {
+        const { t } = L;
+        tree(L.L, 36, 232, 66, t, 4591);
+        mist(L.L, 0, 700, 296);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[301, 188, 300, 9]] }],
+  },
+  // Choir Landing: behind the rose window and the clerestory, the cathedral's far front with its
+  // great window whole over the cloud sea; towers and a pouring aqueduct beyond the choir.
+  "choir-landing": {
+    ...spirePal,
+    window: { x: 296, y: 60, w: 41, h: 64 },
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[60, 34, -40], [200, 44, -90], [460, 30, -20], [640, 42, -70]]),
+      L => {
+        const { t } = L;
+        facade(L.L, { cx: 316, w: 91, wallTop: 86, base: 300, win: RECIPES["choir-landing"].window, towerTop: -80 }, t, 4601);
+        towerCity(L.L, t, 4605, [[90, 19, 210], [170, 15, 230, 1], [540, 21, 200], [620, 17, 224]]);
+        mist(L.L, 0, 760, 230);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 400, 860, 118, 360, t, 4611, { bay: 46, pier: 9, tiers: 1, spouts: [441, 591], ends: [true, true] });
+        giltSpire(L.L, 150, 300, t, 4612, 260);
+        mist(L.L, 0, 900, 260);
+      },
+      L => {
+        const { t } = L;
+        tree(L.L, 132, 200, 84, t, 4622);
+        chapel(L.L, 206, 45, 200, 78, t, 4623, { broken: true, windows: 2, lit: 0.35 });
+        tree(L.L, 318, 200, 84, t, 4625);
+        tree(L.L, 400, 200, 70, t, 4626);
+        tree(L.L, 652, 200, 88, t, 4627);
+        rubble(L.L, 100, 760, 200, t, 4624);
+        mist(L.L, 0, 1000, 202);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[437, 126, 250, 9], [587, 126, 250, 9]] }],
+  },
+  // The Choir Archive: its tall windows look across to the spire and down onto the cloud sea.
+  "choir-archive": {
+    ...spirePal,
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[120, 40, -60], [380, 34, -30], [600, 44, -80]]),
+      L => {
+        const { t } = L;
+        giltSpire(L.L, 420, 300, t, 4631, 340);
+        towerCity(L.L, t, 4635, [[150, 21, 206], [250, 15, 232, 1], [600, 19, 214]]);
+        mist(L.L, 0, 760, 228);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 120, 640, 124, 360, t, 4641, { bay: 44, pier: 9, tiers: 1, spouts: [205, 268, 430, 545], ends: [true, true] });
+        mist(L.L, 0, 900, 262);
+      },
+      L => {
+        const { t } = L;
+        tree(L.L, 292, 210, 88, t, 4651);
+        tree(L.L, 240, 210, 80, t, 4655);
+        chapel(L.L, 376, 41, 210, 80, t, 4653, { broken: true, windows: 2, lit: 0.35 });
+        tree(L.L, 416, 210, 84, t, 4656);
+        chapel(L.L, 622, 41, 210, 84, t, 4657, { broken: true, windows: 2, lit: 0.35 });
+        tree(L.L, 500, 210, 92, t, 4654);
+        rubble(L.L, 200, 620, 210, t, 4652);
+        mist(L.L, 0, 1000, 212);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[201, 132, 256, 9], [264, 132, 256, 9], [426, 132, 256, 9], [541, 132, 256, 9]] }],
+  },
+  // The Gilded Spire: the belfry stands open at the top of the spire. Through its arches, only sky
+  // and the cloud sea far below, the tower city's tips and one far spire; an aqueduct on a crag
+  // spills into the cloud.
+  "spire-trial": {
+    ...spirePal,
+    key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[226, 30, -60], [420, 34, -70]]),
+      L => {
+        const { t } = L;
+        giltSpire(L.L, 520, 300, t, 4661, 236);
+        towerCity(L.L, t, 4665, [[96, 15, 250], [160, 19, 226, 1], [296, 17, 236], [344, 21, 214]]);
+        mist(L.L, 0, 700, 250);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 40, 320, 222, 360, t, 4671, { bay: 40, pier: 8, tiers: 1, spouts: [112], ends: [true, true] });
+        mist(L.L, 0, 700, 280);
+      },
+      L => {
+        const { t } = L;
+        tree(L.L, 160, 318, 64, t, 4681);
+        chapel(L.L, 466, 45, 318, 74, t, 4682, { broken: true, windows: 2, lit: 0.35 });
+        rubble(L.L, 60, 580, 318, t, 4683);
+        mist(L.L, 0, 700, 320);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[108, 230, 280, 9]] }],
+  },
+});
 
 // Paint the room's backdrop: each depth from its cache, then its animated water, with the chains
 // after the aqueduct depth.

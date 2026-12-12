@@ -62,6 +62,7 @@ const out = {};
   r.fill(79, 19, 81, 41);                // pier stub C (152)
   r.fill(86, 23, 100, 35);               // Envy tier (184)
   r.mark(4, 35, "1").mark(115, 35, "2").mark(8, 35, "S");
+  r.mark(20, 19, "3");                   // Pride arch: the door into the Gilded Spire (4.5b)
   out.choirGalleryGrid = r.text();
 }
 // Undercroft: the public stair from the Ring deck lands on the west; steps down to the water
@@ -78,6 +79,7 @@ const out = {};
   r.shelf(72, 77, 32);                   // quay step (256)
   r.shelf(38, 45, 32);                   // one floating slab over the water (256)
   r.mark(4, 24, "1").mark(10, 24, "S");
+  r.mark(112, 28, "2");                  // the Abyssal lift's door (4.2)
   out.undercroftGrid = r.text();
 }
 let js = "// Narthex hub rooms around the Reliquary Ring, as 8×8 text grids (120×45 each).\n" +

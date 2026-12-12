@@ -7,6 +7,9 @@ import { doorHallGrid } from "./door-grids.js";
 import {
   assayersLoftGrid, cinderAnvilGrid, furnaceWalkGrid, offeringFloorGrid, slagStairsFootGrid, slagStairsHeadGrid,
 } from "./wrath-grids.js";
+import {
+  bellShaftGrid, bellShaftHeadGrid, choirArchiveGrid, choirLandingGrid, pilgrimLandingGrid, spireTrialGrid,
+} from "./spire-grids.js";
 
 export const ROOM_SEED = 0;
 const size = CONFIG.tileSize;
@@ -70,10 +73,12 @@ const layouts = {
     doors: {
       1: { to: "ring", door: 3, mode: "enter", face: 1 },
       2: { to: "ring", door: 4, mode: "enter", face: -1 },
+      // Pride's arch (4.5b): an enter door into the Gilded Spire, a paid gate like the Wrath arch.
+      3: { to: "pilgrim-landing", door: 1, mode: "enter", face: 1, wing: 1 },
     },
     npcs: [{ id: "vespera", name: "Vespera", station: "perch", x: 480, feet: 120, face: -1 },
       { id: "roland", name: "Roland", station: "desk", x: 872, feet: 288, face: -1 }],
-    arches: [{ id: "pride", x: 160, feet: 160 }, { id: "envy", x: 744, feet: 184 }],
+    arches: [{ id: "pride", x: 164, feet: 160, wing: 1 }, { id: "envy", x: 744, feet: 184 }],
     pools: [{ x0: 216, x1: 688, line: 300 }],
   },
   // Undercroft: the public stair down from the Ring deck, Gluttony's arch on the water bridge,
@@ -165,6 +170,53 @@ const layouts = {
     climbs: [],
     // Malakor kneels at his work on the east side, his back to the door, until the Vessel comes in.
     actors: [{ id: "malakor", kind: "malakor", x: 470, feet: 296, face: 1 }],
+  },
+  // Milestone 4.5b: the Pride wing, the Gilded Spire (docs/design/WORLD.md, refs/locked/spire-*.png).
+  // Climbed, not descended: the pilgrims' landing, the bell shaft up two storeys, the choir landing
+  // with its archive above on a base-jump loop, and the belfry at the top.
+  "pilgrim-landing": {
+    name: "Pilgrim Landing", grid: pilgrimLandingGrid, art: "spire", wing: 1,
+    doors: {
+      1: { to: "choir-gallery", door: 3, mode: "enter", face: 1 },
+      2: { to: "bell-shaft", door: 1, mode: "walk", face: 1 },
+    },
+    climbs: [
+      { name: "Pilgrims' buttress, west face", x: 592, side: 1, from: 256, to: 176 },
+      { name: "Pilgrims' buttress, east face", x: 640, side: -1, from: 256, to: 176 },
+    ],
+  },
+  "bell-shaft": {
+    name: "Bell Shaft", grid: bellShaftGrid, art: "spire", wing: 1, above: "bell-shaft-head",
+    doors: { 1: { to: "pilgrim-landing", door: 2, mode: "walk", face: -1 } },
+    climbs: [
+      { name: "Bell wall, west face", x: 160, side: 1, from: 312, to: 136 },
+      { name: "Bell wall, east face", x: 224, side: -1, from: 312, to: 136 },
+    ],
+  },
+  "bell-shaft-head": {
+    name: "Bell Shaft, Head", grid: bellShaftHeadGrid, art: "spire", wing: 1, below: "bell-shaft",
+    doors: { 2: { to: "choir-landing", door: 1, mode: "walk", face: 1 } },
+    climbs: [{ name: "Bell frame pier, west face", x: 480, side: 1, from: 320, to: 96 }],
+  },
+  "choir-landing": {
+    name: "Choir Landing", grid: choirLandingGrid, art: "spire", wing: 1, above: "choir-archive",
+    doors: {
+      1: { to: "bell-shaft-head", door: 2, mode: "walk", face: -1 },
+      2: { to: "spire-trial", door: 1, mode: "walk", face: 1 },
+    },
+    climbs: [],
+    rest: { x: 100, feet: 272 },
+  },
+  "choir-archive": {
+    name: "The Choir Archive", grid: choirArchiveGrid, art: "spire", wing: 1, below: "choir-landing",
+  },
+  "spire-trial": {
+    name: "The Gilded Spire", grid: spireTrialGrid, art: "spire", wing: 1,
+    doors: { 1: { to: "choir-landing", door: 2, mode: "walk", face: -1 } },
+    climbs: [
+      { name: "Belfry west wall, low corbel", x: 32, side: -1, from: 312, to: 232 },
+      { name: "Belfry east wall, low corbel", x: 608, side: 1, from: 312, to: 232 },
+    ],
   },
 };
 export const ROOM_IDS = Object.keys(layouts);

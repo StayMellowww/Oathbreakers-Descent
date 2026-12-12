@@ -11,7 +11,8 @@
 //   Offering Floor    a crypt hall; the quiet antechamber with earlier Vessels chained by the door
 //   Cinder-Anvil      the crucible: a cracked bridge over the molten pit, chain-winch walls, the anvil
 import { heroLight } from "./armory.js";
-import { arch, chain, hangingLantern, hash, IRON, masonry, swingLantern } from "./materials.js";
+import { arch, archSpans, chain, hangingLantern, hash, IRON, masonry, swingLantern } from "./materials.js";
+import { SPIRE_ROOMS } from "./spire-art.js";
 import { blocks, pierced as pierceWall } from "./ring-art.js";
 import { stairRubble, supportShelves } from "./hub-dressing.js";
 import { backdropBands, paintBackdrop } from "./hub-backdrop.js";
@@ -658,9 +659,12 @@ const ROOMS = {
   },
 };
 
+// The pieces a wing's own art module (spire-art.js) borrows from the quarry's.
+const KIT = { pierced, blocks, masonry, faces, shelfRuns, stairRubble, supportShelves, chain, archSpans, shrine };
+
 export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   const { room, player, tick, camera } = game;
-  const spec = ROOMS[room.id];
+  const spec = SPECS[room.id];
   const camX = camera.x;
   const at = f => (x, y, w, h, c, m) => rect(x + camX * (1 - f), y, w, h, c, m);
   setDetailView(camX);
@@ -675,8 +679,8 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
         for (const piece of around({ x, y, w, h }, spec.windows)) rect(piece.x, piece.y, piece.w, piece.h, c, m);
       } else rect(x, y, w, h, c, m);
     };
-    spec.paint.call(ctx, { rect: clipped, room, tick });
-  } else spec.paint.call(ctx, { rect, room, tick });
+    spec.paint.call(ctx, { rect: clipped, room, tick, kit: KIT });
+  } else spec.paint.call(ctx, { rect, room, tick, kit: KIT });
   cracksAndChips(rect, room);
   hangingMoss(rect, room);
   faceMoss(rect, room);
@@ -722,7 +726,7 @@ function around(r, windows) {
 
 // Lights in screen space: lanterns, furnace mouths, slag drips and the pit, culled to the view,
 // capped at 31 plus the hero light.
-export function quarryLighting(game, spec = ROOMS[game.room.id], camX = game.camera.x, lanterns = spec.lanterns.map(l => ({ kind: "chain", ...l }))) {
+export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.camera.x, lanterns = spec.lanterns.map(l => ({ kind: "chain", ...l }))) {
   const { tick, player, room } = game;
   const flicker = i => 0.88 + 0.12 * hash(i, Math.floor(tick / 4));
   const world = lanterns.map((l, i) => {
@@ -759,6 +763,7 @@ export function quarryLighting(game, spec = ROOMS[game.room.id], camX = game.cam
     if (d.kind === "splash") world.push({ x: h.x, y: h.feet - 4, radius: 60, color: FORGE, intensity: 1.6 * (1 - d.t / 10), shadow: false });
   }
   world.push(...saintLights(game));
+  if (spec.lights) world.push(...spec.lights(game));
   for (const d of room.doors) if (d.mode === "walk" && !spec.gates?.includes(d.id)) world.push({ x: d.x, y: d.feet - 18, radius: 60, color: [0.62, 0.60, 0.86], intensity: 0.7, shadow: false });
   const lights = world
     .map(l => ({ ...l, x: l.x - camX }))
@@ -769,6 +774,8 @@ export function quarryLighting(game, spec = ROOMS[game.room.id], camX = game.cam
 }
 
 export const QUARRY_ROOMS = Object.keys(ROOMS);
+// Every room this pipeline paints: the quarry's and the Gilded Spire's (4.5b).
+const SPECS = { ...ROOMS, ...SPIRE_ROOMS };
 
 // ---- Teachers (Milestone 3.5) ------------------------------------------------------------------
 
