@@ -1,6 +1,15 @@
-# Aurelia, Keeper of Pride: fight design, second draft
+# Aurelia, Keeper of Pride: fight design
 
-**Proposal, not approved.** Written by GPT-6.2 Astra on 2026-12-12 from [the first brief](briefs/aurelia-design.md) and [the second](briefs/aurelia-design-2.md), with read-only access to the project. Unedited below this line. Read it with the [review](../reviews/m04-aurelia-design-2.md), which corrects four numbers and rules before building. The first draft is in git at `6425114`.
+**Approved by the owner (2026-12-12), with the corrections below.** Written by GPT-6.2 Astra on 2026-12-12 from [the first brief](briefs/aurelia-design.md) and [the second](briefs/aurelia-design-2.md), with read-only access to the project. Unedited below this line. Read it with the [review](../reviews/m04-aurelia-design-2.md), which measured the corrections. The first draft is in git at `6425114`.
+
+## Approved corrections
+
+These override the text below wherever they differ.
+
+1. **Cantor's Descent flies at 2.5 px/tick horizontally**, not 1.5, in both phases. The Vessel runs at 2, so she cannot be chased and cut for free. The landing punish stays.
+2. **The Descent's tell is about 74 ticks in both phases**, not 66 and 60. Leaving the wall corner of a high ledge takes 44.
+3. **The west door seals on crossing `x=112` or on the first landing on any corbel**, whichever comes first.
+4. **The roof note ends at `y=90`**, not 96, so a base jump on a middle ledge stays clear of it.
 
 ---
 

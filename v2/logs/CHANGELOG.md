@@ -722,3 +722,4 @@
 
 - The owner kept the highest voice. GPT-6.2 Astra wrote a second draft from [a new brief](../docs/design/briefs/aurelia-design-2.md). Design only; nothing is built.
 - Replayed its climbs and her crossing in the belfry with the real player. Recommended with four corrections. [Review](../docs/reviews/m04-aurelia-design-2.md)
+- The owner approved the design with the four corrections (2026-12-12). They are written into [AURELIA](../docs/design/AURELIA.md).
