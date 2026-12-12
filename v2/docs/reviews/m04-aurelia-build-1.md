@@ -23,3 +23,7 @@ Others tried: hiding in the middle, clinging to the wall, camping on the roof an
 - **Length.** The design aims at 100–115 seconds. One cut per opening takes 108; every possible cut takes 49; the most aggressive scripted clears 30–36. A person will fall between. Judge by playing, then tune her health.
 - Frame time on real hardware, and how readable the fight is in motion, are not measured.
 - Her detailed art, and critic rounds on it, are stage 2.
+
+## Owner playtest (2026-12-12)
+
+Not accepted. She is a few shapes, her attacks are bare hit boxes, and she glides with no natural flight or hover. The first two are the stand-in art. The third is in the fight code: `approach()` moves her up, then across, then down, at a constant 4 px a tick, with no easing. The stage asked the owner to judge feel before there was anything to feel; the next stage must show her real body, flight and attacks.
