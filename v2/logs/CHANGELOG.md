@@ -716,3 +716,4 @@
 - **Enemies:** the Choir Sentinel (Choir Landing) and the Bell Moth (Bell Shaft head, west bay), in `spire-actors.js` and `spire-actors-art.js`, with procedural voices for their five cues.
 - **Verifier:** the Spire route fells both with no Ward lost (56 checkpoints). `spireEnemies` replays placement, tells, answers, 180 vaults and 470 flights home.
 - **Critics:** two rounds, every Must fixed. Fixed on the way: the Sentinel struck a Vessel vaulting it as it stood up, and the Moth could wedge under the bay ledge. [Review](../docs/reviews/m04-spire-teachers.md)
+- The owner approved 4.5c (2026-12-12), and decided that Aurelia's fight must work with or without the Wings.

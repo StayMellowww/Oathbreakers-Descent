@@ -28,5 +28,5 @@ The highest voice: she sings at the corbel the Vessel stands on and points to th
 ## For the owner
 
 1. **The gimmick:** approve the highest voice? Recommended.
-2. **The Wings:** must the Wings of Pride already be given before her fight? Astra recommends yes. It is a real choice: today the player picks which Relic to give at each arch.
+2. **The Wings:** must the Wings of Pride already be given before her fight? Astra recommends yes. It is a real choice: today the player picks which Relic to give at each arch. **Owner (2026-12-12): the fight must work with or without them.**
 3. **Length:** 840 HP is 42 hits, about 100–115 seconds, against Malakor's 26 hits. Reasonable as a first number; tune by playing.
