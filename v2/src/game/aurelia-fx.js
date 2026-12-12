@@ -208,7 +208,7 @@ function streaks(rect, a, length, count = 12) {
   const { vx = 0, vy = 1 } = a.flown ?? {}, s = Math.hypot(vx, vy) || 1, ux = vx / s, uy = vy / s;
   for (let i = 0; i < count; i++) {
     const off = (hash(i, a.age >> 1, 101) - 0.5) * 34, back = 10 + hash(i, a.age >> 1, 102) * 16, n = length * (0.5 + 0.5 * hash(i, a.age >> 1, 103)), color = i % 3 ? CREAM : PLUME_LIT;
-    for (let q = 0; q < n; q += 2) rect(Math.round(a.x - uy * off - ux * (back + q)), Math.round(a.feet - 16 + ux * off - uy * (back + q)), Math.abs(ux) > 0.6 ? 2 : 1, Math.abs(uy) > 0.6 ? 2 : 1, color, m(0.18 * (1 - q / n)));
+    for (let q = 0; q < n; q += 2) rect(Math.round(a.x - uy * off - ux * (back + q)), Math.round(a.feet - 16 + ux * off - uy * (back + q)), Math.abs(ux) > 0.6 ? 2 : 1, Math.abs(uy) > 0.6 ? 2 : 1, color, m(0.02));
   }
 }
 const tip = (rect, b) => { // the ringing mouth of the bell, the part of it that strikes
@@ -270,7 +270,7 @@ export function drawAureliaEffects(rect, a, bell) {
   }
   if (a.move === "reply") { field(rect, live[0], t, { step: 7, length: 8, speed: 5 }); if (t < 6) ring(rect, live[0].x + 12, a.surface - 8, t * 5, t * 5, CREAM, 0.6, 0.3, true); }
   if (a.move === "descent") field(rect, live[0], t, { dir: 1, step: 15, length: 18, speed: 0.9, life: 0.8 });
-  if (a.move === "dive" || a.move === "descent") { streaks(rect, a, a.move === "dive" ? 64 : 40, a.move === "dive" ? 26 : 16); tip(rect, live.at(-1)); }
+  if (a.move === "dive" || a.move === "descent") { streaks(rect, a, a.move === "dive" ? 64 : 40, a.move === "dive" ? 15 : 12); tip(rect, live.at(-1)); }
 }
 
 // The light each beat throws on the stone.
