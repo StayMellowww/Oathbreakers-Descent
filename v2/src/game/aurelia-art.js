@@ -131,7 +131,7 @@ function poseOf(a) {
     }
   } else if (s === "recover") {
     if (a.move === "wing") set({ lean: 0.2, bow: 0.3, wing: 0.05, open: 0.9, beat: 0.1, rate: 0.1, fx: -14, fy: -36, hx: 10, hy: -30 });
-    else if (a.move === "dive" || a.move === "descent") set({ lean: 0.85, legs: 0.35, bow: 0.25, wing: 0.15, open: 0.8, sweep: -0.1, beat: 0.07, rate: 0.08, hx: 15, hy: -14, staff: 1.62, grip: 0.35, fx: 8, fy: -12, drop: 12 });
+    else if (a.move === "dive" || a.move === "descent") set({ lean: 0.85, legs: 0.35, bow: 0.25, wing: 0.15, open: 0.8, sweep: -0.1, beat: 0.07, rate: 0.08, hx: 14, hy: -21, staff: 2.85, grip: 0.87, fx: 10, fy: -17, drop: 12 });
     else if (a.move === "hymn") set({ lean: -0.08, bow: -0.3, wing: 0.7, beat: 0.2, rate: 0.09, hx: 13, hy: -36, fx: 12 + Math.sin(t * 0.12) * 3, fy: -46 + Math.cos(t * 0.12) * 5 });
     else set({ lean: 0.12, hx: 13, hy: -32, staff: 0.5, beat: 0.2 });
   } else if (s === "phase") set({ lean: -0.2, bow: -0.35, wing: 1.2, open: 1.2, beat: 0.04, hx: 12, hy: -38, fx: 9, fy: -52, halo: 1.25 });
@@ -256,7 +256,7 @@ export function drawAurelia(rect, a, tick) {
   wing(S, T([-3, -13]), r, -lerp(0.6, 1, turn), false);
   const farArm = T([4, -13]), nearArm = T([-3, -13]);
   // The staff stays in her forward hand, on the far side of the body.
-  const slung = r.grip > 0.7 && a.move !== "reply"; // diving, the bell hangs below her, in front of the robe
+  const slung = r.grip > 0.7 && a.move !== "reply" && a.state !== "recover"; // diving, the bell hangs below her, in front of the robe
   if (!slung) staff();
   sleeve(farArm, handAt, -1, true);
   S.fill(under, ROBE_IN); S.fill(skirt, ROBE);

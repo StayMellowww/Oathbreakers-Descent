@@ -208,7 +208,7 @@ function streaks(rect, a, length, count = 12) {
   const { vx = 0, vy = 1 } = a.flown ?? {}, s = Math.hypot(vx, vy) || 1, ux = vx / s, uy = vy / s;
   for (let i = 0; i < count; i++) {
     const off = (hash(i, a.age >> 1, 101) - 0.5) * 34, back = 10 + hash(i, a.age >> 1, 102) * 16, n = length * (0.5 + 0.5 * hash(i, a.age >> 1, 103)), color = i % 3 ? CREAM : PLUME_LIT;
-    for (let q = 0; q < n; q += 2) rect(Math.round(a.x - uy * off - ux * (back + q)), Math.round(a.feet - 16 + ux * off - uy * (back + q)), Math.abs(ux) > 0.6 ? 2 : 1, Math.abs(uy) > 0.6 ? 2 : 1, color, m(0.5 * (1 - q / n)));
+    for (let q = 0; q < n; q += 2) rect(Math.round(a.x - uy * off - ux * (back + q)), Math.round(a.feet - 16 + ux * off - uy * (back + q)), Math.abs(ux) > 0.6 ? 2 : 1, Math.abs(uy) > 0.6 ? 2 : 1, color, m(0.18 * (1 - q / n)));
   }
 }
 const tip = (rect, b) => { // the ringing mouth of the bell, the part of it that strikes
@@ -284,6 +284,6 @@ export function aureliaEffectLights(a, bell) {
   if (a.move === "wing" && live) add(a.x + a.face * 34, a.surface - 10, 70, WIND, 1.2);
   if (a.move === "descent" && (telling || live)) for (const x of [120, 320, 520]) add(x, 46, 130, COPPER, live ? 0.8 : 0.5 * warm(a));
   if (telling && bell) add(bell[0], bell[1], 44, WHITE, 0.7 * clamp(t / 20));
-  const s = a.struck; if (s?.landed !== undefined && a.age - s.landed < 12) add(s.x, s.surface - 8, 90, CREAM, 2 * (1 - (a.age - s.landed) / 12));
+  const s = a.struck; if (s?.landed !== undefined && a.age - s.landed < 12) add(s.x, s.surface - 8, 90, CREAM, 1.1 * (1 - (a.age - s.landed) / 12));
   return out.filter(l => l.intensity > 0);
 }
