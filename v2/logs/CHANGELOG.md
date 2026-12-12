@@ -727,3 +727,7 @@
 ## 2026-12-12 · Milestone 4.5d Aurelia, stage 1 (not merged)
 
 - GPT-6.2 Astra built her fight on `v2/astra-aurelia`, with stand-in art. The review found that trading blows won in 19 seconds; she now sings above a grounded blade. [Review](../docs/reviews/m04-aurelia-build-1.md)
+
+## 2026-12-12 · Milestone 4.5d Aurelia, body and flight (not merged)
+
+- The owner did not accept stage 1: shapes, bare hit boxes, gliding. On `v2/astra-aurelia` her flight now gathers speed, arcs and brakes, and she is drawn from her lock as a jointed figure. `capture.mjs --film` plays recorded inputs in the real game. Attack art is still stand-in. [Review](../docs/reviews/m04-aurelia-build-2.md)
