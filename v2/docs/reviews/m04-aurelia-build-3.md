@@ -1,6 +1,6 @@
 # Review: Aurelia's attacks (2026-12-12)
 
-Built by Claude on `v2/astra-aurelia` (`68d5b5f`). **Not merged**; it waits for the owner to play it. Pictures are on that branch in `docs/reviews/m04/spire/aurelia/stage3/`. The effects are in `aurelia-fx.js`.
+Built by Claude on `v2/astra-aurelia` (`68d5b5f`). Approved by the owner and **merged** as `c7fad49` (2026-12-12). Pictures are in `docs/reviews/m04/spire/aurelia/stage3/`. The effects are in `aurelia-fx.js`.
 
 ## The two colours
 

@@ -741,3 +741,7 @@
 ## 2026-12-12 · Milestone 4.5d Aurelia, length (not merged)
 
 - The owner approved her attacks. Her health goes from 840 to 1080 (54 cuts), so a practised scripted clear takes 107 s instead of 82. The verifier now holds it to 100 to 115 s. [Review](../docs/reviews/m04-aurelia-build-3.md)
+
+## 2026-12-12 · Milestone 4.5d Aurelia, merged
+
+- The owner approved the merge. `v2/astra-aurelia` is now in `v2/metroidvania` (`c7fad49`); the full verifier passes on the merged code.
