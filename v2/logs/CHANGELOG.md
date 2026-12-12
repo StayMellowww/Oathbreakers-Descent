@@ -709,3 +709,4 @@
 - **Tools:** the Undercroft's lift door is now in `hub-grids.mjs`. It had been edited by hand into the generated file.
 - **Critics:** three rounds; round 3 passed with no open Must. Its two regressions were fixed afterwards (r4). [Review](../docs/reviews/m04-spire-rooms.md)
 - **Aurelia:** GPT-6.2 Astra drafted her fight design from a written brief. Proposal only. [Review](../docs/reviews/m04-aurelia-design.md)
+- The owner approved 4.5b (2026-12-12).

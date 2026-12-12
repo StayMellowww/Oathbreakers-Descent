@@ -32,4 +32,4 @@ After round 3 the builder fixed those four; captures in [r4](m04/spire/rooms/r4/
 
 ## For the owner
 
-- **The belfry's height.** The lock asks for a belfry two or three storeys high. The rules cap a room at one screen with a fixed camera, so two storeys are drawn inside one screen.
+- **The belfry's height.** The lock asks for a belfry two or three storeys high. The rules cap a room at one screen with a fixed camera, so two storeys are drawn inside one screen. Approved with 4.5b (owner, 2026-12-12).
