@@ -63,6 +63,13 @@ export const FOLEY = {
   "lift-stop": (a) => { a.tone(62, .12, 0, .45, "sine", a.combat); a.hiss(900, 200, .12, .25); a.tone(190, .05, .2, .3, "triangle", a.combat); },
   "warden-tell": (a) => { a.hiss(1800, 600, .10, .35); a.glide(180, 120, .05, 0, .3, "triangle"); },
   "warden-sweep": (a) => { a.hiss(2600, 300, .22, .28); a.tone(140, .06, 0, .2, "triangle", a.combat); a.tone(420, .02, .05, .15, "sine", a.combat); },
+  // 4.5c: the Spire's enemies. The Sentinel: plate and a rising breath, then a low cut of air. The
+  // Moth: its clapper ticks as the bell tips, the dive whistles down, and the bell rings where it stops.
+  "sentinel-tell": (a) => { a.glide(150, 260, .05, 0, .5, "triangle"); a.hiss(2200, 900, .07, .3); a.tone(620, .025, .05, .3, "sine", a.combat); },
+  "sentinel-sweep": (a) => { a.hiss(3000, 260, .2, .26); a.tone(120, .07, .02, .22, "triangle", a.combat); a.tone(880, .02, .06, .25, "sine", a.combat); },
+  "moth-tell": (a) => { for (const t of [0, .16, .32]) a.tone(1480, .03, t, .1, "sine", a.combat); a.hiss(3600, 2400, .03, .4); },
+  "moth-dive": (a) => { a.glide(1500, 620, .05, 0, .35, "sine"); a.hiss(3200, 900, .08, .3); },
+  "moth-ring": (a) => { a.tone(740, .07, 0, .9, "sine", a.combat); a.tone(1790, .03, 0, .6, "sine", a.combat); a.tone(2240, .015, 0, .4, "sine", a.combat); },
   "cart-bump": (a) => { a.tone(70, .08, 0, .25, "triangle", a.combat); a.hiss(800, 200, .12, .2); a.tone(210, .03, .01, .15, "sine", a.combat); },
   "drip": (a, d) => {
     const near = 1 - Math.min(1, (d.distance ?? 0) / 420);

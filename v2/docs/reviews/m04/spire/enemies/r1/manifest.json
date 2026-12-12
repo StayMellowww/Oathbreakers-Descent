@@ -1,0 +1,2600 @@
+{
+  "entry": "/v2/?verify",
+  "browser": "Chrome/158.0.8127.108",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "os": "win32 10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+  "memoryGiB": 32,
+  "gpu": {
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "",
+        "driverVersion": "10.0.26100.9818"
+      }
+    ],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)",
+    "requestedSoftware": false
+  },
+  "normalEntry": {
+    "title": "Oathbreaker's Descent · Practice",
+    "playerCanvas": true,
+    "verifyHook": false,
+    "errorVisible": false
+  },
+  "captures": [
+    {
+      "scene": "spire-sentinel-guard",
+      "label": "Choir Landing: the Choir Sentinel on guard",
+      "file": "spire-sentinel-guard-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-landing",
+        "tick": 20,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 50,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 370,
+          "feet": 272,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 36,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 11357,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.300000011920929,
+          "cpuMs": 2.300000011920929
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-sentinel-tell",
+      "label": "Choir Landing: the Sentinel's tell, the halberd heaved overhead",
+      "file": "spire-sentinel-tell-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-landing",
+        "tick": 31,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 112,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 432,
+          "feet": 272,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 50,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 11216,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.800000011920929,
+          "cpuMs": 1.800000011920929
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-sentinel-lunge",
+      "label": "Choir Landing: the low lunge, the blade at hip height",
+      "file": "spire-sentinel-lunge-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-landing",
+        "tick": 42,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 101.94111999999996,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 421.94111999999996,
+          "feet": 269.25733333333335,
+          "health": 2,
+          "soul": 0,
+          "action": "stagger"
+        },
+        "target": null,
+        "drawing": {
+          "frame": 66,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 11338,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.600000023841858
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-sentinel-recover",
+      "label": "Choir Landing: the punish, the Sentinel bent over its halberd",
+      "file": "spire-sentinel-recover-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-landing",
+        "tick": 70,
+        "seed": 0,
+        "relics": 7,
+        "landing": {
+          "tick": 46,
+          "distance": 2.604910083306663,
+          "shake": 0
+        },
+        "camera": {
+          "x": 98.10376520671673,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 418.10376520671673,
+          "feet": 272,
+          "health": 2,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 79,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 11421,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999996423721313
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.4000000357627869,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-moth-hover",
+      "label": "Bell Shaft head: the Bell Moth over its bay",
+      "file": "spire-moth-hover-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "bell-shaft-head",
+        "tick": 20,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 320,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 92,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8669,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999996423721313
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.800000011920929,
+          "cpuMs": 1.899999976158142
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-moth-tell",
+      "label": "Bell Shaft head: the Moth tips its bell at the Vessel",
+      "file": "spire-moth-tell-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "bell-shaft-head",
+        "tick": 66,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 320,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 105,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8678,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            }
+          ],
+          "prepCpuMs": 1.5999999642372131,
+          "cpuMs": 1.699999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-moth-dive",
+      "label": "Bell Shaft head: the dive, clapper first",
+      "file": "spire-moth-dive-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "bell-shaft-head",
+        "tick": 84,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 320,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 118,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8665,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.19999998807907104
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.699999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-moth-ring",
+      "label": "Bell Shaft head: the punish, the bell ringing where it stopped",
+      "file": "spire-moth-ring-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "bell-shaft-head",
+        "tick": 108,
+        "seed": 0,
+        "relics": 7,
+        "landing": {
+          "tick": 100,
+          "distance": 2.60491008330672,
+          "shake": 0
+        },
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 213.89623479328318,
+          "feet": 320,
+          "health": 2,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 131,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8685,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.600000023841858,
+          "cpuMs": 1.600000023841858
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-sentinel-guard",
+      "label": "Choir Landing: the Choir Sentinel on guard",
+      "file": "spire-sentinel-guard-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-landing",
+        "tick": 20,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 50,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 370,
+          "feet": 272,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 147,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 11357,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.600000023841858
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-sentinel-tell",
+      "label": "Choir Landing: the Sentinel's tell, the halberd heaved overhead",
+      "file": "spire-sentinel-tell-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-landing",
+        "tick": 31,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 112,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 432,
+          "feet": 272,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 161,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 11216,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-sentinel-lunge",
+      "label": "Choir Landing: the low lunge, the blade at hip height",
+      "file": "spire-sentinel-lunge-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-landing",
+        "tick": 42,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 101.94111999999996,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 421.94111999999996,
+          "feet": 269.25733333333335,
+          "health": 2,
+          "soul": 0,
+          "action": "stagger"
+        },
+        "target": null,
+        "drawing": {
+          "frame": 173,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 11338,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999996423721313
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.300000011920929,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-sentinel-recover",
+      "label": "Choir Landing: the punish, the Sentinel bent over its halberd",
+      "file": "spire-sentinel-recover-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-landing",
+        "tick": 70,
+        "seed": 0,
+        "relics": 7,
+        "landing": {
+          "tick": 46,
+          "distance": 2.604910083306663,
+          "shake": 0
+        },
+        "camera": {
+          "x": 98.10376520671673,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 418.10376520671673,
+          "feet": 272,
+          "health": 2,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 186,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 11421,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999996423721313
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            }
+          ],
+          "prepCpuMs": 1.4000000357627869,
+          "cpuMs": 1.600000023841858
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-moth-hover",
+      "label": "Bell Shaft head: the Bell Moth over its bay",
+      "file": "spire-moth-hover-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "bell-shaft-head",
+        "tick": 20,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 320,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 198,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8669,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.600000023841858
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-moth-tell",
+      "label": "Bell Shaft head: the Moth tips its bell at the Vessel",
+      "file": "spire-moth-tell-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "bell-shaft-head",
+        "tick": 66,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 320,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 210,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8678,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            }
+          ],
+          "prepCpuMs": 1.600000023841858,
+          "cpuMs": 1.7000000476837158
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-moth-dive",
+      "label": "Bell Shaft head: the dive, clapper first",
+      "file": "spire-moth-dive-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "bell-shaft-head",
+        "tick": 84,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 320,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 223,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8665,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.600000023841858,
+          "cpuMs": 1.600000023841858
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-moth-ring",
+      "label": "Bell Shaft head: the punish, the bell ringing where it stopped",
+      "file": "spire-moth-ring-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "bell-shaft-head",
+        "tick": 108,
+        "seed": 0,
+        "relics": 7,
+        "landing": {
+          "tick": 100,
+          "distance": 2.60491008330672,
+          "shake": 0
+        },
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 213.89623479328318,
+          "feet": 320,
+          "health": 2,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 235,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8685,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.600000023841858
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-sentinel-guard",
+      "label": "Choir Landing: the Choir Sentinel on guard",
+      "file": "spire-sentinel-guard-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-landing",
+        "tick": 20,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 50,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 370,
+          "feet": 272,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 249,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 11357,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999996423721313
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.5999999642372131
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-sentinel-tell",
+      "label": "Choir Landing: the Sentinel's tell, the halberd heaved overhead",
+      "file": "spire-sentinel-tell-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-landing",
+        "tick": 31,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 112,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 432,
+          "feet": 272,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 262,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 11216,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.399999976158142,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-sentinel-lunge",
+      "label": "Choir Landing: the low lunge, the blade at hip height",
+      "file": "spire-sentinel-lunge-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-landing",
+        "tick": 42,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 101.94111999999996,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 421.94111999999996,
+          "feet": 269.25733333333335,
+          "health": 2,
+          "soul": 0,
+          "action": "stagger"
+        },
+        "target": null,
+        "drawing": {
+          "frame": 274,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 11338,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.2999999523162842,
+          "cpuMs": 1.2999999523162842
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-sentinel-recover",
+      "label": "Choir Landing: the punish, the Sentinel bent over its halberd",
+      "file": "spire-sentinel-recover-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-landing",
+        "tick": 70,
+        "seed": 0,
+        "relics": 7,
+        "landing": {
+          "tick": 46,
+          "distance": 2.604910083306663,
+          "shake": 0
+        },
+        "camera": {
+          "x": 98.10376520671673,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 418.10376520671673,
+          "feet": 272,
+          "health": 2,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 286,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 11421,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-moth-hover",
+      "label": "Bell Shaft head: the Bell Moth over its bay",
+      "file": "spire-moth-hover-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "bell-shaft-head",
+        "tick": 20,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 320,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 298,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8669,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.7000000476837158,
+          "cpuMs": 1.7000000476837158
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-moth-tell",
+      "label": "Bell Shaft head: the Moth tips its bell at the Vessel",
+      "file": "spire-moth-tell-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "bell-shaft-head",
+        "tick": 66,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 320,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 310,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8678,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999996423721313
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            }
+          ],
+          "prepCpuMs": 1.600000023841858,
+          "cpuMs": 1.800000011920929
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-moth-dive",
+      "label": "Bell Shaft head: the dive, clapper first",
+      "file": "spire-moth-dive-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "bell-shaft-head",
+        "tick": 84,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 200,
+          "feet": 320,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 322,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8665,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5,
+          "cpuMs": 1.600000023841858
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "spire-moth-ring",
+      "label": "Bell Shaft head: the punish, the bell ringing where it stopped",
+      "file": "spire-moth-ring-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "bell-shaft-head",
+        "tick": 108,
+        "seed": 0,
+        "relics": 7,
+        "landing": {
+          "tick": 100,
+          "distance": 2.60491008330672,
+          "shake": 0
+        },
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 213.89623479328318,
+          "feet": 320,
+          "health": 2,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 335,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 8685,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 1.5999999642372131,
+          "cpuMs": 1.5999999642372131
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    }
+  ],
+  "keyboard": {
+    "before": 76,
+    "after": 91
+  },
+  "audio": {
+    "initial": "locked",
+    "afterInput": "running",
+    "mutedWithKey": true,
+    "unmutedWithKey": true
+  },
+  "viewportChecks": [
+    {
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 347,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 360,
+          "scale": 1
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 7,
+        "rects": 8685,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 1.7000000476837158,
+        "cpuMs": 1.7000000476837158
+      }
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "dpr": 2,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 349,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 720,
+          "scale": 2
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 7,
+        "rects": 8685,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.09999996423721313
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0.10000002384185791
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 1.600000023841858,
+        "cpuMs": 1.800000011920929
+      }
+    },
+    {
+      "width": 683,
+      "height": 384,
+      "dpr": 2,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 351,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 43,
+          "y": 24,
+          "width": 1280,
+          "height": 720,
+          "scale": 2
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 7,
+        "rects": 8685,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0.09999996423721313
+          }
+        ],
+        "prepCpuMs": 1.600000023841858,
+        "cpuMs": 1.699999988079071
+      }
+    },
+    {
+      "width": 1024,
+      "height": 360,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 353,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 192,
+          "y": 0,
+          "width": 640,
+          "height": 360,
+          "scale": 1
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 7,
+        "rects": 8685,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.10000002384185791
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 1.5,
+        "cpuMs": 1.600000023841858
+      }
+    },
+    {
+      "width": 420,
+      "height": 240,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 355,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 2,
+          "width": 420,
+          "height": 236,
+          "scale": 0.65625
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 7,
+        "rects": 8685,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.09999996423721313
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 1.600000023841858,
+        "cpuMs": 1.699999988079071
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 357,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "scale": 3
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 7,
+        "rects": 8685,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0.09999996423721313
+          }
+        ],
+        "prepCpuMs": 1.699999988079071,
+        "cpuMs": 1.7999999523162842
+      }
+    }
+  ],
+  "windowChecks": {
+    "ring": {
+      "whole": 1,
+      "views": 1,
+      "share": 1,
+      "cut": []
+    },
+    "east-walk": {
+      "whole": 33,
+      "views": 33,
+      "share": 1,
+      "cut": []
+    },
+    "choir-gallery": {
+      "whole": 21,
+      "views": 33,
+      "share": 0.64,
+      "cut": [
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320
+      ]
+    }
+  },
+  "fallChecks": {
+    "ring": [
+      {
+        "x": 234,
+        "y": 63,
+        "camX": 0,
+        "visible": 0.82
+      },
+      {
+        "x": 398,
+        "y": 71,
+        "camX": 0,
+        "visible": 0.73
+      }
+    ],
+    "west-walk": [
+      {
+        "x": 346,
+        "y": 73,
+        "camX": 0,
+        "visible": 1
+      }
+    ],
+    "east-walk": [
+      {
+        "x": 390,
+        "y": 100,
+        "camX": 60,
+        "visible": 0.87
+      },
+      {
+        "x": 482,
+        "y": 100,
+        "camX": 60,
+        "visible": 1
+      },
+      {
+        "x": 574,
+        "y": 100,
+        "camX": 60,
+        "visible": 0.86
+      },
+      {
+        "x": 160,
+        "y": 237,
+        "camX": 60,
+        "visible": 0.53
+      }
+    ],
+    "choir-gallery": [
+      {
+        "x": 194,
+        "y": 151,
+        "camX": 120,
+        "visible": 0
+      },
+      {
+        "x": 418,
+        "y": 167,
+        "camX": 120,
+        "visible": 1
+      }
+    ],
+    "undercroft": [
+      {
+        "x": 463,
+        "y": 166,
+        "camX": 0,
+        "visible": 0.97
+      }
+    ]
+  },
+  "shakeChecks": {
+    "ring-full 0,-7": 0,
+    "ring-full 0,7": 0,
+    "ring-full -6,0": 0,
+    "ring-full 6,0": 0,
+    "hub:west-walk:320:0 0,-7": 0,
+    "hub:west-walk:320:0 0,7": 0,
+    "hub:west-walk:320:0 -6,0": 0,
+    "hub:west-walk:320:0 6,0": 0,
+    "hub:east-walk:320:0 0,-7": 0,
+    "hub:east-walk:320:0 0,7": 0,
+    "hub:east-walk:320:0 -6,0": 0,
+    "hub:east-walk:320:0 6,0": 0,
+    "hub:choir-gallery:320:0 0,-7": 0,
+    "hub:choir-gallery:320:0 0,7": 0,
+    "hub:choir-gallery:320:0 -6,0": 0,
+    "hub:choir-gallery:320:0 6,0": 0,
+    "hub:undercroft:320:0 0,-7": 0,
+    "hub:undercroft:320:0 0,7": 0,
+    "hub:undercroft:320:0 -6,0": 0,
+    "hub:undercroft:320:0 6,0": 0,
+    "shaft 0,-7": 0,
+    "shaft 0,7": 0,
+    "shaft -6,0": 0,
+    "shaft 6,0": 0
+  },
+  "profile": null,
+  "status": {
+    "consoleErrors": [],
+    "glErrors": [],
+    "warnings": [],
+    "network": {
+      "local": [
+        "/v2/",
+        "/v2/practice.css",
+        "/v2/src/main.js",
+        "/v2/src/engine/audio.js",
+        "/v2/src/engine/clock.js",
+        "/v2/src/engine/input.js",
+        "/v2/src/engine/renderer.js",
+        "/v2/src/game/practice.js",
+        "/v2/src/game/rooms.js",
+        "/v2/src/game/npc-rig.js",
+        "/v2/src/game/prologue.js",
+        "/v2/src/game/title-art.js",
+        "/v2/src/game/inventory.js",
+        "/v2/src/game/armory.js",
+        "/v2/src/engine/storage.js",
+        "/v2/src/game/progression.js",
+        "/v2/src/game/actors.js",
+        "/v2/src/game/malakor.js",
+        "/v2/src/game/altar.js",
+        "/v2/src/game/altar-art.js",
+        "/v2/src/game/forge.js",
+        "/v2/src/engine/physics.js",
+        "/v2/src/engine/camera.js",
+        "/v2/src/config.js",
+        "/v2/src/game/greybox-art.js",
+        "/v2/src/game/player.js",
+        "/v2/src/game/npcs.js",
+        "/v2/src/game/hazards.js",
+        "/v2/src/game/confessions.js",
+        "/v2/src/game/weapons.js",
+        "/v2/src/game/lift.js",
+        "/v2/src/game/door.js",
+        "/v2/src/game/greybox-grids.js",
+        "/v2/src/game/hub-grids.js",
+        "/v2/src/game/door-grids.js",
+        "/v2/src/game/wrath-grids.js",
+        "/v2/src/game/spire-grids.js",
+        "/v2/src/game/vessel-rig.js",
+        "/v2/src/game/narrative.js",
+        "/v2/src/game/spire-actors.js",
+        "/v2/src/game/materials.js",
+        "/v2/src/game/ring-art.js",
+        "/v2/src/game/hub-art.js",
+        "/v2/src/game/quarry-art.js",
+        "/v2/src/game/levels/arenas.js",
+        "/v2/src/game/hub-backdrop.js",
+        "/v2/src/game/hub-detail.js",
+        "/v2/src/game/hub-dressing.js",
+        "/v2/src/game/forge-art.js",
+        "/v2/src/game/lift-art.js",
+        "/v2/src/game/door-art.js",
+        "/v2/src/game/spire-art.js",
+        "/v2/src/game/malakor-art.js",
+        "/v2/src/game/spire-actors-art.js",
+        "/v2/src/game/confession-art.js",
+        "/v2/assets/prologue/aftermath.webp",
+        "/v2/assets/prologue/reliquary.webp",
+        "/v2/assets/prologue/miracle.webp",
+        "/v2/assets/prologue/victory.webp",
+        "/v2/assets/prologue/betrayal.webp",
+        "/v2/assets/prologue/wings.webp",
+        "/v2/assets/prologue/vessel.webp",
+        "/v2/assets/prologue/descent.webp",
+        "/v2/",
+        "/v2/tools/verification.js",
+        "/v2/assets/audio/swing-1.ogg",
+        "/v2/assets/audio/swing-2.ogg",
+        "/v2/assets/audio/anvil-1.ogg",
+        "/v2/assets/audio/anvil-2.ogg",
+        "/v2/assets/audio/door.ogg",
+        "/v2/assets/audio/land-heavy.ogg",
+        "/v2/assets/audio/quill-1.ogg",
+        "/v2/assets/audio/quill-2.ogg",
+        "/v2/assets/audio/bed-narthex.ogg",
+        "/v2/assets/audio/bed-walk.ogg",
+        "/v2/assets/audio/bed-choir.ogg",
+        "/v2/assets/audio/bed-undercroft.ogg",
+        "/v2/assets/audio/bed-quarry.ogg",
+        "/v2/assets/audio/bed-furnace.ogg",
+        "/v2/assets/audio/malakor-slam.ogg",
+        "/v2/assets/audio/malakor-sweep.ogg",
+        "/v2/assets/audio/malakor-charge.ogg",
+        "/v2/assets/audio/malakor-wall.ogg",
+        "/v2/assets/audio/malakor-roar.ogg",
+        "/v2/assets/audio/malakor-hack.ogg",
+        "/v2/assets/audio/malakor-stagger.ogg",
+        "/v2/assets/audio/warden-tell.ogg",
+        "/v2/assets/audio/warden-sweep.ogg",
+        "/v2/assets/audio/impale.ogg",
+        "/v2/assets/audio/chains.ogg",
+        "/v2/assets/audio/lock-break.ogg",
+        "/v2/assets/audio/boss-seal.ogg",
+        "/v2/assets/audio/anvil-break.ogg",
+        "/v2/assets/audio/claim.ogg",
+        "/v2/assets/audio/saint.ogg",
+        "/v2/assets/audio/kindle.ogg",
+        "/v2/assets/audio/music-title.ogg",
+        "/v2/assets/audio/music-hub-organ.ogg",
+        "/v2/assets/audio/music-hub-choir.ogg",
+        "/v2/assets/audio/music-malakor.ogg"
+      ],
+      "external": [],
+      "failed": []
+    }
+  }
+}

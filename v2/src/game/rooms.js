@@ -197,6 +197,8 @@ const layouts = {
     name: "Bell Shaft, Head", grid: bellShaftHeadGrid, art: "spire", wing: 1, below: "bell-shaft",
     doors: { 2: { to: "choir-landing", door: 1, mode: "walk", face: 1 } },
     climbs: [{ name: "Bell frame pier, west face", x: 480, side: 1, from: 320, to: 96 }],
+    // The Bell Moth (4.5c) keeps to the west bay (its patrol limits), clear of the main climb.
+    actors: [{ id: "moth-bay", kind: "moth", x: 128, feet: 194, face: 1, patrol: [8, 226] }],
   },
   "choir-landing": {
     name: "Choir Landing", grid: choirLandingGrid, art: "spire", wing: 1, above: "choir-archive",
@@ -206,6 +208,9 @@ const layouts = {
     },
     climbs: [],
     rest: { x: 100, feet: 272 },
+    // The Choir Sentinel (4.5c) guards the middle of the slab, clear of the shrine, the ladder's
+    // foot and the archive's drop (x 640-719); the archive loop overhead is the way round it.
+    actors: [{ id: "sentinel-slab", kind: "sentinel", x: 490, feet: 272, face: -1, patrol: [430, 550] }],
   },
   "choir-archive": {
     name: "The Choir Archive", grid: choirArchiveGrid, art: "spire", wing: 1, below: "choir-landing",

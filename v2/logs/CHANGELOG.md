@@ -710,3 +710,9 @@
 - **Critics:** three rounds; round 3 passed with no open Must. Its two regressions were fixed afterwards (r4). [Review](../docs/reviews/m04-spire-rooms.md)
 - **Aurelia:** GPT-6.2 Astra drafted her fight design from a written brief. Proposal only. [Review](../docs/reviews/m04-aurelia-design.md)
 - The owner approved 4.5b (2026-12-12).
+
+## 2026-12-12 · Milestone 4.5c Gilded Spire enemies
+
+- **Enemies:** the Choir Sentinel (Choir Landing) and the Bell Moth (Bell Shaft head, west bay), in `spire-actors.js` and `spire-actors-art.js`, with procedural voices for their five cues.
+- **Verifier:** the Spire route fells both with no Ward lost (56 checkpoints). `spireEnemies` replays placement, tells, answers, 180 vaults and 470 flights home.
+- **Critics:** two rounds, every Must fixed. Fixed on the way: the Sentinel struck a Vessel vaulting it as it stood up, and the Moth could wedge under the bay ledge. [Review](../docs/reviews/m04-spire-teachers.md)

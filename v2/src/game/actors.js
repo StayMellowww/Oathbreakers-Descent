@@ -7,6 +7,7 @@
 // Each kind supplies its numbers and an optional `think(actor, game)` that steers it; the
 // Slag Warden (3.5) and Malakor (3.6) are kinds. Two plain kinds live here for the verifier.
 import { MOVE, hitsBox, perTick, rect } from "../engine/physics.js";
+import { MOTH, SENTINEL, mothInit, mothThink, sentinelBox, sentinelThink } from "./spire-actors.js";
 import { M as MALAKOR, malakorBox, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
 
 export const KNOCK_SPEED = 2.4;   // px per tick at the first tick of a knockback
@@ -23,6 +24,9 @@ export const KINDS = {
   // readable sweep of a spiked weight on a chain along the floor, the Chain-Sweep in miniature.
   // 4 Oathblade hits.
   warden: { w: 20, h: 28, hp: 80, contact: 1, speed: 0.4, think: warden },
+  // The Gilded Spire's enemies (4.5c, spire-actors.js). 5 and 2 Oathblade hits.
+  sentinel: { w: SENTINEL.w, h: SENTINEL.h, hp: SENTINEL.hp, contact: 1, heavy: true, think: sentinelThink, box: sentinelBox },
+  moth: { w: MOTH.w, h: MOTH.h, hp: MOTH.hp, contact: 1, heavy: true, kinematic: true, think: mothThink, init: mothInit },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
   malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     think: malakorThink, onDeath: malakorDefeated, init: malakorInit, guarded: malakorGuarded, spend: malakorSpend, box: malakorBox },

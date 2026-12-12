@@ -10,13 +10,157 @@ import { buildRoom } from "../src/game/rooms.js";
 import { Practice } from "../src/game/practice.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
+import { MOTH, SENTINEL, sentinelBox } from "../src/game/spire-actors.js";
+import { arrivalAt } from "../src/game/rooms.js";
 
 export const SPIRE_ROOMS = ["pilgrim-landing", "bell-shaft", "bell-shaft-head", "choir-landing", "choir-archive", "spire-trial"];
+
+// The answers the Spire's enemies teach (4.5c), on a hubDriver.
+export function spireMoves(d) {
+  const { input, settle } = d, p = () => d.game.player, find = id => d.game.room.actors.find(a => a.id === id);
+  const close = (a, near, far) => {
+    const dx = a.x - p().x, gap = Math.abs(dx), dir = Math.sign(dx) || 1;
+    if (gap > far) return input(1, dir);
+    if (gap < near) return input(1, -dir);
+    if (p().b.facing !== dir) return input(1, dir);
+    return input(1, 0, p().action ? {} : { command: "attack" });
+  };
+  // Jump the lunge as the tell ends, then strike while it is bent.
+  function sentinel(id) {
+    const out = { jumps: 0, start: d.game.tick };
+    for (let i = 0; i < 4000; i++) {
+      const a = find(id);
+      if (!a?.alive) { settle(); return { ...out, ticks: d.game.tick - out.start }; }
+      const gap = Math.abs(a.x - p().x), dir = Math.sign(a.x - p().x) || 1;
+      if (!p().b.grounded) { input(1, 0); continue; }
+      if (a.state === "tell" && a.timer >= SENTINEL.tell - 4) { out.jumps++; input(1, 0, { jump: true }); continue; }
+      if (a.state === "tell") { input(1, gap < 46 ? -dir : 0); continue; }
+      if (a.state === "lunge") { input(1, 0); continue; }
+      if (a.state === "recover" && a.timer < SENTINEL.recover - 14) { close(a, 22, 32); continue; }
+      input(1, gap > 62 ? dir : gap < 52 ? -dir : 0);
+    }
+    throw new Error(`The duel with ${id} did not end`);
+  }
+  // Step off the line the bell points down, then strike while it rings.
+  function moth(id, lane) {
+    const out = { dodges: 0, start: d.game.tick };
+    let state = null, stand = p().x;
+    for (let i = 0; i < 4000; i++) {
+      const a = find(id);
+      if (!a?.alive) { settle(); return { ...out, ticks: d.game.tick - out.start }; }
+      if (a.state === "tell" && state !== "tell") { out.dodges++; stand = p().x + (p().x - lane[0] > lane[1] - p().x ? -26 : 26); }
+      state = a.state;
+      if (state === "tell" || state === "dive") { input(1, Math.abs(stand - p().x) < 3 ? 0 : Math.sign(stand - p().x)); continue; }
+      if (state === "ring" && a.timer < MOTH.ring - 12) { close(a, 18, 28); continue; }
+      const mid = (lane[0] + lane[1]) / 2;
+      input(1, Math.abs(mid - p().x) < 6 ? 0 : Math.sign(mid - p().x));
+    }
+    throw new Error(`The duel with ${id} did not end`);
+  }
+  return { sentinel, moth };
+}
+
+// Each enemy replayed (4.5c): placed clear of arrivals, the shrine, climbs and ladders; its tell in
+// full before it strikes; standing still costs a Ward; its answer costs none and leaves a punish.
+export function spireEnemies() {
+  const out = {}, run = (id, x, feet) => { const d = hubDriver(new Practice(() => {}, id), { soulFree: true }); d.game.player.place(x, feet); return d; };
+  const trace = (g, a, n, act = () => ({ move: 0 })) => {
+    const log = { at: {}, ticks: {}, hurt: null }, hp = g.player.hp;
+    for (let i = 0; i < n; i++) {
+      g.step(act(i)); log.ticks[a.state] = (log.ticks[a.state] ?? 0) + 1; log.at[a.state] ??= i;
+      if (log.hurt === null && g.player.hp < hp) log.hurt = i;
+    }
+    return log;
+  };
+  // Choir Sentinel.
+  {
+    const room = buildRoom("choir-landing"), s = room.actorSpecs.find(a => a.kind === "sentinel");
+    const reach = SENTINEL.w / 2 + SENTINEL.step * (SENTINEL.steps + 1) + SENTINEL.reach, lo = s.patrol[0] - reach, hi = s.patrol[1] + reach;
+    const clear = [...room.doors.map(x => ["door " + x.id, arrivalAt(room, x.id).x]), ["shrine", room.rest.x], ["ladder", 348], ["archive drop", 640]];
+    for (const [what, x] of clear) assert(x + 4 < lo || x - 4 > hi, `The Sentinel's reach (${lo}–${hi}) covers the ${what} at ${x}`);
+    assert(SENTINEL.sense <= reach + 4, "The Sentinel never swings at a Vessel its blade cannot reach");
+    const g = run("choir-landing", 432, 272).game, a = g.room.actors[0], log = trace(g, a, 90);
+    assert(log.at.lunge - log.at.tell === SENTINEL.tell, "The Sentinel's whole tell comes before its lunge");
+    assert(log.hurt !== null && log.hurt > log.at.lunge, "Standing in front of the Sentinel costs a Ward");
+    assert(log.ticks.recover >= 40, "The Sentinel stays bent long enough to punish");
+    assert(sentinelBox({ ...a, state: "patrol", b: a.b, feet: a.feet }).h > 43.25 && SENTINEL.low < 43.25 - 8, "Upright it cannot be jumped; bent it can be vaulted");
+    const d = run("choir-landing", 400, 272), duel = spireMoves(d).sentinel("sentinel-slab");
+    assert.equal(d.game.player.hp, 3, "The Sentinel's duel costs no Ward"); assert(duel.jumps > 0);
+    // Vaults: begun on any tick of the punish or of its standing up, a jump from 32-40 px lands clean
+    // behind it. From nearer a jump can meet the bent body side on; nothing above that body is struck.
+    let vaults = 0;
+    for (let start = 1; start <= SENTINEL.recover + SENTINEL.rise - 2; start++) for (const gap of [20, 26, 32, 36, 40]) {
+      const v = run("choir-landing", 432, 272).game, s2 = v.room.actors[0], since = () => (s2.state === "rise" ? SENTINEL.recover : 0) + s2.timer;
+      for (let i = 0; i < 200 && !((s2.state === "recover" || s2.state === "rise") && since() >= start); i++) v.step({ move: 0 });
+      v.player.place(s2.x - gap, 272); v.player.hp = 3; v.player.invul = 0;
+      let feet = 0;
+      v.step({ move: 1, jump: true });
+      for (let i = 0; i < 70 && !v.player.b.grounded && v.player.hp === 3; i++) { v.step({ move: v.player.x < s2.x + 30 ? 1 : 0 }); feet = 272 - v.player.feet; }
+      if (v.player.hp < 3) assert(gap < 32 && feet < SENTINEL.low, `A vault from ${gap} px at tick ${start} of the punish is struck ${feet.toFixed(0)} px up`);
+      else if (gap >= 32) { assert(v.player.x > s2.x, `A vault from ${gap} px at tick ${start} does not cross`); vaults++; }
+    }
+    assert.equal(vaults, 3 * (SENTINEL.recover + SENTINEL.rise - 2));
+    // At the end of its beat it never swings at what it cannot reach.
+    {
+      const w = run("choir-landing", 360, 272).game, s3 = w.room.actors[0]; let swings = 0, hits = 0, was = "", hp = w.player.hp;
+      for (let i = 0; i < 2000; i++) { w.player.hp = 3; w.step({ move: 0 }); if (s3.state === "lunge" && was !== "lunge") swings++; if (w.player.hp < 3) hits++; was = s3.state; }
+      assert(swings <= hits + 2, `${swings} lunges for ${hits} hits at the west end of its beat`); void hp;
+    }
+    // The way round: the archive loop lands east of it without waking it.
+    const e = run("choir-landing", 660, 272).game, b = e.room.actors[0], l2 = trace(e, b, 400);
+    assert(!l2.at.tell, "The archive's drop lands clear of the Sentinel");
+    out.sentinel = { tell: SENTINEL.tell, recover: SENTINEL.recover, reach: [lo, hi], vaults, ...duel };
+  }
+  // Bell Moth.
+  {
+    const spec = buildRoom("bell-shaft-head").actorSpecs[0];
+    const g = run("bell-shaft-head", 200, 320).game, a = g.room.actors[0], log = trace(g, a, 140);
+    assert(log.at.dive - log.at.tell === MOTH.tell, "The Moth's whole tell comes before its dive");
+    assert(log.hurt !== null && log.hurt >= log.at.dive, "Standing on its line costs a Ward");
+    assert(MOTH.ring >= 40, "The Moth rings long enough to punish");
+    const d = run("bell-shaft-head", 200, 320), duel = spireMoves(d).moth("moth-bay", [152, 226]);
+    assert.equal(d.game.player.hp, 3, "The Moth's duel costs no Ward"); assert(duel.dodges > 0);
+    // Having rung, it never flies home through a Vessel that stands still beside it.
+    let homes = 0;
+    for (let x = 152; x <= 222; x += 5) for (const off of [-30, -24, -18, 18, 24, 30]) {
+      const h = run("bell-shaft-head", x, 320).game, m = h.room.actors[0];
+      for (let i = 0; i < 200 && m.state !== "ring"; i++) h.step({ move: 0 });
+      const sx = m.x + off; if (m.state !== "ring" || sx < 12 || sx > 232) continue;
+      h.player.place(sx, 320); h.player.hp = 3; h.player.invul = 0;
+      for (let i = 0; i < 260 && m.state !== "hover"; i++) h.step({ move: 0 });
+      assert(h.player.hp === 3 && m.state === "hover", `The Moth, home from ${m.x | 0}, struck a Vessel standing at ${sx | 0}`); homes++;
+    }
+    assert(homes > 40);
+    // Drawn under the bay ledge by a jump (critic round 2), it still finds its way home.
+    let ledge = 0;
+    for (let x = 12; x <= 56; x += 4) for (let at = 20; at <= 44; at += 2) for (const to of [200, 100, 24]) {
+      const h = run("bell-shaft-head", x, 320).game, m = h.room.actors[0]; let told = 0;
+      for (let i = 0; i < 700; i++) {
+        if (m.state === "tell" && !told) told = i;
+        h.player.hp = 3;
+        h.step({ move: told && i > told + 18 && Math.abs(to - h.player.x) > 2 ? Math.sign(to - h.player.x) : 0, jump: i === at });
+        if (told && m.state === "hover") break;
+      }
+      if (!told) continue;                                                // out of its sight: nothing to come home from
+      assert(m.state === "hover", `The Moth never got home from ${m.x.toFixed(0)},${m.feet.toFixed(0)} (jump at ${x}, tick ${at}, then to ${to})`);
+      ledge++;
+    }
+    assert(ledge > 150, `Only ${ledge} dives were drawn under the ledge`);
+    // A Vessel on the main climb never wakes it: the opening's brackets, the east floor, the pier.
+    for (const [x, feet] of [[262, 352], [372, 352], [420, 320], [560, 96]]) {
+      const q = run("bell-shaft-head", x, feet).game;
+      assert(!trace(q, q.room.actors[0], 300).at.tell, `The Moth leaves the climb alone at ${x},${feet}`);
+      assert.equal(q.player.hp, 3);
+    }
+    out.moth = { tell: MOTH.tell, ring: MOTH.ring, bay: spec.patrol, homes: homes + ledge, ...duel };
+  }
+  return out;
+}
 
 export function spireRoute() {
   const d = hubDriver(new Practice(() => {}, "choir-gallery"), { soulFree: true });
   const { leap, climb, wallClimb, enter, door, settle, input } = d;
-  const { walk, rest } = teacherMoves(d);
+  const { walk, rest } = teacherMoves(d), foes = spireMoves(d), duels = {};
   const room = () => d.game.room, p = () => d.game.player;
   const used = [];
   const wards = p().hp;
@@ -57,6 +201,7 @@ export function spireRoute() {
   // Side trip: west across the opening and up the brackets to the side bay.
   leap(270); mark("West opening bracket", "bell-shaft-head", 352);
   climb(244, 222); mark("Head floor, west", "bell-shaft-head", 320);
+  duels.moth = foes.moth("moth-bay", [152, 226]); mark("The Bell Moth felled", "bell-shaft-head", 320);
   climb(196, 168); mark("Bracket 288", "bell-shaft-head", 288);
   climb(146, 88); mark("Bracket 256", "bell-shaft-head", 256);
   climb(66, 32); mark("The side bay", "bell-shaft-head", 224);
@@ -83,6 +228,8 @@ export function spireRoute() {
   walk(620); mark("Archive floor east, walked down", "choir-archive", 320, 620);
   drop(680, "choir-landing", 272);
   mark("Choir Landing from the archive", "choir-landing", 272);
+  // From the archive's drop, back west to the Sentinel's beat: jump its lunge, strike it bent.
+  duels.sentinel = foes.sentinel("sentinel-slab"); mark("The Choir Sentinel felled", "choir-landing", 272);
   door(() => walk(958), "spire-trial");
   mark("The Gilded Spire", "spire-trial", 312, 56);
   named("Belfry west wall, low corbel");
@@ -111,7 +258,7 @@ export function spireRoute() {
   for (const id of SPIRE_ROOMS) for (const c of buildRoom(id).climbs) {
     assert(used.some(u => u.room === id && u.name === c.name), `${id}: the climb ${c.name} is never used`);
   }
-  return { checkpoints: d.checkpoints, doors: d.doors, climbs: used, wallJumps: d.wallJumps, ticks: d.game.tick };
+  return { checkpoints: d.checkpoints, doors: d.doors, climbs: used, wallJumps: d.wallJumps, ticks: d.game.tick, duels };
 }
 
 // Doors lead to doors that lead back; stacked neighbours leave matching openings in their
