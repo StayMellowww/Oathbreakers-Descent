@@ -46,6 +46,9 @@ export class Camera {
     this.strikeX = Math.sign(direction) || 1;
   }
 
+  // A blow that shakes the room itself (a boss's strike), in px.
+  jolt(amplitude) { this.landing = Math.max(this.landing, Math.min(SHAKE_MAX, amplitude)); }
+
   animate(elapsed, reduced) {
     this.time += elapsed;
     this.landing *= Math.exp(-elapsed / 90);

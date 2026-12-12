@@ -8,7 +8,8 @@
 // Slag Warden (3.5) and Malakor (3.6) are kinds. Two plain kinds live here for the verifier.
 import { MOVE, hitsBox, perTick, rect } from "../engine/physics.js";
 import { MOTH, SENTINEL, mothInit, mothThink, sentinelBox, sentinelThink } from "./spire-actors.js";
-import { M as MALAKOR, malakorBox, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
+import { M as MALAKOR, MALAKOR_LAST_LINE, malakorBox, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
+import { A, AURELIA_FRAME, aureliaDefeated, aureliaFall, aureliaInit, aureliaSpend, aureliaThink } from "./aurelia.js";
 
 export const KNOCK_SPEED = 2.4;   // px per tick at the first tick of a knockback
 export const KNOCK_TICKS = 8;
@@ -27,8 +28,12 @@ export const KINDS = {
   // The Gilded Spire's enemies (4.5c, spire-actors.js). 5 and 2 Oathblade hits.
   sentinel: { w: SENTINEL.w, h: SENTINEL.h, hp: SENTINEL.hp, contact: 1, heavy: true, think: sentinelThink, box: sentinelBox },
   moth: { w: MOTH.w, h: MOTH.h, hp: MOTH.hp, contact: 1, heavy: true, kinematic: true, think: mothThink, init: mothInit },
+  aurelia: { w: A.standing[0], h: A.standing[1], hp: A.hp, contact: 1, heavy: true, kinematic: true, boss: true,
+    frame: AURELIA_FRAME, init: aureliaInit, think: aureliaThink, onDeath: aureliaDefeated, fallen: aureliaFall,
+    guarded: a => a.state === "dormant", spend: aureliaSpend },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
   malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
+    frame: { name: "Malakor", title: "The Iron Executioner", line: MALAKOR_LAST_LINE }, claim: true,
     think: malakorThink, onDeath: malakorDefeated, init: malakorInit, guarded: malakorGuarded, spend: malakorSpend, box: malakorBox },
 };
 
@@ -88,7 +93,7 @@ export class Actor {
     this.flash = Math.max(0, this.flash - 1);
     this.react(game);
     this.hits = this.hits.filter(t => game.tick - t < STAGGER_WINDOW);
-    if (!this.alive) { this.dying--; return; }
+    if (!this.alive) { this.spec.fallen?.(this); this.dying--; return; }
     if (this.spec.think && !this.knock) this.spec.think(this, game);
     if (this.spec.kinematic) {
       if (this.spec.contact && hitsBox(this.box, player.b)) player.hurt(this.spec.contact * 8, this.x, false);

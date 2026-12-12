@@ -85,6 +85,7 @@ export class Practice {
   // Start the story from a campaign record (New Game or Continue), resting at its checkpoint.
   begin(record, persist = this.persist) {
     this.story = record;
+    this.bossesDown = new Set(); // A practice kneel or a previous campaign cannot clear this record's fights.
     this.persist = persist;
     this.campaign = record;
     this.respawn(false);
@@ -306,7 +307,7 @@ export class Practice {
       if (r.age === RITE.chains) this.cue("chains", { x: r.x });
       if (r.age >= RITE.ticks) this.rite = null;
     }
-    const keeper = this.claim ? null : this.room.actors?.find(a => a.spec.boss && a.state === "defeated" && !a.spent && Number.isFinite(a.defeatedAt));
+    const keeper = this.claim ? null : this.room.actors?.find(a => a.spec.claim && a.state === "defeated" && !a.spent && Number.isFinite(a.defeatedAt));
     if (keeper && !this.keepersDown.includes(this.room.wing) && this.tick - keeper.defeatedAt >= CLAIM.delay) this.beginClaim(keeper);
     if (this.claim) {
       const c = this.claim;

@@ -19,6 +19,8 @@ const { values } = parseArgs({
     scene: { type: "string", multiple: true },
     "profile-scene": { type: "string", default: "shaft" },
     software: { type: "boolean", default: false },
+    // --film inputs.json: { stage, commands, every } films recorded inputs, one picture per `every` ticks.
+    film: { type: "string" },
   },
 });
 const frameCount = Number(values.frames);
@@ -291,6 +293,19 @@ async function capture() {
     ["spire-moth-tell", "Bell Shaft head: the Moth tips its bell at the Vessel", "hub:bell-shaft-head:200:320:t66"],
     ["spire-moth-dive", "Bell Shaft head: the dive, clapper first", "hub:bell-shaft-head:200:320:t84"],
     ["spire-moth-ring", "Bell Shaft head: the punish, the bell ringing where it stopped", "hub:bell-shaft-head:200:320:t108"],
+    // Milestone 4.5d: each beat of Aurelia's fight.
+    ["aurelia-waiting", "The belfry: Aurelia listening under the great bell", "hub:spire-trial:70:312:t20"],
+    ["aurelia-wing-tell", "Wingbeat's tell on the floor", "aurelia:wing:tell:24:140:312"],
+    ["aurelia-wing", "Wingbeat's gust", "aurelia:wing:active:4:140:312"],
+    ["aurelia-hymn-tell", "Hymn of Precedence: she names the next corbel", "aurelia:hymn:build:60:60:232"],
+    ["aurelia-hymn", "The Hymn unanswered: the old ledge sounds", "aurelia:hymn:active:6:60:232"],
+    ["aurelia-hymn-floor", "The Hymn over the floor", "aurelia:hymn:build:80:120:312"],
+    ["aurelia-dive-tell", "Cantor's Dive, aimed", "aurelia:dive:tell:30:300:312"],
+    ["aurelia-dive", "Cantor's Dive", "aurelia:dive:active:10:300:312"],
+    ["aurelia-reply-tell", "Bell Reply: the half she will strike", "aurelia:reply:tell:24:68:152:p2"],
+    ["aurelia-reply", "Bell Reply", "aurelia:reply:active:4:68:152:p2"],
+    ["aurelia-descent-tell", "Cantor's Descent: the vault about to sound", "aurelia:descent:tell:60:60:72"],
+    ["aurelia-descent", "Cantor's Descent crossing the belfry", "aurelia:descent:active:70:60:72"],
     ["spire-trial-zero", "The Gilded Spire with every Relic given: the hero light only", "hub:spire-trial:250:312:zero"],
     ["wrath-arch", "West Walk: the Wrath arch in the forge hall", "hub:west-walk:430:296"],
     ["wrath-furnace-landing", "Furnace Walk: the entry landing and the walked stair", "hub:furnace-walk:120:240"],
@@ -422,6 +437,19 @@ async function capture() {
   const stages = values.scene ? availableStages.filter(([scene]) => values.scene.includes(scene)) : availableStages;
   if (values.scene?.some(scene => !availableStages.some(([id]) => id === scene))) {
     throw Error(`Use --scene with ${availableStages.map(([id]) => id).join(", ")}.`);
+  }
+  if (values.film) {
+    const { stage, commands, every } = JSON.parse(await readFile(values.film, "utf8"));
+    await viewport(640, 360, 1);
+    await evaluate(`window.__oathM1.stage(${JSON.stringify(stage)})`);
+    for (let i = 0; i * every < commands.length; i++) {
+      await evaluate(`window.__oathM1.play(${JSON.stringify(commands.slice(i * every, (i + 1) * every))})`);
+      await evaluate(nextFrame);
+      const { data } = await cdp("Page.captureScreenshot", { format: "png", captureBeyondViewport: false });
+      await writeFile(join(out, `film-${String(i).padStart(4, "0")}.png`), Buffer.from(data, "base64"));
+    }
+    console.log(`Filmed ${commands.length} ticks in ${out}.`);
+    return;
   }
   const captures = [];
   const captureSizes = [

@@ -1,6 +1,7 @@
 import { CONFIG } from "../config.js";
 import { rect, TileMap } from "../engine/physics.js";
 import { makeHazards } from "./hazards.js";
+import { A as AURELIA } from "./aurelia.js";
 import { chamberGrid, ringGrid, shaftFloorGrid, shaftHeadGrid } from "./greybox-grids.js";
 import { choirGalleryGrid, eastWalkGrid, undercroftGrid, westWalkGrid } from "./hub-grids.js";
 import { doorHallGrid } from "./door-grids.js";
@@ -220,8 +221,13 @@ const layouts = {
     doors: { 1: { to: "choir-landing", door: 2, mode: "walk", face: -1 } },
     climbs: [
       { name: "Belfry west wall, low corbel", x: 32, side: -1, from: 312, to: 232 },
+      { name: "Belfry west wall, middle corbel", x: 32, side: -1, from: 232, to: 152 },
+      { name: "Belfry west wall, high corbel", x: 32, side: -1, from: 152, to: 72 },
       { name: "Belfry east wall, low corbel", x: 608, side: 1, from: 312, to: 232 },
+      { name: "Belfry east wall, middle corbel", x: 608, side: 1, from: 232, to: 152 },
+      { name: "Belfry east wall, high corbel", x: 608, side: 1, from: 152, to: 72 },
     ],
+    actors: [{ id: "aurelia", kind: "aurelia", x: AURELIA.bell, feet: AURELIA.listenHem, face: -1 }],
   },
 };
 export const ROOM_IDS = Object.keys(layouts);
