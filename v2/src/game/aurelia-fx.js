@@ -19,7 +19,7 @@ const m = (e, z = 0.145) => ({ z, e });
 
 // A standing wave along a line, as a struck string shows it: pinned nodes, swinging bellies.
 function wave(rect, x0, x1, y, amp, t, color, e, { length = 14, gap = 0, seed = 0, h = 1 } = {}) {
-  const swing = Math.cos(t * 0.9 + seed) * amp, at = x => Math.round(y + Math.sin((x - x0) / length * Math.PI) * swing);
+  const swing = Math.cos(t * 0.9 + seed) * amp, drift = amp * 0.7, at = x => Math.round(y + Math.sin((x - x0) / length * Math.PI) * swing + Math.sin(x * 0.11 - t * 0.35) * drift);
   for (let x = x0; x < x1;) {
     const v = at(x); let n = 1;
     while (x + n < x1 && n < 12 && at(x + n) === v) n++;
@@ -80,7 +80,7 @@ function field(rect, b, t, { dir = -1, every = 6, source = 56, life = 1 } = {}) 
   // Swelling rings, row by row, thinning as they leave the stone.
   const sources = Math.max(1, Math.round(b.w / source));
   for (let i = 0; i < sources; i++) for (let j = 0; j < 4; j++) {
-    const r = (t * 2 + hash(i, 6) * 60 + j * 18) % 72, cx = b.x + (i + 0.5) * b.w / sources;
+    const r = (t * 2 + hash(i, 6) * 60 + j * 18) % 72, cx = b.x + (i + 0.5) * b.w / sources + (sources > 1 ? (hash(i, j, 12) - 0.5) * 44 : 0);
     if (r > t * 4 + 8 || r < 4) continue;
     for (let d = 0; d < Math.min(r, b.h); d++) {
       if (hash(i + j * 9, d >> 2, 7) < 0.06 + r / 190) continue;
@@ -140,18 +140,14 @@ function impact(rect, x, y, age, size = 1) {
     if (cy < y) rect(Math.round(x + vx * age), Math.round(cy), hash(i, 47) > 0.6 ? 2 : 1, 1, CHIP, m(0.08));
   }
 }
-// The air a wing has swept: a solid crescent about (cx, cy) from angle w0 to w1, thick where the
-// wing is and tapering back to where it was, breaking into a checker as it fades.
+// The air a wing has swept: feather-fine streaks behind its tips from angle w0 to w1, densest
+// where the wing is now, dithered from the first and gone in a few ticks.
 function smear(rect, cx, cy, r0, r1, w0, w1, color, fade) {
-  const lo = Math.min(w0, w1), hi = Math.max(w0, w1);
-  for (let y = -r1; y <= r1; y++) for (let x = -r1, from = null; x <= r1 + 1; x++) {
-    const r = Math.hypot(x, y); let w = Math.atan2(y, x); if (w < lo - 0.01) w += Math.PI * 2;
-    const k = (w - w0) / (w1 - w0), inside = x <= r1 && w >= lo && w <= hi && r <= r1 && r >= r1 - (r1 - r0) * Math.sin(Math.PI * Math.min(1, k ** 1.5));
-    if (inside && from === null) from = x;
-    if (!inside && from !== null) {
-      if (fade < 0.4) rect(Math.round(cx + from), Math.round(cy + y), x - from, 1, color, m(0.35 * (1 - fade)));
-      else for (let i = from; i < x; i++) if ((i + y & 1) === 0 && hash(i >> 1, y >> 1, 52) > fade - 0.3) rect(Math.round(cx + i), Math.round(cy + y), 1, 1, color, m(0.3 * (1 - fade)));
-      from = null;
+  for (let r = r0; r <= r1; r += 1) {
+    const from = 0.15 + 0.6 * hash(r, 52), n = Math.round(Math.abs(w1 - w0) * r); if (hash(r, 53) < 0.35 + fade * 0.5) continue;
+    for (let i = Math.round(n * from); i < n; i++) {
+      const q = (i / n - from) / (1 - from), w = lerp(w0, w1, i / n), x = Math.round(cx + Math.cos(w) * r), y = Math.round(cy + Math.sin(w) * r);
+      if ((x + y & 1) === 0 && hash(i >> 2, r, 54) < q * (1.1 - fade)) rect(x, y, 1, 1, color, m(0.08));
     }
   }
 }
@@ -179,17 +175,17 @@ function gust(rect, a) {
   // Torn air: ragged along its top, running out from under her wing, copper where it scours the stone.
   for (let u = 0; u < b.w; u += 2) {
     const top = u < crest ? (0.35 + 0.65 * Math.abs(Math.sin(u * 0.19 - t * 1.3))) * b.h : 2, w = Math.min(2, b.w - u);
-    for (let j = 1; j < top; j++) if (hash(u - t * 8 >> 2, j, 71) < 0.62) rect(X(u, w), b.y + b.h - 1 - j, w, 1, j < 3 ? COPPER : WIND, m(j < 3 ? 0.5 : 0.22));
+    for (let j = 1; j < top; j++) if (hash(u - t * 8 >> 2, j, 71) < 0.62) rect(X(u, w), b.y + b.h - 1 - j, w, 1, j < 3 ? COPPER : WIND, m(j < 3 ? 0.6 : 0.38));
   }
   // Its crest: a curl of air leaning forward.
-  for (let j = 0; j < b.h; j++) { const u = Math.round(clamp(crest - 5 + Math.sin(j / (b.h - 1) * Math.PI * 0.8) * 5, 0, b.w - 3)); rect(X(u, 3), b.y + b.h - 1 - j, 3, 1, j > b.h - 4 ? HOT : WIND, m(0.6)); }
+  for (let j = 0; j < b.h; j++) { const u = Math.round(clamp(crest - 5 + Math.sin(j / (b.h - 1) * Math.PI * 0.8) * 5, 0, b.w - 3)); rect(X(u, 3), b.y + b.h - 1 - j, 3, 1, j > b.h - 4 ? HOT : WIND, m(0.9)); }
   rect(b.x, b.y + b.h - 1, b.w, 1, COPPER, m(0.7));
   // Dust it lifts over itself.
   for (let i = 0; i < 9; i++) { const u = hash(i, 75) * crest; puff(rect, X(u, 0), b.y - 1 - hash(i, 76) * 5 * t / 8, 2 + 3 * hash(i, 77) * Math.min(1, t / 4), 0.5, a.surface); }
 }
 function wingAfter(rect, s, age) {
   const y = s.surface, over = age - s.live;
-  if (age < 10) for (const d of [-1, 1]) smear(rect, s.x + d * 5, s.feet - 42, 36, 56, d > 0 ? -1.25 : Math.PI + 1.25, d > 0 ? 0.3 : Math.PI - 0.3, age < 4 ? CREAM : DUST_LIT, age / 10);
+  if (age < 10) for (const d of [-1, 1]) smear(rect, s.x + d * 5, s.feet - 42, 36, 56, d > 0 ? -1.25 : Math.PI + 1.25, d > 0 ? 0.3 : Math.PI - 0.3, DUST_LIT, age / 10);
   if (over > 0 && over < 16) for (let i = 0; i < 34; i++) {
     const q = over / 16, x = s.x + s.face * (48 + hash(i, 78) * 22 + over * (1.2 + 2 * hash(i, 79))), up = (2 + 12 * hash(i, 80)) * (1 - q * 0.5);
     if (hash(i, 77) > q && x > A.left && x < A.right - 3) rect(Math.round(x), Math.round(y - up), 2 + Math.floor(3 * hash(i, 76) * (1 - q)), 1, i % 3 ? DUST_LIT : CREAM, m(0.3 * (1 - q)));
@@ -239,8 +235,11 @@ function diveTell(rect, a, bell) {
   const lo = floor ? A.left : Math.min(fromWall(a.side, 0), fromWall(a.side, A.ledge)), hi = floor ? A.right : lo + A.ledge;
   const strip = (x0, x1, yy, h, c, e) => { x0 = Math.round(clamp(x0, lo, hi)); x1 = Math.round(clamp(x1, lo, hi)); if (x1 > x0) rect(x0, yy, x1 - x0, h, c, m(e)); };
   const at = half + (1 - k) ** 1.5 * 16;                                     // wide and faint, then exactly hers
-  for (let x = Math.round(a.x - at); x < a.x + at; x++) if (Math.abs(x - a.x) < at * 0.7 || (x + t >> 1 & 1)) strip(x, x + 1, y, 3, SHADOW, 0);
-  const heat = clamp((k - 0.3) / 0.6);
+  for (let j = 0; j < 3; j++) for (let x = Math.round(a.x - at); x < a.x + at; x++) {
+    const u = Math.abs(x - a.x) / at; if (u * u + (j / 3) ** 2 > 1) continue;
+    if (u < 0.3 + 0.3 * k && j < 2 || (x + j & 1) === 0) strip(x, x + 1, y + j, 1, SHADOW, 0);
+  }
+  const heat = clamp((k - 0.12) / 0.7);
   for (let x = Math.round(a.x - half); x < a.x + half; x += 4) if (hash(x, t >> 1, 151) < heat * 1.2) strip(x, Math.min(x + 4, a.x + half), y - (hash(x, t >> 1, 152) < heat * 0.5 ? 2 : 1), 1, k > 0.7 ? WARNING : EMBER, 0.3 + 0.7 * heat);
   for (let i = 0; i < 18; i++) { // dust driven out from under her
     const s = i & 1 ? 1 : -1, q = (t * 0.035 + hash(i, 153)) % 1; if (hash(i, 154) > 0.3 + k) continue;
@@ -255,9 +254,25 @@ function streaks(rect, a, length, count = 12) {
     for (let q = 0; q < n; q += 2) rect(Math.round(a.x - uy * off - ux * (back + q)), Math.round(a.feet - 16 + ux * off - uy * (back + q)), Math.abs(ux) > 0.6 ? 2 : 1, Math.abs(uy) > 0.6 ? 2 : 1, color, m(0));
   }
 }
-const tip = (rect, b) => { // the ringing mouth of the bell, the part of it that strikes
-  rect(b.x, b.y, b.w, b.h, COPPER, m(0.8)); rect(b.x + 1, b.y + 1, b.w - 2, b.h - 2, HOT, m(1.3));
+// The bell's mouth, heated through: a flared lip and a hot throat, no box about it.
+const tip = (rect, b, t) => {
+  const x = Math.round(b.x), y = Math.round(b.y);
+  for (const [j, w] of [2, 2, 4, 4, 4, 6].entries()) rect(x + 3 - w / 2, y + j, w, 1, j > 1 && j < 5 && (j + t & 1) ? HOT : COPPER, m(0.75));
+  for (let i = 0; i < 3; i++) rect(x + 1 + Math.floor(hash(i, t >> 1, 171) * 4), y + 4, 1, 1, HOT, m(1));
 };
+// The bell comes down on half a ledge: ragged jets fan out of the one struck point.
+function struckHalf(rect, b, t) {
+  const cx = b.x + b.w / 2, base = b.y + b.h;
+  const put = (x, d, w, c, e) => { x = Math.round(x - w / 2); if (x >= b.x && x + w <= b.x + b.w && d < b.h) rect(x, base - 1 - d, w, 1, c, m(e)); };
+  for (let i = 0; i < 11; i++) {
+    const lean = (i - 5) / 5, beat = t + i >> 1, high = i === 5 ? b.h : b.h * (0.95 - 0.6 * Math.abs(lean)) * (0.35 + 0.65 * hash(i, beat, 181));
+    for (let d = 0; d < high; d++) {
+      const q = d / high; if (i !== 5 && q > 0.3 && hash(i, d >> 1, beat) < q * 0.8 || i === 5 && q > 0.5 && d < high - 2 && hash(d >> 1, beat, 182) < 0.5) continue;
+      put(cx + lean * (2 + d * 0.42) + Math.sin(d * 0.35 + t) * 0.8, d, q < 0.3 ? 2 : 1, q < 0.35 ? HOT : COPPER, 0.6 - 0.35 * q);
+    }
+  }
+  for (let x = b.x; x < b.x + b.w; x += 2) { const near = 1 - Math.abs(x - cx) / 13; rect(x, base - 1, 2, 1, near > 0.4 ? HOT : COPPER, m(0.3 + 0.6 * near)); }
+}
 // Bell Reply. She answers a claim: one half of the ledge trembles, and the bell comes down on it.
 function replyTell(rect, a, bell) {
   const b = aureliaMark(a), k = warm(a), t = a.timer;
@@ -312,13 +327,16 @@ export function drawAureliaEffects(rect, a, bell, head) {
   if (s) {
     const age = a.age - s.at;
     if (s.move === "wing") wingAfter(rect, s, age);
-    if ((s.move === "hymn" || s.move === "reply") && a.alive && age > s.live) {
+    if ((s.move === "hymn" || s.move === "reply") && a.alive && a.state !== "active" && age >= s.live - 1) {
       const floor = s.surface === A.floor, u = s.move === "reply" ? [s.half * 24, s.half * 24 + 24] : [0, A.ledge], e = floor ? [A.left, A.right] : u.map(v => fromWall(s.side, v)).sort((p, q) => p - q);
-      fallSilent(rect, e[0], e[1], s.surface, age - s.live);
+      fallSilent(rect, e[0], e[1], s.surface, age - s.live + 1);
     }
     if (s.landed !== undefined) {
       const since = a.age - s.landed; if (since < 40) impact(rect, s.x, s.surface, since, s.move === "descent" ? 1.25 : 1);
-      if (s.move === "descent" && since < 16) for (let i = 0; i < 4; i++) wave(rect, A.left, A.right, A.roof + 8 + i * 18, 1.5 * (1 - since / 16), t, PALE, 0.35 * (1 - since / 16), { gap: 0.4 + since / 30, seed: i });
+      if (s.move === "descent" && since < 60) for (let i = 0; i < 110; i++) {
+        const q = since - hash(i, 191) * 14, y = A.roof + 2 + hash(i, 192) * 30 + 0.05 * q * q; if (q < 0 || hash(i, 193) < since / 60) continue;
+        rect(Math.round(A.left + hash(i, 194) * (A.right - A.left - 2)), Math.round(y), 1, q > 12 ? 2 : 1, i % 4 ? DUST : CHIP, m(0.1));
+      }
     }
   }
   if (a.claim && a.alive) claimed(rect, a.claim, a.age - a.claim.at, bell);
@@ -329,13 +347,18 @@ export function drawAureliaEffects(rect, a, bell, head) {
     field(rect, live[0], t, { life: clamp((A.hymn.active + 6 - t) / 18, 0.45, 1) });
     for (let i = 0; i < 3; i++) { const q = (t + i * 12) % 36; ring(rect, bell[0], bell[1], 6 + q * 1.3, 6 + q * 1.3, WARNING, 0.7 * (1 - q / 36), 0.2 + q / 60); }
   }
-  if (a.move === "reply") { field(rect, live[0], t + 3, { every: 4 }); if (t < 6) ring(rect, live[0].x + 12, a.surface - 8, t * 5, t * 5, CREAM, 0.6, 0.3, true); }
+  if (a.move === "reply") { struckHalf(rect, live[0], t); if (t < 6) ring(rect, live[0].x + 12, a.surface - 8, t * 5, t * 5, CREAM, 0.6, 0.3, true); }
   if (a.move === "descent") field(rect, live[0], t, { dir: 1, every: 9, source: 72, life: 0.75 });
   if (a.move === "dive" || a.move === "descent") { streaks(rect, a, a.move === "dive" ? 64 : 40, a.move === "dive" ? 15 : 12); }
 }
 // The mouth of her bell, white-hot while it can strike: painted over her, on the bell itself.
 export function drawAureliaTip(rect, a) {
-  if (a.move === "dive" || a.move === "descent") for (const b of aureliaHazards(a).slice(-1)) tip(rect, b);
+  if (a.move === "dive" || a.move === "descent") for (const b of aureliaHazards(a).slice(-1)) {
+    tip(rect, b, a.timer);
+    // Sparks it sheds along its path.
+    const { vx = 0, vy = 1 } = a.flown ?? {}, s = Math.hypot(vx, vy) || 1;
+    for (let i = 0; i < 7; i++) { const q = (a.timer * 0.13 + hash(i, 172)) % 1, d = 5 + q * 22; rect(Math.round(b.x + 3 - vx / s * d + (hash(i, 173) - 0.5) * 8 * q), Math.round(b.y + 2 - vy / s * d + (hash(i, 174) - 0.5) * 8 * q), 1, 1, WARNING, m(0.8 * (1 - q))); }
+  }
 }
 
 // The light each beat throws on the stone.
@@ -347,10 +370,9 @@ export function aureliaEffectLights(a, bell) {
   if (a.move === "hymn" && live) (a.surface === A.floor ? [100, 250, 390, 540] : [fromWall(a.side, 24)]).forEach(x => add(x, a.surface - 14, 110, COPPER, 1.1));
   if (a.move === "hymn" && telling && dread(a) > 0) (a.surface === A.floor ? [100, 250, 390, 540] : [fromWall(a.side, 24)]).forEach(x => add(x, a.surface - 6, 80, COPPER, 0.7 * dread(a)));
   if (a.move === "reply") add(fromWall(a.side, a.half * 24 + 12), a.surface - 16, 60, COPPER, live ? 2 : telling ? 0.8 * warm(a) : 0);
-  if (a.move === "wing" && live) add(a.x + a.face * 34, a.surface - 10, 70, WIND, 1.2);
+  if (a.move === "wing" && live) add(a.x + a.face * 34, a.surface - 10, 60, WIND, 0.35);
   if (a.move === "descent" && (telling || live)) for (const x of [120, 320, 520]) add(x, 46, 130, COPPER, live ? 0.8 : 0.5 * warm(a));
   if (telling && bell) add(bell[0], bell[1], 44, WHITE, 0.7 * clamp(t / 20));
-  const s = a.struck; if (s?.landed !== undefined && a.age - s.landed < 16) add(s.x, s.surface - 8, 100, CREAM, 1.3 * (1 - (a.age - s.landed) / 16));
-  if (s && (s.move === "hymn" || s.move === "reply") && a.state !== "active") { const since = a.age - s.at - s.live; if (since >= 0 && since < 24) add(s.surface === A.floor ? s.x : fromWall(s.side, s.move === "reply" ? s.half * 24 + 12 : 24), s.surface - 12, 80, CREAM, 0.7 * (1 - since / 24)); }
+  const s = a.struck; if (s?.landed !== undefined && a.age - s.landed < 16) add(s.x, s.surface - 8, 80, CREAM, 0.5 * (1 - (a.age - s.landed) / 16));
   return out.filter(l => l.intensity > 0);
 }

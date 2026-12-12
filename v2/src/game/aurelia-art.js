@@ -84,8 +84,8 @@ function sheet(face) {
       if (!was[i] && (was[i - 1] || was[i + 1] || was[i - W] || was[i + W])) ink[i] = line;
     }
   }
-  function flush(rect, x, y, white) {
-    for (let j = 0; j < H; j++) for (let i = 0; i < W;) {
+  function flush(rect, x, y, white, below = H) { // below: rows under the hem that stone hides
+    for (let j = 0; j < Math.min(H, OY + below); j++) for (let i = 0; i < W;) {
       const t = ink[j * W + i]; let n = 1;
       if (!t) { i++; continue; }
       while (i + n < W && ink[j * W + i + n] === t) n++;
@@ -103,6 +103,8 @@ function sheet(face) {
 // wings to either side, -1 folds both behind her. beat: how deep they beat. hand/free: where the
 // staff hand and the free hand are. staff: its angle from upright, forward positive.
 const REST = { lean: 0.05, legs: 0.02, bow: 0.06, wing: 0.75, open: 1, sweep: 0.9, beat: 0.34, rate: 0.13, hx: 13, hy: -34, fx: -8, fy: -24, staff: 0.04, drop: 0, grip: 0.42, halo: 1 };
+// The staff is already coming down in the last ticks of her Reply's warning.
+const falling = a => a.move === "reply" && a.state === "tell" && a.timer > A.reply.tell[a.phase - 1] - 4;
 function poseOf(a) {
   const p = { ...REST }, t = a.timer, speed = a.flown?.vx * a.face || 0, rise = -(a.flown?.vy ?? 0);
   const s = a.state === "build" ? "tell" : a.state;
@@ -122,9 +124,9 @@ function poseOf(a) {
       else set({ lean: 0.34, wing: -0.75, open: 1.3, sweep: 1, beat: 0, hx: 8, hy: -32, staff: 0.1, fx: -10, fy: -30, snap: 0.5 });
     } else if (a.move === "dive") {
       set(live ? { lean: 1.5, legs: 0.9, bow: 0.2, wing: 1.5, open: 0.35, sweep: -0.9, beat: 0, hx: -2, hy: -13 - clamp(6 - (a.surface - a.feet), 0, 6), staff: 2.95, grip: 0.9, fx: 2, fy: -14, drop: 14, snap: 0.35 }
-        : { lean: 1.15, legs: 0.75, bow: 0.2, wing: 1.35, open: 0.6, sweep: -0.7, beat: 0.05, hx: 2, hy: -20, staff: 2.95, grip: 0.8, fx: 6, fy: -18, drop: 12 });
+        : { lean: 1.15, legs: 0.75, bow: 0.2, wing: 1.35, open: 0.6, sweep: -0.7, beat: 0.05, hx: -2, hy: -13, staff: 2.95, grip: 0.9, fx: 6, fy: -18, drop: 14 });
     } else if (a.move === "hymn") set({ lean: -0.12, bow: -0.22, wing: 0.9, open: 1.1, beat: 0.22, rate: 0.09, hx: 14, hy: -50, staff: 0.0, grip: 0.45, fx: -15, fy: -58 });
-    else if (a.move === "reply") set(live ? { lean: 0.26, wing: 0.5, hx: a.half ? 12 : 17, hy: -26, staff: 1.95, grip: a.half ? 0.76 : 0.42, snap: 0.5 } : { lean: -0.1, wing: 1.0, hx: 12, hy: -40, staff: 0.9 + 0.25 * Math.min(1, t / 24), grip: 0.35, beat: 0.16, fx: 4, fy: -38 });
+    else if (a.move === "reply") set(live || falling(a) ? { lean: 0.26, wing: 0.5, hx: a.half ? 14 : 17, hy: a.half ? -13 : -19, staff: 2.0, grip: a.half ? 0.76 : 0.42, snap: 0.55 } : { lean: -0.1, wing: 1.0, hx: 12, hy: -40, staff: 0.9 + 0.25 * Math.min(1, t / 24), grip: 0.35, beat: 0.16, fx: 4, fy: -38 });
     else if (a.move === "descent") {
       const k = clamp((a.feet - A.descent.start) / (A.descent.skim - A.descent.start), 0, 1);
       set(live ? { lean: lerp(1.0, 1.35, 1 - k), legs: 1.15, bow: -0.35, wing: lerp(1.45, 0.45, k), open: lerp(0.6, 1.15, k), sweep: -0.75, beat: 0.06 + 0.2 * k, rate: 0.2, hx: -5, hy: -12 - clamp(6 - (A.floor - a.feet), 0, 6), staff: 2.7, grip: 0.92, fx: 8, fy: -14, drop: 12 }
@@ -140,7 +142,7 @@ function poseOf(a) {
     : { lean: -0.22, bow: -0.4, wing: 0.42, open: 1.45, sweep: 1, beat: 0.08, hx: 16, hy: -40, staff: 0.15, fx: -15, fy: -46, halo: 1.3, snap: 0.4 });
   else if (s === "stagger" || s === "defeated") {
     const down = s === "stagger" || a.feet >= A.floor - 0.5;
-    if (down) set({ lean: 0.42, legs: -0.1, bow: 0.5, wing: -0.5, open: 0.5, sweep: 0.55, beat: 0.03, rate: 0.06, hx: 15, hy: -6, staff: 1.54, grip: 0.4, fx: 7, fy: -12, drop: 20, halo: s === "defeated" ? 0.35 : 0.6 });
+    if (down) set({ lean: 0.42, legs: -0.1, bow: 0.5, wing: -0.5, open: 0.5, sweep: 0.55, beat: 0.03, rate: 0.06, hx: 15, hy: -9, staff: 1.54, grip: 0.4, fx: 7, fy: -12, drop: 20, halo: s === "defeated" ? 0.35 : 0.6 });
     else set({ lean: 0.12, bow: 0.35, wing: 1.1, open: 1.3, sweep: 0.9, beat: 0.1, rate: 0.12, halo: 0.6 });
   }
   // Under the vault she ducks: her body sinks and tips, and the wings level out, so the stone never
@@ -148,7 +150,7 @@ function poseOf(a) {
   const reply = a.move === "reply" && (s === "tell" || s === "active");
   if (reply) { p.sweep = -0.5; p.wing = Math.max(p.wing, 0.6); } // the near wing clears the half she names
   const squeeze = a.move === "descent" && (s === "tell" || s === "active") ? 0 : clamp((A.roof + 80 - a.feet) / 24, 0, 1);
-  if (squeeze) for (const [key, to] of Object.entries(reply ? { drop: 12, lean: s === "active" ? 0.5 : 0.1, legs: 0.3, wing: 0.1, beat: 0.1, ...(s === "tell" ? { hx: 14, hy: -30, staff: 1.15, grip: 0.45 } : {}) } : { drop: 16, lean: 0.5, legs: 0.55, bow: -0.1, wing: -0.1, beat: 0.16, hx: 15, hy: -18, staff: 1.25, grip: 0.5, fx: -2, fy: -14 })) p[key] = lerp(p[key], to, squeeze);
+  if (squeeze) for (const [key, to] of Object.entries(reply ? { drop: 12, lean: s === "active" ? 0.5 : 0.1, legs: 0.3, wing: 0.1, beat: 0.1, ...(s === "tell" && !falling(a) ? { hx: 14, hy: -30, staff: 1.15, grip: 0.45 } : {}) } : { drop: 16, lean: 0.5, legs: 0.55, bow: -0.1, wing: -0.1, beat: 0.16, hx: 15, hy: -18, staff: 1.25, grip: 0.5, fx: -2, fy: -14 })) p[key] = lerp(p[key], to, squeeze);
   return p;
 }
 // Every joint chases its target. The rig lives on the actor, advanced by the ticks since the last
@@ -295,7 +297,7 @@ export function drawAurelia(rect, a, tick) {
   const mouth = O(0, 7); r.bell = [Math.round(a.x) + face * mouth[0], Math.round(a.feet + bob) + mouth[1]];
   drawAureliaEffects(rect, a, r.bell, [Math.round(a.x) + face * hc[0], Math.round(a.feet + bob) + hc[1]]);
   S.outline();
-  S.flush(rect, Math.round(a.x), Math.round(a.feet + bob), a.flash > 0 && a.alive);
+  S.flush(rect, Math.round(a.x), Math.round(a.feet + bob), a.flash > 0 && a.alive, down ? 0 : undefined);
   drawAureliaTip(rect, a);
 }
 

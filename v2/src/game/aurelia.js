@@ -93,7 +93,7 @@ function destination(a, p) {
 function beginTell(a, game, d) {
   const p = game.player;
   Object.assign(a, { side: d.side, surface: d.s, face: d.side, sounded: false, missed: false });
-  if (a.move === "dive") { a.face = Math.sign(p.x - a.x) || a.face; a.plungeFrom = d.feet; }
+  if (a.move === "dive") { a.face = d.s === A.floor ? Math.sign(p.x - a.x) || a.face : -d.side; a.plungeFrom = d.feet; }
   if (a.move === "descent") a.face = -a.side;
   if (a.move === "reply") a.half = Number(distance(a.side, p.x) > A.ledge / 2);
   if (a.move === "hymn") {
