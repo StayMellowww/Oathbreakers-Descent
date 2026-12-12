@@ -1,6 +1,6 @@
 # Review: Astra's Aurelia design (2026-12-12)
 
-Reviews [AURELIA](../design/AURELIA.md), a proposal for 4.5d. **Recommendation: approve the idea, and revise three things before building.**
+Reviews [AURELIA](../design/AURELIA.md) as first drafted (git `6425114`), a proposal for 4.5d. The second draft has [its own review](m04-aurelia-design-2.md). **Recommendation: approve the idea, and revise three things before building.**
 
 ## The idea
 

@@ -1,159 +1,204 @@
-# Aurelia, Keeper of Pride: fight design
+# Aurelia, Keeper of Pride: fight design, second draft
 
-**Proposal, not approved.** Written by GPT-6.2 Astra on 2026-12-12 from [this brief](briefs/aurelia-design.md), with read-only access to the project. Unedited below this line. Read it with the [review](../reviews/m04-aurelia-design.md), which asks for changes.
+**Proposal, not approved.** Written by GPT-6.2 Astra on 2026-12-12 from [the first brief](briefs/aurelia-design.md) and [the second](briefs/aurelia-design-2.md), with read-only access to the project. Unedited below this line. Read it with the [review](../reviews/m04-aurelia-design-2.md), which corrects four numbers and rules before building. The first draft is in git at `6425114`.
 
 ---
 
 # 4.5d · Aurelia, Choir-Seraph, Keeper of Pride
 
-## 1. Who she is in the fight
+| Review point | Change in the second draft | Section |
+|---|---|---|
+| No safe spot | The Dive aims at the Vessel. An unanswered Hymn sounds the whole old support. At 32 px from the wall, staying costs a Ward and loses the long opening. | Standing places |
+| Bring the fight down | At the highest corbel Aurelia sings into the vault. Both upper galleries ring while she dives through the nave and finishes within sword reach on the far floor. | The descent |
+| Seal the west door | Crossing `x=112` commits the fight. Turning back before the line takes the Vessel to Choir Landing. | Arrival |
+| With and without Wings | A claim requires a footfall on the named corbel. Wings help correct a kick or catch a fall. Both kits have an answer and a sword punish for every move. | Reach checks |
+| Use the middle | Cantor’s Descent passes beneath the great bell at `x=320`. Its second half is a low flight the Vessel can run under and attack. | Phase one |
+| Change phase two | After a claim, Aurelia answers the chorister who took her place. The Vessel must yield one half of the ledge and keep its footing on the other. | Phase two |
 
-Aurelia was the lesser angel who stopped singing when she heard what the new liturgy fed. Her choir guard, Ansel, followed her down. Vespera remembers her as a sister-in-arms. V1 gives her the bearing of a precentor and the decisive movement of a diving bird. Both belong in this fight.
+**Take the step above Aurelia to cut her hymn short, then follow her down when she makes the vault itself sing.**
 
-Pride has made the choir’s highest place more important to Aurelia than the hymn itself. She can hold a dangerous note for as long as she has breath. Put the Vessel on the choir step above her and she breaks off in the middle of it. The player learns this by climbing one wall and hearing her voice stop.
+## The Keeper and her one rule
 
-## 2. Three candidate gimmicks
+Aurelia was the lesser angel who heard what the Church’s new liturgy fed and stopped singing. Ansel, her choir guard, followed her down. Vespera knew her as a sister-in-arms. Keep the authority of V1’s precentor and the way she folds into a dive. In this fight her failing is audible. She can finish a phrase through sword blows, but the instant another singer takes the higher step, her voice breaks.
 
 | Candidate | How it plays |
 |---|---|
-| **The highest voice** | Aurelia points out the next corbel as she begins her hymn. If the Vessel takes it, she cuts her own note short and flies up to conduct from that height. The player chooses where the next exchange happens. |
-| **The offered staff** | Aurelia holds the arched bell out for a kneeling chorister. A downstroke on its crown instead lifts the Vessel over her shoulder, while her rigid ceremonial posture gives the player time to strike on the way down. |
-| **The formal salute** | Before changing sides, Aurelia turns to salute the great bell. The player can read which way she must face and pass behind her during the salute, even halfway up a wall. |
+| **The highest voice · chosen by the owner** | Aurelia raises her staff toward a higher choir step. Land there and she abandons her phrase to come up after you. |
+| The offered staff | She extends the arched bell for a chorister to kneel beneath. A downstroke on its crown would lift the Vessel past her shoulder while she still holds the ceremonial pose. |
+| The formal salute | She turns to salute the great bell before changing walls. The Vessel could use that turn to cross behind her in mid-climb. |
 
-**Choose the highest voice.** It gives the 80 px wall climbs a combat purpose. A player can make a decision about the boss by moving, without spending Soul or landing a preliminary hit. It also gives the fight its ending. For the first time, Aurelia lets someone stand above her.
+The highest voice makes a wall climb an offensive act. Its reward is the silence, the boss coming into reach, and time for a deliberate cut. Her final kneel gives that same gesture a different meaning.
 
-## 3. The Gilded Spire
+**Numbers.** The room dimensions, controller constants, weapon data and approved enemy figures below come from the project. The two climb timings are earlier empty-room measurements. **Every proposed encounter coordinate, box, duration, selection bound, margin and pacing estimate below is a first number for the verifier to prove.** The revised fight has no implementation trace yet. Times are simulation ticks at 60 Hz. Coordinates are logical pixels from the upper left.
 
-Use the current `spireTrialGrid`. Coordinates are logical pixels from the upper left. The room is 640 × 360. Both camera coordinates stay fixed.
+## Arena and body
 
-| Feature | Geometry | Combat use |
-|---|---|---|
-| Floor and entrance | Floor top `y=312`, from `x=32` to `608`. The west walk door is in column 4. Entry from Choir Landing puts the Vessel near `x=56`. | Safe arrival and a continuous return route under every ledge. Falling costs position. There is always a wall to climb back up. |
-| Walls | West face `x=32`, east face `x=608`. Ceiling underside `y=16`. | Both are continuous kick surfaces. A player can choose either side for the first ascent. |
-| Low corbels | Tops `y=232`. West `x=32–80`, east `x=560–608`. | First fighting height, reached by a wall jump. Also the first place a player on the floor can claim during a hymn. |
-| Middle corbels | Same spans, tops `y=152`. | Destination of the opening hymn. From here the player can fight at staff height or leave the inner lip to intercept a dive below. |
-| High corbels | Same spans, tops `y=72`. | Last place Aurelia can be challenged for. The top exchange uses folded wings beneath the vault. There is no target above it. |
-| Great bell | Hung at screen centre from two straps on a beam seated in the vault. | The still bell gives the height of both fighters a visible reference. Its clapper sounds once at half health. It has no combat collision. |
-
-**Grid change proposed: none.** Keep all six one-way corbels. The current `rooms.js` sidecar names only the west and east low climbs. Add the middle climb `232→152` and high climb `152→72` on each named wall when building the fight. The existing Spire route proves only the low pair in the trial.
-
-The lock requests two or three storeys. The first room critic suggested extra screens or an owner waiver. Use three architectural storeys **inside this screen**. Gilt string courses and the six visible bracket braces can show all three heights at once. The approach through Bell Shaft already supplies the stacked-room ascent.
-
-## 4. Body, flight and ways past
-
-Follow the turnaround for the arched-bell staff, gold cuirass, gold-edged cream robe and shoulder-rooted wings. Aim for an 80 px standing silhouette including the halo, about five Vessels tall. The older reference estimate asked for two to three. The final lock says about five. Draw a true profile from the three-quarter study. Her halo is a **cracked white ring of light**. Use the tell sheet for poses and the separate flat-wing study for Wingbeat.
-
-| Pose | Hurtbox and contact box | Read |
-|---|---|---|
-| Standing | 26 × 60, centred above her feet | Breastplate through weighted hem. The halo, outer feathers and staff ornament add height without enlarging contact. |
-| Flying or conducting | 24 × 40, centred above the hem | The robe gives the player a continuous target while the wings move. |
-| Diving or drawing out of a dive | 32 × 24 | Breastplate, head and folded shoulders form a low diagonal. The upper shoulder is the pogo surface. |
-| Staggered | 24 × 30 | One knee down, staff laid aside, wings resting around her. |
-
-Contact costs one Ward. Each named attack also costs one Ward. The body takes normal damage in tells, attacks, flight, recovery, stagger and the phase beat. Only the shapes listed below deal weapon damage. A blade through the cream robe counts even if it comes from behind.
-
-For the tables, **`S` is the height of the occupied floor or corbel. `u` is distance from its wall toward the middle of the room.** West `u=32` means world `x=64`. East `u=32` means `x=576`. A corbel ends at `u=48`. Aurelia conducts just beyond it, centred at `u=62`, with her hem at `S−4`. A Vessel at `u=32` is alongside her, with room to strike and withdraw.
-
-She flies between positions in view. On a change of tier she travels outside the inner lip, leaving the wall lane open. The player can climb beside her, drop off the lip behind her, or cross beneath her during level flight with at least 24 px under the hem for the 16 px body. During the low dive, a player coming from above can pogo the folded shoulder. A dash crosses open space and grants no protection against her body.
-
-## 5. Phase one
-
-Times are simulation ticks at 60 Hz. Each tell begins with the pose on tick 1. The sound follows at the tick shown. Recoveries hold their stated position for the full window.
-
-| Move | When | Tell · pose then sound | Active | Answer | Punish |
-|---|---|---|---|---|---|
-| **Wingbeat** | Close, at the floor or any corbel. Fixed opener. | Wings spread flat, staff tucked vertically against her breast. Dry feather snap at tick 7. **32 ticks.** | One downbeat sends an **8-tick**, **50 × 10** gust across the support, `u=0–50`, from `S−10` to `S`. Its edge starts at her wing. | **Jump the downbeat.** Hold position on the wall side of her body. | **46 ticks.** She hangs at `u=62` smoothing the bent flight feathers. Slash from the ledge, or catch the side of her robe during the jump. |
-| **Cantor’s Dive** | The Vessel leaves a lip, stands farther along the floor, or holds the upper corbel. | She folds both wings into a point and sights down the bell staff. A single clapper knock at tick 8. **40 ticks.** | From `u=98`, hem `S−52`, she dives to `u=62`, hem `S`, in **18 ticks**. At the high corbel she starts at `S−28` to clear the ceiling. The **32 × 24** body and a visible **6 × 6** staff tip ahead of it sweep the committed line. No retargeting. | **Step to the wall side of the tip.** Finish at `u≤32`. She passes in front of the Vessel. | **50 ticks.** She holds the low folded pose at the lip while bringing the staff back under her. A grounded side cut reaches the shoulder. An early attacker can meet it from above. |
-| **Hymn of Precedence** | Same wall, floor through middle corbel, with the Vessel on that support within `u=44`. The target is exactly one corbel higher. | She raises the arched bell towards that corbel and opens her free hand to the choir. A held, unaccompanied vowel starts at tick 9. **36 ticks.** The indicated bracket catches a thin white reflection. | Her note occupies a **26 × 56** strip at the old lip, `u=36–62`, `y=S−56…S`, for up to **72 ticks**. The wall lane stays clear. The first grounded footfall on the named corbel cuts the note immediately. She flies up **80 px in 24 ticks** at `u=62`. An early arrival takes effect as the tell ends. | **Take the higher place.** Go to the wall, jump, kick and land on the indicated corbel. The cut in her voice confirms that she has seen the Vessel. | **66 ticks.** She faces the absent choir and gives the rest of the bar in silence. Strike from the new lip. If the player misses the climb, she finishes the note and gives the same silent bar at the old lip. |
-
-The note can end because Aurelia abandons it or because she finishes singing it. In both cases the punish is the same visible mistake. She keeps conducting after the sound has stopped.
-
-## 6. Phase two
-
-At **420 of 840 HP**, finish the current committed trajectory and honour any punish already earned. Clear the note before the phase beat. Aurelia closes her hand as if to cut off the choir. The great bell sounds anyway. For **42 ticks** she holds herself beside the current support. The crack in the white halo opens by a pixel. The music takes up her missing note. Hits still count.
-
-| Move | When | Tell · pose then sound | Active | Answer | Punish |
-|---|---|---|---|---|---|
-| **Wingbeat** | Close, on any tier | Flat wings, feather snap at tick 6. **28 ticks.** | **9 ticks**, **50 × 12**, at the same lip. | **Jump the downbeat.** | **40 ticks** at `u=62`. Cut the robe on descent or after landing. |
-| **Cantor’s Dive** | A departure from a lip, floor spacing, or the high corbel | Folded point, clapper knock at tick 7. **34 ticks.** | Same locked start, end and boxes, crossed in **15 ticks**. | **Step to the wall side of the tip.** | **40 ticks** in the low pose. One deliberate cut fits after the sidestep. |
-| **Hymn of Precedence** | A higher corbel exists and the player is in the climb lane | Staff raised toward the next corbel, vowel at tick 8. **34 ticks.** | Same **26 × 56** note for up to **66 ticks**. A successful claim cuts it and brings her up in **24 ticks**. | **Take the higher place.** | **56 ticks** conducting in silence at the resulting lip. |
-| **Bell Reach** | The Vessel is close to the wall, especially after taking a higher place | She turns the bell mouth towards the wall and slides one hand to the foot of the shaft. A brass scrape at tick 7. **30 ticks.** | The shaft passes overhead. Only the bell head swings down into the wall lane, `u=0–24`, `y=S−20…S`, for **8 ticks**. Her body holds at `u=62`. | **Step towards her hand.** At `u=34` the head passes behind the Vessel and the body is still ahead. | **32 ticks.** She draws the bell back hand over hand. Face into the room and cut her from the safe spot. |
-
-Bell Reach makes the old refuge a decision. A flat pair of wings asks for a jump. A bell turned towards the wall asks for one step **towards** Aurelia. Both reads work with the sound muted.
-
-## 7. Reveal, opener and move choice
-
-Aurelia is listening below the great bell, one hand held up to silence a choir that has long since gone. The Vessel can cross the floor and see the wall brackets before fighting. The first landing on either low corbel seals the west door. Aurelia turns first, glides to that lip and spreads her wings. Show **Aurelia, Choir-Seraph**. Start the music on the first Wingbeat tell. Keep control throughout. If an early blade reaches her on approach, debit the hit and start the encounter.
-
-1. **Open with Wingbeat, then Hymn of Precedence.** A player who holds the first ledge learns both the low attack and the climb in the first exchange. If they fall, bring the second move to the floor at the foot of their wall. Its target becomes the low corbel. Begin the hymn only once they are in its climb lane.
-2. **Afterwards, choose by position.** At a supported lip, prefer Wingbeat for close spacing and Dive for a departure or wider spacing. In phase two, weight Bell Reach twice when `u≤24`. Rotate tied choices deterministically. Exclude the previous attack. Use an eligible hymn at least once in three eligible choices. At the top, use the local attacks until the player descends.
-3. **Meet a fall.** After the committed move and its recovery, descend to the player’s floor. For a player in mid-room, translate the Dive pattern so `u=32` is their sampled position and the dive starts on the open side. Lock that position at the first pose. If Dive was the last move, use the translated Wingbeat. After one such floor exchange, fly towards the nearer low corbel at **1.5 px/tick**, with the hem **24 px above the floor**. The player can pursue at 2 px/tick and up-cut along the way. A retreat never starts a sequence of attacks from the far wall.
-4. **Commit once.** Moving to another ledge during a tell earns the advantage of reading it. Aurelia acquires the player again after the punish. A drop, side change or phase threshold cannot turn a partly shown pose into a different attack.
-
-## 8. HP, stagger and length
-
-| Measure | Proposal |
+| Feature | Geometry and use |
 |---|---|
-| Health | **840 HP ÷ 20 per Oathblade hit = 42 hits.** Half health falls on hit 21. Malakor takes `520 ÷ 20 = 26`. The stripped Oathblade keeps its full damage. |
-| Stagger | **5 damaging attack beats in 108 ticks.** At the next safe stop she settles one knee onto the nearest real lip or the floor for **54 ticks**. Move visibly into a clear landing. Leave the earned recovery intact if it is longer. Hits during the kneel deal damage. Clear the count on rising and require one completed attack before a new stagger. Defeat takes priority, then the phase beat, then stagger. |
-| Swing budget | An Oathblade swing lasts `4 + 5 + 9 = 18` ticks. Five well-placed swings span **72 ticks** from first hit to fifth. A 66-tick hymn punish can fit four fresh attacks. Earning a stagger usually asks for a hit during the approach, tell or preceding exchange. |
-| Expected length | **About 100–115 seconds for a learned, measured clear.** At a provisional 132 ticks per exchange including flight, nine landed cuts per ten exchanges gives `42 × 132 ÷ (0.9 × 60) ≈ 103 seconds`, plus reveal and phase beat. This is a pacing target. Time the first pose through zero HP in playtests. An aggressive clear should beat it by taking attack-time hits. |
+| Belfry | One fixed 640 × 360 screen. Ceiling underside `y=16`. The great bell hangs from straps on a beam seated in the vault at screen centre. It gives the dive a visible landmark and has no collision. Keep the approved two architectural storeys within this screen. |
+| Floor | Top `y=312`, between wall faces `x=32` and `608`. The west walk door is at column 4. The real entry from Choir Landing puts the Vessel near `x=56`. The floor under all six brackets is continuous. |
+| West and east walls | On either wall the three one-way corbels have tops at `y=232, 152, 72`. West spans `x=32–80`, east `x=560–608`. Each rise is 80 px. The low corbel teaches the claim, the middle repeats it under pressure, and the high one starts the descent. Walk off the inner lip to fall. |
+| Climb records | Keep both low climbs already named in `rooms.js`. Add **Belfry west wall, middle corbel** and **high corbel** at `x=32`, and the matching east pair at `x=608`. Their rises are `232→152` and `152→72`. **Grid changes: zero cells.** |
 
-## 9. Zero-Relic reach check
+In the move tables, `S` is the top of a floor or shelf. `u` is centre distance from its wall toward the middle of the room. A shelf ends at `u=48`. A grounded 8 px body can overhang that lip slightly. Tests must include that overhang.
 
-The production controller gives the 8 × 16 Vessel a **2 px/tick** top run speed, **⅓ px/tick²** ground acceleration, **0.65×** air steering and a held jump launched at **4.75 px/tick**. The measured full rise is **43.25 px**. A wall kick launches at **2⅓ px/tick** out and **4.75 px/tick** up, with six following ticks of steering lock.
+Use the locked turnaround for the arched-bell staff, cream robe, gold hem and cuirass, and wings rooted at the shoulders. Draw a true profile from its three-quarter view. The lock calls for about five Vessels of standing silhouette, roughly 80 px with halo, superseding the older smaller estimate. Her halo is a **cracked white ring of light**. Use the tell sheet for folded dive, raised staff and kneel. Use the flat spread from the separate Wingbeat study. Keep the dark face legible against the pale windows.
 
-I stepped the production `Player` against the current trial grid in memory with all seven Relics given, zero Soul and the Oathblade. From rest, **all six** 80 px ascents took **48 ticks** from `u=4`, **63** from `u=28`, and **71** from `u=44`. Each used a ground jump and one wall kick. The wall-first route reached a maximum centre distance of **27.57 px** during the kick. Including the half-body, its outside edge reached **31.57**, leaving more than 4 px to the hymn strip. These are room-and-controller measurements. The encounter timings below are **first numbers for the boss verifier to prove**.
-
-| Move | Answer margin | Blade access and punish margin |
+| Pose | Hurtbox and contact body | Way past |
 |---|---|---|
-| **Wingbeat, both phases** | On the floor, the jump clears **12.75 px by tick 3**, **23.25 by tick 6** and lands on tick 42. Taking off eight ticks before the gust covers its entire 8- or 9-tick active span. At the top there are 40 px of usable rise after allowing for the Vessel’s body. Replay the ceiling contact there. | From `u=32`, the near edge of her flying body is `62−12=50`, **18 px** from the swing origin. Oathblade range is **28 px**, swept on action ages **5–9**. A static production strike at this spacing and hem height connected on ages 5–8. The shorter 40-tick recovery also allows the jumper to land and swing. |
-| **Cantor’s Dive, both phases** | At the closest point the tip reaches `62−16−6=40`. At `u=32` the Vessel’s outer edge is 36. From the corbel lip at `u=44`, moving 12 px towards safety takes about **9 ticks** from rest, inside the shorter 34-tick tell. The open-floor version uses the same relative geometry. | Folded body edge `u=46` leaves **14 px** from the safe spot. A normal cut reaches it. For the optional intercept, the shoulder ends **24 px** above the support, below the **43.25 px** jump apex. Pogo needs action age ≥3 and descending feet crossing the actual moving top. Oathblade launch is **240 px/s**, about **30 px** of rebound. Prove the crossing and escape together. |
-| **Hymn, both phases** | Worst measured rest start was **71 ticks**. The shorter phrase gives `34+66=100` ticks to land. That leaves **29 ticks** beyond the measured climb. Going wallward during the tell clears the old lip before it sings. A 43.25 px standing jump alone cannot claim the 80 px rise. | After landing at the wall, the Vessel has the **24-tick** rise to walk from `u=4` towards `u=32`. The 28 px walk takes about **17 ticks**. At the new lip the same 18 px side cut works, with at least **56 ticks** of silence. A player already climbing can strike her moving robe as it comes level. |
-| **Bell Reach** | From the tightest position, `u=4`, gaining 30 px to `u=34` takes about **18 ticks** from rest. The tell gives 30. At the destination the Vessel occupies `u=30–38`, clear of both the head ending at 24 and the body starting at 50. | Body edge is **16 px** away. The answer ends facing the target. Even the last active blade frame arrives by age 9 of the **32-tick** punish. |
-| **Flight after a fall** | A standing Vessel has **8 px** of head clearance under a hem 24 px up. A stripped dash moves **56 px** in open space after three freeze ticks. No route depends on dashing through contact. | The grounded swing origin is 8 px above the floor. The hem is **16 px above that origin**, within the rotated 28 px up-cut. The Vessel gains **0.5 px/tick** on level return flight once running. Verify a moving up-cut, with recoil, before she reaches the wall. |
+| Standing | 26 × 60, ending at the hem | Pass while she lifts away. The halo, feathers and staff ornament are outside the body. |
+| Flying or conducting | 24 × 40. At a corbel her centre is `u=68`, hem `S−4`. The near edge is `u=56`. | The wall and the full shelf remain usable. During level travel her hem clears a standing Vessel by at least 8 px. |
+| Diving | 32 × 24, folded around the breastplate. During a aimed plunge the bell tip is 6 × 6, centred beneath the body and finishing flush with the support. | Step beside the committed line. A descending pogo can meet the shoulder. Keep the folded box through the punish. |
+| Staggered | 24 × 30, one knee down | Strike either side of the robe. Expand the box on rising only when the visible body has room, as with the Sentinel. |
 
-## 10. What the wing teaches
+Body contact and each named attack cost one Ward. One sounding of a surface can charge a given Vessel only once. A blade that reaches the body deals normal damage during tells, attacks, ascent, recovery, stagger and the phase beat. Show every relocation as flight. Travel outside the inner lips for a climb. Keep the underpass open during level approaches. Give a player occupying the intended perch room to clear it before lowering the hem.
 
-| Place or teacher | Lesson | Payoff in the trial |
+## Arrival
+
+Aurelia hangs beneath the central bell, listening with one hand raised. From the west threshold the player can see her, the open doorway and the feet of both climbs. Her starting body is beyond Oathblade reach from the entrance.
+
+Use Malakor’s `x=112` reveal line. On the first inward crossing by the Vessel’s **centre**, seal the west walk door on that tick. A jump or dash across the floor line counts. This extends Malakor’s grounded check to cover an airborne crossing. Before the line, walking back shows the open passage and returns to Choir Landing. There is no name card, music, pursuit or saved encounter. After the line, the door shuts visibly behind the Vessel and its walk transition is disabled. Its collision face still takes a wall kick.
+
+Aurelia turns and flies down first. Show **Aurelia, Choir-Seraph**. Keep control. The music enters on her first flat-wing pose. The fixed opener is **Wingbeat, then Hymn**, ordinarily from the west floor toward the west low corbel. If the Vessel has already climbed, teach from its occupied support. A Vessel already at the roof gets the visible Descent tell there.
+
+## Phase one
+
+Each tell starts with the pose on tick 1. The number after the sound is its onset. The complete tell precedes damage. Each row has one intended answer and one punish.
+
+| Move | When | Tell | Active | Answer | Punish |
+|---|---|---|---|---|---|
+| **Wingbeat** | Opener or close exchange on a floor or shelf | She spreads both wings flat and tucks the staff to her breast. Feather snap on 7. **32 ticks.** | An **8-tick**, **68 × 10** downbeat runs from her wing along the support to the wall. On open floor she takes the same pose beside the sampled Vessel and directs the gust across its feet. | Jump the downbeat. | **46 ticks** smoothing the bent feathers, hem at `S−4`. Cut from the support as the Vessel lands. |
+| **Cantor’s Dive** | Floor spacing, a side change or a missed claim | She folds to a point and aims the bell mouth down at the sampled footing. Clapper knock on 8. **42 ticks.** | The final plunge takes **18 ticks**, hem from `S−32` to `S`. Folded body and visible tip descend on the line fixed at the first pose. | Step off the line to the clear side. | **50 ticks** drawing the staff out of the landing, shoulder low. Turn and cut beside it. |
+| **Hymn of Precedence** | Floor, low or middle. Always points one tier up on a named wall. | Staff high, free hand open toward one bracket. Held vowel on 9. Its gold brace catches white light. **36 ticks** before the note takes hold. | The old support trembles as the note builds. A landing on the named step cuts it immediately. At the deadline, an unanswered note sounds the **entire old support**, from its surface to **64 px above**, for **60 ticks**. | Land on the indicated higher corbel. | She flies up **80 px in 24 ticks**, then conducts in silence at `u=68` for **66 ticks**. Cut the robe from the new lip. |
+| **Cantor’s Descent** | The high place has been taken or the Vessel has climbed there ahead of her | Beneath the vault she turns the bell mouth upward and draws both wings back. Intake of breath on 10. The upper window ribs and both high brackets start to quiver. **66 ticks.** | The vault sounds across `x=32–608`, `y=16–96`. She folds and flies from the high lip, through the centre, down to the far floor. The upper note lasts until her staff touches down. | Leave the high lip inward and follow her below the note. | **60 ticks** low on the far floor as the staff stops ringing. Close beside her folded shoulder and cut. |
+
+**Aim the Dive at a place the Vessel actually occupies.** On the open floor, sample its `x` and clamp the folded centre to `48–592` so the body stays within the walls. On a shelf, clamp to `u=16–32`. This leaves an escape toward the room at a wall pin, and toward the wall at the extreme lip. The vertical stroke is the dangerous part. Approach the marked line overhead with the hem at least 32 px up. If a long reposition is necessary, fly there visibly before beginning the tell. Never slide a live plunge after a moving player.
+
+**Give the Hymn enough breath for a real climb.** From a shelf or nearby floor, the deadline is tick **112** from the first pose. On the floor choose the nearer wall, west on a tie. Add `ceil(max(0, u−44) / 2)` ticks for the run from open floor. Show the remaining breath in her closing hand and the growing vibration in the stone. The floor’s sounding area is the full 576 px width. A shelf’s is the full 48 px to the stone wall. The full area flashes only where it is about to sound. The climb lane is clear throughout the invitation.
+
+Check for a fresh grounded landing on the exact named shelf after player movement and before resolving that tick’s note. A landing on the deadline wins. An early landing during the pose cuts the voice as soon as it begins and starts her ascent. Crossing the shelf upwards, reaching its height, touching the other wall, or landing a tier too high leaves the phrase intact. One invitation accepts one footfall.
+
+On a miss she finishes the note and rises to the indicated step with her staff already lowered. The player hears the full cadence, sees her leave, and loses the silent conducting window. Someone who ran or fell clear takes no damage. Someone still standing on the old support loses one Ward. The next move comes to the Vessel’s actual position. This gives a learner a way out without paying them the same opening for declining every climb.
+
+## Phase two
+
+At **420 of 840 HP**, finish the committed attack and any earned punish. A claimed Hymn still brings her to the claimant. She then closes her hand to silence the choir. The great bell answers once. For **42 ticks** she hangs within reach at the current exchange; the white crack opens and the music carries her missing note. Hits count throughout.
+
+From here, taking a step earns the same silence. **After that silence she turns the bell on the half of the step the Vessel occupies.** The player who climbed to the right place must now move across it. Her turned wrist and the lit half of the stone give the answer even with the audio muted.
+
+| Move | When | Tell | Active | Answer | Punish |
+|---|---|---|---|---|---|
+| **Wingbeat** | Close | Flat wings, feather snap on 6. **28 ticks.** | **9 ticks**, **68 × 12** on the support. | Jump the downbeat. | **40 ticks**, robe beside the lip. |
+| **Cantor’s Dive** | Floor spacing, change of side or missed claim | Folded wings, bell aimed at first pose, knock on 7. **36 ticks.** | **15 ticks**, same **32 × 24** body and **6 × 6** tip. | Step beside the fixed line. | **42 ticks** at the landing for a side cut. |
+| **Hymn of Precedence** | Floor through middle | Raised staff, vowel on 8. **34 ticks** before the stone trembles. | Same **112-tick** claim deadline and floor travel allowance. Same **64 px**, **60-tick** sounding on a miss. | Land on the named step. | **24-tick** ascent and **56 ticks** conducting in silence. |
+| **Bell Reply** | After a successful phase-two Hymn while the Vessel still holds that step | She turns the bell mouth toward the occupied half of the stone. Brass scrape on 7. **34 ticks.** | For **10 ticks** the named half sounds from `S` to `S−56`. Choose `u=0–24` for a centre at or inside 24, otherwise `24–48`. Her body stays outside the lip. | Cross the seam and stand in the other half. | **44 ticks** winding the bell back upright. Step into sword reach and cut. |
+| **Cantor’s Descent** | Top exchange, after any earned Reply | Upturned bell, intake on 8. **60 ticks.** | Same upper note, folded crossing and low flight. | Leave the lip and follow her down. | **52 ticks** on the far floor. |
+
+Lock Bell Reply’s half on its first pose. Holding the middle seam overlaps the sounding half. Leaving the ledge during the silence gives up the remaining cuts and avoids the Reply. Once its pose has begun, it plays out where shown.
+
+## Standing places
+
+These are selection rules as well as hitboxes. A move which covers a spot but never gets selected there would leave the original problem intact.
+
+| Vessel stays here | Guaranteed threat in phase one | Guaranteed threat in phase two | What the player sees and can do |
+|---|---|---|---|
+| Floor at either wall, including the sealed door and `u=32` | Floor Hymn. The Dive can also land on these feet. | Same | The whole floor trembles. Climb the named wall for silence and a punish. Waiting at sword range through the cadence costs a Ward. |
+| Floor under either lip, at either shoulder of the nave, or under the central bell | Floor Hymn reaches wall to wall. A floor Dive uses the sampled `x`, including centre. | Same | The pointed staff names the nearer climb. The longer breath pays for the run. Stepping aside can beat a Dive but cannot interrupt a Hymn. |
+| Either low shelf, wall end through overhanging inner edge | Hymn sounds the entire low shelf. | Same, plus Reply after a claim | Take middle. Even at maximum overhang some of the body remains over the sounding stone. |
+| Either middle shelf, full width | Hymn sounds the entire middle shelf. | Same, plus Reply after a claim | Take high. Dropping clear saves a Ward but concedes the opening above. |
+| Either high shelf, including its wall corner, lip and space above it | Descent sounds both high shelves and the ceiling space over them. | Same, after the earned high punish and any Reply | Walk off inward. The clear space and the next sustained blade opening are below. Crossing to the other high shelf keeps the Vessel in the note. |
+
+After the opener, use at most **one** local Wingbeat or Dive before a Hymn on floor, low or middle. Choose Wingbeat at close range and Dive for spacing. On open floor, place the Wingbeat so the sampled centre is about 32 px inside its strip; shift the strip inward at a wall. A completed Hymn always has a different move between it and the next Hymn. At the top, Descent takes precedence over another local exchange. After Descent, reacquire the Vessel. If it returned to the roof immediately, one aimed Dive there separates the next two Descents. There is no repeating high-ledge melee pattern.
+
+Use the grounded support when available. While the Vessel is in flight, use the last footing for the next invitation, with the nearer wall on the floor. Reaching the high gallery’s airspace takes roof priority at the next decision, including repeated wall kicks above it. Commit targets at the pose. A fall or side change changes the **next** decision. After an unclaimed phrase, meet the player at the next exchange; do not wait at a distant empty shelf for a landing.
+
+## The descent
+
+From the high shelf on the Vessel’s side, the folded body starts at `u=68`, hem `y=44`. A standing Vessel has its head at `y=56` and can run under her. She flies diagonally to **`(320, 288)`**, measured at the hem. Here she levels out beneath the great bell. She skims at `y=288` to `u=68` on the opposite wall, then settles to `y=312` over **16 ticks**. Mirror the path east to west. Use **1.5 px/tick horizontally**. Only the visible body, the tip and the sounding vault deal damage. The diagonal leaves clear air behind her.
+
+This gives the middle two fighting distances. A player dropping early can intercept beneath the bell. A patient player can run under the level half with 8 px of head clearance, keep pace, and stand beside the landing. The crossing ends because Aurelia sets her staff to stone and the note stops. The boss and the opening have both come down.
+
+| A representative learned minute | Where the fight goes |
+|---|---|
+| About 0–10 seconds | Cross the seal, jump Wingbeat, take west low. Cut her as she catches up. |
+| About 10–22 seconds | Read a local attack, take west middle and high, then leave the high lip on the upturned bell. Follow the descending robe under the great bell to the east floor. |
+| About 22–42 seconds | Work back up the east wall. A missed middle claim can spill the exchange back to the floor. A clean high claim sends the next Descent west. |
+| About 42–60 seconds | Meet her on the west floor again. Around half health the great bell answers her hand. On the next claim, cross the ledge when she points the bell at the half just won. |
+
+These are pacing examples. Support, footfall, staff touchdown and HP choose the moves.
+
+## Reach checks
+
+The production Vessel is **8 × 16**. Stripped run speed is **2 px/tick**, ground acceleration **⅓ px/tick²**, air steering **0.65×**, and ordinary gravity **0.25 px/tick²** before apex hang. A held launch at **4.75 px/tick** rises **43.25 px**. A wall kick launches **2⅓ px/tick** out and **4.75 up**, with six following steering-lock ticks.
+
+Wings give one airborne launch at **4 px/tick**, for **30.5 px** of held rise. A perfect open-air jump plus Wings gives **73.75 px**, still **6.25 px short** of the next shelf. Grounding refreshes Wings. A wall kick takes priority over Wings at the wall and during wall grace. A pogo refreshes the dash and can extend an aggressive route, but the boss’s shoulder is never a choir step.
+
+The Oathblade deals **20**. Its directed 28 px arc is active on action ages **5–9** of an **18-tick** swing. Check actual swept sectors, facing and recoil. A distance inside the radius alone does not establish a hit.
+
+| Move or climb | Base jump, wall jump and Oathblade | What Wings change |
 |---|---|---|
-| **Pilgrim Landing** | Give the first three arches room to breathe. Show the gilded height ahead. The pilgrims’ buttress rises from 256 to 176, an **80 px** climb on either face. | The first belfry ledge asks for the same ascent. |
-| **Bell Shaft, foot** | The bell wall rises from 312 to 136. Its long face teaches the kick and return. The brackets above teach stopping on a narrow support. | The player can take the higher place and arrive ready to strike. |
-| **Bell Shaft, head · Bell Moth** | In the side bay, the moth tips its bell mouth forward. A hard 1 px rim catches the light before the clapper-led dive. Give it one committed line and room to step clear. The main climb stays open. | Read the direction of Cantor’s Dive and Bell Reach from the mouth of the bell. The moth is optional, so Aurelia’s first dive retains its full tell. The current playable bay is west; the locked reference describes a right niche. Stage the lesson in the mapped bay. |
-| **Choir Landing · Choir Sentinel** | Place the gold-armoured guard on the broad slab. Guard, overhead preparation, low hip-height lunge-sweep. Jump the low strike and punish beside the guard. Keep the fight clear of the shrine and the final approach. | Wingbeat uses the same jump and return cut. The contrast between the Sentinel’s high preparation and low active weapon teaches the player to read the whole pose. |
-| **Choir Archive** | The optional bracket loop reaches Ansel’s Hymnal behind a carved saint’s face. Ansel heard Aurelia stop mid-hymn and saw His Eminence’s ring on the thing the choir fed. The far opening drops back to the landing. | The broken note has a history. Reading C2 changes the meaning of the move without being required to understand its tell. |
-| **Choir Landing, east end** | Keep the final stretch quiet. The distant singing stops before the threshold. From the shrine near `x=100` to the east door near `x=948` is about **7.1 seconds** of full-speed running before encounter or door overhead. Keep the direct runback under 20 seconds. | A retry goes straight back to the first climb. The Sentinel belongs earlier on the slab, outside this quiet final stretch. |
-| **Gilded Spire trial** | The floor lets the player see both wall routes. The first ascent is undisturbed. Wingbeat comes before the first invitation to climb higher. | This is where the player learns the one rule unique to Aurelia. |
+| Floor → low, both walls | Run to the face, jump, kick back, land at `y=232`. Earlier direct inputs took **48–71 ticks** across all six climbs. The review’s route driver took **56–83**. A near-wall deadline of 112 leaves **29 ticks** beyond the slower result. At centre floor the allowance adds `ceil((288−44)/2)=122` ticks. | A late second launch away from wall grace can save a short kick. Two open-air jumps from the floor still finish below the shelf. Land there to take the note. |
+| Low → middle, both walls | Same 80 px and same continuous face. The earlier wall-first kick reached about `u=27.57` at the centre. The wall lane stays open until the deadline. Land at `y=152`. | Wings can correct outward drift and return to the bracket. A flight through it earns nothing. |
+| Middle → high, both walls | Repeat to `y=72`. There are 56 px from shelf to ceiling underside, or 40 px over a standing Vessel’s head. Fold Aurelia’s wings and leave the kick lane clear. | Ceiling contact limits a further jump above high. A footfall at high wins only when high was named. |
+| Wingbeat | A held jump gains 12.75 px in three ticks and 23.25 in six. Take off about eight ticks before the downbeat. From `u=38`, the near edge of the robe at 56 is 18 px away. Land, face inward and cut in the 40-tick shorter recovery. Check the clipped high jump. | A second jump can delay landing for an air cut. The recovery is long enough for the ordinary jump. |
+| Cantor’s Dive | On a shelf, for a target at `u≤25`, exit toward `u=48`; otherwise exit toward `u=4`. This puts the centre at least 21 px from the folded centre, beyond the 16 px half-body plus the Vessel’s 4. From rest even a 44 px crossing takes about 25 ticks against a 36-tick tell. On floor, step about 26 px to the open side of the target. Turn and cut the 24 px-high shoulder from beside it. | Wings permit a later aerial correction or a descending intercept. The line remains fixed. An optional pogo needs action age ≥3 and descending feet crossing the moving top. The Oathblade rebound launches at 240 px/s. |
+| Hymn | At a claim, the 24-tick flight gives a wall-side claimant time to move from `u=4` to `38`, about 20 ticks from rest. The robe is then 18 px away for at least 56 ticks. On refusal, running or dropping clear gives up that window. | A double jump can briefly clear the 64 px sounding band. It cannot stay above it for 60 ticks on open floor or earn the silent bar. A pogo or wall kick can keep a skilled player moving; only the named landing interrupts her. |
+| Bell Reply | For the inner half, move to `u=36`. For the outer half, move to `u=12`. The whole 8 px body clears the seam. Even the lip overhang to `u=12` is under 40 px of travel against 34 ticks of tell. After the sound ends, walk to `u=38` and cut. The longer return from 12 takes about 16 ticks plus the swing startup, within 44. | Wings give room to recover from stepping off the lip. An airborne dodge grants no new claim. Jumping in place over the named half gives up time beside the robe. |
+| Cantor’s Descent | From `u=4`, about 49 px inward clears the lip with the whole body. Count about 28 ticks for the run, then about 19 more to fall until the head is below `y=96`. The shorter tell is 60 ticks. Stay inward of the lips while falling. Below the bell the low hem is 16 px above a grounded swing origin, within up-cut reach. Running gains 0.5 px/tick on her level flight. Finish 26 px beside the folded centre for the landing cut. | Wings can bend the falling line for an earlier mid-nave hit. A second launch toward the roof keeps the body in the sounding vault. The note outlasts an airborne jump and ends with the staff on the floor. |
 
-## 11. The end
+A bare dash covers **56 px** after three freeze ticks. No answer needs dash invulnerability, Soul, a pogo target or a second jump. A player can pursue and strike throughout the fight. The long windows belong to the player who takes the step and follows the descent.
 
-At zero HP, cut her voice and clear every damaging shape on that tick. Unseal the door. If she is airborne, fan the wings to brake and descend in view. She sets the staff on the stone floor, lowers one knee, then folds her wings. The great bell stays still. Give the player time to see that she is alive.
+## Health, stagger and length
 
-Her line recalls the choirboy in her Remembrance, **The Low Note**.
+| Measure | Design target |
+|---|---|
+| Health | **840 HP ÷ 20 = 42 Oathblade hits**, against Malakor’s `520 ÷ 20 = 26`. Hit 21 reaches half health with ordinary cuts. |
+| Stagger | **Five distinct damaging attack beats within 108 ticks.** Five consecutive Oathblade hits span at least `4 × 18 = 72` ticks from first to fifth. At the next safe landing, lower one knee for **54 ticks**. Preserve the longer of the earned punish and kneel. Clear the count on rising and require one completed attack before counting a new stagger. |
+| Priority | Defeat clears damage immediately. Otherwise finish the committed move and earned window, play a pending phase beat, then resolve a pending stagger on solid footing. Hits during the kneel deal damage. |
+| Learned length | Aim for **100–115 seconds**. A 105-second clear spends `105 × 60 ÷ 42 = 150` simulation ticks per landed cut on average before hit-stop and presentation overhead. Measure real elapsed time as well as simulation ticks. If the added seconds are spent chasing empty air, shorten the flight before changing HP. |
+
+## What the Spire teaches
+
+| Room or teacher | What is there | What carries into the fight |
+|---|---|---|
+| Pilgrim Landing | Three arches frame the gilded height. The pilgrims’ buttress rises from 256 to 176, with both faces climbable. | The first required rise in the belfry has the same 80 px height. |
+| Bell Shaft, foot | The bell wall rises from 312 to 136. Brackets above it lead into the stacked room. | Kick, return to a face, and finish with feet on a narrow support. |
+| Bell Shaft, head · Bell Moth | The approved Moth lives in the **west** bay, `x=8–226`. It tips its bell for **34 ticks**, fixes the line on the first tick, dives at **5 px/tick** and hangs ringing for **48**. The main climb leaves it asleep. The image lock described a right niche; use the built west bay. | Step off the line, turn and strike the ringing body. Aurelia’s Dive reads the same way. Its full tell also serves players who passed the bay. |
+| Choir Landing · Choir Sentinel | It patrols `x=430–550`. It heaves the halberd overhead for **34 ticks**, drives **16 px** into a **14 px-high** lunge and kneels for **50**. Its upright body is 44 px high, its bent body 30. The archive bypass is open. | Jump the low attack, land beside the attacker, cut while it gathers itself. This is Wingbeat’s answer and punish. |
+| Choir Archive | The bracket route rises above the Sentinel and drops back beyond it. Ansel’s Hymnal, planned for 4.5e, records the hymn Aurelia stopped and the ring on the hand the choir fed. | Taking a step and giving it back are familiar movements. The page gives the silence a history. |
+| Choir Landing, east end | The shrine is at `x=100`. The door is near `948`. The Sentinel’s furthest approved reach is `621`, leaving the final approach quiet. Pure running time is `848 ÷ 120 ≈ 7.1 s` before acceleration, enemy and door handling. | Let the singing stop on the approach. Time the actual shrine retry against the project’s roughly 20-second runback goal. |
+| Gilded Spire trial | The floor line gives a safe look and an explicit commitment. Wingbeat precedes the first invitation. | The wing teaches the jump and sidestep. Aurelia herself teaches what a higher footfall does to her song. |
+
+## The kneel
+
+At zero HP, cut the voice, clear every damaging shape and unseal the door on the same tick. If airborne, Aurelia opens her wings to brake and comes down in view. She sets the staff on the floor, lowers one knee and folds the wings. For the first time she lets the Vessel stand above her. Give the still pose time to read.
 
 I remember the boy’s voice.
 
-Use the existing claim cadence. The impaled Relic draws Pride into the Vessel and the Remembrance rises. Fade to the **Great Door hall** for Pride’s lock to break, then return by lift. The Spire remains open for Ansel’s page. Vespera stays at her Narthex perch and keeps her existing trust gates. The claim grants neither a double jump nor a damage increase.
+Her Remembrance is **The Low Note**. Use the established claim cadence. The Relic actually impaled at Pride’s arch draws the Sin. The claim leads to the Great Door hall, where Pride’s lock breaks in view, and the Vessel rides home. Keep the wing open for Ansel’s page. The player’s chosen sacrifice remains recorded.
 
-## 12. Verifier traces for the builder
+## Verifier traces for the builder
 
-Use the production player, room, actor, collision and fixed-tick order, as in `malakor-routes.mjs`. Record inputs that replay from the door. A check that places the player on a ledge can isolate a fault; the complete clear must climb there.
+Use the production `Player`, weapon sectors, room transitions, actor update order and fixed clock. Follow `malakor-routes.mjs` for separate avoidance, win and window traces. Log player input, centre, feet, supporting tile, Wings use, boss pose, target, sounding bounds, Ward loss and damage tick. Begin full clears at the real walk door.
 
 | Trace | Pass condition |
 |---|---|
-| **V1 record and V2 windows** | Record the V1 encounter as the 4.5d historical baseline. For each V2 move and phase, log pose tick, sound tick, target, first and last active tick, contact, blade hit, recovery and next decision. Capture the active silhouettes at native resolution. |
-| **Arrival and traversal** | Start at the real door, seal on the first ascent and run the opener from either wall. Replay floor→low→middle→high and every return at zero Relics. Include a fall to mid-floor, a side change and a missed climb. Camera stays `(0,0)` throughout. |
-| **Each answer and punish** | Mirror both phases at each legal height. Drive each table answer for zero Ward loss, then land at least one normal 20-damage hit inside its punish. Include both ceiling-constrained attacks, the tightest wall start, reversed facing, air drift, melee recoil and the translated floor dive. |
-| **The hymn** | Log the named support, the player’s grounded tick, the last note hitbox and Aurelia’s arrival. Passing upward through the shelf does not claim it. Landing claims it exactly once. Test an early arrival, last eligible tick, timeout, a fall mid-climb and the top-tier exclusion. Leave no note behind after interruption. |
-| **Aggressive access** | Land hits in tells, active moves, inter-tier flight and the half-health beat. Demonstrate a real shoulder pogo and a moving up-cut during her floor return. Cross under the hem without dash invulnerability. Log a deliberate body hit and a deliberate weapon hit for one Ward each. |
-| **Two complete clears** | First run no-strike avoidance through every move of both phases. Then win once using recovery cuts only and once by pursuing and intercepting. Both clears start at zero Soul with all seven Relics sacrificed and the Oathblade. Spend no Soul, lose no Wards and use no double jump. Report hits, staggers, duration, and the longest interval spent outside blade reach while actively pursuing. |
-| **Thresholds and persistence** | Test a threshold hit during a dive, a hymn claim, a stagger and a recovery. Defeat on any of those ticks must clear hazards and produce one kneel. Test checkpoint retry, claim interruption/reload, one Remembrance, one broken lock and peaceful re-entry. Keep story-side effects out of practice. |
+| Entrance and retry | Walk back from just short of 112. Cross by walking, jumping and dashing. Check the exact seal tick, first pose and music onset. Return to the west face during combat and climb it. Retry from the kindled shrine. After victory the door stays open. |
+| Standing-place sweep | In each phase park the Vessel at every legal integer standing centre on the floor and all six ledges, with fractional samples at wall clamps, seam and last grounded overhang. Run the real selector through its promised next threat. Continuing to stand costs a Ward. Include `u=32` with repeated Oathblade inputs and log the first lost punish. |
+| Six claims in both kits | Replay all three rises on both walls from rest, outward drift and facing away. Include centre-floor invitation, seal at the west foot, first legal landing, deadline landing, one tick late, wrong wall, wrong shelf, upward crossing and a shelf reached before its invitation. Record the last sounding tick, ascent and first reachable sword frame. |
+| Each move | Mirror every legal height and both phases. First stand in the attack to establish damage. Then take its intended answer and land a normal 20-damage punish with zero Ward loss. Include ceiling contact, wall-clamped Dive, both halves of Reply, recoil and returning from the lip overhang. |
+| Roof and crossing | Start at the tight wall corner and outer edge of each high shelf. Reach the floor safely on foot, intercept at centre, run beneath the skim and cut at touchdown. Log the path through `x=320`, time outside blade reach and reacquisition after a fall. Repeated high jumps, wall kicks, pogo attempts and immediate returns to the roof must draw the shown threat and cannot award a claim. |
+| Wings | Use an actual paid Pride gate with another Relic impaled and Wings worn. Spend the second jump early, at apex, during a missed wall return, through the named shelf, above an unanswered floor note and into the roof note. Verify wall-grace priority, one airborne use and grounding refresh. Compare opening count, Wards, landed hits and elapsed time with the stripped run. |
+| Complete fights | Run no-strike avoidance through each phase. From the door, clear with recovery cuts and with aggressive intercepts, first at all seven Relics sacrificed, then with Wings worn. Use Oathblade, zero starting Soul, no Soul spending and zero Wards lost. Record both walls, claim, miss, Reply, Descent, stagger and the half-health beat across the replays. |
+| Thresholds and aftermath | Cross half health and zero during a sounding, flight, claim, recovery and stagger. Honour earned windows at half. Clear hazards immediately at zero. Check one kneel, one claim, one Remembrance and one Door lock across interruption and reload. Practice has no campaign side effects. |
+| Production review | Keep the V1 trace as a historical baseline. Capture V2 tells, both shelf halves, the upper sounding band and the moving robe at native 640 × 360 with HUD and sound off. Check the fixed camera, repeated-edge landing shake, hardware frame budget and actual runback. |
 
-## 13. Risks and owner decisions
+## Conflicts, risks and owner review
 
-| Decision | Recommendation |
+| Point | Resolution or recommendation |
 |---|---|
-| **Can Pride ever be entered with Wings still equipped?** The brief, boss seed and Vespera’s line assume the double jump is gone. The current altar accepts any worn Relic, and the player checks whether `wings` was actually given. | Make **Wings already surrendered** the Pride entry condition. Count Wings surrendered at an earlier arch. Preserve paid saves. Resolve the legacy case of a paid Pride arch with Wings still worn at the progression layer before shipping. Silently disabling a worn move inside the arena would make the sacrifice rules hard to trust. |
-| **Does taking a corbel have enough authority over a Keeper?** | Approve a grounded footfall cutting her hymn immediately. Her visible turn, the silence and the 80 px flight are the reward. Keep ordinary damage live throughout. |
-| **Scale and height** | Approve the final lock’s roughly five-Vessel silhouette and three visible storeys in a single fixed frame. Fold the wings at the highest lip. Keep the white ring, shoulder and active bell head readable against the pale windows at 1×. |
-| **Fight length** | Start at **840 HP**. Judge the 100–115 second target against learned human clears and compare with Malakor. If time disappears into chasing, shorten the flight before tuning HP. The important test is whether the player can keep fighting on the way up. |
+| Wings and progression | The first brief, the boss seed and Vespera’s feather line assume Wings were given for Pride. The altar accepts any worn Relic. The owner has settled the rule in favour of the actual choice. Use the saved gift in the claim and condition the later dialogue about that sacrifice on what happened. |
+| Belfry and baseline | The reference suggests two or three storeys. The owner approved two inside one fixed screen. The three **bracket heights** already exist in that room. The porting plan calls for a V1 comparison; the boss formula supersedes move-for-move parity with a redesign and fresh V2 traces. |
+| Readability | The biggest risk is mistaking a sounding shelf for decorative gold light. Keep the staff pointed at the destination while the *old stone* visibly vibrates. At the roof, shake the upper ribs before damage and leave the entire descent path readable against the windows. |
+| Owner judgement on phase two | Recommend testing Bell Reply with sound muted. The acceptance question is whether a player who has just won a ledge can read which half to yield from her wrist. Keep the full earned silence before the reply. |
+| Owner judgement on length | Recommend starting at 840 HP. Approve the length against a learned clear in each kit, with the centre intercept and floor punish shown. The highest voice and the right to keep Wings are settled decisions. |

@@ -717,3 +717,8 @@
 - **Verifier:** the Spire route fells both with no Ward lost (56 checkpoints). `spireEnemies` replays placement, tells, answers, 180 vaults and 470 flights home.
 - **Critics:** two rounds, every Must fixed. Fixed on the way: the Sentinel struck a Vessel vaulting it as it stood up, and the Moth could wedge under the bay ledge. [Review](../docs/reviews/m04-spire-teachers.md)
 - The owner approved 4.5c (2026-12-12), and decided that Aurelia's fight must work with or without the Wings.
+
+## 2026-12-12 · Milestone 4.5d Aurelia, second design draft
+
+- The owner kept the highest voice. GPT-6.2 Astra wrote a second draft from [a new brief](../docs/design/briefs/aurelia-design-2.md). Design only; nothing is built.
+- Replayed its climbs and her crossing in the belfry with the real player. Recommended with four corrections. [Review](../docs/reviews/m04-aurelia-design-2.md)
