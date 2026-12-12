@@ -731,3 +731,9 @@
 ## 2026-12-12 · Milestone 4.5d Aurelia, body and flight (not merged)
 
 - The owner did not accept stage 1: shapes, bare hit boxes, gliding. On `v2/astra-aurelia` her flight now gathers speed, arcs and brakes, and she is drawn from her lock as a jointed figure. `capture.mjs --film` plays recorded inputs in the real game. Attack art is still stand-in. [Review](../docs/reviews/m04-aurelia-build-2.md)
+
+## 2026-12-12 · Milestone 4.5d Aurelia, attacks (not merged)
+
+- The owner approved her body and flight. On `v2/astra-aurelia` her five attacks, the claim and the phase change are drawn, and struck ledges and the roof beam shake. White invites; copper harms. The proofs hold every attack's drawn danger to its damage box.
+- Tuning: the Dive falls later and faster (exponent 2 to 2.5, same duration) and faces the room on a ledge. Strikes jolt the frame by 2 to 5 px.
+- Two critic rounds. [Review](../docs/reviews/m04-aurelia-build-3.md)
