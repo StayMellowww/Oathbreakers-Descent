@@ -28,5 +28,17 @@ Struck ledges and the roof beam move, and the great bell swings. At half health 
 
 ## Open
 
-- **Length.** 112 s at one cut per opening, 51 s with every recovery cut, 34 to 37 s for the most aggressive scripts. The design aims at 100 to 115. Tune after the owner plays.
 - Her sounds are still simple stand-ins (4.5f).
+
+## Length, tuned after approval (2026-12-12)
+
+The owner approved the fight. Her health went from 840 to **1080** (`6c553d1`); attacks, timings and openings are unchanged. Seconds, from waking her to her fall, with no Ward lost:
+
+| Scripted player | 840 | 1080 |
+|---|---|---|
+| Practised: reacts late, two cuts an opening at most, misses about one in seven | 82 | **107** (98 to 116) |
+| Cautious: one cut an opening | 111 | 142 |
+| Perfect recovery cuts | 50 | 62 |
+| Perfect and greedy: cuts through her warnings too | 29 | 37 |
+
+The design asks for 100 to 115 seconds. The verifier now holds the practised player to that. These are scripts, not people: the owner's own time is the real check. Trading blows still loses, with her at 660 or more.

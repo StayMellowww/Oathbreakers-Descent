@@ -10,6 +10,7 @@ These override the text below wherever they differ.
 2. **The Descent's tell is about 74 ticks in both phases**, not 66 and 60. Leaving the wall corner of a high ledge takes 44.
 3. **The west door seals on crossing `x=112` or on the first landing on any corbel**, whichever comes first.
 4. **The roof note ends at `y=90`**, not 96, so a base jump on a middle ledge stays clear of it.
+5. **Health is 1080 (54 cuts), half at 540**, not 840 and 420. Tuned after the owner approved the fight (2026-12-12): a practised clear takes about 107 seconds.
 
 ---
 

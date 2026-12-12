@@ -737,3 +737,7 @@
 - The owner approved her body and flight. On `v2/astra-aurelia` her five attacks, the claim and the phase change are drawn, and struck ledges and the roof beam shake. White invites; copper harms. The proofs hold every attack's drawn danger to its damage box.
 - Tuning: the Dive falls later and faster (exponent 2 to 2.5, same duration) and faces the room on a ledge. Strikes jolt the frame by 2 to 5 px.
 - Two critic rounds. [Review](../docs/reviews/m04-aurelia-build-3.md)
+
+## 2026-12-12 · Milestone 4.5d Aurelia, length (not merged)
+
+- The owner approved her attacks. Her health goes from 840 to 1080 (54 cuts), so a practised scripted clear takes 107 s instead of 82. The verifier now holds it to 100 to 115 s. [Review](../docs/reviews/m04-aurelia-build-3.md)
