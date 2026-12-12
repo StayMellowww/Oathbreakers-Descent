@@ -701,3 +701,11 @@
 - **The picks:** an independent critic picked one study for every subject. The picks are locked in `refs/locked/` with their notes. [Review](../docs/reviews/m04-spire-references.md)
 - **Owner decisions:** Aurelia's halo is a cracked white ring of light, and there is no round 2 for her tells.
 - The owner approved 4.5a (2026-12-09).
+
+## 2026-12-12 · Milestone 4.5b Gilded Spire rooms
+
+- **Rooms:** Pilgrim Landing, Bell Shaft (foot and head), Choir Landing, Choir Archive and the belfry arena, entered by Pride's arch in the Choir Gallery. Grids come from `tools/spire-grids.mjs`; the art is `spire-art.js`, run through the quarry's painter, with new backdrop recipes.
+- **Verifier:** `tools/spire-routes.mjs` replays the zero-Relic route both ways (54 checkpoints, 7 named wall climbs).
+- **Tools:** the Undercroft's lift door is now in `hub-grids.mjs`. It had been edited by hand into the generated file.
+- **Critics:** three rounds; round 3 passed with no open Must. Its two regressions were fixed afterwards (r4). [Review](../docs/reviews/m04-spire-rooms.md)
+- **Aurelia:** GPT-6.2 Astra drafted her fight design from a written brief. Proposal only. [Review](../docs/reviews/m04-aurelia-design.md)
