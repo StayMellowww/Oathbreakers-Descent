@@ -1,6 +1,6 @@
 # Review: the Gilded Spire's sounds and Aurelia's theme (4.5f, 2026-12-14)
 
-Awaiting the owner. Step 4.5f of [M4-BUILD](../design/M4-BUILD.md), built like Malakor's 3.9 ([review](m03-cues.md)). The FAL batch was approved by the owner on 2026-12-14 ("Approve the batch") and came to about $1.18 against an estimate of $1.20. Prompts, picks and processing are in [assets/audio/README.md](../../assets/audio/README.md#milestone-45f-the-gilded-spire-and-aurelia).
+Approved by the owner (2026-12-14). Step 4.5f of [M4-BUILD](../design/M4-BUILD.md), built like Malakor's 3.9 ([review](m03-cues.md)). The FAL batch was approved by the owner on 2026-12-14 ("Approve the batch") and came to about $1.18 against an estimate of $1.20. Prompts, picks and processing are in [assets/audio/README.md](../../assets/audio/README.md#milestone-45f-the-gilded-spire-and-aurelia).
 
 ## What was built
 
