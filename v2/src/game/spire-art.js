@@ -68,19 +68,6 @@ function spireSolids(rect, room, lips, seed, kit, piers = []) {
   kit.supportShelves(rect, { ...room, map: { cells: room.map.cells, shelves: free } }, (r, x, top, bottom) => kit.chain(r, x, top > 8 ? top - 7 : top, bottom));
 }
 
-// A stained-glass lancet's glass: panes of coloured light inside a pierced opening (x, y, w, h).
-function glassPanes(rect, o, seed, e = 0.35, head = 0.34) {
-  const spans = o.rows;
-  spans.forEach((sp, j) => {
-    if (!sp || sp[1] - sp[0] < 4 || j > o.h * head) return;
-    for (let u = sp[0] + 1; u < sp[1] - 1; u += 4) {
-      if ((j + u) % 13 === 0) continue;                                 // a broken pane: the sky shows
-      const c = GLASS[Math.floor(hash(seed, (u >> 2), (j >> 3)) * GLASS.length)];
-      rect(o.x + u, o.y + j, Math.min(3, sp[1] - 1 - u), 1, c, { z: 0.415, e: e * (0.6 + 0.4 * hash(u, j >> 3)) });
-    }
-  });
-}
-
 // The way between stacked rooms, cut through a floor or ceiling (x, y, w, h): dark inside, with
 // a pale lip at each side, so the drop or the climb reads as a shaft and not a hole onto the sky.
 function shaftVoid(rect, x, y, w, h, bracket = null) {
@@ -290,7 +277,6 @@ export const SPIRE_ROOMS = {
       // The arcade: three great arches onto the cloud sea, the middle one framing the far spire.
       const openings = [{ x: 140, y: 50, w: 120, h: 190 }, { x: 400, y: 34, w: 140, h: 210 }, { x: 680, y: 50, w: 120, h: 190 }];
       kit.pierced(rect, 8, 952, 16, 300, openings, NEAR, near);
-      for (const [i, o] of openings.entries()) glassPanes(rect, { ...o, rows: kit.archSpans(o.w, o.h) }, 71 + i, 0.3, 0.16);
       for (const x of [328, 620]) blindArch(rect, kit, x, 60, 44, 180);
       giltBeam(rect, 8, 952, 12, 8, 0.4);
       for (const x of [104, 296, 584, 836]) banner(rect, x, 40, 16, 70, x, 20);
@@ -326,7 +312,6 @@ export const SPIRE_ROOMS = {
     paint({ rect, room, tick, kit }) {
       const openings = [{ x: 290, y: 40, w: 60, h: 330, mullion: true }, { x: 16, y: 150, w: 40, h: 72 }];
       kit.pierced(rect, 8, 632, 0, 360, openings, NEAR, { z: 0.42 }); // down through the floor's opening
-      glassPanes(rect, { ...openings[0], rows: kit.archSpans(60, 330) }, 79, 0.35, 0.26);
       const piers = [...SHAFT_PIERS, [112, 144]];
       for (const [x0, x1] of piers) pier(rect, x0, x1, 0, 320);
       shaftVoid(rect, 240, 320, 50, 40); shaftVoid(rect, 350, 320, 50, 40);
@@ -364,7 +349,6 @@ export const SPIRE_ROOMS = {
         { x: 820, y: 70, w: 40, h: 100, mullion: true },
       ];
       kit.pierced(rect, 8, 952, 16, 272, openings, NEAR, { z: 0.42 });
-      for (const [i, o] of openings.entries()) glassPanes(rect, { ...o, rows: kit.archSpans(o.w, o.h) }, 83 + i, 0.3);
       // The bracket ladder climbs between two piers to the archive's opening.
       const piers = [[196, 208], [336, 348]];
       for (const [x0, x1] of piers) pier(rect, x0, x1, 16, 272);
@@ -393,7 +377,6 @@ export const SPIRE_ROOMS = {
     paint({ rect, room, tick, kit }) {
       const openings = [{ x: 255, y: 50, w: 50, h: 150, mullion: true }, { x: 471, y: 40, w: 50, h: 140, mullion: true }, { x: 655, y: 50, w: 50, h: 150, mullion: true }];
       kit.pierced(rect, 160, 800, 16, 320, openings, NEAR, { z: 0.42 });
-      for (const [i, o] of openings.entries()) glassPanes(rect, { ...o, rows: kit.archSpans(o.w, o.h) }, 89 + i, 0.3);
       // The presses stand on the floor between the windows and the openings; the west corner is the
       // carved saint's (confession-art.js).
       bookPress(rect, 326, 140, 52, 180, 2);
@@ -409,15 +392,14 @@ export const SPIRE_ROOMS = {
     sky: [0.70, 0.68, 0.86], seed: 97, light: { ...LIGHT, ambient: [0.22, 0.21, 0.30], fogFocus: [0.5, 0.35] },
     lanterns: [],
     furnaces: [],
-    lights: () => windowLights([[130, 240, 130, 1.3], [320, 236, 140, 1.4], [510, 240, 130, 1.3], [130, 90, 110, 1.0], [510, 90, 110, 1.0]]).concat([{ x: 320, y: 80, radius: 110, color: [0.95, 0.80, 0.50], intensity: 1.0, shadow: false }]),
+    lights: () => windowLights([[130, 240, 130, 1.3], [320, 236, 140, 1.4], [510, 240, 130, 1.3], [130, 90, 110, 1.0], [320, 100, 80, 1.0], [510, 90, 110, 1.0]]).concat([{ x: 320, y: 80, radius: 110, color: [0.95, 0.80, 0.50], intensity: 1.0, shadow: false }]),
     paint({ rect, room, tick, kit }) {
       // The open belfry, two storeys of it: tall arches onto the sky below the string course, the
-      // upper storey's lights above it, their glass long broken but for a few panes in the heads.
+      // upper storey's lights above it, open to the wind as a belfry's are.
       // The great bell hangs on straps from a beam set into both walls.
       const lower = [{ x: 80, y: 176, w: 100, h: 136 }, { x: 270, y: 168, w: 100, h: 144 }, { x: 460, y: 176, w: 100, h: 136 }];
       const upper = [{ x: 80, y: 40, w: 100, h: 100 }, { x: 282, y: 40, w: 76, h: 100 }, { x: 460, y: 40, w: 100, h: 100 }];
       kit.pierced(rect, 32, 608, 16, 312, [...lower, ...upper], NEAR, { z: 0.42 });
-      for (const [i, o] of [...lower, ...upper].entries()) glassPanes(rect, { ...o, rows: kit.archSpans(o.w, o.h) }, 97 + i, 0.3, 0.2);
       // The string course between the storeys: the upper storey's floor line.
       const sm = { z: 0.415, o: 1 };
       // Wall-toned, above the galleries' row and stopping short of them, so it never reads as a ledge.

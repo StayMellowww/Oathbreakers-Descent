@@ -1563,17 +1563,18 @@ Object.assign(RECIPES, {
     hang: [],
     water: [{ depth: 2, falls: [[201, 132, 256, 9], [264, 132, 256, 9], [426, 132, 256, 9], [541, 132, 256, 9]] }],
   },
-  // The Gilded Spire: the belfry stands open at the top of the spire. Through its arches, only sky
-  // and the cloud sea far below, the tower city's tips and one far spire; an aqueduct on a crag
-  // spills into the cloud.
+  // The Gilded Spire: the belfry stands open at the top of the spire. Through its upper arches, the
+  // far towers' heads standing up into the sky; through the lower ones, the cloud sea far below, the
+  // tower city's tips and one far spire; an aqueduct on a crag spills into the cloud.
   "spire-trial": {
     ...spirePal,
     key: 0,
     depths: [
-      L => ghostSpires(L.L, L.t, [[226, 30, -60], [420, 34, -70]]),
+      L => ghostSpires(L.L, L.t, [[226, 30, -60], [420, 34, -70], [112, 30, 10], [556, 28, -10]]),
       L => {
         const { t } = L;
         giltSpire(L.L, 520, 300, t, 4661, 236);
+        tower(L.L, 150, 300, 21, 236, t, 4667, { tiers: 7, run: 4, glow: 0.3, lit: 0.25 });
         towerCity(L.L, t, 4665, [[96, 15, 250], [160, 19, 226, 1], [296, 17, 236], [344, 21, 214]]);
         mist(L.L, 0, 700, 250);
       },

@@ -764,3 +764,8 @@
 - Both bosses in one story run (`tools/spire-campaign.mjs`): New Game and Malakor, then Continue, the Wings at Pride's altar, the Spire, Aurelia, her claim and home, then Continue again. The Sentinel and the Moth now have the Warden's respawn replay.
 - V1 Aurelia traced on the unchanged V1 source (`tools/trace-v1-aurelia.mjs`, recorded late) and V2 traced over three fights (`tools/aurelia-traces.mjs`). The profiler has an Aurelia scene; an unknown scene name had quietly measured the shaft.
 - 45 captures, one critic round (pass after fixes). [Package](../docs/reviews/m04-spire-package.md)
+
+## 2026-12-14 · Gilded Spire windows (owner's note)
+
+- The coloured squares in every Spire window head are gone; traceried heads stand open to the sky (`spire-art.js`).
+- The belfry's upper arches show far towers (`hub-backdrop.js`, spire-trial). One critic round, pass after fixes.

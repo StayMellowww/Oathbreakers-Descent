@@ -146,3 +146,13 @@ FAL spend in the Gilded Spire: about $0.77 (references) and about $1.18 (sounds 
 - **Should:** the Dive's rarity, the late V1 baseline (now disclosed, with [notes](baselines/aurelia-v1.md)), the incomplete open items, and a garbled play note. All fixed.
 - **Could,** taken: "her fold", the hard-coded Wards lost (now explained), "on this commit", the rope walk "not built", the profile scene chosen by eye.
 - **Could,** left: `wards` in the run's result is the Ward cap, not the Wards held. The walks outside `spireRoute` have no Ward assert of their own; the story run's end checks the save shows no death.
+
+## Owner's note: the windows (2026-12-14)
+
+The owner asked what the coloured band in the top of each window was, and said the belfry's upper windows looked empty.
+
+- **The band** was meant as the last stained glass left in the window heads, but it was drawn as loose coloured squares with no lead and no frame, so it read as noise. It is gone from all six rooms. Arches without tracery are open; traceried windows show their stone heads, open to the sky. A leaded rose in each quatrefoil was tried and dropped on the critic's advice: at that size it was the same noise again.
+- **The belfry's upper windows** had nothing behind them but haze. Far towers now stand up into them: a tapered ghost spire and a tower on the left, the gilded spire on the right. A tower tried behind the bell read as a pale slab under it and was taken out.
+- **Left:** the slivers of sky beside the bell stay a warmer grey than the side arches; the bell's own gold light does that.
+
+Before and after: [before](m04/spire/package/windows/before/rooms-before.png), [after](m04/spire/package/windows/rooms-after.png). [Critic](m04/spire/package/windows/critic-r1.md): pass after fixes; its Must (the rose) and first Should (the tower behind the bell) are fixed.
