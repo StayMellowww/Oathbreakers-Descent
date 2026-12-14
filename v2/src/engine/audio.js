@@ -8,7 +8,10 @@ export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "lan
   "bed-narthex", "bed-walk", "bed-choir", "bed-undercroft", "bed-quarry", "bed-furnace", "music-malakor",
   // 3.9: the Wrath wing, the Keeper, the altar and the rewards (see RECORDED).
   "malakor-slam", "malakor-sweep", "malakor-charge", "malakor-wall", "malakor-roar", "malakor-hack", "malakor-stagger",
-  "warden-tell", "warden-sweep", "impale", "chains", "lock-break", "boss-seal", "anvil-break", "claim", "saint", "kindle"];
+  "warden-tell", "warden-sweep", "impale", "chains", "lock-break", "boss-seal", "anvil-break", "claim", "saint", "kindle",
+  // 4.5f: the Gilded Spire and Aurelia (see RECORDED; her Hymn's held note loops under its tell).
+  "aurelia-wing-strike", "aurelia-dive-strike", "aurelia-reply-strike", "aurelia-descent-strike", "aurelia-phase", "aurelia-stagger",
+  "aurelia-defeat", "aurelia-seal", "aurelia-hymn", "sentinel-sweep", "moth-ring", "bed-spire", "music-aurelia"];
 // Each hub room's ambience bed and its level (the walks are recorded hotter: open wind and falls).
 export const BEDS = {
   ring: { name: "bed-narthex", level: 0.9 },
@@ -25,6 +28,13 @@ export const BEDS = {
   "assayers-loft": { name: "bed-quarry", level: 0.75 },
   "offering-floor": { name: "bed-furnace", level: 0.75 },
   "cinder-anvil": { name: "bed-furnace", level: 0.6 },
+  // The Gilded Spire (4.5f): wind through the belfry's louvres and a far bell; the choir's rooms keep the choir.
+  "pilgrim-landing": { name: "bed-spire", level: 0.75 },
+  "bell-shaft": { name: "bed-spire", level: 0.75 },
+  "bell-shaft-head": { name: "bed-spire", level: 0.75 },
+  "choir-landing": { name: "bed-choir", level: 0.75 },
+  "choir-archive": { name: "bed-choir", level: 0.75 },
+  "spire-trial": { name: "bed-spire", level: 0.6 },
 };
 export const BED_FADE = 1.2;      // seconds to crossfade between rooms' beds
 export const ANVIL_REACH = 520;   // px: beyond this Cassian's anvil is not heard
@@ -36,7 +46,10 @@ export const HUB_LAYERS = ["music-hub-organ", "music-hub-choir"];
 // The hub's rooms: their beds and the occasional hub layers (the wing's rooms have beds only).
 export const HUB_ROOMS = ["ring", "west-walk", "east-walk", "choir-gallery", "undercroft"];
 // A Keeper's theme loops from his reveal until he falls, then fades (3.9).
-export const MUSIC_BOSS = { malakor: { name: "music-malakor", level: 0.55, fadeIn: 1.5, fadeOut: 4 } };
+export const MUSIC_BOSS = {
+  malakor: { name: "music-malakor", level: 0.55, fadeIn: 1.5, fadeOut: 4 },
+  aurelia: { name: "music-aurelia", level: 0.55, fadeIn: 1.5, fadeOut: 4 },
+};
 // Cues with a recorded file (3.9): [level, rate jitter], the jitter on cues that repeat in a fight.
 // Until the file is decoded, or if it fails to load, the cue's FOLEY voice plays instead.
 export const RECORDED = {
@@ -44,7 +57,11 @@ export const RECORDED = {
   "malakor-roar": [0.8, 0], "malakor-hack": [0.7, 0.06], "malakor-stagger": [0.75, 0.03],
   "warden-tell": [0.6, 0.04], "warden-sweep": [0.7, 0.06], "impale": [0.8, 0], "chains": [0.7, 0], "lock-break": [0.8, 0],
   "boss-seal": [0.8, 0], "anvil-break": [0.85, 0], "claim": [0.7, 0], "saint": [0.6, 0], "kindle": [0.55, 0.04],
+  "aurelia-wing-strike": [0.75, 0.05], "aurelia-dive-strike": [0.85, 0.03], "aurelia-reply-strike": [0.8, 0.04],
+  "aurelia-descent-strike": [0.8, 0], "aurelia-phase": [0.75, 0], "aurelia-stagger": [0.7, 0.03], "aurelia-defeat": [0.8, 0],
+  "aurelia-seal": [0.8, 0], "sentinel-sweep": [0.6, 0.06], "moth-ring": [0.55, 0.05],
 };
+export const HYMN_LEVEL = 0.45;   // her held note, looped from its tell until the strike, the silence or her fall
 export const HUB_LAYER_LEVEL = 0.3;
 export const HUB_FIRST_GAP = [15, 15], HUB_GAP = [70, 140];
 const between = ([lo, hi], r = Math.random()) => lo + (hi - lo) * r;
@@ -59,7 +76,7 @@ export const FOLEY = {
   "aurelia-wing-strike": a => a.hiss(1800, 140, .22, .28),
   "aurelia-dive-tell": a => a.tone(494, .09, 0, .13, "triangle", a.combat),
   "aurelia-dive-strike": a => a.glide(390, 98, .11, 0, .30, "triangle"),
-  "aurelia-hymn-tell": a => { a.stopHymn(); a.hymn = a.tone(330, .065, 0, Infinity, "triangle", a.combat); },
+  "aurelia-hymn-tell": a => { a.stopHymn(); a.hymn = a.loopSample("aurelia-hymn", HYMN_LEVEL) || a.tone(330, .065, 0, Infinity, "triangle", a.combat); },
   "aurelia-hymn-strike": a => { a.stopHymn(); a.glide(247, 165, .12, 0, .85, "triangle"); },
   "aurelia-claim": a => a.tone(660, .06, 0, .14, "sine", a.combat),
   "aurelia-silence": a => { a.stopHymn(); a.hiss(850, 160, .04, .05); },
@@ -174,7 +191,8 @@ export class CathedralAudio {
     this.scene = scene;
     if (!this.context || this.context.state !== "running") return;
     const now = this.context.currentTime;
-    if (scene === "boss:aurelia" && !this.muted && now >= this.nextSpireNote) {
+    // Her two-note drone stands in for her theme until its file has decoded.
+    if (scene === "boss:aurelia" && !this.muted && !this.samples[MUSIC_BOSS.aurelia.name] && now >= this.nextSpireNote) {
       this.tone(110, .025, 0, 1.4, "sine", this.musicBus);
       this.tone(165, .016, 0, 1.0, "sine", this.musicBus);
       this.nextSpireNote = now + 3;
@@ -234,6 +252,28 @@ export class CathedralAudio {
     source.onended = () => { source.disconnect(); gain.disconnect(); };
     source.start();
     return true;
+  }
+
+  // A recorded sound looped on the combat bus until stopped (her Hymn's held note), with a short fade
+  // on stop so it does not click. Returns null until the file has decoded.
+  loopSample(name, level) {
+    const buffer = this.samples[name];
+    if (!buffer) return null;
+    const context = this.context, source = context.createBufferSource(), gain = context.createGain();
+    source.buffer = buffer;
+    source.loop = true;
+    gain.gain.setValueAtTime(0, context.currentTime);
+    gain.gain.linearRampToValueAtTime(level, context.currentTime + 0.08);
+    source.connect(gain).connect(this.combat);
+    source.onended = () => { source.disconnect(); gain.disconnect(); };
+    source.start();
+    return { stop() {
+      const now = context.currentTime;
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setValueAtTime(gain.gain.value, now);
+      gain.gain.linearRampToValueAtTime(0, now + 0.08);
+      source.stop(now + 0.1);
+    } };
   }
 
   // Crossfade to a room's bed (a key of BEDS, or null for silence).

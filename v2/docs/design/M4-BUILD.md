@@ -60,3 +60,19 @@ The rope walk to the Clockwork Cloister stays sealed until that wing exists.
 | **Total** | | 28 | **≈ $0.80** |
 
 No motion clips are planned. Nothing is spent until the owner approves this estimate.
+
+### FAL estimate for 4.5f (rates from the 3.9 batch, 2026-12-07; checked again before anything runs)
+
+Today every Spire sound is procedural, the six Spire rooms have no bed, and Aurelia's music is a two-note drone. The same shape as 3.9: two candidates of each effect and bed, one theme, procedural voices kept as the fallback.
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| Aurelia's theme: choir and organ, a high soprano line that breaks off, 90 s | ElevenLabs Music v2.5 ($0.60 a minute) | 1 | $0.90 |
+| Her blows: Wingbeat gust, Dive impact, Bell Reply strike, Descent under the roof, her ring bursting at half health, stagger, fall | ElevenLabs Sound Effects v3 (about $0.002 a second) | 7 × 2, about 4 s each | $0.11 |
+| The arena's seal, and the Hymn's held note (a sung vowel that can loop) | Sound Effects v3 | 2 × 2, about 6 s each | $0.05 |
+| Choir Sentinel sweep, Bell Moth ring | Sound Effects v3 | 2 × 2, about 3 s each | $0.02 |
+| Spire bed: high wind through bell louvres, a far bell now and then (Pilgrim Landing, both Bell Shaft rooms, the belfry); the choir's bed is reused for the Choir Landing and the Archive | Sound Effects v3 | 1 × 2, 30 s each | $0.12 |
+| **Total** | | 23 candidates, 1 theme | **≈ $1.20** |
+
+Tells stay procedural, as in 3.9, so their pitch can rise into the blow. Nothing is spent until the owner approves this estimate.
+

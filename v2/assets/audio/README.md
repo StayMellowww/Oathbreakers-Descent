@@ -69,3 +69,27 @@ The picks were made by measurement, not by ear. For effects that meant a clear o
 Every effect has a 5 ms fade-in and a fade-out over the last 35% of its length (at most 0.3 s). It is set to −16 LUFS, measured over the cut with 0.5 s of silence padded on, with a limiter at 0.95, then encoded as mono Opus at 64 kb/s. The beds are stereo Opus at 48 kb/s and play at 0.75 (0.6 under the theme in the Cinder-Anvil). The theme plays at `MUSIC_BOSS.malakor.level` (0.55), fades in over 1.5 s and fades out over 4 s when he falls.
 
 The lock-break cue is new in 3.9. It fires `LOCK_CUE` (11) ticks into the lock break on the Ring, so the recording's crack lands on the lock's snap at tick 52 (`LOCK.shake`).
+
+## Milestone 4.5f: the Gilded Spire and Aurelia
+
+Generated on 2026-12-14 after the owner approved the batch ("Approve the batch"). One theme on **ElevenLabs Music v2.5** (90 s, $0.90). Two candidates of each effect and the bed came from **ElevenLabs Sound Effects v3**: 11 effects at 81 s and one bed at 60 s, so 141 s for about $0.28. The batch came to about $1.18, against an estimate of $1.20. The chosen originals are in [`refs/locked/audio/`](../../refs/locked/audio/) (`spire-*.mp3`, `music-aurelia-a.mp3`); the rejected candidates were not kept.
+
+Picks were made by measurement, as in 3.9: a clear onset and a short tail for blows, the louder take where the other was faint (the Sentinel's sweep, the Moth's ring), and the steadier take for the held note and the bed (the other bed was silent for its first 3 s). Every recorded cue keeps its procedural voice as the fallback. Tells stay procedural. None of these has been heard by the owner yet.
+
+| File | Cue | Source | Prompt (abridged) | Settings | Processing |
+| --- | --- | --- | --- | --- | --- |
+| `aurelia-wing-strike.ogg` | `aurelia-wing-strike` | wing-a | Huge feathered wings beating down once, a low gust across stone | 3 s | from 0.6 s, 0.9 s |
+| `aurelia-dive-strike.ogg` | `aurelia-dive-strike` | dive-a | Heavy bronze bell slamming down onto stone from above | 3 s | from 0 s, 1.4 s |
+| `aurelia-reply-strike.ogg` | `aurelia-reply-strike` | reply-a | Bronze bell struck hard against a stone ledge, ringing out, chips scattering | 3.5 s | from 0.32 s, 0.9 s |
+| `aurelia-descent-strike.ogg` | `aurelia-descent-strike` | descent-b | A bell tower's stone vault resonating, a huge low hum, grit falling | 5 s | from 0.3 s, 3.0 s |
+| `aurelia-phase.ogg` | `aurelia-phase` | phase-a | A ring of holy light shattering, crystalline burst, rising choral shimmer | 4 s | from 0.2 s, 1.9 s |
+| `aurelia-stagger.ogg` | `aurelia-stagger` | stagger-b | Feathered wings ruffling as a winged figure staggers, a bell clanks on stone | 2 s | from 0.7 s, 0.85 s |
+| `aurelia-defeat.ogg` | `aurelia-defeat` | defeat-b | A winged figure collapsing onto stone, a cracked bell's last dull ring | 5 s | from 0.28 s, 1.2 s |
+| `aurelia-seal.ogg` | `aurelia-seal` | seal-a | Stone and iron gate slamming shut in a bell tower, bells shudder | 4 s | from 0 s, 2.2 s |
+| `aurelia-hymn.ogg` | `aurelia-hymn-tell` (looped until the strike, the claim's silence or her fall) | hymn-a | A single soprano voice holding one pure ah, cathedral reverb | 6 s, loop | 5.5 s loop, 0.5 s equal-power seam |
+| `sentinel-sweep.ogg` | `sentinel-sweep` | sentinel-b | Bronze halberd sweeping through the air, ending in a small bell chime | 2 s | from 0.45 s, 0.75 s |
+| `moth-ring.ogg` | `moth-ring` | moth-b | A small bronze hand bell ringing once, decaying in a stone hall | 3 s | from 0.05 s, 0.95 s |
+| `bed-spire.ogg` | Pilgrim Landing, both Bell Shaft rooms, the belfry | bed-a | High in a stone bell tower: wind through louvres, slats creaking, a far bell now and then | 30 s, loop | 1 s equal-power seam (29 s loop), −35 LUFS like the quarry bed |
+| `music-aurelia.ogg` | Aurelia's theme, from her reveal until she falls | music-aurelia-a | Dark gothic boss theme for a fallen seraph in a gilded bell tower: organ, low strings, tolling bells, wordless choir, a soprano line that breaks off into silence before the choir returns | 90 s | 86 s loop with a 2 s equal-power seam into the start, set to Malakor's loudness (−19.6 LUFS), stereo 96 kb/s |
+
+Effects are processed as in 3.9 (5 ms fade-in, fade-out over the last 35% to 0.3 s, −16 LUFS, limiter at 0.95, mono Opus 64 kb/s). The Choir Landing and the Choir Archive reuse the Choir Gallery's bed at 0.75; the belfry plays the Spire bed at 0.6 under her theme. Her theme's soprano breaks off about 58 s in and the choir returns at 66 s, as asked for. Her two-note drone now plays only until the theme has decoded.

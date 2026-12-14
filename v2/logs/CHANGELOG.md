@@ -752,3 +752,8 @@
 - Fixed for both bosses: leaving, dying or pressing R between a Keeper's kneel and the claim lost the victory. It now begins the claim.
 - The inventory names the arch a Relic was given at. Two lines of Vespera's and one of Roland's are clearer. [Review](../docs/reviews/m04-spire-rewards.md)
 - The owner approved 4.5e (2026-12-14).
+
+## 2026-12-14 · Milestone 4.5f the Gilded Spire's sounds
+
+- FAL batch approved by the owner: about $1.18 for Aurelia's theme, 11 effects (two takes each) and a Spire bed. Ten effects now play recordings over their procedural voices, the Hymn's held note loops from its tell until it ends, the Spire rooms have beds, and her theme replaces her drone once decoded.
+- `tools/spire-cue-routes.mjs` proves it, with three whole fights. [Review](../docs/reviews/m04-spire-cues.md)
