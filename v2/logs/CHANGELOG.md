@@ -769,3 +769,4 @@
 
 - The coloured squares in every Spire window head are gone; traceried heads stand open to the sky (`spire-art.js`).
 - The belfry's upper arches show far towers (`hub-backdrop.js`, spire-trial). One critic round, pass after fixes.
+- The owner approved the Gilded Spire (2026-12-14).

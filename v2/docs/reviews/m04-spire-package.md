@@ -156,3 +156,7 @@ The owner asked what the coloured band in the top of each window was, and said t
 - **Left:** the slivers of sky beside the bell stay a warmer grey than the side arches; the bell's own gold light does that.
 
 Before and after: [before](m04/spire/package/windows/before/rooms-before.png), [after](m04/spire/package/windows/rooms-after.png). [Critic](m04/spire/package/windows/critic-r1.md): pass after fixes; its Must (the rose) and first Should (the tower behind the bell) are fixed.
+
+## Owner's decision
+
+The owner approved the Gilded Spire on 2026-12-14, the window fix included.
