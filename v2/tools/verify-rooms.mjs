@@ -23,6 +23,7 @@ import { prideChecks } from "./pride-routes.mjs";
 import { forgeChecks } from "./forge-routes.mjs";
 import { cueChecks } from "./cue-routes.mjs";
 import { spireCueChecks } from "./spire-cue-routes.mjs";
+import { spireCampaign, spireRespawn } from "./spire-campaign.mjs";
 import { extentChecks } from "./malakor-extent.mjs";
 import { campaignRoute } from "./campaign-routes.mjs";
 import { doorChecks, liftChecks, oldSaveChecks, openingChecks } from "./door-routes.mjs";
@@ -990,6 +991,8 @@ const result = {
   forge: forgeChecks(),
   cues: cueChecks(),
   spireCues: spireCueChecks(),
+  spireCampaign: spireCampaign(),
+  spireRespawn: spireRespawn(),
   malakorBody: extentChecks(),
   campaign: campaignRoute(),
   lift: liftChecks(),
@@ -1008,3 +1011,4 @@ console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows,
 console.log(`Verified Aurelia across ${result.aurelia.standing} standing positions, ${result.aurelia.claims.climbs} claims, ${result.aurelia.thresholds} threshold cases and ${result.aurelia.clears.length} zero-Ward-loss clears; a practised clear takes ${result.aurelia.pace} s. Shrine retry ${result.aurelia.retryTicks} ticks.`);
 console.log(`Verified Pride's altar, Aurelia's claim from ${result.pride.claim.cases} endings (her win kept when the Vessel leaves or falls), Ansel's Hymnal, the Wing-Blades' forging and two beats, and the second boss in one story run (${result.pride.run.checkpoints} checkpoints, ${result.pride.run.seconds} s).`);
 console.log(`Verified the Spire's sounds: a bed in each of its ${result.spireCues.beds} rooms, her theme replacing the drone once decoded, her Hymn's held note always stopped, and in ${result.spireCues.fights} whole fights (${result.spireCues.cues} cues) the seal, the reveal and the fall in order and every blow after its tell, at least ${Math.min(...Object.values(result.spireCues.leads))} ticks ahead.`);
+console.log(`Verified both bosses in one story run: New Game, Malakor and home (${result.spireCampaign.first.seconds} s), then Continue, the Wings given at Pride's altar, the Spire, Aurelia, her claim and the lift home (${result.spireCampaign.checkpoints} checkpoints, ${result.spireCampaign.doors} doors, ${result.spireCampaign.wallJumps} wall jumps, ${result.spireCampaign.seconds} s, no Ward lost), and Continue again finding both Keepers down, both locks broken and both Remembrances unspent; the Spire's Sentinel and Moth stay down through doors and return on a rest or a death (${result.spireRespawn.length} cases).`);

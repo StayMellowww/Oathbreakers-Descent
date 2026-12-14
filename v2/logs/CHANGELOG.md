@@ -758,3 +758,9 @@
 - FAL batch approved by the owner: about $1.18 for Aurelia's theme, 11 effects (two takes each) and a Spire bed. Ten effects now play recordings over their procedural voices, the Hymn's held note loops from its tell until it ends, the Spire rooms have beds, and her theme replaces her drone once decoded.
 - `tools/spire-cue-routes.mjs` proves it, with three whole fights. [Review](../docs/reviews/m04-spire-cues.md)
 - The owner approved 4.5f (2026-12-14).
+
+## 2026-12-14 · Milestone 4.5 the Gilded Spire, wing review
+
+- Both bosses in one story run (`tools/spire-campaign.mjs`): New Game and Malakor, then Continue, the Wings at Pride's altar, the Spire, Aurelia, her claim and home, then Continue again. The Sentinel and the Moth now have the Warden's respawn replay.
+- V1 Aurelia traced on the unchanged V1 source (`tools/trace-v1-aurelia.mjs`, recorded late) and V2 traced over three fights (`tools/aurelia-traces.mjs`). The profiler has an Aurelia scene; an unknown scene name had quietly measured the shaft.
+- 45 captures, one critic round (pass after fixes). [Package](../docs/reviews/m04-spire-package.md)

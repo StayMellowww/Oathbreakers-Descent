@@ -1,0 +1,1698 @@
+{
+ "name": "Aurelia (V1)",
+ "source": "src/game/bosses/aurelia.js at 538773c",
+ "tickRate": 60,
+ "arena": {
+  "left": 984,
+  "right": 1368,
+  "top": 88,
+  "floor": 216,
+  "width": 384,
+  "height": 128,
+  "note": "Arena-local x from the left wall, rise above the floor; V2 scales distances by 4/3"
+ },
+ "boss": {
+  "hp": 138,
+  "body": [
+   38,
+   104
+  ],
+  "startX": 260,
+  "staggerThreshold": 24,
+  "hittable": "only in recovery or stagger",
+  "movement": "she rises to a fixed air height for her dives and feathers, and lands where she dives",
+  "phaseTwoAt": "50% HP",
+  "order": "fixed interleaved list, each move under Pride's signature rite"
+ },
+ "player": {
+  "body": [
+   10,
+   20
+  ],
+  "stance": "standing still, no input"
+ },
+ "runs": [
+  {
+   "standX": 56,
+   "transitionAt": 791,
+   "endTick": 2208,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "dive",
+     "name": "Dive",
+     "tellStart": 59,
+     "tell": 30,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 89,
+     "lastActive": 100,
+     "hazardIds": [
+      "dive"
+     ],
+     "reach": [
+      46,
+      0,
+      66,
+      112
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 150,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 56,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "quill",
+     "name": "Quill",
+     "tellStart": 205,
+     "tell": 30,
+     "active": 24,
+     "recovery": 48,
+     "firstActive": 235,
+     "lastActive": 258,
+     "hazardIds": [
+      "quill-n"
+     ],
+     "reach": [
+      78,
+      6,
+      151,
+      94
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 308,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 334,
+     "lastActive": 411,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -57,
+      12,
+      402,
+      109
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "light-spear-volley",
+     "name": "Light-Spear Volley",
+     "tellStart": 461,
+     "tell": 38,
+     "active": 48,
+     "recovery": 48,
+     "firstActive": 499,
+     "lastActive": 546,
+     "hazardIds": [
+      "light-spear-n"
+     ],
+     "reach": [
+      23,
+      -22,
+      90,
+      124
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 596,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 622,
+     "lastActive": 699,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -57,
+      12,
+      402,
+      109
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "antiphon",
+     "name": "Antiphon",
+     "tellStart": 840,
+     "tell": 36,
+     "active": 32,
+     "recovery": 48,
+     "firstActive": 876,
+     "lastActive": 907,
+     "hazardIds": [
+      "antiphon-n"
+     ],
+     "reach": [
+      32,
+      0,
+      96,
+      10
+     ],
+     "bossX": 56,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 955,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 981,
+     "lastActive": 1058,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -57,
+      12,
+      402,
+      109
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "dive",
+     "name": "Dive",
+     "tellStart": 1108,
+     "tell": 30,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 1138,
+     "lastActive": 1149,
+     "hazardIds": [
+      "dive"
+     ],
+     "reach": [
+      46,
+      0,
+      66,
+      112
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 1199,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 56,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "quill",
+     "name": "Quill",
+     "tellStart": 1254,
+     "tell": 30,
+     "active": 24,
+     "recovery": 48,
+     "firstActive": 1284,
+     "lastActive": 1307,
+     "hazardIds": [
+      "quill-n"
+     ],
+     "reach": [
+      78,
+      6,
+      151,
+      94
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 1357,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 1383,
+     "lastActive": 1460,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -57,
+      12,
+      402,
+      109
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "dive-afterimage",
+     "name": "Dive",
+     "tellStart": 1510,
+     "tell": 30,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 1540,
+     "lastActive": 1551,
+     "hazardIds": [
+      "dive"
+     ],
+     "reach": [
+      46,
+      0,
+      66,
+      112
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 1601,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 56,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 8,
+     "id": "mirage",
+     "name": "Mirage",
+     "tellStart": 1656,
+     "tell": 38,
+     "active": 24,
+     "recovery": 48,
+     "firstActive": 1694,
+     "lastActive": 1717,
+     "hazardIds": [
+      "mirage-n"
+     ],
+     "reach": [
+      44,
+      0,
+      146,
+      112
+     ],
+     "bossX": 152,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 9,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 1767,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 1793,
+     "lastActive": 1870,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -57,
+      12,
+      402,
+      109
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 10,
+     "id": "light-spear-volley",
+     "name": "Light-Spear Volley",
+     "tellStart": 1920,
+     "tell": 38,
+     "active": 48,
+     "recovery": 48,
+     "firstActive": 1958,
+     "lastActive": 2005,
+     "hazardIds": [
+      "light-spear-n"
+     ],
+     "reach": [
+      23,
+      -22,
+      90,
+      124
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 11,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 2055,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 2081,
+     "lastActive": 2158,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -57,
+      12,
+      402,
+      109
+     ],
+     "bossX": 152,
+     "face": -1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 89,
+     "id": "dive",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 188,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 404,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 518,
+     "id": "light-spear-1-1",
+     "damage": 7,
+     "phase": 1
+    },
+    {
+     "tick": 530,
+     "id": "light-spear-2-1",
+     "damage": 7,
+     "phase": 1
+    },
+    {
+     "tick": 542,
+     "id": "light-spear-3-1",
+     "damage": 7,
+     "phase": 1
+    },
+    {
+     "tick": 692,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 779,
+     "id": "dive",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 876,
+     "id": "antiphon-0",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 938,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1051,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1138,
+     "id": "dive",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1237,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1453,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1540,
+     "id": "dive",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1639,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1694,
+     "id": "mirage-0",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1863,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1977,
+     "id": "light-spear-1-1",
+     "damage": 7,
+     "phase": 2
+    },
+    {
+     "tick": 1989,
+     "id": "light-spear-2-1",
+     "damage": 7,
+     "phase": 2
+    },
+    {
+     "tick": 2001,
+     "id": "light-spear-3-1",
+     "damage": 7,
+     "phase": 2
+    },
+    {
+     "tick": 2151,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 192,
+   "transitionAt": 791,
+   "endTick": 2208,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "dive",
+     "name": "Dive",
+     "tellStart": 59,
+     "tell": 30,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 89,
+     "lastActive": 100,
+     "hazardIds": [
+      "dive"
+     ],
+     "reach": [
+      182,
+      0,
+      202,
+      112
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 150,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 192,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "quill",
+     "name": "Quill",
+     "tellStart": 205,
+     "tell": 30,
+     "active": 24,
+     "recovery": 48,
+     "firstActive": 235,
+     "lastActive": 258,
+     "hazardIds": [
+      "quill-n"
+     ],
+     "reach": [
+      97,
+      6,
+      170,
+      94
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 308,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 334,
+     "lastActive": 411,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -18,
+      12,
+      441,
+      109
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "light-spear-volley",
+     "name": "Light-Spear Volley",
+     "tellStart": 461,
+     "tell": 38,
+     "active": 48,
+     "recovery": 48,
+     "firstActive": 499,
+     "lastActive": 546,
+     "hazardIds": [
+      "light-spear-n"
+     ],
+     "reach": [
+      159,
+      -22,
+      226,
+      124
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 596,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 622,
+     "lastActive": 699,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -18,
+      12,
+      441,
+      109
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "antiphon",
+     "name": "Antiphon",
+     "tellStart": 840,
+     "tell": 36,
+     "active": 32,
+     "recovery": 48,
+     "firstActive": 876,
+     "lastActive": 907,
+     "hazardIds": [
+      "antiphon-n"
+     ],
+     "reach": [
+      192,
+      0,
+      256,
+      10
+     ],
+     "bossX": 192,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 955,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 981,
+     "lastActive": 1058,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -18,
+      12,
+      441,
+      109
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "dive",
+     "name": "Dive",
+     "tellStart": 1108,
+     "tell": 30,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 1138,
+     "lastActive": 1149,
+     "hazardIds": [
+      "dive"
+     ],
+     "reach": [
+      182,
+      0,
+      202,
+      112
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 1199,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 192,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "quill",
+     "name": "Quill",
+     "tellStart": 1254,
+     "tell": 30,
+     "active": 24,
+     "recovery": 48,
+     "firstActive": 1284,
+     "lastActive": 1307,
+     "hazardIds": [
+      "quill-n"
+     ],
+     "reach": [
+      97,
+      6,
+      170,
+      94
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 1357,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 1383,
+     "lastActive": 1460,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -18,
+      12,
+      441,
+      109
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "dive-afterimage",
+     "name": "Dive",
+     "tellStart": 1510,
+     "tell": 30,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 1540,
+     "lastActive": 1551,
+     "hazardIds": [
+      "dive"
+     ],
+     "reach": [
+      182,
+      0,
+      202,
+      112
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 1601,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 192,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 8,
+     "id": "mirage",
+     "name": "Mirage",
+     "tellStart": 1656,
+     "tell": 38,
+     "active": 24,
+     "recovery": 48,
+     "firstActive": 1694,
+     "lastActive": 1717,
+     "hazardIds": [
+      "mirage-n"
+     ],
+     "reach": [
+      102,
+      0,
+      204,
+      112
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 9,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 1767,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 1793,
+     "lastActive": 1870,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -18,
+      12,
+      441,
+      109
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 10,
+     "id": "light-spear-volley",
+     "name": "Light-Spear Volley",
+     "tellStart": 1920,
+     "tell": 38,
+     "active": 48,
+     "recovery": 48,
+     "firstActive": 1958,
+     "lastActive": 2005,
+     "hazardIds": [
+      "light-spear-n"
+     ],
+     "reach": [
+      159,
+      -22,
+      226,
+      124
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 11,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 2055,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 2081,
+     "lastActive": 2158,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -18,
+      12,
+      441,
+      109
+     ],
+     "bossX": 96,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 89,
+     "id": "dive",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 188,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 381,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 518,
+     "id": "light-spear-1-1",
+     "damage": 7,
+     "phase": 1
+    },
+    {
+     "tick": 530,
+     "id": "light-spear-2-1",
+     "damage": 7,
+     "phase": 1
+    },
+    {
+     "tick": 542,
+     "id": "light-spear-3-1",
+     "damage": 7,
+     "phase": 1
+    },
+    {
+     "tick": 669,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 779,
+     "id": "dive",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 876,
+     "id": "antiphon-0",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 938,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1028,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1138,
+     "id": "dive",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1237,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1430,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1540,
+     "id": "dive",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1639,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1694,
+     "id": "mirage-0",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1840,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1977,
+     "id": "light-spear-1-1",
+     "damage": 7,
+     "phase": 2
+    },
+    {
+     "tick": 1989,
+     "id": "light-spear-2-1",
+     "damage": 7,
+     "phase": 2
+    },
+    {
+     "tick": 2001,
+     "id": "light-spear-3-1",
+     "damage": 7,
+     "phase": 2
+    },
+    {
+     "tick": 2128,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 316,
+   "transitionAt": 791,
+   "endTick": 2208,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "dive",
+     "name": "Dive",
+     "tellStart": 59,
+     "tell": 30,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 89,
+     "lastActive": 100,
+     "hazardIds": [
+      "dive"
+     ],
+     "reach": [
+      306,
+      0,
+      326,
+      112
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 150,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 316,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "quill",
+     "name": "Quill",
+     "tellStart": 205,
+     "tell": 30,
+     "active": 24,
+     "recovery": 48,
+     "firstActive": 235,
+     "lastActive": 258,
+     "hazardIds": [
+      "quill-n"
+     ],
+     "reach": [
+      221,
+      6,
+      294,
+      94
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 308,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 334,
+     "lastActive": 411,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -18,
+      12,
+      441,
+      109
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "light-spear-volley",
+     "name": "Light-Spear Volley",
+     "tellStart": 461,
+     "tell": 38,
+     "active": 48,
+     "recovery": 48,
+     "firstActive": 499,
+     "lastActive": 546,
+     "hazardIds": [
+      "light-spear-n"
+     ],
+     "reach": [
+      283,
+      -22,
+      350,
+      124
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 596,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 622,
+     "lastActive": 699,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -18,
+      12,
+      441,
+      109
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "antiphon",
+     "name": "Antiphon",
+     "tellStart": 840,
+     "tell": 36,
+     "active": 32,
+     "recovery": 48,
+     "firstActive": 876,
+     "lastActive": 907,
+     "hazardIds": [
+      "antiphon-n"
+     ],
+     "reach": [
+      288,
+      0,
+      352,
+      10
+     ],
+     "bossX": 316,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 955,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 981,
+     "lastActive": 1058,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -18,
+      12,
+      441,
+      109
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "dive",
+     "name": "Dive",
+     "tellStart": 1108,
+     "tell": 30,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 1138,
+     "lastActive": 1149,
+     "hazardIds": [
+      "dive"
+     ],
+     "reach": [
+      306,
+      0,
+      326,
+      112
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 1199,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 316,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "quill",
+     "name": "Quill",
+     "tellStart": 1254,
+     "tell": 30,
+     "active": 24,
+     "recovery": 48,
+     "firstActive": 1284,
+     "lastActive": 1307,
+     "hazardIds": [
+      "quill-n"
+     ],
+     "reach": [
+      221,
+      6,
+      294,
+      94
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 1357,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 1383,
+     "lastActive": 1460,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -18,
+      12,
+      441,
+      109
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "dive-afterimage",
+     "name": "Dive",
+     "tellStart": 1510,
+     "tell": 30,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 1540,
+     "lastActive": 1551,
+     "hazardIds": [
+      "dive"
+     ],
+     "reach": [
+      306,
+      0,
+      326,
+      112
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 1601,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 316,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 8,
+     "id": "mirage",
+     "name": "Mirage",
+     "tellStart": 1656,
+     "tell": 38,
+     "active": 24,
+     "recovery": 48,
+     "firstActive": 1694,
+     "lastActive": 1717,
+     "hazardIds": [
+      "mirage-n"
+     ],
+     "reach": [
+      226,
+      0,
+      328,
+      112
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 9,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 1767,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 1793,
+     "lastActive": 1870,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -18,
+      12,
+      441,
+      109
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 10,
+     "id": "light-spear-volley",
+     "name": "Light-Spear Volley",
+     "tellStart": 1920,
+     "tell": 38,
+     "active": 48,
+     "recovery": 48,
+     "firstActive": 1958,
+     "lastActive": 2005,
+     "hazardIds": [
+      "light-spear-n"
+     ],
+     "reach": [
+      283,
+      -22,
+      350,
+      124
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 11,
+     "id": "rite-pride",
+     "name": "Lance choir",
+     "tellStart": 2055,
+     "tell": 26,
+     "active": 78,
+     "recovery": 48,
+     "firstActive": 2081,
+     "lastActive": 2158,
+     "hazardIds": [
+      "quill-rite-n",
+      "lance-grid-n"
+     ],
+     "reach": [
+      -18,
+      12,
+      441,
+      109
+     ],
+     "bossX": 220,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 89,
+     "id": "dive",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 188,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 387,
+     "id": "lance-grid-260",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 402,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 518,
+     "id": "light-spear-1-1",
+     "damage": 7,
+     "phase": 1
+    },
+    {
+     "tick": 530,
+     "id": "light-spear-2-1",
+     "damage": 7,
+     "phase": 1
+    },
+    {
+     "tick": 542,
+     "id": "light-spear-3-1",
+     "damage": 7,
+     "phase": 1
+    },
+    {
+     "tick": 675,
+     "id": "lance-grid-260",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 690,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 779,
+     "id": "dive",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 876,
+     "id": "antiphon-0",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 896,
+     "id": "antiphon-1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 938,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1034,
+     "id": "lance-grid-260",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1049,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1138,
+     "id": "dive",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1237,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1436,
+     "id": "lance-grid-260",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1451,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1540,
+     "id": "dive",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1639,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1694,
+     "id": "mirage-0",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1846,
+     "id": "lance-grid-260",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1861,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1977,
+     "id": "light-spear-1-1",
+     "damage": 7,
+     "phase": 2
+    },
+    {
+     "tick": 1989,
+     "id": "light-spear-2-1",
+     "damage": 7,
+     "phase": 2
+    },
+    {
+     "tick": 2001,
+     "id": "light-spear-3-1",
+     "damage": 7,
+     "phase": 2
+    },
+    {
+     "tick": 2134,
+     "id": "lance-grid-260",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2149,
+     "id": "quill-rite-1-12",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  }
+ ]
+}

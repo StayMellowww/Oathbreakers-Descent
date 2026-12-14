@@ -33,7 +33,8 @@ function title(choice, disk) {
   return t.result;
 }
 
-export function campaignRoute() {
+// With keep, the run also hands back its game and disk, so the wing reviews can play on from it.
+export function campaignRoute({ keep = false } = {}) {
   const disk = new Saves(memoryStore());
   const persist = r => disk.write(r);
   const sounds = [];
@@ -98,6 +99,7 @@ export function campaignRoute() {
   const m = back.room.actors.find(a => a.kind === "malakor");
   assert(m?.spent && !m.alive, "In the Cinder-Anvil, Malakor kneels spent");
 
-  return { checkpoints: d.checkpoints.length + wing.checkpoints.length, doors: d.doors.length + wing.doors.length, wallJumps: d.wallJumps + wing.wallJumps,
+  const kept = keep ? { game, disk, persist, title: choice => title(choice, disk) } : {};
+  return { ...kept, checkpoints: d.checkpoints.length + wing.checkpoints.length, doors: d.doors.length + wing.doors.length, wallJumps: d.wallJumps + wing.wallJumps,
     ticks: game.tick, seconds: +(game.tick / 60).toFixed(1), wards: caps(saved).hp, sounds: new Set(sounds).size, teachers: wing.teachers.length };
 }

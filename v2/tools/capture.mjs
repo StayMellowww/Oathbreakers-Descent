@@ -561,8 +561,10 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
-  const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain", shaft: "shaft" }[profileScene];
+  const profileScene = ["ring", "hub", "boss", "aurelia"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
+    // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
+    aurelia: "aurelia:descent:active:12:120:312:p2", shaft: "shaft" }[profileScene];
   await evaluate(`window.__oathM1.stage(${JSON.stringify(profileStage)})`);
   const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount}, ${JSON.stringify(profileScene)})`, Math.max(30000, frameCount * 110)) : null;
   const final = await snapshot();

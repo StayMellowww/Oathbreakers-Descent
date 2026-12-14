@@ -1,0 +1,1282 @@
+{
+ "fights": [
+  {
+   "mode": "recovery",
+   "seconds": 61.92,
+   "ticks": 3571,
+   "hits": 54,
+   "staggers": 0,
+   "uses": {
+    "wing": 9,
+    "hymn": 9,
+    "descent": 2,
+    "reply": 4
+   },
+   "lost": 0
+  },
+  {
+   "mode": "single",
+   "seconds": 142.07,
+   "ticks": 8380,
+   "hits": 54,
+   "staggers": 0,
+   "uses": {
+    "wing": 20,
+    "hymn": 20,
+    "descent": 6,
+    "reply": 8
+   },
+   "lost": 0
+  },
+  {
+   "mode": "pursuit",
+   "seconds": 42.77,
+   "ticks": 2422,
+   "hits": 54,
+   "staggers": 1,
+   "uses": {
+    "wing": 5,
+    "hymn": 6,
+    "dive": 1,
+    "descent": 1,
+    "reply": 3
+   },
+   "lost": 0
+  }
+ ],
+ "table": [
+  {
+   "move": "wing",
+   "count": 33,
+   "tell": "28–32",
+   "danger": "8–9",
+   "recover": "40–46",
+   "states": [
+    "tell",
+    "active",
+    "recover"
+   ]
+  },
+  {
+   "move": "hymn",
+   "count": 33,
+   "tell": "34–36",
+   "danger": "0–60",
+   "recover": "0–66",
+   "states": [
+    "tell",
+    "build",
+    "ascent",
+    "recover",
+    "active"
+   ]
+  },
+  {
+   "move": "descent",
+   "count": 8,
+   "tell": "74",
+   "danger": "191",
+   "recover": "52–60",
+   "states": [
+    "tell",
+    "active",
+    "recover"
+   ]
+  },
+  {
+   "move": "reply",
+   "count": 12,
+   "tell": "34",
+   "danger": "10",
+   "recover": "44",
+   "states": [
+    "tell",
+    "active",
+    "recover"
+   ]
+  },
+  {
+   "move": "dive",
+   "count": 1,
+   "tell": "42",
+   "danger": "18",
+   "recover": "50",
+   "states": [
+    "tell",
+    "active",
+    "recover"
+   ]
+  }
+ ],
+ "moves": [
+  {
+   "mode": "recovery",
+   "move": "wing",
+   "phase": 1,
+   "start": 64,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "recovery",
+   "move": "hymn",
+   "phase": 1,
+   "start": 182,
+   "ticks": {
+    "tell": 36,
+    "build": 55,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "recovery",
+   "move": "wing",
+   "phase": 1,
+   "start": 363,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "recovery",
+   "move": "hymn",
+   "phase": 1,
+   "start": 466,
+   "ticks": {
+    "tell": 36,
+    "build": 30,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "recovery",
+   "move": "wing",
+   "phase": 1,
+   "start": 622,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "recovery",
+   "move": "hymn",
+   "phase": 1,
+   "start": 725,
+   "ticks": {
+    "tell": 36,
+    "build": 30,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "recovery",
+   "move": "descent",
+   "phase": 1,
+   "start": 893,
+   "ticks": {
+    "tell": 74,
+    "active": 191,
+    "recover": 60
+   },
+   "danger": 191
+  },
+  {
+   "mode": "recovery",
+   "move": "wing",
+   "phase": 1,
+   "start": 1260,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "recovery",
+   "move": "hymn",
+   "phase": 1,
+   "start": 1380,
+   "ticks": {
+    "tell": 36,
+    "build": 59,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "recovery",
+   "move": "wing",
+   "phase": 1,
+   "start": 1565,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "recovery",
+   "move": "hymn",
+   "phase": 1,
+   "start": 1668,
+   "ticks": {
+    "tell": 36,
+    "build": 30,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0,
+   "cut": "phase"
+  },
+  {
+   "mode": "recovery",
+   "move": "wing",
+   "phase": 2,
+   "start": 1866,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "recovery",
+   "move": "hymn",
+   "phase": 2,
+   "start": 1960,
+   "ticks": {
+    "tell": 34,
+    "build": 32,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "recovery",
+   "move": "reply",
+   "phase": 2,
+   "start": 2106,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 44
+   },
+   "danger": 10
+  },
+  {
+   "mode": "recovery",
+   "move": "descent",
+   "phase": 2,
+   "start": 2206,
+   "ticks": {
+    "tell": 74,
+    "active": 191,
+    "recover": 52
+   },
+   "danger": 191
+  },
+  {
+   "mode": "recovery",
+   "move": "wing",
+   "phase": 2,
+   "start": 2565,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "recovery",
+   "move": "hymn",
+   "phase": 2,
+   "start": 2676,
+   "ticks": {
+    "tell": 34,
+    "build": 61,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "recovery",
+   "move": "reply",
+   "phase": 2,
+   "start": 2851,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 44
+   },
+   "danger": 10
+  },
+  {
+   "mode": "recovery",
+   "move": "wing",
+   "phase": 2,
+   "start": 2939,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "recovery",
+   "move": "hymn",
+   "phase": 2,
+   "start": 3033,
+   "ticks": {
+    "tell": 34,
+    "build": 32,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "recovery",
+   "move": "reply",
+   "phase": 2,
+   "start": 3179,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 44
+   },
+   "danger": 10
+  },
+  {
+   "mode": "recovery",
+   "move": "wing",
+   "phase": 2,
+   "start": 3267,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "recovery",
+   "move": "hymn",
+   "phase": 2,
+   "start": 3361,
+   "ticks": {
+    "tell": 34,
+    "build": 32,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "recovery",
+   "move": "reply",
+   "phase": 2,
+   "start": 3507,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 20
+   },
+   "danger": 10,
+   "cut": "defeated"
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 1,
+   "start": 64,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 1,
+   "start": 182,
+   "ticks": {
+    "tell": 36,
+    "build": 55,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 1,
+   "start": 363,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 1,
+   "start": 466,
+   "ticks": {
+    "tell": 36,
+    "build": 30,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 1,
+   "start": 622,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 1,
+   "start": 725,
+   "ticks": {
+    "tell": 36,
+    "build": 30,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "descent",
+   "phase": 1,
+   "start": 893,
+   "ticks": {
+    "tell": 74,
+    "active": 191,
+    "recover": 60
+   },
+   "danger": 191
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 1,
+   "start": 1260,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 1,
+   "start": 1380,
+   "ticks": {
+    "tell": 36,
+    "build": 59,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 1,
+   "start": 1565,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 1,
+   "start": 1668,
+   "ticks": {
+    "tell": 36,
+    "build": 30,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 1,
+   "start": 1824,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 1,
+   "start": 1927,
+   "ticks": {
+    "tell": 36,
+    "build": 30,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "descent",
+   "phase": 1,
+   "start": 2095,
+   "ticks": {
+    "tell": 74,
+    "active": 191,
+    "recover": 60
+   },
+   "danger": 191
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 1,
+   "start": 2462,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 1,
+   "start": 2582,
+   "ticks": {
+    "tell": 36,
+    "build": 59,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 1,
+   "start": 2767,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 1,
+   "start": 2870,
+   "ticks": {
+    "tell": 36,
+    "build": 30,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 1,
+   "start": 3026,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 1,
+   "start": 3129,
+   "ticks": {
+    "tell": 36,
+    "build": 30,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "descent",
+   "phase": 1,
+   "start": 3297,
+   "ticks": {
+    "tell": 74,
+    "active": 191,
+    "recover": 60
+   },
+   "danger": 191
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 1,
+   "start": 3664,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 1,
+   "start": 3784,
+   "ticks": {
+    "tell": 36,
+    "build": 59,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 1,
+   "start": 3969,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 1,
+   "start": 4072,
+   "ticks": {
+    "tell": 36,
+    "build": 30,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 1,
+   "start": 4228,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 1,
+   "start": 4331,
+   "ticks": {
+    "tell": 36,
+    "build": 30,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0,
+   "cut": "phase"
+  },
+  {
+   "mode": "single",
+   "move": "descent",
+   "phase": 2,
+   "start": 4541,
+   "ticks": {
+    "tell": 74,
+    "active": 191,
+    "recover": 52
+   },
+   "danger": 191
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 2,
+   "start": 4900,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 2,
+   "start": 5011,
+   "ticks": {
+    "tell": 34,
+    "build": 61,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "reply",
+   "phase": 2,
+   "start": 5186,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 44
+   },
+   "danger": 10
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 2,
+   "start": 5274,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 2,
+   "start": 5368,
+   "ticks": {
+    "tell": 34,
+    "build": 32,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "reply",
+   "phase": 2,
+   "start": 5514,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 44
+   },
+   "danger": 10
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 2,
+   "start": 5602,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 2,
+   "start": 5696,
+   "ticks": {
+    "tell": 34,
+    "build": 32,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "reply",
+   "phase": 2,
+   "start": 5842,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 44
+   },
+   "danger": 10
+  },
+  {
+   "mode": "single",
+   "move": "descent",
+   "phase": 2,
+   "start": 5942,
+   "ticks": {
+    "tell": 74,
+    "active": 191,
+    "recover": 52
+   },
+   "danger": 191
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 2,
+   "start": 6301,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 2,
+   "start": 6412,
+   "ticks": {
+    "tell": 34,
+    "build": 61,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "reply",
+   "phase": 2,
+   "start": 6587,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 44
+   },
+   "danger": 10
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 2,
+   "start": 6675,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 2,
+   "start": 6769,
+   "ticks": {
+    "tell": 34,
+    "build": 32,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "reply",
+   "phase": 2,
+   "start": 6915,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 44
+   },
+   "danger": 10
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 2,
+   "start": 7003,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 2,
+   "start": 7097,
+   "ticks": {
+    "tell": 34,
+    "build": 32,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "reply",
+   "phase": 2,
+   "start": 7243,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 44
+   },
+   "danger": 10
+  },
+  {
+   "mode": "single",
+   "move": "descent",
+   "phase": 2,
+   "start": 7343,
+   "ticks": {
+    "tell": 74,
+    "active": 191,
+    "recover": 52
+   },
+   "danger": 191
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 2,
+   "start": 7702,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 2,
+   "start": 7813,
+   "ticks": {
+    "tell": 34,
+    "build": 61,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "reply",
+   "phase": 2,
+   "start": 7988,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 44
+   },
+   "danger": 10
+  },
+  {
+   "mode": "single",
+   "move": "wing",
+   "phase": 2,
+   "start": 8076,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "single",
+   "move": "hymn",
+   "phase": 2,
+   "start": 8170,
+   "ticks": {
+    "tell": 34,
+    "build": 32,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "single",
+   "move": "reply",
+   "phase": 2,
+   "start": 8316,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 20
+   },
+   "danger": 10,
+   "cut": "defeated"
+  },
+  {
+   "mode": "pursuit",
+   "move": "wing",
+   "phase": 1,
+   "start": 64,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "pursuit",
+   "move": "hymn",
+   "phase": 1,
+   "start": 182,
+   "ticks": {
+    "tell": 36,
+    "build": 96,
+    "active": 60,
+    "ascent": 24
+   },
+   "danger": 60
+  },
+  {
+   "mode": "pursuit",
+   "move": "dive",
+   "phase": 1,
+   "start": 430,
+   "ticks": {
+    "tell": 42,
+    "active": 18,
+    "recover": 50
+   },
+   "danger": 18
+  },
+  {
+   "mode": "pursuit",
+   "move": "hymn",
+   "phase": 1,
+   "start": 573,
+   "ticks": {
+    "tell": 36,
+    "build": 29,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "pursuit",
+   "move": "wing",
+   "phase": 1,
+   "start": 728,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8
+  },
+  {
+   "mode": "pursuit",
+   "move": "hymn",
+   "phase": 1,
+   "start": 831,
+   "ticks": {
+    "tell": 36,
+    "build": 28,
+    "ascent": 24,
+    "recover": 66
+   },
+   "danger": 0
+  },
+  {
+   "mode": "pursuit",
+   "move": "descent",
+   "phase": 1,
+   "start": 997,
+   "ticks": {
+    "tell": 74,
+    "active": 191
+   },
+   "danger": 191,
+   "cut": "stagger"
+  },
+  {
+   "mode": "pursuit",
+   "move": "wing",
+   "phase": 1,
+   "start": 1366,
+   "ticks": {
+    "tell": 32,
+    "active": 8,
+    "recover": 46
+   },
+   "danger": 8,
+   "cut": "phase"
+  },
+  {
+   "mode": "pursuit",
+   "move": "hymn",
+   "phase": 2,
+   "start": 1529,
+   "ticks": {
+    "tell": 34,
+    "build": 65,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "pursuit",
+   "move": "reply",
+   "phase": 2,
+   "start": 1708,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 44
+   },
+   "danger": 10
+  },
+  {
+   "mode": "pursuit",
+   "move": "wing",
+   "phase": 2,
+   "start": 1796,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "pursuit",
+   "move": "hymn",
+   "phase": 2,
+   "start": 1890,
+   "ticks": {
+    "tell": 34,
+    "build": 29,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "pursuit",
+   "move": "reply",
+   "phase": 2,
+   "start": 2033,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 44
+   },
+   "danger": 10
+  },
+  {
+   "mode": "pursuit",
+   "move": "wing",
+   "phase": 2,
+   "start": 2121,
+   "ticks": {
+    "tell": 28,
+    "active": 9,
+    "recover": 40
+   },
+   "danger": 9
+  },
+  {
+   "mode": "pursuit",
+   "move": "hymn",
+   "phase": 2,
+   "start": 2215,
+   "ticks": {
+    "tell": 34,
+    "build": 29,
+    "ascent": 24,
+    "recover": 56
+   },
+   "danger": 0
+  },
+  {
+   "mode": "pursuit",
+   "move": "reply",
+   "phase": 2,
+   "start": 2358,
+   "ticks": {
+    "tell": 34,
+    "active": 10,
+    "recover": 20
+   },
+   "danger": 10,
+   "cut": "defeated"
+  }
+ ]
+}
