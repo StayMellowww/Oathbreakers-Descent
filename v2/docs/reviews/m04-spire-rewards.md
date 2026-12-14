@@ -1,6 +1,6 @@
 # Review: the Gilded Spire's altar, claim, Confession and forging (4.5e, 2026-12-12)
 
-Awaiting the owner. Pictures are in `docs/reviews/m04/spire/rewards/`. It follows the Wrath wing's approved pattern ([altar](m03-altar.md), [forge](m03-forge.md)); only what differs is recorded here.
+Approved by the owner (2026-12-14). Pictures are in `docs/reviews/m04/spire/rewards/`. It follows the Wrath wing's approved pattern ([altar](m03-altar.md), [forge](m03-forge.md)); only what differs is recorded here.
 
 ## What was built
 

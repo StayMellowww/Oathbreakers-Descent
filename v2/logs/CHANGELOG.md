@@ -751,3 +751,4 @@
 - Added Pride's Relic altar, Aurelia's claim and cold body, the Low Note, Ansel's Hymnal behind a saint in the Choir Archive, and the Seraphim's Wing-Blades (forging, two-beat strike, feather technique). `tools/pride-routes.mjs` proves them, with the second boss in one story run.
 - Fixed for both bosses: leaving, dying or pressing R between a Keeper's kneel and the claim lost the victory. It now begins the claim.
 - The inventory names the arch a Relic was given at. Two lines of Vespera's and one of Roland's are clearer. [Review](../docs/reviews/m04-spire-rewards.md)
+- The owner approved 4.5e (2026-12-14).
