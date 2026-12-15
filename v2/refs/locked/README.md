@@ -102,6 +102,19 @@ Picked by an independent critic for 4.5a; the full notes with image coordinates 
 - **Spire trial (`spire-trial.png`, a):** the bell hangs by straps from a beam set into the vault. Stack it two or three storeys into a vertical belfry.
 - **All four rooms:** side-on, not perspective; no statues, figures, microphones, snow flecks or floating shards. The pale haze is lilac-white over indigo stone, not grey; falls come only from visible spouts; frosted lilac-grey moss and ruins as in the Descent recipe.
 
+## Vault of Gilded Sorrow lock notes (critic, 2026-12-14)
+
+Picked by an independent critic for 4.6a from [round 1](../../docs/reviews/m04/vault/refs/round-1/record.json) (provenance, prompts and hashes); the full notes with image coordinates are in [critic-r1.md](../../docs/reviews/m04/vault/refs/critic-r1.md), the review in [m04-vault-references](../../docs/reviews/m04-vault-references.md).
+
+- **Brass Bailiff (`vault-bailiff.png`, bailiff-d):** three distinct beats: guard behind the coin shield, flail overhead, strike with the shield swung back and the flail low. Keep the strike in side profile. Use an unlit coin-slot visor with a brass lip, not a lit slit (Malakor's); bailiff-b's dull-brass helm is the better helm.
+- **Coin Scarab (`vault-scarab.png`, scarab-a):** the split-shell tell is the cycle's only tall shape; pivot it on the back legs so it truly rears. No red mouth or cog shapes; scarab-b's coin-band shell is the better shell.
+- **Midas-Vane (`midas-turn.png`, midas-turn-b):** the only true side profile, the three views in agreement: crown grown into the skull, coin-sewn ledger-black robe, scales worn as a yoke, the chained ledger. Give him a dull-gold face mask with dark eye cuts and no glow, not two amber dots. Borrow midas-turn-c's coin-button placket down the robe as the source of the coins he scatters.
+- **Counting Hall (`vault-counting-hall.png`, a):** desks, scales, chained ledgers and narrow gold window light; the fall pours from a visible ledge.
+- **Balance Bridge (`vault-balance-bridge.png`, b):** a side-on deck with the beam-and-pans balance and the Ledger Room door. Pan chains must hang clear of the deck, and the span needs a visible support. Draw its plaque blank or leave it out.
+- **Hoard Descent (`vault-hoard-descent.png`, c):** the only one open at the bottom, with a wide landing for the Scarab. Build it as one storey and stack it two or three screens tall; every ledge supported, chains anchored.
+- **Hoard Chamber (`vault-hoard-chamber.png`, a):** a cracked vault leaking narrow gold light over the arena and the hanging scale. No base plate on a hanging scale, no lightning-like cracks; coin dunes read as coins, not sand; the fall needs a visible source.
+- **All rooms:** side-on, never perspective or mirrored; indigo stone, not grey; no fog streaks across the frame, no snow; ivy dark, not bright green; obsidian black and glassy, not veined marble.
+
 ## Audio
 
 [`audio/`](audio/) holds the mp3 originals of the shipped sounds: the chosen ElevenLabs Sound Effects v3 takes, and all five ElevenLabs Music v2.5 pieces, two of them unused title candidates. [`assets/audio/`](../../assets/audio/README.md) lists each prompt, setting and processing step. Unlike the images above, these ship after trimming, normalising and loop crossfading (owner exception: effects 2026-12-05, music 2026-12-06).

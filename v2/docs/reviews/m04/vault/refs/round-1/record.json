@@ -1,0 +1,318 @@
+{
+ "batch": "Milestone 4.6a Vault of Gilded Sorrow reference studies, round 1",
+ "date": "2026-12-14",
+ "approved": "owner, 2026-12-14 (Approve the batch, about $0.80)",
+ "inputs": {
+  "characters": "v2/refs/owner-concepts/vessel-simplified.png",
+  "rooms": "v2/refs/locked/descent-choir-gallery.png"
+ },
+ "outputs": [
+  {
+   "file": "bailiff-a.png",
+   "subject": "bailiff",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2775b-3f5e-7893-bd32-f3feba67051d",
+   "sha256": "a52da65a054a3d48c24a9af2ba16040100a2b2dbfcfca93bac313ca5a4578b0a",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "bailiff-b.png",
+   "subject": "bailiff",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2775b-3f5e-7893-bd32-f3feba67051d",
+   "sha256": "ef3026e465ba2df4aad372a59344d56c13ba28a13b408e3195ff37c3daf7a3e5",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "bailiff-c.png",
+   "subject": "bailiff",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2775b-3f5e-7893-bd32-f3feba67051d",
+   "sha256": "dd0c9edca77716114e97eaedd432188c94bd95e808c29a3a2ed3c3c705e059b6",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "bailiff-d.png",
+   "subject": "bailiff",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2775b-3f5e-7893-bd32-f3feba67051d",
+   "sha256": "49a1410fc35d409b605949d0f36f4262333ee30de49fe549b6236af525f4039e",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "scarab-a.png",
+   "subject": "scarab",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2775b-3f00-70a2-b1de-8ddf5d34a243",
+   "sha256": "550e174f9e2067702ca1b78b29f170ecd25be2b9a9524b8bd1064f6ab3558a01",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "scarab-b.png",
+   "subject": "scarab",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2775b-3f00-70a2-b1de-8ddf5d34a243",
+   "sha256": "847f400dc0da88c1c0e1addd8bf23844af2815078ed6850c6ff9d7a79304b3ad",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "scarab-c.png",
+   "subject": "scarab",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2775b-3f00-70a2-b1de-8ddf5d34a243",
+   "sha256": "f2d345c7b0e872964a8b329931cbb753db45402133660bc42a78daa24a21e6ca",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "scarab-d.png",
+   "subject": "scarab",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2775b-3f00-70a2-b1de-8ddf5d34a243",
+   "sha256": "810ed027feca4d1d549e5a04015700b3d7c6754b6e75dffba306ef5c5a986d4c",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "midas-turn-a.png",
+   "subject": "midas-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2775b-3fb2-76e1-a992-a1426a61c0b9",
+   "sha256": "cd8a7b39bb32e2170d618ad2508f63d64fefb982cfbd6d8b938ce5dea06e985f",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "midas-turn-b.png",
+   "subject": "midas-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2775b-3fb2-76e1-a992-a1426a61c0b9",
+   "sha256": "26bf061c619e3127bde6529c1b5c0d8a5183ca08b76991c6b3b5aefb73f6dc45",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "midas-turn-c.png",
+   "subject": "midas-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2775b-3fb2-76e1-a992-a1426a61c0b9",
+   "sha256": "bfee56b819658268f2e1d61e5f2558b8469163be0ef169c1d65c1e1578d36965",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "midas-turn-d.png",
+   "subject": "midas-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a2775b-3fb2-76e1-a992-a1426a61c0b9",
+   "sha256": "496cb3fa584bd1c70be716b728d7da1e76567b0cf8d193e7a48247e69ba8fb2d",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "counting-hall-a.png",
+   "subject": "counting-hall",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2775b-3f39-7560-b8c0-338880211d43",
+   "sha256": "eaef8c58387b2c328f34880c1e49b9cbdefd96da4d04d4d30025a92efecb815b",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "counting-hall-b.png",
+   "subject": "counting-hall",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2775b-3f39-7560-b8c0-338880211d43",
+   "sha256": "5d0c58f49882cc5ff9c2e8437d73a8ee011b7c0f95306e97e652349734cad39c",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "counting-hall-c.png",
+   "subject": "counting-hall",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2775b-3f39-7560-b8c0-338880211d43",
+   "sha256": "ee0b79b46414a52676bc590f2d12c4fdcad376b59ff557082af67fadbb3f862b",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "balance-bridge-a.png",
+   "subject": "balance-bridge",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2775b-3ef7-70e3-882f-9fc40caabd1c",
+   "sha256": "710a405568321f08820a12faf74505bdb2d5d355799f2b3c78d7ceb5fd6ba4c1",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "balance-bridge-b.png",
+   "subject": "balance-bridge",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2775b-3ef7-70e3-882f-9fc40caabd1c",
+   "sha256": "649a4fcdd397c17fbf4d861c691f1a7c8358d018e732a2db05f46427227762a9",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "balance-bridge-c.png",
+   "subject": "balance-bridge",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2775b-3ef7-70e3-882f-9fc40caabd1c",
+   "sha256": "bac99d4e7f114845f5e3a678a1892b53635a452898bb8c81c94fc5146bf6183e",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "hoard-descent-a.png",
+   "subject": "hoard-descent",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2775b-3efa-7350-8187-1a6cfde77ae9",
+   "sha256": "dc94cf1e7714dca38a2a9b6a0b8fe981ab08f7bd1f45c55dc7d2f9a64e231082",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "hoard-descent-b.png",
+   "subject": "hoard-descent",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2775b-3efa-7350-8187-1a6cfde77ae9",
+   "sha256": "7877858294df90fac64d6790fcd56ef7350fe5789b02829c95135ce046edd338",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "hoard-descent-c.png",
+   "subject": "hoard-descent",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2775b-3efa-7350-8187-1a6cfde77ae9",
+   "sha256": "ea90b2cdd42723d0566b07dec5b21dfd154ac14f9b34799cdec63861a85e358b",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "hoard-chamber-a.png",
+   "subject": "hoard-chamber",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2775b-3f33-72d1-9a74-ab2db5a82fc7",
+   "sha256": "e23dc3c3e8e4db118f720c738fb88d3bb6299f9b6652883ba5578364a6710142",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "hoard-chamber-b.png",
+   "subject": "hoard-chamber",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2775b-3f33-72d1-9a74-ab2db5a82fc7",
+   "sha256": "ecc62ad8420f423f03ef3b47748dfe7698d5945498ffbdc260c0f02844364ef3",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "hoard-chamber-c.png",
+   "subject": "hoard-chamber",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a2775b-3f33-72d1-9a74-ab2db5a82fc7",
+   "sha256": "787bc72a5b9438b089c7d948f17774a401b995c24d830c59e30a4a7f0cb6691d",
+   "size": [
+    1344,
+    768
+   ]
+  }
+ ],
+ "cost_usd": {
+  "nano_banana": {
+   "images": 12,
+   "total": 0.4776
+  },
+  "flux2_flash": {
+   "images": 12,
+   "approx_total": 0.16
+  },
+  "total_approx": 0.64
+ },
+ "held": "Midas-Vane's four tell poses (about $0.16 of the approval) wait for his design (4.6d), as M4-BUILD says.",
+ "settings": {
+  "fal-ai/nano-banana/edit": {
+   "num_images": 4,
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  },
+  "fal-ai/flux-2/flash/edit": {
+   "num_images": 3,
+   "image_size": [
+    1344,
+    768
+   ],
+   "guidance_scale": 2.5,
+   "output_format": "png",
+   "seeds": {
+    "counting-hall": 2026121401,
+    "balance-bridge": 2026121404,
+    "hoard-descent": 2026121407,
+    "hoard-chamber": 2026121410
+   }
+  }
+ },
+ "prompts": {
+  "bailiff": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's halo, horns or crescent slash. Draw a NEW enemy on a plain dark indigo background: the Brass Bailiff, a heavy treasury guard about twice the hero's height, squat and broad, in dull tarnished brass plate over a dark ledger-black coat, a helm shaped like a closed coin purse with a narrow amber eye slit (no face), a great round brass tower shield stamped with a worn coin face held in front, and a short weighted brass mace like a tally weight on a chain. Show it three times side by side at the same scale: walking patrol side view behind the shield; the tell, shield lowered and the mace raised high with a narrow amber glint; mid-strike with the mace slammed down in front and the shield swung aside, exposing its back. A small copy of the hero stands beside it for scale. Gothic dark pixel-art game sprite style, ink silhouette, dull brass and black obsidian with indigo shadow and narrow gold highlights, clean readable shapes, flat ground line, no text, no labels.",
+  "scarab": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new creature the hero's halo, horns or crescent slash. Draw a NEW small ground enemy on a plain dark indigo background: the Coin Scarab, a beetle about half the hero's height whose shell is a stack of tarnished gold coins, thin black legs, two small amber eye dots, coins rattling loose at its edges. Show it three times side by side at the same scale: skittering side view, low to the ground; the tell, reared up on its back legs with its coin shell flared open and glinting; lunging forward low and fast with a spray of loose coins behind it. A small copy of the hero stands on the ground for scale. Gothic dark pixel-art game sprite style, ink silhouette, dull gold and black obsidian on indigo, clean readable shapes, flat ground line, no text, no labels.",
+  "midas-turn": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's halo, horns or crescent slash. Draw a NEW boss on a plain dark indigo background: Midas-Vane, the Blood-Auditor, Keeper of Greed, once the High Treasurer, about three times the hero's height, tall and gaunt but heavy-shouldered, standing. He wears long layered robes of dark ledger-black cloth stiff with sewn-on tarnished gold coins, a high collar, a tall gilded crown that has grown into his skull, a face hidden in shadow except two narrow gold eyes, long gilded fingers like quills, a huge set of brass treasury scales carried on his back like a yoke with a pan hanging at each side, and a heavy ledger chained to his belt. Show a turnaround: side view facing left, front view, back view, all the same scale, with a small copy of the hero beside him for scale. Gothic dark pixel-art game sprite style, ink silhouette, dull brass and dark obsidian with narrow gold highlights and indigo shadow, clean readable shapes, flat ground line, no text, no labels.",
+  "counting-hall": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line and no perspective floor. Change the place to the Counting Hall of a sunken cathedral treasury: a long hall running left to right, rows of dark obsidian counting desks and tall plinths, dull brass balance scales and coin stacks, brass chandeliers, ledgers chained to lecterns, narrow tall windows letting in thin shafts of gold light; through broken arches behind, a vast hazed underground distance of crumbling vaults, roots and ivy grown through the masonry and a thin waterfall falling into mist. Indigo stone, never grey; dull brass; gold only in narrow light and coins. No people, no statues, no text, no snow.",
+  "balance-bridge": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line and no perspective. Change the place to the Balance Bridge of a sunken cathedral treasury: a narrow stone and brass bridge crossing a deep dark chasm left to right, hung from chains, its middle span a huge brass balance beam that tilts, great brass scale pans hanging below on chains; a small side doorway to a ledger room at one end; beyond, a vast hazed vault of crumbling arches, roots and hanging foliage, water pouring from a broken aqueduct far below into mist. Indigo stone, never grey; dull brass; narrow gold light. No people, no statues, no text, no snow.",
+  "hoard-descent": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view, flat ledges, no perspective. Change the place to the Hoard Descent of a sunken cathedral treasury: a tall shaft going down, with stone ledges stepping down left and right, slopes of spilled tarnished coins over the ledges, broken strongboxes and toppled obsidian plinths, a wide side landing, chains hanging down the shaft, narrow shafts of gold light from above; behind, a vast hazed underground depth with crumbling ruins, roots and ivy, and a thin stream of water falling down the shaft into mist. Indigo stone, never grey; dull brass; gold only in coins and light. No people, no statues, no text, no snow.",
+  "hoard-chamber": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line and no perspective. Change the place to the Hoard Chamber, a boss arena at the bottom of a sunken cathedral treasury: a wide flat stone floor, sheer walls on both sides, low dunes of tarnished gold coins along the edges, black obsidian plinths holding brass scales, an enormous brass treasury scale hanging high in the centre from chains, great locked strongbox doors in the back wall, narrow shafts of gold light from cracks above; through a broken back wall, a vast hazed underground distance of crumbling vaults with roots and a waterfall. Indigo stone, never grey; dull brass; gold only in coins and light. No people, no statues, no text, no snow."
+ }
+}

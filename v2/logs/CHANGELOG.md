@@ -774,3 +774,4 @@
 ## 2026-12-14 · Milestone 4.6 the Vault of Gilded Sorrow, plan
 
 - The owner chose the Vault as the second wing. Steps 4.6a–f, the assay flue to the Quarry and the reference estimate (about $0.80) are in M4-BUILD.
+- 4.6a: the owner approved the reference batch; 24 images (about $0.64), critic picks locked as `vault-*.png` and `midas-turn.png`. [Review](../docs/reviews/m04-vault-references.md)
