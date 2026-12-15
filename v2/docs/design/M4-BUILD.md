@@ -76,3 +76,29 @@ Today every Spire sound is procedural, the six Spire rooms have no bed, and Aure
 
 Tells stay procedural, as in 3.9, so their pitch can rise into the blow. Nothing is spent until the owner approves this estimate.
 
+## 4.6 · Vault of Gilded Sorrow (owner, 2026-12-14)
+
+The owner approved the Gilded Spire and chose the Vault of Gilded Sorrow (wing 4, Midas-Vane, Greed) as the second wing. It repeats the Spire's steps:
+
+- **4.6a references:** the Brass Bailiff, the Coin Scarab, Midas-Vane, and the four rooms.
+- **4.6b the wing rooms:** Counting Hall, Balance Bridge, Hoard Descent (down) and the Hoard Chamber trial, with the Ledger Room side room off the bridge (C5, Odile).
+- **4.6c teachers and the two regular enemies:** the Brass Bailiff, a shielded patrol along the Counting Hall; the Coin Scarab, a skittering ground enemy on a side landing in the Hoard Descent.
+- **4.6d Midas-Vane:** the V1 baseline first (`src/game/bosses/midasVane.js`), then his own design. BOSSES gives only the hook: the more you hit him, the more coins he scatters as hazards. The design is the owner's to approve before it is built.
+- **4.6e the altar, the Confession and the forge offering:** the Crown of Greed.
+- **4.6f cues and music.**
+- **The wing review.**
+
+**The assay flue (passage 0-4)** joins this wing to the Iron Cinder-Quarry. Both ends will exist, so it is built in 4.6b and proved both ways at zero Relics, with a latch and a safe landing at each end. It is the first paired passage to be built.
+
+### FAL estimate for 4.6a (rates checked 2026-12-14)
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| Brass Bailiff: side view and shield/strike pose, from the locked Vessel sheet for scale | Nano Banana Edit ($0.0398 an image) | 4 | $0.16 |
+| Coin Scarab: side view and skitter/lunge tell | Nano Banana Edit | 4 | $0.16 |
+| Midas-Vane: turnaround and standing body (2–3× the Vessel) | Nano Banana Edit | 4 | $0.16 |
+| Midas-Vane: tell poses (four, chosen once his design is drafted) | Nano Banana Edit | 4 | $0.16 |
+| Vault rooms: Counting Hall, Balance Bridge, Hoard Descent, Hoard Chamber, 3 each, from the locked descent and Spire room studies | FLUX.2 Flash Edit ($0.005 a megapixel, about $0.013 an image) | 12 | $0.16 |
+| **Total** | | 28 | **≈ $0.80** |
+
+No motion clips are planned. Nothing is spent until the owner approves this estimate.

@@ -770,3 +770,7 @@
 - The coloured squares in every Spire window head are gone; traceried heads stand open to the sky (`spire-art.js`).
 - The belfry's upper arches show far towers (`hub-backdrop.js`, spire-trial). One critic round, pass after fixes.
 - The owner approved the Gilded Spire (2026-12-14).
+
+## 2026-12-14 · Milestone 4.6 the Vault of Gilded Sorrow, plan
+
+- The owner chose the Vault as the second wing. Steps 4.6a–f, the assay flue to the Quarry and the reference estimate (about $0.80) are in M4-BUILD.
