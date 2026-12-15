@@ -41,6 +41,10 @@ After round 3 the builder fixed those three Shoulds (softer, widening shafts; ta
 
 **Still open (Could):** water in the hall's west vista; crag feet for the tree and tower seen through the bridge's under-arches; the two lit hall slits are alike. **Left on purpose:** the pale ceiling drips are the shared near-framing of every room in this pipeline, the Spire included.
 
+## Owner's decision
+
+Approved 2026-12-14.
+
 ## Captures
 
 [Before (r1)](m04/vault/rooms/r1/sheet.png) · [After (r4)](m04/vault/rooms/r4/sheet.png) · [Last fixes](m04/vault/rooms/r4/final-fixes.png)

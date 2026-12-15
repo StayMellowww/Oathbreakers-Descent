@@ -776,3 +776,4 @@
 - The owner chose the Vault as the second wing. Steps 4.6a–f, the assay flue to the Quarry and the reference estimate (about $0.80) are in M4-BUILD.
 - 4.6a: the owner approved the reference batch; 24 images (about $0.64), critic picks locked as `vault-*.png` and `midas-turn.png`. [Review](../docs/reviews/m04-vault-references.md)
 - 4.6b: six Vault rooms (`vault-grids.mjs`, `vault-art.js`, Vault backdrops in `hub-backdrop.js`), Greed's arch in the East Walk as a paid gate, and the assay flue (passage 0-4) between the Counting Hall and the Assayer's Loft. The save gains `latches`: the Loft's hatch is barred in the story until the Vessel comes through from the Vault. `tools/vault-routes.mjs` proves the route both ways at zero Relics (46 checkpoints, 8 named climbs) and the latch. Three critic rounds; no open Must. [Review](../docs/reviews/m04-vault-rooms.md)
+- The owner approved 4.6b (2026-12-14).
