@@ -73,6 +73,7 @@ const out = {};
   r.fill(1, 34, 15, 39);                                            // assayer's platform (272)
   for (let i = 0; i < 5; i++) r.fill(16 + i * 2, 35 + i, 17 + i * 2, 39); // risers 280..312
   r.mark(40, 39, "S");
+  r.mark(62, 39, "1");                                              // the assay flue's hatch (4.6b), to the Vault
   out.assayersLoftGrid = r.text();
 }
 // Offering Floor (120×45): the rest station near the west door (floor 312); the offering

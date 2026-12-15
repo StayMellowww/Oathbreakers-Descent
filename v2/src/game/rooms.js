@@ -11,6 +11,9 @@ import {
 import {
   bellShaftGrid, bellShaftHeadGrid, choirArchiveGrid, choirLandingGrid, pilgrimLandingGrid, spireTrialGrid,
 } from "./spire-grids.js";
+import {
+  balanceBridgeGrid, countingHallGrid, hoardChamberGrid, hoardDescentFootGrid, hoardDescentGrid, ledgerRoomGrid,
+} from "./vault-grids.js";
 
 export const ROOM_SEED = 0;
 const size = CONFIG.tileSize;
@@ -61,9 +64,13 @@ const layouts = {
   // the tier as an optional loop.
   "east-walk": {
     name: "East Walk", grid: eastWalkGrid, art: "hub",
-    doors: { 1: { to: "ring", door: 2, mode: "walk", face: -1 } },
+    doors: {
+      1: { to: "ring", door: 2, mode: "walk", face: -1 },
+      // Greed's arch (4.6b): an enter door into the Vault of Gilded Sorrow, a paid gate.
+      3: { to: "counting-hall", door: 1, mode: "enter", face: -1, wing: 4 },
+    },
     npcs: [],
-    arches: [{ id: "lust", x: 480, feet: 288 }, { id: "greed", x: 920, feet: 152 }],
+    arches: [{ id: "lust", x: 480, feet: 288 }, { id: "greed", x: 920, feet: 152, wing: 4 }],
   },
   // Choir gallery: Pride's tier (west face, wall jumps), then stepping stones over the flooded
   // basin to Vespera's perch on the lone bridge and on to Envy's tier (east face, wall jumps), and
@@ -152,6 +159,9 @@ const layouts = {
   },
   "assayers-loft": {
     name: "The Assayer's Loft", grid: assayersLoftGrid, art: "quarry", wing: 0, below: "slag-stairs",
+    // The assay flue (passage 0-4, 4.6b): a hatch in the loft's back wall to the Vault's Counting
+    // Hall. In the story it stays latched from the far side until the Vessel first comes through.
+    doors: { 1: { to: "counting-hall", door: 3, mode: "enter", face: -1, latch: "0-4" } },
     // A carved saint on the loft's back wall, between the second and third windows; Yseld's Tally is
     // hidden behind its face (3.8).
     saints: [{ page: 0, x: 416, feet: 320 }],
@@ -233,6 +243,57 @@ const layouts = {
       { name: "Belfry east wall, high corbel", x: 608, side: 1, from: 152, to: 72 },
     ],
     actors: [{ id: "aurelia", kind: "aurelia", x: AURELIA.bell, feet: AURELIA.listenHem, face: -1 }],
+  },
+  // Milestone 4.6b: the Greed wing, the Vault of Gilded Sorrow (docs/design/WORLD.md,
+  // refs/locked/vault-*.png). Descended: the counting floor, the bridge over the chasm, the hoard
+  // shaft down two storeys and the vault at its foot, with the Ledger Room off the bridge and the
+  // assay flue from the Counting Hall's dais to the Quarry.
+  "counting-hall": {
+    name: "Counting Hall", grid: countingHallGrid, art: "vault", wing: 4,
+    doors: {
+      1: { to: "east-walk", door: 3, mode: "enter", face: 1 },
+      2: { to: "balance-bridge", door: 1, mode: "walk", face: 1 },
+      // The assay flue's hatch: the latch side. Going through it unbars the Loft's hatch for good.
+      3: { to: "assayers-loft", door: 1, mode: "enter", face: -1, latch: "0-4", latchSide: true },
+    },
+    climbs: [{ name: "Auditors' dais, west face", x: 768, side: 1, from: 288, to: 208 }],
+  },
+  "balance-bridge": {
+    name: "Balance Bridge", grid: balanceBridgeGrid, art: "vault", wing: 4,
+    doors: {
+      1: { to: "counting-hall", door: 2, mode: "walk", face: -1 },
+      2: { to: "hoard-descent", door: 1, mode: "walk", face: 1 },
+      3: { to: "ledger-room", door: 1, mode: "enter", face: 1 },
+    },
+    climbs: [
+      { name: "Chasm, west break pier", x: 464, side: -1, from: 344, to: 208 },
+      { name: "Chasm, east break pier", x: 504, side: 1, from: 344, to: 208 },
+    ],
+    rest: { x: 100, feet: 208 },
+  },
+  "ledger-room": {
+    name: "The Ledger Room", grid: ledgerRoomGrid, art: "vault", wing: 4,
+    doors: { 1: { to: "balance-bridge", door: 3, mode: "enter", face: 1 } },
+    climbs: [],
+  },
+  "hoard-descent": {
+    name: "Hoard Descent", grid: hoardDescentGrid, art: "vault", wing: 4, below: "hoard-descent-foot",
+    doors: { 1: { to: "balance-bridge", door: 2, mode: "walk", face: -1 } },
+    climbs: [{ name: "West ledge, east face", x: 192, side: -1, from: 264, to: 208 }],
+  },
+  "hoard-descent-foot": {
+    name: "Hoard Descent, Foot", grid: hoardDescentFootGrid, art: "vault", wing: 4, above: "hoard-descent",
+    doors: { 2: { to: "hoard-chamber", door: 1, mode: "walk", face: 1 } },
+    climbs: [
+      { name: "Side landing, east face", x: 232, side: -1, from: 320, to: 264 },
+      { name: "Strongbox stack, west face", x: 432, side: 1, from: 320, to: 32 },
+      { name: "Strongbox stack, east face", x: 504, side: -1, from: 320, to: 32 },
+    ],
+  },
+  "hoard-chamber": {
+    name: "The Hoard Chamber", grid: hoardChamberGrid, art: "vault", wing: 4,
+    doors: { 1: { to: "hoard-descent-foot", door: 2, mode: "walk", face: -1 } },
+    climbs: [],
   },
 };
 export const ROOM_IDS = Object.keys(layouts);

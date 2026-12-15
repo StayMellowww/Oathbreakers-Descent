@@ -13,6 +13,8 @@
 import { heroLight } from "./armory.js";
 import { arch, archSpans, chain, hangingLantern, hash, IRON, masonry, swingLantern } from "./materials.js";
 import { SPIRE_ROOMS } from "./spire-art.js";
+import { VAULT_ROOMS, flueHatch } from "./vault-art.js";
+import { gateBarred } from "./altar.js";
 import { blocks, pierced as pierceWall } from "./ring-art.js";
 import { stairRubble, supportShelves } from "./hub-dressing.js";
 import { backdropBands, paintBackdrop } from "./hub-backdrop.js";
@@ -695,8 +697,14 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   for (const a of room.actors ?? []) if (a.kind === "malakor") drawMalakorEffects(rect, a, tick);
   drawClaim(rect, game);
   paintSaints(rect, game);
+  // The assay flue's hatches (4.6b) draw themselves, with the Up chevron only while unbarred.
+  for (const d of room.doors) if (d.latch) {
+    const barred = gateBarred(game, d);
+    flueHatch(rect, d, barred);
+    if (!barred && player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2) chevron(rect, { x: d.x, mode: "enter" }, d.feet - 58, tick, true);
+  }
   for (const d of room.doors) if (room.sealed) portcullis(rect, d, tick - (room.sealedAt ?? tick), ARENA_DOOR);
-  else if (!spec.gates?.includes(d.id)) door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
+  else if (!spec.gates?.includes(d.id) && !d.latch) door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
   for (const l of ctx.lanterns) hangingLantern(rect, l, tick);
   batch.layer(0.15, 0);
   paintPlayer();
@@ -778,8 +786,8 @@ export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.cam
 }
 
 export const QUARRY_ROOMS = Object.keys(ROOMS);
-// Every room this pipeline paints: the quarry's and the Gilded Spire's (4.5b).
-const SPECS = { ...ROOMS, ...SPIRE_ROOMS };
+// Every room this pipeline paints: the quarry's, the Gilded Spire's (4.5b) and the Vault's (4.6b).
+const SPECS = { ...ROOMS, ...SPIRE_ROOMS, ...VAULT_ROOMS };
 
 // ---- Teachers (Milestone 3.5) ------------------------------------------------------------------
 

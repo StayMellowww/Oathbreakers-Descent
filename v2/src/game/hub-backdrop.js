@@ -1596,6 +1596,168 @@ Object.assign(RECIPES, {
   },
 });
 
+// ---- The Vault of Gilded Sorrow (Milestone 4.6b) ----------------------------------------------
+// A sunken treasury: deeper and warmer than the Spire's sky, the far vaults hazed lilac-gold, roots
+// grown through the ruined arcades and water falling from broken aqueducts into the mist.
+const VAULT_BODY = [0.42, 0.38, 0.54], VAULT_BAND = [0.74, 0.66, 0.74], VAULT_SKY = [0.7, 0.02, 0.5, 0.7];
+const vaultPal = { body: VAULT_BODY, bandColour: VAULT_BAND, skyBand: VAULT_SKY };
+Object.assign(RECIPES, {
+  // Counting Hall: through the great broken arch, the treasury's far vaults, an aqueduct pouring
+  // into the mist, a ruined chapel and roots on the near bank.
+  "counting-hall": {
+    ...vaultPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[120, 40, -40], [300, 30, 10], [460, 44, -60], [640, 34, -20]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 4801, [[200, 19, 150, 1], [330, 23, 120], [470, 17, 160, 1], [600, 21, 130]]);
+        mist(L.L, 0, 900, 240);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 300, 640, 150, 360, t, 4811, { bay: 44, pier: 9, tiers: 1, spouts: [430], ends: [true, true] });
+        mist(L.L, 0, 900, 262);
+      },
+      L => {
+        const { t } = L;
+        chapel(L.L, 340, 45, 250, 82, t, 4821, { broken: true, windows: 2, lit: 0.4 });
+        tree(L.L, 486, 250, 80, t, 4822);
+        roots(L.L, 380, 500, 150, 40, t, 4824);
+        rubble(L.L, 300, 560, 250, t, 4823);
+        mist(L.L, 0, 900, 254);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[426, 158, 262, 9]] }],
+  },
+  // Balance Bridge: the chasm's far side, tiers of ruined vaults on the crags, two falls.
+  "balance-bridge": {
+    ...vaultPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[180, 40, -60], [420, 30, -10], [640, 44, -80]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 4831, [[200, 21, 140, 1], [300, 17, 170], [560, 23, 120, 1], [660, 19, 160]]);
+        mist(L.L, 0, 960, 236);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 160, 420, 132, 360, t, 4841, { bay: 44, pier: 9, tiers: 2, spouts: [220], ends: [true, false] });
+        aqueduct(L.L, 520, 820, 150, 360, t, 4842, { bay: 44, pier: 9, tiers: 1, spouts: [780], ends: [false, true] });
+        roots(L.L, 160, 420, 136, 50, t, 4843); roots(L.L, 520, 820, 154, 40, t, 4844);
+        mist(L.L, 0, 960, 268);
+      },
+      L => {
+        const { t } = L;
+        tree(L.L, 300, 300, 90, t, 4851); tree(L.L, 640, 296, 84, t, 4852);
+        chapel(L.L, 560, 41, 300, 80, t, 4853, { broken: true, windows: 2, lit: 0.35 });
+        rubble(L.L, 240, 720, 300, t, 4854);
+        mist(L.L, 0, 960, 304);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[216, 140, 268, 9], [776, 158, 268, 9]] }],
+  },
+  "ledger-room": {
+    ...vaultPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[300, 40, -50], [520, 30, 0]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 4861, [[470, 19, 150, 1], [540, 15, 180]]);
+        mist(L.L, 0, 700, 236);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 340, 640, 150, 360, t, 4871, { bay: 40, pier: 8, tiers: 1, spouts: [430], ends: [true, true] });
+        roots(L.L, 340, 520, 154, 40, t, 4872);
+        mist(L.L, 0, 700, 270);
+      },
+      L => {
+        const { t } = L;
+        tree(L.L, 470, 290, 70, t, 4881);
+        chapel(L.L, 400, 41, 290, 76, t, 4882, { broken: true, windows: 2, lit: 0.35 });
+        mist(L.L, 0, 700, 296);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[426, 158, 270, 8]] }],
+  },
+  // Hoard Descent: down the shaft, the far vaults sink into the haze; a thin fall runs down it.
+  "hoard-descent": {
+    ...vaultPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[420, 40, -60], [520, 30, 0]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 4891, [[420, 21, 120, 1], [500, 17, 160]], 380);
+        mist(L.L, 0, 700, 300);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 380, 600, 60, 420, t, 4901, { bay: 40, pier: 8, tiers: 1, spouts: [460], ends: [true, true] });
+        mist(L.L, 0, 700, 330);
+      },
+      L => {
+        const { t } = L;
+        mist(L.L, 0, 700, 360);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[456, 68, 360, 8]] }],
+  },
+  "hoard-descent-foot": {
+    ...vaultPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[300, 40, -40]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 4921, [[270, 19, 150, 1], [330, 15, 190]]);
+        mist(L.L, 0, 700, 240);
+      },
+      L => {
+        const { t } = L;
+        chapel(L.L, 250, 45, 280, 90, t, 4931, { broken: true, windows: 2, lit: 0.35 });
+        mist(L.L, 0, 700, 276);
+      },
+      L => {
+        const { t } = L;
+        tree(L.L, 330, 290, 70, t, 4941);
+        rubble(L.L, 240, 400, 290, t, 4942);
+        mist(L.L, 0, 700, 296);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[456, 0, 300, 8]] }],
+  },
+  // The Hoard Chamber: through its two broken windows, the deepest vaults and their falls.
+  "hoard-chamber": {
+    ...vaultPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[130, 34, -20], [510, 40, -40]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 4951, [[110, 19, 170, 1], [160, 15, 200], [490, 21, 160], [540, 17, 190, 1]]);
+        mist(L.L, 0, 700, 250);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 60, 220, 150, 360, t, 4961, { bay: 40, pier: 8, tiers: 1, spouts: [124], ends: [true, true] });
+        aqueduct(L.L, 440, 600, 156, 360, t, 4962, { bay: 40, pier: 8, tiers: 1, spouts: [540], ends: [true, true] });
+        roots(L.L, 60, 220, 154, 40, t, 4963); roots(L.L, 440, 600, 160, 40, t, 4964);
+        mist(L.L, 0, 700, 280);
+      },
+      L => {
+        const { t } = L;
+        tree(L.L, 160, 300, 70, t, 4971); tree(L.L, 500, 300, 64, t, 4972);
+        mist(L.L, 0, 700, 304);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[120, 158, 280, 8], [536, 164, 280, 8]] }],
+  },
+});
+
 // Paint the room's backdrop: each depth from its cache, then its animated water, with the chains
 // after the aqueduct depth.
 export function paintBackdrop(at, room, tick) {

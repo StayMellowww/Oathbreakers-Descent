@@ -41,7 +41,11 @@ export function altarAt(room, player) {
 }
 
 // A barred arch: a door that names a gate (`wing`) the story has not paid. Practice never bars it.
-export const gateBarred = (game, door) => Boolean(game.story && Number.isInteger(door?.wing) && !game.story.gates[door.wing]);
+// A paid arch is barred in the story until a Relic opens it; a paired passage's far hatch is
+// barred until the Vessel comes through from its latch side (4.6b).
+export const gateBarred = (game, door) => Boolean(game.story && (
+  (Number.isInteger(door?.wing) && !game.story.gates[door.wing]) ||
+  (door?.latch && !door.latchSide && !(game.story.latches ??= []).includes(door.latch))));
 
 // The altar's conversation, in the shape npcs.js Talk takes. Plain words, no quotation marks.
 export function altarConversation(game, altar) {

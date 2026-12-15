@@ -435,6 +435,9 @@ export class Practice {
 
   // Through a door: arrive at the matching door of the destination room.
   travel(door) {
+    // Through a passage's latch side, its far hatch is unbarred for good (saved with the arrival).
+    const latched = door.latch && door.latchSide && this.story && !(this.story.latches ??= []).includes(door.latch);
+    if (latched) this.story.latches.push(door.latch);
     this.room = buildRoom(door.to);
     this.target = this.room.target;
     this.room.actors = this.spawn(this.room);
@@ -452,6 +455,7 @@ export class Practice {
     this.resting = null;
     this.fade = { kind: "in", age: 0, length: DOOR_FADE_IN };
     this.checkpoint();
+    if (latched) this.save();
   }
 
   // Up at the lift's cage: the Vessel steps to the cage's centre and stands still; the gate drops and
