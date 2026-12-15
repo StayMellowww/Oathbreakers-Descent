@@ -39,3 +39,7 @@ An independent critic viewed every image at full size ([full review with coordin
 The critic offers two optional reruns, neither needed: a taller Hoard Descent (about $0.04) and a Bailiff with a side-on strike (about $0.16). Both would go past the $0.80 approved once Midas-Vane's held tells are made, so they are not run.
 
 No generated pixels ship. These guide the code-drawn enemies, Midas-Vane and rooms in the next steps of 4.6.
+
+## Owner's decision
+
+The owner approved 4.6a on 2026-12-14, without the optional reruns.
