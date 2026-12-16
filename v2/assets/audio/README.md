@@ -93,3 +93,30 @@ Picks were made by measurement, as in 3.9: a clear onset and a short tail for bl
 | `music-aurelia.ogg` | Aurelia's theme, from her reveal until she falls | music-aurelia-a | Dark gothic boss theme for a fallen seraph in a gilded bell tower: organ, low strings, tolling bells, wordless choir, a soprano line that breaks off into silence before the choir returns | 90 s | 86 s loop with a 2 s equal-power seam into the start, set to Malakor's loudness (−19.6 LUFS), stereo 96 kb/s |
 
 Effects are processed as in 3.9 (5 ms fade-in, fade-out over the last 35% to 0.3 s, −16 LUFS, limiter at 0.95, mono Opus 64 kb/s). The Choir Landing and the Choir Archive reuse the Choir Gallery's bed at 0.75; the belfry plays the Spire bed at 0.6 under her theme. Her theme's soprano breaks off about 58 s in and the choir returns at 66 s, as asked for. Her two-note drone now plays only until the theme has decoded.
+
+## Milestone 4.6f: the Vault of Gilded Sorrow and Midas-Vane
+
+Generated on 2026-12-16 after the owner approved the batch ("Approve the batch"). One theme on **ElevenLabs Music** (90 s, $0.90). Two candidates of each effect and the bed came from **ElevenLabs Sound Effects v3** (the estimate named v2, which FAL is retiring; v3 is the same price and is what 4.5f used): 13 effects at 86 s and one bed at 60 s, so 146 s for about $0.29. The batch came to about $1.19, against an estimate of $1.21. The chosen originals are in [`refs/locked/audio/`](../../refs/locked/audio/) (`vault-*.mp3`, `music-midas-a.mp3`); the rejected candidates were not kept.
+
+Picks were made by measurement, as before: the earlier and cleaner onset for blows, and the louder take where the other was faint (the Dividend, the coin, the seal, the Scarab). The steadier of the two beds was kept: its loudest moment stands 17 dB over its average, against 22 dB for the other. Blows are trimmed so that the impact lands within 0.05 s of the cue, because their procedural voices strike at once. Every recorded cue keeps its procedural voice as the fallback. Tells stay procedural, and so do the Count, the Back Tally, the rise and the Scarab's tell and skid. None of these has been heard by the owner yet.
+
+| File | Cue | Source | Prompt (abridged) | Settings | Processing |
+| --- | --- | --- | --- | --- | --- |
+| `midas-slam.ogg` | `midas-slam` | slam-a | A huge iron-bound ledger slammed down onto stone, coins jumping | 3 s | from 0.74 s, 0.75 s; plays at full level (one short thud, quieter by measure) |
+| `midas-weigh.ogg` | `midas-weigh` | weigh-b | A great brass balance beam swung hard, a low whoosh, chains and pans | 3 s | from 0.08 s, 1.75 s |
+| `midas-stamp.ogg` | `midas-stamp` | stamp-b | A huge brass seal stamp pounded onto stone, a clack and a ring | 3 s | from 0.92 s, 1.1 s |
+| `midas-collect.ogg` | `midas-collect` | collect-a | Hundreds of gold coins rolling across stone into one heap | 4 s | from 0.40 s, 3.4 s |
+| `midas-dividend.ogg` | `midas-dividend` | dividend-b | A heavy pour of gold coins falling from high above onto stone | 4 s | from 0.27 s, 3.2 s |
+| `midas-burst.ogg` | `midas-burst` | burst-a | A gilded breastplate bursting open, coins scattering | 4 s | from 0.98 s, 2.3 s |
+| `midas-stagger.ogg` | `midas-stagger` | stagger-b | A giant armoured figure staggering, gold plates clanking, coins spilling | 3 s | from 0.36 s, 2.0 s |
+| `midas-defeat.ogg` | `midas-defeat` (new: his fall, in place of the shared `boss-defeated`) | defeat-a | A giant in gilded armour collapsing to its knees, coins trickling out, then quiet | 5 s | from 0.44 s, 3.1 s |
+| `midas-coin.ogg` | `midas-coin` | coin-b | A single gold coin knocked loose, bouncing and settling on stone | 2 s | from 0.08 s, 0.9 s; level 0.4, the widest jitter (his most frequent sound) |
+| `midas-seal.ogg` | `midas-seal` (new: his chamber's seal, in place of the shared `boss-seal`) | seal-a | A heavy brass and iron vault door slamming shut, bolts locking | 4 s | from 0.60 s, 2.3 s |
+| `bailiff-slam.ogg` | `bailiff-slam` | flail-b | A heavy brass flail ball smashing onto stone, a boom and a chain rattle | 3 s | from 0.04 s, 1.5 s |
+| `shield.ogg` | `shield` (a strike turned by a shield; only the Bailiff has one) | shield-b | A sword glancing off a thick brass shield, a short bright ring | 2 s | from 0.04 s, 0.7 s |
+| `scarab-roll.ogg` | `scarab-roll` | scarab-b | A small metal beetle covered in coins rolling fast across stone | 3 s | from 0.22 s, 2.6 s |
+| `bed-vault.ogg` | Counting Hall, Balance Bridge, Ledger Room, both Hoard Descent rooms, the Hoard Chamber | bed-a | A vast treasure vault: a deep hush, far coins trickling, a balance beam creaking, a slow drip | 30 s, loop | 1 s equal-power seam (29 s loop), −35 LUFS like the other beds |
+| `music-midas.ogg` | Midas-Vane's theme, from his reveal until he falls | music-midas-a | A slow counting-house dirge for a gilded tax-collector in a vault: harpsichord, low strings, muted brass, a ticking ledger pulse, coins in the percussion, a wordless choir that falters and returns | 90 s | 86 s loop with a 2 s equal-power seam into the start, set to the other themes' loudness (−19.6 LUFS), stereo 96 kb/s |
+
+Effects are processed as in 3.9. The Hoard Chamber plays the Vault bed at 0.6 under his theme. Measured by loudness, the theme builds from about 45 s to the end rather than thinning in the middle as asked; whether its choir falters can only be told by ear.
+

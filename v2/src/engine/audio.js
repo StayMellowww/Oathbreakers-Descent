@@ -11,7 +11,10 @@ export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "lan
   "warden-tell", "warden-sweep", "impale", "chains", "lock-break", "boss-seal", "anvil-break", "claim", "saint", "kindle",
   // 4.5f: the Gilded Spire and Aurelia (see RECORDED; her Hymn's held note loops under its tell).
   "aurelia-wing-strike", "aurelia-dive-strike", "aurelia-reply-strike", "aurelia-descent-strike", "aurelia-phase", "aurelia-stagger",
-  "aurelia-defeat", "aurelia-seal", "aurelia-hymn", "sentinel-sweep", "moth-ring", "bed-spire", "music-aurelia"];
+  "aurelia-defeat", "aurelia-seal", "aurelia-hymn", "sentinel-sweep", "moth-ring", "bed-spire", "music-aurelia",
+  // 4.6f: the Vault of Gilded Sorrow and Midas-Vane (see RECORDED).
+  "midas-slam", "midas-weigh", "midas-stamp", "midas-collect", "midas-dividend", "midas-burst", "midas-stagger", "midas-defeat",
+  "midas-coin", "midas-seal", "bailiff-slam", "shield", "scarab-roll", "bed-vault", "music-midas"];
 // Each hub room's ambience bed and its level (the walks are recorded hotter: open wind and falls).
 export const BEDS = {
   ring: { name: "bed-narthex", level: 0.9 },
@@ -35,6 +38,13 @@ export const BEDS = {
   "choir-landing": { name: "bed-choir", level: 0.75 },
   "choir-archive": { name: "bed-choir", level: 0.75 },
   "spire-trial": { name: "bed-spire", level: 0.6 },
+  // The Vault of Gilded Sorrow (4.6f): a vast counting-house hush, far coins, a creaking beam, a drip.
+  "counting-hall": { name: "bed-vault", level: 0.75 },
+  "balance-bridge": { name: "bed-vault", level: 0.75 },
+  "ledger-room": { name: "bed-vault", level: 0.75 },
+  "hoard-descent": { name: "bed-vault", level: 0.75 },
+  "hoard-descent-foot": { name: "bed-vault", level: 0.75 },
+  "hoard-chamber": { name: "bed-vault", level: 0.6 },
 };
 export const BED_FADE = 1.2;      // seconds to crossfade between rooms' beds
 export const ANVIL_REACH = 520;   // px: beyond this Cassian's anvil is not heard
@@ -49,6 +59,7 @@ export const HUB_ROOMS = ["ring", "west-walk", "east-walk", "choir-gallery", "un
 export const MUSIC_BOSS = {
   malakor: { name: "music-malakor", level: 0.55, fadeIn: 1.5, fadeOut: 4 },
   aurelia: { name: "music-aurelia", level: 0.55, fadeIn: 1.5, fadeOut: 4 },
+  midas: { name: "music-midas", level: 0.55, fadeIn: 1.5, fadeOut: 4 },
 };
 // Cues with a recorded file (3.9): [level, rate jitter], the jitter on cues that repeat in a fight.
 // Until the file is decoded, or if it fails to load, the cue's FOLEY voice plays instead.
@@ -60,6 +71,11 @@ export const RECORDED = {
   "aurelia-wing-strike": [0.75, 0.05], "aurelia-dive-strike": [0.85, 0.03], "aurelia-reply-strike": [0.8, 0.04],
   "aurelia-descent-strike": [0.8, 0], "aurelia-phase": [0.75, 0], "aurelia-stagger": [0.7, 0.03], "aurelia-defeat": [0.8, 0],
   "aurelia-seal": [0.8, 0], "sentinel-sweep": [0.6, 0.06], "moth-ring": [0.55, 0.05],
+  // The slam is one short thud, so it is quieter by measure than its peers and plays at full level.
+  "midas-slam": [1.0, 0.03], "midas-weigh": [0.75, 0.05], "midas-stamp": [0.85, 0.03], "midas-collect": [0.7, 0.03],
+  "midas-dividend": [0.7, 0.03], "midas-burst": [0.8, 0], "midas-stagger": [0.7, 0.03], "midas-defeat": [0.8, 0],
+  // His coin is his most frequent sound: quiet, with the widest jitter.
+  "midas-coin": [0.4, 0.08], "midas-seal": [0.8, 0], "bailiff-slam": [0.7, 0.05], "shield": [0.55, 0.06], "scarab-roll": [0.55, 0.06],
 };
 export const HYMN_LEVEL = 0.45;   // her held note, looped from its tell until the strike, the silence or her fall
 export const HUB_LAYER_LEVEL = 0.3;
@@ -115,6 +131,8 @@ export const FOLEY = {
   // 4.6d: Midas-Vane. Coin (bright short sines), the ledger (a dull board thump), the scales'
   // beam (a creak), a chime for the Audit's ink, and a rising rattle of every loose coin before the
   // Collection. Each tell's sound comes well before its blow, as with Malakor's.
+  "midas-seal": (a) => { a.tone(41, .16, 0, 1.2, "sine", a.combat); a.hiss(600, 80, .30, .9); a.tone(1400, .02, .05, .3, "sine", a.combat); },
+  "midas-defeat": (a) => { [220, 165, 110].forEach((hz, i) => a.tone(hz, .05, i * .25, 1.6, "sine", a.combat)); },
   "midas-coin": (a) => { for (const t of [0, .05, .11]) a.tone(2600 + t * 3000, .025, t, .09, "sine", a.combat); },
   "midas-slam-tell": (a) => { for (const t of [0, .09, .18, .27]) a.hiss(3000, 1400, .04, .06); a.glide(140, 210, .05, .05, .5, "triangle"); },
   "midas-slam": (a) => { a.tone(64, .16, 0, .35, "sine", a.combat); a.hiss(900, 160, .2, .3); a.tone(2700, .02, .05, .1, "sine", a.combat); },

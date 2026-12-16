@@ -820,3 +820,19 @@
 - `tools/greed-routes.mjs` (in the verifier) checks the altar, seven claim endings, the Ledger, the forge, the chakram and the third boss in one story run.
 - Two critic rounds; no Must. [Review](../docs/reviews/m04-vault-rewards.md)
 - The owner approved 4.6e (2026-12-16).
+
+## 2026-12-16 · Milestone 4.6f the Vault's sounds
+
+- The owner started 4.6f and approved its FAL batch (about $1.21 estimated, about $1.19 spent).
+- Midas-Vane's theme (`music-midas`, 86 s loop) plays from his reveal until he falls; his fight had no music before.
+- Thirteen recorded effects, each keeping its procedural voice as the fallback:
+  - his Ledger Slam, Weighing, Audit stamp, Collection and Dividend;
+  - his burst, stagger and fall;
+  - his coin and his chamber's seal;
+  - the Bailiff's flail and shield;
+  - the Scarab's roll.
+- His seal and fall are his own cues now (`midas-seal`, `midas-defeat`), in place of the shared ones.
+- A Vault bed (`bed-vault`) in all six Vault rooms, lower in the Hoard Chamber under his theme.
+- `tools/vault-cue-routes.mjs` (in the verifier) checks the beds, the theme, and two whole fights' cues in order.
+- Prompts, picks and processing are in `assets/audio/README.md`; the chosen originals are in `refs/locked/audio/`. [Review](../docs/reviews/m04-vault-cues.md)
+

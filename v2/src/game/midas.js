@@ -188,7 +188,7 @@ export function midasThink(a, game) {
   switch (a.state) {
     case "dormant":
       // Facing the hanging scale with his back to the door, weighing.
-      if (p.x > R.trigger && p.b.grounded) { go(a, "reveal"); game.room.sealed = true; game.room.sealedAt = game.tick; game.cue("boss-seal"); }
+      if (p.x > R.trigger && p.b.grounded) { go(a, "reveal"); game.room.sealed = true; game.room.sealedAt = game.tick; game.cue("midas-seal"); }
       break;
     case "reveal":
       if (a.timer === R.turn) a.face = Math.sign(p.x - a.x) || -1;
@@ -333,7 +333,7 @@ export function midasDefeated(a, game) {
   a.pan = null; a.stamp = null;
   place(a, a.x, ARENA.floor, V.collect.kneelH);
   game.room.sealed = false;
-  game.cue("boss-defeated", { boss: "midas" });
+  game.cue("midas-defeat");
 }
 
 // A Keeper already fallen: kneeling where the fight left him, the ledger closed. Out of the fight.
