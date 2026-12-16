@@ -16,8 +16,11 @@ const MASK = [0.62, 0.50, 0.28], COIN = [0.80, 0.62, 0.26], COIN_LIT = [1.0, 0.8
 const PAGE = [0.78, 0.72, 0.56], BOOK = [0.16, 0.10, 0.09], IRON = [0.26, 0.25, 0.32];
 
 // Facing-aware pixel runs: dx forward of the centre, h up from the feet.
+// gone: 0 to 1 as the claim draws his Greed out of him (1 once spent); his gold dulls to ash.
+const ashen = (col, gone) => { if (!gone) return col; const g = (col[0] * 0.4 + col[1] * 0.4 + col[2] * 0.2) * 0.7, w = 0.8 * gone; return [col[0] + (g - col[0]) * w, col[1] + (g * 0.97 - col[1]) * w, col[2] + (g * 1.08 - col[2]) * w]; };
 function pen(rect, a, flash) {
-  const f = a.face, x = Math.round(a.x), F = ARENA.floor, c = col => (flash ? FLASH : col);
+  const gone = a.cold ? 1 : a.drained ?? 0;
+  const f = a.face, x = Math.round(a.x), F = ARENA.floor, c = col => (flash ? FLASH : ashen(col, gone));
   const px = (dx, h, w, col, mat, rows = 1) => { dx = Math.round(dx); h = Math.round(h); rect(f > 0 ? x + dx : x - dx - w + 1, F - h, w, rows, c(col), mat); };
   const line = (x0, h0, x1, h1, col, mat, w = 1) => {
     const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(h1 - h0))));
@@ -70,7 +73,7 @@ export function drawMidas(rect, a, tick) {
   if (!a.alive && a.state !== "defeated") return;
   const flash = a.flash > 0, spent = a.spent;
   const { px, line, disc } = pen(rect, a, flash);
-  const P = pose(a, tick), m = { z: 0.15 }, M = e => ({ z: 0.15, e: spent ? 0 : e });
+  const P = pose(a, tick), m = { z: 0.15 }, M = e => ({ z: 0.15, e: spent ? 0 : e * (1 - 0.85 * (a.drained ?? 0)) });
   const L = P.lift, S = P.sink, lean = P.lean;
   const walk = a.state === "ready" && a.b.vx !== 0 ? Math.floor(a.age / 10) % 2 : 0;
   // Heights of the standing figure, lowered by the kneel's sink and raised by the glide.
@@ -285,7 +288,7 @@ function drawCoins(rect, a, tick) {
 // Lights for the fight, in world space.
 export function midasLights(a) {
   const F = ARENA.floor, out = [], WARM = [1.0, 0.82, 0.5], GILT = [1.0, 0.86, 0.55];
-  if (a.alive || a.state === "defeated") out.push({ x: a.x + a.face * 4, y: a.feet - 30, radius: 60, color: WARM, intensity: a.spent ? 0.3 : 0.6, shadow: false });
+  if (a.alive || a.state === "defeated") out.push({ x: a.x + a.face * 4, y: a.feet - 30, radius: 60, color: WARM, intensity: a.spent || a.cold ? 0.3 : 0.6 * (1 - 0.5 * (a.drained ?? 0)), shadow: false });
   if (a.state === "auditTell" && a.mark !== null) out.push({ x: a.mark, y: F - 4, radius: 46, color: GILT, intensity: 1.2 * Math.min(1, a.timer / a.tell), shadow: false });
   if (a.stamp) out.push({ x: a.stamp.x, y: F - 8, radius: 90, color: GILT, intensity: 2.0 * (1 - a.stamp.t / V.audit.stampTicks), shadow: false });
   if (a.state === "collectTell" || a.state === "collect") for (const c of (a.coins ?? []).slice(0, 8)) out.push({ x: c.x, y: F - 6, radius: 22, color: GILT, intensity: 0.9, shadow: false });

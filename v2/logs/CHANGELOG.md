@@ -804,3 +804,18 @@
 - Captures: 19 `midas-*` capture scenes.
 - Three critic rounds. Round 3's Must is fixed and proved, but not seen by a critic. [Review](../docs/reviews/m04-midas.md)
 - The owner approved 4.6d (2026-12-16), with HP 800.
+
+## 2026-12-16 · Milestone 4.6e the Vault's rewards
+
+- The owner started 4.6e.
+- Greed's Relic altar sits on the East Walk statue tier, west of the arch (`rooms.js`). It has a crown sigil, and the same crown is on the keystone (`greed-art.js`, `altar-art.js`, `hub-art.js`). The chain drawing is mirrored for an altar west of its arch.
+- Greed's arch was moved from x 920 to 924, onto its door. Before, a stair door was drawn over the trial arch and hid its bars (a 4.6b fault).
+- Midas-Vane's claim (`claim: true`): his Greed leaves him as coins, and his gold dulls to ash as it is drawn out (`midas-art.js`). The Bent Penny then rises to the Vessel, and his lock breaks at the Great Door.
+- Odile's Ledger (C5) is behind a saint on the Ledger Room's reading loft.
+- The Aureate Chakram is forged from the penny (`forge-art.js`).
+  - In the hand it is a swept gilt ring (`chakramStrike` in `vessel-rig.js`).
+  - Thrown, it flies out and back (`greybox-art.js`).
+- Every Remembrance now takes "the" in Cassian's lines.
+- The Vault route goes through his claim and the Door, then walks the chamber past him spent.
+- `tools/greed-routes.mjs` (in the verifier) checks the altar, seven claim endings, the Ledger, the forge, the chakram and the third boss in one story run.
+- Two critic rounds; no Must. [Review](../docs/reviews/m04-vault-rewards.md)

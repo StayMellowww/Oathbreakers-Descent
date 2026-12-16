@@ -9,7 +9,8 @@
 import assert from "node:assert/strict";
 import { arrivalAt, buildRoom } from "../src/game/rooms.js";
 import { Practice } from "../src/game/practice.js";
-import { gateBarred } from "../src/game/altar.js";
+import { CLAIM, gateBarred } from "../src/game/altar.js";
+import { DOOR_WATCH } from "../src/game/door.js";
 import { Saves, memoryStore, newCampaign, validate } from "../src/engine/storage.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
@@ -72,8 +73,11 @@ export function vaultMoves(d) {
 
 export const VAULT_ROOMS = ["counting-hall", "balance-bridge", "ledger-room", "hoard-descent", "hoard-descent-foot", "hoard-chamber"];
 
-export function vaultRoute() {
-  const d = hubDriver(new Practice(() => {}, "east-walk"), { soulFree: true });
+// With a story game (4.6e) the Vessel starts on the statue tier by Greed's paid altar, and the route
+// ends at the Great Door once Midas-Vane's lock breaks, returning its driver.
+export function vaultRoute({ game = null } = {}) {
+  const story = Boolean(game);
+  const d = hubDriver(game ?? new Practice(() => {}, "east-walk"), { soulFree: true, worn: game?.player.wornCount ?? 0 });
   const { leap, climb, wallClimb, enter, door, settle, input, descend } = d;
   const { walk, rest } = teacherMoves(d);
   const room = () => d.game.room, p = () => d.game.player;
@@ -91,8 +95,8 @@ export function vaultRoute() {
   }
 
   // Out: up the East Walk to Greed's arch (the hub route's own climbs).
-  descend(300, 288); walk(630); wallClimb(1, 232); walk(696); wallClimb(1, 168);
-  climb(826, 850); walk(920); mark("Greed's arch", "east-walk", 152, 920);
+  if (!story) { descend(300, 288); walk(630); wallClimb(1, 232); walk(696); wallClimb(1, 168); climb(826, 850); }
+  walk(920); mark("Greed's arch", "east-walk", 152, 920);
   door(enter, "counting-hall");
   mark("Counting Hall, the arch door", "counting-hall", 288, 52);
   const foes = vaultMoves(d), duels = {};
@@ -140,14 +144,26 @@ export function vaultRoute() {
   mark("The Hoard Chamber", "hoard-chamber", 312, 56);
   // Midas-Vane (4.6d): the seal drops as the Vessel steps down, and the fight is fought to the kneel
   // by the proof's bot (tools/midas-routes.mjs) without a Ward lost; the door opens again after.
-  // His claim joins in 4.6e. The chamber is then walked as before, past him kneeling.
+  // Then his claim (4.6e): the Vessel held still, and the Great Door, where his lock breaks. Back in
+  // the chamber he kneels spent, and it is walked as before, past him.
   {
     const boss = room().actors.find(a => a.kind === "midas"), bot = midasBot(d.game), from = d.game.tick;
     for (let i = 0; i < 16000 && boss.state !== "defeated"; i++) input(1, 0, boss.state === "dormant" ? { move: 1 } : bot());
     assert.equal(boss.state, "defeated", "The route must bring Midas-Vane to his knees");
     assert(!room().sealed, "The seal lifts when he kneels");
     duels.midas = { ticks: d.game.tick - from, moves: boss.moves.length, staggers: boss.staggers };
-    settle(); mark("Midas-Vane kneels", "hoard-chamber", 312);
+    const until = (done, limit) => { for (let i = 0; i < limit && !done(); i++) input(1, 0); assert(done(), "The claim did not arrive"); };
+    until(() => d.game.claim, 400);
+    const claimX = p().x;
+    until(() => { assert(room().id !== "hoard-chamber" || p().x === claimX, "Held still through the claim"); return room().id === "door-hall" && d.game.lockBreak; }, CLAIM.ticks + 120);
+    assert(p().x === DOOR_WATCH.x && d.game.lockBreak.wing === 4, "At the Great Door, Midas-Vane's lock breaks");
+    until(() => !d.game.lockBreak, 200);
+    if (story) return { checkpoints: d.checkpoints, doors: d.doors, duels, wallJumps: d.wallJumps, ticks: d.game.tick, driver: d };
+    d.game.travel({ to: "hoard-chamber", door: 1 });
+    settle();
+    const spent = room().actors.find(a => a.kind === "midas");
+    assert(spent?.spent && spent.cold && !spent.alive && !room().sealed, "Back in the chamber, Midas-Vane kneels spent");
+    mark("The Hoard Chamber, Midas-Vane spent", "hoard-chamber", 312, 56);
   }
   walk(112); mark("Up the west mound", "hoard-chamber", 280);
   leap(64); mark("The west ledge", "hoard-chamber", 248);

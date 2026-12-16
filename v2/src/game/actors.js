@@ -39,7 +39,7 @@ export const KINDS = {
     guarded: a => a.state === "dormant", spend: aureliaSpend, claim: true },
   // Midas-Vane (4.6d): the Vault's Keeper. His claim (the Crown of Greed) joins in 4.6e.
   midas: { w: MIDAS.w, h: MIDAS.h, hp: MIDAS.hp, contact: 1, heavy: true, kinematic: true, boss: true,
-    frame: MIDAS_FRAME, think: midasThink, onDeath: midasDefeated, init: midasInit, guarded: midasGuarded, spend: midasSpend, harmless: midasHarmless },
+    frame: MIDAS_FRAME, think: midasThink, onDeath: midasDefeated, init: midasInit, guarded: midasGuarded, spend: midasSpend, harmless: midasHarmless, claim: true },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
   malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: { name: "Malakor", title: "The Iron Executioner", line: MALAKOR_LAST_LINE }, claim: true,

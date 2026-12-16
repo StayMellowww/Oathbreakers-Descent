@@ -70,7 +70,9 @@ const layouts = {
       3: { to: "counting-hall", door: 1, mode: "enter", face: -1, wing: 4 },
     },
     npcs: [],
-    arches: [{ id: "lust", x: 480, feet: 288 }, { id: "greed", x: 920, feet: 152, wing: 4 }],
+    arches: [{ id: "lust", x: 480, feet: 288 }, { id: "greed", x: 924, feet: 152, wing: 4 }],
+    // Greed's Relic altar (4.6e), on the statue tier beside the arch: west of it, the end wall being east.
+    altars: [{ wing: 4, x: 888, feet: 152 }],
   },
   // Choir gallery: Pride's tier (west face, wall jumps), then stepping stones over the flooded
   // basin to Vespera's perch on the lone bridge and on to Envy's tier (east face, wall jumps), and
@@ -275,6 +277,9 @@ const layouts = {
   },
   "ledger-room": {
     name: "The Ledger Room", grid: ledgerRoomGrid, art: "vault", wing: 4,
+    // A carved saint at the west end of the reading loft, where Odile copied the true ledger; her
+    // page is hidden behind its face (4.6e). Two jumps from the floor, by the press shelf.
+    saints: [{ page: 4, x: 334, feet: 224 }],
     doors: { 1: { to: "balance-bridge", door: 3, mode: "enter", face: 1 } },
     climbs: [],
   },

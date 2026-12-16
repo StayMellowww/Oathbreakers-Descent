@@ -2,6 +2,7 @@ import { paintRing } from "./ring-art.js";
 import { paintHub } from "./hub-art.js";
 import { ACTOR_ART, paintQuarry } from "./quarry-art.js";
 import { VesselRig, drawVessel, drawVesselEffects, vesselFittings } from "./vessel-rig.js";
+import { chakram } from "./greed-art.js";
 
 // The grey box uses the collision data for every solid outline.
 const palette = {
@@ -162,7 +163,8 @@ function paintVessel(rect, player, tick) {
 
 // Technique entities in flight (one drawing per weapon as its wing is built): the Oathblade's seal
 // splinter, a violet shard; the Chain-Whip's lash, the chain run out from the Vessel's hand to a hot
-// hook and drawn back; the Wing-Blades' two angled feathers, gilt with a violet wake.
+// hook and drawn back; the Wing-Blades' two angled feathers, gilt with a violet wake; the Aureate
+// Chakram spinning out and back.
 const LASH = { link: [0.62, 0.60, 0.72], rim: [0.90, 0.88, 0.98], hot: [1.0, 0.84, 0.62] };
 function paintTechniques(rect, player) {
   for (const e of player.effects ?? []) {
@@ -178,6 +180,12 @@ function paintTechniques(rect, player) {
       const put = (u, v, c, glow) => { const px = Math.round(e.x + ux * u - uy * v), py = Math.round(e.y + uy * u + ux * v), key = `${px},${py}`; if (seen.has(key)) return; seen.add(key); rect(px, py, 1, 1, c, { z: 0.14, e: glow }); };
       for (let u = 5; u >= -6; u -= 0.5) { put(u, 0, [1.0, 0.94, 0.76], 1); if (u < 3 && u > -5) for (const s of [-1, 1]) { put(u, s, [0.96, 0.76, 0.40], 0.7); if (u < 1 && u > -4 && Math.round(u) % 2) put(u, s * 2, [0.62, 0.44, 0.24], 0.4); } }
       for (let k = 0; k < 5; k++) if ((k + e.age) % 3) put(-8 - k * 2, 0, [0.58, 0.38, 0.93], 0.7 - k * 0.13);
+    }
+    if (e.kind === "chakram") {
+      // The Aureate Chakram thrown (4.6e): the gilt ring spinning out and back, a short gold wake.
+      const x = Math.round(e.x), y = Math.round(e.y), dir = e.returning ? Math.sign(player.x - e.x) || -e.face : e.face;
+      for (let k = 1; k <= 4; k++) rect(x - dir * (6 + k * 3), y + ((k + e.age) % 2), 2, 1, k < 3 ? [1.0, 0.93, 0.70] : [0.58, 0.38, 0.93], { z: 0.141, e: 0.8 - k * 0.15 });
+      chakram(rect, x, y, e.age * 0.55 * e.face, 0.3, 4, 0.14);
     }
     if (e.kind === "lash") {
       // Open oval links alternating with edge-on ones, sagging between the hand and the hook, so it

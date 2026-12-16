@@ -436,6 +436,37 @@ function bladeStrike(put, { frame, up, ground }) {
   }
 }
 
+// The Aureate Chakram's strike (4.6e): the gilt ring held out at arm's length and swept round in
+// a close circle, high to low, along the weapon's own arc (its hit circle 17 px from the chest),
+// its teeth turning, a gold smear where it has been. On its feet the ring stops just over the floor
+// and the smear ends at it.
+const DISC = { rim: [1.0, 0.93, 0.70], gold: [0.98, 0.78, 0.38], dark: [0.48, 0.32, 0.13], out: [0.06, 0.045, 0.08], hand: [0.90, 0.88, 0.98], sleeve: [0.13, 0.11, 0.19] };
+function chakramStrike(put, { frame, up, ground }) {
+  const w = WEAPONS[5], [a0, a1] = w.angles.map(d => d * Math.PI / 180), active = w.frames[1];
+  const at = (angle, r) => { const x = 3 + Math.cos(angle) * r, y = -8 + Math.sin(angle) * r; return up ? [y + 8, -x - 8] : [x, y]; };
+  const seen = new Set();
+  const dot = (px, py, c, e) => { px = Math.round(px); py = Math.round(py); const key = `${px},${py}`; if (seen.has(key) || (ground && !up && py > -1)) return; seen.add(key); put(px, py, c, { e }); };
+  // On its feet the ring's centre goes no lower than 6 px over the floor (its 4 px ring, 2 px of teeth).
+  const floor = ground && !up ? Math.asin(Math.min(1, 2 / w.range)) : a1;
+  const k = Math.min(1, Math.max(0, (frame - 0.5) / active)), now = Math.min(floor, a0 + (a1 - a0) * k), fade = Math.max(0, (frame - active) / 4);
+  // The smear: three gold arcs behind the ring, thinning as they trail.
+  for (const [r, c, e] of [[w.range + 3, DISC.rim, 0.9], [w.range, DISC.gold, 0.7], [w.range - 3, FX.bright, 0.5]]) {
+    const n = Math.ceil(Math.abs(now - a0) * r);
+    for (let i = 0; i < n; i++) { const q = i / n; if (q > 0.9 || hash(i, r) < q * 0.7 + fade * 0.6) continue; const [x, y] = at(now - (now - a0) * q, r); dot(x, y, c, e * (1 - q) * (1 - fade)); }
+  }
+  if (frame > active + 1) return;
+  // The arm and hand out to it, then the ring: 4 px radius, teeth on its rim, a dark hole.
+  // The sleeve out from the robe, then a 2 px pale hand closed on the ring's grip.
+  for (let r = 3; r <= w.range - 7; r += 0.5) { const [x, y] = at(now, r); dot(x, y, DISC.sleeve, 0.05); }
+  { const [hx, hy] = at(now, w.range - 5.5); for (const [u, v] of [[0, 0], [1, 0], [0, 1], [1, 1]]) dot(hx + u - 0.5, hy + v - 0.5, DISC.hand, 0.6); }
+  const [cx, cy] = at(now, w.range), spin = frame * 0.9;
+  for (let t = 0; t < 6; t++) { const a = spin + t / 6 * Math.PI * 2; dot(cx + Math.cos(a) * 5.5, cy + Math.sin(a) * 5.5, DISC.rim, 1.1); dot(cx + Math.cos(a - 0.3) * 6.3, cy + Math.sin(a - 0.3) * 6.3, DISC.rim, 0.9); }
+  for (let dy = -4; dy <= 4; dy++) for (let dx = -4; dx <= 4; dx++) {
+    const d = Math.hypot(dx, dy); if (d > 4.3 || d < 1.6) continue;
+    dot(cx + dx, cy + dy, d > 3.3 ? (dx + dy < 0 ? DISC.rim : DISC.dark) : DISC.gold, d > 3.3 && dx + dy < 0 ? 1.1 : 0.7);
+  }
+}
+
 // Four-point star, `size` 1–3.
 function star(put, x, y, size, color) {
   put(x, y, color, { e: 1 });
@@ -473,6 +504,7 @@ export function drawVesselEffects(rect, x, feet, facing, fx, tick, layer = "fron
   if (fx.kind === "crescent") crescent(put, fx);
   if (fx.kind === "chain") chainStrike(put, fx);
   if (fx.kind === "blades") bladeStrike(put, fx);
+  if (fx.kind === "chakram") chakramStrike(put, fx);
   if (fx.kind === "cast") {
     star(put, 8, -15, fx.age % 12 < 6 ? 3 : 2, FX.spark);
     star(put, 6, -9, 1, FX.bright);
@@ -508,6 +540,8 @@ export function vesselPose(player, tick) {
     const chain = WEAPONS[a.id]?.shape === "links";
     const fx = WEAPONS[a.id]?.shape === "wing"
       ? (a.age - wind <= active + 5 ? { kind: "blades", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
+      : WEAPONS[a.id]?.shape === "disc"
+      ? (a.age - wind <= active + 4 ? { kind: "chakram", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
       : chain
       ? (a.age - wind <= active + 6 ? { kind: "chain", frame: a.age - wind, up: a.up, back: Math.max(0, (a.age - wind - active) / 6) } : null)
       : fade < 1 ? { kind: "crescent", t: Math.min(1, t), fade, dir: a.up ? -Math.PI / 2 : 0 } : null;

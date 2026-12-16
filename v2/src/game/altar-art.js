@@ -6,10 +6,13 @@ import { RITE, altarAt, gateBarred } from "./altar.js";
 import { hash, IRON, STONE } from "./materials.js";
 import { RELIC_GLOW } from "./ring-art.js";
 import { featherMote, lowNote } from "./pride-art.js";
+import { bentPenny, coinMote, crownCells } from "./greed-art.js";
+import { ARENA as HOARD } from "./midas.js";
 
 const WRATH = [1.0, 0.36, 0.14];
 const PRIDE = [1.0, 0.80, 0.38];
-const SIGIL = [WRATH, PRIDE]; // the carved sigil's colour, per wing as the other altars arrive
+const GREED = [1.0, 0.74, 0.30];
+const SIGIL = [WRATH, PRIDE, null, null, GREED]; // the carved sigil's colour, per wing as the other altars arrive
 const sinColour = wing => SIGIL[wing] ?? WRATH;
 // Pride's sigil: a pair of raised wings joined at the root, an outer feather parted from each, as the Great Door's medallion has them.
 const WINGS = [
@@ -73,10 +76,13 @@ function altar(rect, a, game) {
   // The Sin's sigil carved in the panel: for Wrath, a flame over an anvil's face.
   // Cold and carved (dark) until a Relic is given; then it burns in the Sin's colour.
   const lit = given(game, a) ? 0.9 : 0, sc = lit ? sinColour(a.wing) : [0.13, 0.09, 0.09];
-  if (a.wing === 1) {
-    for (const [dx, dy] of wingCells) {
-      rect(x + dx, F - 18 + dy, 1, 1, sc, { z: 0.25, e: lit * 0.45 });
-      if (!lit && !wingCells.some(([i, j]) => i === dx && j === dy - 1)) rect(x + dx, F - 18 + dy, 1, 1, STONE.lip, { z: 0.249 }); // the carving's lit edge
+  // Pride's wings and Greed's crown are carved from their cells, as the Great Door's medallions have them.
+  const cells = a.wing === 1 ? wingCells : a.wing === 4 ? crownCells : null;
+  if (cells) {
+    const top = a.wing === 4 ? F - 17 : F - 18;
+    for (const [dx, dy] of cells) {
+      rect(x + dx, top + dy, 1, 1, sc, { z: 0.25, e: lit * 0.45 });
+      if (!lit && !cells.some(([i, j]) => i === dx && j === dy - 1)) rect(x + dx, top + dy, 1, 1, STONE.lip, { z: 0.249 }); // the carving's lit edge
     }
   } else {
   rect(x - 5, F - 10, 10, 1, sc, { z: 0.25, e: lit * 0.6 });
@@ -168,7 +174,12 @@ function chainLink(rect, x, y, upright, z = 0.255, lit = 1) {
   if (upright) { rect(x - 1, y - 1, 3, 3, CH.dark, { z }); rect(x - 1, y - 1, 3, 1, CH.rim, { z, e: 0.35 * lit }); rect(x, y, 1, 1, CH.hole, { z: z - 0.0005 }); }
   else { rect(x - 1, y, 3, 1, CH.link, { z, e: 0.2 * lit }); rect(x - 1, y + 1, 3, 1, CH.dark, { z }); }
 }
-export function archChains(rect, a, state, tick, altar = null) {
+export function archChains(rect0, a, state, tick, altar0 = null) {
+  // The chains are drawn for an altar east of its arch; an altar west of it (Greed's, against the
+  // East Walk's end wall) gets the same drawing mirrored about the arch.
+  const west = altar0 && altar0.x < a.x;
+  const rect = west ? (x, y, w, h, c, m) => rect0(2 * a.x - x - w + 1, y, w, h, c, m) : rect0;
+  const altar = west ? { ...altar0, x: 2 * a.x - altar0.x } : altar0;
   const F = a.feet, x0 = a.x - 18, x1 = a.x + 18, lx = a.x, ly = F - 31, sin = sinColour(a.wing);
   const close = altar && altar.x - a.x < 48; // the altar stands against the jamb: the chain hangs straight to its slab
   if (state.barred) {
@@ -268,7 +279,7 @@ export function altarLights(game) {
 const SIN = [1.0, 0.34, 0.12], SIN_HOT = [1.0, 0.72, 0.42];
 const PRIDE_HOT = [1.0, 0.95, 0.80];
 // The Sin's colours as it leaves its Keeper, and its Remembrance's light.
-const sinInk = wing => wing === 1 ? [PRIDE, PRIDE_HOT, PRIDE_HOT] : [SIN, SIN_HOT, LINK.glow];
+const sinInk = wing => wing === 1 ? [PRIDE, PRIDE_HOT, PRIDE_HOT] : wing === 4 ? [GREED, PRIDE_HOT, [1.0, 0.70, 0.40]] : [SIN, SIN_HOT, LINK.glow];
 const LINK = { base: [0.20, 0.18, 0.24], rim: [0.42, 0.40, 0.50], glow: [1.0, 0.56, 0.24] };
 export const CLAIM_BEATS = { sin: [0, 104], link: [56, 150] };
 
@@ -280,6 +291,13 @@ function claimPoints(game) {
   if (a.kind === "aurelia") {
     const [bx, by] = a.rig?.bell ?? [a.x + a.face * 42, a.feet - 8];
     return { c, a, chest: { x: a.x + a.face * 6, y: a.feet - 20 }, vessel: { x: p.x, y: p.feet - 10 }, floorLink: { x: bx, y: by }, over: { x: (a.x + p.x) / 2, y: Math.min(a.feet, p.feet) - 88 } };
+  }
+  // Midas-Vane kneels low, the ledger held out; his Remembrance lifts from the hand that holds it.
+  // It rises only 64 px, and never inside one of the chamber's light shafts, so it reads against the dark.
+  if (a.kind === "midas") {
+    let ox = (a.x + p.x) / 2;
+    for (const s of HOARD.shafts) if (Math.abs(ox - s) < 20) ox = s + (p.x < s ? -20 : 20);
+    return { c, a, chest: { x: a.x + a.face * 4, y: a.feet - 24 }, vessel: { x: p.x, y: p.feet - 10 }, floorLink: { x: a.x + a.face * 22, y: a.feet - 16 }, over: { x: ox, y: Math.min(a.feet, p.feet) - 64 } };
   }
   return {
     c, a, chest: { x: a.x + a.face * 6, y: a.feet - 34 }, vessel: { x: p.x, y: p.feet - 10 },
@@ -300,17 +318,19 @@ function linkAt(k, t) {
 export function drawClaim(rect, game) {
   const k = claimPoints(game);
   if (!k) return;
-  const t = k.c.age, { tick } = game, [SIN, SIN_HOT] = sinInk(k.c.wing), pride = k.c.wing === 1;
+  const t = k.c.age, { tick } = game, [SIN, SIN_HOT] = sinInk(k.c.wing), pride = k.c.wing === 1, greed = k.c.wing === 4;
   // The Sin: embers leaving the Keeper's chest along curving paths, each arriving at the Vessel. For
   // Aurelia they are the gilt feathers of her Pride.
   const [s0, s1] = CLAIM_BEATS.sin;
-  for (let i = 0; i < (pride ? 28 : 70); i++) {
+  for (let i = 0; i < (pride ? 28 : greed ? 40 : 70); i++) {
     const start = s0 + hash(i, 1) * (s1 - s0 - 30), life = 26 + hash(i, 2) * 10, u = (t - start) / life;
     if (u < 0 || u > 1) continue;
     const bow = (hash(i, 3) - 0.5) * (pride ? 130 : 70), e = ease(u);
     const x = k.chest.x + (k.vessel.x - k.chest.x) * e, y = k.chest.y + (k.vessel.y - k.chest.y) * e - Math.sin(u * Math.PI) * (24 + bow * 0.4);
     const ex = Math.round(x + Math.sin(u * Math.PI) * bow * 0.2), ey = Math.round(y);
     if (pride) { featherMote(rect, ex, ey, hash(i, 5) * 6 + t * (0.08 + hash(i, 6) * 0.08), 0.7 + 0.6 * u, u > 0.8 ? SIN_HOT : SIN); continue; }
+    // For Midas-Vane, the coins of his Greed, flipping as they go.
+    if (greed) { coinMote(rect, ex, ey, hash(i, 5) * 4 + t * (0.18 + hash(i, 6) * 0.12), 0.6 + 0.6 * u, u > 0.8 ? SIN_HOT : SIN); continue; }
     rect(ex, ey, 2, 2, u > 0.8 ? SIN_HOT : SIN, { z: 0.14, e: 1.3 + 0.7 * u });
     rect(ex - Math.sign(k.vessel.x - k.chest.x) * 2, ey + 1, 2, 1, SIN, { z: 0.141, e: 0.6 });   // its tail
   }
@@ -324,6 +344,11 @@ export function drawClaim(rect, game) {
   if (t >= CLAIM_BEATS.link[0]) {
     const l = linkAt(k, t), glow = 0.5 + 0.5 * Math.sin(tick * 0.2);
     if (pride) lowNote(rect, l.x, l.y, { tick });
+    else if (greed) {
+      // A dark halo behind it, so the penny holds against the gold of the shafts and the hoard.
+      for (let dy = -9; dy <= 9; dy++) { const w = Math.round(Math.sqrt(81 - dy * dy)); rect(l.x - w, l.y + dy, w * 2 + 1, 1, [0.04, 0.03, 0.05], { z: 0.1398 }); }
+      bentPenny(rect, l.x, l.y, { tick });
+    }
     // An upright oval iron link, 8 wide and 12 tall, 2 px thick, its hole open; an ember rim on
     // its outer edge, iron within, a dark inner edge so the hole reads.
     else for (let dy = -6; dy < 6; dy++) {

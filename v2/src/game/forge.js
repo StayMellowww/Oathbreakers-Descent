@@ -16,7 +16,9 @@ export const FORGING = { ticks: 170, blows: [34, 62, 90], rise: 104 };
 export const unspent = record => record.kills.filter(w => !record.spent[w]);
 export const weaponOf = wing => WEAPONS[wing + 1];
 // A Remembrance's name inside a sentence (the Fifth Link, not The Fifth Link).
-const named = wing => REMEMBRANCE_NAMES[wing].replace(/^The /, "the ");
+// Every Remembrance takes "the" in a sentence, named with it or not (the Bent Penny, 4.6e). A
+// future name that is a possessive (Someone's Thing) would need its own form here.
+const named = wing => `the ${REMEMBRANCE_NAMES[wing].replace(/^The /, "")}`;
 const pair = wing => /Blades$/.test(weaponOf(wing).name); // the one weapon that is two
 
 // Cassian's forge topic (story only, once a Keeper has fallen): the choice and its confirmations,
@@ -71,5 +73,5 @@ function confirm(game, talk, wing, choice) {
 // What Cassian says once the forging is done.
 export const FORGED_LINE = {
   weapon: wing => `There. The ${weaponOf(wing).name}, out of ${named(wing)}. Equip ${pair(wing) ? "them" : "it"} from your Armory, and mind you don't swing ${pair(wing) ? "them" : "it"} at my bellows.`,
-  ember: wing => `There. ${REMEMBRANCE_NAMES[wing]} is in you now, burning low. You'll carry a little more Soul for it. ${wing === 0 ? "A waste of good iron, if you ask me." : "A waste of good work, if you ask me."}`,
+  ember: wing => `There. ${named(wing).replace(/^t/, "T")} is in you now, burning low. You'll carry a little more Soul for it. ${wing === 0 ? "A waste of good iron, if you ask me." : "A waste of good work, if you ask me."}`,
 };
