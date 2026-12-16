@@ -1,6 +1,6 @@
 # Review: the Vault of Gilded Sorrow's sounds and Midas-Vane's theme (4.6f, 2026-12-16)
 
-Step 4.6f of [M4-BUILD](../design/M4-BUILD.md), built like the Spire's 4.5f ([review](m04-spire-cues.md)). The owner approved the FAL batch on 2026-12-16 ("Approve the batch"). It came to about $1.19 against an estimate of $1.21. The prompts, picks and processing are in [assets/audio/README.md](../../assets/audio/README.md#milestone-46f-the-vault-of-gilded-sorrow-and-midas-vane).
+Approved by the owner (2026-12-16). Step 4.6f of [M4-BUILD](../design/M4-BUILD.md), built like the Spire's 4.5f ([review](m04-spire-cues.md)). The owner approved the FAL batch on 2026-12-16 ("Approve the batch"). It came to about $1.19 against an estimate of $1.21. The prompts, picks and processing are in [assets/audio/README.md](../../assets/audio/README.md#milestone-46f-the-vault-of-gilded-sorrow-and-midas-vane).
 
 ## What was built
 

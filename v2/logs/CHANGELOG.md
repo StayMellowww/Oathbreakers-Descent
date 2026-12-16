@@ -835,4 +835,4 @@
 - A Vault bed (`bed-vault`) in all six Vault rooms, lower in the Hoard Chamber under his theme.
 - `tools/vault-cue-routes.mjs` (in the verifier) checks the beds, the theme, and two whole fights' cues in order.
 - Prompts, picks and processing are in `assets/audio/README.md`; the chosen originals are in `refs/locked/audio/`. [Review](../docs/reviews/m04-vault-cues.md)
-
+- The owner approved 4.6f (2026-12-16).
