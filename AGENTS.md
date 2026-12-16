@@ -10,7 +10,7 @@ V2 is a from-scratch rebuild on branch `v2/metroidvania`. All new work goes in `
 4. [`v2/docs/design/WORLD.md`](v2/docs/design/WORLD.md) — story, regions, room map.
 5. [`v2/logs/CHANGELOG.md`](v2/logs/CHANGELOG.md) and the latest file in [`v2/docs/reviews/`](v2/docs/reviews/).
 
-Stop after each milestone, show the result and wait for owner approval. Never start the next milestone without it.
+Stop after each milestone, show the result and wait for owner approval. Never start the next milestone without it. Once the owner approves a step or milestone, record the approval, commit it and push `v2/metroidvania` to `origin` (owner, 2026-12-15).
 
 ## Concept
 
