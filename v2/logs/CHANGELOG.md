@@ -819,3 +819,4 @@
 - The Vault route goes through his claim and the Door, then walks the chamber past him spent.
 - `tools/greed-routes.mjs` (in the verifier) checks the altar, seven claim endings, the Ledger, the forge, the chakram and the third boss in one story run.
 - Two critic rounds; no Must. [Review](../docs/reviews/m04-vault-rewards.md)
+- The owner approved 4.6e (2026-12-16).
