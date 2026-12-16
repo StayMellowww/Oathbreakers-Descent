@@ -777,3 +777,10 @@
 - 4.6a: the owner approved the reference batch; 24 images (about $0.64), critic picks locked as `vault-*.png` and `midas-turn.png`. [Review](../docs/reviews/m04-vault-references.md)
 - 4.6b: six Vault rooms (`vault-grids.mjs`, `vault-art.js`, Vault backdrops in `hub-backdrop.js`), Greed's arch in the East Walk as a paid gate, and the assay flue (passage 0-4) between the Counting Hall and the Assayer's Loft. The save gains `latches`: the Loft's hatch is barred in the story until the Vessel comes through from the Vault. `tools/vault-routes.mjs` proves the route both ways at zero Relics (46 checkpoints, 8 named climbs) and the latch. Three critic rounds; no open Must. [Review](../docs/reviews/m04-vault-rooms.md)
 - The owner approved 4.6b (2026-12-14).
+- 4.6c: the Brass Bailiff (Counting Hall) and the Coin Scarab (Hoard Descent landing).
+  - Code: `vault-actors.js` (behaviour) and `vault-actors-art.js` (art).
+  - Shield: actors can now carry a shield (`shield` in `actors.js`). Weapon strikes and techniques ring off it with the `shield` cue. The Chain-Whip pierces it, and arts and miracles pass it.
+  - Harmless states: actors can now have states that do no contact damage (`harmless`).
+  - Six new procedural cues.
+  - Proofs: the route fells both enemies with no Ward lost, and `vaultEnemies` in `tools/vault-routes.mjs` replays each one.
+  - Three critic rounds; no Must is open. [Review](../docs/reviews/m04-vault-teachers.md)

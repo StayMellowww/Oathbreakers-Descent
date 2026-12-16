@@ -25,6 +25,7 @@ import { drawMalakor, drawMalakorEffects, malakorLights } from "./malakor-art.js
 import { ARENA } from "./malakor.js";
 import { WARDEN } from "./actors.js";
 import { drawMoth, drawSentinel, spireActorLights } from "./spire-actors-art.js";
+import { drawBailiff, drawScarab, vaultActorLights } from "./vault-actors-art.js";
 import { aureliaLights, drawAurelia } from "./aurelia-art.js";
 import { claimLights, drawClaim } from "./altar-art.js";
 import { paintSaints, saintLights } from "./confession-art.js";
@@ -773,7 +774,7 @@ export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.cam
     if (d.kind === "splash") world.push({ x: h.x, y: h.feet - 4, radius: 60, color: FORGE, intensity: 1.6 * (1 - d.t / 10), shadow: false });
   }
   world.push(...saintLights(game));
-  world.push(...spireActorLights(room));
+  world.push(...spireActorLights(room), ...vaultActorLights(room));
   for (const a of room.actors ?? []) if (a.kind === "aurelia") world.push(...aureliaLights(a));
   if (spec.lights) world.push(...spec.lights(game));
   for (const d of room.doors) if (d.mode === "walk" && !spec.gates?.includes(d.id)) world.push({ x: d.x, y: d.feet - 18, radius: 60, color: [0.62, 0.60, 0.86], intensity: 0.7, shadow: false });
@@ -989,7 +990,7 @@ function drawWarden(rect, actor, tick) {
     for (let d = 12; d < reach; d += 6) rect(X(10 + d), F - 1, 2, 1, SLAG.glow, { z: 0.15, e: 0.15 * glow });
   }
 }
-export const ACTOR_ART = { warden: drawWarden, malakor: drawMalakor, sentinel: drawSentinel, moth: drawMoth, aurelia: drawAurelia };
+export const ACTOR_ART = { warden: drawWarden, malakor: drawMalakor, sentinel: drawSentinel, moth: drawMoth, aurelia: drawAurelia, bailiff: drawBailiff, scarab: drawScarab };
 
 // The boss seal: an iron portcullis dropping over the door (fast, then a bounce).
 function portcullis(rect, d, age, way) {

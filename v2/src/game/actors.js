@@ -8,6 +8,7 @@
 // Slag Warden (3.5) and Malakor (3.6) are kinds. Two plain kinds live here for the verifier.
 import { MOVE, hitsBox, perTick, rect } from "../engine/physics.js";
 import { MOTH, SENTINEL, mothInit, mothThink, sentinelBox, sentinelThink } from "./spire-actors.js";
+import { BAILIFF, SCARAB, bailiffShielded, bailiffThink, scarabHarmless, scarabThink } from "./vault-actors.js";
 import { M as MALAKOR, MALAKOR_LAST_LINE, malakorBox, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
 import { A, AURELIA_FRAME, aureliaDefeated, aureliaFall, aureliaInit, aureliaSpend, aureliaThink } from "./aurelia.js";
 
@@ -28,6 +29,10 @@ export const KINDS = {
   // The Gilded Spire's enemies (4.5c, spire-actors.js). 5 and 2 Oathblade hits.
   sentinel: { w: SENTINEL.w, h: SENTINEL.h, hp: SENTINEL.hp, contact: 1, heavy: true, think: sentinelThink, box: sentinelBox },
   moth: { w: MOTH.w, h: MOTH.h, hp: MOTH.hp, contact: 1, heavy: true, kinematic: true, think: mothThink, init: mothInit },
+  // The Vault's enemies (4.6c, vault-actors.js). 5 and 2 Oathblade hits. The Bailiff's shield turns
+  // strikes from the front; the Scarab on its back is harmless to touch.
+  bailiff: { w: BAILIFF.w, h: BAILIFF.h, hp: BAILIFF.hp, contact: 1, heavy: true, think: bailiffThink, shield: bailiffShielded },
+  scarab: { w: SCARAB.w, h: SCARAB.h, hp: SCARAB.hp, contact: 1, heavy: true, think: scarabThink, harmless: scarabHarmless },
   aurelia: { w: A.standing[0], h: A.standing[1], hp: A.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: AURELIA_FRAME, init: aureliaInit, think: aureliaThink, onDeath: aureliaDefeated, fallen: aureliaFall,
     guarded: a => a.state === "dormant", spend: aureliaSpend, claim: true },
@@ -65,6 +70,8 @@ export class Actor {
   get box() { return this.spec.box ? this.spec.box(this) : rect(this.b.x, this.b.y, this.b.w, this.b.h); }
   // A kind may be out of reach for a while (Malakor before the reveal and through the roar).
   get canTakeHit() { return this.alive && !this.spec.guarded?.(this); }
+  // A shield turns the Vessel's strikes (weapons.js strikeTarget) unless the weapon pierces it.
+  get shielded() { return Boolean(this.spec.shield?.(this)); }
   // Gone from the room: dead and faded out.
   get gone() { return !this.alive && this.dying <= 0; }
 
@@ -107,7 +114,7 @@ export class Actor {
     this.b.grounded = contact.grounded;
     if (contact.grounded || contact.ceiling) this.b.vy = 0;
     // Contact costs one Ward (never blockable); the Vessel's hurt immunity covers repeats.
-    if (this.spec.contact && hitsBox(this.box, player.b)) player.hurt(this.spec.contact * 8, this.x, false);
+    if (this.spec.contact && !this.spec.harmless?.(this) && hitsBox(this.box, player.b)) player.hurt(this.spec.contact * 8, this.x, false);
   }
 
   // Hits taken in the last `ticks` ticks (for stagger: 5 within 120 makes Malakor kneel).

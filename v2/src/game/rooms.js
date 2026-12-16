@@ -257,6 +257,8 @@ const layouts = {
       3: { to: "assayers-loft", door: 1, mode: "enter", face: -1, latch: "0-4", latchSide: true },
     },
     climbs: [{ name: "Auditors' dais, west face", x: 768, side: 1, from: 288, to: 208 }],
+    // The Brass Bailiff walks the counting floor, its reach clear of the arch door and the dais climb.
+    actors: [{ id: "bailiff-floor", kind: "bailiff", x: 560, feet: 288, face: -1, patrol: [480, 660] }],
   },
   "balance-bridge": {
     name: "Balance Bridge", grid: balanceBridgeGrid, art: "vault", wing: 4,
@@ -289,6 +291,8 @@ const layouts = {
       { name: "Strongbox stack, west face", x: 432, side: 1, from: 320, to: 32 },
       { name: "Strongbox stack, east face", x: 504, side: -1, from: 320, to: 32 },
     ],
+    // The Coin Scarab skitters on the side landing; its roll stops at the landing's edge.
+    actors: [{ id: "scarab-landing", kind: "scarab", x: 100, feet: 264, face: 1, patrol: [40, 200] }],
   },
   "hoard-chamber": {
     name: "The Hoard Chamber", grid: hoardChamberGrid, art: "vault", wing: 4,

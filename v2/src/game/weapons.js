@@ -14,9 +14,11 @@ export function directedStrike(id,frame,x,y,facing,up) {
   }
   return rotate(strike.shape);
 }
-export function strikeTarget(shape,target,weaponId) {
+// A shield (4.6c) turns weapon strikes and techniques unless the weapon pierces it; the Soul arts
+// and miracles pass it (`pierce`).
+export function strikeTarget(shape,target,weaponId,pierce=false) {
   return Boolean(shape&&target&&target.hp>0&&target.canTakeHit!==false&&
-    (!target.shielded||WEAPONS[weaponId]?.shieldPierce)&&hitsBox(shape,target.box));
+    (!target.shielded||pierce||WEAPONS[weaponId]?.shieldPierce)&&hitsBox(shape,target.box));
 }
 export function equipWeapon(state,slot,id,owned) {
   if(![0,1].includes(slot)||!owned(state,id))throw new Error("Weapon unavailable.");

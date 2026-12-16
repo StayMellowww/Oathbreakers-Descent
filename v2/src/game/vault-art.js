@@ -420,7 +420,7 @@ export const VAULT_ROOMS = {
         else rect(464, top + 5, 5, 4, BRASS.base, { ...sm, e: 0.06 });
         y = top;
       }
-      coinHeap(rect, 8, 232, 264, 18, 31); coinHeap(rect, 240, 430, 320, 20, 32); coinHeap(rect, 504, 632, 320, 16, 33);
+      coinHeap(rect, 8, 44, 264, 14, 31); coinHeap(rect, 200, 232, 264, 6, 35); coinHeap(rect, 240, 430, 320, 20, 32); coinHeap(rect, 504, 632, 320, 16, 33);
       strongbox(rect, 300, 320, 22, 14, true); strongbox(rect, 372, 320, 26, 16, true);
       coinHeap(rect, 436, 500, 32, 8, 34, 0.19);
     },

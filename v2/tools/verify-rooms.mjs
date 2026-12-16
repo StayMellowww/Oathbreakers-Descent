@@ -24,7 +24,7 @@ import { forgeChecks } from "./forge-routes.mjs";
 import { cueChecks } from "./cue-routes.mjs";
 import { spireCueChecks } from "./spire-cue-routes.mjs";
 import { spireCampaign, spireRespawn } from "./spire-campaign.mjs";
-import { VAULT_ROOMS, vaultLatch, vaultRooms, vaultRoute } from "./vault-routes.mjs";
+import { VAULT_ROOMS, vaultEnemies, vaultLatch, vaultRooms, vaultRoute } from "./vault-routes.mjs";
 import { extentChecks } from "./malakor-extent.mjs";
 import { campaignRoute } from "./campaign-routes.mjs";
 import { doorChecks, liftChecks, oldSaveChecks, openingChecks } from "./door-routes.mjs";
@@ -1001,7 +1001,7 @@ const result = {
   oldSaves: oldSaveChecks(),
   opening: openingChecks(),
   spireRooms: spireRooms(), spire: spireRoute(), spireEnemies: spireEnemies(), spireArt: hubArt(SPIRE_ROOMS),
-  vaultRooms: vaultRooms(), vault: vaultRoute(), vaultLatch: vaultLatch(), vaultArt: hubArt(VAULT_ROOMS),
+  vaultRooms: vaultRooms(), vault: vaultRoute(), vaultLatch: vaultLatch(), vaultArt: hubArt(VAULT_ROOMS), vaultEnemies: vaultEnemies(),
   pride: prideChecks(),
 };
 if (values.out) {
@@ -1013,5 +1013,5 @@ console.log(`Verified ${result.rooms.length} rooms within ${MAX_ROOM_ROWS} rows,
 console.log(`Verified Aurelia across ${result.aurelia.standing} standing positions, ${result.aurelia.claims.climbs} claims, ${result.aurelia.thresholds} threshold cases and ${result.aurelia.clears.length} zero-Ward-loss clears; a practised clear takes ${result.aurelia.pace} s. Shrine retry ${result.aurelia.retryTicks} ticks.`);
 console.log(`Verified Pride's altar, Aurelia's claim from ${result.pride.claim.cases} endings (her win kept when the Vessel leaves or falls), Ansel's Hymnal, the Wing-Blades' forging and two beats, and the second boss in one story run (${result.pride.run.checkpoints} checkpoints, ${result.pride.run.seconds} s).`);
 console.log(`Verified the Spire's sounds: a bed in each of its ${result.spireCues.beds} rooms, her theme replacing the drone once decoded, her Hymn's held note always stopped, and in ${result.spireCues.fights} whole fights (${result.spireCues.cues} cues) the seal, the reveal and the fall in order and every blow after its tell, at least ${Math.min(...Object.values(result.spireCues.leads))} ticks ahead.`);
-console.log(`Verified the Vault of Gilded Sorrow route both ways (${result.vaultRooms.length} rooms, ${result.vault.checkpoints.length} checkpoints, ${result.vault.climbs.length} named wall climbs, ${result.vault.wallJumps} kicks, zero Relics) with its art lit within the light budget, and the assay flue walked both ways to the Assayer's Loft; in the story the Loft's hatch stays barred until the Vessel comes through from the Vault, saved at once (${result.vaultLatch.latched.join(", ")}) and kept across a reload.`);
+console.log(`Verified the Vault of Gilded Sorrow route both ways (${result.vaultRooms.length} rooms, ${result.vault.checkpoints.length} checkpoints, ${result.vault.climbs.length} named wall climbs, ${result.vault.wallJumps} kicks, zero Relics, the Brass Bailiff felled twice and the Coin Scarab once without a Ward lost) with its art lit within the light budget, the Vault's enemies replayed (Bailiff tell ${result.vaultEnemies.bailiff.tell} ticks, its flail landing wherever it is raised at a Vessel standing still, the shield turning a strike from the front and not one from behind, the Chain-Whip piercing it; Scarab tell ${result.vaultEnemies.scarab.tell} ticks, its roll never leaving the landing, harmless on its back), and the assay flue walked both ways to the Assayer's Loft; in the story the Loft's hatch stays barred until the Vessel comes through from the Vault, saved at once (${result.vaultLatch.latched.join(", ")}) and kept across a reload.`);
 console.log(`Verified both bosses in one story run: New Game, Malakor and home (${result.spireCampaign.first.seconds} s), then Continue, the Wings given at Pride's altar, the Spire, Aurelia, her claim and the lift home (${result.spireCampaign.checkpoints} checkpoints, ${result.spireCampaign.doors} doors, ${result.spireCampaign.wallJumps} wall jumps, ${result.spireCampaign.seconds} s, no Ward lost), and Continue again finding both Keepers down, both locks broken and both Remembrances unspent; the Spire's Sentinel and Moth stay down through doors and return on a rest or a death (${result.spireRespawn.length} cases).`);

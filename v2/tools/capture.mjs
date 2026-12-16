@@ -296,6 +296,15 @@ async function capture() {
     ["vault-descent-foot", "Hoard Descent, foot: the side landing and the strongbox stack", "hub:hoard-descent-foot:300:320"],
     ["vault-chamber", "The Hoard Chamber: the hanging scale and the strongbox doors", "hub:hoard-chamber:250:312"],
     ["vault-flue-loft", "The Assayer's Loft: the flue's hatch, barred from the far side", "hub:assayers-loft:470:320"],
+    // Milestone 4.6c: the Vault's enemies.
+    ["vault-bailiff-guard", "Counting Hall: the Brass Bailiff on guard behind its coin shield", "hub:counting-hall:470:288:t20"],
+    ["vault-bailiff-tell", "Counting Hall: the Bailiff's tell, the flail heaved overhead", "hub:counting-hall:470:288:t90"],
+    ["vault-bailiff-slam", "Counting Hall: the flail coming down over the shield", "hub:counting-hall:470:288:t102"],
+    ["vault-bailiff-open", "Counting Hall: the punish, the flail in the floor and the shield swung back", "hub:counting-hall:470:288:t125"],
+    ["vault-scarab-walk", "Hoard Descent foot: the Coin Scarab on the side landing", "hub:hoard-descent-foot:300:320:t20"],
+    ["vault-scarab-tell", "Hoard Descent foot: the Scarab rears, its shell split", "hub:hoard-descent-foot:170:264:t26"],
+    ["vault-scarab-roll", "Hoard Descent foot: the low roll along the landing", "hub:hoard-descent-foot:170:264:t38"],
+    ["vault-scarab-skid", "Hoard Descent foot: the punish, the Scarab on its back", "hub:hoard-descent-foot:120:264:t80"],
     // Milestone 4.5c: the Spire's enemies.
     ["spire-sentinel-guard", "Choir Landing: the Choir Sentinel on guard", "hub:choir-landing:370:272:t20"],
     ["spire-sentinel-tell", "Choir Landing: the Sentinel's tell, the halberd heaved overhead", "hub:choir-landing:432:272:t31"],

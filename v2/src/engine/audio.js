@@ -103,6 +103,15 @@ export const FOLEY = {
   "moth-tell": (a) => { for (const t of [0, .16, .32]) a.tone(1480, .03, t, .1, "sine", a.combat); a.hiss(3600, 2400, .03, .4); },
   "moth-dive": (a) => { a.glide(1500, 620, .05, 0, .35, "sine"); a.hiss(3200, 900, .08, .3); },
   "moth-ring": (a) => { a.tone(740, .07, 0, .9, "sine", a.combat); a.tone(1790, .03, 0, .6, "sine", a.combat); a.tone(2240, .015, 0, .4, "sine", a.combat); },
+  // 4.6c: the Vault's enemies. The Bailiff: brass plates and a creaking haft as the flail goes up,
+  // a heavy floor-strike and scattered coin as it lands, a flat ring when its shield turns a blow.
+  // The Scarab: shell plates parting with a dry rattle, a rolling clatter, a spinning tick on its back.
+  "bailiff-tell": (a) => { a.glide(110, 170, .05, 0, .55, "triangle"); a.hiss(1400, 700, .06, .4); a.tone(330, .02, .1, .3, "square", a.combat); },
+  "bailiff-slam": (a) => { a.tone(58, .14, 0, .35, "sine", a.combat); a.hiss(1200, 150, .18, .25); for (const t of [.06, .1, .15]) a.tone(1900 + t * 4000, .02, t, .08, "sine", a.combat); },
+  "shield": (a) => { a.tone(520, .07, 0, .35, "triangle", a.combat); a.tone(1310, .03, 0, .25, "sine", a.combat); a.hiss(4200, 2000, .05, .08); },
+  "scarab-tell": (a) => { for (const t of [0, .07, .14, .21]) a.hiss(5200, 3000, .04, .04); a.tone(260, .02, .05, .25, "square", a.combat); },
+  "scarab-roll": (a) => { a.hiss(2600, 1200, .12, .4); a.glide(240, 180, .04, 0, .4, "triangle"); },
+  "scarab-skid": (a) => { a.hiss(3000, 600, .1, .2); for (const t of [.05, .12, .2, .3]) a.tone(2100, .02, t, .05, "sine", a.combat); },
   "cart-bump": (a) => { a.tone(70, .08, 0, .25, "triangle", a.combat); a.hiss(800, 200, .12, .2); a.tone(210, .03, .01, .15, "sine", a.combat); },
   "drip": (a, d) => {
     const near = 1 - Math.min(1, (d.distance ?? 0) / 420);

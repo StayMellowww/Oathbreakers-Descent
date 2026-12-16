@@ -1,6 +1,6 @@
 import { CONFIG } from "../config.js";
 import { ageGallery } from "./levels/arenas.js";
-import { MOVE, perTick, scaleLegacy, stepBody, launch, circle, rect } from "../engine/physics.js";
+import { MOVE, perTick, scaleLegacy, stepBody, launch, circle, rect, hitsBox } from "../engine/physics.js";
 import { caps } from "./progression.js";
 import { WEAPONS, directedStrike, strikeTarget, makeTechniques, moveTechnique } from "./weapons.js";
 import { DASH_FREEZE, DASH_TICKS, shadowThrust, RELICS } from "./armory.js";
@@ -239,6 +239,8 @@ export class Player {
         for(const t of targets){
           const done=a.struck.get(t)??new Set();
           if(!done.has(beat)&&strikeTarget(shape,t,a.id)){done.add(beat);a.struck.set(t,done);a.beats.add(beat);this.melee(t,a,w.power);}
+          // A shield turns it (4.6c): a ring of brass, the Vessel pushed back, nothing dealt.
+          else if(!done.has(beat)&&t.shielded&&t.hp>0&&!WEAPONS[a.id]?.shieldPierce&&hitsBox(shape,t.box)){done.add(beat);a.struck.set(t,done);t.ward=10;this.pushX=-a.face*scaleLegacy(2.2);this.impact=Math.max(this.impact,6);this.cue("shield");}
         }
       }
     }
@@ -246,12 +248,12 @@ export class Player {
     if(a?.kind==="art"&&a.age===16){
       const width = scaleLegacy(40), height = scaleLegacy(24);
       const shape = rect(this.x + (a.face < 0 ? -width : 0), this.feet - height, width, height);
-      for(const t of targets)if(strikeTarget(shape,t,a.id))this.melee(t,a,1.8);
+      for(const t of targets)if(strikeTarget(shape,t,a.id,true))this.melee(t,a,1.8);
     }
     if(a?.kind==="miracle"&&a.age===10){
       this.flare=16;
       const burst=circle(this.x,this.feet-scaleLegacy(12),scaleLegacy(65));
-      for(const t of targets)if(strikeTarget(burst,t,a.id))this.hit(t,c.power*1.2,w.hitStopMs);
+      for(const t of targets)if(strikeTarget(burst,t,a.id,true))this.hit(t,c.power*1.2,w.hitStopMs);
     }
     if(a?.kind==="focus"&&a.age===48){this.soul-=18;this.hp=Math.min(c.hp,this.hp+1);this.cue(this.has("chalice")?"focus":"organ");}
     if(a?.kind==="focus"&&a.age===54&&this.has("chalice"))this.hp=Math.min(c.hp,this.hp+1);
@@ -261,6 +263,8 @@ export class Player {
     for(const e of this.effects){
       const shape=moveTechnique(e,this.b,room.map);
       for(const t of targets){
+        // A technique that meets a shield is turned with the same ring, and spent on it.
+        if(!e.done&&!e.hits.has(t)&&t.shielded&&t.hp>0&&!WEAPONS[e.id]?.shieldPierce&&hitsBox(shape,t.box)){e.hits.add(t);t.ward=10;this.cue("shield");if(e.kind==="feather"||e.kind==="splinter")e.done=true;continue;}
         if(e.done||!strikeTarget(shape,t,e.id)||e.hits.has(t))continue;
         this.hit(t,e.factor*e.power,WEAPONS[e.id].hitStopMs);e.hits.add(t);
         if(e.kind==="bite")this.leech=this.tick+12;

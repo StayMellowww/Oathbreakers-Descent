@@ -13,6 +13,61 @@ import { gateBarred } from "../src/game/altar.js";
 import { Saves, memoryStore, newCampaign, validate } from "../src/engine/storage.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
+import { BAILIFF, SCARAB } from "../src/game/vault-actors.js";
+
+// The answers the Vault's enemies teach (4.6c), on a hubDriver.
+export function vaultMoves(d) {
+  const { input, settle } = d, p = () => d.game.player, find = id => d.game.room.actors.find(a => a.id === id);
+  const strike = (a, near, far) => {
+    const dx = a.x - p().x, gap = Math.abs(dx), dir = Math.sign(dx) || 1;
+    if (gap > far) return input(1, dir);
+    if (gap < near) return input(1, -dir);
+    if (p().b.facing !== dir) return input(1, dir);
+    return input(1, 0, p().action ? {} : { command: "attack" });
+  };
+  // Stand off past the flail's reach; when it is stuck in the floor, close and strike.
+  function bailiff(id) {
+    const out = { slams: 0, warded: 0, start: d.game.tick };
+    let was = null;
+    for (let i = 0; i < 5000; i++) {
+      const a = find(id);
+      if (!a?.alive) { settle(); return { ...out, ticks: d.game.tick - out.start }; }
+      if (a.state === "slam" && was !== "slam") out.slams++;
+      if (a.ward === 10) out.warded++;
+      was = a.state;
+      const gap = Math.abs(a.x - p().x), dir = Math.sign(a.x - p().x) || 1;
+      const lunge = BAILIFF.step * BAILIFF.steps, safe = BAILIFF.w / 2 + lunge + BAILIFF.reach + 14;
+      if (!p().b.grounded) { input(1, 0); continue; }
+      if (a.state === "recover" && a.timer < BAILIFF.recover - 12) { strike(a, 18, 28); continue; }
+      // The tell: back off past the lurch and the flail.
+      if (a.state === "tell" || a.state === "slam") { input(1, gap < safe ? -dir : 0); continue; }
+      // Otherwise walk in until it raises the flail.
+      input(1, gap > safe - 22 ? dir : 0);
+    }
+    throw new Error(`The duel with ${id} did not end`);
+  }
+  // Face it; as its rearing ends, jump the roll; strike while it lies on its back. Between its
+  // rolls, keep inside `lane` so the jump lands on the landing, not off its edge.
+  function scarab(id, lane = [-Infinity, Infinity]) {
+    const out = { jumps: 0, start: d.game.tick };
+    for (let i = 0; i < 5000; i++) {
+      const a = find(id);
+      if (!a?.alive) { settle(); return { ...out, ticks: d.game.tick - out.start }; }
+      const gap = Math.abs(a.x - p().x), dir = Math.sign(a.x - p().x) || 1;
+      if (!p().b.grounded) { input(1, 0); continue; }
+      if (a.state === "tell" && a.timer >= SCARAB.tell - 3) { out.jumps++; input(1, 0, { jump: true }); continue; }
+      if (a.state === "tell" || a.state === "roll") { input(1, p().b.facing !== dir ? dir : 0); continue; }
+      if (a.state === "skid" && a.timer < SCARAB.skid - 8) { strike(a, 14, 22); continue; }
+      // Back off as it rights itself (it is dangerous again once on its feet), then hold the lane.
+      if (gap < 50) { input(1, -dir); continue; }
+      if (p().x > lane[1]) { input(1, -1); continue; }
+      if (p().x < lane[0]) { input(1, 1); continue; }
+      input(1, gap > 70 ? dir : p().b.facing !== dir ? dir : 0);
+    }
+    throw new Error(`The duel with ${id} did not end`);
+  }
+  return { bailiff, scarab };
+}
 
 export const VAULT_ROOMS = ["counting-hall", "balance-bridge", "ledger-room", "hoard-descent", "hoard-descent-foot", "hoard-chamber"];
 
@@ -39,6 +94,8 @@ export function vaultRoute() {
   climb(826, 850); walk(920); mark("Greed's arch", "east-walk", 152, 920);
   door(enter, "counting-hall");
   mark("Counting Hall, the arch door", "counting-hall", 288, 52);
+  const foes = vaultMoves(d), duels = {};
+  walk(400); duels.bailiff = foes.bailiff("bailiff-floor"); mark("The Brass Bailiff felled", "counting-hall", 288);
   walk(500); mark("The counting floor", "counting-hall", 288);
   named("Auditors' dais, west face");
   walk(836); mark("The flue's hatch on the dais", "counting-hall", 208, 836);
@@ -73,6 +130,7 @@ export function vaultRoute() {
   named("Strongbox stack, east face");
   walk(400); descend(300, 320); mark("Over the hoard to the west floor", "hoard-descent-foot", 320);
   named("Side landing, east face");
+  duels.scarab = foes.scarab("scarab-landing", [40, 196]); mark("The Coin Scarab felled", "hoard-descent-foot", 264);
   walk(120); mark("The side landing", "hoard-descent-foot", 264);
   walk(220); descend(300, 320);
   named("Strongbox stack, west face");
@@ -101,7 +159,10 @@ export function vaultRoute() {
   named("Chasm, west break pier");
   door(() => walk(0), "counting-hall");
   mark("Counting Hall from the bridge", "counting-hall", 208, 928);
-  walk(700); descend(600, 288); walk(52); mark("Off the dais to the arch door", "counting-hall", 288, 52);
+  // Rested since, the Bailiff walks its beat again: felled a second time on the way out.
+  walk(700); descend(600, 288);
+  duels.bailiffAgain = foes.bailiff("bailiff-floor"); mark("The Bailiff felled again", "counting-hall", 288);
+  walk(52); mark("Off the dais to the arch door", "counting-hall", 288, 52);
   door(enter, "east-walk");
   mark("East Walk from Greed's arch", "east-walk", 152, 924);
   input(10);
@@ -109,7 +170,7 @@ export function vaultRoute() {
   for (const id of VAULT_ROOMS) for (const c of buildRoom(id).climbs) {
     assert(used.some(u => u.room === id && u.name === c.name), `${id}: the climb ${c.name} is never used`);
   }
-  return { checkpoints: d.checkpoints, doors: d.doors, climbs: used, wallJumps: d.wallJumps, ticks: d.game.tick };
+  return { checkpoints: d.checkpoints, doors: d.doors, climbs: used, wallJumps: d.wallJumps, ticks: d.game.tick, duels };
 }
 
 // Doors lead to doors that lead back; stacked neighbours leave matching openings in their shared
@@ -173,4 +234,105 @@ export function vaultLatch() {
   assert.deepEqual(validate(old).latches, [], "A record from before 4.6b loads with no passage open");
   assert.throws(() => validate({ ...newCampaign(), latches: ["9-9"] }), /latches/, "An unknown passage is refused");
   return { latched: disk.load().latches, arrival: arrivalAt(buildRoom("assayers-loft"), 1) };
+}
+
+// Each enemy replayed (4.6c): placed clear of arrivals and climbs; its whole tell before its blow;
+// standing still costs a Ward; its answer costs none; its punish long enough to use.
+export function vaultEnemies() {
+  const out = {}, run = (id, x, feet) => { const d = hubDriver(new Practice(() => {}, id), { soulFree: true }); d.game.player.place(x, feet); return d; };
+  const trace = (g, a, n, act = () => ({ move: 0 })) => {
+    const log = { at: {}, ticks: {}, hurt: null }, hp = g.player.hp;
+    for (let i = 0; i < n; i++) {
+      g.step(act(i)); log.ticks[a.state] = (log.ticks[a.state] ?? 0) + 1; log.at[a.state] ??= i;
+      if (log.hurt === null && g.player.hp < hp) log.hurt = i;
+    }
+    return log;
+  };
+  // Brass Bailiff.
+  {
+    const room = buildRoom("counting-hall"), s = room.actorSpecs.find(a => a.kind === "bailiff");
+    const reach = BAILIFF.w / 2 + BAILIFF.step * BAILIFF.steps + BAILIFF.reach, lo = s.patrol[0] - reach, hi = s.patrol[1] + reach;
+    const clear = [...room.doors.filter(x => x.feet === 288).map(x => ["door " + x.id, arrivalAt(room, x.id).x]), ["dais climb", 768 - 6]];
+    for (const [what, x] of clear) assert(x + 6 < lo || x - 6 > hi, `The Bailiff's reach (${lo}–${hi}) covers the ${what} at ${x}`);
+    const g = run("counting-hall", 490, 288).game, a = g.room.actors[0], log = trace(g, a, 120);
+    assert.equal(log.at.slam - log.at.tell, BAILIFF.tell, "The Bailiff's whole tell comes before its slam");
+    assert(log.hurt !== null && log.hurt > log.at.slam, "Standing in front of the Bailiff costs a Ward");
+    assert(BAILIFF.recover >= 40, "The flail stays in the floor long enough to punish");
+    // Anywhere it raises the flail at a Vessel standing still, the flail lands on it.
+    let raised = 0;
+    for (let x = 420; x <= 540; x += 4) {
+      const h = run("counting-hall", x, 288).game, b = h.room.actors[0]; let told = false, hit = false;
+      for (let i = 0; i < 400 && !(told && b.state === "recover"); i++) { h.step({ move: 0 }); if (b.state === "tell") told = true; if (h.player.hp < 3) hit = true; }
+      if (told) { raised++; assert(hit, `The Bailiff raised its flail at a Vessel standing at ${x} and missed`); }
+    }
+    assert(raised > 10);
+    // From any distance it swings at, a Vessel that starts backing away 8 ticks into the tell is clear.
+    let escapes = 0;
+    for (let gap = 14; gap <= 74; gap += 4) {
+      const h = new Practice(() => {}, "counting-hall"), b = h.room.actors[0];
+      b.b.x = 560 - b.b.w / 2; b.face = -1; h.player.place(560 - gap, 288);
+      let told = -1;
+      for (let i = 0; i < 300; i++) {
+        if (b.state === "tell" && told < 0) told = i;
+        h.step({ move: told >= 0 && i >= told + 8 && b.state !== "recover" ? -1 : 0 });
+        if (b.state === "recover") break;
+      }
+      assert(told >= 0 && h.player.hp === 3, `Backing off from ${gap} px, 8 ticks into the tell, still costs a Ward`); escapes++;
+    }
+    // The shield: from the front, on guard, a strike rings off it; from behind, or in the punish, it lands.
+    const struck = (x, face, setup = () => {}) => {
+      const h = new Practice(() => {}, "counting-hall"), b = h.room.actors[0]; b.patrol = [560, 560]; b.face = -1; setup(h, b);
+      h.player.place(x, 288); h.player.b.facing = face; const cues = []; const pc = h.player.cue; h.player.cue = (c, ...r) => { cues.push(c); return pc?.call(h.player, c, ...r); };
+      for (let i = 0; i < 16; i++) h.step({ move: 0, command: i === 0 ? "attack" : undefined });
+      return { lost: b.maxHp - b.hp, shield: cues.includes("shield") };
+    };
+    const front = struck(540, 1), back = struck(580, -1);
+    assert(front.lost === 0 && front.shield, "A strike from the front rings off the shield");
+    assert(back.lost > 0 && !back.shield, "A strike from behind lands");
+    const whip = struck(540, 1, h => { h.player.state.slots = [1, 0]; h.player.state.active = 0; });
+    assert(whip.lost > 0 && !whip.shield, "The Chain-Whip pierces the shield");
+    out.bailiff = { tell: BAILIFF.tell, recover: BAILIFF.recover, reach: [lo, hi], raised, escapes, front, back, whip };
+    const d = run("counting-hall", 420, 288), duel = vaultMoves(d).bailiff("bailiff-floor");
+    assert.equal(d.game.player.hp, 3, "The Bailiff's duel costs no Ward"); assert(duel.slams > 0);
+    out.bailiff.duel = duel;
+  }
+  // Coin Scarab.
+  {
+    const room = buildRoom("hoard-descent-foot"), s = room.actorSpecs.find(a => a.kind === "scarab");
+    const g = run("hoard-descent-foot", 170, 264).game, a = g.room.actors[0], log = trace(g, a, 120);
+    assert.equal(log.at.roll - log.at.tell, SCARAB.tell, "The Scarab's whole tell comes before its roll");
+    assert(log.hurt !== null && log.hurt >= log.at.roll, "Standing in its path costs a Ward");
+    assert(SCARAB.skid >= 40, "It lies on its back long enough to punish");
+    // On its back it is harmless to touch.
+    { const h = run("hoard-descent-foot", 200, 264).game, b = h.room.actors[0];
+      for (let i = 0; i < 200 && b.state !== "skid"; i++) { h.player.hp = 3; h.player.invul = 0; h.step({ move: 0 }); }
+      h.player.hp = 3; h.player.invul = 0; h.player.place(b.x, 264);
+      for (let i = 0; i < 10; i++) h.step({ move: 0 });
+      assert.equal(h.player.hp, 3, "Touching the Scarab on its back costs nothing");
+      // Standing on it through the rest of the skid and as it rights itself: it waits for the Vessel to step off.
+      for (let i = 0; i < 160; i++) { h.step({ move: 0 }); assert.equal(h.player.hp, 3, `A Vessel standing on the righting Scarab took a Ward (${b.state})`); }
+      assert.equal(b.state, "right", "It stays on its back while the Vessel stands on it");
+      for (let i = 0; i < 60 && b.state === "right"; i++) h.step({ move: 1 });
+      assert.equal(h.player.hp, 3, "Stepping off it costs nothing"); }
+    // It never rolls off its landing, from anywhere it can start.
+    let rolls = 0;
+    for (let x = 30; x <= 226; x += 14) for (const from of [s.patrol[0], s.x, s.patrol[1]]) {
+      const h = run("hoard-descent-foot", x, 264).game, b = h.room.actors[0]; b.b.x = from - b.b.w / 2;
+      for (let i = 0; i < 260; i++) { h.player.hp = 3; h.step({ move: 0 }); if (b.state === "skid") { rolls++; break; } }
+      assert(Math.abs(b.feet - 264) < 1e-6 && b.x > 8 && b.x < 232, `The Scarab left its landing (${b.x.toFixed(0)}, ${b.feet})`);
+    }
+    assert(rolls > 20);
+    // Anywhere it rears at a Vessel standing still, its roll reaches it.
+    let reared = 0;
+    for (let x = 30; x <= 226; x += 6) {
+      const h = run("hoard-descent-foot", x, 264).game, b = h.room.actors[0]; let told = false, hit = false;
+      for (let i = 0; i < 200 && !(told && b.state === "skid"); i++) { h.step({ move: 0 }); if (b.state === "tell") told = true; if (h.player.hp < 3) hit = true; }
+      if (told) { reared++; assert(hit, `The Scarab rolled at a Vessel standing at ${x} and missed`); }
+    }
+    assert(reared > 10);
+    const d = run("hoard-descent-foot", 200, 264), duel = vaultMoves(d).scarab("scarab-landing", [40, 196]);
+    assert.equal(d.game.player.hp, 3, "The Scarab's duel costs no Ward"); assert(duel.jumps > 0);
+    out.scarab = { tell: SCARAB.tell, skid: SCARAB.skid, rolls, reared, duel };
+  }
+  return out;
 }
