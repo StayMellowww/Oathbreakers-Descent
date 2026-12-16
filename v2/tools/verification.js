@@ -2,6 +2,7 @@
 import { backdropKey, fallRects, greatWindowRect } from "../src/game/hub-backdrop.js";
 import { speakerX } from "../src/game/npcs.js";
 import { ARENA } from "../src/game/malakor.js";
+import { midasStart } from "../src/game/midas.js";
 import { newCampaign } from "../src/engine/storage.js";
 import { CLAIM } from "../src/game/altar.js";
 import { RELICS } from "../src/game/armory.js";
@@ -180,6 +181,43 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       game.room.sealed = true; game.room.sealedAt = -100;
       for (let i = 0; i < 900 && !(a.move === move && a.state === state && a.timer >= Number(timer)); i++) { player.hp = 3; game.step({ move: 0 }); }
       if (a.move !== move || a.state !== state) throw new Error(`Aurelia never reached ${name}`);
+      camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("midas:")) {
+      // midas:<move|state>:<state>:<timer>:<vessel x>[:p2][:x<boss x>][:c<coins>][:f<face>] starts that
+      // move of Midas-Vane's fight (4.6d) with the Vessel standing still (kept whole), and plays it to
+      // that tick of that state. dormant, reveal, kneel and defeated are posed directly.
+      const [, move, state, timer, vx, ...flags] = name.split(":");
+      game.enter("hoard-chamber");
+      if (!flags.includes("zero")) player.state.gates = [];
+      player.place(Number(vx), 312); player.b.facing = -1;
+      game.step({ move: 0 });
+      const a = game.room.actors.find(a => a.kind === "midas"), t = Number(timer);
+      const bx = Number(flags.find(f => /^x\d+$/.test(f))?.slice(1) ?? 340);
+      const coins = Number(flags.find(f => /^c\d+$/.test(f))?.slice(1) ?? 0);
+      a.b.x = bx - a.b.w / 2;
+      const two = flags.includes("p2");
+      if (["dormant", "reveal"].includes(move)) {
+        if (move === "reveal") { for (let i = 0; i < 400 && a.state === "dormant"; i++) { player.place(170, 312); game.step({ move: 0 }); } }
+        for (let i = 0; i < 400 && !(a.state === state && a.timer >= t); i++) { player.place(Number(vx), 312); game.step({ move: 0 }); }
+      } else {
+        Object.assign(a, { revealed: -1000, opener: 3, phase: two ? 2 : 1, face: Number(flags.find(f => /^f-?1$/.test(f))?.slice(1) ?? (Math.sign(player.x - bx) || -1)) });
+        if (two) a.hp = a.seenHp = a.maxHp / 2 - 20;
+        game.room.sealed = true; game.room.sealedAt = -100;
+        a.coins = Array.from({ length: coins }, (_, i) => ({ x: 160 + i * (320 / Math.max(1, coins - 1)) + (Math.abs(160 + i * (320 / Math.max(1, coins - 1)) - bx) < 24 ? 30 : 0), x0: 0, rise0: 0, t: 99, id: i }));
+        if (move === "kneel" || move === "defeated") {
+          if (move === "defeated") { a.hp = 0; game.step({ move: 0 }); for (let i = 0; i < t; i++) game.step({ move: 0 }); }
+          else { a.hits = [game.tick, game.tick, game.tick, game.tick, game.tick]; a.staggerFrom = -1; a.state = "ready"; a.timer = 0; game.step({ move: 0 }); for (let i = 0; i < t; i++) { player.place(Number(vx), 312); player.hp = 3; game.step({ move: 0 }); } }
+        } else {
+          if (move === "burst") { a.hp = a.maxHp / 2; a.state = "ready"; a.timer = 0; } else midasStart(a, move, game);
+          const mark = flags.find(f => /^m\d+$/.test(f)); if (mark) a.mark = Number(mark.slice(1)); // the Audit's mark, the Vessel stepped off it
+          for (let i = 0; i < 600 && !(a.state === state && a.timer >= t); i++) { player.place(Number(vx), 312); player.hp = 3; player.invul = 0; game.step({ move: 0 }); }
+          if (a.state !== state) throw new Error(`Midas-Vane never reached ${name}`);
+        }
+      }
       camera.reset(game.room, player);
       test.drawing = renderer.draw(game);
       collectErrors();

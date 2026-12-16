@@ -1,6 +1,6 @@
 # Midas-Vane, the Blood-Auditor · design (proposed, 4.6d)
 
-**Status:** approved by the owner (2026-12-16), with the three open choices as proposed.
+**Status:** approved by the owner (2026-12-16), with the three open choices as proposed. As built (4.6d), the builder changed three things, listed under [Builder's changes](#builders-changes-46d).
 
 **Inputs:**
 - The BOSSES formula, and its hook for him: the more you hit him, the more coins he scatters as hazards. Greed punishes greed.
@@ -58,7 +58,7 @@ He fights like an auditor, deliberate and exact. He marks where the Vessel stand
 
 | Move | When | Tell (pose · sound) | Active | Answer | Punish |
 | --- | --- | --- | --- | --- | --- |
-| **Ledger Slam** | Vessel within 70 px in front | Raises the chained ledger overhead in both hands, chain rattle (32 ticks) | Lurches 10 px and slams the ledger down in front: 56 px, 30 tall, 6 ticks | Step back, or get behind him (the Brass Bailiff's lesson) | 44 ticks: the ledger is stuck shut in the floor and his back is open |
+| **Ledger Slam** | Vessel within 70 px in front | Raises the chained ledger overhead in both hands, chain rattle (32 ticks) | Lurches 10 px and slams the ledger down in front: 56 px, 30 tall, 6 ticks | Step back out of its 56 px reach (the Brass Bailiff's lesson: read the raised weapon, then punish it in the floor) | 44 ticks: the ledger is stuck shut in the floor, and he can be cut |
 | **The Weighing** | 60–220 px in front | Tips the yoke: the near pan rises high, the far pan drops, creak of beam (30 ticks) | The low pan swings out along the floor 120 px in front, 12 tall, and back | Jump it going out and again coming back | 30 ticks while the beam settles |
 | **The Audit** | Any range, mostly far | Writes in the ledger. A gold ledger line marks the Vessel's x **at the start of the tell**: 40 px of floor, chime (36 ticks) | Rises with his hem 40 px off the floor and glides onto the mark over 24 ticks, then stamps it: 48 px, 40 tall | Move off the mark, or run under his glide to get behind him (as Malakor's slam) | 48 ticks: the stamp sets him on one knee, 40 px tall |
 | **The Collection** | By the coin rule above | As above | As above | As above | 30 + 4 a coin, up to 78 |
@@ -122,3 +122,9 @@ No room is added. Hoard Descent foot, the room before the arena, has its Scarab 
 1. **Are struck coins harmless until called?** The alternative, hot coins that hurt while they fly, punishes every hit at once. I think that is unfair at point-blank range.
 2. **The counting kneel growing with coins.** This is the risk-and-reward heart of the fight.
 3. **HP 720 and the 95–110 second target.**
+
+## Builder's changes (4.6d)
+
+- **HP 800, not 720 (40 hits).** At 720 a practised clear took about 87–94 s, short of the 95–110 s target. Measured as Aurelia's was (late reactions, two cuts an opening, one opening in seven let go), 800 gave a mean of 101.6 s over eight runs (95.5 s once the rise below was added). Her HP was tuned the same way.
+- **A 30-tick pause between moves** (Malakor's is 18), part of the same tuning.
+- **He rises from every kneel over 12 ticks** (the count, the stamp, the stagger), and his body is harmless while he rises; a Vessel still inside him once he stands is pushed out to the nearer side, unhurt. Before this his body grew from 34–40 px to 72 in one tick and could strike a Vessel pogoing on him with no tell (critic round 1). The burst into phase two also waits until he is up. (A first version held the rise while the Vessel was over him; pogoing could then keep him kneeling, and a practised clear fell to 63 s, so the hold was dropped.) With the rise, the practised clear measures 95.5 s.

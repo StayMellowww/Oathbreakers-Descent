@@ -14,6 +14,7 @@ import { Saves, memoryStore, newCampaign, validate } from "../src/engine/storage
 import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
 import { BAILIFF, SCARAB } from "../src/game/vault-actors.js";
+import { midasBot } from "./midas-routes.mjs";
 
 // The answers the Vault's enemies teach (4.6c), on a hubDriver.
 export function vaultMoves(d) {
@@ -137,6 +138,17 @@ export function vaultRoute() {
   walk(560); descend(560, 320); mark("Back over the hoard to the east floor", "hoard-descent-foot", 320);
   door(() => walk(638), "hoard-chamber");
   mark("The Hoard Chamber", "hoard-chamber", 312, 56);
+  // Midas-Vane (4.6d): the seal drops as the Vessel steps down, and the fight is fought to the kneel
+  // by the proof's bot (tools/midas-routes.mjs) without a Ward lost; the door opens again after.
+  // His claim joins in 4.6e. The chamber is then walked as before, past him kneeling.
+  {
+    const boss = room().actors.find(a => a.kind === "midas"), bot = midasBot(d.game), from = d.game.tick;
+    for (let i = 0; i < 16000 && boss.state !== "defeated"; i++) input(1, 0, boss.state === "dormant" ? { move: 1 } : bot());
+    assert.equal(boss.state, "defeated", "The route must bring Midas-Vane to his knees");
+    assert(!room().sealed, "The seal lifts when he kneels");
+    duels.midas = { ticks: d.game.tick - from, moves: boss.moves.length, staggers: boss.staggers };
+    settle(); mark("Midas-Vane kneels", "hoard-chamber", 312);
+  }
   walk(112); mark("Up the west mound", "hoard-chamber", 280);
   leap(64); mark("The west ledge", "hoard-chamber", 248);
   descend(320, 312);

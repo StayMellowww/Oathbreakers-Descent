@@ -112,6 +112,26 @@ export const FOLEY = {
   "scarab-tell": (a) => { for (const t of [0, .07, .14, .21]) a.hiss(5200, 3000, .04, .04); a.tone(260, .02, .05, .25, "square", a.combat); },
   "scarab-roll": (a) => { a.hiss(2600, 1200, .12, .4); a.glide(240, 180, .04, 0, .4, "triangle"); },
   "scarab-skid": (a) => { a.hiss(3000, 600, .1, .2); for (const t of [.05, .12, .2, .3]) a.tone(2100, .02, t, .05, "sine", a.combat); },
+  // 4.6d: Midas-Vane. Coin (bright short sines), the ledger (a dull board thump), the scales'
+  // beam (a creak), a chime for the Audit's ink, and a rising rattle of every loose coin before the
+  // Collection. Each tell's sound comes well before its blow, as with Malakor's.
+  "midas-coin": (a) => { for (const t of [0, .05, .11]) a.tone(2600 + t * 3000, .025, t, .09, "sine", a.combat); },
+  "midas-slam-tell": (a) => { for (const t of [0, .09, .18, .27]) a.hiss(3000, 1400, .04, .06); a.glide(140, 210, .05, .05, .5, "triangle"); },
+  "midas-slam": (a) => { a.tone(64, .16, 0, .35, "sine", a.combat); a.hiss(900, 160, .2, .3); a.tone(2700, .02, .05, .1, "sine", a.combat); },
+  "midas-weigh-tell": (a) => { a.glide(220, 150, .05, 0, .5, "triangle"); a.hiss(1800, 900, .04, .5); },
+  "midas-weigh": (a) => { a.glide(300, 120, .05, 0, .35, "triangle"); a.hiss(2400, 800, .08, .3); },
+  "midas-audit-tell": (a) => { a.tone(1320, .05, 0, .8, "sine", a.combat); a.tone(1980, .025, .02, .7, "sine", a.combat); a.hiss(6000, 4000, .02, .5); },
+  "midas-rise": (a) => { a.glide(180, 260, .04, 0, .4, "sine"); a.hiss(1600, 3200, .05, .4); },
+  "midas-stamp": (a) => { a.tone(80, .16, 0, .3, "sine", a.combat); a.tone(1320, .04, .02, .3, "sine", a.combat); a.hiss(1100, 200, .14, .25); },
+  "midas-collect-tell": (a) => { for (let i = 0; i < 9; i++) a.tone(2200 + (i % 3) * 500, .015 + i * .003, i * .04, .05, "sine", a.combat); a.glide(110, 180, .04, 0, .6, "triangle"); },
+  "midas-collect": (a) => { a.hiss(3800, 1800, .1, .5); for (const t of [0, .08, .16, .24]) a.tone(1800, .02, t, .05, "sine", a.combat); },
+  "midas-count": (a) => { for (const t of [0, .18, .36, .54]) a.tone(2400, .02, t, .06, "sine", a.combat); },
+  "midas-tally-tell": (a) => { a.tone(2800, .03, 0, .05, "sine", a.combat); a.hiss(2600, 1200, .04, .15); },
+  "midas-tally": (a) => { a.hiss(3200, 900, .08, .2); a.tone(240, .05, .02, .15, "triangle", a.combat); },
+  "midas-dividend-tell": (a) => { a.glide(200, 330, .04, 0, .7, "sine"); a.hiss(7000, 3000, .03, .7); },
+  "midas-dividend": (a) => { a.hiss(5200, 2200, .14, .7); for (let i = 0; i < 8; i++) a.tone(2000 + (i * 397) % 1600, .02, i * .08, .05, "sine", a.combat); },
+  "midas-burst": (a) => { a.tone(70, .14, 0, .4, "sine", a.combat); a.hiss(4200, 900, .18, .6); for (let i = 0; i < 10; i++) a.tone(2200 + (i * 311) % 1800, .025, .04 + i * .03, .06, "sine", a.combat); },
+  "midas-stagger": (a) => { a.glide(170, 80, .07, 0, .6, "triangle"); a.hiss(900, 200, .14, .3); },
   "cart-bump": (a) => { a.tone(70, .08, 0, .25, "triangle", a.combat); a.hiss(800, 200, .12, .2); a.tone(210, .03, .01, .15, "sine", a.combat); },
   "drip": (a, d) => {
     const near = 1 - Math.min(1, (d.distance ?? 0) / 420);

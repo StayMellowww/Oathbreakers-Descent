@@ -298,6 +298,8 @@ const layouts = {
     name: "The Hoard Chamber", grid: hoardChamberGrid, art: "vault", wing: 4,
     doors: { 1: { to: "hoard-descent-foot", door: 2, mode: "walk", face: -1 } },
     climbs: [],
+    // Midas-Vane (4.6d) weighs at the hanging scale, his back to the door, until the Vessel steps down.
+    actors: [{ id: "midas", kind: "midas", x: 260, feet: 312, face: 1 }],
   },
 };
 export const ROOM_IDS = Object.keys(layouts);

@@ -11,6 +11,7 @@ import { MOTH, SENTINEL, mothInit, mothThink, sentinelBox, sentinelThink } from 
 import { BAILIFF, SCARAB, bailiffShielded, bailiffThink, scarabHarmless, scarabThink } from "./vault-actors.js";
 import { M as MALAKOR, MALAKOR_LAST_LINE, malakorBox, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
 import { A, AURELIA_FRAME, aureliaDefeated, aureliaFall, aureliaInit, aureliaSpend, aureliaThink } from "./aurelia.js";
+import { V as MIDAS, MIDAS_FRAME, midasDefeated, midasGuarded, midasHarmless, midasInit, midasSpend, midasThink } from "./midas.js";
 
 export const KNOCK_SPEED = 2.4;   // px per tick at the first tick of a knockback
 export const KNOCK_TICKS = 8;
@@ -36,6 +37,9 @@ export const KINDS = {
   aurelia: { w: A.standing[0], h: A.standing[1], hp: A.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: AURELIA_FRAME, init: aureliaInit, think: aureliaThink, onDeath: aureliaDefeated, fallen: aureliaFall,
     guarded: a => a.state === "dormant", spend: aureliaSpend, claim: true },
+  // Midas-Vane (4.6d): the Vault's Keeper. His claim (the Crown of Greed) joins in 4.6e.
+  midas: { w: MIDAS.w, h: MIDAS.h, hp: MIDAS.hp, contact: 1, heavy: true, kinematic: true, boss: true,
+    frame: MIDAS_FRAME, think: midasThink, onDeath: midasDefeated, init: midasInit, guarded: midasGuarded, spend: midasSpend, harmless: midasHarmless },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
   malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: { name: "Malakor", title: "The Iron Executioner", line: MALAKOR_LAST_LINE }, claim: true,
@@ -103,7 +107,7 @@ export class Actor {
     if (!this.alive) { this.spec.fallen?.(this); this.dying--; return; }
     if (this.spec.think && !this.knock) this.spec.think(this, game);
     if (this.spec.kinematic) {
-      if (this.spec.contact && hitsBox(this.box, player.b)) player.hurt(this.spec.contact * 8, this.x, false);
+      if (this.spec.contact && !this.spec.harmless?.(this) && hitsBox(this.box, player.b)) player.hurt(this.spec.contact * 8, this.x, false);
       return;
     }
     // Gravity, then the knockback (decaying) and the kind's own walk, through the room's tiles.

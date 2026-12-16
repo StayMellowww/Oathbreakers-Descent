@@ -791,3 +791,15 @@
 - The V1 baseline was traced before the port: `tools/trace-v1-midas.mjs` writes `docs/reviews/baselines/midas-v1.json`. [Notes](../docs/reviews/baselines/midas-v1.md)
 - V2 design proposed in [MIDAS](../docs/design/MIDAS.md). It awaits the owner's approval.
 - The owner approved the design (2026-12-16), with its three open choices as proposed.
+
+## 2026-12-16 · Milestone 4.6d Midas-Vane, build
+
+- `src/game/midas.js` (behaviour) and `src/game/midas-art.js` (art). The `midas` kind is in `actors.js`, and he is placed in the Hoard Chamber.
+- Moves: Ledger Slam, Weighing, Audit, Collection and Back Tally. Phase two, "Insolvent", adds Dividend.
+- Coins: struck coins lie harmless until the Collection calls them home, and the count kneel grows by 4 ticks a coin.
+- Tuning: 800 HP, changed from the approved 720 so a practised clear reaches the 95–110 s target (mean 95.5 s).
+- Kneels: he rises from every kneel over 12 ticks and is harmless while he does. Kinematic actors now honour `harmless` too.
+- Sound: 17 procedural `midas-*` cues.
+- Proofs: `tools/midas-routes.mjs` (`midasChecks`), run in the verifier. The Vault route fights him to his kneel.
+- Captures: 19 `midas-*` capture scenes.
+- Three critic rounds. Round 3's Must is fixed and proved, but not seen by a critic. [Review](../docs/reviews/m04-midas.md)
