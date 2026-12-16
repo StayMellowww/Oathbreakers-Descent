@@ -803,3 +803,4 @@
 - Proofs: `tools/midas-routes.mjs` (`midasChecks`), run in the verifier. The Vault route fights him to his kneel.
 - Captures: 19 `midas-*` capture scenes.
 - Three critic rounds. Round 3's Must is fixed and proved, but not seen by a critic. [Review](../docs/reviews/m04-midas.md)
+- The owner approved 4.6d (2026-12-16), with HP 800.
