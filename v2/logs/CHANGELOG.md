@@ -790,3 +790,4 @@
 
 - The V1 baseline was traced before the port: `tools/trace-v1-midas.mjs` writes `docs/reviews/baselines/midas-v1.json`. [Notes](../docs/reviews/baselines/midas-v1.md)
 - V2 design proposed in [MIDAS](../docs/design/MIDAS.md). It awaits the owner's approval.
+- The owner approved the design (2026-12-16), with its three open choices as proposed.

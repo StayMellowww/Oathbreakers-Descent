@@ -1,6 +1,6 @@
 # Midas-Vane, the Blood-Auditor · design (proposed, 4.6d)
 
-**Status:** proposed for the owner's approval. Nothing is built.
+**Status:** approved by the owner (2026-12-16), with the three open choices as proposed.
 
 **Inputs:**
 - The BOSSES formula, and its hook for him: the more you hit him, the more coins he scatters as hazards. Greed punishes greed.
