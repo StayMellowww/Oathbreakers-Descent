@@ -785,3 +785,8 @@
   - Proofs: the route fells both enemies with no Ward lost, and `vaultEnemies` in `tools/vault-routes.mjs` replays each one.
   - Three critic rounds; no Must is open. [Review](../docs/reviews/m04-vault-teachers.md)
 - The owner approved 4.6c (2026-12-15). From now on the branch is pushed to GitHub after every approved step and milestone.
+
+## 2026-12-15 · Milestone 4.6d Midas-Vane, design
+
+- The V1 baseline was traced before the port: `tools/trace-v1-midas.mjs` writes `docs/reviews/baselines/midas-v1.json`. [Notes](../docs/reviews/baselines/midas-v1.md)
+- V2 design proposed in [MIDAS](../docs/design/MIDAS.md). It awaits the owner's approval.

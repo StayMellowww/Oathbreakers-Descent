@@ -1,0 +1,774 @@
+{
+ "name": "Midas-Vane (V1)",
+ "source": "src/game/bosses/midasVane.js at 538773c",
+ "tickRate": 60,
+ "arena": {
+  "left": 984,
+  "right": 1368,
+  "top": 88,
+  "floor": 216,
+  "width": 384,
+  "height": 128,
+  "note": "Arena-local x from the left wall, rise above the floor; V2 scales distances by 4/3"
+ },
+ "boss": {
+  "hp": 150,
+  "body": [
+   35,
+   105
+  ],
+  "startX": 260,
+  "staggerThreshold": 24,
+  "hittable": "only in recovery or stagger",
+  "movement": "he stands at the centre; Foreclose lunges him to the player's marked x",
+  "phaseTwoAt": "50% HP",
+  "order": "fixed list, each move under Greed's signature rite"
+ },
+ "player": {
+  "body": [
+   10,
+   20
+  ],
+  "stance": "standing still, no input"
+ },
+ "runs": [
+  {
+   "standX": 56,
+   "transitionAt": 567,
+   "endTick": 1316,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "balance",
+     "name": "Balance",
+     "tellStart": 59,
+     "tell": 30,
+     "active": 46,
+     "recovery": 48,
+     "firstActive": 89,
+     "lastActive": 134,
+     "hazardIds": [
+      "balance-first"
+     ],
+     "reach": [
+      -1,
+      0,
+      144,
+      74
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 184,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": 209,
+     "lastActive": 280,
+     "hazardIds": [
+      "phantom-chain-n"
+     ],
+     "reach": [
+      40,
+      0,
+      56,
+      44
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "foreclose",
+     "name": "Foreclose",
+     "tellStart": 330,
+     "tell": 36,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 366,
+     "lastActive": 377,
+     "hazardIds": [
+      "foreclose-lunge"
+     ],
+     "reach": [
+      43,
+      0,
+      256,
+      38
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 427,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 56,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "dividend",
+     "name": "Dividend",
+     "tellStart": 616,
+     "tell": 42,
+     "active": 32,
+     "recovery": 48,
+     "firstActive": 658,
+     "lastActive": 689,
+     "hazardIds": [
+      "dividend-n"
+     ],
+     "reach": [
+      58,
+      0,
+      382,
+      112
+     ],
+     "bossX": 152,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 739,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": 764,
+     "lastActive": 835,
+     "hazardIds": [
+      "phantom-chain-n"
+     ],
+     "reach": [
+      40,
+      0,
+      56,
+      44
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "balance",
+     "name": "Balance",
+     "tellStart": 885,
+     "tell": 30,
+     "active": 46,
+     "recovery": 48,
+     "firstActive": 915,
+     "lastActive": 960,
+     "hazardIds": [
+      "balance-first",
+      "balance-second"
+     ],
+     "reach": [
+      -1,
+      0,
+      144,
+      74
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 1010,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": 1035,
+     "lastActive": 1106,
+     "hazardIds": [
+      "phantom-chain-n"
+     ],
+     "reach": [
+      40,
+      0,
+      56,
+      44
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "foreclose",
+     "name": "Foreclose",
+     "tellStart": 1156,
+     "tell": 36,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 1192,
+     "lastActive": 1203,
+     "hazardIds": [
+      "foreclose-lunge"
+     ],
+     "reach": [
+      43,
+      0,
+      157,
+      38
+     ],
+     "bossX": 152,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 1253,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 56,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 223,
+     "id": "phantom-chain-0",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 376,
+     "id": "foreclose-lunge",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 474,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 658,
+     "id": "dividend-0-0",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 778,
+     "id": "phantom-chain-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1049,
+     "id": "phantom-chain-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1201,
+     "id": "foreclose-lunge",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1299,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 192,
+   "transitionAt": 565,
+   "endTick": 1314,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "balance",
+     "name": "Balance",
+     "tellStart": 59,
+     "tell": 30,
+     "active": 46,
+     "recovery": 48,
+     "firstActive": 89,
+     "lastActive": 134,
+     "hazardIds": [
+      "balance-first"
+     ],
+     "reach": [
+      -1,
+      0,
+      144,
+      74
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 184,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": 209,
+     "lastActive": 280,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "foreclose",
+     "name": "Foreclose",
+     "tellStart": 330,
+     "tell": 36,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 366,
+     "lastActive": 377,
+     "hazardIds": [
+      "foreclose-lunge"
+     ],
+     "reach": [
+      179,
+      0,
+      267,
+      38
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 427,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 192,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "dividend",
+     "name": "Dividend",
+     "tellStart": 614,
+     "tell": 42,
+     "active": 32,
+     "recovery": 48,
+     "firstActive": 656,
+     "lastActive": 687,
+     "hazardIds": [
+      "dividend-n"
+     ],
+     "reach": [
+      58,
+      0,
+      382,
+      112
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 737,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": 762,
+     "lastActive": 833,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "balance",
+     "name": "Balance",
+     "tellStart": 883,
+     "tell": 30,
+     "active": 46,
+     "recovery": 48,
+     "firstActive": 913,
+     "lastActive": 958,
+     "hazardIds": [
+      "balance-first",
+      "balance-second"
+     ],
+     "reach": [
+      240,
+      0,
+      385,
+      74
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 1008,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": 1033,
+     "lastActive": 1104,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "foreclose",
+     "name": "Foreclose",
+     "tellStart": 1154,
+     "tell": 36,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 1190,
+     "lastActive": 1201,
+     "hazardIds": [
+      "foreclose-lunge"
+     ],
+     "reach": [
+      91,
+      0,
+      205,
+      38
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 1251,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 192,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 374,
+     "id": "foreclose-lunge",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 472,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 672,
+     "id": "dividend-1-1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1199,
+     "id": "foreclose-lunge",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1297,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 316,
+   "transitionAt": 564,
+   "endTick": 1313,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "balance",
+     "name": "Balance",
+     "tellStart": 59,
+     "tell": 30,
+     "active": 46,
+     "recovery": 48,
+     "firstActive": 89,
+     "lastActive": 134,
+     "hazardIds": [
+      "balance-first"
+     ],
+     "reach": [
+      240,
+      0,
+      385,
+      74
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 184,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": 209,
+     "lastActive": 280,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "foreclose",
+     "name": "Foreclose",
+     "tellStart": 330,
+     "tell": 36,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 366,
+     "lastActive": 377,
+     "hazardIds": [
+      "foreclose-lunge"
+     ],
+     "reach": [
+      252,
+      0,
+      329,
+      38
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 427,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 316,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "dividend",
+     "name": "Dividend",
+     "tellStart": 613,
+     "tell": 42,
+     "active": 32,
+     "recovery": 48,
+     "firstActive": 655,
+     "lastActive": 686,
+     "hazardIds": [
+      "dividend-n"
+     ],
+     "reach": [
+      58,
+      0,
+      382,
+      112
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 736,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": 761,
+     "lastActive": 832,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "balance",
+     "name": "Balance",
+     "tellStart": 882,
+     "tell": 30,
+     "active": 46,
+     "recovery": 48,
+     "firstActive": 912,
+     "lastActive": 957,
+     "hazardIds": [
+      "balance-first",
+      "balance-second"
+     ],
+     "reach": [
+      240,
+      0,
+      385,
+      74
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 1007,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": 1032,
+     "lastActive": 1103,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "foreclose",
+     "name": "Foreclose",
+     "tellStart": 1153,
+     "tell": 36,
+     "active": 12,
+     "recovery": 48,
+     "firstActive": 1189,
+     "lastActive": 1200,
+     "hazardIds": [
+      "foreclose-lunge"
+     ],
+     "reach": [
+      215,
+      0,
+      329,
+      38
+     ],
+     "bossX": 220,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-greed",
+     "name": "Greed Sigil",
+     "tellStart": 1250,
+     "tell": 25,
+     "active": 72,
+     "recovery": 48,
+     "firstActive": null,
+     "lastActive": null,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 316,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 374,
+     "id": "foreclose-lunge",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 471,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1198,
+     "id": "foreclose-lunge",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1296,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  }
+ ]
+}
