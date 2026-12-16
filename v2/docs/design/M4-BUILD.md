@@ -102,3 +102,18 @@ The owner approved the Gilded Spire and chose the Vault of Gilded Sorrow (wing 4
 | **Total** | | 28 | **≈ $0.80** |
 
 No motion clips are planned. Nothing is spent until the owner approves this estimate.
+
+### FAL estimate for 4.6f (rates checked 2026-12-16)
+
+Today every Vault sound is procedural (the Bailiff, the Scarab and Midas-Vane's 17 cues), the Vault's six rooms have no bed, and Midas-Vane has no theme: his fight plays only the room's bed. As in 3.9 and 4.5f, there are two candidates of each effect and the bed and one theme, and the procedural voices stay as the fallback.
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| Midas-Vane's theme: a slow counting-house dirge (harpsichord and low strings, a ticking ledger pulse, muted brass, coins in the percussion) with a solemn wordless voice that falters, 90 s, looping | ElevenLabs Music ($0.60 a minute) | 1 | $0.90 |
+| His blows: Ledger Slam, Weighing sweep, Audit stamp, Collection (every coin rolling home), Dividend pour, the placket bursting at half health, stagger, fall | ElevenLabs Sound Effects v2 ($0.002 a second) | 8 × 2, about 4 s each | $0.13 |
+| A struck coin spilling to the floor (his most frequent sound), and the chamber's seal | Sound Effects | 2 × 2, about 4 s each | $0.02 |
+| The Brass Bailiff's flail slam and its shield's ring, the Coin Scarab's roll | Sound Effects | 3 × 2, about 3 s each | $0.04 |
+| Vault bed: a vast counting-house hush, coins trickling far off, a balance beam creaking, a slow drip (all six Vault rooms; lower in the Hoard Chamber, under his theme) | Sound Effects | 1 × 2, 30 s each | $0.12 |
+| **Total** | | 26 candidates, 1 theme | **≈ $1.21** |
+
+Tells stay procedural, as before, so their pitch can rise into the blow; the Count and the Back Tally stay procedural too. The claim keeps the shared claim sound, and the Aureate Chakram the Oathblade's. Nothing is spent until the owner approves this estimate.
