@@ -907,3 +907,4 @@
 
   The Cloister route now fights him with no Ward lost.
 - **Critic rounds:** three. No Must is open. Round 3's two Shoulds are fixed but not seen by a critic.
+- The owner approved 4.7d (2026-12-17), HP 1140 included.

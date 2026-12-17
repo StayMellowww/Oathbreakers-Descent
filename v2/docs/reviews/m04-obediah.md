@@ -7,6 +7,8 @@ Step 4.7d of [M4-BUILD](../design/M4-BUILD.md) builds the Clockwork Cloister's K
 
 His claim and the Aegis of Sloth are left for 4.7e.
 
+**The owner approved 4.7d (2026-12-17), HP 1140 included.**
+
 ## What was built
 
 - **The fight** is in `src/game/obediah.js`, and he is the `obediah` actor kind.
