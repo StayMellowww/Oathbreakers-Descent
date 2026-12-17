@@ -117,3 +117,31 @@ Today every Vault sound is procedural (the Bailiff, the Scarab and Midas-Vane's 
 | **Total** | | 26 candidates, 1 theme | **≈ $1.21** |
 
 Tells stay procedural, as before, so their pitch can rise into the blow; the Count and the Back Tally stay procedural too. The claim keeps the shared claim sound, and the Aureate Chakram the Oathblade's. Nothing is spent until the owner approves this estimate.
+
+## 4.7 · Clockwork Cloister (owner, 2026-12-16)
+
+The owner approved the Vault of Gilded Sorrow and chose the Clockwork Cloister (wing 3, Obediah, Sloth) as the third wing. It repeats the Vault's steps:
+
+- **4.7a references:** the Clockwork Custodian, Obediah and the four rooms. The Bell Moth is reused from the Spire's locked study (`refs/locked/spire-bell-moth.png`); any change for the Cloister's dusty indigo light is recorded in 4.7c, as WORLD asks for a returning type.
+- **4.7b the wing rooms:** Sundial Court, Counterweight Stair (up), the Sleeping Gallery and the Dormitory trial, with the Keeper's Workshop off the gallery (C4, Obediah's Last Drawing), and the rope walk to the Gilded Spire.
+- **4.7c teachers and the two regular enemies:** the Clockwork Custodian, a slow chain-driven ground patrol in Sundial Court; the Bell Moth, reused near an upper alcove off the Counterweight Stair.
+- **4.7d Obediah:** the V1 baseline first (`src/game/bosses/obediah.js`), then his own design. BOSSES gives only the hook: a fight against the Great Pendulum's rhythm, where hitting him slows the clock. The design is the owner's to approve before it is built.
+- **4.7e the altar, the Confession and the forge offering:** the Aegis of Sloth.
+- **4.7f cues and music.**
+- **The wing review.**
+
+**The rope walk (passage 1-3)** joins this wing to the Gilded Spire. Both ends will exist, so it is built in 4.7b and proved both ways at zero Relics, with a latch and a safe landing at each end, as the assay flue was. The Spire has no stub for it yet; its Spire end is placed in 4.7b and shown to the owner with the rooms.
+
+### FAL estimate for 4.7a (rates checked 2026-12-16)
+
+The rates are unchanged since 4.6a: $0.0398 an image for Nano Banana Edit and $0.005 a processed megapixel for FLUX.2 Flash Edit.
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| Clockwork Custodian: side view and chain-swing tell, from the locked Vessel sheet for scale | Nano Banana Edit ($0.0398 an image) | 4 | $0.16 |
+| Obediah: turnaround and standing body (2–3× the Vessel), the Great Pendulum behind him | Nano Banana Edit | 4 | $0.16 |
+| Cloister rooms: Sundial Court, Counterweight Stair, Sleeping Gallery, Dormitory, 3 each, from the locked descent, Spire and Vault room studies | FLUX.2 Flash Edit (about $0.013 an image) | 12 | $0.16 |
+| **Total** | | 20 | **≈ $0.48** |
+
+Obediah's tell poses (four, about $0.16) are not in this batch. As in 4.6, they wait for his design in 4.7d and would be estimated then. No motion clips are planned. Nothing is spent until the owner approves this estimate.
+
