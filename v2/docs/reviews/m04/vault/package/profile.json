@@ -1,0 +1,531 @@
+{
+ "browser": "Chrome/159.0.8154.60",
+ "os": "win32 10.0.26300",
+ "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+ "gpu": {
+  "devices": [
+   {
+    "vendorId": 4318,
+    "deviceId": 10114,
+    "subSysId": 2292453443,
+    "revision": 161,
+    "vendorString": "",
+    "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+    "driverVendor": "NVIDIA",
+    "driverVersion": "32.0.16.2147"
+   },
+   {
+    "vendorId": 4318,
+    "deviceId": 10114,
+    "subSysId": 2292453443,
+    "revision": 161,
+    "vendorString": "",
+    "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+    "driverVendor": "NVIDIA",
+    "driverVersion": "32.0.16.2147"
+   },
+   {
+    "vendorId": 4318,
+    "deviceId": 10114,
+    "subSysId": 2292453443,
+    "revision": 161,
+    "vendorString": "",
+    "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+    "driverVendor": "NVIDIA",
+    "driverVersion": "32.0.16.2147"
+   },
+   {
+    "vendorId": 5140,
+    "deviceId": 140,
+    "subSysId": 0,
+    "revision": 0,
+    "vendorString": "",
+    "deviceString": "Microsoft Basic Render Driver",
+    "driverVendor": "Microsoft",
+    "driverVersion": "10.0.26100.10248"
+   }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)",
+  "requestedSoftware": false
+ },
+ "dividend": {
+  "scene": "midas",
+  "frames": 600,
+  "warmupFrames": 60,
+  "frameIntervalMs": {
+   "p50": 7.599999999999909,
+   "p95": 8.400000000000091,
+   "p99": 8.600000000000364
+  },
+  "intervalsAtLeast25Ms": 0,
+  "cpuMs": {
+   "p50": 1.5,
+   "p95": 1.7000000029802322,
+   "p99": 1.8999999910593033
+  },
+  "simulationMs": {
+   "p50": 0,
+   "p95": 0.10000000894069672,
+   "p99": 0.20000000298023224
+  },
+  "gpuMs": {
+   "p50": 3.18464,
+   "p95": 4.70528,
+   "p99": 6.007808000000001
+  },
+  "gpuTimingAvailable": true,
+  "gpuSampleCount": 604,
+  "drawCalls": [
+   6
+  ],
+  "passes": [
+   {
+    "name": "geometry",
+    "drawCalls": 1,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0.10000000894069672,
+     "p99": 0.20000000298023224
+    },
+    "gpuMs": {
+     "p50": 0.191488,
+     "p95": 0.232448,
+     "p99": 0.279552
+    }
+   },
+   {
+    "name": "lighting",
+    "drawCalls": 1,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0.10000000894069672,
+     "p99": 0.10000000894069672
+    },
+    "gpuMs": {
+     "p50": 0.165888,
+     "p95": 4.012032,
+     "p99": 4.855808
+    }
+   },
+   {
+    "name": "bloom",
+    "drawCalls": 3,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0.09999999403953552,
+     "p99": 0.10000000894069672
+    },
+    "gpuMs": {
+     "p50": 0.113664,
+     "p95": 3.75808,
+     "p99": 4.4032
+    }
+   },
+   {
+    "name": "present",
+    "drawCalls": 1,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0.09999999403953552,
+     "p99": 0.10000000894069672
+    },
+    "gpuMs": {
+     "p50": 0.23552,
+     "p95": 0.248832,
+     "p99": 3.16416
+    }
+   }
+  ]
+ },
+ "collection": {
+  "scene": "midas-collect",
+  "frames": 600,
+  "warmupFrames": 60,
+  "frameIntervalMs": {
+   "p50": 7.600000000000364,
+   "p95": 8.400000000000091,
+   "p99": 8.600000000000364
+  },
+  "intervalsAtLeast25Ms": 0,
+  "cpuMs": {
+   "p50": 1.5,
+   "p95": 1.7000000029802322,
+   "p99": 1.800000011920929
+  },
+  "simulationMs": {
+   "p50": 0,
+   "p95": 0.10000000894069672,
+   "p99": 0.29999999701976776
+  },
+  "gpuMs": {
+   "p50": 2.8456960000000002,
+   "p95": 3.944448,
+   "p99": 4.271104
+  },
+  "gpuTimingAvailable": true,
+  "gpuSampleCount": 600,
+  "drawCalls": [
+   6
+  ],
+  "passes": [
+   {
+    "name": "geometry",
+    "drawCalls": 1,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0.10000000894069672,
+     "p99": 0.20000000298023224
+    },
+    "gpuMs": {
+     "p50": 0.18432,
+     "p95": 0.200704,
+     "p99": 0.251904
+    }
+   },
+   {
+    "name": "lighting",
+    "drawCalls": 1,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0.10000000894069672,
+     "p99": 0.10000000894069672
+    },
+    "gpuMs": {
+     "p50": 0.151552,
+     "p95": 3.356672,
+     "p99": 3.623936
+    }
+   },
+   {
+    "name": "bloom",
+    "drawCalls": 3,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0,
+     "p99": 0.10000000894069672
+    },
+    "gpuMs": {
+     "p50": 0.113664,
+     "p95": 3.208192,
+     "p99": 3.662848
+    }
+   },
+   {
+    "name": "present",
+    "drawCalls": 1,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0.09999999403953552,
+     "p99": 0.10000000894069672
+    },
+    "gpuMs": {
+     "p50": 0.23552,
+     "p95": 0.253952,
+     "p99": 2.750464
+    }
+   }
+  ]
+ },
+ "status": {
+  "dividend": {
+   "consoleErrors": [],
+   "glErrors": [],
+   "warnings": [],
+   "network": {
+    "local": [
+     "/v2/",
+     "/v2/practice.css",
+     "/v2/src/main.js",
+     "/v2/src/engine/audio.js",
+     "/v2/src/engine/clock.js",
+     "/v2/src/engine/input.js",
+     "/v2/src/engine/renderer.js",
+     "/v2/src/game/practice.js",
+     "/v2/src/game/rooms.js",
+     "/v2/src/game/npc-rig.js",
+     "/v2/src/game/prologue.js",
+     "/v2/src/game/title-art.js",
+     "/v2/src/game/inventory.js",
+     "/v2/src/game/armory.js",
+     "/v2/src/engine/storage.js",
+     "/v2/src/game/progression.js",
+     "/v2/src/game/actors.js",
+     "/v2/src/game/malakor.js",
+     "/v2/src/game/altar.js",
+     "/v2/src/game/altar-art.js",
+     "/v2/src/game/forge.js",
+     "/v2/src/engine/physics.js",
+     "/v2/src/engine/camera.js",
+     "/v2/src/config.js",
+     "/v2/src/game/greybox-art.js",
+     "/v2/src/game/vessel-rig.js",
+     "/v2/src/game/player.js",
+     "/v2/src/game/npcs.js",
+     "/v2/src/game/hazards.js",
+     "/v2/src/game/confessions.js",
+     "/v2/src/game/weapons.js",
+     "/v2/src/game/lift.js",
+     "/v2/src/game/door.js",
+     "/v2/src/game/aurelia.js",
+     "/v2/src/game/greybox-grids.js",
+     "/v2/src/game/hub-grids.js",
+     "/v2/src/game/door-grids.js",
+     "/v2/src/game/wrath-grids.js",
+     "/v2/src/game/spire-grids.js",
+     "/v2/src/game/vault-grids.js",
+     "/v2/src/game/narrative.js",
+     "/v2/src/game/spire-actors.js",
+     "/v2/src/game/vault-actors.js",
+     "/v2/src/game/midas.js",
+     "/v2/src/game/materials.js",
+     "/v2/src/game/ring-art.js",
+     "/v2/src/game/pride-art.js",
+     "/v2/src/game/greed-art.js",
+     "/v2/src/game/hub-art.js",
+     "/v2/src/game/quarry-art.js",
+     "/v2/src/game/levels/arenas.js",
+     "/v2/src/game/hub-backdrop.js",
+     "/v2/src/game/hub-detail.js",
+     "/v2/src/game/hub-dressing.js",
+     "/v2/src/game/forge-art.js",
+     "/v2/src/game/lift-art.js",
+     "/v2/src/game/door-art.js",
+     "/v2/src/game/spire-art.js",
+     "/v2/src/game/vault-art.js",
+     "/v2/src/game/malakor-art.js",
+     "/v2/src/game/spire-actors-art.js",
+     "/v2/src/game/vault-actors-art.js",
+     "/v2/src/game/aurelia-art.js",
+     "/v2/src/game/midas-art.js",
+     "/v2/src/game/confession-art.js",
+     "/v2/src/game/aurelia-fx.js",
+     "/v2/assets/prologue/aftermath.webp",
+     "/v2/assets/prologue/reliquary.webp",
+     "/v2/assets/prologue/miracle.webp",
+     "/v2/assets/prologue/victory.webp",
+     "/v2/assets/prologue/betrayal.webp",
+     "/v2/assets/prologue/wings.webp",
+     "/v2/assets/prologue/vessel.webp",
+     "/v2/assets/prologue/descent.webp",
+     "/v2/",
+     "/v2/tools/verification.js",
+     "/v2/assets/audio/swing-1.ogg",
+     "/v2/assets/audio/swing-2.ogg",
+     "/v2/assets/audio/anvil-1.ogg",
+     "/v2/assets/audio/anvil-2.ogg",
+     "/v2/assets/audio/door.ogg",
+     "/v2/assets/audio/land-heavy.ogg",
+     "/v2/assets/audio/quill-1.ogg",
+     "/v2/assets/audio/quill-2.ogg",
+     "/v2/assets/audio/bed-narthex.ogg",
+     "/v2/assets/audio/bed-walk.ogg",
+     "/v2/assets/audio/bed-choir.ogg",
+     "/v2/assets/audio/bed-undercroft.ogg",
+     "/v2/assets/audio/bed-quarry.ogg",
+     "/v2/assets/audio/bed-furnace.ogg",
+     "/v2/assets/audio/malakor-slam.ogg",
+     "/v2/assets/audio/malakor-sweep.ogg",
+     "/v2/assets/audio/malakor-charge.ogg",
+     "/v2/assets/audio/malakor-wall.ogg",
+     "/v2/assets/audio/malakor-roar.ogg",
+     "/v2/assets/audio/malakor-hack.ogg",
+     "/v2/assets/audio/malakor-stagger.ogg",
+     "/v2/assets/audio/warden-tell.ogg",
+     "/v2/assets/audio/warden-sweep.ogg",
+     "/v2/assets/audio/impale.ogg",
+     "/v2/assets/audio/chains.ogg",
+     "/v2/assets/audio/lock-break.ogg",
+     "/v2/assets/audio/boss-seal.ogg",
+     "/v2/assets/audio/anvil-break.ogg",
+     "/v2/assets/audio/claim.ogg",
+     "/v2/assets/audio/saint.ogg",
+     "/v2/assets/audio/kindle.ogg",
+     "/v2/assets/audio/aurelia-wing-strike.ogg",
+     "/v2/assets/audio/aurelia-dive-strike.ogg",
+     "/v2/assets/audio/aurelia-reply-strike.ogg",
+     "/v2/assets/audio/aurelia-descent-strike.ogg",
+     "/v2/assets/audio/aurelia-phase.ogg",
+     "/v2/assets/audio/aurelia-stagger.ogg",
+     "/v2/assets/audio/aurelia-defeat.ogg",
+     "/v2/assets/audio/aurelia-seal.ogg",
+     "/v2/assets/audio/aurelia-hymn.ogg",
+     "/v2/assets/audio/sentinel-sweep.ogg",
+     "/v2/assets/audio/moth-ring.ogg",
+     "/v2/assets/audio/bed-spire.ogg",
+     "/v2/assets/audio/midas-slam.ogg",
+     "/v2/assets/audio/midas-weigh.ogg",
+     "/v2/assets/audio/midas-stamp.ogg",
+     "/v2/assets/audio/midas-collect.ogg",
+     "/v2/assets/audio/midas-dividend.ogg",
+     "/v2/assets/audio/midas-burst.ogg",
+     "/v2/assets/audio/midas-stagger.ogg",
+     "/v2/assets/audio/midas-defeat.ogg",
+     "/v2/assets/audio/midas-coin.ogg",
+     "/v2/assets/audio/midas-seal.ogg",
+     "/v2/assets/audio/bailiff-slam.ogg",
+     "/v2/assets/audio/shield.ogg",
+     "/v2/assets/audio/scarab-roll.ogg",
+     "/v2/assets/audio/bed-vault.ogg",
+     "/v2/assets/audio/music-title.ogg",
+     "/v2/assets/audio/music-hub-organ.ogg",
+     "/v2/assets/audio/music-hub-choir.ogg",
+     "/v2/assets/audio/music-malakor.ogg",
+     "/v2/assets/audio/music-aurelia.ogg",
+     "/v2/assets/audio/music-midas.ogg"
+    ],
+    "external": [],
+    "failed": []
+   }
+  },
+  "collection": {
+   "consoleErrors": [],
+   "glErrors": [],
+   "warnings": [],
+   "network": {
+    "local": [
+     "/v2/",
+     "/v2/practice.css",
+     "/v2/src/main.js",
+     "/v2/src/engine/audio.js",
+     "/v2/src/engine/clock.js",
+     "/v2/src/engine/input.js",
+     "/v2/src/engine/renderer.js",
+     "/v2/src/game/practice.js",
+     "/v2/src/game/rooms.js",
+     "/v2/src/game/npc-rig.js",
+     "/v2/src/game/prologue.js",
+     "/v2/src/game/title-art.js",
+     "/v2/src/game/inventory.js",
+     "/v2/src/game/armory.js",
+     "/v2/src/engine/storage.js",
+     "/v2/src/game/progression.js",
+     "/v2/src/game/actors.js",
+     "/v2/src/game/malakor.js",
+     "/v2/src/game/altar.js",
+     "/v2/src/game/altar-art.js",
+     "/v2/src/game/forge.js",
+     "/v2/src/engine/physics.js",
+     "/v2/src/config.js",
+     "/v2/src/game/greybox-art.js",
+     "/v2/src/engine/camera.js",
+     "/v2/src/game/hazards.js",
+     "/v2/src/game/aurelia.js",
+     "/v2/src/game/greybox-grids.js",
+     "/v2/src/game/hub-grids.js",
+     "/v2/src/game/door-grids.js",
+     "/v2/src/game/wrath-grids.js",
+     "/v2/src/game/spire-grids.js",
+     "/v2/src/game/vault-grids.js",
+     "/v2/src/game/player.js",
+     "/v2/src/game/npcs.js",
+     "/v2/src/game/confessions.js",
+     "/v2/src/game/weapons.js",
+     "/v2/src/game/lift.js",
+     "/v2/src/game/door.js",
+     "/v2/src/game/vessel-rig.js",
+     "/v2/src/game/narrative.js",
+     "/v2/src/game/materials.js",
+     "/v2/src/game/ring-art.js",
+     "/v2/src/game/pride-art.js",
+     "/v2/src/game/greed-art.js",
+     "/v2/src/game/midas.js",
+     "/v2/src/game/hub-art.js",
+     "/v2/src/game/quarry-art.js",
+     "/v2/src/game/spire-actors.js",
+     "/v2/src/game/vault-actors.js",
+     "/v2/src/game/levels/arenas.js",
+     "/v2/src/game/hub-backdrop.js",
+     "/v2/src/game/hub-detail.js",
+     "/v2/src/game/hub-dressing.js",
+     "/v2/src/game/forge-art.js",
+     "/v2/src/game/lift-art.js",
+     "/v2/src/game/door-art.js",
+     "/v2/src/game/spire-art.js",
+     "/v2/src/game/vault-art.js",
+     "/v2/src/game/malakor-art.js",
+     "/v2/src/game/spire-actors-art.js",
+     "/v2/src/game/vault-actors-art.js",
+     "/v2/src/game/aurelia-art.js",
+     "/v2/src/game/midas-art.js",
+     "/v2/src/game/confession-art.js",
+     "/v2/src/game/aurelia-fx.js",
+     "/v2/assets/prologue/aftermath.webp",
+     "/v2/assets/prologue/reliquary.webp",
+     "/v2/assets/prologue/miracle.webp",
+     "/v2/assets/prologue/victory.webp",
+     "/v2/assets/prologue/betrayal.webp",
+     "/v2/assets/prologue/wings.webp",
+     "/v2/assets/prologue/vessel.webp",
+     "/v2/assets/prologue/descent.webp",
+     "/v2/",
+     "/v2/tools/verification.js",
+     "/v2/assets/audio/swing-1.ogg",
+     "/v2/assets/audio/swing-2.ogg",
+     "/v2/assets/audio/anvil-1.ogg",
+     "/v2/assets/audio/anvil-2.ogg",
+     "/v2/assets/audio/door.ogg",
+     "/v2/assets/audio/land-heavy.ogg",
+     "/v2/assets/audio/quill-1.ogg",
+     "/v2/assets/audio/quill-2.ogg",
+     "/v2/assets/audio/bed-narthex.ogg",
+     "/v2/assets/audio/bed-walk.ogg",
+     "/v2/assets/audio/bed-choir.ogg",
+     "/v2/assets/audio/bed-undercroft.ogg",
+     "/v2/assets/audio/bed-quarry.ogg",
+     "/v2/assets/audio/bed-furnace.ogg",
+     "/v2/assets/audio/malakor-slam.ogg",
+     "/v2/assets/audio/malakor-sweep.ogg",
+     "/v2/assets/audio/malakor-charge.ogg",
+     "/v2/assets/audio/malakor-wall.ogg",
+     "/v2/assets/audio/malakor-roar.ogg",
+     "/v2/assets/audio/malakor-hack.ogg",
+     "/v2/assets/audio/malakor-stagger.ogg",
+     "/v2/assets/audio/warden-tell.ogg",
+     "/v2/assets/audio/warden-sweep.ogg",
+     "/v2/assets/audio/impale.ogg",
+     "/v2/assets/audio/chains.ogg",
+     "/v2/assets/audio/lock-break.ogg",
+     "/v2/assets/audio/boss-seal.ogg",
+     "/v2/assets/audio/anvil-break.ogg",
+     "/v2/assets/audio/claim.ogg",
+     "/v2/assets/audio/saint.ogg",
+     "/v2/assets/audio/kindle.ogg",
+     "/v2/assets/audio/aurelia-wing-strike.ogg",
+     "/v2/assets/audio/aurelia-dive-strike.ogg",
+     "/v2/assets/audio/aurelia-reply-strike.ogg",
+     "/v2/assets/audio/aurelia-descent-strike.ogg",
+     "/v2/assets/audio/aurelia-phase.ogg",
+     "/v2/assets/audio/aurelia-stagger.ogg",
+     "/v2/assets/audio/aurelia-defeat.ogg",
+     "/v2/assets/audio/aurelia-seal.ogg",
+     "/v2/assets/audio/aurelia-hymn.ogg",
+     "/v2/assets/audio/sentinel-sweep.ogg",
+     "/v2/assets/audio/moth-ring.ogg",
+     "/v2/assets/audio/bed-spire.ogg",
+     "/v2/assets/audio/midas-slam.ogg",
+     "/v2/assets/audio/midas-weigh.ogg",
+     "/v2/assets/audio/midas-stamp.ogg",
+     "/v2/assets/audio/midas-collect.ogg",
+     "/v2/assets/audio/midas-dividend.ogg",
+     "/v2/assets/audio/midas-burst.ogg",
+     "/v2/assets/audio/midas-stagger.ogg",
+     "/v2/assets/audio/midas-defeat.ogg",
+     "/v2/assets/audio/midas-coin.ogg",
+     "/v2/assets/audio/midas-seal.ogg",
+     "/v2/assets/audio/bailiff-slam.ogg",
+     "/v2/assets/audio/shield.ogg",
+     "/v2/assets/audio/scarab-roll.ogg",
+     "/v2/assets/audio/bed-vault.ogg",
+     "/v2/assets/audio/music-title.ogg",
+     "/v2/assets/audio/music-hub-organ.ogg",
+     "/v2/assets/audio/music-hub-choir.ogg",
+     "/v2/assets/audio/music-malakor.ogg",
+     "/v2/assets/audio/music-aurelia.ogg",
+     "/v2/assets/audio/music-midas.ogg"
+    ],
+    "external": [],
+    "failed": []
+   }
+  }
+ }
+}

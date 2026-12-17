@@ -25,6 +25,7 @@ import { cueChecks } from "./cue-routes.mjs";
 import { spireCueChecks } from "./spire-cue-routes.mjs";
 import { vaultCueChecks } from "./vault-cue-routes.mjs";
 import { spireCampaign, spireRespawn } from "./spire-campaign.mjs";
+import { vaultCampaign, vaultRespawn } from "./vault-campaign.mjs";
 import { VAULT_ROOMS, vaultEnemies, vaultLatch, vaultRooms, vaultRoute } from "./vault-routes.mjs";
 import { midasChecks } from "./midas-routes.mjs";
 import { greedChecks } from "./greed-routes.mjs";
@@ -998,6 +999,8 @@ const result = {
   vaultCues: vaultCueChecks(),
   spireCampaign: spireCampaign(),
   spireRespawn: spireRespawn(),
+  vaultCampaign: vaultCampaign(),
+  vaultRespawn: vaultRespawn(),
   malakorBody: extentChecks(),
   campaign: campaignRoute(),
   lift: liftChecks(),
@@ -1022,3 +1025,4 @@ console.log(`Verified the Vault of Gilded Sorrow route both ways (${result.vault
 console.log(`Verified Midas-Vane (4.6d): the seal and the reveal with its first ${result.midas.collection ? 4 : 0} coins, every move's tell and punish traced, avoidance in both phases and the Back Tally without a Ward lost, a full Collection of 16 coins cleared from ${result.midas.collection.spots} floor spots and both ledges, ${result.midas.rests.tried} knocked coins all come to rest on the open floor, a Vessel over or inside him never struck as he rises from a kneel (${result.midas.rise.length} cases, pushed out onto the open walk), the zero-Relic win in ${result.midas.win.hits} hits with ${result.midas.win.staggers} stagger${result.midas.win.staggers === 1 ? "" : "s"} and ${result.midas.win.lost} Wards lost, and a practised clear of ${result.midas.pace.mean} s (${result.midas.pace.range.join("–")}).`);
 console.log(`Verified Greed's rewards (4.6e): Greed's altar (the arch barred until a Relic is impaled, any Relic opening it, kept across a reload), Midas-Vane's claim from ${result.greed.claim.cases} endings (on the floor, on both ledges, running for the door, dying on the last blow, and R in story and practice) saved at its first frame with his lock breaking once at the Great Door, him kneeling spent after, Odile's Ledger reached at zero Relics on the Ledger Room's loft and presented to Roland, the Bent Penny forged into the Aureate Chakram or burned for an Ember, the chakram striking once in the hand and ${result.greed.chakram.hits} times thrown, and the third boss in one story run (${result.greed.run.checkpoints} checkpoints, ${result.greed.run.seconds} s, no Ward lost).`);
 console.log(`Verified both bosses in one story run: New Game, Malakor and home (${result.spireCampaign.first.seconds} s), then Continue, the Wings given at Pride's altar, the Spire, Aurelia, her claim and the lift home (${result.spireCampaign.checkpoints} checkpoints, ${result.spireCampaign.doors} doors, ${result.spireCampaign.wallJumps} wall jumps, ${result.spireCampaign.seconds} s, no Ward lost), and Continue again finding both Keepers down, both locks broken and both Remembrances unspent; the Spire's Sentinel and Moth stay down through doors and return on a rest or a death (${result.spireRespawn.length} cases).`);
+console.log(`Verified three bosses in one story run: the first two as above (${result.vaultCampaign.first} s and ${result.vaultCampaign.second} s), then Continue, the Crown given at Greed's altar, the Vault with its Bailiff and Scarab, the assay flue both ways, Midas-Vane fought to his knees in ${(result.vaultCampaign.fight.ticks / 60).toFixed(1)} s, his claim and the lift home (${result.vaultCampaign.checkpoints} checkpoints, ${result.vaultCampaign.doors} doors, ${result.vaultCampaign.wallJumps} wall jumps, ${result.vaultCampaign.seconds} s, no Ward lost), and Continue again finding all three Keepers down, their locks broken and three Remembrances unspent; the Vault's Bailiff and Scarab stay down through doors and return on a rest or a death (${result.vaultRespawn.length} cases).`);

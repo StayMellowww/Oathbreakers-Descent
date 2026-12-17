@@ -148,7 +148,8 @@ export function vaultRoute({ game = null } = {}) {
   // the chamber he kneels spent, and it is walked as before, past him.
   {
     const boss = room().actors.find(a => a.kind === "midas"), bot = midasBot(d.game), from = d.game.tick;
-    for (let i = 0; i < 16000 && boss.state !== "defeated"; i++) input(1, 0, boss.state === "dormant" ? { move: 1 } : bot());
+    // Checked every tick: the claim refills the Wards, so a check after it would miss a loss.
+    for (let i = 0; i < 16000 && boss.state !== "defeated"; i++) { input(1, 0, boss.state === "dormant" ? { move: 1 } : bot()); assert.equal(p().hp, wards, "A Ward was lost to Midas-Vane"); }
     assert.equal(boss.state, "defeated", "The route must bring Midas-Vane to his knees");
     assert(!room().sealed, "The seal lifts when he kneels");
     duels.midas = { ticks: d.game.tick - from, moves: boss.moves.length, staggers: boss.staggers };

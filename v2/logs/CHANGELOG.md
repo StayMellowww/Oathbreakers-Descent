@@ -836,3 +836,13 @@
 - `tools/vault-cue-routes.mjs` (in the verifier) checks the beds, the theme, and two whole fights' cues in order.
 - Prompts, picks and processing are in `assets/audio/README.md`; the chosen originals are in `refs/locked/audio/`. [Review](../docs/reviews/m04-vault-cues.md)
 - The owner approved 4.6f (2026-12-16).
+
+## 2026-12-16 · 4.6 Vault of Gilded Sorrow, wing review
+
+- `tools/vault-campaign.mjs` (in the verifier):
+  - `vaultCampaign` plays three bosses in one story run: New Game and Malakor, Continue and Aurelia, then Continue, the Crown at Greed's altar, the Vault, Midas-Vane, his claim and the lift home. Continue reads all three back. 38 checkpoints, 21 wall jumps and 164 s for the Vault part, with no Ward lost.
+  - `vaultRespawn` checks that the Bailiff and the Scarab stay down through doors and come back on a rest at the Balance Bridge shrine or on a death.
+- `spireCampaign({ keep: true })` now hands back its disk and title screen. Its checks are unchanged.
+- `tools/midas-traces.mjs` traces Midas-Vane's move windows across four whole fights into `docs/reviews/m04/vault/package/traces.json`.
+- The profiler gained two Midas-Vane scenes, `midas` (Dividend) and `midas-collect` (a Collection), each with sixteen coins on the floor. Dividend is the heavier: CPU p95 1.7 ms, GPU p95 4.7 ms on an RTX 4070 Ti.
+- 46 package captures. [Package](../docs/reviews/m04-vault-package.md)

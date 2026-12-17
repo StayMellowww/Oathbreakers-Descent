@@ -494,18 +494,22 @@ export function installVerification({ game, renderer, clock, audio, test }) {
     profile(count, scene = "shaft") {
       if (!Number.isInteger(count) || count < 1 || count > 1200 || test.frame) throw new Error("Invalid profile request");
       const ring = scene === "ring", hub = scene === "hub", boss = scene === "boss", aurelia = scene === "aurelia";
+      const midas = scene === "midas" || scene === "midas-collect";
       // The boss run is Malakor's phase two live from a Brand Leap with the rain falling and the
       // anvil broken (the heaviest sequence), the Vessel pacing the bridge out of harm's way.
       // Aurelia's run is phase two live from early in her Descent across the belfry, the Vessel pacing
       // the floor under her.
       stage(ring ? "ring-full" : hub ? "hub:choir-gallery:60:288" : boss ? "boss:leapPause:4:200:x320:p2:sigil:broken:rain"
-        : aurelia ? "aurelia:descent:active:12:120:312:p2" : "shaft");
+        : aurelia ? "aurelia:descent:active:12:120:312:p2"
+        // Midas-Vane's two candidates, both live from the tell with a full floor of 16 coins: phase two's
+        // Dividend pouring down the shafts, and a Collection rolling all sixteen home.
+        : scene === "midas" ? "midas:dividend:dividendTell:2:250:x340:p2:c16" : scene === "midas-collect" ? "midas:collect:collectTell:2:250:x340:c16" : "shaft");
       let direction = 1;
       // The ring run walks the bridge deck between the terrace and the stair, past the Ring and font.
       // The hub run crosses the whole Choir Gallery floor, so the camera scrolls end to end.
-      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : boss ? [120, 520] : aurelia ? [100, 540] : [380, 600];
+      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : boss ? [120, 520] : aurelia ? [100, 540] : midas ? [150, 500] : [380, 600];
       test.input = () => {
-        if (boss || aurelia) game.player.invul = 2;
+        if (boss || aurelia || midas) game.player.invul = 2;
         if (game.player.x >= right) direction = -1;
         if (game.player.x <= left) direction = 1;
         return { move: direction };

@@ -20,7 +20,8 @@ const press = (g, key) => { g.step({ move: 0, [key]: true }); g.step({ move: 0 }
 function toMenu(g) { for (let i = 0; i < 80 && g.talk && !g.talk.menu; i++) press(g, "jump"); assert(g.talk?.menu, "The talk reaches its choices"); }
 const pick = (g, label) => { const i = g.talk.topics.findIndex(t => t[0].startsWith(label)); assert(i >= 0, `Offered: ${label}`); g.talk.pick = i; still(g, 2); };
 
-export function spireCampaign() {
+// With keep, the run also hands back its disk and title, so the next wing review can play on from it.
+export function spireCampaign({ keep = false } = {}) {
   // The first boss's run ends with Continue from the title, so the second wing is played on from
   // there: a fresh game started by Continue, as the owner would after closing the game.
   const first = campaignRoute({ keep: true }), { disk, persist } = first, sounds = [];
@@ -79,7 +80,7 @@ export function spireCampaign() {
   const ticks = game.tick - startTick;
   return { first: { seconds: first.seconds, checkpoints: first.checkpoints }, checkpoints: d.checkpoints.length + wing.checkpoints.length,
     doors: d.doors.length + wing.doors.length, wallJumps: d.wallJumps + wing.wallJumps, ticks, seconds: +(ticks / 60).toFixed(1),
-    wards: caps(saved).hp };
+    wards: caps(saved).hp, ...(keep ? { disk, persist, title: first.title, firstSeconds: first.seconds } : {}) };
 }
 
 // The Spire's enemies follow the shared respawn rule, replayed as the Warden's is (3.5,
