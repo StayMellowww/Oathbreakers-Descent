@@ -919,3 +919,17 @@
 - **Proof:** `tools/sloth-routes.mjs` covers the altar, the claim from 7 endings, the drawing, the forge, the staff, and one story run (43 checkpoints, 163 s, no Ward lost). The Cloister route now runs through the claim. [Review](../docs/reviews/m04-cloister-rewards.md)
 - **Critic rounds:** three. No Must is open, and round 3's fixes have not been seen by a critic.
 - The owner approved 4.7e (2026-12-17).
+
+## 2026-12-17 · Milestone 4.7f the Cloister's sounds
+
+- The owner started 4.7f and approved its FAL batch (about $1.22 estimated, about $1.20 spent).
+- Obediah's theme (`music-obediah`, 78 s loop) plays from his reveal until he falls; his fight had no music before.
+- Thirteen recorded effects, each keeping its procedural voice as the fallback:
+  - his Key Sweep, the counterweight's drop and landing, the Hour Hand and the Stopped Hour's release;
+  - the pendulum lowering, his stagger, his sleep and waking, and his fall;
+  - his Dormitory's seal;
+  - the Custodian's chain swing and its weight's landing.
+- His tick and tock, his tells, the counterweight's warning and the Custodian's tell and rewind stay procedural.
+- A Cloister bed (`bed-cloister`) in all six Cloister rooms, lower in the Dormitory under his theme.
+- `tools/cloister-cue-routes.mjs` (in the verifier) checks the beds, the theme, two whole fights and two avoidance runs, with their cues in order, and the Custodian's swing.
+- Prompts, picks and processing are in `assets/audio/README.md`; the chosen originals are in `refs/locked/audio/`. [Review](../docs/reviews/m04-cloister-cues.md)

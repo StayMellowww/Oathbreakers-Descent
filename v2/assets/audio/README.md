@@ -120,3 +120,34 @@ Picks were made by measurement, as before: the earlier and cleaner onset for blo
 
 Effects are processed as in 3.9. The Hoard Chamber plays the Vault bed at 0.6 under his theme. Measured by loudness, the theme builds from about 45 s to the end rather than thinning in the middle as asked; whether its choir falters can only be told by ear.
 
+## Milestone 4.7f: the Clockwork Cloister and Obediah
+
+Generated on 2026-12-17 after the owner approved the batch ("Approved"). One theme on **ElevenLabs Music v2.5** (90 s, $0.90). Two candidates of each effect and the bed came from **ElevenLabs Sound Effects v3** (the estimate named v2, as in 4.6f; v3 is the same price): 13 effects at 90 s and one bed at 60 s, so 150 s for about $0.30. The batch came to about $1.20, against an estimate of $1.22. The chosen originals are in [`refs/locked/audio/`](../../refs/locked/audio/) (`cloister-*.mp3`, `music-obediah-a.mp3`); the rejected candidates were not kept.
+
+Picks were made by measurement, as before:
+- **For blows,** the earlier and cleaner onset, and the louder take where the other was faint.
+- **For the counterweight and the Custodian's chain,** the take whose loudest moment falls closest to the cue's own timing. The counterweight lands 12 ticks (0.2 s) after it drops, and the Custodian's weight 10 ticks after its swing, so each drop is cut so that it peaks at the landing.
+- **Lengths** follow the states they sound under: his kneel is 70 ticks, his sleep 80, the pendulum's lowering 90.
+- **The bed:** the two takes were equally steady (each about 7 dB from peak to average), so the narrower loudness range was kept: 2.4 LU against 3.3.
+
+Every recorded cue keeps its procedural voice as the fallback. Some cues stay procedural so the clock and the tells keep exact timing: his tick and tock (which follow his tempo), his four tells, the counterweight's warning, and the Custodian's tell and rewind. None of these has been heard by the owner yet.
+
+| File | Cue | Source | Prompt (abridged) | Settings | Processing |
+| --- | --- | --- | --- | --- | --- |
+| `obediah-sweep.ogg` | `obediah-sweep` (Key Sweep) | sweep-a | A heavy iron clock key swung low in one fast arc, a deep whoosh ending in a ratcheting click | 3 s, influence 0.6 | from 0.33 s, 0.65 s |
+| `obediah-weight.ogg` | `obediah-weight` (the counterweight's drop) | weight-a | A massive bronze clock counterweight released and dropping fast on its chain | 3 s, influence 0.6 | from 1.58 s, 0.45 s; peaks at the landing; level 0.6 |
+| `obediah-weight-land.ogg` | `obediah-weight-land` | land-a | A huge bronze clock counterweight slamming into a stone floor, a deep boom and a chain jangle | 3 s, influence 0.6 | from 0.38 s, 1.05 s |
+| `obediah-hand.ogg` | `obediah-hand` (the Hour Hand) | hand-b | A giant iron clock hand sweeping across in one heavy stroke, a sharp metallic whoosh and a hard clunk | 3 s, influence 0.4 | from 0.40 s, 1.2 s |
+| `obediah-stopped.ogg` | `obediah-stopped` (the Stopped Hour's release) | stopped-b | A great clock mechanism released all at once, gears whirring fast, a heavy bronze pendulum swinging past | 4 s, influence 0.4 | from 1.85 s, 1.6 s |
+| `obediah-lower.ogg` | `obediah-lower` (the pendulum lowered) | lower-a | A huge clock pendulum lowered on groaning chains, ratchets clicking, a deep metal creak | 4 s, influence 0.6 | from 0.65 s, 1.6 s |
+| `obediah-stagger.ogg` | `obediah-stagger` | stagger-a | An old clockmaker in heavy robes collapsing to one knee, brass tools clattering, a spring twanging | 3 s, influence 0.6 | from 0.03 s, 1.3 s |
+| `obediah-sleep.ogg` | `obediah-sleep` | sleep-b | A large clockwork mechanism winding down and slowing to a stop, the ticks spacing out | 4 s, influence 0.4 | from 0.11 s, 1.4 s |
+| `obediah-wake.ogg` | `obediah-wake` | wake-b | A clock spring wound tight with a ratchet, then a gear catching and the ticking starting again | 3 s, influence 0.4 | 1.2 s |
+| `obediah-defeat.ogg` | `obediah-defeat` | defeat-b | A giant cathedral clock stopping for good: the pendulum's last tick, gears grinding to rest, a bronze bell's fading hum | 5 s, influence 0.4 | from 0.06 s, 3.8 s |
+| `obediah-seal.ogg` | `obediah-seal` | seal-b | A heavy iron gate with clockwork bolts slamming shut and locking, echoing in a stone hall | 4 s, influence 0.4 | from 0.33 s, 1.3 s |
+| `custodian-swing.ogg` | `custodian-swing` | cswing-b | A heavy iron weight on a chain swung around by a clockwork machine, a whoosh and clanking links | 3 s, influence 0.4 | from 1.05 s, 0.6 s; peaks at the landing |
+| `custodian-land.ogg` | `custodian-land` | cland-a | A heavy iron weight on a chain crashing down onto stone, a thud and rattling links | 3 s, influence 0.6 | from 1.60 s, 0.5 s |
+| `bed-cloister.ogg` | Sundial Court, both Counterweight Stair rooms, the Sleeping Gallery, the Keeper's Workshop, the Dormitory | bed-b | A vast still stone cloister: slow clockwork ticking deep inside the walls, a distant bronze bell, faint wind, dust settling | 30 s, loop, influence 0.3 | 1 s equal-power seam (29 s loop), −35 LUFS like the other beds |
+| `music-obediah.ogg` | Obediah's theme, from his reveal until he falls | music-obediah-a | A slow clockwork requiem for an old clockmaker: pipe organ and low strings over a heavy steady escapement tick, a tolling bronze bell on the downbeat, a weary wordless voice, one steady tempo, no drum kit | 90 s | 78 s loop with a 2 s equal-power seam into the start, cut before the fade that closes the take at 80 s; set to the other themes' loudness (−19.6 LUFS), stereo 96 kb/s |
+
+Effects are processed as in 3.9. The Dormitory plays the Cloister bed at 0.6 under his theme. Measured by loudness, the theme holds steady from 15 s to 80 s; whether its tick sits well against his own procedural tick, which follows his tempo, can only be told by ear.

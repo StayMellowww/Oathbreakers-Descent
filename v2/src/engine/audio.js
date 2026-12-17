@@ -14,7 +14,11 @@ export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "lan
   "aurelia-defeat", "aurelia-seal", "aurelia-hymn", "sentinel-sweep", "moth-ring", "bed-spire", "music-aurelia",
   // 4.6f: the Vault of Gilded Sorrow and Midas-Vane (see RECORDED).
   "midas-slam", "midas-weigh", "midas-stamp", "midas-collect", "midas-dividend", "midas-burst", "midas-stagger", "midas-defeat",
-  "midas-coin", "midas-seal", "bailiff-slam", "shield", "scarab-roll", "bed-vault", "music-midas"];
+  "midas-coin", "midas-seal", "bailiff-slam", "shield", "scarab-roll", "bed-vault", "music-midas",
+  // 4.7f: the Clockwork Cloister and Obediah (see RECORDED; his tick and tock and every tell stay procedural).
+  "obediah-sweep", "obediah-weight", "obediah-weight-land", "obediah-hand", "obediah-stopped", "obediah-lower",
+  "obediah-stagger", "obediah-sleep", "obediah-wake", "obediah-defeat", "obediah-seal", "custodian-swing", "custodian-land",
+  "bed-cloister", "music-obediah"];
 // Each hub room's ambience bed and its level (the walks are recorded hotter: open wind and falls).
 export const BEDS = {
   ring: { name: "bed-narthex", level: 0.9 },
@@ -45,6 +49,13 @@ export const BEDS = {
   "hoard-descent": { name: "bed-vault", level: 0.75 },
   "hoard-descent-foot": { name: "bed-vault", level: 0.75 },
   "hoard-chamber": { name: "bed-vault", level: 0.6 },
+  // The Clockwork Cloister (4.7f): a still cloister, clockwork ticking deep in the walls, a far bell.
+  "sundial-court": { name: "bed-cloister", level: 0.75 },
+  "counterweight-stair": { name: "bed-cloister", level: 0.75 },
+  "counterweight-stair-head": { name: "bed-cloister", level: 0.75 },
+  "sleeping-gallery": { name: "bed-cloister", level: 0.75 },
+  "keepers-workshop": { name: "bed-cloister", level: 0.75 },
+  "dormitory": { name: "bed-cloister", level: 0.6 },
 };
 export const BED_FADE = 1.2;      // seconds to crossfade between rooms' beds
 export const ANVIL_REACH = 520;   // px: beyond this Cassian's anvil is not heard
@@ -60,6 +71,7 @@ export const MUSIC_BOSS = {
   malakor: { name: "music-malakor", level: 0.55, fadeIn: 1.5, fadeOut: 4 },
   aurelia: { name: "music-aurelia", level: 0.55, fadeIn: 1.5, fadeOut: 4 },
   midas: { name: "music-midas", level: 0.55, fadeIn: 1.5, fadeOut: 4 },
+  obediah: { name: "music-obediah", level: 0.55, fadeIn: 1.5, fadeOut: 4 },
 };
 // Cues with a recorded file (3.9): [level, rate jitter], the jitter on cues that repeat in a fight.
 // Until the file is decoded, or if it fails to load, the cue's FOLEY voice plays instead.
@@ -76,6 +88,12 @@ export const RECORDED = {
   "midas-dividend": [0.7, 0.03], "midas-burst": [0.8, 0], "midas-stagger": [0.7, 0.03], "midas-defeat": [0.8, 0],
   // His coin is his most frequent sound: quiet, with the widest jitter.
   "midas-coin": [0.4, 0.08], "midas-seal": [0.8, 0], "bailiff-slam": [0.7, 0.05], "shield": [0.55, 0.06], "scarab-roll": [0.55, 0.06],
+  // Obediah (4.7f). His sweep and the Hour Hand repeat most, so they jitter; the counterweight's
+  // whoosh is short and sits under its landing, so it plays lower.
+  "obediah-sweep": [0.75, 0.05], "obediah-weight": [0.6, 0.04], "obediah-weight-land": [0.85, 0.03], "obediah-hand": [0.75, 0.05],
+  "obediah-stopped": [0.8, 0], "obediah-lower": [0.75, 0], "obediah-stagger": [0.7, 0.03], "obediah-sleep": [0.65, 0],
+  "obediah-wake": [0.65, 0], "obediah-defeat": [0.8, 0], "obediah-seal": [0.8, 0],
+  "custodian-swing": [0.6, 0.06], "custodian-land": [0.7, 0.05],
 };
 export const HYMN_LEVEL = 0.45;   // her held note, looped from its tell until the strike, the silence or her fall
 export const HUB_LAYER_LEVEL = 0.3;
