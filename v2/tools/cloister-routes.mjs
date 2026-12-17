@@ -9,7 +9,8 @@
 import assert from "node:assert/strict";
 import { arrivalAt, buildRoom } from "../src/game/rooms.js";
 import { Practice } from "../src/game/practice.js";
-import { gateBarred } from "../src/game/altar.js";
+import { CLAIM, gateBarred } from "../src/game/altar.js";
+import { DOOR_WATCH } from "../src/game/door.js";
 import { Saves, memoryStore, newCampaign } from "../src/engine/storage.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
@@ -150,19 +151,30 @@ export function cloisterRoute({ game = null } = {}) {
   named("Dormitory west wall, ledge");
   // Obediah (4.7d): stepping down onto the floor wakes him and drops the seal. The fight is fought to
   // his fall by the proof's bot (tools/obediah-routes.mjs) without a Ward lost, and the door opens
-  // again. His claim joins in 4.7e; until then he lies fallen on his key, and the room is walked past him.
+  // again. Then his claim (4.7e): the Vessel held still, and the Great Door, where his lock breaks. Back
+  // in the Dormitory he lies spent, and the room is walked as before, past him.
   {
     const boss = room().actors.find(a => a.kind === "obediah"), bot = obediahBot(d.game), from = d.game.tick;
     for (let i = 0; i < 16000 && boss.state !== "defeated"; i++) { input(1, 0, boss.state === "dormant" ? { move: 1 } : bot()); assert.equal(p().hp, wards, "A Ward was lost to Obediah"); }
     assert.equal(boss.state, "defeated", "The route must bring Obediah down");
     assert(!room().sealed, "The seal lifts when he falls");
     duels.obediah = { ticks: d.game.tick - from, moves: boss.moves.length, staggers: boss.staggers, sleeps: boss.sleeps };
+    const until = (done, limit) => { for (let i = 0; i < limit && !done(); i++) input(1, 0); assert(done(), "The claim did not arrive"); };
+    until(() => d.game.claim, 400);
+    const claimX = p().x;
+    until(() => { assert(room().id !== "dormitory" || p().x === claimX, "Held still through the claim"); return room().id === "door-hall" && d.game.lockBreak; }, CLAIM.ticks + 120);
+    assert(p().x === DOOR_WATCH.x && d.game.lockBreak.wing === 3, "At the Great Door, Obediah's lock breaks");
+    until(() => !d.game.lockBreak, 200);
+    if (story) return { checkpoints: d.checkpoints, doors: d.doors, duels, wallJumps: d.wallJumps, ticks: d.game.tick, driver: d };
+    d.game.travel({ to: "dormitory", door: 1 });
     settle();
+    const spent = room().actors.find(a => a.kind === "obediah");
+    assert(spent?.spent && spent.cold && !spent.alive && !room().sealed, "Back in the Dormitory, Obediah lies spent");
+    mark("The Dormitory, Obediah spent", "dormitory", 312, 56);
   }
   walk(320); mark("Dormitory floor", "dormitory", 312);
   named("Dormitory east wall, ledge");
   walk(320); mark("Dormitory floor again", "dormitory", 312);
-  if (story) return { checkpoints: d.checkpoints, doors: d.doors, wallJumps: d.wallJumps, ticks: d.game.tick, driver: d };
 
   // Back: the Dormitory to Sloth's arch.
   door(() => walk(0), "sleeping-gallery");

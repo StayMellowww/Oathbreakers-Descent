@@ -8,11 +8,13 @@ import { RELIC_GLOW } from "./ring-art.js";
 import { featherMote, lowNote } from "./pride-art.js";
 import { bentPenny, coinMote, crownCells } from "./greed-art.js";
 import { ARENA as HOARD } from "./midas.js";
+import { SLOTH, SLOTH_DEEP, SLOTH_HOT, CHIME, hourglassCells, quietClapper, sandMote } from "./sloth-art.js";
+import { ARENA as DORMITORY } from "./obediah.js";
 
 const WRATH = [1.0, 0.36, 0.14];
 const PRIDE = [1.0, 0.80, 0.38];
 const GREED = [1.0, 0.74, 0.30];
-const SIGIL = [WRATH, PRIDE, null, null, GREED]; // the carved sigil's colour, per wing as the other altars arrive
+const SIGIL = [WRATH, PRIDE, null, SLOTH, GREED]; // the carved sigil's colour, per wing as the other altars arrive
 const sinColour = wing => SIGIL[wing] ?? WRATH;
 // Pride's sigil: a pair of raised wings joined at the root, an outer feather parted from each, as the Great Door's medallion has them.
 const WINGS = [
@@ -77,9 +79,9 @@ function altar(rect, a, game) {
   // Cold and carved (dark) until a Relic is given; then it burns in the Sin's colour.
   const lit = given(game, a) ? 0.9 : 0, sc = lit ? sinColour(a.wing) : [0.13, 0.09, 0.09];
   // Pride's wings and Greed's crown are carved from their cells, as the Great Door's medallions have them.
-  const cells = a.wing === 1 ? wingCells : a.wing === 4 ? crownCells : null;
+  const cells = a.wing === 1 ? wingCells : a.wing === 3 ? hourglassCells : a.wing === 4 ? crownCells : null;
   if (cells) {
-    const top = a.wing === 4 ? F - 17 : F - 18;
+    const top = a.wing === 4 || a.wing === 3 ? F - 17 : F - 18;
     for (const [dx, dy] of cells) {
       rect(x + dx, top + dy, 1, 1, sc, { z: 0.25, e: lit * 0.45 });
       if (!lit && !cells.some(([i, j]) => i === dx && j === dy - 1)) rect(x + dx, top + dy, 1, 1, STONE.lip, { z: 0.249 }); // the carving's lit edge
@@ -279,7 +281,7 @@ export function altarLights(game) {
 const SIN = [1.0, 0.34, 0.12], SIN_HOT = [1.0, 0.72, 0.42];
 const PRIDE_HOT = [1.0, 0.95, 0.80];
 // The Sin's colours as it leaves its Keeper, and its Remembrance's light.
-const sinInk = wing => wing === 1 ? [PRIDE, PRIDE_HOT, PRIDE_HOT] : wing === 4 ? [GREED, PRIDE_HOT, [1.0, 0.70, 0.40]] : [SIN, SIN_HOT, LINK.glow];
+const sinInk = wing => wing === 1 ? [PRIDE, PRIDE_HOT, PRIDE_HOT] : wing === 3 ? [SLOTH, SLOTH_HOT, CHIME] : wing === 4 ? [GREED, PRIDE_HOT, [1.0, 0.70, 0.40]] : [SIN, SIN_HOT, LINK.glow];
 const LINK = { base: [0.20, 0.18, 0.24], rim: [0.42, 0.40, 0.50], glow: [1.0, 0.56, 0.24] };
 export const CLAIM_BEATS = { sin: [0, 104], link: [56, 150] };
 
@@ -298,6 +300,13 @@ function claimPoints(game) {
     let ox = (a.x + p.x) / 2;
     for (const s of HOARD.shafts) if (Math.abs(ox - s) < 20) ox = s + (p.x < s ? -20 : 20);
     return { c, a, chest: { x: a.x + a.face * 4, y: a.feet - 24 }, vessel: { x: p.x, y: p.feet - 10 }, floorLink: { x: a.x + a.face * 22, y: a.feet - 16 }, over: { x: ox, y: Math.min(a.feet, p.feet) - 64 } };
+  }
+  // Obediah slumps over his key; his Remembrance lifts from the hands folded on it, and hangs clear of
+  // the Great Pendulum's rod (the clock stopped, it hangs straight down from the pivot).
+  if (a.kind === "obediah") {
+    let ox = (a.x + p.x) / 2;
+    if (Math.abs(ox - DORMITORY.pivot.x) < 24) ox = DORMITORY.pivot.x + (p.x < DORMITORY.pivot.x ? -24 : 24);
+    return { c, a, chest: { x: a.x + a.face * 4, y: a.feet - 30 }, vessel: { x: p.x, y: p.feet - 10 }, floorLink: { x: a.x + a.face * 14, y: a.feet - 22 }, over: { x: ox, y: Math.min(a.feet, p.feet) - 72 } };
   }
   return {
     c, a, chest: { x: a.x + a.face * 6, y: a.feet - 34 }, vessel: { x: p.x, y: p.feet - 10 },
@@ -318,18 +327,20 @@ function linkAt(k, t) {
 export function drawClaim(rect, game) {
   const k = claimPoints(game);
   if (!k) return;
-  const t = k.c.age, { tick } = game, [SIN, SIN_HOT] = sinInk(k.c.wing), pride = k.c.wing === 1, greed = k.c.wing === 4;
+  const t = k.c.age, { tick } = game, [SIN, SIN_HOT] = sinInk(k.c.wing), pride = k.c.wing === 1, greed = k.c.wing === 4, sloth = k.c.wing === 3;
   // The Sin: embers leaving the Keeper's chest along curving paths, each arriving at the Vessel. For
   // Aurelia they are the gilt feathers of her Pride.
   const [s0, s1] = CLAIM_BEATS.sin;
-  for (let i = 0; i < (pride ? 28 : greed ? 40 : 70); i++) {
+  for (let i = 0; i < (pride ? 28 : greed ? 40 : sloth ? 110 : 70); i++) {
     const start = s0 + hash(i, 1) * (s1 - s0 - 30), life = 26 + hash(i, 2) * 10, u = (t - start) / life;
     if (u < 0 || u > 1) continue;
     const bow = (hash(i, 3) - 0.5) * (pride ? 130 : 70), e = ease(u);
-    const x = k.chest.x + (k.vessel.x - k.chest.x) * e, y = k.chest.y + (k.vessel.y - k.chest.y) * e - Math.sin(u * Math.PI) * (24 + bow * 0.4);
+    const x = k.chest.x + (k.vessel.x - k.chest.x) * e, y = k.chest.y + (k.vessel.y - k.chest.y) * e - Math.sin(u * Math.PI) * (sloth ? -6 - bow * 0.1 : 24 + bow * 0.4);
     const ex = Math.round(x + Math.sin(u * Math.PI) * bow * 0.2), ey = Math.round(y);
     if (pride) { featherMote(rect, ex, ey, hash(i, 5) * 6 + t * (0.08 + hash(i, 6) * 0.08), 0.7 + 0.6 * u, u > 0.8 ? SIN_HOT : SIN); continue; }
     // For Midas-Vane, the coins of his Greed, flipping as they go.
+    // For Obediah, the sand of his Sloth, a slow fine stream.
+    if (sloth) { sandMote(rect, ex, ey, k.vessel.x - k.chest.x, 0.5 + 0.6 * u, u > 0.85 ? SIN_HOT : SLOTH_DEEP, SIN); continue; }
     if (greed) { coinMote(rect, ex, ey, hash(i, 5) * 4 + t * (0.18 + hash(i, 6) * 0.12), 0.6 + 0.6 * u, u > 0.8 ? SIN_HOT : SIN); continue; }
     rect(ex, ey, 2, 2, u > 0.8 ? SIN_HOT : SIN, { z: 0.14, e: 1.3 + 0.7 * u });
     rect(ex - Math.sign(k.vessel.x - k.chest.x) * 2, ey + 1, 2, 1, SIN, { z: 0.141, e: 0.6 });   // its tail
@@ -344,6 +355,18 @@ export function drawClaim(rect, game) {
   if (t >= CLAIM_BEATS.link[0]) {
     const l = linkAt(k, t), glow = 0.5 + 0.5 * Math.sin(tick * 0.2);
     if (pride) lowNote(rect, l.x, l.y, { tick });
+    else if (sloth) {
+      // A dark halo, like the penny's, with a thin pale rim; it fades as the clapper comes down to the Vessel.
+      const fade = Math.max(0, Math.min(1, (1 - l.u) / 0.25));
+      // Fitted to the clapper (8 px wide, 31 tall, its eye high) with 3 px to spare, its rim dithered pale indigo.
+      if (fade > 0) for (let dy = -27; dy <= 13; dy++) {
+        const v = (dy + 7) / 20.5, w = Math.round(7.5 * Math.sqrt(Math.max(0, 1 - v * v)));
+        if (w <= 0) continue;
+        if (fade > 0.5) rect(l.x - w + 1, l.y + dy, w * 2 - 1, 1, [0.11, 0.11, 0.22], { z: 0.1398 });
+        for (const sx of [-w, w]) if (fade > 0.3 && (dy + sx) & 1) rect(l.x + sx, l.y + dy, 1, 1, [0.44, 0.48, 0.66], { z: 0.1398, e: 0.25 * fade });
+      }
+      quietClapper(rect, l.x, l.y, { tick, lift: 0.25 });
+    }
     else if (greed) {
       // A dark halo behind it, so the penny holds against the gold of the shafts and the hoard.
       for (let dy = -9; dy <= 9; dy++) { const w = Math.round(Math.sqrt(81 - dy * dy)); rect(l.x - w, l.y + dy, w * 2 + 1, 1, [0.04, 0.03, 0.05], { z: 0.1398 }); }
@@ -366,8 +389,11 @@ export function drawClaim(rect, game) {
         rect(l.x - outer + 1, dy < 0 ? l.y + dy - 1 : l.y + dy + 1, Math.max(1, outer * 2 - 2), 1, LINK.glow, { z: 0.1395, e: 0.7 + 0.5 * glow }); // the ember rim
       }
     }
-    if (l.u > 0 && l.u < 1) for (let j = 1; j < 5; j++) rect(Math.round(l.x + (hash(j, Math.floor(tick / 3)) - 0.5) * 6), l.y + 6 + j * 2, 1, 1, LINK.glow, { z: 0.14, e: 0.6 * (1 - j / 5) });
-    if (l.u >= 1) for (let i = 0; i < 8; i++) rect(k.vessel.x + Math.round(Math.cos(i) * 6), k.vessel.y - 4 + Math.round(Math.sin(i) * 6), 1, 1, LINK.glow, { z: 0.14, e: 1.4 });
+    // Its trail and its arrival ring, in the Remembrance's own light (for Obediah's clapper, Sloth's
+    // pale indigo, the trail starting below its foot).
+    const trail = sloth ? CHIME : LINK.glow, below = sloth ? 12 : 6;
+    if (l.u > 0 && l.u < 1) for (let j = 1; j < 5; j++) rect(Math.round(l.x + (hash(j, Math.floor(tick / 3)) - 0.5) * 6), l.y + below + j * 2, 1, 1, trail, { z: 0.14, e: 0.6 * (1 - j / 5) });
+    if (l.u >= 1) for (let i = 0; i < 8; i++) rect(k.vessel.x + Math.round(Math.cos(i) * 6), k.vessel.y - 4 + Math.round(Math.sin(i) * 6), 1, 1, trail, { z: 0.14, e: 1.4 });
   }
 }
 
@@ -377,6 +403,6 @@ export function claimLights(game) {
   const t = k.c.age, out = [], [SIN, , GLOW] = sinInk(k.c.wing);
   const [s0, s1] = CLAIM_BEATS.sin;
   if (t < s1) out.push({ x: k.vessel.x, y: k.vessel.y, radius: 60, color: SIN, intensity: 1.2 * Math.min(1, (t - s0) / 30), shadow: false });
-  if (t >= CLAIM_BEATS.link[0]) { const l = linkAt(k, t); out.push({ x: l.x, y: l.y, radius: 50, color: GLOW, intensity: k.c.wing === 1 ? 0.6 : 1.5, shadow: false }); }
+  if (t >= CLAIM_BEATS.link[0]) { const l = linkAt(k, t); out.push({ x: l.x, y: l.y, radius: 50, color: GLOW, intensity: k.c.wing === 1 ? 0.6 : k.c.wing === 3 ? 0.9 : 1.5, shadow: false }); }
   return out;
 }

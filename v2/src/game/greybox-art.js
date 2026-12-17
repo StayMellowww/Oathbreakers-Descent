@@ -3,6 +3,7 @@ import { paintHub } from "./hub-art.js";
 import { ACTOR_ART, paintQuarry } from "./quarry-art.js";
 import { VesselRig, drawVessel, drawVesselEffects, vesselFittings } from "./vessel-rig.js";
 import { chakram } from "./greed-art.js";
+import { groundChime } from "./sloth-art.js";
 
 // The grey box uses the collision data for every solid outline.
 const palette = {
@@ -181,6 +182,8 @@ function paintTechniques(rect, player) {
       for (let u = 5; u >= -6; u -= 0.5) { put(u, 0, [1.0, 0.94, 0.76], 1); if (u < 3 && u > -5) for (const s of [-1, 1]) { put(u, s, [0.96, 0.76, 0.40], 0.7); if (u < 1 && u > -4 && Math.round(u) % 2) put(u, s * 2, [0.62, 0.44, 0.24], 0.4); } }
       for (let k = 0; k < 5; k++) if ((k + e.age) % 3) put(-8 - k * 2, 0, [0.58, 0.38, 0.93], 0.7 - k * 0.13);
     }
+    // The Bell-Staff's ground chime (4.7e).
+    if (e.kind === "chime") groundChime(rect, e);
     if (e.kind === "chakram") {
       // The Aureate Chakram thrown (4.6e): the gilt ring spinning out and back, a short gold wake.
       const x = Math.round(e.x), y = Math.round(e.y), dir = e.returning ? Math.sign(player.x - e.x) || -e.face : e.face;

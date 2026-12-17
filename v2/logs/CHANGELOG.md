@@ -908,3 +908,13 @@
   The Cloister route now fights him with no Ward lost.
 - **Critic rounds:** three. No Must is open. Round 3's two Shoulds are fixed but not seen by a critic.
 - The owner approved 4.7d (2026-12-17), HP 1140 included.
+
+## 2026-12-17 · 4.7e the Cloister's rewards built
+
+- **Sloth's altar** stands on the Undercroft quay at x 788, carved with the Door's hourglass.
+- **Sloth's arch** moved from x 752 to 756, onto its door. The 4 px gap had let a plain stair door be drawn over it, a 4.7b fault.
+- **Obediah's claim:** his Sloth leaves him as indigo sand and his brass greys. The Quiet Clapper (`sloth-art.js`) lifts from his hands in a fitted halo kept 24 px clear of the pendulum's rod. Then his lock breaks at the Door, and he lies spent with the clock stopped.
+- **Obediah's Last Drawing** (C4) is behind a saint on the Keeper's Workshop floor at x 204.
+- **The Sanctuary Bell-Staff** is forged from the clapper. It has a swing drawing (`staffStrike`), a ground chime drawn as a ghost bell, and a forge drawing.
+- **Proof:** `tools/sloth-routes.mjs` covers the altar, the claim from 7 endings, the drawing, the forge, the staff, and one story run (43 checkpoints, 163 s, no Ward lost). The Cloister route now runs through the claim. [Review](../docs/reviews/m04-cloister-rewards.md)
+- **Critic rounds:** three. No Must is open, and round 3's fixes have not been seen by a critic.

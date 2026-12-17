@@ -190,7 +190,7 @@ export function hubRoute() {
   descend(560, 288);
   climb(570, 600); mark("Quay step", "undercroft", 256);
   climb(620, 650); mark("Quay", "undercroft", 232);
-  walk(752); mark("Sloth's arch", "undercroft", 232, 752);
+  walk(756); mark("Sloth's arch", "undercroft", 232, 756);
   // The Abyssal lift (4.2) runs from the start: down to the Great Door hall, across the bridge and up
   // the walked stair to the Door, which reads its locks, then back to the cage and up.
   walk(900); mark("Abyssal lift's cage", "undercroft", 232, 900);

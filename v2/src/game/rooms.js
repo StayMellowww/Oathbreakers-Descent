@@ -108,7 +108,9 @@ const layouts = {
       3: { to: "sundial-court", door: 1, mode: "enter", face: 1, wing: 3 },
     },
     npcs: [],
-    arches: [{ id: "gluttony", x: 520, feet: 288 }, { id: "sloth", x: 752, feet: 232, wing: 3 }],
+    arches: [{ id: "gluttony", x: 520, feet: 288 }, { id: "sloth", x: 756, feet: 232, wing: 3 }],
+    // Sloth's Relic altar (4.7e), on the quay east of the arch, short of the lift.
+    altars: [{ wing: 3, x: 788, feet: 232 }],
     lift: { x: 900, feet: 232, top: 32 },
   },
   // Milestone 4.2: the Great Door hall at the foot of the Abyssal lift (M4-BUILD, refs/locked/door-*.png),
@@ -363,6 +365,8 @@ const layouts = {
   },
   "keepers-workshop": {
     name: "The Keeper's Workshop", grid: keepersWorkshopGrid, art: "cloister", wing: 3,
+    // A carved saint under Obediah's pinned drawing; his Last Drawing is hidden behind its face (4.7e).
+    saints: [{ page: 3, x: 204, feet: 288 }],
     doors: { 1: { to: "sleeping-gallery", door: 3, mode: "enter", face: 1 } },
     climbs: [],
   },

@@ -436,6 +436,51 @@ function bladeStrike(put, { frame, up, ground }) {
   }
 }
 
+// The Sanctuary Bell-Staff's strike (4.7e): the staff held in both hands and swung out level at full
+// reach, high to low, the bronze bell at its crook ringing as it comes down: rings of sound open round
+// the bell, and a pale smear marks where its head has been. On its feet the bell's lip stops just over
+// the floor.
+const STAFF = { wood: [0.32, 0.24, 0.20], lit: [0.74, 0.64, 0.54], bronze: [0.72, 0.50, 0.24], bronzeLit: [0.86, 0.66, 0.36], bronzeDark: [0.34, 0.21, 0.10], chime: [0.74, 0.80, 1.0], iron: [0.17, 0.16, 0.22], hand: [0.90, 0.88, 0.98], sleeve: [0.13, 0.11, 0.19] };
+function staffStrike(put, { frame, up, ground }) {
+  const w = WEAPONS[4], [a0, a1] = w.angles.map(d => d * Math.PI / 180), active = w.frames[1];
+  const at = (angle, r) => { const x = 3 + Math.cos(angle) * r, y = -8 + Math.sin(angle) * r; return up ? [y + 8, -x - 8] : [x, y]; };
+  const seen = new Set();
+  const dot = (px, py, c, e) => { px = Math.round(px); py = Math.round(py); const key = `${px},${py}`; if (seen.has(key) || (ground && !up && py > -1)) return; seen.add(key); put(px, py, c, { e }); };
+  // The bell hangs 7 px under the crook, so on its feet the head comes no lower than the chest.
+  const low = ground && !up ? Math.min(a1, Math.asin(0 / w.range)) : a1;
+  const k = Math.min(1, Math.max(0, (frame - 0.5) / active)), now = a0 + (low - a0) * Math.min(1, k * 1.6), fade = Math.max(0, (frame - active) / 5);
+  const [tx, ty] = at(now, w.range);
+  // The crook: the staff's head curls over and down, and the bell hangs from it (always mouth down).
+  const cx = Math.round(tx) + (up ? 0 : 1), cy = Math.round(ty) - (up ? 1 : 0);
+  const crook = [[0, -1], [1, -2], [2, -2], [3, -1], [3, 0]];
+  const bx = cx + 3, by = cy + 1, sway = Math.round(Math.sin(frame * 1.3) * 1.2), ring = frame >= 1 ? Math.max(0, 1 - frame / (active + 4)) : 0;
+  if (frame <= active + 3) {
+    // The bell, mouth down: a crown, a waisted body and a flared lip, the clapper's tip under it.
+    [[0, 1], [-1, 3], [-1, 3], [-2, 5], [-3, 7]].forEach(([dx, n], j) => {
+      for (let i = 0; i < n; i++) dot(bx + dx + i + (j >= 3 ? sway : 0), by + j, i === 0 ? STAFF.bronzeLit : i === n - 1 || j === 4 ? STAFF.bronzeDark : STAFF.bronze, (i === 0 ? 0.6 : 0.45) + ring * 0.5);
+    });
+    dot(bx + sway, by + 5, STAFF.iron, 0.05);
+    for (const [u, v] of crook) dot(cx + u, cy + v, STAFF.lit, 0.7);
+    // The two hands on the staff and the sleeve between them, then the staff: a lit upper edge over the wood.
+    for (let r = -5; r <= w.range; r += 0.5) {
+      const [x, y] = at(now, r), hand = (r >= 2 && r < 4) || (r >= -4 && r < -2);
+      dot(x, y, hand ? STAFF.hand : Math.abs(r) < 2 ? STAFF.sleeve : STAFF.lit, hand ? 0.6 : 0.6);
+      if (!hand && Math.abs(r) >= 2) dot(x, y + 1, STAFF.wood, 0.2);
+    }
+  }
+  // The smear the bell leaves: a pale arc along its path, thinning as it trails.
+  for (const [r, c, e] of [[w.range + 4, STAFF.chime, 1.0], [w.range + 6, STAFF.chime, 0.6], [w.range + 2, FX.bright, 0.5]]) {
+    const n = Math.ceil(Math.abs(now - a0) * r);
+    for (let i = 0; i < n; i++) { const q = i / n; if (hash(i, r) < q * 0.6 + fade * 0.7) continue; const [x, y] = at(now - (now - a0) * q, r); dot(x, y + 4, c, e * (1 - q * 0.7) * (1 - fade)); }
+  }
+  // As it rings: two rings of sound opening round the bell.
+  for (const lag of [0, 3]) {
+    const t = (frame - lag) / (active + 4); if (t <= 0 || t > 1) continue;
+    const r = 5 + t * 8;
+    for (let a = 0; a < 30; a++) { if (a % 5 === 0) continue; const th = a / 30 * Math.PI * 2; dot(bx + Math.cos(th) * r, by + 3 + Math.sin(th) * r * 0.8, STAFF.chime, 1.0 * (1 - t)); }
+  }
+}
+
 // The Aureate Chakram's strike (4.6e): the gilt ring held out at arm's length and swept round in
 // a close circle, high to low, along the weapon's own arc (its hit circle 17 px from the chest),
 // its teeth turning, a gold smear where it has been. On its feet the ring stops just over the floor
@@ -505,6 +550,7 @@ export function drawVesselEffects(rect, x, feet, facing, fx, tick, layer = "fron
   if (fx.kind === "chain") chainStrike(put, fx);
   if (fx.kind === "blades") bladeStrike(put, fx);
   if (fx.kind === "chakram") chakramStrike(put, fx);
+  if (fx.kind === "staff") staffStrike(put, fx);
   if (fx.kind === "cast") {
     star(put, 8, -15, fx.age % 12 < 6 ? 3 : 2, FX.spark);
     star(put, 6, -9, 1, FX.bright);
@@ -540,6 +586,8 @@ export function vesselPose(player, tick) {
     const chain = WEAPONS[a.id]?.shape === "links";
     const fx = WEAPONS[a.id]?.shape === "wing"
       ? (a.age - wind <= active + 5 ? { kind: "blades", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
+      : WEAPONS[a.id]?.shape === "staff"
+      ? (a.age - wind <= active + 4 ? { kind: "staff", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
       : WEAPONS[a.id]?.shape === "disc"
       ? (a.age - wind <= active + 4 ? { kind: "chakram", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
       : chain

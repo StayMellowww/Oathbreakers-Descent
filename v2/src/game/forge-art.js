@@ -6,6 +6,7 @@ import { FORGING } from "./forge.js";
 import { hash } from "./materials.js";
 import { lowNote, wingBlades } from "./pride-art.js";
 import { bentPenny, chakram } from "./greed-art.js";
+import { bellStaff, quietClapper } from "./sloth-art.js";
 
 const IRON = [0.24, 0.22, 0.28], IRON_RIM = [0.62, 0.58, 0.70], RED = [0.78, 0.20, 0.10], HOT = [1.0, 0.56, 0.22], WHITE = [1.0, 0.90, 0.70];
 const EMBER_RIM = [0.86, 0.44, 0.18];
@@ -74,8 +75,9 @@ export function paintForging(rect, game) {
   if (!f) return;
   // The Remembrance on the anvil and the weapon off it, by wing: Malakor's link and the
   // Chain-Whip, Aurelia's bell shard and the Wing-Blades, Midas-Vane's penny and the Chakram.
-  const piece = (x, y, heat) => f.wing === 1 ? lowNote(rect, x, y, { heat, tick: game.tick }) : f.wing === 4 ? bentPenny(rect, x, y, { heat, tick: game.tick }) : link(rect, x, y, heat);
-  const weapon = f.wing === 1 ? wingBlades : f.wing === 4 ? (r, x, y, spin, glow) => chakram(r, x, y + 4, spin, glow) : whip;
+  // Obediah's clapper and the Bell-Staff.
+  const piece = (x, y, heat) => f.wing === 1 ? lowNote(rect, x, y, { heat, tick: game.tick }) : f.wing === 3 ? quietClapper(rect, x, y, { heat, tick: game.tick }) : f.wing === 4 ? bentPenny(rect, x, y, { heat, tick: game.tick }) : link(rect, x, y, heat);
+  const weapon = f.wing === 1 ? wingBlades : f.wing === 3 ? bellStaff : f.wing === 4 ? (r, x, y, spin, glow) => chakram(r, x, y + 4, spin, glow) : whip;
   const { tick, player } = game, t = f.age, anvil = { x: f.x - 2, y: f.feet - 22 };
   const vessel = { x: player.x, y: player.feet - 14 };
   const [b0, , b2] = FORGING.blows;
