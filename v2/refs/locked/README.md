@@ -115,6 +115,18 @@ Picked by an independent critic for 4.6a from [round 1](../../docs/reviews/m04/v
 - **Hoard Chamber (`vault-hoard-chamber.png`, a):** a cracked vault leaking narrow gold light over the arena and the hanging scale. No base plate on a hanging scale, no lightning-like cracks; coin dunes read as coins, not sand; the fall needs a visible source.
 - **All rooms:** side-on, never perspective or mirrored; indigo stone, not grey; no fog streaks across the frame, no snow; ivy dark, not bright green; obsidian black and glassy, not veined marble.
 
+## Clockwork Cloister lock notes (critic, 2026-12-16)
+
+Picked by an independent critic for 4.7a from [round 1](../../docs/reviews/m04/cloister/refs/round-1/record.json) (provenance, prompts and hashes); the full notes with image coordinates are in [critic-r1.md](../../docs/reviews/m04/cloister/refs/critic-r1.md), the review in [m04-cloister-references](../../docs/reviews/m04-cloister-references.md).
+
+- **Clockwork Custodian (`cloister-custodian.png`, custodian-b):** the only sheet whose patrol, tell and strike differ at a glance; the tell swings the bell-weight up high behind. Draw it in strict side view, with custodian-a's chain drum on its back. The weight must land in front of it, not behind. No lit eye slot and no lavender crackle on the gear: a faceless bell-dome head. About 32 px tall in game (2× the Vessel), not the sheet's 3.6×.
+- **Obediah (`obediah-turn.png`, obediah-turn-a):** the only true side profile; the loupe, the clock frame on his back and the key as a staff, the three views in agreement. No lit eyes: use obediah-turn-d's dull brass loupe and its plain dark-iron frame, without the spiked ring on the frame's crest, which reads as the Vessel's halo. About 80–90 px tall in game, 100 px to the top of the frame.
+- **Sundial Court (`cloister-sundial-court.png`, c):** a single sundial at one side (a and b mirror two); the fall pours off a visible arcade.
+- **Counterweight Stair (`cloister-counterweight-stair.png`, b):** the cleanest tiers and real counterweights; the upper alcove on a bracket suits the Bell Moth. It is not a true shaft: build it as stacked rooms two or three screens tall.
+- **Sleeping Gallery (`cloister-sleeping-gallery.png`, b):** the least mirrored; sleeping niches to the left, the workshop door by a bench and tools to the right under a great stopped clock.
+- **Dormitory (`cloister-dormitory.png`, b):** the only pendulum drawn as one object, the largest cracked clock face with its gears, and high side ledges. Hang the pendulum from the vault, not from a side wall.
+- **All rooms:** side-on, never perspective or mirrored (no elliptical dials or receding floors); indigo stone, not the batch's grey; no fog streaks across the frame, no dust flecks; tick marks on clock faces, never Roman numerals (text); stairs side-on, not 3/4.
+
 ## Audio
 
 [`audio/`](audio/) holds the mp3 originals of the shipped sounds: the chosen ElevenLabs Sound Effects v3 takes, and all five ElevenLabs Music v2.5 pieces, two of them unused title candidates. [`assets/audio/`](../../assets/audio/README.md) lists each prompt, setting and processing step. Unlike the images above, these ship after trimming, normalising and loop crossfading (owner exception: effects 2026-12-05, music 2026-12-06).

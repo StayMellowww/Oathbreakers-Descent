@@ -1,0 +1,274 @@
+{
+ "batch": "Milestone 4.7a Clockwork Cloister reference studies, round 1",
+ "date": "2026-12-16",
+ "approved": "owner, 2026-12-16 (Approved, about $0.48)",
+ "inputs": {
+  "characters": "v2/refs/owner-concepts/vessel-simplified.png",
+  "rooms": "v2/refs/locked/descent-choir-gallery.png"
+ },
+ "outputs": [
+  {
+   "file": "custodian-a.png",
+   "subject": "custodian",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a281f2-bee8-7e61-977d-6265d4745033",
+   "sha256": "3a930983519538edf85945a23147e44bff1d76ea3e31029cdd20f2c176d0da4d",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "custodian-b.png",
+   "subject": "custodian",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a281f2-bee8-7e61-977d-6265d4745033",
+   "sha256": "055c811dc12bf1d284eda69a9ba18c8d0d5b0f21b243539ea811ba5933ea249a",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "custodian-c.png",
+   "subject": "custodian",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a281f2-bee8-7e61-977d-6265d4745033",
+   "sha256": "72ca998e2ad591c0163e6783386f5ca7e351720ba78a5de255aad2d9c9592a2e",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "custodian-d.png",
+   "subject": "custodian",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a281f2-bee8-7e61-977d-6265d4745033",
+   "sha256": "a27c06bef7af4e55e79340e5a24e1531b201872a8689f0f78ee5a6ef84b3a853",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "obediah-turn-a.png",
+   "subject": "obediah-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a281f2-bee9-73c1-8139-64011bf8ad85",
+   "sha256": "2a80f7654f1141658fd2ac08154e310f0551ca38867d4dae0b3634623b3f0a4e",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "obediah-turn-b.png",
+   "subject": "obediah-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a281f2-bee9-73c1-8139-64011bf8ad85",
+   "sha256": "2e7f9e2f2177a0d467e636ce7418411c30916204e3be020f08333f70e3f707fe",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "obediah-turn-c.png",
+   "subject": "obediah-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a281f2-bee9-73c1-8139-64011bf8ad85",
+   "sha256": "77be80f795a5584a55ecf081c8bc7d7751b59cdd5e5ce569a21ddadb96cbebe6",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "obediah-turn-d.png",
+   "subject": "obediah-turn",
+   "endpoint": "fal-ai/nano-banana/edit",
+   "request_id": "01a281f2-bee9-73c1-8139-64011bf8ad85",
+   "sha256": "59b0cae71cc5851c85d5aa0178d9472c6499ce38ecfb008000b8a852e0ad3a8d",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "sundial-court-a.png",
+   "subject": "sundial-court",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a281f2-bf29-74e3-bf16-cfbe13bb8c2e",
+   "sha256": "104de263d38e064e95c3e42ec6a8ff7dc694f87ba980799e41c28faf6f4b3d56",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "sundial-court-b.png",
+   "subject": "sundial-court",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a281f2-bf29-74e3-bf16-cfbe13bb8c2e",
+   "sha256": "6cb614d7df170c00d9af3028ebac7e72715db7e223bddca55e1933568a7a2493",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "sundial-court-c.png",
+   "subject": "sundial-court",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a281f2-bf29-74e3-bf16-cfbe13bb8c2e",
+   "sha256": "435f99a1d0f99f6d0cfa55cca743bdd8f1416386ea48d0f7fe0dc36a7b174d4e",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "counterweight-stair-a.png",
+   "subject": "counterweight-stair",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a281f2-befe-7063-a330-75afe551cd09",
+   "sha256": "24d565fc21ac97f9fa0bd00545f8ab31788031da556c47d70990b39cfdb99ba7",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "counterweight-stair-b.png",
+   "subject": "counterweight-stair",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a281f2-befe-7063-a330-75afe551cd09",
+   "sha256": "10366fa7632ef87817cd20b9f2354236628a3cd63b2dcaaa8345bfddf5ca54fd",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "counterweight-stair-c.png",
+   "subject": "counterweight-stair",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a281f2-befe-7063-a330-75afe551cd09",
+   "sha256": "899626b9c785547f3956ac04ea42766d70034eeabad421207ba9780252979242",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "sleeping-gallery-a.png",
+   "subject": "sleeping-gallery",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a281f2-bf15-7d12-a3c0-dcc95d1e0946",
+   "sha256": "0014f0e96967db69c6fd0ceec8737a75784912cb9716ddf464f1f66ec1c6cee5",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "sleeping-gallery-b.png",
+   "subject": "sleeping-gallery",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a281f2-bf15-7d12-a3c0-dcc95d1e0946",
+   "sha256": "2fcb0b38b6fcc81fbde4a0057235cd8f1648c05890939396ff445371a3522559",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "sleeping-gallery-c.png",
+   "subject": "sleeping-gallery",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a281f2-bf15-7d12-a3c0-dcc95d1e0946",
+   "sha256": "065ff49bb08c91d17cfb6c98bdf1499106dbef2ecf54b9c95dc17f49ba944200",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "dormitory-a.png",
+   "subject": "dormitory",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a281f2-bf01-7921-a4aa-ed6ea3558034",
+   "sha256": "08ef30211b1efe8b74400a0199136cebe069088ddb4fc1ce490233191edd4bb1",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "dormitory-b.png",
+   "subject": "dormitory",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a281f2-bf01-7921-a4aa-ed6ea3558034",
+   "sha256": "376c77166f2117ad67583b7791d97d8478a5dad84e1a6ee2eae5e2538ae3124f",
+   "size": [
+    1344,
+    768
+   ]
+  },
+  {
+   "file": "dormitory-c.png",
+   "subject": "dormitory",
+   "endpoint": "fal-ai/flux-2/flash/edit",
+   "request_id": "01a281f2-bf01-7921-a4aa-ed6ea3558034",
+   "sha256": "cf4fe1aeefa243f1b097b4c987d0f97188acef048e3ddbb750c5706ef49ec422",
+   "size": [
+    1344,
+    768
+   ]
+  }
+ ],
+ "cost_usd": {
+  "nano_banana": {
+   "images": 8,
+   "total": 0.3184
+  },
+  "flux2_flash": {
+   "images": 12,
+   "approx_total": 0.16
+  },
+  "total_approx": 0.48
+ },
+ "held": "Obediah's four tell poses wait for his design (4.7d), as M4-BUILD says, and will be estimated then.",
+ "settings": {
+  "fal-ai/nano-banana/edit": {
+   "num_images": 4,
+   "aspect_ratio": "16:9",
+   "output_format": "png"
+  },
+  "fal-ai/flux-2/flash/edit": {
+   "num_images": 3,
+   "image_size": [
+    1344,
+    768
+   ],
+   "guidance_scale": 2.5,
+   "output_format": "png",
+   "seeds": {
+    "sundial-court": 2026121601,
+    "counterweight-stair": 2026121604,
+    "sleeping-gallery": 2026121607,
+    "dormitory": 2026121610
+   },
+   "note": "FAL reports the last image's seed (base + 2)."
+  }
+ },
+ "prompts": {
+  "custodian": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's halo, horns or crescent slash. Draw a NEW enemy on a plain dark indigo background: the Clockwork Custodian, a slow cloister caretaker automaton about twice the hero's height, stooped and heavy, a body like a tall bronze clock case on short jointed iron legs, a domed bronze head shaped like a bell with no face and NO glowing eyes, a visible slowly turning gear and escapement in its open chest, a long iron chain wound round a drum on its back ending in a heavy bronze bell-weight. Show it three times side by side at the same scale, all in strict side view: plodding patrol, the chain hanging; the tell, leaning back with the bell-weight swung up high behind it on the chain, its gear spinning faster; mid-strike with the bell-weight slammed onto the ground in front and the chain taut, its back and drum left open. A small copy of the hero stands beside it for scale. Gothic dark pixel-art game sprite style, ink silhouette, dull bronze and dark iron with indigo shadow and dusty pale highlights, clean readable shapes, flat ground line, no text, no labels.",
+  "obediah-turn": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's halo, horns or crescent slash. Draw a NEW boss on a plain dark indigo background: Obediah, the Grand Horologist, Keeper of Sloth, the old architect of the cathedral, about three times the hero's height, very tall, thin and stooped with age, standing. He wears a long heavy work-coat of dusty indigo cloth with many brass-buttoned pockets and a leather apron hung with clock tools, a tall hood, a face hidden in shadow with a brass jeweller's loupe over one eye socket and NO glowing eyes, long thin arms ending in delicate brass-capped fingers, a great key the size of a staff in one hand, and on his back a tall narrow clock frame carrying a swinging brass pendulum like a second spine. Show a turnaround: side view facing left, front view, back view, all the same scale, with a small copy of the hero beside him for scale. Gothic dark pixel-art game sprite style, ink silhouette, dull bronze and dark iron with indigo shadow and dusty pale highlights, clean readable shapes, flat ground line, no text, no labels.",
+  "sundial-court": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line, no perspective floor and no mirror symmetry. Change the place to the Sundial Court of a sunken cathedral cloister: a wide open courtyard running left to right, an arcade of worn arches along the back, a great cracked stone sundial set into the floor at one side with a tall leaning bronze gnomon, idle clock gears half buried in the paving, bronze bells hung low in the arcade, iron chains hanging from above; through the broken arches, a vast hazed underground distance of crumbling cloisters and clock towers, dark roots and muted moss grown through the masonry and a thin waterfall falling from a broken channel into mist. Indigo stone, never grey; dull bronze and iron; dusty pale light in narrow beams. No people, no statues, no text, no snow, no fog streaks, no bright green.",
+  "counterweight-stair": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with flat ledges and no perspective. Change the place to the Counterweight Stair of a sunken cathedral cloister: a tall narrow shaft going up, stone ledges and broken stair flights stepping up left and right, huge iron counterweights hanging on chains through the shaft, great bronze gear wheels set into the walls, a small upper alcove off one side, dusty pale light falling from high above; behind, a vast hazed depth of crumbling towers with dark roots and hanging foliage, and a thin stream of water falling down the shaft into mist. Indigo stone, never grey; dull bronze and iron. No people, no statues, no text, no snow, no fog streaks, no bright green.",
+  "sleeping-gallery": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line, no perspective floor and no mirror symmetry. Change the place to the Sleeping Gallery of a sunken cathedral cloister: a long upper gallery running left to right, rows of stone sleeping niches and dusty cots under cobwebs, stopped clocks on the walls with their hands frozen, slack bell ropes, an iron railing over a drop, a low workshop door at one end; through tall broken windows, a vast hazed underground distance of crumbling cloisters with dark roots and muted moss, and a waterfall falling into mist. Indigo stone, never grey; dull bronze; dusty pale light in narrow beams. No people, no statues, no text, no snow, no fog streaks, no bright green.",
+  "dormitory": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line, no perspective and no mirror symmetry. Change the place to the Dormitory, a boss arena at the top of a sunken cathedral cloister: a wide flat stone floor, sheer walls on both sides, an enormous brass pendulum hanging from the high vault and swinging across the room on a long iron rod, a vast cracked clock face built into the back wall with its gears exposed, a few stone ledges high on the side walls, dusty cots pushed against the walls; through a broken part of the back wall, a vast hazed underground distance of crumbling clock towers with dark roots and a waterfall. Indigo stone, never grey; dull bronze and iron; dusty pale light. No people, no statues, no text, no snow, no fog streaks, no bright green."
+ }
+}

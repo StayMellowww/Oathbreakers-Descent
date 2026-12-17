@@ -847,3 +847,8 @@
 - The profiler gained two Midas-Vane scenes, `midas` (Dividend) and `midas-collect` (a Collection), each with sixteen coins on the floor. Dividend is the heavier: CPU p95 1.7 ms, GPU p95 4.7 ms on an RTX 4070 Ti.
 - 46 package captures. [Package](../docs/reviews/m04-vault-package.md)
 - The owner approved the Vault of Gilded Sorrow (2026-12-16).
+
+## 2026-12-16 · 4.7a Clockwork Cloister references
+
+- 20 studies (about $0.48, as approved): the Clockwork Custodian and Obediah's turnaround (Nano Banana Edit, 8), and Sundial Court, the Counterweight Stair, the Sleeping Gallery and the Dormitory (FLUX.2 Flash Edit, 12). Obediah's tell poses wait for 4.7d.
+- An independent critic picked one per subject; they are locked in `refs/locked/` (`cloister-*.png`, `obediah-turn.png`) with lock notes. [Review](../docs/reviews/m04-cloister-references.md)
