@@ -874,3 +874,8 @@
 - Procedural voices: `custodian-tell`, `-swing`, `-land`, `-rewind`.
 - `cloisterEnemies()` and `cloisterMoves()` are in `tools/cloister-routes.mjs`, and the route now fells the Custodian twice and the Moth once without a Ward lost (66 checkpoints). There are 11 capture scenes. [Review](../docs/reviews/m04-cloister-teachers.md)
 - The owner approved 4.7c (2026-12-17).
+
+## 2026-12-17 · 4.7d Obediah: V1 baseline and proposed design
+
+- `tools/trace-v1-obediah.mjs` traces the unchanged V1 boss into `docs/reviews/baselines/obediah-v1.json`, with notes. [Baseline](../docs/reviews/baselines/obediah-v1.md)
+- His proposed design is in [OBEDIAH](../docs/design/OBEDIAH.md). It awaits the owner.

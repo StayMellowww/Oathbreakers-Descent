@@ -1,0 +1,1545 @@
+{
+ "name": "Obediah (V1)",
+ "source": "src/game/bosses/obediah.js at 538773c",
+ "tickRate": 60,
+ "arena": {
+  "left": 984,
+  "right": 1368,
+  "top": 88,
+  "floor": 216,
+  "width": 384,
+  "height": 128,
+  "note": "Arena-local x from the left wall, rise above the floor; V2 scales distances by 4/3"
+ },
+ "boss": {
+  "hp": 162,
+  "body": [
+   64,
+   122
+  ],
+  "startX": 260,
+  "staggerThreshold": 24,
+  "hittable": "only in recovery or stagger",
+  "movement": "as traced",
+  "phaseTwoAt": "50% HP",
+  "order": "fixed list, each move under Sloth's signature rite"
+ },
+ "player": {
+  "body": [
+   10,
+   20
+  ],
+  "stance": "standing still, no input"
+ },
+ "runs": [
+  {
+   "standX": 56,
+   "transitionAt": 1063,
+   "endTick": 2994,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "toll",
+     "name": "Toll",
+     "tellStart": 59,
+     "tell": 32,
+     "active": 48,
+     "recovery": 60,
+     "firstActive": 91,
+     "lastActive": 138,
+     "hazardIds": [
+      "toll-first"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 200,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 232,
+     "lastActive": 321,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "kneel",
+     "name": "Kneel",
+     "tellStart": 383,
+     "tell": 34,
+     "active": 12,
+     "recovery": 60,
+     "firstActive": 417,
+     "lastActive": 428,
+     "hazardIds": [
+      "kneel"
+     ],
+     "reach": [
+      41,
+      0,
+      71,
+      48
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 490,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 522,
+     "lastActive": 611,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "bell-swing",
+     "name": "Bell-Bound Swing",
+     "tellStart": 673,
+     "tell": 44,
+     "active": 22,
+     "recovery": 60,
+     "firstActive": 717,
+     "lastActive": 738,
+     "hazardIds": [
+      "bell-swing"
+     ],
+     "reach": [
+      177,
+      16,
+      269,
+      76
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 800,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 832,
+     "lastActive": 921,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "silence",
+     "name": "Silence",
+     "tellStart": 1112,
+     "tell": 38,
+     "active": 32,
+     "recovery": 60,
+     "firstActive": 1150,
+     "lastActive": 1181,
+     "hazardIds": [
+      "silence-n"
+     ],
+     "reach": [
+      113,
+      0,
+      271,
+      8
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 1243,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 1275,
+     "lastActive": 1364,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "toll",
+     "name": "Toll",
+     "tellStart": 1426,
+     "tell": 32,
+     "active": 48,
+     "recovery": 60,
+     "firstActive": 1458,
+     "lastActive": 1505,
+     "hazardIds": [
+      "toll-first",
+      "toll-second"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 1567,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 1599,
+     "lastActive": 1688,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "lethargy",
+     "name": "Lethargy",
+     "tellStart": 1750,
+     "tell": 42,
+     "active": 34,
+     "recovery": 60,
+     "firstActive": 1792,
+     "lastActive": 1825,
+     "hazardIds": [
+      "lethargy-mist"
+     ],
+     "reach": [
+      192,
+      0,
+      512,
+      112
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 1887,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 1919,
+     "lastActive": 2008,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "bell-swing",
+     "name": "Bell-Bound Swing",
+     "tellStart": 2070,
+     "tell": 44,
+     "active": 22,
+     "recovery": 60,
+     "firstActive": 2114,
+     "lastActive": 2135,
+     "hazardIds": [
+      "bell-swing"
+     ],
+     "reach": [
+      177,
+      16,
+      269,
+      76
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 2197,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 2229,
+     "lastActive": 2318,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 8,
+     "id": "kneel",
+     "name": "Kneel",
+     "tellStart": 2380,
+     "tell": 34,
+     "active": 12,
+     "recovery": 60,
+     "firstActive": 2414,
+     "lastActive": 2425,
+     "hazardIds": [
+      "kneel"
+     ],
+     "reach": [
+      41,
+      0,
+      71,
+      48
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 9,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 2487,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 2519,
+     "lastActive": 2608,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 10,
+     "id": "toll",
+     "name": "Toll",
+     "tellStart": 2670,
+     "tell": 32,
+     "active": 48,
+     "recovery": 60,
+     "firstActive": 2702,
+     "lastActive": 2749,
+     "hazardIds": [
+      "toll-first",
+      "toll-second"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 11,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 2811,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 2843,
+     "lastActive": 2932,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 417,
+     "id": "kneel",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 2414,
+     "id": "kneel",
+     "damage": 8,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 192,
+   "transitionAt": 1063,
+   "endTick": 2994,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "toll",
+     "name": "Toll",
+     "tellStart": 59,
+     "tell": 32,
+     "active": 48,
+     "recovery": 60,
+     "firstActive": 91,
+     "lastActive": 138,
+     "hazardIds": [
+      "toll-first"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 200,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 232,
+     "lastActive": 321,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "kneel",
+     "name": "Kneel",
+     "tellStart": 383,
+     "tell": 34,
+     "active": 12,
+     "recovery": 60,
+     "firstActive": 417,
+     "lastActive": 428,
+     "hazardIds": [
+      "kneel"
+     ],
+     "reach": [
+      177,
+      0,
+      207,
+      48
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 490,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 522,
+     "lastActive": 611,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "bell-swing",
+     "name": "Bell-Bound Swing",
+     "tellStart": 673,
+     "tell": 44,
+     "active": 22,
+     "recovery": 60,
+     "firstActive": 717,
+     "lastActive": 738,
+     "hazardIds": [
+      "bell-swing"
+     ],
+     "reach": [
+      177,
+      16,
+      269,
+      76
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 800,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 832,
+     "lastActive": 921,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "silence",
+     "name": "Silence",
+     "tellStart": 1112,
+     "tell": 38,
+     "active": 32,
+     "recovery": 60,
+     "firstActive": 1150,
+     "lastActive": 1181,
+     "hazardIds": [
+      "silence-n"
+     ],
+     "reach": [
+      113,
+      0,
+      271,
+      8
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 1243,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 1275,
+     "lastActive": 1364,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "toll",
+     "name": "Toll",
+     "tellStart": 1426,
+     "tell": 32,
+     "active": 48,
+     "recovery": 60,
+     "firstActive": 1458,
+     "lastActive": 1505,
+     "hazardIds": [
+      "toll-first",
+      "toll-second"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 1567,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 1599,
+     "lastActive": 1688,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "lethargy",
+     "name": "Lethargy",
+     "tellStart": 1750,
+     "tell": 42,
+     "active": 34,
+     "recovery": 60,
+     "firstActive": 1792,
+     "lastActive": 1825,
+     "hazardIds": [
+      "lethargy-mist"
+     ],
+     "reach": [
+      192,
+      0,
+      512,
+      112
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 1887,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 1919,
+     "lastActive": 2008,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "bell-swing",
+     "name": "Bell-Bound Swing",
+     "tellStart": 2070,
+     "tell": 44,
+     "active": 22,
+     "recovery": 60,
+     "firstActive": 2114,
+     "lastActive": 2135,
+     "hazardIds": [
+      "bell-swing"
+     ],
+     "reach": [
+      177,
+      16,
+      269,
+      76
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 2197,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 2229,
+     "lastActive": 2318,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 8,
+     "id": "kneel",
+     "name": "Kneel",
+     "tellStart": 2380,
+     "tell": 34,
+     "active": 12,
+     "recovery": 60,
+     "firstActive": 2414,
+     "lastActive": 2425,
+     "hazardIds": [
+      "kneel"
+     ],
+     "reach": [
+      177,
+      0,
+      207,
+      48
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 9,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 2487,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 2519,
+     "lastActive": 2608,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 10,
+     "id": "toll",
+     "name": "Toll",
+     "tellStart": 2670,
+     "tell": 32,
+     "active": 48,
+     "recovery": 60,
+     "firstActive": 2702,
+     "lastActive": 2749,
+     "hazardIds": [
+      "toll-first",
+      "toll-second"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 11,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 2811,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 2843,
+     "lastActive": 2932,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": -1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 114,
+     "id": "toll-first",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 252,
+     "id": "pendulum-bob",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 253,
+     "id": "pendulum-arm",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 417,
+     "id": "kneel",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 542,
+     "id": "pendulum-bob",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 543,
+     "id": "pendulum-arm",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 736,
+     "id": "bell-swing",
+     "damage": 12,
+     "phase": 1
+    },
+    {
+     "tick": 852,
+     "id": "pendulum-bob",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 853,
+     "id": "pendulum-arm",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1038,
+     "id": "toll-first",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 1295,
+     "id": "pendulum-bob",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1296,
+     "id": "pendulum-arm",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1481,
+     "id": "toll-first",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1499,
+     "id": "toll-second",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1619,
+     "id": "pendulum-bob",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1620,
+     "id": "pendulum-arm",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1792,
+     "id": "lethargy-mist",
+     "damage": 0,
+     "phase": 2
+    },
+    {
+     "tick": 1939,
+     "id": "pendulum-bob",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1940,
+     "id": "pendulum-arm",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2133,
+     "id": "bell-swing",
+     "damage": 12,
+     "phase": 2
+    },
+    {
+     "tick": 2249,
+     "id": "pendulum-bob",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2250,
+     "id": "pendulum-arm",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2414,
+     "id": "kneel",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 2539,
+     "id": "pendulum-bob",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2540,
+     "id": "pendulum-arm",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2725,
+     "id": "toll-first",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 2743,
+     "id": "toll-second",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 2863,
+     "id": "pendulum-bob",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2864,
+     "id": "pendulum-arm",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 316,
+   "transitionAt": 1063,
+   "endTick": 2994,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "toll",
+     "name": "Toll",
+     "tellStart": 59,
+     "tell": 32,
+     "active": 48,
+     "recovery": 60,
+     "firstActive": 91,
+     "lastActive": 138,
+     "hazardIds": [
+      "toll-first"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 200,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 232,
+     "lastActive": 321,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "kneel",
+     "name": "Kneel",
+     "tellStart": 383,
+     "tell": 34,
+     "active": 12,
+     "recovery": 60,
+     "firstActive": 417,
+     "lastActive": 428,
+     "hazardIds": [
+      "kneel"
+     ],
+     "reach": [
+      301,
+      0,
+      331,
+      48
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 490,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 522,
+     "lastActive": 611,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "bell-swing",
+     "name": "Bell-Bound Swing",
+     "tellStart": 673,
+     "tell": 44,
+     "active": 22,
+     "recovery": 60,
+     "firstActive": 717,
+     "lastActive": 738,
+     "hazardIds": [
+      "bell-swing"
+     ],
+     "reach": [
+      251,
+      16,
+      343,
+      76
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 800,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 832,
+     "lastActive": 921,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "silence",
+     "name": "Silence",
+     "tellStart": 1112,
+     "tell": 38,
+     "active": 32,
+     "recovery": 60,
+     "firstActive": 1150,
+     "lastActive": 1181,
+     "hazardIds": [
+      "silence-n"
+     ],
+     "reach": [
+      113,
+      0,
+      271,
+      8
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 1243,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 1275,
+     "lastActive": 1364,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "toll",
+     "name": "Toll",
+     "tellStart": 1426,
+     "tell": 32,
+     "active": 48,
+     "recovery": 60,
+     "firstActive": 1458,
+     "lastActive": 1505,
+     "hazardIds": [
+      "toll-first",
+      "toll-second"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 1567,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 1599,
+     "lastActive": 1688,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "lethargy",
+     "name": "Lethargy",
+     "tellStart": 1750,
+     "tell": 42,
+     "active": 34,
+     "recovery": 60,
+     "firstActive": 1792,
+     "lastActive": 1825,
+     "hazardIds": [
+      "lethargy-mist"
+     ],
+     "reach": [
+      192,
+      0,
+      512,
+      112
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 1887,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 1919,
+     "lastActive": 2008,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "bell-swing",
+     "name": "Bell-Bound Swing",
+     "tellStart": 2070,
+     "tell": 44,
+     "active": 22,
+     "recovery": 60,
+     "firstActive": 2114,
+     "lastActive": 2135,
+     "hazardIds": [
+      "bell-swing"
+     ],
+     "reach": [
+      251,
+      16,
+      343,
+      76
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 2197,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 2229,
+     "lastActive": 2318,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 8,
+     "id": "kneel",
+     "name": "Kneel",
+     "tellStart": 2380,
+     "tell": 34,
+     "active": 12,
+     "recovery": 60,
+     "firstActive": 2414,
+     "lastActive": 2425,
+     "hazardIds": [
+      "kneel"
+     ],
+     "reach": [
+      301,
+      0,
+      331,
+      48
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 9,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 2487,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 2519,
+     "lastActive": 2608,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 10,
+     "id": "toll",
+     "name": "Toll",
+     "tellStart": 2670,
+     "tell": 32,
+     "active": 48,
+     "recovery": 60,
+     "firstActive": 2702,
+     "lastActive": 2749,
+     "hazardIds": [
+      "toll-first",
+      "toll-second"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 11,
+     "id": "rite-sloth",
+     "name": "Pendulum Arm",
+     "tellStart": 2811,
+     "tell": 32,
+     "active": 90,
+     "recovery": 60,
+     "firstActive": 2843,
+     "lastActive": 2932,
+     "hazardIds": [
+      "pendulum-arm",
+      "pendulum-bob"
+     ],
+     "reach": [
+      80,
+      2,
+      304,
+      83
+     ],
+     "bossX": 260,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 110,
+     "id": "toll-first",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 417,
+     "id": "kneel",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 736,
+     "id": "bell-swing",
+     "damage": 12,
+     "phase": 1
+    },
+    {
+     "tick": 1034,
+     "id": "toll-first",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 1477,
+     "id": "toll-first",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1495,
+     "id": "toll-second",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1792,
+     "id": "lethargy-mist",
+     "damage": 0,
+     "phase": 2
+    },
+    {
+     "tick": 2133,
+     "id": "bell-swing",
+     "damage": 12,
+     "phase": 2
+    },
+    {
+     "tick": 2414,
+     "id": "kneel",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 2721,
+     "id": "toll-first",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 2739,
+     "id": "toll-second",
+     "damage": 6,
+     "phase": 2
+    }
+   ]
+  }
+ ]
+}
