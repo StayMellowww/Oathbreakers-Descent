@@ -177,3 +177,7 @@ FAL spend in the Vault: about $0.64 for references and about $1.19 for sounds an
 - **Could, left:** `midas-traces.mjs` copies the practised player instead of reusing `midasPace`; the verifier replays the earlier story runs again, which costs about 13 s.
 
 The fixes after round 1 were not seen by a critic.
+
+## Owner's decision
+
+The owner approved the Vault of Gilded Sorrow on 2026-12-16.

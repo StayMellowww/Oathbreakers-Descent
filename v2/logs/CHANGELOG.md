@@ -846,3 +846,4 @@
 - `tools/midas-traces.mjs` traces Midas-Vane's move windows across four whole fights into `docs/reviews/m04/vault/package/traces.json`.
 - The profiler gained two Midas-Vane scenes, `midas` (Dividend) and `midas-collect` (a Collection), each with sixteen coins on the floor. Dividend is the heavier: CPU p95 1.7 ms, GPU p95 4.7 ms on an RTX 4070 Ti.
 - 46 package captures. [Package](../docs/reviews/m04-vault-package.md)
+- The owner approved the Vault of Gilded Sorrow (2026-12-16).
