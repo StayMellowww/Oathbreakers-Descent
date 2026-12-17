@@ -16,6 +16,7 @@ import { teacherMoves } from "./wrath-routes.mjs";
 import { spireMoves } from "./spire-routes.mjs";
 import { CUSTODIAN, bellOnFloor, weightBox } from "../src/game/cloister-actors.js";
 import { MOTH } from "../src/game/spire-actors.js";
+import { obediahBot } from "./obediah-routes.mjs";
 
 export const CLOISTER_ROOMS = ["sundial-court", "counterweight-stair", "counterweight-stair-head", "sleeping-gallery", "keepers-workshop", "dormitory"];
 
@@ -147,6 +148,17 @@ export function cloisterRoute({ game = null } = {}) {
   door(() => walk(958), "dormitory");
   mark("The Dormitory", "dormitory", 312, 56);
   named("Dormitory west wall, ledge");
+  // Obediah (4.7d): stepping down onto the floor wakes him and drops the seal. The fight is fought to
+  // his fall by the proof's bot (tools/obediah-routes.mjs) without a Ward lost, and the door opens
+  // again. His claim joins in 4.7e; until then he lies fallen on his key, and the room is walked past him.
+  {
+    const boss = room().actors.find(a => a.kind === "obediah"), bot = obediahBot(d.game), from = d.game.tick;
+    for (let i = 0; i < 16000 && boss.state !== "defeated"; i++) { input(1, 0, boss.state === "dormant" ? { move: 1 } : bot()); assert.equal(p().hp, wards, "A Ward was lost to Obediah"); }
+    assert.equal(boss.state, "defeated", "The route must bring Obediah down");
+    assert(!room().sealed, "The seal lifts when he falls");
+    duels.obediah = { ticks: d.game.tick - from, moves: boss.moves.length, staggers: boss.staggers, sleeps: boss.sleeps };
+    settle();
+  }
   walk(320); mark("Dormitory floor", "dormitory", 312);
   named("Dormitory east wall, ledge");
   walk(320); mark("Dormitory floor again", "dormitory", 312);

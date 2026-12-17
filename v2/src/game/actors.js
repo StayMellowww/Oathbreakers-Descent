@@ -10,6 +10,7 @@ import { MOVE, hitsBox, perTick, rect } from "../engine/physics.js";
 import { MOTH, SENTINEL, mothInit, mothThink, sentinelBox, sentinelThink } from "./spire-actors.js";
 import { BAILIFF, SCARAB, bailiffShielded, bailiffThink, scarabHarmless, scarabThink } from "./vault-actors.js";
 import { CUSTODIAN, custodianThink } from "./cloister-actors.js";
+import { V as OBEDIAH, OBEDIAH_FRAME, obediahDefeated, obediahGuarded, obediahHarmless, obediahInit, obediahSpend, obediahThink } from "./obediah.js";
 import { M as MALAKOR, MALAKOR_LAST_LINE, malakorBox, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
 import { A, AURELIA_FRAME, aureliaDefeated, aureliaFall, aureliaInit, aureliaSpend, aureliaThink } from "./aurelia.js";
 import { V as MIDAS, MIDAS_FRAME, midasDefeated, midasGuarded, midasHarmless, midasInit, midasSpend, midasThink } from "./midas.js";
@@ -43,6 +44,9 @@ export const KINDS = {
   // Midas-Vane (4.6d): the Vault's Keeper. His claim (the Crown of Greed) joins in 4.6e.
   midas: { w: MIDAS.w, h: MIDAS.h, hp: MIDAS.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: MIDAS_FRAME, think: midasThink, onDeath: midasDefeated, init: midasInit, guarded: midasGuarded, spend: midasSpend, harmless: midasHarmless, claim: true },
+  // Obediah (4.7d): the Cloister's Keeper. His claim (the Aegis of Sloth) joins in 4.7e.
+  obediah: { w: OBEDIAH.w, h: OBEDIAH.h, hp: OBEDIAH.hp, contact: 1, heavy: true, kinematic: true, boss: true,
+    frame: OBEDIAH_FRAME, think: obediahThink, onDeath: obediahDefeated, init: obediahInit, guarded: obediahGuarded, spend: obediahSpend, harmless: obediahHarmless },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
   malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: { name: "Malakor", title: "The Iron Executioner", line: MALAKOR_LAST_LINE }, claim: true,

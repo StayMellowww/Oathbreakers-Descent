@@ -134,6 +134,27 @@ export const FOLEY = {
   "custodian-swing": (a) => { a.hiss(900, 2600, .1, .18); a.glide(200, 120, .03, 0, .18, "sine"); },
   "custodian-rewind": (a) => { for (const t of [0, .09]) { a.tone(1300, .02, t, .05, "square", a.combat); a.hiss(3400, 1800, .03, .05); } a.glide(70, 110, .03, .12, .3, "triangle"); },
   "custodian-land": (a) => { a.tone(62, .16, 0, .3, "sine", a.combat); a.tone(410, .05, 0, .5, "sine", a.combat); a.tone(1030, .02, 0, .3, "sine", a.combat); a.hiss(1100, 160, .14, .2); },
+  // 4.7d: Obediah. The pendulum's tick and tock (quiet; the tempo heard), a ratchet as the key goes
+  // back, a heavy chain wound up for the Counterweight, a chime as the hour hand swings round, a
+  // held high note while the pendulum is caught, and a long run of chain as it is lowered.
+  "obediah-tick": (a) => { a.tone(1650, .012, 0, .06, "square", a.combat); a.tone(820, .02, 0, .05, "sine", a.combat); },
+  "obediah-tock": (a) => { a.tone(1240, .012, 0, .06, "square", a.combat); a.tone(620, .02, 0, .05, "sine", a.combat); },
+  "obediah-seal": (a) => { a.tone(49, .16, 0, 1.2, "sine", a.combat); a.hiss(700, 90, .3, .9); a.tone(1660, .03, .1, .4, "sine", a.combat); },
+  "obediah-sweep-tell": (a) => { for (let i = 0; i < 5; i++) a.tone(1100 + i * 60, .02, i * .07, .05, "square", a.combat); a.glide(120, 200, .05, 0, .5, "triangle"); },
+  "obediah-sweep": (a) => { a.hiss(700, 2600, .16, .25); a.glide(220, 110, .05, 0, .25, "sine"); },
+  "obediah-weight-tell": (a) => { for (let i = 0; i < 10; i++) a.tone(820 + i * 30, .02, i * (.12 - i * .007), .05, "square", a.combat); a.glide(70, 120, .05, 0, .8, "triangle"); },
+  "obediah-weight": (a) => { a.hiss(800, 2400, .12, .2); },
+  "obediah-weight-land": (a) => { a.tone(44, .2, 0, .4, "sine", a.combat); a.tone(330, .06, 0, .7, "sine", a.combat); a.tone(830, .03, 0, .5, "sine", a.combat); a.hiss(1000, 120, .2, .3); },
+  "obediah-weight-warn": (a) => { for (const t of [0, .1]) { a.tone(1100, .025, t, .06, "square", a.combat); a.hiss(3000, 1600, .04, .06); } a.glide(60, 100, .04, .14, .3, "triangle"); },
+  "obediah-hand-tell": (a) => { a.tone(1320, .04, 0, 1.0, "sine", a.combat); a.tone(1980, .02, .02, .8, "sine", a.combat); },
+  "obediah-hand": (a) => { a.hiss(1500, 3800, .1, .15); a.tone(2640, .02, 0, .2, "sine", a.combat); },
+  "obediah-stopped-tell": (a) => { a.tone(990, .05, 0, .7, "sine", a.combat); a.tone(1485, .03, 0, .7, "sine", a.combat); },
+  "obediah-stopped": (a) => { a.hiss(500, 2200, .2, .35); a.glide(300, 120, .06, 0, .35, "sine"); },
+  "obediah-lower": (a) => { for (let i = 0; i < 14; i++) a.tone(700 - i * 20, .02, i * .1, .05, "square", a.combat); a.tone(55, .12, 0, 1.4, "sine", a.combat); },
+  "obediah-stagger": (a) => { a.tone(196, .06, 0, .5, "triangle", a.combat); a.hiss(900, 200, .1, .3); },
+  "obediah-sleep": (a) => { a.glide(440, 110, .05, 0, 1.0, "sine"); for (const t of [.3, .6]) a.tone(1650, .01, t, .05, "square", a.combat); },
+  "obediah-wake": (a) => { for (let i = 0; i < 8; i++) a.tone(900 + i * 50, .02, i * .04, .04, "square", a.combat); },
+  "obediah-defeat": (a) => { [196, 147, 98].forEach((hz, i) => a.tone(hz, .05, i * .3, 1.8, "sine", a.combat)); },
   // 4.6d: Midas-Vane. Coin (bright short sines), the ledger (a dull board thump), the scales'
   // beam (a creak), a chime for the Audit's ink, and a rising rattle of every loose coin before the
   // Collection. Each tell's sound comes well before its blow, as with Malakor's.

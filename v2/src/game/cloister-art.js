@@ -482,7 +482,10 @@ export const CLOISTER_ROOMS = {
       // broken open under it onto the haze.
       kit.pierced(rect, 32, 608, 16, 312, [{ x: 236, y: 196, w: 168, h: 116 }, { x: 80, y: 46, w: 28, h: 50 }, { x: 532, y: 46, w: 28, h: 50 }], NEAR, { z: 0.42 });
       ivy(rect, 236, 404, 196, 30, 97);
-      clockFace(rect, 320, 110, 76, 0.41, [-2.3, -0.75], 5, 97);
+      // Its minute hand is Obediah's clock: it steps one mark a beat, so it creeps round faster as
+      // the clock tightens and slower as blows slow it; it stops when he falls.
+      const keeper = room.actors?.find(x => x.kind === "obediah");
+      clockFace(rect, 320, 110, 76, 0.41, [-2.3, keeper ? -Math.PI / 2 + keeper.beats * Math.PI / 30 : -0.75], 5, 97);
       for (const [x, y, r, k] of [[300, 120, 18, 1], [338, 98, 13, -1.4], [326, 140, 10, 1.8], [292, 92, 9, -2]]) gear(rect, x, y, r, turn(tick, k), 0.409);
       for (const x of [140, 500]) { column(rect, x, 30, 312, 16); ivy(rect, x - 8, x + 8, 34, 170, x + 5, 0.405); }
       // Arched cells on each side wall, cots set in them.
@@ -498,11 +501,17 @@ export const CLOISTER_ROOMS = {
       rect(276, 30, 88, 6, IRON_DARK, { z: 0.3 }); rect(276, 30, 88, 1, IRON_LIGHT, { z: 0.3, e: 0.04 });
       for (const x of [282, 354]) rect(x, 16, 4, 14, IRON, { z: 0.3 });
       rect(313, 36, 15, 7, IRON, { z: 0.3 }); rect(318, 38, 5, 3, BRONZE.base, { z: 0.3 });
-      const a = 0.32 * Math.sin(tick * 0.012), len = 192, py = 40, bx = 320 + Math.sin(a) * len, by = py + Math.cos(a) * len;
+      // Its swing is Obediah's clock (obediah.js): it keeps his tempo, and in phase two it hangs lower.
+      // At his fall it slows and hangs still, from wherever it was, over two seconds.
+      const still = keeper && keeper.state === "defeated" ? Math.exp(-Math.max(0, tick - (keeper.defeatedAt ?? -1e9)) / 40) : 1;
+      const len = keeper?.len ?? 192, py = 40, a = keeper ? still * keeper.swing * Math.sin(keeper.phi) : 0.32 * Math.sin(tick * 0.012);
+      const bx = 320 + Math.sin(a) * len, by = py + Math.cos(a) * len;
       for (let k = 0; k < len; k += 2) rect(Math.round(320 + Math.sin(a) * k), Math.round(py + Math.cos(a) * k), 2, 2, k % 8 ? BRONZE.dark : BRONZE.base, { z: 0.3 });
-      for (let y = -13; y <= 13; y++) {
+      // Lowered (phase two) the bob is a hazard and is drawn in front of the play (obediah-art.js).
+      const low = keeper?.phase === 2 && keeper.alive, bz = 0.3;
+      if (!low) for (let y = -13; y <= 13; y++) {
         const hw = Math.round(Math.sqrt(169 - y * y));
-        rect(Math.round(bx) - hw, Math.round(by) + y, hw * 2 + 1, 1, y < -5 ? BRONZE.light : y > 6 ? BRONZE.dark : BRONZE.base, { z: 0.3, e: y < -5 ? 0.06 : 0 });
+        rect(Math.round(bx) - hw, Math.round(by) + y, hw * 2 + 1, 1, y < -5 ? BRONZE.light : y > 6 ? BRONZE.dark : BRONZE.base, { z: bz, e: y < -5 ? 0.06 : 0 });
       }
       cobweb(rect, 32, 16, 34, 1); cobweb(rect, 608, 16, 34, -1);
     },

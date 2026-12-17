@@ -880,3 +880,30 @@
 - `tools/trace-v1-obediah.mjs` traces the unchanged V1 boss into `docs/reviews/baselines/obediah-v1.json`, with notes. [Baseline](../docs/reviews/baselines/obediah-v1.md)
 - His proposed design is in [OBEDIAH](../docs/design/OBEDIAH.md). It awaits the owner.
 - The owner approved Obediah's design (2026-12-17): the clock tightens while he goes unhit, the 5-hit stagger is kept alongside the sleep, and the pendulum is lowered in phase two.
+
+## 2026-12-17 · 4.7d Obediah built
+
+- **Obediah** is fought in the Dormitory. The fight is in `src/game/obediah.js`, the drawing in `obediah-art.js` (from the lock), and he has 19 procedural voices.
+  - His clock is the Great Pendulum. Every move starts on a beat. Left unhit, the clock tightens; every blow slows it; run down to 72, he sleeps standing.
+  - Phase one: the Key Sweep, the Counterweight and the Hour Hand.
+  - Phase two: the pendulum is lowered to sweep the floor, and he adds the Stopped Hour.
+  - The 5-hit stagger is kept alongside the sleep.
+  - The Dormitory's pendulum and clock face now run on his clock.
+  - His claim is left for 4.7e. [Review](../docs/reviews/m04-obediah.md)
+- **Tuning away from the approved design:**
+  - **HP** is 1140, up from 760, so a practised clear takes 102.8 s (80–119.2).
+  - **The phase-two tempo floor** is 48, up from 36, so a full jump fits inside a beat under the lowered bob.
+  - **In phase two he keeps out of x 150–490** and follows the Vessel's side.
+  - **Recoveries** never drop below 24 ticks.
+  - **The Hour Hand's lock** is 18 ticks, up from 14.
+- **Proof:** `tools/obediah-routes.mjs` covers:
+  - the clock;
+  - avoidance in both phases;
+  - 210 spot answers;
+  - the crossing;
+  - rising;
+  - the zero-Relic win;
+  - the pace.
+
+  The Cloister route now fights him with no Ward lost.
+- **Critic rounds:** three. No Must is open. Round 3's two Shoulds are fixed but not seen by a critic.

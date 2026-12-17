@@ -30,6 +30,7 @@ import { drawBailiff, drawScarab, vaultActorLights } from "./vault-actors-art.js
 import { cloisterActorLights, drawCustodian } from "./cloister-actors-art.js";
 import { aureliaLights, drawAurelia } from "./aurelia-art.js";
 import { drawMidas, drawMidasEffects, midasLights } from "./midas-art.js";
+import { drawObediah, drawObediahEffects, drawObediahFront, obediahLights } from "./obediah-art.js";
 import { claimLights, drawClaim } from "./altar-art.js";
 import { paintSaints, saintLights } from "./confession-art.js";
 
@@ -700,6 +701,7 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   if (room.rest && !game.resting && restAt(room, player)) chevron(rect, { x: room.rest.x, mode: "enter" }, room.rest.feet - 96, tick, true);
   for (const a of room.actors ?? []) if (a.kind === "malakor") drawMalakorEffects(rect, a, tick);
   for (const a of room.actors ?? []) if (a.kind === "midas") drawMidasEffects(rect, a, tick);
+  for (const a of room.actors ?? []) if (a.kind === "obediah") drawObediahEffects(rect, a, tick);
   drawClaim(rect, game);
   paintSaints(rect, game);
   // The paired passages' ends draw themselves, with the Up chevron only while unbarred: the assay
@@ -714,6 +716,7 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   for (const l of ctx.lanterns) hangingLantern(rect, l, tick);
   batch.layer(0.15, 0);
   paintPlayer();
+  for (const a of room.actors ?? []) if (a.kind === "obediah") drawObediahFront(rect, a, tick);
   // The rock frame stays at the room's ends (1:1, as the hub's framing does): a faster near
   // layer would carry the far end's frame into the middle of the view.
   rockFrame(rect, room, spec.seed);
@@ -782,6 +785,7 @@ export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.cam
   world.push(...spireActorLights(room), ...vaultActorLights(room), ...cloisterActorLights(room));
   for (const a of room.actors ?? []) if (a.kind === "aurelia") world.push(...aureliaLights(a));
   for (const a of room.actors ?? []) if (a.kind === "midas") world.push(...midasLights(a));
+  for (const a of room.actors ?? []) if (a.kind === "obediah") world.push(...obediahLights(a));
   if (spec.lights) world.push(...spec.lights(game));
   for (const d of room.doors) if (d.mode === "walk" && !spec.gates?.includes(d.id)) world.push({ x: d.x, y: d.feet - 18, radius: 60, color: [0.62, 0.60, 0.86], intensity: 0.7, shadow: false });
   const lights = world
@@ -997,7 +1001,7 @@ function drawWarden(rect, actor, tick) {
     for (let d = 12; d < reach; d += 6) rect(X(10 + d), F - 1, 2, 1, SLAG.glow, { z: 0.15, e: 0.15 * glow });
   }
 }
-export const ACTOR_ART = { warden: drawWarden, malakor: drawMalakor, sentinel: drawSentinel, moth: drawMoth, aurelia: drawAurelia, bailiff: drawBailiff, scarab: drawScarab, custodian: drawCustodian, midas: drawMidas };
+export const ACTOR_ART = { warden: drawWarden, malakor: drawMalakor, sentinel: drawSentinel, moth: drawMoth, aurelia: drawAurelia, bailiff: drawBailiff, scarab: drawScarab, custodian: drawCustodian, midas: drawMidas, obediah: drawObediah };
 
 // The boss seal: an iron portcullis dropping over the door (fast, then a bounce).
 function portcullis(rect, d, age, way) {

@@ -3,6 +3,7 @@ import { backdropKey, fallRects, greatWindowRect } from "../src/game/hub-backdro
 import { speakerX } from "../src/game/npcs.js";
 import { ARENA } from "../src/game/malakor.js";
 import { midasStart } from "../src/game/midas.js";
+import { V as obediahV, obediahStart } from "../src/game/obediah.js";
 import { newCampaign } from "../src/engine/storage.js";
 import { CLAIM } from "../src/game/altar.js";
 import { RELICS } from "../src/game/armory.js";
@@ -216,6 +217,47 @@ export function installVerification({ game, renderer, clock, audio, test }) {
           const mark = flags.find(f => /^m\d+$/.test(f)); if (mark) a.mark = Number(mark.slice(1)); // the Audit's mark, the Vessel stepped off it
           for (let i = 0; i < 600 && !(a.state === state && a.timer >= t); i++) { player.place(Number(vx), 312); player.hp = 3; player.invul = 0; game.step({ move: 0 }); }
           if (a.state !== state) throw new Error(`Midas-Vane never reached ${name}`);
+        }
+      }
+      camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("obediah:")) {
+      // obediah:<move|state>:<state>:<timer>:<vessel x>[:p2][:x<boss x>][:f<face>][:t<tempo>][:v<vessel feet>]
+      // starts that move of Obediah's fight (4.7d) with the Vessel standing still (kept whole) and
+      // plays it to that tick of that state. dormant, reveal, kneel, sleep, lowering and defeated are posed.
+      const [, move, state, timer, vx, ...flags] = name.split(":");
+      game.enter("dormitory");
+      if (!flags.includes("zero")) player.state.gates = [];
+      const vf = Number(flags.find(f => /^v\d+$/.test(f))?.slice(1) ?? 312);
+      player.place(Number(vx), vf); player.b.facing = -1;
+      game.step({ move: 0 });
+      const a = game.room.actors.find(a => a.kind === "obediah"), t = Number(timer);
+      const bx = Number(flags.find(f => /^x\d+$/.test(f))?.slice(1) ?? 400);
+      const tempo = flags.find(f => /^t\d+$/.test(f));
+      a.b.x = bx - a.b.w / 2;
+      const two = flags.includes("p2");
+      const hold = () => { player.place(Number(vx), vf); player.hp = 3; player.invul = 0; };
+      if (["dormant", "reveal"].includes(move)) {
+        if (move === "reveal") { for (let i = 0; i < 400 && a.state === "dormant"; i++) { player.place(170, 312); game.step({ move: 0 }); } }
+        for (let i = 0; i < 400 && !(a.state === state && a.timer >= t); i++) { if (move === "reveal") player.place(Number(vx), 312); game.step({ move: 0 }); }
+      } else {
+        Object.assign(a, { revealed: -1000, lastHit: game.tick, opener: 3, phase: two ? 2 : 1, face: Number(flags.find(f => /^f-?1$/.test(f))?.slice(1) ?? (Math.sign(player.x - bx) || -1)) });
+        if (two) { a.hp = a.seenHp = a.maxHp / 2 - 20; a.len = obediahV.pendulum.lenTwo; a.swing = obediahV.pendulum.swingTwo; }
+        if (tempo) a.tempo = Number(tempo.slice(1));
+        game.room.sealed = true; game.room.sealedAt = -100;
+        if (move === "lowering") { a.hp = a.seenHp = a.maxHp / 2; a.state = "ready"; a.timer = 0; for (let i = 0; i < 400 && !(a.state === state && a.timer >= t); i++) { hold(); game.step({ move: 0 }); } }
+        else if (move === "kneel") { a.hits = [game.tick, game.tick, game.tick, game.tick, game.tick]; a.staggerFrom = -1; a.state = "ready"; a.timer = 0; game.step({ move: 0 }); for (let i = 0; i < t; i++) { hold(); game.step({ move: 0 }); } }
+        else if (move === "sleep") { a.tempo = obediahV.tempo.slow - 1; a.hp -= 20; game.step({ move: 0 }); for (let i = 0; i < t; i++) { hold(); game.step({ move: 0 }); } }
+        else if (move === "defeated") { a.hp = 0; game.step({ move: 0 }); for (let i = 0; i < t; i++) game.step({ move: 0 }); }
+        else {
+          // The Stopped Hour is caught only at the far end of the swing from him (as choose() allows).
+          if (move === "stopped") a.phi = -Math.sign(a.x - 320) * Math.PI / 2;
+          obediahStart(a, move, game);
+          for (let i = 0; i < 600 && !(a.state === state && a.timer >= t); i++) { hold(); if (tempo) a.tempo = Number(tempo.slice(1)); game.step({ move: 0 }); }
+          if (a.state !== state) throw new Error(`Obediah never reached ${name}`);
         }
       }
       camera.reset(game.room, player);

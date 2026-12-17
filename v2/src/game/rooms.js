@@ -373,6 +373,8 @@ const layouts = {
       { name: "Dormitory west wall, ledge", x: 32, side: -1, from: 312, to: 232 },
       { name: "Dormitory east wall, ledge", x: 608, side: 1, from: 312, to: 232 },
     ],
+    // Obediah (4.7d), asleep on his key east of the pendulum until the Vessel crosses the room.
+    actors: [{ id: "obediah", kind: "obediah", x: 420, feet: 312, face: -1 }],
   },
 
 };
