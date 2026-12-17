@@ -46,3 +46,7 @@ An independent critic viewed every image at full size ([full review with coordin
 The critic offers no reruns; every subject has a usable pick.
 
 No generated pixels ship. These guide the code-drawn Custodian, Obediah and rooms in the next steps of 4.7.
+
+## Owner's decision
+
+The owner approved 4.7a on 2026-12-16.
