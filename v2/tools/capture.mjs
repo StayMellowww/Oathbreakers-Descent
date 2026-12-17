@@ -312,6 +312,18 @@ async function capture() {
     ["cloister-dormitory", "The Dormitory: the cracked clock and the pendulum hung from the vault", "hub:dormitory:250:312"],
     ["cloister-rope-spire", "Pilgrim Landing: the rope walk's gate on the buttress top, barred from the far side", "story:pilgrim-landing:600:176"],
     ["cloister-rope-spire-open", "Pilgrim Landing: the rope walk's gate, open", "hub:pilgrim-landing:600:176"],
+    // 4.7c: the Clockwork Custodian's beats and the Bell Moth's return.
+    ["cloister-custodian-walk", "Sundial Court: the Clockwork Custodian on its beat", "hub:sundial-court:380:288:t40"],
+    ["cloister-custodian-tell", "Sundial Court: the tell's end, the weight high behind and a glint along the floor where it will run", "hub:sundial-court:488:288:t42"],
+    ["cloister-custodian-swing", "Sundial Court: the weight over its head", "hub:sundial-court:488:288:t53"],
+    ["cloister-custodian-land", "Sundial Court: the weight lands in front, beyond its toes", "hub:sundial-court:488:288:t59"],
+    ["cloister-custodian-skid", "Sundial Court: the weight skidding out to the end of its chain, sparks along the floor", "hub:sundial-court:488:288:t64"],
+    ["cloister-custodian-slack", "Sundial Court: the punish, the chain slack on the floor", "hub:sundial-court:488:288:t90"],
+    ["cloister-custodian-warn", "Sundial Court: the warning, the chain snapped taut and the bell twitching", "hub:sundial-court:488:288:t100"],
+    ["cloister-custodian-rewind", "Sundial Court: the drum dragging the weight home along the floor (jump it)", "hub:sundial-court:488:288:t114"],
+    ["cloister-moth-hover", "Counterweight Stair head: the Bell Moth under the alcove", "hub:counterweight-stair-head:200:320:t20"],
+    ["cloister-moth-tell", "Counterweight Stair head: the Moth tips its bell", "hub:counterweight-stair-head:200:320:t66"],
+    ["cloister-moth-ring", "Counterweight Stair head: the punish, the bell ringing", "hub:counterweight-stair-head:200:320:t108"],
     // Milestone 4.6c: the Vault's enemies.
     ["vault-bailiff-guard", "Counting Hall: the Brass Bailiff on guard behind its coin shield", "hub:counting-hall:470:288:t20"],
     ["vault-bailiff-tell", "Counting Hall: the Bailiff's tell, the flail heaved overhead", "hub:counting-hall:470:288:t90"],

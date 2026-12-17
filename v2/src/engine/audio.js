@@ -128,6 +128,12 @@ export const FOLEY = {
   "scarab-tell": (a) => { for (const t of [0, .07, .14, .21]) a.hiss(5200, 3000, .04, .04); a.tone(260, .02, .05, .25, "square", a.combat); },
   "scarab-roll": (a) => { a.hiss(2600, 1200, .12, .4); a.glide(240, 180, .04, 0, .4, "triangle"); },
   "scarab-skid": (a) => { a.hiss(3000, 600, .1, .2); for (const t of [.05, .12, .2, .3]) a.tone(2100, .02, t, .05, "sine", a.combat); },
+  // 4.7c: the Clockwork Custodian. A ratchet winding faster as the weight goes up, a whoosh over
+  // its head, then a dull bell-iron thud on the floor with a ring that dies quickly.
+  "custodian-tell": (a) => { for (let i = 0; i < 8; i++) a.tone(900 + i * 40, .015, i * (.1 - i * .007), .04, "square", a.combat); a.glide(90, 140, .04, 0, .7, "triangle"); },
+  "custodian-swing": (a) => { a.hiss(900, 2600, .1, .18); a.glide(200, 120, .03, 0, .18, "sine"); },
+  "custodian-rewind": (a) => { for (const t of [0, .09]) { a.tone(1300, .02, t, .05, "square", a.combat); a.hiss(3400, 1800, .03, .05); } a.glide(70, 110, .03, .12, .3, "triangle"); },
+  "custodian-land": (a) => { a.tone(62, .16, 0, .3, "sine", a.combat); a.tone(410, .05, 0, .5, "sine", a.combat); a.tone(1030, .02, 0, .3, "sine", a.combat); a.hiss(1100, 160, .14, .2); },
   // 4.6d: Midas-Vane. Coin (bright short sines), the ledger (a dull board thump), the scales'
   // beam (a creak), a chime for the Audit's ink, and a rising rattle of every loose coin before the
   // Collection. Each tell's sound comes well before its blow, as with Malakor's.

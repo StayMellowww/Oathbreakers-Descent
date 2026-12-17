@@ -863,3 +863,13 @@
 - `tools/cloister-routes.mjs`: the route both ways at zero Relics (63 checkpoints, 21 kicks, 9 named climbs, no Ward lost), door/edge and landing checks, and the latch proof. Hooked into the verifier, with 15 capture scenes.
 - Three critic rounds. [Review](../docs/reviews/m04-cloister-rooms.md)
 - The owner approved 4.7b (2026-12-17).
+
+## 2026-12-17 · 4.7c Clockwork Cloister enemies
+
+- **The Clockwork Custodian** (`custodian`, `src/game/cloister-actors.js` and `cloister-actors-art.js`) walks Sundial Court at x 452–652 with a clockwork gait (8 ticks walking, 14 still).
+  - It winds for 48 ticks, then swings its bronze bell-weight over its head. The weight lands 28 px past its front and skids out to 76, the hurt box following the bell.
+  - The chain lies slack for 40 ticks, the last 10 a warning (taut chain, ratchet, glint). The drag home (28 ticks) hurts from its 5th tick, in front of its body only. Cooldown 24. 5 hits.
+  - Tuning over the rounds: hp 80 → 100; slack 64 → 54 → 40; cooldown 34 → 24; rewind 18 → 28.
+- **The Bell Moth** returns unchanged under the Counterweight Stair head's alcove (x 8–226), the same bay as in the Spire.
+- Procedural voices: `custodian-tell`, `-swing`, `-land`, `-rewind`.
+- `cloisterEnemies()` and `cloisterMoves()` are in `tools/cloister-routes.mjs`, and the route now fells the Custodian twice and the Moth once without a Ward lost (66 checkpoints). There are 11 capture scenes. [Review](../docs/reviews/m04-cloister-teachers.md)

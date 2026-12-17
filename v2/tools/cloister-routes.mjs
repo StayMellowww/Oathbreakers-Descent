@@ -13,8 +13,52 @@ import { gateBarred } from "../src/game/altar.js";
 import { Saves, memoryStore, newCampaign } from "../src/engine/storage.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
+import { spireMoves } from "./spire-routes.mjs";
+import { CUSTODIAN, bellOnFloor, weightBox } from "../src/game/cloister-actors.js";
+import { MOTH } from "../src/game/spire-actors.js";
 
 export const CLOISTER_ROOMS = ["sundial-court", "counterweight-stair", "counterweight-stair-head", "sleeping-gallery", "keepers-workshop", "dormitory"];
+
+// The answer the Custodian teaches (4.7c), on a hubDriver: as it winds, step in under the arc
+// (or, too far to reach in time, back out past it); while the chain lies slack, strike.
+export function cloisterMoves(d) {
+  const { input, settle } = d, p = () => d.game.player, find = id => d.game.room.actors.find(a => a.id === id);
+  const S = CUSTODIAN, under = S.w / 2 + 14, out = S.w / 2 + S.reach + 16;
+  const go = (to, a) => { const want = a.x + a.face * to - p().x; return input(1, Math.abs(want) < 2 ? 0 : Math.sign(want)); };
+  function custodian(id) {
+    const res = { swings: 0, under: 0, out: 0, jumps: 0, start: d.game.tick };
+    let was = null, plan = null;
+    for (let i = 0; i < 6000; i++) {
+      const a = find(id);
+      if (!a?.alive) { settle(); return { ...res, ticks: d.game.tick - res.start }; }
+      if (a.state === "swing" && was !== "swing") res.swings++;
+      if (a.state === "tell" && was !== "tell") { const gap = Math.abs(a.x - p().x); plan = gap < S.w / 2 + S.reach + 8 ? "under" : "out"; res[plan]++; }
+      was = a.state;
+      const dir = Math.sign(a.x - p().x) || 1;
+      if (!p().b.grounded) { input(1, 0); continue; }
+      if (a.state === "tell" || a.state === "swing") { go(plan === "under" ? under : out, a); continue; }
+      // The drag home: jump the bell as it comes.
+      if (a.state === "rewind" || (a.state === "slack" && a.timer >= S.slack - 10)) {
+        const at = bellOnFloor(a), bell = at === null ? null : a.x + a.face * (S.w / 2 + at), ahead = bell === null ? 0 : (bell - p().x) * Math.sign(a.x - p().x);
+        if (a.state === "rewind" && bell !== null && Math.abs(bell - p().x) < 30) { res.jumps++; input(1, 0, { jump: true }); continue; }
+        input(1, Math.abs(a.x - p().x) < 20 ? -dir : 0); void ahead; continue;
+      }
+      // Walking again but not yet ready to wind: keep clear of its body.
+      // Too close in to be wound at (it walks into the Vessel): step back out to where it winds.
+      if (a.state === "patrol") { const gap = Math.abs(a.x - p().x); if (gap < S.w / 2 + S.inner + 6 || (a.cool ?? 0) > 0) { input(1, gap < S.w / 2 + S.inner + 6 ? -dir : 0); continue; } }
+      if (a.state === "slack" && a.timer < S.slack - 10) {
+        const gap = Math.abs(a.x - p().x);
+        if (gap > 26) { input(1, dir); continue; }
+        if (gap < 16) { input(1, -dir); continue; }
+        if (p().b.facing !== dir) { input(1, dir); continue; }
+        input(1, 0, p().action ? {} : { command: "attack" }); continue;
+      }
+      input(1, dir);
+    }
+    throw new Error(`The duel with ${id} did not end`);
+  }
+  return { custodian };
+}
 
 export function cloisterRoute({ game = null } = {}) {
   const story = Boolean(game);
@@ -23,6 +67,7 @@ export function cloisterRoute({ game = null } = {}) {
   const { walk, rest } = teacherMoves(d);
   const room = () => d.game.room, p = () => d.game.player;
   const used = [];
+  const foes = { ...spireMoves(d), ...cloisterMoves(d) }, duels = {};
   const wards = p().hp;
   const mark = (label, ...rest) => { d.mark(label, ...rest); assert.equal(p().hp, wards, `${label}: a Ward was lost`); };
   function named(name) {
@@ -55,6 +100,7 @@ export function cloisterRoute({ game = null } = {}) {
   mark("Sundial Court, the arch door", "sundial-court", 288, 52);
   climb(222, 290); mark("The sundial's plinth", "sundial-court", 264, 290);
   walk(400); mark("The court floor east of the sundial", "sundial-court", 288);
+  duels.custodian = foes.custodian("custodian-court"); mark("The Clockwork Custodian felled", "sundial-court", 288);
   named("Cloister wall, west face");
   door(() => walk(958), "counterweight-stair");
   mark("Counterweight Stair, the west ledge", "counterweight-stair", 208, 32);
@@ -68,6 +114,7 @@ export function cloisterRoute({ game = null } = {}) {
   // Side trip: west across the opening and up the brackets to the alcove.
   leap(270); mark("West opening bracket", "counterweight-stair-head", 352);
   climb(244, 222); mark("Head floor, west", "counterweight-stair-head", 320);
+  duels.moth = foes.moth("moth-alcove", [152, 226]); mark("The Bell Moth felled", "counterweight-stair-head", 320);
   climb(196, 168); mark("Bracket 288", "counterweight-stair-head", 288);
   climb(146, 88); mark("Bracket 256", "counterweight-stair-head", 256);
   climb(66, 32); mark("The alcove", "counterweight-stair-head", 224);
@@ -122,7 +169,8 @@ export function cloisterRoute({ game = null } = {}) {
   named("West ledge, east face");
   door(() => walk(0), "sundial-court");
   mark("Sundial Court from the stair", "sundial-court", 208, 920);
-  walk(700); mark("Off the cloister wall", "sundial-court", 288);
+  walk(740); mark("Off the cloister wall", "sundial-court", 288);
+  duels.custodianAgain = foes.custodian("custodian-court"); mark("The Custodian, up again after the rest, felled", "sundial-court", 288);
   climb(352, 300); mark("Over the sundial's plinth, westward", "sundial-court", 264);
   walk(52); mark("The arch door", "sundial-court", 288, 52);
   door(enter, "undercroft");
@@ -132,7 +180,7 @@ export function cloisterRoute({ game = null } = {}) {
   for (const id of CLOISTER_ROOMS) for (const c of buildRoom(id).climbs) {
     assert(used.some(u => u.room === id && u.name === c.name), `${id}: the climb ${c.name} is never used`);
   }
-  return { checkpoints: d.checkpoints, doors: d.doors, climbs: used, wallJumps: d.wallJumps, ticks: d.game.tick };
+  return { checkpoints: d.checkpoints, doors: d.doors, climbs: used, wallJumps: d.wallJumps, ticks: d.game.tick, duels };
 }
 
 // Doors lead to doors that lead back; stacked neighbours leave matching openings in their shared
@@ -201,4 +249,134 @@ export function cloisterLatch() {
   again.begin(disk.load(), r => disk.write(r));
   assert(!gateBarred(again, gate("pilgrim-landing")), "The rope walk stays open after a reload");
   return { latched: disk.load().latches, spireEnd: arrivalAt(buildRoom("pilgrim-landing"), 3), cloisterEnd: arrivalAt(buildRoom("counterweight-stair-head"), 3) };
+}
+
+// The Cloister's enemies (4.7c): the Custodian's tell, its landing zone and both answers to it, its
+// placement; the Bell Moth's return under the alcove, clear of the main climb.
+export function cloisterEnemies() {
+  const out = {}, run = (id, x, feet) => { const d = hubDriver(new Practice(() => {}, id), { soulFree: true }); d.game.player.place(x, feet); return d; };
+  const trace = (g, a, n, act = () => ({ move: 0 })) => {
+    const log = { at: {}, hurt: null }, hp = g.player.hp;
+    for (let i = 0; i < n; i++) { g.step(act(i)); log.at[a.state] ??= i; if (log.hurt === null && g.player.hp < hp) log.hurt = i; }
+    return log;
+  };
+  // Clockwork Custodian.
+  {
+    const S = CUSTODIAN, room = buildRoom("sundial-court"), s = room.actorSpecs.find(a => a.kind === "custodian");
+    const lo = s.patrol[0] - S.w / 2 - S.reach, hi = s.patrol[1] + S.w / 2 + S.reach;
+    const clear = [...room.doors.map(x => ["door " + x.id, arrivalAt(room, x.id).x]), ["the cloister wall's climb", 768 - 6]];
+    for (const [what, x] of clear) assert(x + 6 < lo || x - 6 > hi, `The Custodian's weight (${lo}–${hi}) reaches the ${what} at ${x}`);
+    assert(lo > 344, "Its weight never lands on the sundial's plinth");
+    const g = run("sundial-court", 470, 288).game, a = g.room.actors[0], log = trace(g, a, 200);
+    assert.equal(log.at.swing - log.at.tell, S.tell, "The Custodian's whole tell comes before its swing");
+    assert(log.hurt !== null && log.hurt >= log.at.swing + S.arc, "Standing where the weight lands costs a Ward");
+    assert(S.slack >= 40, "The chain lies slack long enough to punish");
+    // Anywhere it winds at a Vessel standing still, the weight lands on it.
+    let wound = 0;
+    for (let x = 380; x <= 540; x += 4) {
+      const h = run("sundial-court", x, 288).game, b = h.room.actors[0]; let told = false, hit = false;
+      for (let i = 0; i < 1400 && !(told && b.state === "slack"); i++) { h.step({ move: 0 }); if (b.state === "tell") told = true; if (h.player.hp < 3) hit = true; }
+      if (told) { wound++; assert(hit, `The Custodian wound at a Vessel standing at ${x} and missed`); }
+    }
+    assert(wound > 10);
+    // Both answers, from every distance it winds at: 8 ticks into the tell, step in under the arc,
+    // or (from the far half of its reach) back out past it. Neither costs a Ward.
+    const answers = { under: 0, out: 0 };
+    for (let gap = S.inner + 10; gap <= S.reach + 6; gap += 4) for (const how of ["under", "out"]) {
+      if (how === "out" && gap < S.reach / 2 + S.w / 2) continue;
+      const h = new Practice(() => {}, "sundial-court"), b = h.room.actors[0];
+      b.b.x = 560 - b.b.w / 2; b.face = -1; b.patrol = [560, 560]; h.player.place(560 - gap, 288);
+      let told = -1;
+      const to = how === "under" ? 560 - S.w / 2 - 14 : 560 - S.w / 2 - S.reach - 16;
+      for (let i = 0; i < 300; i++) {
+        if (b.state === "tell" && told < 0) told = i;
+        const want = to - h.player.x;
+        h.step({ move: told >= 0 && i >= told + 8 && b.state !== "slack" && Math.abs(want) > 2 ? Math.sign(want) : 0 });
+        if (b.state === "slack") break;
+      }
+      assert(told >= 0, `It never wound at a Vessel ${gap} px away`);
+      assert.equal(h.player.hp, 3, `Stepping ${how} from ${gap} px, 8 ticks into the tell, still costs a Ward`);
+      answers[how]++;
+    }
+    // Dragged home along the floor, the weight strikes a Vessel standing under the arc; a jump clears it.
+    for (const jump of [false, true]) {
+      const h = new Practice(() => {}, "sundial-court"), b = h.room.actors[0];
+      b.b.x = 560 - b.b.w / 2; b.face = -1; b.patrol = [560, 560]; h.player.place(560 - 60, 288);
+      let told = -1, jumped = false;
+      for (let i = 0; i < 400 && b.state !== "patrol"; i++) {
+        if (b.state === "tell" && told < 0) told = i;
+        const want = 560 - S.w / 2 - 14 - h.player.x, at = bellOnFloor(b), bell = at === null ? null : b.x - (S.w / 2 + at);
+        const hop = jump && b.state === "rewind" && h.player.b.grounded && !jumped && bell !== null && Math.abs(bell - h.player.x) < 30;
+        if (hop) jumped = true;
+        h.step({ move: told >= 0 && b.state === "tell" && Math.abs(want) > 2 ? Math.sign(want) : 0, jump: hop });
+      }
+      assert.equal(h.player.hp, jump ? 3 : 2, jump ? "Jumping the weight as it is dragged home costs a Ward" : "Standing under the arc through the drag home costs nothing");
+    }
+    // The drag is warned: the chain snaps taut with a ratchet `warn` ticks before it moves. From any
+    // spot under the arc, a jump started a human reaction (10 ticks) or more after that cue clears it.
+    let reactions = 0;
+    for (let off = 16; off <= 31; off += 3) {
+      let cleared = false;
+      for (let late = 10; late <= 30 && !cleared; late++) {
+        const h = new Practice(() => {}, "sundial-court"), b = h.room.actors[0];
+        b.b.x = 560 - b.b.w / 2; b.face = -1; b.patrol = [560, 560]; h.player.place(500, 288);
+        let told = -1, cue = -1;
+        for (let i = 0; i < 400 && b.state !== "patrol"; i++) {
+          if (b.state === "tell" && told < 0) told = i;
+          if (b.state === "slack" && b.timer === S.slack - S.warn && cue < 0) cue = i;
+          const want = 560 - off - h.player.x;
+          h.step({ move: told >= 0 && b.state === "tell" && Math.abs(want) > 1 ? Math.sign(want) : 0, jump: cue >= 0 && i === cue + late });
+        }
+        cleared = h.player.hp === 3;
+      }
+      assert(cleared, `Standing ${off} px from its centre, no jump 10 or more ticks after the warning clears the drag`);
+      reactions++;
+    }
+    // Anywhere between its body and the spent bell, a Vessel that stood there through the slack
+    // has at least 14 ticks from the warning to the hit; behind its back the drag never hurts.
+    let warned = Infinity;
+    for (let off = -30; off <= 76; off += 4) {
+      if (Math.abs(off) < 14) continue;                                  // touching its body
+      const h = new Practice(() => {}, "sundial-court"), b = h.room.actors[0];
+      b.b.x = 560 - b.b.w / 2; b.face = -1; b.patrol = [560, 560]; h.player.place(488, 288);
+      let cue = -1, hit = -1;
+      for (let i = 0; i < 400 && b.state !== "patrol"; i++) {
+        if (b.state === "slack" && b.timer === 1) { h.player.place(560 - off, 288); h.player.hp = 3; h.player.invul = 0; }
+        if (b.state === "slack" && b.timer === S.slack - S.warn && cue < 0) cue = i;
+        const hp = h.player.hp; h.step({ move: 0 }); if (cue >= 0 && hit < 0 && h.player.hp < hp) hit = i;
+      }
+      if (off < 0) assert.equal(hit, -1, `The drag struck a Vessel ${-off} px behind its back`);
+      else if (hit >= 0) warned = Math.min(warned, hit - cue);
+    }
+    assert(warned >= 14, `Only ${warned} ticks from the warning to the drag's hit`);
+    // Its weight never lands past a wall or off the edge of its floor.
+    for (const [x, face] of [[460, -1], [640, 1], [560, -1], [560, 1]]) {
+      const h = new Practice(() => {}, "sundial-court"), b = h.room.actors[0]; b.b.x = x - b.b.w / 2; b.face = face; b.patrol = [x, x];
+      h.player.place(x + face * 60, 288);
+      for (let i = 0; i < 200 && b.state !== "slack"; i++) { h.player.hp = 3; h.step({ move: 0 }); }
+      const land = b.x + face * (S.w / 2 + b.lands);
+      assert(land > 344 && land < 768, `Its weight landed at ${land.toFixed(0)}, off the court floor`);
+    }
+    const d = run("sundial-court", 400, 288), duel = cloisterMoves(d).custodian("custodian-court");
+    assert.equal(d.game.player.hp, 3, "The Custodian's duel costs no Ward"); assert(duel.swings > 0);
+    out.custodian = { tell: S.tell, slack: S.slack, warn: S.warn, reach: [lo, hi], wound, answers, reactions, warned, duel };
+  }
+  // The Bell Moth, returned under the alcove.
+  {
+    const spec = buildRoom("counterweight-stair-head").actorSpecs.find(a => a.kind === "moth");
+    const g = run("counterweight-stair-head", 200, 320).game, a = g.room.actors[0], log = trace(g, a, 140);
+    assert.equal(log.at.dive - log.at.tell, MOTH.tell, "The Moth's whole tell comes before its dive");
+    assert(log.hurt !== null && log.hurt >= log.at.dive, "Standing on its line costs a Ward");
+    const d = run("counterweight-stair-head", 200, 320), duel = spireMoves(d).moth("moth-alcove", [152, 226]);
+    assert.equal(d.game.player.hp, 3, "The Moth's duel costs no Ward"); assert(duel.dodges > 0);
+    // A Vessel on the main climb or at the rope walk's gate never wakes it.
+    for (const [x, feet] of [[262, 352], [372, 352], [420, 320], [532, 96], [600, 96]]) {
+      const q = run("counterweight-stair-head", x, feet).game;
+      assert(!trace(q, q.room.actors[0], 300).at.tell, `The Moth leaves the climb alone at ${x},${feet}`);
+      assert.equal(q.player.hp, 3);
+    }
+    // From the alcove it is in reach, but a Vessel coming down off it can still answer it.
+    out.moth = { tell: MOTH.tell, bay: spec.patrol, ...duel };
+  }
+  return out;
 }

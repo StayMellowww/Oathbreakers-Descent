@@ -324,6 +324,9 @@ const layouts = {
       2: { to: "counterweight-stair", door: 1, mode: "walk", face: 1 },
     },
     climbs: [{ name: "Cloister wall, west face", x: 768, side: 1, from: 288, to: 208 }],
+    // The Clockwork Custodian (4.7c) walks the court floor east of the sundial; its weight never
+    // reaches the plinth's step, the climb or the door.
+    actors: [{ id: "custodian-court", kind: "custodian", x: 560, feet: 288, face: -1, patrol: [452, 652] }],
   },
   "counterweight-stair": {
     name: "Counterweight Stair", grid: counterweightStairGrid, art: "cloister", wing: 3, above: "counterweight-stair-head",
@@ -342,6 +345,8 @@ const layouts = {
       3: { to: "pilgrim-landing", door: 3, mode: "enter", face: -1, latch: "1-3", latchSide: true },
     },
     climbs: [{ name: "Counterweight tower, west face", x: 480, side: 1, from: 320, to: 96 }],
+    // The Bell Moth returns (4.7c) under the alcove, in the west bay clear of the main climb.
+    actors: [{ id: "moth-alcove", kind: "moth", x: 128, feet: 194, face: 1, patrol: [8, 226] }],
   },
   "sleeping-gallery": {
     name: "The Sleeping Gallery", grid: sleepingGalleryGrid, art: "cloister", wing: 3,

@@ -9,6 +9,7 @@
 import { MOVE, hitsBox, perTick, rect } from "../engine/physics.js";
 import { MOTH, SENTINEL, mothInit, mothThink, sentinelBox, sentinelThink } from "./spire-actors.js";
 import { BAILIFF, SCARAB, bailiffShielded, bailiffThink, scarabHarmless, scarabThink } from "./vault-actors.js";
+import { CUSTODIAN, custodianThink } from "./cloister-actors.js";
 import { M as MALAKOR, MALAKOR_LAST_LINE, malakorBox, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
 import { A, AURELIA_FRAME, aureliaDefeated, aureliaFall, aureliaInit, aureliaSpend, aureliaThink } from "./aurelia.js";
 import { V as MIDAS, MIDAS_FRAME, midasDefeated, midasGuarded, midasHarmless, midasInit, midasSpend, midasThink } from "./midas.js";
@@ -34,6 +35,8 @@ export const KINDS = {
   // strikes from the front; the Scarab on its back is harmless to touch.
   bailiff: { w: BAILIFF.w, h: BAILIFF.h, hp: BAILIFF.hp, contact: 1, heavy: true, think: bailiffThink, shield: bailiffShielded },
   scarab: { w: SCARAB.w, h: SCARAB.h, hp: SCARAB.hp, contact: 1, heavy: true, think: scarabThink, harmless: scarabHarmless },
+  // The Cloister's enemy (4.7c, cloister-actors.js). 5 Oathblade hits. The Bell Moth returns as `moth`.
+  custodian: { w: CUSTODIAN.w, h: CUSTODIAN.h, hp: CUSTODIAN.hp, contact: 1, heavy: true, think: custodianThink },
   aurelia: { w: A.standing[0], h: A.standing[1], hp: A.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: AURELIA_FRAME, init: aureliaInit, think: aureliaThink, onDeath: aureliaDefeated, fallen: aureliaFall,
     guarded: a => a.state === "dormant", spend: aureliaSpend, claim: true },
