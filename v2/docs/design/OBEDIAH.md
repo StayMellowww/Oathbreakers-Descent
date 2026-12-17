@@ -1,6 +1,9 @@
 # Obediah, the Grand Horologist · design (proposed, 4.7d)
 
-**Status:** proposed. It needs the owner's approval before it is built. Three choices are left open for the owner at the end.
+**Status:** approved by the owner (2026-12-17). The owner's three choices:
+1. The clock tightens while he goes unhit and slows with every hit, as proposed.
+2. The usual 5-hit stagger is **kept** alongside the sleep.
+3. The pendulum is lowered in phase two, as proposed.
 
 **Inputs:**
 - the BOSSES formula, and its hook for him: a fight against the Great Pendulum's rhythm, where hitting him slows the clock;
@@ -22,7 +25,7 @@ He built the Reliquary's clockwork, then learned what the Great Pendulum counted
   - At a faster tempo the pendulum swings faster, his walk quickens, and his tells and recoveries shrink with it, to 80% of their base. No tell ever drops below the formula's floor: 18 ticks for close moves, 30 for big ones.
   - A passive player meets a quicker, harder Obediah. Sloth is punished by sloth, as Midas punished greed.
 - **Every hit slows the clock** by 3 ticks a beat, up to **72**. The great cracked clock face behind him shows the tempo: its one hand creeps round faster or slower, and its tick sounds closer together or further apart. There is no bar on the HUD.
-- **At the slowest tempo he winds down.** When a hit takes the tempo to 72, he runs down like his clocks: he sags onto his key and sleeps standing for **80 ticks**. That is a free combo, and it replaces the usual stagger.
+- **At the slowest tempo he winds down.** When a hit takes the tempo to 72, he runs down like his clocks: he sags onto his key and sleeps standing for **80 ticks**. That is a free combo, given on top of the usual stagger.
   - The clock then rewinds to 56 with a loud ratchet, and he wakes.
   - It can happen at most once every 12 seconds, so the player still has to learn the moves.
 
@@ -83,7 +86,7 @@ Every move starts on a beat. Tells and punishes are given at the base tempo of 6
 ## HP, sleep and length
 
 - **HP: 760**, which is 38 Oathblade hits. Midas-Vane took 40 and Aurelia 42. Weapon damage never changes as Relics are given (owner, 2026-12-06).
-- **Sleep** replaces the stagger, as above. The usual stagger (5 hits within 2 seconds) is off, so the clock is the one thing that rewards aggression.
+- **Stagger and sleep.** The usual stagger stays (owner, 2026-12-17): 5 hits within 2 seconds make him kneel for 70 ticks, as with Malakor and Midas-Vane. The sleep comes on top of it, at the slowest tempo, as above.
 - **Length:** aim for 95–110 seconds once learned, measured as Midas-Vane's was.
 
 ## The end

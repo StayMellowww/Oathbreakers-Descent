@@ -879,3 +879,4 @@
 
 - `tools/trace-v1-obediah.mjs` traces the unchanged V1 boss into `docs/reviews/baselines/obediah-v1.json`, with notes. [Baseline](../docs/reviews/baselines/obediah-v1.md)
 - His proposed design is in [OBEDIAH](../docs/design/OBEDIAH.md). It awaits the owner.
+- The owner approved Obediah's design (2026-12-17): the clock tightens while he goes unhit, the 5-hit stagger is kept alongside the sleep, and the pendulum is lowered in phase two.
