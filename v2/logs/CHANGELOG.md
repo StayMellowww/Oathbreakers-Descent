@@ -918,3 +918,4 @@
 - **The Sanctuary Bell-Staff** is forged from the clapper. It has a swing drawing (`staffStrike`), a ground chime drawn as a ghost bell, and a forge drawing.
 - **Proof:** `tools/sloth-routes.mjs` covers the altar, the claim from 7 endings, the drawing, the forge, the staff, and one story run (43 checkpoints, 163 s, no Ward lost). The Cloister route now runs through the claim. [Review](../docs/reviews/m04-cloister-rewards.md)
 - **Critic rounds:** three. No Must is open, and round 3's fixes have not been seen by a critic.
+- The owner approved 4.7e (2026-12-17).
