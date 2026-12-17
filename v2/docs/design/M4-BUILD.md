@@ -145,3 +145,26 @@ The rates are unchanged since 4.6a: $0.0398 an image for Nano Banana Edit and $0
 
 Obediah's tell poses (four, about $0.16) are not in this batch. As in 4.6, they wait for his design in 4.7d and would be estimated then. No motion clips are planned. Nothing is spent until the owner approves this estimate.
 
+### FAL estimate for 4.7f (rates checked 2026-12-17)
+
+The rates are unchanged since 4.6f: ElevenLabs Music at $0.60 a minute and ElevenLabs Sound Effects at $0.002 a second.
+
+Today every Cloister sound is procedural: the Custodian's 4 cues and Obediah's 19. The Bell Moth already plays the Spire's recorded ring. The Cloister's six rooms have no bed, and Obediah has no theme. As in 4.6f, there are two candidates of each effect and the bed, and one theme, and the procedural voices stay as the fallback.
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| Obediah's theme: a slow clockwork requiem (pipe organ and low strings over a heavy escapement tick, a tolling bronze bell on the downbeat, a weary wordless voice) that holds one steady tempo, 90 s, looping | ElevenLabs Music ($0.60 a minute) | 1 | $0.90 |
+| His blows: Key Sweep, the Counterweight's drop, its landing, the Hour Hand's strike, the Stopped Hour's release, the pendulum lowering, the stagger, the wind-down into sleep, the waking, and his fall as the clock stops | ElevenLabs Sound Effects ($0.002 a second) | 10 × 2, about 4 s each | $0.16 |
+| The Dormitory's seal | Sound Effects | 1 × 2, about 4 s each | $0.02 |
+| The Clockwork Custodian's chain swing and its weight landing | Sound Effects | 2 × 2, about 3 s each | $0.02 |
+| Cloister bed: a vast still cloister, slow clockwork ticking deep in the walls, a distant bronze bell, dust settling, faint wind (all six Cloister rooms; lower in the Dormitory, under his theme) | Sound Effects | 1 × 2, 30 s each | $0.12 |
+| **Total** | | 28 candidates, 1 theme | **≈ $1.22** |
+
+Some cues stay procedural, as before, because the clock must follow the tempo exactly and the tells' pitch rises into the blow:
+- his tick and tock;
+- his tells;
+- the Counterweight's warning;
+- the Custodian's tell and rewind.
+
+The claim keeps the shared claim sound, and the Bell-Staff keeps its bell cue. Nothing is spent until the owner approves this estimate.
+
