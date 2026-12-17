@@ -862,3 +862,4 @@
 - Layout: the counterweight wall is climbed on both faces; the Dormitory's ledges were lowered from 216 to 232 (96 px took 20 kicks off a lone wall; 80 px takes one, as the belfry's corbels); a stone flight was added to the stair's foot up to a weights' landing (256).
 - `tools/cloister-routes.mjs`: the route both ways at zero Relics (63 checkpoints, 21 kicks, 9 named climbs, no Ward lost), door/edge and landing checks, and the latch proof. Hooked into the verifier, with 15 capture scenes.
 - Three critic rounds. [Review](../docs/reviews/m04-cloister-rooms.md)
+- The owner approved 4.7b (2026-12-17).

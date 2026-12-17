@@ -44,7 +44,7 @@ After round 2 the span moved into the backdrop (`ropeSpan`, tied to a tower at e
 
 ## Owner's decision
 
-Awaiting the owner.
+Approved 2026-12-17.
 
 ## Captures
 
