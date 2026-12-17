@@ -28,6 +28,7 @@ const out = {};
   r.fill(51, 32, 118, 44);                                          // the landing (256)
   r.fill(74, 22, 79, 31);                                           // pilgrims' buttress (176), faces x 592 and 640
   r.mark(6, 35, "1").mark(10, 35, "S").mark(117, 31, "2");
+  r.mark(77, 21, "3");                                              // the rope walk's gate (4.7b), to the Cloister
   out.pilgrimLandingGrid = r.text();
 }
 // Bell Shaft foot (80×45): the shaft's floor (312). The bell wall (136) is climbed by wall jumps

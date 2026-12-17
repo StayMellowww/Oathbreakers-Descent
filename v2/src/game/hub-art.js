@@ -350,9 +350,19 @@ function trialArch(rect, a, tick, state = { sealed: true }) {
     const e = state.open ? 0.9 : 0.45;
     if (a.wing === 1) keystoneWings(rect, a.x, top - 3, hue, e * 0.6);
     else if (a.wing === 4) keystoneCrown(rect, a.x, top - 3, hue, e * 0.6);
+    else if (a.wing === 3) keystoneGear(rect, a.x, top - 3, hue, e * 0.6);
     else rect(a.x - 3, top + 1, 7, 1, hue, { z: 0.26, e: e * 0.6 });
-    if (a.wing !== 1 && a.wing !== 4) for (const [dx, dy, h] of [[-2, -2, 3], [-1, -4, 5], [0, -5, 6], [1, -3, 4], [2, -1, 2]]) rect(a.x + dx, top + dy, 1, h, hue, { z: 0.26, e });
+    if (a.wing !== 1 && a.wing !== 4 && a.wing !== 3) for (const [dx, dy, h] of [[-2, -2, 3], [-1, -4, 5], [0, -5, 6], [1, -3, 4], [2, -1, 2]]) rect(a.x + dx, top + dy, 1, h, hue, { z: 0.26, e });
   } else rect(a.x - 2, top - 2, 4, 5, hue.map(v => v * 0.7), { z: 0.26, e: 0.45 });
+}
+
+// Sloth's keystone (4.7b): a small cog with a stopped hand across it, its top row at y.
+function keystoneGear(rect, x, y, hue, e) {
+  const m = { z: 0.26, e };
+  for (let j = -4; j <= 4; j++) { const hw = Math.round(Math.sqrt(16 - j * j)); rect(x - hw, y + 5 + j, hw * 2 + 1, 1, hue, m); }
+  for (const [dx, dy] of [[0, -6], [0, 5], [-6, 0], [5, 0], [-4, -4], [3, -4], [-4, 3], [3, 3]]) rect(x + dx, y + 5 + dy, 2, 2, hue, m);
+  rect(x - 1, y + 4, 3, 3, hue.map(v => v * 0.35), { z: 0.26 });
+  rect(x, y + 2, 1, 4, hue.map(v => v * 0.35), { z: 0.26 });
 }
 
 // NPC stations: the prop each character works at. The figures are drawn by npc-rig.js.

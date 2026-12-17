@@ -1427,6 +1427,8 @@ Object.assign(RECIPES, {
         const { t } = L;
         aqueduct(L.L, 552, 900, 160, 360, t, 4522, { bay: 44, pier: 9, tiers: 1, spouts: [579, 667], ends: [true, false] });
         aqueduct(L.L, 60, 250, 150, 360, t, 4523, { bay: 44, pier: 9, tiers: 1, spouts: [219], ends: [false, true] });
+        // The rope walk (4.7b) leaving the Pilgrims' buttress for the Clockwork Cloister.
+        ropeSpan(L.L, 300, 150, 470, 140, 14, t, 4524);
         mist(L.L, 0, 900, 258);
       },
       L => {
@@ -1755,6 +1757,166 @@ Object.assign(RECIPES, {
     ],
     hang: [],
     water: [{ depth: 2, falls: [[120, 158, 280, 8], [536, 164, 280, 8]] }],
+  },
+});
+
+// ---- The Clockwork Cloister (Milestone 4.7b) ---------------------------------------------------
+// A drowned cloister high in the ruins: cooler and greyer-violet than the Vault's sky, clock towers
+// standing in the haze with pale tick-marked faces, arcades of the far cloisters, trees grown
+// through them and falls pouring from the broken aqueducts.
+const CLOISTER_BODY = [0.42, 0.42, 0.56], CLOISTER_BAND = [0.74, 0.74, 0.84], CLOISTER_SKY = [0.7, 0.02, 0.5, 0.7];
+const cloisterPal = { body: CLOISTER_BODY, bandColour: CLOISTER_BAND, skyBand: CLOISTER_SKY };
+// The rope walk (4.7b) seen in the haze: a sagging span of planks under a hand-rope with hangers,
+// tied to a tower at each end, from (x0, y0) to (x1, y1).
+function ropeSpan(L, x0, y0, x1, y1, sag, t, seed) {
+  for (const [ex, ey] of [[x0, y0], [x1, y1]]) tower(L, ex, 360, 15, 360 - ey + 18, t, seed + ex, { tiers: 4, run: 3, glow: 0.15 });
+  for (let x = x0 + 8; x <= x1 - 8; x++) {
+    const u = (x - x0) / (x1 - x0), y = Math.round(y0 + (y1 - y0) * u + sag * Math.sin(Math.PI * u));
+    if (x % 3) L(x, y, 1, 2, t.dark, t.m);
+    L(x, y - 7 + Math.round(sag * 0.15 * Math.sin(Math.PI * u)), 1, 1, t.rim, t.m);
+    if (x % 9 === 0) L(x, y - 6, 1, 6, t.dark, t.m);
+  }
+}
+// A clock tower: a tower whose upper storey carries a pale face with tick marks, stopped.
+function clockTower(L, x, base, w, h, t, seed) {
+  tower(L, x, base, w, h, t, seed, { broken: false, tiers: 3, glow: 0.2, run: 3 });
+  const r = Math.max(3, Math.round(w * 0.32)), cy = base - h + Math.round(h * 0.22), face = mix(t.body, t.frost, 0.55);
+  for (let j = -r; j <= r; j++) { const hw = Math.round(Math.sqrt(r * r - j * j)); L(x - hw, cy + j, hw * 2 + 1, 1, face, t.m); }
+  for (let i = 0; i < 12; i += 3) { const a = i * Math.PI / 6; L(Math.round(x + Math.cos(a) * (r - 1)), Math.round(cy + Math.sin(a) * (r - 1)), 1, 1, t.dark, t.m); }
+  for (let k = 0; k < r - 1; k++) L(x, cy - k, 1, 1, t.dark, t.m);
+  for (let k = 0; k < Math.round(r * 0.6); k++) L(x + k, cy + (k >> 1), 1, 1, t.dark, t.m);
+}
+Object.assign(RECIPES, {
+  // Sundial Court: through the arcade, the far cloister's arches and two clock towers, a fall
+  // pouring from the aqueduct on the east, trees grown through the ruins.
+  "sundial-court": {
+    ...cloisterPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[180, 40, -60], [470, 34, -20], [720, 44, -70]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 7101, [[120, 17, 160, 1], [560, 19, 150, 1], [760, 15, 170]]);
+        clockTower(L.L, 330, 300, 23, 210, t, 7105); clockTower(L.L, 650, 300, 21, 190, t, 7106);
+        mist(L.L, 0, 960, 236);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 80, 760, 170, 360, t, 7111, { bay: 40, pier: 8, tiers: 1, rail: true, spouts: [544], ends: [true, true] });
+        roots(L.L, 200, 520, 174, 50, t, 7112);
+        mist(L.L, 0, 960, 266);
+      },
+      L => {
+        const { t } = L;
+        tree(L.L, 150, 290, 84, t, 7121); tree(L.L, 660, 296, 76, t, 7122);
+        chapel(L.L, 390, 45, 290, 80, t, 7123, { broken: true, windows: 2, lit: 0.3 });
+        rubble(L.L, 60, 760, 290, t, 7124);
+        mist(L.L, 0, 960, 296);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[538, 176, 266, 12, 250]] }],
+  },
+  // Counterweight Stair: up the shaft's gap, the far spires and a thin fall down the ravine.
+  "counterweight-stair": {
+    ...cloisterPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[300, 40, -60], [360, 30, -10]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 7131, [[290, 19, 130, 1], [350, 15, 170]], 380);
+        mist(L.L, 0, 700, 280);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 250, 400, 120, 420, t, 7141, { bay: 36, pier: 8, tiers: 2, spouts: [372], ends: [true, true] });
+        mist(L.L, 0, 700, 320);
+      },
+      L => { mist(L.L, 0, 700, 360); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[366, 128, 320, 11, 300]] }],
+  },
+  "counterweight-stair-head": {
+    ...cloisterPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[320, 40, -80], [540, 30, -40]]),
+      L => {
+        const { t } = L;
+        clockTower(L.L, 300, 320, 21, 240, t, 7151); towerCity(L.L, t, 7152, [[360, 15, 140, 1], [550, 17, 110]], 320);
+        mist(L.L, 0, 700, 250);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 250, 600, 150, 360, t, 7161, { bay: 36, pier: 8, tiers: 1, spouts: [], ends: [true, true] });
+        roots(L.L, 250, 400, 154, 50, t, 7162);
+        ropeSpan(L.L, 470, 40, 640, 46, 10, t, 7163);
+        mist(L.L, 0, 700, 280);
+      },
+      L => { const { t } = L; tree(L.L, 360, 300, 70, t, 7171); mist(L.L, 0, 700, 300); },
+    ],
+    hang: [],
+    water: [],
+  },
+  // The Sleeping Gallery: through its tall windows, a clock tower in the haze and a far fall.
+  "sleeping-gallery": {
+    ...cloisterPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[400, 40, -50], [740, 34, -30]]),
+      L => {
+        const { t } = L;
+        clockTower(L.L, 400, 300, 23, 220, t, 7181); towerCity(L.L, t, 7182, [[720, 19, 140, 1], [770, 15, 170]]);
+        mist(L.L, 0, 960, 230);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 340, 800, 150, 360, t, 7191, { bay: 40, pier: 8, tiers: 1, spouts: [740], ends: [true, true] });
+        roots(L.L, 340, 480, 154, 40, t, 7192);
+        mist(L.L, 0, 960, 260);
+      },
+      L => { const { t } = L; tree(L.L, 420, 290, 64, t, 7201); mist(L.L, 0, 960, 290); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[735, 156, 260, 11, 244]] }],
+  },
+  "keepers-workshop": {
+    ...cloisterPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[300, 40, -50], [560, 30, -10]]),
+      L => {
+        const { t } = L;
+        clockTower(L.L, 300, 300, 21, 200, t, 7211); towerCity(L.L, t, 7212, [[560, 17, 150, 1]]);
+        mist(L.L, 0, 700, 236);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 240, 620, 150, 360, t, 7221, { bay: 40, pier: 8, tiers: 1, spouts: [330], ends: [true, true] });
+        mist(L.L, 0, 700, 270);
+      },
+      L => { mist(L.L, 0, 700, 296); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[325, 156, 270, 11, 254]] }],
+  },
+  // The Dormitory: under the broken clock, the deepest ravine and its fall.
+  "dormitory": {
+    ...cloisterPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[96, 30, -20], [320, 44, -60], [546, 30, -20]]),
+      L => {
+        const { t } = L;
+        towerCity(L.L, t, 7231, [[280, 17, 220, 1], [360, 19, 210]]);
+        mist(L.L, 0, 700, 270);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 230, 420, 220, 360, t, 7241, { bay: 36, pier: 8, tiers: 1, spouts: [322], ends: [true, true] });
+        roots(L.L, 230, 420, 224, 40, t, 7242);
+        mist(L.L, 0, 700, 290);
+      },
+      L => { mist(L.L, 0, 700, 312); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[317, 226, 290, 11, 276]] }],
   },
 });
 

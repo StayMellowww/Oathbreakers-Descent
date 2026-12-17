@@ -14,6 +14,9 @@ import {
 import {
   balanceBridgeGrid, countingHallGrid, hoardChamberGrid, hoardDescentFootGrid, hoardDescentGrid, ledgerRoomGrid,
 } from "./vault-grids.js";
+import {
+  counterweightStairGrid, counterweightStairHeadGrid, dormitoryGrid, keepersWorkshopGrid, sleepingGalleryGrid, sundialCourtGrid,
+} from "./cloister-grids.js";
 
 export const ROOM_SEED = 0;
 const size = CONFIG.tileSize;
@@ -101,9 +104,11 @@ const layouts = {
     doors: {
       1: { to: "ring", door: 5, mode: "enter", face: 1 },
       2: { to: "door-hall", door: 1, mode: "lift", ride: 1, face: -1 },
+      // Sloth's arch (4.7b): an enter door into the Clockwork Cloister, a paid gate.
+      3: { to: "sundial-court", door: 1, mode: "enter", face: 1, wing: 3 },
     },
     npcs: [],
-    arches: [{ id: "gluttony", x: 520, feet: 288 }, { id: "sloth", x: 752, feet: 232 }],
+    arches: [{ id: "gluttony", x: 520, feet: 288 }, { id: "sloth", x: 752, feet: 232, wing: 3 }],
     lift: { x: 900, feet: 232, top: 32 },
   },
   // Milestone 4.2: the Great Door hall at the foot of the Abyssal lift (M4-BUILD, refs/locked/door-*.png),
@@ -194,6 +199,9 @@ const layouts = {
     doors: {
       1: { to: "choir-gallery", door: 3, mode: "enter", face: 1 },
       2: { to: "bell-shaft", door: 1, mode: "walk", face: 1 },
+      // The rope walk (passage 1-3, 4.7b): a gate on the buttress top to the Clockwork Cloister.
+      // In the story it stays latched from the far side until the Vessel first comes across.
+      3: { to: "counterweight-stair-head", door: 3, mode: "enter", face: -1, latch: "1-3" },
     },
     climbs: [
       { name: "Pilgrims' buttress, west face", x: 592, side: 1, from: 256, to: 176 },
@@ -305,7 +313,63 @@ const layouts = {
     climbs: [],
     // Midas-Vane (4.6d) weighs at the hanging scale, his back to the door, until the Vessel steps down.
     actors: [{ id: "midas", kind: "midas", x: 260, feet: 312, face: 1 }],
+  },  // Milestone 4.7b: the Sloth wing, the Clockwork Cloister (docs/design/WORLD.md,
+  // refs/locked/cloister-*.png). Ascended: the sundial court, the counterweight stair up two
+  // storeys, the long gallery of sleepers and the dormitory at its end, with the Keeper's Workshop
+  // off the gallery and the rope walk from the counterweight tower to the Gilded Spire.
+  "sundial-court": {
+    name: "Sundial Court", grid: sundialCourtGrid, art: "cloister", wing: 3,
+    doors: {
+      1: { to: "undercroft", door: 3, mode: "enter", face: 1 },
+      2: { to: "counterweight-stair", door: 1, mode: "walk", face: 1 },
+    },
+    climbs: [{ name: "Cloister wall, west face", x: 768, side: 1, from: 288, to: 208 }],
   },
+  "counterweight-stair": {
+    name: "Counterweight Stair", grid: counterweightStairGrid, art: "cloister", wing: 3, above: "counterweight-stair-head",
+    doors: { 1: { to: "sundial-court", door: 2, mode: "walk", face: -1 } },
+    climbs: [
+      { name: "West ledge, east face", x: 96, side: -1, from: 312, to: 208 },
+      { name: "Counterweight wall, west face", x: 160, side: 1, from: 312, to: 136 },
+      { name: "Counterweight wall, east face", x: 224, side: -1, from: 312, to: 136 },
+    ],
+  },
+  "counterweight-stair-head": {
+    name: "Counterweight Stair, Head", grid: counterweightStairHeadGrid, art: "cloister", wing: 3, below: "counterweight-stair",
+    doors: {
+      2: { to: "sleeping-gallery", door: 1, mode: "walk", face: 1 },
+      // The rope walk's gate: the latch side. Going across unbars the Spire's gate for good.
+      3: { to: "pilgrim-landing", door: 3, mode: "enter", face: -1, latch: "1-3", latchSide: true },
+    },
+    climbs: [{ name: "Counterweight tower, west face", x: 480, side: 1, from: 320, to: 96 }],
+  },
+  "sleeping-gallery": {
+    name: "The Sleeping Gallery", grid: sleepingGalleryGrid, art: "cloister", wing: 3,
+    doors: {
+      1: { to: "counterweight-stair-head", door: 2, mode: "walk", face: -1 },
+      2: { to: "dormitory", door: 1, mode: "walk", face: 1 },
+      3: { to: "keepers-workshop", door: 1, mode: "enter", face: 1 },
+    },
+    climbs: [
+      { name: "Clock dais, west face", x: 512, side: 1, from: 256, to: 208 },
+      { name: "Clock dais, east face", x: 640, side: -1, from: 256, to: 208 },
+    ],
+    rest: { x: 120, feet: 256 },
+  },
+  "keepers-workshop": {
+    name: "The Keeper's Workshop", grid: keepersWorkshopGrid, art: "cloister", wing: 3,
+    doors: { 1: { to: "sleeping-gallery", door: 3, mode: "enter", face: 1 } },
+    climbs: [],
+  },
+  "dormitory": {
+    name: "The Dormitory", grid: dormitoryGrid, art: "cloister", wing: 3,
+    doors: { 1: { to: "sleeping-gallery", door: 2, mode: "walk", face: -1 } },
+    climbs: [
+      { name: "Dormitory west wall, ledge", x: 32, side: -1, from: 312, to: 232 },
+      { name: "Dormitory east wall, ledge", x: 608, side: 1, from: 312, to: 232 },
+    ],
+  },
+
 };
 export const ROOM_IDS = Object.keys(layouts);
 

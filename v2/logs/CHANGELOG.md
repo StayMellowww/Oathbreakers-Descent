@@ -853,3 +853,12 @@
 - 20 studies (about $0.48, as approved): the Clockwork Custodian and Obediah's turnaround (Nano Banana Edit, 8), and Sundial Court, the Counterweight Stair, the Sleeping Gallery and the Dormitory (FLUX.2 Flash Edit, 12). Obediah's tell poses wait for 4.7d.
 - An independent critic picked one per subject; they are locked in `refs/locked/` (`cloister-*.png`, `obediah-turn.png`) with lock notes. [Review](../docs/reviews/m04-cloister-references.md)
 - The owner approved 4.7a (2026-12-16).
+
+## 2026-12-17 · 4.7b Clockwork Cloister rooms and the rope walk
+
+- Six rooms drawn in code from the locked Cloister studies (`src/game/cloister-art.js`, grids from `tools/cloister-grids.mjs`): Sundial Court, the Counterweight Stair (foot and head, stacked), the Sleeping Gallery, the Keeper's Workshop and the Dormitory, with layered backdrops (clock towers, aqueducts, soft falls, trees) in `hub-backdrop.js`.
+- Sloth's arch on the Undercroft quay is now a door into Sundial Court, a paid gate (wing 3) with a gear keystone.
+- The rope walk (passage 1-3) joins the Counterweight tower's top (532, 96) to the Pilgrims' buttress in the Spire (620, 176). It is latched from the Cloister: in the story the Spire's gate is barred (boarded, barred and chained) until the Vessel first comes across, saved at once. The span is drawn side-on in the backdrop; only its ties stay at the gates.
+- Layout: the counterweight wall is climbed on both faces; the Dormitory's ledges were lowered from 216 to 232 (96 px took 20 kicks off a lone wall; 80 px takes one, as the belfry's corbels); a stone flight was added to the stair's foot up to a weights' landing (256).
+- `tools/cloister-routes.mjs`: the route both ways at zero Relics (63 checkpoints, 21 kicks, 9 named climbs, no Ward lost), door/edge and landing checks, and the latch proof. Hooked into the verifier, with 15 capture scenes.
+- Three critic rounds. [Review](../docs/reviews/m04-cloister-rooms.md)

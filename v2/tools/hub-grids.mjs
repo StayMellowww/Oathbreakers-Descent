@@ -80,7 +80,8 @@ const out = {};
   r.shelf(72, 77, 32);                   // quay step (256)
   r.shelf(38, 45, 32);                   // one floating slab over the water (256)
   r.mark(4, 24, "1").mark(10, 24, "S");
-  r.mark(112, 28, "2");                  // the Abyssal lift's door (4.2)
+  r.mark(112, 28, "2");
+  r.mark(94, 28, "3");                   // Sloth arch: the door into the Clockwork Cloister (4.7b)                  // the Abyssal lift's door (4.2)
   out.undercroftGrid = r.text();
 }
 let js = "// Narthex hub rooms around the Reliquary Ring, as 8×8 text grids (120×45 each).\n" +
