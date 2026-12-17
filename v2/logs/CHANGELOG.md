@@ -873,3 +873,4 @@
 - **The Bell Moth** returns unchanged under the Counterweight Stair head's alcove (x 8–226), the same bay as in the Spire.
 - Procedural voices: `custodian-tell`, `-swing`, `-land`, `-rewind`.
 - `cloisterEnemies()` and `cloisterMoves()` are in `tools/cloister-routes.mjs`, and the route now fells the Custodian twice and the Moth once without a Ward lost (66 checkpoints). There are 11 capture scenes. [Review](../docs/reviews/m04-cloister-teachers.md)
+- The owner approved 4.7c (2026-12-17).

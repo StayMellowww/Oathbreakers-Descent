@@ -68,4 +68,4 @@ The knockback during the drag pushes the Vessel along the bell's travel; round 3
 
 ## Owner's decision
 
-Awaiting the owner.
+Approved 2026-12-17.
