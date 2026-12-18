@@ -170,7 +170,8 @@ export function hubRoute() {
   assert(Math.abs(d.game.lastDrown.at.x - 260) <= 4, `Drowning returns to firm ground, got x ${d.game.lastDrown.at.x}`);
   mark("Drowned, back on pier stub A", "choir-gallery", 168);
   climb(274, 316); mark("Pier stub B", "choir-gallery", 144);
-  climb(330, 384); mark("Bridge from the stones", "choir-gallery", 120);
+  climb(324, 384); mark("Bridge from the stones", "choir-gallery", 120);
+  assert.equal(d.game.player.hp, 2, "Only the deliberate fall drowns");
   walk(480); mark("Vespera's perch station", "choir-gallery", 120, 480);
   climb(520, 552); mark("High slab", "choir-gallery", 88);
   descend(590, 120); mark("Back on the bridge", "choir-gallery", 120);
@@ -210,6 +211,7 @@ export function hubRoute() {
   mark("Ring deck from the Undercroft", "ring", 280, 164);
   input(10);
   assert(d.cameraYs.size === 1 && d.cameraYs.has(0), "The camera must never move vertically in the hub");
+  assert.equal(d.game.player.hp, 2, "No Ward is lost in the hub but to the deliberate fall");
   return { checkpoints: d.checkpoints, doors: d.doors, wallJumps: d.wallJumps, replay: d.replay };
 }
 

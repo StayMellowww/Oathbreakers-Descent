@@ -1,0 +1,2566 @@
+{
+ "fights": [
+  {
+   "mode": "eager, breaking",
+   "seconds": 79.8,
+   "phaseTwo": 45.3,
+   "hits": 47,
+   "staggers": 1,
+   "flinches": 5,
+   "splits": 25,
+   "breaks": 21,
+   "strikes": 7,
+   "crowd": 3,
+   "moves": 40,
+   "lost": 0,
+   "defeated": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "seconds": 99.2,
+   "phaseTwo": 58.2,
+   "hits": 47,
+   "staggers": 0,
+   "flinches": 0,
+   "splits": 24,
+   "breaks": 0,
+   "strikes": 27,
+   "crowd": 3,
+   "moves": 53,
+   "lost": 0,
+   "defeated": true
+  },
+  {
+   "mode": "practised 11",
+   "seconds": 88.3,
+   "phaseTwo": 46.5,
+   "hits": 47,
+   "staggers": 0,
+   "flinches": 8,
+   "splits": 25,
+   "breaks": 22,
+   "strikes": 3,
+   "crowd": 2,
+   "moves": 44,
+   "lost": 0,
+   "defeated": true
+  },
+  {
+   "mode": "practised 3333",
+   "seconds": 101.2,
+   "phaseTwo": 67.2,
+   "hits": 47,
+   "staggers": 0,
+   "flinches": 7,
+   "splits": 25,
+   "breaks": 24,
+   "strikes": 5,
+   "crowd": 2,
+   "moves": 50,
+   "lost": 0,
+   "defeated": true
+  },
+  {
+   "mode": "practised 555555",
+   "seconds": 109.1,
+   "phaseTwo": 69.4,
+   "hits": 47,
+   "staggers": 0,
+   "flinches": 7,
+   "splits": 30,
+   "breaks": 27,
+   "strikes": 4,
+   "crowd": 2,
+   "moves": 57,
+   "lost": 0,
+   "defeated": true
+  }
+ ],
+ "table": [
+  {
+   "move": "thrust",
+   "count": 102,
+   "phases": [
+    1,
+    2
+   ],
+   "tell": "28",
+   "active": "19–33",
+   "punish": "32–40"
+  },
+  {
+   "move": "vault",
+   "count": 7,
+   "phases": [
+    1,
+    2
+   ],
+   "tell": "36",
+   "active": "5",
+   "punish": "48"
+  },
+  {
+   "move": "blades",
+   "count": 87,
+   "phases": [
+    1,
+    2
+   ],
+   "tell": "22",
+   "active": "11",
+   "punish": "20–25"
+  },
+  {
+   "move": "glass",
+   "count": 14,
+   "phases": [
+    2
+   ],
+   "tell": "64",
+   "active": "5–61",
+   "punish": "60"
+  }
+ ],
+ "moves": [
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 166,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "vault",
+   "tick": 417,
+   "phase": 1,
+   "tell": 36,
+   "active": 5,
+   "punish": 48,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 560,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 644,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 728,
+   "phase": 1,
+   "tell": 28,
+   "active": 21,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 858,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 942,
+   "phase": 1,
+   "tell": 28,
+   "active": 22,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 1073,
+   "phase": 1,
+   "tell": 20,
+   "active": 0,
+   "punish": 0,
+   "complete": false
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 1159,
+   "phase": 1,
+   "tell": 28,
+   "active": 23,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 1291,
+   "phase": 1,
+   "tell": 28,
+   "active": 19,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 1419,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 1503,
+   "phase": 1,
+   "tell": 28,
+   "active": 23,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 1635,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 1719,
+   "phase": 1,
+   "tell": 28,
+   "active": 23,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 1851,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 1935,
+   "phase": 1,
+   "tell": 12,
+   "active": 0,
+   "punish": 0,
+   "complete": false
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 2013,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 2097,
+   "phase": 1,
+   "tell": 28,
+   "active": 30,
+   "punish": 40,
+   "complete": false
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 2311,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 2426,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 2500,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 2615,
+   "phase": 2,
+   "tell": 28,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 2735,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "glass",
+   "tick": 2809,
+   "phase": 2,
+   "tell": 64,
+   "active": 61,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 3030,
+   "phase": 2,
+   "tell": 28,
+   "active": 22,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 3148,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": false
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 3263,
+   "phase": 2,
+   "tell": 28,
+   "active": 22,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 3381,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 3455,
+   "phase": 2,
+   "tell": 28,
+   "active": 21,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 3593,
+   "phase": 2,
+   "tell": 28,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "glass",
+   "tick": 3713,
+   "phase": 2,
+   "tell": 64,
+   "active": 5,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 3902,
+   "phase": 2,
+   "tell": 17,
+   "active": 0,
+   "punish": 0,
+   "complete": false
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 4014,
+   "phase": 2,
+   "tell": 28,
+   "active": 21,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 4131,
+   "phase": 2,
+   "tell": 28,
+   "active": 26,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 4253,
+   "phase": 2,
+   "tell": 22,
+   "active": 0,
+   "punish": 0,
+   "complete": false
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 4336,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "vault",
+   "tick": 4410,
+   "phase": 2,
+   "tell": 36,
+   "active": 5,
+   "punish": 48,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "blades",
+   "tick": 4559,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "glass",
+   "tick": 4633,
+   "phase": 2,
+   "tell": 64,
+   "active": 61,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking",
+   "move": "thrust",
+   "tick": 4854,
+   "phase": 2,
+   "tell": 28,
+   "active": 26,
+   "punish": 16,
+   "complete": false
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 166,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "vault",
+   "tick": 309,
+   "phase": 1,
+   "tell": 36,
+   "active": 5,
+   "punish": 48,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 463,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 547,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 680,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 764,
+   "phase": 1,
+   "tell": 28,
+   "active": 23,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 896,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 980,
+   "phase": 1,
+   "tell": 28,
+   "active": 29,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 1118,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 1202,
+   "phase": 1,
+   "tell": 28,
+   "active": 22,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 1333,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 1417,
+   "phase": 1,
+   "tell": 28,
+   "active": 23,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 1549,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 1633,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 1766,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 1850,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 1983,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 2067,
+   "phase": 1,
+   "tell": 28,
+   "active": 23,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 2199,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 2283,
+   "phase": 1,
+   "tell": 28,
+   "active": 19,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 2411,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 2495,
+   "phase": 1,
+   "tell": 28,
+   "active": 25,
+   "punish": 40,
+   "complete": false
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 2704,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 2778,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 2893,
+   "phase": 2,
+   "tell": 28,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 3013,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 3087,
+   "phase": 2,
+   "tell": 28,
+   "active": 22,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "glass",
+   "tick": 3194,
+   "phase": 2,
+   "tell": 64,
+   "active": 61,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 3415,
+   "phase": 2,
+   "tell": 28,
+   "active": 27,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 3538,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 3612,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 3727,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 3801,
+   "phase": 2,
+   "tell": 28,
+   "active": 22,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 3919,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 3993,
+   "phase": 2,
+   "tell": 28,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "glass",
+   "tick": 4113,
+   "phase": 2,
+   "tell": 64,
+   "active": 5,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 4302,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 4376,
+   "phase": 2,
+   "tell": 28,
+   "active": 21,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 4493,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 4567,
+   "phase": 2,
+   "tell": 28,
+   "active": 21,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 4684,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 4758,
+   "phase": 2,
+   "tell": 28,
+   "active": 25,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 4879,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 4953,
+   "phase": 2,
+   "tell": 28,
+   "active": 20,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "glass",
+   "tick": 5069,
+   "phase": 2,
+   "tell": 64,
+   "active": 61,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 5290,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 5405,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 5479,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 5594,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 5709,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "thrust",
+   "tick": 5783,
+   "phase": 2,
+   "tell": 28,
+   "active": 20,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "blades",
+   "tick": 5899,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "eager, breaking none",
+   "move": "glass",
+   "tick": 5973,
+   "phase": 2,
+   "tell": 64,
+   "active": 5,
+   "punish": 25,
+   "complete": false
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 166,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "vault",
+   "tick": 330,
+   "phase": 1,
+   "tell": 36,
+   "active": 5,
+   "punish": 48,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 484,
+   "phase": 1,
+   "tell": 21,
+   "active": 0,
+   "punish": 0,
+   "complete": false
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 571,
+   "phase": 1,
+   "tell": 28,
+   "active": 21,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 701,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 785,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 918,
+   "phase": 1,
+   "tell": 28,
+   "active": 23,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 1050,
+   "phase": 1,
+   "tell": 28,
+   "active": 29,
+   "punish": 40,
+   "complete": false
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 1235,
+   "phase": 1,
+   "tell": 28,
+   "active": 28,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 1372,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 1456,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 1589,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 1673,
+   "phase": 1,
+   "tell": 28,
+   "active": 22,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 1804,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 1888,
+   "phase": 1,
+   "tell": 16,
+   "active": 0,
+   "punish": 0,
+   "complete": false
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 1970,
+   "phase": 1,
+   "tell": 28,
+   "active": 27,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 2106,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 2190,
+   "phase": 1,
+   "tell": 28,
+   "active": 19,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 2318,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 2402,
+   "phase": 1,
+   "tell": 28,
+   "active": 25,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 2536,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": false
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 2747,
+   "phase": 2,
+   "tell": 28,
+   "active": 22,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 2865,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 2939,
+   "phase": 2,
+   "tell": 28,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 3059,
+   "phase": 2,
+   "tell": 24,
+   "active": 0,
+   "punish": 0,
+   "complete": false
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 3144,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "glass",
+   "tick": 3218,
+   "phase": 2,
+   "tell": 64,
+   "active": 61,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 3439,
+   "phase": 2,
+   "tell": 28,
+   "active": 26,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 3561,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": false
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 3676,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 3791,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 3865,
+   "phase": 2,
+   "tell": 28,
+   "active": 21,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 3982,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 4056,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "glass",
+   "tick": 4171,
+   "phase": 2,
+   "tell": 64,
+   "active": 5,
+   "punish": 60,
+   "complete": false
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 4407,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 4481,
+   "phase": 2,
+   "tell": 28,
+   "active": 21,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 4598,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 4672,
+   "phase": 2,
+   "tell": 28,
+   "active": 20,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 4788,
+   "phase": 2,
+   "tell": 28,
+   "active": 26,
+   "punish": 32,
+   "complete": false
+  },
+  {
+   "mode": "practised 11",
+   "move": "blades",
+   "tick": 4957,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 5031,
+   "phase": 2,
+   "tell": 28,
+   "active": 23,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "glass",
+   "tick": 5150,
+   "phase": 2,
+   "tell": 64,
+   "active": 61,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "thrust",
+   "tick": 5371,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 17,
+   "complete": false
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 166,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "vault",
+   "tick": 330,
+   "phase": 1,
+   "tell": 36,
+   "active": 5,
+   "punish": 48,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 484,
+   "phase": 1,
+   "tell": 21,
+   "active": 0,
+   "punish": 0,
+   "complete": false
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 571,
+   "phase": 1,
+   "tell": 28,
+   "active": 21,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 701,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 785,
+   "phase": 1,
+   "tell": 28,
+   "active": 21,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 915,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 999,
+   "phase": 1,
+   "tell": 28,
+   "active": 21,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 1129,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 1213,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 1346,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 1430,
+   "phase": 1,
+   "tell": 28,
+   "active": 26,
+   "punish": 40,
+   "complete": false
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 1612,
+   "phase": 1,
+   "tell": 28,
+   "active": 19,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 1740,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 1824,
+   "phase": 1,
+   "tell": 28,
+   "active": 19,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 1952,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 2036,
+   "phase": 1,
+   "tell": 28,
+   "active": 23,
+   "punish": 40,
+   "complete": false
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 2284,
+   "phase": 2,
+   "tell": 28,
+   "active": 21,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 2401,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 2475,
+   "phase": 2,
+   "tell": 28,
+   "active": 20,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 2591,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 2665,
+   "phase": 2,
+   "tell": 28,
+   "active": 23,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "glass",
+   "tick": 2784,
+   "phase": 2,
+   "tell": 64,
+   "active": 61,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 3005,
+   "phase": 2,
+   "tell": 28,
+   "active": 27,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 3128,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": false
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 3243,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 3358,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 3432,
+   "phase": 2,
+   "tell": 28,
+   "active": 20,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "vault",
+   "tick": 3569,
+   "phase": 2,
+   "tell": 36,
+   "active": 5,
+   "punish": 48,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "glass",
+   "tick": 3707,
+   "phase": 2,
+   "tell": 64,
+   "active": 5,
+   "punish": 60,
+   "complete": false
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 3975,
+   "phase": 2,
+   "tell": 28,
+   "active": 21,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 4092,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 4166,
+   "phase": 2,
+   "tell": 28,
+   "active": 21,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 4283,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 4357,
+   "phase": 2,
+   "tell": 28,
+   "active": 27,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 4480,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 4554,
+   "phase": 2,
+   "tell": 28,
+   "active": 27,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "glass",
+   "tick": 4677,
+   "phase": 2,
+   "tell": 64,
+   "active": 61,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 4898,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 4972,
+   "phase": 2,
+   "tell": 28,
+   "active": 28,
+   "punish": 32,
+   "complete": false
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 5143,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 5258,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 5332,
+   "phase": 2,
+   "tell": 28,
+   "active": 21,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 5449,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 5523,
+   "phase": 2,
+   "tell": 28,
+   "active": 20,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "glass",
+   "tick": 5639,
+   "phase": 2,
+   "tell": 64,
+   "active": 5,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 5817,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 5891,
+   "phase": 2,
+   "tell": 28,
+   "active": 25,
+   "punish": 32,
+   "complete": false
+  },
+  {
+   "mode": "practised 3333",
+   "move": "blades",
+   "tick": 6060,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "thrust",
+   "tick": 6134,
+   "phase": 2,
+   "tell": 28,
+   "active": 22,
+   "punish": 24,
+   "complete": false
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 166,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "vault",
+   "tick": 413,
+   "phase": 1,
+   "tell": 36,
+   "active": 5,
+   "punish": 48,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 556,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 640,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 724,
+   "phase": 1,
+   "tell": 28,
+   "active": 22,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 855,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 939,
+   "phase": 1,
+   "tell": 3,
+   "active": 0,
+   "punish": 0,
+   "complete": false
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 1008,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 1092,
+   "phase": 1,
+   "tell": 28,
+   "active": 19,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 1220,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 1304,
+   "phase": 1,
+   "tell": 28,
+   "active": 19,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 1432,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": false
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 1557,
+   "phase": 1,
+   "tell": 28,
+   "active": 19,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 1685,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 1769,
+   "phase": 1,
+   "tell": 28,
+   "active": 19,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 1897,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 1981,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 2114,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 2198,
+   "phase": 1,
+   "tell": 28,
+   "active": 24,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 2331,
+   "phase": 1,
+   "tell": 22,
+   "active": 11,
+   "punish": 25,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 2415,
+   "phase": 1,
+   "tell": 28,
+   "active": 26,
+   "punish": 40,
+   "complete": false
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 2625,
+   "phase": 2,
+   "tell": 28,
+   "active": 20,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 2741,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 2815,
+   "phase": 2,
+   "tell": 28,
+   "active": 23,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 2934,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 3008,
+   "phase": 2,
+   "tell": 28,
+   "active": 20,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "glass",
+   "tick": 3124,
+   "phase": 2,
+   "tell": 64,
+   "active": 61,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 3345,
+   "phase": 2,
+   "tell": 28,
+   "active": 26,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 3467,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 3541,
+   "phase": 2,
+   "tell": 28,
+   "active": 21,
+   "punish": 32,
+   "complete": false
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 3705,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 3779,
+   "phase": 2,
+   "tell": 28,
+   "active": 22,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 3897,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 3971,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "glass",
+   "tick": 4086,
+   "phase": 2,
+   "tell": 64,
+   "active": 5,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 4275,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 4349,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": false
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 4464,
+   "phase": 2,
+   "tell": 28,
+   "active": 23,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 4583,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 4657,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 4772,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 4846,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 4961,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "glass",
+   "tick": 5035,
+   "phase": 2,
+   "tell": 64,
+   "active": 61,
+   "punish": 60,
+   "complete": false
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 5303,
+   "phase": 2,
+   "tell": 28,
+   "active": 33,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 5432,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 5506,
+   "phase": 2,
+   "tell": 28,
+   "active": 30,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 5632,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 5706,
+   "phase": 2,
+   "tell": 28,
+   "active": 22,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 5824,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 5898,
+   "phase": 2,
+   "tell": 28,
+   "active": 21,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "glass",
+   "tick": 6015,
+   "phase": 2,
+   "tell": 64,
+   "active": 5,
+   "punish": 60,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 6193,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 32,
+   "complete": false
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 6355,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 6429,
+   "phase": 2,
+   "tell": 28,
+   "active": 20,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "blades",
+   "tick": 6545,
+   "phase": 2,
+   "tell": 22,
+   "active": 11,
+   "punish": 20,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "thrust",
+   "tick": 6619,
+   "phase": 2,
+   "tell": 28,
+   "active": 19,
+   "punish": 19,
+   "complete": false
+  }
+ ]
+}

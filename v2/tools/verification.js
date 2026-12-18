@@ -177,6 +177,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       }
       const ride = Number(flags.find(f => /^ride\d+$/.test(f))?.slice(4) ?? -1);
       if (ride >= 0) { game.step({ move: 0, up: true }); for (let i = 0; i < ride; i++) game.step({ move: 0 }); }
+      player.invul = 0;   // a struck Vessel is drawn, not caught on an unseen tick of its blink
       game.camera.reset(game.room, game.player);
       test.drawing = renderer.draw(game);
       collectErrors();
@@ -588,7 +589,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       if (!Number.isInteger(count) || count < 1 || count > 1200 || test.frame) throw new Error("Invalid profile request");
       const ring = scene === "ring", hub = scene === "hub", boss = scene === "boss", aurelia = scene === "aurelia";
       const midas = scene === "midas" || scene === "midas-collect";
-      const obediah = scene === "obediah" || scene === "obediah-weight", syrinx = scene === "syrinx";
+      const obediah = scene === "obediah" || scene === "obediah-weight", syrinx = scene === "syrinx" || scene === "syrinx-burst";
       // The boss run is Malakor's phase two live from a Brand Leap with the rain falling and the
       // anvil broken (the heaviest sequence), the Vessel pacing the bridge out of harm's way.
       // Aurelia's run is phase two live from early in her Descent across the belfry, the Vessel pacing
@@ -601,7 +602,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         // Obediah's two candidates, both phase two and live from the tell: the Stopped Hour let go, and the Counterweight.
         : scene === "obediah" ? "obediah:stopped:stoppedTell:2:250:x491:p2" : scene === "obediah-weight" ? "obediah:weight:weightTell:2:250:x491:p2"
         // Syrinx, phase two and live from Through the Glass, three reflections standing (4.8d).
-        : syrinx ? "syrinx:glass:gone:2:250:p2:crowd3:mask-west"
+        : scene === "syrinx-burst" ? "syrinx:burst:burst:2:250:crowd2" : syrinx ? "syrinx:glass:gone:2:250:p2:crowd3:mask-west"
         : scene === "envy-claim" ? "story:shattered-hall:260:312:w5:claim0" : scene === "sloth-claim" ? "story:dormitory:300:312:w3:claim0"
         : scene === "gardens" ? "hub:mirror-court:480:264" : scene === "gardens-hall" ? "hub:shattered-hall:240:312"
         // The Gardens' enemies, live (4.8c).

@@ -20,7 +20,8 @@ const press = (g, key) => { g.step({ move: 0, [key]: true }); g.step({ move: 0 }
 function toMenu(g) { for (let i = 0; i < 80 && g.talk && !g.talk.menu; i++) press(g, "jump"); assert(g.talk?.menu, "The talk reaches its choices"); }
 const pick = (g, label) => { const i = g.talk.topics.findIndex(t => t[0].startsWith(label)); assert(i >= 0, `Offered: ${label} (in ${g.talk.topics.map(t => t[0]).join(", ")})`); g.talk.pick = i; still(g, 2); };
 
-export function cloisterCampaign() {
+// With keep, the run also hands back its disk and title, so the next wing review can play on from it.
+export function cloisterCampaign({ keep = false } = {}) {
   const before = vaultCampaign({ keep: true }), { disk, persist } = before, sounds = [];
   const game = new Practice(name => sounds.push(name), "ring");
   startFromTitle(game, disk, before.title("continue"), persist);
@@ -74,7 +75,8 @@ export function cloisterCampaign() {
   const { disk: _disk, persist: _persist, title: _title, ...vault } = before;
   return { vault, checkpoints: d.checkpoints.length + wing.checkpoints.length,
     doors: d.doors.length + wing.doors.length, wallJumps: d.wallJumps + wing.wallJumps,
-    ticks, seconds: +(ticks / 60).toFixed(1), fight: wing.duels.obediah, wornAfter: worn - 1 };
+    ticks, seconds: +(ticks / 60).toFixed(1), fight: wing.duels.obediah, wornAfter: worn - 1,
+    ...(keep ? { disk, persist, title: before.title } : {}) };
 }
 
 // The Cloister's enemies follow the shared respawn rule, replayed as the Vault's are on a story game:

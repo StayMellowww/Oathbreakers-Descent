@@ -93,9 +93,13 @@ export function gardensRoute({ game = null } = {}) {
   }
 
   // Out: the Choir Gallery's east door, Roland's floor, and Envy's tier by its east face.
-  d.game.travel({ to: "choir-gallery", door: 2 });
-  settle();
-  walk(830); wallClimb(-1, 184); mark("Envy's tier by wall jumps", "choir-gallery", 184);
+  // A story game is already on the tier, at Envy's altar, its gate paid.
+  if (!story) {
+    d.game.travel({ to: "choir-gallery", door: 2 });
+    settle();
+    walk(830); wallClimb(-1, 184);
+  }
+  mark("Envy's tier", "choir-gallery", 184);
   walk(748); mark("Envy's arch", "choir-gallery", 184, 748);
   door(enter, "pale-terrace");
   mark("Pale Terrace, the arch door", "pale-terrace", 288, 52);
@@ -122,7 +126,7 @@ export function gardensRoute({ game = null } = {}) {
   climb(450, 516); mark("The tower top", "reflecting-stair-head", 112);
   door(() => walk(640), "mirror-court");
   mark("Mirror Court", "mirror-court", 264, 32);
-  walk(120); rest(); mark("Rested at the shrine", "mirror-court", 264, 120);
+  walk(120); assert.equal(p().hp, wards, "A Ward was lost before the rest could heal it"); rest(); mark("Rested at the shrine", "mirror-court", 264, 120);
   // The Mirror Moth, drawn out onto the court floor; then over the fountain to its alcove.
   climb(342, 366); climb(374, 400); walk(500);
   duels.moth = foes.moth("moth-mirror", 622); assert(duels.moth.sweeps > 0, "The Moth sweeps before it falls"); mark("The Mirror Moth felled", "mirror-court", 264);

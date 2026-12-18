@@ -331,7 +331,7 @@ async function capture() {
     ["gardens-court-east", "Mirror Court: the stair and the way on to the Shattered Hall", "hub:mirror-court:886:216"],
     ["gardens-corridor", "The Silvered Corridor: the long stair between its two gates", "hub:silvered-corridor:126:296"],
     ["gardens-cell", "Behind the Glass: the mirror-maker's cell", "hub:behind-the-glass:300:288"],
-    ["gardens-hall", "The Shattered Hall: the great round mirror", "hub:shattered-hall:240:312"],
+    ["gardens-hall", "The Shattered Hall: the great round mirror", "hub:shattered-hall:110:312"],
     ["gardens-gate-barred", "Pale Terrace: the silver gate barred from the far side", "story:pale-terrace:150:288"],
     ["cloister-arch", "Undercroft: Sloth's arch on the quay, the door into the Cloister", "hub:undercroft:720:232"],
     ["cloister-court", "Sundial Court: the arch door and the arcade of bells", "hub:sundial-court:200:288"],
@@ -820,7 +820,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "syrinx", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "syrinx", "syrinx-burst", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -832,6 +832,8 @@ async function capture() {
     gardens: "hub:mirror-court:480:264", "gardens-hall": "hub:shattered-hall:240:312", "gardens-moth": "hub:mirror-court:620:264", "gardens-sentry": "hub:pale-terrace:520:240",
     // Syrinx, phase two and live from Through the Glass, three reflections standing.
     syrinx: "syrinx:glass:gone:2:250:p2:crowd3:mask-west",
+    // Every Mirror at Once, live from the spear raised, two reflections standing to shatter with the glass.
+    "syrinx-burst": "syrinx:burst:burst:2:250:crowd2",
     // Her claim (4.8e), from its first tick on through the fade to the Great Door.
     "envy-claim": "story:shattered-hall:260:312:w5:claim0", "sloth-claim": "story:dormitory:300:312:w3:claim0", shaft: "shaft" }[profileScene];
   await evaluate(`window.__oathM1.stage(${JSON.stringify(profileStage)})`);
