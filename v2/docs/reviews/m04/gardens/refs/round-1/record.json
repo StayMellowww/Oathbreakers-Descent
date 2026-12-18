@@ -2,7 +2,7 @@
   "batch": "Milestone 4.8a Mirror-Spire Gardens reference studies, round 1",
   "date": "2026-12-17",
   "approved": "owner, 2026-12-17 (Approved, about $0.64)",
-  "status": "Not submitted: the FAL account is out of credits (checked 2026-12-17).",
+  "status": "Run 2026-12-17, after the owner refilled the FAL balance. All seven jobs completed.",
   "inputs": {
     "characters": "v2/refs/owner-concepts/vessel-simplified.png",
     "rooms": "v2/refs/locked/descent-choir-gallery.png"
@@ -31,7 +31,8 @@
         "reflecting-stair": 2026121704,
         "mirror-court": 2026121707,
         "shattered-hall": 2026121710
-      }
+      },
+      "note": "FAL reports the last image's seed (base + 2)."
     }
   },
   "held": "Syrinx's four tell poses wait for her design (4.8d), as M4-BUILD says, and will be estimated then.",
@@ -43,5 +44,282 @@
     "reflecting-stair": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with flat ledges and stairs seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the Reflecting Stair of a sunken cathedral garden: a tall shaft going up, broken flights of stone steps and ledges climbing left and right between two unequal walls, tall leaning panes of cracked mirror fixed to the walls in tarnished silver frames with iron brackets, pale vines climbing them, a thin sheet of water running down one wall into a dark pool at the foot, cold light falling from high above; behind, a vast hazed depth of crumbling towers with dark roots and hanging foliage. Indigo stone, never grey; pale bone-white flowers and leaves; cold silver highlights. No people, no statues, no figures in the mirrors, no text, no snow, no fog streaks, no bright green.",
     "mirror-court": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line, no perspective floor and no mirror symmetry. Change the place to the Mirror Court of a sunken cathedral garden: a wide enclosed court with a back wall of tall arched mirrors of different heights in tarnished silver frames, some whole, some cracked, one empty and open onto darkness, a dry stone fountain at one side overgrown with pale flowers, a small raised alcove high on the other side, pale creepers over the frames; through a fallen part of the wall, a vast hazed underground distance of ruined garden terraces and spires with dark roots and a waterfall. Indigo stone, never grey; pale bone-white flowers and leaves; cold silver highlights. No people, no statues, no figures in the mirrors, no text, no snow, no fog streaks, no bright green.",
     "shattered-hall": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line, no perspective floor and no mirror symmetry. Change the place to the Shattered Hall, a boss arena at the top of a sunken cathedral garden: a wide empty flat stone floor, sheer walls on both sides with a few small stone ledges high up, one enormous round mirror filling the back wall, shattered from a single off-centre blow, its long shards still hanging in a tarnished silver frame, a few great shards fallen and standing in the floor against the side walls, pale flowers grown through the cracks; through the missing pieces of the great mirror, a vast hazed underground distance of crumbling mirror-faced spires with dark roots and a waterfall. Indigo stone, never grey; pale bone-white flowers and leaves; cold silver highlights. No people, no statues, no figures in the mirrors, no text, no snow, no fog streaks, no bright green."
+  },
+  "outputs": [
+    {
+      "file": "glass-sentry-a.png",
+      "subject": "glass-sentry",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2875d-7078-79b3-b2e3-373573644803",
+      "sha256": "8777476797f2e9cc79284d47e2b777d8047ddb388b8827b399020725634ee941",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "glass-sentry-b.png",
+      "subject": "glass-sentry",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2875d-7078-79b3-b2e3-373573644803",
+      "sha256": "efb5d7f80f48d651b4984869d16a8fbbc6c8371ee33ae884f030e389460e709f",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "glass-sentry-c.png",
+      "subject": "glass-sentry",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2875d-7078-79b3-b2e3-373573644803",
+      "sha256": "88ffc76584ae33686e258dc2934507bd1c103eda5ceb33566a93a17914f161e5",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "glass-sentry-d.png",
+      "subject": "glass-sentry",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2875d-7078-79b3-b2e3-373573644803",
+      "sha256": "59c5fe5776007d47fe955991e360c0ab1cfffbe7a6ba193387abdeb13bf67480",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "mirror-moth-a.png",
+      "subject": "mirror-moth",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2875d-7083-7311-a0fd-8305c7d58ac8",
+      "sha256": "cad876907210274c2614bce0363be68a89fa02799c88ac40bf696ec411f8eeb1",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "mirror-moth-b.png",
+      "subject": "mirror-moth",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2875d-7083-7311-a0fd-8305c7d58ac8",
+      "sha256": "cebd7fcac490665047d0f616cd5fb488dfa9301c1075a9cfbd440be86673260b",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "mirror-moth-c.png",
+      "subject": "mirror-moth",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2875d-7083-7311-a0fd-8305c7d58ac8",
+      "sha256": "fcc8cbcd74607a8eeab9f685aa61222f793e693033da46bf5480b2b4a9f3af34",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "mirror-moth-d.png",
+      "subject": "mirror-moth",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2875d-7083-7311-a0fd-8305c7d58ac8",
+      "sha256": "06619a0d8978b41bca594c1962b804467b841598217bee40f423a7a309b86535",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "syrinx-turn-a.png",
+      "subject": "syrinx-turn",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2875d-7076-7c82-8351-f7b5464616c0",
+      "sha256": "8d2d450e486ec2ab4a60dad6e8bd867465762d82a944f70876c202ce1d604432",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "syrinx-turn-b.png",
+      "subject": "syrinx-turn",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2875d-7076-7c82-8351-f7b5464616c0",
+      "sha256": "8fb3153556b35328f3c6bb57ce4f6ec05d05169863733a4bc3d6868743236d20",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "syrinx-turn-c.png",
+      "subject": "syrinx-turn",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2875d-7076-7c82-8351-f7b5464616c0",
+      "sha256": "d4052fe5ab441eb0cf4c1b7a0945d98e6682723795f185e227072291b4860164",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "syrinx-turn-d.png",
+      "subject": "syrinx-turn",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2875d-7076-7c82-8351-f7b5464616c0",
+      "sha256": "1fa6be4a71fcf13b11562c063d9a32117b160036078d9b52b4a4025f0ac7b517",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "pale-terrace-a.png",
+      "subject": "pale-terrace",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2875d-7031-7dc3-b7cb-b747c534ef0f",
+      "sha256": "d32f20801baf07635ddd712b890392ef23f09a52af38859f659fcc010f255c13",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "pale-terrace-b.png",
+      "subject": "pale-terrace",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2875d-7031-7dc3-b7cb-b747c534ef0f",
+      "sha256": "683478565b00a5fdc8cdd8b1004333019fa5e11c324302922666d504107de220",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "pale-terrace-c.png",
+      "subject": "pale-terrace",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2875d-7031-7dc3-b7cb-b747c534ef0f",
+      "sha256": "0be639fb804ca4b9b61d516c7faeef17e7e4bc596ab60fdc4a31041ecdbc582d",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "reflecting-stair-a.png",
+      "subject": "reflecting-stair",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2875d-7037-72d1-92ea-f17951b1564a",
+      "sha256": "0009248941de948863e436525696b49523fbc8685c621a2b3bfa4fa278662906",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "reflecting-stair-b.png",
+      "subject": "reflecting-stair",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2875d-7037-72d1-92ea-f17951b1564a",
+      "sha256": "44db7684898c5bd912becb62668bebe2939d8ca37ac71542eba55280599316f9",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "reflecting-stair-c.png",
+      "subject": "reflecting-stair",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2875d-7037-72d1-92ea-f17951b1564a",
+      "sha256": "225eac153a21b3c77ac549ae19f95088a0e7268aa243e74d35abcf3f228566f6",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "mirror-court-a.png",
+      "subject": "mirror-court",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2875d-7078-79b3-b2e3-37488af67c4f",
+      "sha256": "24bb73385aa00310179f9ec1a10889634a0a8c873d0d16c0780ac775373af708",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "mirror-court-b.png",
+      "subject": "mirror-court",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2875d-7078-79b3-b2e3-37488af67c4f",
+      "sha256": "b4af5e64e48e8e8593f9d2a409fb3b45fbbba7d8f45b81214130aaed93772f9a",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "mirror-court-c.png",
+      "subject": "mirror-court",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2875d-7078-79b3-b2e3-37488af67c4f",
+      "sha256": "d411835e3e6a59be5c8f0a7d1e757792843c057680807ed5463ea113216edde1",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "shattered-hall-a.png",
+      "subject": "shattered-hall",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2875d-7075-7a62-bf49-2e3077f3d10c",
+      "sha256": "ec2089feb7f233964bfd301b335df26b270c823081cdd67732270b45400817dd",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "shattered-hall-b.png",
+      "subject": "shattered-hall",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2875d-7075-7a62-bf49-2e3077f3d10c",
+      "sha256": "65ae0c6b75815d32825857aea110de4a20b752bf7efb5fbedcf656f553036aa8",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "shattered-hall-c.png",
+      "subject": "shattered-hall",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2875d-7075-7a62-bf49-2e3077f3d10c",
+      "sha256": "cad671b1d0f2175790f590a9743cabf233a705388776a729ac36f07e63573665",
+      "size": [
+        1344,
+        768
+      ]
+    }
+  ],
+  "cost_usd": {
+    "nano_banana": {
+      "images": 12,
+      "total": 0.4776
+    },
+    "flux2_flash": {
+      "images": 12,
+      "approx_total": 0.16
+    },
+    "total_approx": 0.64
   }
 }

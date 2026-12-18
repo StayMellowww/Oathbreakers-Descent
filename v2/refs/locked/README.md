@@ -127,6 +127,20 @@ Picked by an independent critic for 4.7a from [round 1](../../docs/reviews/m04/c
 - **Dormitory (`cloister-dormitory.png`, b):** the only pendulum drawn as one object, the largest cracked clock face with its gears, and high side ledges. Hang the pendulum from the vault, not from a side wall.
 - **All rooms:** side-on, never perspective or mirrored (no elliptical dials or receding floors); indigo stone, not the batch's grey; no fog streaks across the frame, no dust flecks; tick marks on clock faces, never Roman numerals (text); stairs side-on, not 3/4.
 
+## Mirror-Spire Gardens lock notes (critic, 2026-12-17)
+
+Picked by an independent critic for 4.8a from [round 1](../../docs/reviews/m04/gardens/refs/round-1/record.json) (provenance, prompts and hashes); the full notes with image coordinates are in [critic-r1.md](../../docs/reviews/m04/gardens/refs/critic-r1.md), the review in [m04-gardens-references](../../docs/reviews/m04-gardens-references.md).
+
+- **Glass Sentry (`gardens-glass-sentry.png`, glass-sentry-d):** the only thin one, and the only sheet whose guard, tell and thrust differ at a glance. The tell must face the same way as the thrust, with the blade drawn back behind it. A slender rapier, not a longsword; no hood and no cape; the head a flat framed mirror. About 32–34 px tall in game.
+- **Mirror Moth (`gardens-mirror-moth.png`, mirror-moth-d; its dive from `gardens-mirror-moth-dive.png`, mirror-moth-a):** the slimmest body and the only vertical silver fold line. Folded, only that line shows. The dive sweeps the wings back. Straight window leading on the wings, not insect veins. About the Vessel's size.
+- **Syrinx (`syrinx-turn.png`, syrinx-turn-a):** a true side profile, shards on one shoulder. The side and back views show one blade: draw a blade at both ends in every view. Carry the spear low or on the diagonal: upright, it repeats Aurelia's staff. Faceted shards as in syrinx-turn-d, not coral. A small cracked mask inside the hood. About 64–72 px to the hood, settled in 4.8d.
+- **Her reflections:** only Syrinx has the bright mask and the filled silver cape. A reflection is flat black glass with a broken outline and a gap at the waist. Dim the great mirror's cracks behind the fight.
+- **Pale Terrace (`gardens-pale-terrace.png`, b):** one mirror at one side, an off-centre break in the balustrade, the fall from a broken aqueduct.
+- **Reflecting Stair (`gardens-reflecting-stair.png`, c):** the least mirrored, its ledges on stone arches. Not a true shaft: stack it two or three storeys.
+- **Mirror Court (`gardens-mirror-court.png`, a):** the best distance, an alcove on corbels, and the dark opening off to one side.
+- **Shattered Hall (`gardens-shattered-hall.png`, c):** the most irregular break, one supported ledge a side, a clear floor. Put the blow off-centre; the fallen pieces are flat mirror glass, not crystals.
+- **All rooms:** side-on, never perspective or mirrored; indigo stone, not the batch's blue-grey slate; no fog streaks; cracks in mirrors dim, not bright white.
+
 ## Audio
 
 [`audio/`](audio/) holds the mp3 originals of the shipped sounds: the chosen ElevenLabs Sound Effects v3 takes, and all five ElevenLabs Music v2.5 pieces, two of them unused title candidates. [`assets/audio/`](../../assets/audio/README.md) lists each prompt, setting and processing step. Unlike the images above, these ship after trimming, normalising and loop crossfading (owner exception: effects 2026-12-05, music 2026-12-06).
