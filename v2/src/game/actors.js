@@ -53,9 +53,9 @@ export const KINDS = {
   // Obediah (4.7d): the Cloister's Keeper. His claim (4.7e) gives the Quiet Clapper.
   obediah: { w: OBEDIAH.w, h: OBEDIAH.h, hp: OBEDIAH.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: OBEDIAH_FRAME, think: obediahThink, onDeath: obediahDefeated, init: obediahInit, guarded: obediahGuarded, spend: obediahSpend, harmless: obediahHarmless, claim: true },
-  // Syrinx (4.8d): the Gardens' Keeper. Her claim joins in 4.8e.
+  // Syrinx (4.8d): the Gardens' Keeper. Her claim (4.8e) gives the Back of the Glass.
   syrinx: { w: SYRINX.w, h: SYRINX.h, hp: SYRINX.hp, contact: 1, heavy: true, kinematic: true, boss: true,
-    frame: SYRINX_FRAME, think: syrinxThink, onDeath: syrinxDefeated, fallen: syrinxFallen, init: syrinxInit, guarded: syrinxGuarded, spend: syrinxSpend, harmless: syrinxHarmless },
+    frame: SYRINX_FRAME, think: syrinxThink, onDeath: syrinxDefeated, fallen: syrinxFallen, init: syrinxInit, guarded: syrinxGuarded, spend: syrinxSpend, harmless: syrinxHarmless, claim: true },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
   malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: { name: "Malakor", title: "The Iron Executioner", line: MALAKOR_LAST_LINE }, claim: true,

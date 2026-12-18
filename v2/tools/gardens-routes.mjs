@@ -6,11 +6,13 @@
 // Shattered Hall and up both its walls, then all the way back down and out to the arch. Every rise
 // beyond a base jump is a wall climb from the room's `climbs` sidecar (rooms.js), and every named
 // climb is used. The Glass Sentry and the Mirror Moth (4.8c) are felled on the way. Syrinx (4.8d)
-// is fought to her fall when the Vessel first crosses the hall.
+// is fought to her fall when the Vessel first crosses the hall, and claimed (4.8e); given a story's
+// game, the route ends there, before the Great Door.
 import assert from "node:assert/strict";
 import { arrivalAt, buildRoom } from "../src/game/rooms.js";
 import { Practice } from "../src/game/practice.js";
-import { gateBarred } from "../src/game/altar.js";
+import { CLAIM, gateBarred } from "../src/game/altar.js";
+import { DOOR_WATCH } from "../src/game/door.js";
 import { Saves, memoryStore, newCampaign } from "../src/engine/storage.js";
 import { CORRIDOR_MIRRORS, COURT_MIRRORS, TERRACE_MIRRORS, reflections } from "../src/game/gardens-art.js";
 import { VesselRig, vesselFittings } from "../src/game/vessel-rig.js";
@@ -71,8 +73,9 @@ export function gardensMoves(d) {
   return { sentry, moth };
 }
 
-export function gardensRoute() {
-  const d = hubDriver(new Practice(() => {}, "choir-gallery"), { soulFree: true });
+export function gardensRoute({ game = null } = {}) {
+  const story = Boolean(game);
+  const d = hubDriver(game ?? new Practice(() => {}, "choir-gallery"), { soulFree: true, worn: game?.player.wornCount ?? 0 });
   const { leap, climb, wallClimb, enter, door, settle, input } = d;
   const { walk, rest } = teacherMoves(d);
   const room = () => d.game.room, p = () => d.game.player;
@@ -132,7 +135,8 @@ export function gardensRoute() {
   door(enter, "behind-the-glass");
   mark("Behind the Glass", "behind-the-glass", 288, 220);
   climb(364, 400); mark("The silvering bench", "behind-the-glass", 264);
-  walk(220); mark("Down off the bench", "behind-the-glass", 288, 220);
+  walk(492); mark("The carved saint, past the bench", "behind-the-glass", 288, 492);
+  climb(452, 410); walk(220); mark("Down off the bench", "behind-the-glass", 288, 220);
   input(20); door(enter, "mirror-court");
   mark("Back through the glass", "mirror-court", 264, 660);
   // The silvered corridor (passage 5-5): down to the terrace, and back up.
@@ -161,7 +165,20 @@ export function gardensRoute() {
     assert.equal(boss.state, "defeated", "The route must bring Syrinx down");
     assert(!room().sealed, "The seal lifts when she falls");
     duels.syrinx = { ticks: d.game.tick - from, moves: boss.moves.length, splits: boss.splits, breaks: boss.breaks, flinches: boss.flinches };
-    for (let i = 0; i < 200 && !p().b.grounded; i++) input(1, 0);
+    // Her claim (4.8e): the Vessel held still, then the Great Door, where her lock breaks. Back in the
+    // hall she kneels spent, and the room is walked as before.
+    const until = (done, limit) => { for (let i = 0; i < limit && !done(); i++) input(1, 0); assert(done(), "The claim did not arrive"); };
+    until(() => d.game.claim, 400);
+    const claimX = p().x;
+    until(() => { assert(room().id !== "shattered-hall" || p().x === claimX, "Held still through the claim"); return room().id === "door-hall" && d.game.lockBreak; }, CLAIM.ticks + 120);
+    assert(p().x === DOOR_WATCH.x && d.game.lockBreak.wing === 5, "At the Great Door, Syrinx's lock breaks");
+    until(() => !d.game.lockBreak, 200);
+    if (story) return { checkpoints: d.checkpoints, doors: d.doors, duels, wallJumps: d.wallJumps, ticks: d.game.tick, driver: d };
+    d.game.travel({ to: "shattered-hall", door: 1 });
+    settle();
+    const spent = room().actors.find(a => a.kind === "syrinx");
+    assert(spent?.spent && spent.cold && !spent.alive && !room().sealed, "Back in the hall, Syrinx kneels spent");
+    mark("The Shattered Hall, Syrinx spent", "shattered-hall", 312, 56);
   }
   walk(320); mark("The hall's floor", "shattered-hall", 312);
   named("Shattered Hall east wall, ledge");

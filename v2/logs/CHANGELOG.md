@@ -968,3 +968,8 @@
 - Added while proving her: the slip (a Vessel riding her head won in about 31 s), a whole new glint for any reflection let go from a hold, and a slide clear of the lip before she drops from a ledge.
 - `capture.mjs` gained 30 `syrinx-*` scenes and the `syrinx` profile scene. The Gardens route now fights her.
 - The owner approved 4.8d (2026-12-18): Syrinx as built, with the slip, HP 940 and the slower never-breaking fight.
+- 4.8e: built the Gardens' rewards: Envy's altar, Syrinx's claim, her Confession behind the false mirror, and the Mirage Twin-Spear, with its shadow drawn for the first time. [Review](../docs/reviews/m04-gardens-rewards.md)
+- Moved to make room: the lantern post on Envy's tier (x 796 to 696) and the cracked mirror in Behind the Glass (now on its west wall, smaller).
+- Spent, Syrinx is duller than in 4.8d, and so is her image in the last glass.
+- `capture.mjs` gained the `envy-*` and `spear-*` scenes and two claim profiles (`envy-claim`, `sloth-claim`); a profile now says where each slow frame fell. The Gardens route runs through her claim.
+- Found, not fixed: one frame of 42 to 85 ms as a Remembrance's title first appears, in Obediah's claim as well as Syrinx's.

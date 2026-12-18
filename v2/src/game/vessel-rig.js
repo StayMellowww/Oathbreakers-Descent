@@ -6,6 +6,7 @@
 // bones; a sculpt pass lights the hood brow and shades the trailing edges; a black outline wraps
 // the body. Local space faces right: x grows forward, y grows down, feet rest on y = 0.
 import { WEAPONS, primaryShape } from "./armory.js";
+import { shadowCells, spearCells } from "./envy-art.js";
 
 export const VESSEL_PALETTE = {
   k: [0.035, 0.03, 0.05],   // outline
@@ -481,6 +482,29 @@ function staffStrike(put, { frame, up, ground }) {
   }
 }
 
+// The Mirage Twin-Spear's strike (4.8e): both hands drive the ash spear straight out to its full reach,
+// and its shadow goes with it a hand's breadth below, black glass with a pale edge: the weapon's two
+// lanes. Then both are drawn back. On its feet the shadow's lane stays over the floor.
+function spearStrike(paint, { frame, up, ground }) {
+  const put = (x, y, c, m) => { if (!ground || y <= -1) paint(x, y, c, m); };
+  const w = WEAPONS[6], active = w.frames[1], reach = w.range;
+  const out = frame <= 1 ? 0.82 : frame <= active ? 1 : Math.max(0, 1 - (frame - active) / 6), tip = Math.round(reach * out - (1 - out) * 4), from = tip - 44;
+  const at = (u, v) => up ? [v, -u - 8] : [u, v - 8];
+  const lane = (cells, v0, fade = 1) => { for (const [u, v, c, e] of cells) { if (u < -12) continue; const [x, y] = at(u, v + v0); put(x, y, c, { e: e * fade }); } };
+  // The shadow's lane is gone as the spear comes back: it stays out there instead (envy-art.js shadowEcho).
+  if (frame <= active + 1) lane(shadowCells(from + 4, tip - 1, { seed: 5, glow: 0.4 }), 3, frame <= active ? 1 : 0.6);
+  // The shaft passes behind the hood's eye, which is never covered.
+  lane(spearCells(from, tip).filter(([u]) => up || u < 2 || u > 5), -2);
+  // The two pale hands on the shaft and the sleeve behind each.
+  for (const u of [-3, 8]) for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const [x, y] = at(u + i, -2 + j); put(x, y, STAFF.hand, { e: 0.6 }); const [sx, sy] = at(u - 2 + i, -1 + j); put(sx, sy, STAFF.sleeve, { e: 0.05 }); }
+  // The thrust: thin lines of air past both points, and a flash as it comes to its full reach.
+  if (frame <= active + 1) {
+    const k = 1 - (frame - 1) / (active + 2);
+    for (const [v, c] of [[-6, FX.edge], [6, FX.bright], [0, FX.deep]]) for (let u = 12 + frame * 4; u < tip - 2; u++) if (hash(u >> 2, v + 11) > 0.3) { const [x, y] = at(u, v); put(x, y, c, { e: 0.9 * k }); }
+    if (frame === 2 || frame === 3) { for (const v0 of [-2, 3]) { const [x, y] = at(tip + 1, v0); star(put, x, y, v0 < 0 ? 3 : 1, v0 < 0 ? FX.spark : FX.edge); } }
+  }
+}
+
 // The Aureate Chakram's strike (4.6e): the gilt ring held out at arm's length and swept round in
 // a close circle, high to low, along the weapon's own arc (its hit circle 17 px from the chest),
 // its teeth turning, a gold smear where it has been. On its feet the ring stops just over the floor
@@ -551,6 +575,7 @@ export function drawVesselEffects(rect, x, feet, facing, fx, tick, layer = "fron
   if (fx.kind === "blades") bladeStrike(put, fx);
   if (fx.kind === "chakram") chakramStrike(put, fx);
   if (fx.kind === "staff") staffStrike(put, fx);
+  if (fx.kind === "spear") spearStrike(put, fx);
   if (fx.kind === "cast") {
     star(put, 8, -15, fx.age % 12 < 6 ? 3 : 2, FX.spark);
     star(put, 6, -9, 1, FX.bright);
@@ -588,6 +613,8 @@ export function vesselPose(player, tick) {
       ? (a.age - wind <= active + 5 ? { kind: "blades", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
       : WEAPONS[a.id]?.shape === "staff"
       ? (a.age - wind <= active + 4 ? { kind: "staff", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
+      : WEAPONS[a.id]?.shape === "spear"
+      ? (a.age - wind <= active + 4 ? { kind: "spear", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
       : WEAPONS[a.id]?.shape === "disc"
       ? (a.age - wind <= active + 4 ? { kind: "chakram", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
       : chain

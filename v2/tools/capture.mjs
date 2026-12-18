@@ -442,6 +442,43 @@ async function capture() {
     ["obediah-stopped", "Stopped Hour: let go at double speed", "obediah:stopped:stopped:6:400:x491:p2"],
     ["obediah-defeated", "Fallen: the clock stopped, sunk on his key", "obediah:defeated:defeated:80:300:x400"],
     ["midas-defeated", "Fallen: kneeling, the ledger held out", "midas:defeated:defeated:80:250:x340"],
+    // Milestone 4.8e: Envy's altar, Syrinx's claim, her Confession and the Mirage Twin-Spear.
+    ["envy-altar-barred", "Choir Gallery: Envy's arch barred and chained, its altar cold", "story:choir-gallery:716:184"],
+    ["envy-altar-menu", "Envy's altar: the choice", "story:choir-gallery:784:184:talk4:t10"],
+    ["envy-altar-rite-hang", "Envy's ritual: the Relic over the spike", "story:choir-gallery:800:184:w5:paid-censer:rite54"],
+    ["envy-altar-rite-drive", "Envy's ritual: the Relic driven home", "story:choir-gallery:800:184:w5:paid-censer:rite70"],
+    ["envy-altar-rite-chains", "Envy's ritual: the chain falling, the bars drawing up", "story:choir-gallery:800:184:w5:paid-censer:rite100"],
+    ["envy-altar-paid", "Choir Gallery: the Censer on the spike, Envy's arch open", "story:choir-gallery:800:184:w5:paid-censer"],
+    ["envy-claim-kneel", "Syrinx kneeling to the last glass, her last line shown", "story:shattered-hall:260:312:w5:claim0"],
+    ["envy-claim-sin", "The claim: her Envy going to the glass and off it into the Vessel", "story:shattered-hall:260:312:w5:claim44"],
+    ["envy-claim-lift", "The claim: the Back of the Glass coming out of the last glass", "story:shattered-hall:260:312:w5:claim64"],
+    ["envy-claim-glass", "The claim: the Back of the Glass rising out of the last glass", "story:shattered-hall:260:312:w5:claim100"],
+    ["envy-claim-late", "The claim's end: her silver gone dull", "story:shattered-hall:260:312:w5:claim148"],
+    ["envy-spent", "The Shattered Hall after: Syrinx spent", "story:shattered-hall:200:312:w5:kills:locks"],
+    ["envy-lock-snap", "At the Great Door: Syrinx's lock snaps", "story:door-hall:956:240:w5:kills:t58"],
+    ["envy-lock-broken", "The Door after: Syrinx's lock gone", "story:door-hall:956:240:w5:kills:locks"],
+    ["envy-forge-menu", "Cassian's forge: the Back of the Glass, forge or Ember", "story:west-walk:572:296:w5:kills:forgemenu"],
+    ["envy-forge-confirm", "The forge's confirmation: the Mirage Twin-Spear", "story:west-walk:572:296:w5:kills:forgeconfirm-weapon"],
+    ["envy-forge-lay", "The forging: the glass carried to the anvil", "story:west-walk:572:296:w5:kills:forge20"],
+    ["envy-forge-blow", "The forging: the second blow on the glass", "story:west-walk:572:296:w5:kills:forge64"],
+    ["envy-forge-rise", "The forging: the Twin-Spear rising to the Vessel", "story:west-walk:572:296:w5:kills:forge-weapon:forge132"],
+    ["envy-forge-done", "After the forging: Cassian on the Twin-Spear", "story:west-walk:572:296:w5:kills:forge-weapon:forge420"],
+    ["spear-thrust", "The Twin-Spear's thrust at full reach, its shadow below it", "story:shattered-hall:180:312:w5:kills:locks:spent-weapon:slots-1:active-1:swing8"],
+    ["spear-left", "The Twin-Spear's thrust to the left", "story:shattered-hall:180:312:w5:kills:locks:spent-weapon:slots-1:active-1:swing8:left"],
+    ["spear-draw", "The Twin-Spear drawn back", "story:shattered-hall:180:312:w5:kills:locks:spent-weapon:slots-1:active-1:swing12"],
+    ["spear-air", "The Twin-Spear's thrust in the air", "story:shattered-hall:180:280:w5:kills:locks:spent-weapon:slots-1:active-1:swing8"],
+    ["spear-up", "The Twin-Spear's thrust upward", "story:shattered-hall:180:312:w5:kills:locks:spent-weapon:slots-1:active-1:swing8:up"],
+    ["spear-shadow-wait", "The shadow left standing where the Vessel struck", "story:shattered-hall:180:312:w5:kills:locks:spent-weapon:slots-1:active-1:swing18:walk"],
+    ["spear-shadow-tell", "The shadow's glint before it strikes", "story:shattered-hall:180:312:w5:kills:locks:spent-weapon:slots-1:active-1:swing24:walk"],
+    ["spear-shadow-strike", "The shadow's thrust from where the Vessel stood", "story:shattered-hall:180:312:w5:kills:locks:spent-weapon:slots-1:active-1:swing28:walk"],
+    ["spear-technique", "The Twin-Spear's technique: the shadow set, the Vessel gone back", "story:shattered-hall:180:312:w5:kills:locks:spent-weapon:slots-1:active-1:lash30:walk"],
+    ["envy-saint-shut", "Behind the Glass: the carved saint past the bench", "story:behind-the-glass:440:264"],
+    ["envy-saint-at", "At the cell's saint: the Up cue", "story:behind-the-glass:492:288"],
+    ["envy-saint-draw", "Syrinx's Confession drawn out of the niche", "story:behind-the-glass:492:288:saint50"],
+    ["envy-saint-read", "Syrinx's Confession, read", "story:behind-the-glass:492:288:saint420"],
+    ["envy-saint-empty", "The cell's niche after", "story:behind-the-glass:300:288:w5:pages"],
+    ["envy-roland", "Sir Roland reads Syrinx's Confession", "story:choir-gallery:862:288:w5:pages:present"],
+    ["envy-card-glass", "The inventory: the Back of the Glass", "story:west-walk:572:296:w5:kills:inv2-1"],
     // Milestone 4.7e: Sloth's altar, Obediah's claim, his Last Drawing and the Sanctuary Bell-Staff.
     ["sloth-altar-barred", "Undercroft quay: Sloth's arch barred and chained, its altar cold", "story:undercroft:700:232"],
     ["sloth-altar-menu", "Sloth's altar: the choice", "story:undercroft:786:232:talk3:t10"],
@@ -783,7 +820,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "syrinx"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "syrinx", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -794,7 +831,9 @@ async function capture() {
     // The Gardens' two widest views of glass: Mirror Court from the fountain, and the Shattered Hall.
     gardens: "hub:mirror-court:480:264", "gardens-hall": "hub:shattered-hall:240:312", "gardens-moth": "hub:mirror-court:620:264", "gardens-sentry": "hub:pale-terrace:520:240",
     // Syrinx, phase two and live from Through the Glass, three reflections standing.
-    syrinx: "syrinx:glass:gone:2:250:p2:crowd3:mask-west", shaft: "shaft" }[profileScene];
+    syrinx: "syrinx:glass:gone:2:250:p2:crowd3:mask-west",
+    // Her claim (4.8e), from its first tick on through the fade to the Great Door.
+    "envy-claim": "story:shattered-hall:260:312:w5:claim0", "sloth-claim": "story:dormitory:300:312:w3:claim0", shaft: "shaft" }[profileScene];
   await evaluate(`window.__oathM1.stage(${JSON.stringify(profileStage)})`);
   const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount}, ${JSON.stringify(profileScene)})`, Math.max(30000, frameCount * 110)) : null;
   const final = await snapshot();

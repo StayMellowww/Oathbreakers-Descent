@@ -706,7 +706,7 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   for (const a of room.actors ?? []) if (a.kind === "midas") drawMidasEffects(rect, a, tick);
   for (const a of room.actors ?? []) if (a.kind === "obediah") drawObediahEffects(rect, a, tick);
   for (const a of room.actors ?? []) if (a.kind === "syrinx") drawSyrinxEffects(rect, a, tick);
-  drawClaim(rect, game);
+  if (game.claim?.wing !== 5) drawClaim(rect, game); // Syrinx's plays on her last glass, so it is painted over her (paintGreybox)
   paintSaints(rect, game);
   // The paired passages' ends draw themselves, with the Up chevron only while unbarred: the assay
   // flue's hatches (4.6b), the rope walk's gates (4.7b) and the silver gates (4.8b).

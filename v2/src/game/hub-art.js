@@ -626,7 +626,7 @@ const ROOMS = {
       { x: 372, top: 16, at: 70, kind: "chain" },
       { x: 606, top: 16, at: 60, kind: "chain" },
       { x: 660, top: 16, at: 120, kind: "chain" },
-      { x: 796, top: 184, at: 164, kind: "post" },
+      { x: 696, top: 184, at: 164, kind: "post" } /* west end: Envy's altar (4.8e) has the east */,
     ],
     extraLights: [{ x: 480, y: 80, radius: 90, color: [0.78, 0.62, 0.95], intensity: 0.8, shadow: false }],
     light: {

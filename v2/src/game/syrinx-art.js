@@ -194,15 +194,33 @@ export function drawSyrinx(rect, a, tick = 0) {
   // Beaten, she keeps the mask on until the last glass stands before her; then it comes off.
   const off = a.state === "knee" || (end && grounded && a.timer >= 50);
   raster(p, { masked: !off, tick, spear: !end });
-  emit(rect, a.x, a.feet, a.face, { flash: a.flash > 0 });
+  // Her Envy drawn out of her (4.8e), her silver dulls.
+  emit(rect, a.x, a.feet, a.face, { flash: a.flash > 0, gone: end ? 0.8 * emptied(a) : 0 });
   if (down && off) heldMask(rect, Math.round(a.x + a.face * 17), a.feet - 36, a.face);
 }
 
 // The end: her shards stand up as one last glass in front of her, and it shows her alone. Her spear
 // lies behind her, the shaft broken in two (4.8e's altar beat takes the pieces).
+export const PANE_INK = [0.11, 0.13, 0.22]; // the last glass (tools/envy-routes.mjs looks for it)
+const PANE = { out: 26, w: 36, h: 62 };
+const paneAt = (d, w, a) => Math.round(Math.max(ARENA.left + 2, Math.min(ARENA.right - 2 - w, a.face > 0 ? a.x + d : a.x - d - w)));
+// How many ticks the last glass has stood whole (negative while it is still to come).
+export const glassStood = a => a.sinkFrom !== null ? -Infinity : a.timer - 48;
+// When her claim's beats run, given its age. She may be struck down in the air, or over a ledge, with
+// the claim begun at once: both beats then wait for the last glass, the Sin for it to be rising and the
+// Remembrance for it to stand whole. While she falls neither has begun (Infinity).
+export function syrinxBeats(age, a) {
+  const whole = age - glassStood(a), sin = Math.max(0, whole - 20);
+  return { sin: [sin, Math.max(104, Math.min(150, sin + 70))], link: [Math.max(56, whole), 150] };
+}
+// How far her Envy has left her, 0 to 1.
+const emptied = a => { if (a.cold) return 1; if (!a.drained) return 0; const age = a.drained * 150, [s0, s1] = syrinxBeats(age, a).sin; return age > s0 ? clamp((age - s0) / (s1 - s0)) : 0; };
+const paneUp = a => a.sinkFrom !== null ? 0 : a.spent ? 1 : ease(clamp((a.timer - 14) / 34));
+// The middle of the last glass as far as it has risen: her Remembrance comes out of it (altar-art.js).
+export const lastGlass = a => ({ x: paneAt(PANE.out, PANE.w, a) + PANE.w / 2, y: ARENA.floor - Math.max(4, PANE.h * 0.5 * paneUp(a)) });
 export function endScene(rect, a) {
-  const F = ARENA.floor, f = a.face, t = a.spent ? 999 : a.timer, up = ease(clamp((t - 14) / 34));
-  const at = (d, w) => Math.round(Math.max(ARENA.left + 2, Math.min(ARENA.right - 2 - w, f > 0 ? a.x + d : a.x - d - w)));
+  const F = ARENA.floor, f = a.face, t = a.spent ? 999 : a.timer, up = paneUp(a);
+  const at = (d, w) => paneAt(d, w, a);
   const piece = (d, len, tip, lift) => {
     const x = at(d, len);
     for (let i = 0; i < len; i++) rect(x + i, F - 2 - Math.round(lift * (f > 0 ? i : len - i) / len), 1, 2, i % 6 === 1 ? C.steel : C.lit, { z: 0.142, e: 0.16 });
@@ -212,11 +230,11 @@ export function endScene(rect, a) {
   piece(-62, 24, -f, 0); piece(-36, 15, f, 3);
   if (up <= 0) return;
   // The glass: a tall pane on the floor, its head snapped aslant, a silver edge down each side.
-  const w = 36, H2 = 62, x0 = at(26, w), rows = Math.round(H2 * up);
+  const w = PANE.w, H2 = PANE.h, x0 = at(PANE.out, w), rows = Math.round(H2 * up);
   const spanAt = j => { const k = j / H2, cut = Math.max(0, k - 0.72) * 46; return [x0 + (f > 0 ? Math.round(cut) : 0), x0 + w - (f > 0 ? 0 : Math.round(cut))]; };
   for (let j = 0; j < rows; j++) {
     const [l, q] = spanAt(j), y = F - 1 - j;
-    rect(l, y, q - l, 1, [0.11, 0.13, 0.22], { z: 0.19, e: 0.05 });
+    rect(l, y, q - l, 1, PANE_INK, { z: 0.19, e: 0.05 });
     const sheen = l + ((j * 2 + 9) % 74); if (sheen < q - 6) rect(sheen, y, 5, 1, [0.17, 0.20, 0.32], { z: 0.189, e: 0.08 });
     rect(l, y, 1, 1, GLINT, { z: 0.187, e: 0.6 }); rect(q - 1, y, 1, 1, PALE, { z: 0.187, e: 0.4 });
   }
@@ -225,7 +243,7 @@ export function endScene(rect, a) {
   // One figure in it, hers, facing her, and nothing on its face.
   if (t < 40) return;
   raster(POSE.knee, { masked: false, spear: false });
-  emit(rect, x0 + w / 2 + f * 5, F, -f, { z: 0.188, dim: clamp((t - 40) / 30) * 0.95, clip: [x0 + 1, x0 + w - 1] });
+  emit(rect, x0 + w / 2 + f * 5, F, -f, { z: 0.188, dim: clamp((t - 40) / 30) * 0.95 * (1 - 0.45 * emptied(a)), gone: 0.8 * emptied(a), clip: [x0 + 1, x0 + w - 1] });
 }
 
 // ---- The reflections: the Vessel's rig, flat black glass with a broken pale edge, no halo ---------

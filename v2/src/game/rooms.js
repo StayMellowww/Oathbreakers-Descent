@@ -98,7 +98,8 @@ const layouts = {
       { id: "roland", name: "Roland", station: "desk", x: 872, feet: 288, face: -1 }],
     arches: [{ id: "pride", x: 164, feet: 160, wing: 1 }, { id: "envy", x: 748, feet: 184, wing: 5 }],
     // Pride's Relic altar (4.5e), on the tier's east end beside the arch.
-    altars: [{ wing: 1, x: 200, feet: 160 }],
+    // Envy's (4.8e), on its tier's east end.
+    altars: [{ wing: 1, x: 200, feet: 160 }, { wing: 5, x: 784, feet: 184 }],
     pools: [{ x0: 216, x1: 688, line: 300 }],
   },
   // Undercroft: the public stair down from the Ring deck, Gluttony's arch on the water bridge,
@@ -439,6 +440,8 @@ const layouts = {
   },
   "behind-the-glass": {
     name: "Behind the Glass", grid: behindTheGlassGrid, art: "gardens", wing: 5,
+    // A carved saint at the cell's far end, past the silvering bench; Syrinx's Confession is behind its face (4.8e).
+    saints: [{ page: 5, x: 492, feet: 288 }],
     doors: { 1: { to: "mirror-court", door: 3, mode: "enter", face: 1 } },
     climbs: [],
   },

@@ -1,9 +1,11 @@
 import { paintRing } from "./ring-art.js";
 import { paintHub } from "./hub-art.js";
 import { ACTOR_ART, paintQuarry } from "./quarry-art.js";
-import { VesselRig, drawVessel, drawVesselEffects, vesselFittings } from "./vessel-rig.js";
+import { VESSEL_PALETTE, VesselRig, drawVessel, drawVesselEffects, vesselFittings } from "./vessel-rig.js";
 import { chakram } from "./greed-art.js";
 import { groundChime } from "./sloth-art.js";
+import { drawClaim } from "./altar-art.js";
+import { shadowEcho } from "./envy-art.js";
 
 // The grey box uses the collision data for every solid outline.
 const palette = {
@@ -151,15 +153,33 @@ function paintTarget(rect, target) {
 // The Vessel rig lives in vessel-rig.js. Here: blink while invulnerable and layer its effects
 // (focus aura behind the body; crescent, sparkles and dash streaks in front).
 // The rig is cosmetic state kept beside the player; it advances its springs once per tick.
-function paintVessel(rect, player, tick) {
+function paintVessel(rect, player, tick, ground = rect, ease = 0) {
   const rig = player.vesselRig ??= new VesselRig();
   const pose = rig.sync(player, tick);
   const facing = player.action?.face ?? player.b.facing;
+  paintEchoes(ground, player, rig, facing, ease);
   if (player.invul > 0 && Math.floor(player.invul / 4) % 2) return;
   drawVesselEffects(rect, player.x, player.feet, facing, pose.fx, tick, "back");
   rig.draw(rect, player, facing, vesselFittings(player));
   drawVesselEffects(rect, player.x, player.feet, facing, pose.fx, tick, "front");
   paintTechniques(rect, player);
+}
+
+// The Twin-Spear's shadows (4.8e), behind the Vessel: each keeps the shape the Vessel had when it was cast,
+// and its place: on stairs the Vessel's own smoothing (ease) never moves it.
+const echoBodies = new WeakMap();
+function paintEchoes(rect, player, rig, facing, ease) {
+  for (const e of player.effects ?? []) {
+    if (e.kind !== "echo" || e.done) continue;
+    let body = echoBodies.get(e);
+    if (!body) {
+      const own = new Set(), K = VESSEL_PALETTE, halo = new Set([K.x, K.X, K.z]), x = Math.round(player.x), y = Math.round(player.feet);
+      rig.draw((px, py, w, h, c) => { if (!halo.has(c)) for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) own.add(`${px + i - x},${py + j - y}`); }, player, facing, { wings: false, aegis: false, lantern: false });
+      const cells = [...own].map(k => { const [i, j] = k.split(",").map(Number); return [i, j, !own.has(`${i + 1},${j}`) || !own.has(`${i - 1},${j}`) || !own.has(`${i},${j - 1}`)]; });
+      echoBodies.set(e, body = { x: Math.round(e.x), y: y + Math.round(e.y - player.centerY + ease), ease: Math.round(ease), cells });
+    }
+    shadowEcho(rect, e, body);
+  }
 }
 
 // Technique entities in flight (one drawing per weapon as its wing is built): the Oathblade's seal
@@ -244,6 +264,7 @@ export function paintGreybox(batch, game, width, height) {
   const paintPlayer = () => {
     // Actors stand in the play layer, behind the Vessel. Kinds with their own art draw it.
     for (const actor of room.actors ?? []) (actor.spec.draw ?? ACTOR_ART[actor.kind] ?? paintActor)(rect, actor, game.tick);
+    if (game.claim?.wing === 5) drawClaim(rect, game);
     for (const ghost of player.ghosts ?? []) {
       const fit = { wings: ghost.worn?.includes("wings"), aegis: ghost.worn?.includes("aegis"), lantern: ghost.worn?.includes("lantern") };
       drawVessel(rect, ghost.x, ghost.feet, ghost.b.facing, { id: "dash" }, fit, palette.cloak);
@@ -252,7 +273,7 @@ export function paintGreybox(batch, game, width, height) {
     // as a slope instead of popping a tile.
     // Riding the lift, the Vessel is drawn with the cage (lift.js); its body stays on the cage floor.
     const ease = (player.b.grounded ? room.map.smoothGround(player.x, player.feet) - player.feet : 0) + (game.rideOffset ?? 0);
-    paintVessel(ease ? (l, t, w, h, c, m) => rect(l, t + ease, w, h, c, m) : rect, player, game.tick);
+    paintVessel(ease ? (l, t, w, h, c, m) => rect(l, t + ease, w, h, c, m) : rect, player, game.tick, rect, ease);
   };
   // Lit rooms have their own art module and return a lighting record; the grey box stays unlit.
   if (room.art === "ring") return paintRing({ batch, rect, game, lips: exposedLips(room), paintPlayer });

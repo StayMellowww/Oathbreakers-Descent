@@ -640,7 +640,7 @@ export const GARDENS_ROOMS = {
         kit.pierced(rect, 96, 544, 72, 288, [{ x: 320, y: 90, w: 76, h: 128, mullion: true }, { x: 120, y: 110, w: 40, h: 84 }], NEAR, { z: 0.42 });
         creeper(rect, 320, 396, 94, 44, 5); creeper(rect, 100, 290, 73, 40, 7, 0.403); creeper(rect, 420, 540, 73, 50, 9, 0.403);
         for (const x of [180, 300, 420]) column(rect, x, 80, 288, 12);
-        archMirror(rect, { x: 492, feet: 288, w: 40, h: 120, seed: 23, cracked: 7 }); archMirror(rect, { x: 138, feet: 288, w: 28, h: 56, seed: 24, empty: true });
+        archMirror(rect, { x: 138, feet: 288, w: 34, h: 84, seed: 23, cracked: 7 }); // the saint (4.8e) has the east end
         // Frames stacked against the wall, and one covered glass.
         for (const [x, w, h] of [[256, 30, 70], [270, 24, 52]]) { rect(x, 288 - h, w, h, SILVER.dark, { z: 0.36 }); rect(x + 3, 291 - h, w - 6, h - 6, NEAR_DARK, { z: 0.36 }); rect(x, 288 - h, w, 1, SILVER.base, { z: 0.36 }); }
         for (let j = 0; j < 64; j++) rect(298 - (j >> 4), 224 + j, 30 + (j >> 3), 1, [0.36, 0.37, 0.48].map(v => v * (0.72 + 0.28 * hash(j >> 4, 3))), { z: 0.35 });

@@ -115,10 +115,13 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       } else if (swing !== null || lash !== null) {
         still(4);
         game.player.soul = 99;
-        game.step({ move: 0, command: swing !== null ? "attack" : "technique" });
-        still((swing ?? lash) - 1);
+        if (flags.includes("left")) game.player.b.facing = -1;
+        // :up strikes upward; :walk steps back after the blow, so what it left behind is seen.
+        const up = flags.includes("up"), walk = flags.includes("walk");
+        game.step({ move: 0, up, command: swing !== null ? "attack" : "technique" });
+        for (let i = 1; i < (swing ?? lash); i++) game.step({ move: walk && i > 9 ? -1 : 0, up });
       } else if (rite !== null) {
-        const altar = game.room.altars[0];
+        const altar = game.room.altars.find(a => a.wing === W) ?? game.room.altars[0];
         game.impale(altar, paid ?? "censer");
         still(rite);
       } else if (talk !== null) {
@@ -134,7 +137,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       } else if (claim !== null) {
         const m = game.room.actors.find(a => a.spec.boss);
         m.state = "ready"; m.revealed = 1; m.hp = 0; m.react(game);
-        if (W) m.phase = 2; else {
+        if (W) { m.phase = 2; if (m.kind === "syrinx") m.burstAt = -Infinity; } else {
         // The fight all but always breaks the anvil-altar (his first phase-two slam at the latest).
         const [c0, c1] = ARENA.anvil.cols, [r0, r1] = ARENA.anvil.rows;
         for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) game.room.map.cells.delete(`${c},${r}`);
@@ -599,6 +602,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         : scene === "obediah" ? "obediah:stopped:stoppedTell:2:250:x491:p2" : scene === "obediah-weight" ? "obediah:weight:weightTell:2:250:x491:p2"
         // Syrinx, phase two and live from Through the Glass, three reflections standing (4.8d).
         : syrinx ? "syrinx:glass:gone:2:250:p2:crowd3:mask-west"
+        : scene === "envy-claim" ? "story:shattered-hall:260:312:w5:claim0" : scene === "sloth-claim" ? "story:dormitory:300:312:w3:claim0"
         : scene === "gardens" ? "hub:mirror-court:480:264" : scene === "gardens-hall" ? "hub:shattered-hall:240:312"
         // The Gardens' enemies, live (4.8c).
         : scene === "gardens-moth" ? "hub:mirror-court:620:264" : scene === "gardens-sentry" ? "hub:pale-terrace:520:240" : "shaft");
@@ -622,7 +626,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         test.frame = frame => {
           frameIndex++;
           gpu.push(...renderer.takeGpuSamples());
-          if (frameIndex > warmup && capture.length <= count) capture.push(frame);
+          if (frameIndex > warmup && capture.length <= count) capture.push({ ...frame, at: { room: game.room.id, tick: game.tick, claim: game.claim?.age ?? null } });
           if (frameIndex <= warmup + count + 12) return;
           test.frame = test.input = null;
           test.paused = true;
@@ -635,6 +639,8 @@ export function installVerification({ game, renderer, clock, audio, test }) {
           resolve({
             scene, frames: count, warmupFrames: warmup, frameIntervalMs: statistics(intervals),
             intervalsAtLeast25Ms: intervals.filter(ms => ms >= 25).length,
+            // Where each of them fell, so a hitch can be traced.
+            slow: intervals.flatMap((ms, i) => ms >= 25 ? [{ ms, cpuMs: frames[i].cpuMs, before: capture[i].cpuMs, ...frames[i].at }] : []),
             cpuMs: statistics(frames.map(item => item.cpuMs)),
             simulationMs: statistics(frames.map(item => item.simulationMs)),
             gpuMs: statistics(timed.map(item => item.gpuMs)),
