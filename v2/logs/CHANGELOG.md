@@ -957,6 +957,7 @@
 - `capture.mjs` gained 20 `gardens-*` scenes and the `gardens` and `gardens-hall` profile scenes.
 - The owner approved 4.8b (2026-12-18).
 - The owner approved 4.8c (2026-12-18), the early Moth kill included.
+- 4.8d: traced V1 Syrinx ([baseline](../docs/reviews/baselines/syrinx-v1.md)) and proposed her V2 design ([SYRINX](../docs/design/SYRINX.md)). No game code changed.
 - 4.8c: added the Glass Sentry (Pale Terrace) and the Mirror Moth (Mirror Court's alcove). [Review](../docs/reviews/m04-gardens-teachers.md)
 - A kind may now have a `helm`: a pogo on a guarded head bounces and does no harm. Only the Glass Sentry has one.
 - Tuned while proving them: the Sentry's recovery is 50 ticks (46 left too little time to strike after a full jump; 54 let one exchange win the fight), its cooldown 36, not 24, and it takes 45 ticks of footwork before its first thrust.

@@ -1,0 +1,745 @@
+{
+ "name": "Syrinx (V1)",
+ "source": "src/game/bosses/syrinx.js at 538773c",
+ "tickRate": 60,
+ "arena": {
+  "left": 984,
+  "right": 1368,
+  "top": 88,
+  "floor": 216,
+  "width": 384,
+  "height": 128,
+  "note": "Arena-local x from the left wall, rise above the floor; V2 scales distances by 4/3"
+ },
+ "boss": {
+  "hp": 144,
+  "body": [
+   32,
+   110
+  ],
+  "startX": 260,
+  "staggerThreshold": 24,
+  "hittable": "only in recovery or stagger",
+  "movement": "as traced",
+  "phaseTwoAt": "50% HP",
+  "order": "fixed list, each move under Envy's signature rite"
+ },
+ "player": {
+  "body": [
+   10,
+   20
+  ],
+  "stance": "standing still, no input",
+  "weapon": "Oathblade",
+  "relics": 7
+ },
+ "runs": [
+  {
+   "standX": 56,
+   "transitionAt": 537,
+   "endTick": 1259,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "borrow",
+     "name": "Borrow",
+     "tellStart": 59,
+     "tell": 32,
+     "active": 12,
+     "recovery": 42,
+     "firstActive": 91,
+     "lastActive": 102,
+     "hazardIds": [
+      "borrow-n"
+     ],
+     "reach": [
+      239,
+      -11,
+      281,
+      31
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 146,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 169,
+     "lastActive": 234,
+     "hazardIds": [
+      "echo-arrow-n"
+     ],
+     "reach": [
+      42,
+      14,
+      157,
+      17
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "exchange",
+     "name": "Exchange",
+     "tellStart": 278,
+     "tell": 30,
+     "active": 10,
+     "recovery": 42,
+     "firstActive": 308,
+     "lastActive": 317,
+     "hazardIds": [
+      "exchange"
+     ],
+     "reach": [
+      264,
+      0,
+      312,
+      48
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 361,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 384,
+     "lastActive": 449,
+     "hazardIds": [
+      "echo-arrow-n"
+     ],
+     "reach": [
+      42,
+      14,
+      157,
+      17
+     ],
+     "bossX": 288,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "afterimage",
+     "name": "Afterimage",
+     "tellStart": 586,
+     "tell": 40,
+     "active": 24,
+     "recovery": 42,
+     "firstActive": 626,
+     "lastActive": 649,
+     "hazardIds": [
+      "afterimage-first",
+      "afterimage-second"
+     ],
+     "reach": [
+      42,
+      -14,
+      90,
+      14
+     ],
+     "bossX": 288,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 693,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 716,
+     "lastActive": 781,
+     "hazardIds": [
+      "echo-arrow-n"
+     ],
+     "reach": [
+      42,
+      14,
+      157,
+      17
+     ],
+     "bossX": 288,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "exchange",
+     "name": "Exchange",
+     "tellStart": 825,
+     "tell": 30,
+     "active": 10,
+     "recovery": 42,
+     "firstActive": 855,
+     "lastActive": 864,
+     "hazardIds": [
+      "exchange"
+     ],
+     "reach": [
+      264,
+      0,
+      312,
+      48
+     ],
+     "bossX": 288,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 908,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 931,
+     "lastActive": 996,
+     "hazardIds": [
+      "echo-arrow-n"
+     ],
+     "reach": [
+      42,
+      14,
+      157,
+      17
+     ],
+     "bossX": 288,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "borrow",
+     "name": "Borrow",
+     "tellStart": 1040,
+     "tell": 32,
+     "active": 12,
+     "recovery": 42,
+     "firstActive": 1072,
+     "lastActive": 1083,
+     "hazardIds": [
+      "borrow-n",
+      "shadow-clone"
+     ],
+     "reach": [
+      267,
+      -11,
+      309,
+      31
+     ],
+     "bossX": 288,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 1127,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 1150,
+     "lastActive": 1215,
+     "hazardIds": [
+      "echo-arrow-n"
+     ],
+     "reach": [
+      42,
+      14,
+      157,
+      17
+     ],
+     "bossX": 288,
+     "face": -1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 183,
+     "id": "echo-arrow-0",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 398,
+     "id": "echo-arrow-0",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 626,
+     "id": "afterimage-first",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 730,
+     "id": "echo-arrow-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 945,
+     "id": "echo-arrow-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1164,
+     "id": "echo-arrow-0",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 192,
+   "transitionAt": 537,
+   "endTick": 1259,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "borrow",
+     "name": "Borrow",
+     "tellStart": 59,
+     "tell": 32,
+     "active": 12,
+     "recovery": 42,
+     "firstActive": 91,
+     "lastActive": 102,
+     "hazardIds": [
+      "borrow-n"
+     ],
+     "reach": [
+      239,
+      -11,
+      281,
+      31
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 146,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 169,
+     "lastActive": 234,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "exchange",
+     "name": "Exchange",
+     "tellStart": 278,
+     "tell": 30,
+     "active": 10,
+     "recovery": 42,
+     "firstActive": 308,
+     "lastActive": 317,
+     "hazardIds": [
+      "exchange"
+     ],
+     "reach": [
+      72,
+      0,
+      120,
+      48
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 361,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 384,
+     "lastActive": 449,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "afterimage",
+     "name": "Afterimage",
+     "tellStart": 586,
+     "tell": 40,
+     "active": 24,
+     "recovery": 42,
+     "firstActive": 626,
+     "lastActive": 649,
+     "hazardIds": [
+      "afterimage-first",
+      "afterimage-second"
+     ],
+     "reach": [
+      178,
+      -14,
+      206,
+      14
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 693,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 716,
+     "lastActive": 781,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "exchange",
+     "name": "Exchange",
+     "tellStart": 825,
+     "tell": 30,
+     "active": 10,
+     "recovery": 42,
+     "firstActive": 855,
+     "lastActive": 864,
+     "hazardIds": [
+      "exchange"
+     ],
+     "reach": [
+      72,
+      0,
+      120,
+      48
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 908,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 931,
+     "lastActive": 996,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "borrow",
+     "name": "Borrow",
+     "tellStart": 1040,
+     "tell": 32,
+     "active": 12,
+     "recovery": 42,
+     "firstActive": 1072,
+     "lastActive": 1083,
+     "hazardIds": [
+      "borrow-n",
+      "shadow-clone"
+     ],
+     "reach": [
+      75,
+      -11,
+      117,
+      31
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 1127,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 1150,
+     "lastActive": 1215,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 96,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 626,
+     "id": "afterimage-first",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 642,
+     "id": "afterimage-second",
+     "damage": 6,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 316,
+   "transitionAt": 537,
+   "endTick": 1259,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "borrow",
+     "name": "Borrow",
+     "tellStart": 59,
+     "tell": 32,
+     "active": 12,
+     "recovery": 42,
+     "firstActive": 91,
+     "lastActive": 102,
+     "hazardIds": [
+      "borrow-n"
+     ],
+     "reach": [
+      239,
+      -11,
+      281,
+      31
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 146,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 169,
+     "lastActive": 234,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "exchange",
+     "name": "Exchange",
+     "tellStart": 278,
+     "tell": 30,
+     "active": 10,
+     "recovery": 42,
+     "firstActive": 308,
+     "lastActive": 317,
+     "hazardIds": [
+      "exchange"
+     ],
+     "reach": [
+      72,
+      0,
+      120,
+      48
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 361,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 384,
+     "lastActive": 449,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "afterimage",
+     "name": "Afterimage",
+     "tellStart": 586,
+     "tell": 40,
+     "active": 24,
+     "recovery": 42,
+     "firstActive": 626,
+     "lastActive": 649,
+     "hazardIds": [
+      "afterimage-first",
+      "afterimage-second"
+     ],
+     "reach": [
+      282,
+      -14,
+      330,
+      14
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 693,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 716,
+     "lastActive": 781,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "exchange",
+     "name": "Exchange",
+     "tellStart": 825,
+     "tell": 30,
+     "active": 10,
+     "recovery": 42,
+     "firstActive": 855,
+     "lastActive": 864,
+     "hazardIds": [
+      "exchange"
+     ],
+     "reach": [
+      72,
+      0,
+      120,
+      48
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 908,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 931,
+     "lastActive": 996,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "borrow",
+     "name": "Borrow",
+     "tellStart": 1040,
+     "tell": 32,
+     "active": 12,
+     "recovery": 42,
+     "firstActive": 1072,
+     "lastActive": 1083,
+     "hazardIds": [
+      "borrow-n",
+      "shadow-clone"
+     ],
+     "reach": [
+      75,
+      -11,
+      117,
+      31
+     ],
+     "bossX": 96,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-envy",
+     "name": "Reflection Echo",
+     "tellStart": 1127,
+     "tell": 23,
+     "active": 66,
+     "recovery": 42,
+     "firstActive": 1150,
+     "lastActive": 1215,
+     "hazardIds": [],
+     "reach": null,
+     "bossX": 96,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 626,
+     "id": "afterimage-first",
+     "damage": 6,
+     "phase": 2
+    }
+   ]
+  }
+ ]
+}
