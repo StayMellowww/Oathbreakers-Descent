@@ -18,7 +18,11 @@ export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "lan
   // 4.7f: the Clockwork Cloister and Obediah (see RECORDED; his tick and tock and every tell stay procedural).
   "obediah-sweep", "obediah-weight", "obediah-weight-land", "obediah-hand", "obediah-stopped", "obediah-lower",
   "obediah-stagger", "obediah-sleep", "obediah-wake", "obediah-defeat", "obediah-seal", "custodian-swing", "custodian-land",
-  "bed-cloister", "music-obediah"];
+  "bed-cloister", "music-obediah",
+  // 4.8f: the Mirror-Spire Gardens and Syrinx (see RECORDED; every tell, glint, ring and slip stays procedural).
+  "syrinx-thrust", "syrinx-land", "syrinx-blades", "syrinx-split", "syrinx-break", "syrinx-glass", "syrinx-stagger",
+  "syrinx-burst", "syrinx-defeat", "syrinx-seal", "sentry-thrust", "mirror-moth-sweep",
+  "bed-gardens", "music-syrinx", "music-syrinx-lift"];
 // Each hub room's ambience bed and its level (the walks are recorded hotter: open wind and falls).
 export const BEDS = {
   ring: { name: "bed-narthex", level: 0.9 },
@@ -56,6 +60,14 @@ export const BEDS = {
   "sleeping-gallery": { name: "bed-cloister", level: 0.75 },
   "keepers-workshop": { name: "bed-cloister", level: 0.75 },
   "dormitory": { name: "bed-cloister", level: 0.6 },
+  // The Mirror-Spire Gardens (4.8f): thin wind over glass, far falling water, a faint crystal ringing.
+  "pale-terrace": { name: "bed-gardens", level: 0.75 },
+  "reflecting-stair": { name: "bed-gardens", level: 0.75 },
+  "reflecting-stair-head": { name: "bed-gardens", level: 0.75 },
+  "mirror-court": { name: "bed-gardens", level: 0.75 },
+  "silvered-corridor": { name: "bed-gardens", level: 0.75 },
+  "behind-the-glass": { name: "bed-gardens", level: 0.75 },
+  "shattered-hall": { name: "bed-gardens", level: 0.6 },
 };
 export const BED_FADE = 1.2;      // seconds to crossfade between rooms' beds
 export const ANVIL_REACH = 520;   // px: beyond this Cassian's anvil is not heard
@@ -72,6 +84,8 @@ export const MUSIC_BOSS = {
   aurelia: { name: "music-aurelia", level: 0.55, fadeIn: 1.5, fadeOut: 4 },
   midas: { name: "music-midas", level: 0.55, fadeIn: 1.5, fadeOut: 4 },
   obediah: { name: "music-obediah", level: 0.55, fadeIn: 1.5, fadeOut: 4 },
+  // Hers is in two parts (4.8f): the duel, then its lift, from the blow that bursts the great mirror.
+  syrinx: { name: "music-syrinx", level: 0.55, fadeIn: 1.5, fadeOut: 4, lift: { name: "music-syrinx-lift", level: 0.55, cross: 0.4 } },
 };
 // Cues with a recorded file (3.9): [level, rate jitter], the jitter on cues that repeat in a fight.
 // Until the file is decoded, or if it fails to load, the cue's FOLEY voice plays instead.
@@ -94,6 +108,11 @@ export const RECORDED = {
   "obediah-stopped": [0.8, 0], "obediah-lower": [0.75, 0], "obediah-stagger": [0.7, 0.03], "obediah-sleep": [0.65, 0],
   "obediah-wake": [0.65, 0], "obediah-defeat": [0.8, 0], "obediah-seal": [0.8, 0],
   "custodian-swing": [0.6, 0.06], "custodian-land": [0.7, 0.05],
+  // Syrinx (4.8f). Her thrust, and the reflections' splitting and breaking, repeat most: they jitter,
+  // and the split, which comes on the Vessel's own clean hit, plays under it.
+  "syrinx-thrust": [0.75, 0.05], "syrinx-land": [0.8, 0.03], "syrinx-blades": [0.7, 0.05], "syrinx-split": [0.5, 0.06],
+  "syrinx-break": [0.75, 0.05], "syrinx-glass": [0.6, 0], "syrinx-stagger": [0.7, 0.03], "syrinx-burst": [0.85, 0],
+  "syrinx-defeat": [0.8, 0], "syrinx-seal": [0.8, 0], "sentry-thrust": [0.55, 0.06], "mirror-moth-sweep": [0.55, 0.06],
 };
 export const HYMN_LEVEL = 0.45;   // her held note, looped from its tell until the strike, the silence or her fall
 export const HUB_LAYER_LEVEL = 0.3;
@@ -307,7 +326,7 @@ export class CathedralAudio {
   }
 
   // Called every frame with "title" (prologue and title screen), "hub" (a hub room), "boss:<id>"
-  // (a Keeper's fight, from his reveal to his fall) or null.
+  // (a Keeper's fight, from his reveal to his fall; "boss:<id>:lift" once its theme lifts) or null.
   setScene(scene) {
     if (this.scene !== scene) { this.stopHymn(); this.nextSpireNote = 0; }
     this.scene = scene;
@@ -321,8 +340,15 @@ export class CathedralAudio {
     }
     if (scene === "title" && !this.music && this.samples[MUSIC_TITLE.name]) this.music = this.startTrack(MUSIC_TITLE.name, MUSIC_TITLE.level, true, 3);
     if (scene !== "title" && this.music) { this.stopTrack(this.music, 3); this.music = null; }
-    const boss = scene?.startsWith("boss:") ? MUSIC_BOSS[scene.slice(5)] : null;
-    if (this.bossTrack && this.bossTrack.name !== boss?.name) { this.stopTrack(this.bossTrack, this.bossTrack.fadeOut); this.bossTrack = null; }
+    const [, id, lifted] = scene?.startsWith("boss:") ? scene.split(":") : [];
+    const boss = id ? MUSIC_BOSS[id] : null, lift = lifted && boss?.lift;
+    // The lift takes over at once, the first part fading beneath it; undecoded, the first part plays on.
+    if (lift && this.samples[lift.name]) {
+      if (this.bossTrack?.name !== lift.name) {
+        if (this.bossTrack) this.stopTrack(this.bossTrack, lift.cross * 2);
+        this.bossTrack = { ...this.startTrack(lift.name, lift.level, true, lift.cross), fadeOut: boss.fadeOut };
+      }
+    } else if (this.bossTrack && this.bossTrack.name !== boss?.name) { this.stopTrack(this.bossTrack, this.bossTrack.fadeOut); this.bossTrack = null; }
     if (boss && !this.bossTrack && this.samples[boss.name]) this.bossTrack = { ...this.startTrack(boss.name, boss.level, true, boss.fadeIn), fadeOut: boss.fadeOut };
     if (scene !== "hub") {
       // The schedule is kept, so stepping out of the hub and back does not bring a layer in sooner.

@@ -151,3 +151,29 @@ Every recorded cue keeps its procedural voice as the fallback. Some cues stay pr
 | `music-obediah.ogg` | Obediah's theme, from his reveal until he falls | music-obediah-a | A slow clockwork requiem for an old clockmaker: pipe organ and low strings over a heavy steady escapement tick, a tolling bronze bell on the downbeat, a weary wordless voice, one steady tempo, no drum kit | 90 s | 78 s loop with a 2 s equal-power seam into the start, cut before the fade that closes the take at 80 s; set to the other themes' loudness (−19.6 LUFS), stereo 96 kb/s |
 
 Effects are processed as in 3.9. The Dormitory plays the Cloister bed at 0.6 under his theme. Measured by loudness, the theme holds steady from 15 s to 80 s; whether its tick sits well against his own procedural tick, which follows his tempo, can only be told by ear.
+
+## Milestone 4.8f: the Mirror-Spire Gardens and Syrinx
+
+Generated on 2026-12-18 after the owner approved the batch ("Approved"). One theme on **ElevenLabs Music v2.5** (90 s, $0.90). Two candidates of each effect and the bed came from **ElevenLabs Sound Effects v3**: 12 effects at 82 s and one bed at 60 s, so 142 s for about $0.28. The batch came to about $1.18, as estimated. The chosen originals are in [`refs/locked/audio/`](../../refs/locked/audio/) (`gardens-*.mp3`, `music-syrinx-a.mp3`).
+
+Picks were made by measurement, as before: the cleaner, steeper onset for blows, and the louder take where the two were alike. Every recorded cue keeps its procedural voice as the fallback. Every tell stays procedural, with the reflections' glint and ring, and her vault's leap, slip, mask and flinch.
+
+| File | Cue | Source | Prompt (abridged) | Settings | Processing |
+| --- | --- | --- | --- | --- | --- |
+| `syrinx-thrust.ogg` | `syrinx-thrust` | thrust-a | A slender silver spear thrust forward very fast, one sharp airy whoosh with a thin steel ring | 3 s, influence 0.6 | from 0.24 s, 0.5 s |
+| `syrinx-land.ogg` | `syrinx-land` (the vault's landing) | land-b | A tall armoured duelist landing spear-first on marble, one hard impact, cracking stone, a bright ring | 3 s, influence 0.4 | from 0.50 s, 0.6 s |
+| `syrinx-blades.ogg` | `syrinx-blades` | blades-a | Two thin silver blades slashed outward at once, a quick double metallic swish | 3 s, influence 0.6 | from 0.26 s, 0.55 s |
+| `syrinx-split.ogg` | `syrinx-split` (a reflection splitting off) | split-b | A pane of glass splitting cleanly in two, a crystalline crack and a short high shimmer | 3 s, influence 0.4 | from 0.10 s, 0.8 s; level 0.5, under the Vessel's own hit |
+| `syrinx-break.ogg` | `syrinx-break` (a reflection broken) | break-b | A tall thin mirror smashed by one blow from above, shards tinkling onto stone | 3 s, influence 0.4 | from 0.20 s, 0.8 s |
+| `syrinx-glass.ogg` | `syrinx-glass` (her step into the glass) | glass-a | A ghostly figure slipping into a mirror, a soft descending glassy shimmer, then hush | 3 s, influence 0.6 | from 0.42 s, 1.2 s |
+| `syrinx-stagger.ogg` | `syrinx-stagger` | stagger-a | A fencer in light silver armour dropping to one knee on marble, plates clattering | 3 s, influence 0.6 | from 0.69 s, 0.7 s |
+| `syrinx-burst.ogg` | `syrinx-burst` (the great mirror) | burst-b | A gigantic cathedral mirror bursting, a huge crash, then a long rain of glass | 5 s, influence 0.4 | from 0.11 s, 3.2 s |
+| `syrinx-defeat.ogg` | `syrinx-defeat` | defeat-a | A silver-armoured duelist sinking to her knees, a spear ringing on marble, the last shards settling | 5 s, influence 0.6 | from 0.18 s, 2.2 s |
+| `syrinx-seal.ogg` | `syrinx-seal` | seal-a | A heavy iron gate set with mirrored glass slamming shut and locking, glass rattling | 4 s, influence 0.6 | from 0.32 s, 1.3 s |
+| `sentry-thrust.ogg` | `sentry-thrust` (Glass Sentry) | sentry-a | A narrow blade of glass thrust forward fast, a brittle whoosh with a thin glassy scrape | 3 s, influence 0.6 | from 0.81 s, 0.4 s; both takes were very faint, so it is raised 26 dB |
+| `mirror-moth-sweep.ogg` | `mirror-moth-sweep` | moth-a | A large pale moth with mirrored wings swooping past, a soft fluttering whoosh, a faint glass shimmer | 3 s, influence 0.6 | from 1.26 s, 0.75 s |
+| `bed-gardens.ogg` | all seven Gardens rooms | bed-b | A vast ruined garden of mirrors at night: thin wind over glass, far falling water, a very faint crystalline ringing | 30 s, loop, influence 0.3 | 1 s equal-power seam (29 s loop), −35 LUFS like the other beds |
+| `music-syrinx.ogg` | Syrinx's theme, from her reveal | music-syrinx-a | A swift, cold duel in a ruined hall of mirrors: solo violin answered by its own softer echo, glass harmonica, pizzicato and harpsichord on a light quick pulse, a distant wordless voice; in the second half the music lifts | 90 s | 0 to 58 s of the take: a 56 s loop with a 2 s equal-power seam, −20.5 LUFS, stereo 96 kb/s |
+| `music-syrinx-lift.ogg` | her theme from the blow that bursts the great mirror | music-syrinx-a | (the same take) | 90 s | 60 to 86 s of the take: a 25 s loop with a 1 s seam, −18 LUFS, stereo 96 kb/s |
+
+Effects are processed as in 3.9. The take runs level for 60 s and then rises by about 6 dB, as asked for, so it is cut there into two loops. The rise is eased to 2.5 dB so the fight's effects stay clear over it. The first loop's length was chosen where the take's own pulse (about 0.89 s) lines up best with itself; the lift is freer and matches itself only weakly, so its seam is the one to listen for.

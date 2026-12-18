@@ -974,3 +974,5 @@
 - `capture.mjs` gained the `envy-*` and `spear-*` scenes and two claim profiles (`envy-claim`, `sloth-claim`); a profile now says where each slow frame fell. The Gardens route runs through her claim.
 - Found, not fixed: one frame of 42 to 85 ms as a Remembrance's title first appears, in Obediah's claim as well as Syrinx's.
 - The owner approved 4.8e (2026-12-18): Envy's rewards as built.
+- 4.8f: the Gardens' sounds and Syrinx's theme, from the approved FAL batch (about $1.18): twelve effects, a bed in all seven rooms, and a theme in two parts that lifts as the great mirror bursts. [Review](../docs/reviews/m04-gardens-cues.md)
+- `setScene` takes `boss:<id>:lift` for a Keeper whose theme has a second part (`MUSIC_BOSS.<id>.lift`).

@@ -14,6 +14,7 @@ import { Saves, startFromTitle } from "./engine/storage.js";
 import { caps } from "./game/progression.js";
 import { KINDS } from "./game/actors.js";
 import { bossFrame } from "./game/malakor.js";
+import { syrinxLifted } from "./game/syrinx.js";
 import { KEEPER_NAMES, REMEMBRANCE_NAMES } from "./game/altar.js";
 import { CLAIM_BEATS } from "./game/altar-art.js";
 import { FORGING, weaponOf } from "./game/forge.js";
@@ -594,7 +595,7 @@ function start() {
     const hub = HUB_ROOMS.includes(game.room.id);
     const keeper = game.room.actors?.find(a => a.spec.boss && a.revealed && a.alive);
     audio.setBed(game.room.id in BEDS ? game.room.id : null);
-    audio.setScene(hub ? "hub" : keeper ? `boss:${keeper.kind}` : null);
+    audio.setScene(hub ? "hub" : keeper ? `boss:${keeper.kind}${keeper.kind === "syrinx" && syrinxLifted(keeper) ? ":lift" : ""}` : null);
     if (inventory) {
       stepInventory(now);
       if (inventory) test.drawing = renderer.draw(game, { profile: false });

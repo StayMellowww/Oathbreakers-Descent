@@ -417,6 +417,8 @@ export function syrinxSpend(a) {
 }
 
 // Her body hurts only while she is really there and on her feet or in flight.
+// Her theme lifts from the blow that bursts the great mirror (audio.js, 4.8f).
+export const syrinxLifted = a => a.phase === 2 && (a.state !== "burst" || a.timer >= V.burst.strike);
 export const syrinxHarmless = a => ["dormant", "reveal", "slip", "rise", "drop", "gone", "shown", "burst", "defeated"].includes(a.state);
 export const syrinxGuarded = a => ["dormant", "reveal", "gone", "shown", "burst"].includes(a.state);
 
