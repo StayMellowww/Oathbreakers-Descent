@@ -1,0 +1,4799 @@
+{
+  "entry": "/v2/?verify",
+  "browser": "Chrome/159.0.8154.110",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+  "os": "win32 10.0.26300",
+  "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+  "memoryGiB": 32,
+  "gpu": {
+    "devices": [
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 4318,
+        "deviceId": 10114,
+        "subSysId": 2292453443,
+        "revision": 161,
+        "vendorString": "",
+        "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+        "driverVendor": "NVIDIA",
+        "driverVersion": "32.0.16.2147"
+      },
+      {
+        "vendorId": 5140,
+        "deviceId": 140,
+        "subSysId": 0,
+        "revision": 0,
+        "vendorString": "",
+        "deviceString": "Microsoft Basic Render Driver",
+        "driverVendor": "Microsoft",
+        "driverVersion": "10.0.26100.10248"
+      }
+    ],
+    "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)",
+    "requestedSoftware": false
+  },
+  "normalEntry": {
+    "title": "Oathbreaker's Descent · Practice",
+    "playerCanvas": true,
+    "verifyHook": false,
+    "errorVisible": false
+  },
+  "captures": [
+    {
+      "scene": "gardens-arch",
+      "label": "Choir Gallery: Envy's arch on its tier, the door into the Gardens",
+      "file": "gardens-arch-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-gallery",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 748,
+          "feet": 184,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 102,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 15645,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.9000000059604645,
+          "cpuMs": 3
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-terrace",
+      "label": "Pale Terrace: the arch door, the silver gate and the stair",
+      "file": "gardens-terrace-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "pale-terrace",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 150,
+          "feet": 288,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 125,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 13819,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.19999998807907104
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.5999999940395355,
+          "cpuMs": 3.7999999821186066
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-terrace-mirror",
+      "label": "Pale Terrace: the great mirror on the upper terrace",
+      "file": "gardens-terrace-mirror-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "pale-terrace",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 312,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 632,
+          "feet": 240,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 144,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 15297,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.4000000059604645,
+          "cpuMs": 3.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-terrace-wall",
+      "label": "Pale Terrace: the garden wall and the way on",
+      "file": "gardens-terrace-wall-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "pale-terrace",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 860,
+          "feet": 160,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 164,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 15126,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3,
+          "cpuMs": 3.0999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-stair",
+      "label": "Reflecting Stair: the great flight",
+      "file": "gardens-stair-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "reflecting-stair",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 128,
+          "feet": 312,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 182,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 16799,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.9000000059604645,
+          "cpuMs": 3
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-stair-top",
+      "label": "Reflecting Stair: the brackets under the opening",
+      "file": "gardens-stair-top-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "reflecting-stair",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 470,
+          "feet": 40,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 202,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 16799,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.7999999821186066,
+          "cpuMs": 2.899999976158142
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-head",
+      "label": "Reflecting Stair head: the second flight and the broken bridge",
+      "file": "gardens-head-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "reflecting-stair-head",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 320,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 222,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 15893,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.5,
+          "cpuMs": 2.600000023841858
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-head-bridge",
+      "label": "Reflecting Stair head: on the bridge's middle span",
+      "file": "gardens-head-bridge-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "reflecting-stair-head",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 290,
+          "feet": 112,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 241,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 15893,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            }
+          ],
+          "prepCpuMs": 2.9000000059604645,
+          "cpuMs": 3.100000023841858
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court",
+      "label": "Mirror Court: the shrine, the silver gate and the breach",
+      "file": "gardens-court-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 180,
+          "feet": 264,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 263,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 17163,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 4.0999999940395355,
+          "cpuMs": 4.199999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court-fountain",
+      "label": "Mirror Court: the fountain, the bracket and the alcove",
+      "file": "gardens-court-fountain-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 160,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 480,
+          "feet": 184,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 284,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 18028,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.199999988079071,
+          "cpuMs": 3.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court-true",
+      "label": "Mirror Court: a true mirror shows the Vessel",
+      "file": "gardens-court-true-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 714,
+          "feet": 264,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 307,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 18384,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.4000000059604645,
+          "cpuMs": 3.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court-false",
+      "label": "Mirror Court: the false mirror shows nothing",
+      "file": "gardens-court-false-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 660,
+          "feet": 264,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 326,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 18272,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.19999998807907104
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.5,
+          "cpuMs": 3.7999999821186066
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court-east",
+      "label": "Mirror Court: the stair and the way on to the Shattered Hall",
+      "file": "gardens-court-east-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 886,
+          "feet": 216,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 350,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 18384,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.19999998807907104
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 4.100000023841858,
+          "cpuMs": 4.300000011920929
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-corridor",
+      "label": "The Silvered Corridor: the long stair between its two gates",
+      "file": "gardens-corridor-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "silvered-corridor",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 126,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 369,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 19376,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.899999976158142,
+          "cpuMs": 3
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-cell",
+      "label": "Behind the Glass: the mirror-maker's cell",
+      "file": "gardens-cell-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "behind-the-glass",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 288,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 389,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 4,
+          "rects": 9592,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2,
+          "cpuMs": 2.0999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-hall",
+      "label": "The Shattered Hall: the great round mirror",
+      "file": "gardens-hall-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "shattered-hall",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 240,
+          "feet": 312,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 406,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 16333,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.5,
+          "cpuMs": 2.699999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-gate-barred",
+      "label": "Pale Terrace: the silver gate barred from the far side",
+      "file": "gardens-gate-barred-1x.png",
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "staged": true,
+      "snapshot": {
+        "room": "pale-terrace",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 150,
+          "feet": 288,
+          "health": 8,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 426,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 13827,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.0999999940395355,
+          "cpuMs": 3.199999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-arch",
+      "label": "Choir Gallery: Envy's arch on its tier, the door into the Gardens",
+      "file": "gardens-arch-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-gallery",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 748,
+          "feet": 184,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 452,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 15645,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.20000001788139343
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            }
+          ],
+          "prepCpuMs": 2.7999999821186066,
+          "cpuMs": 3.0999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-terrace",
+      "label": "Pale Terrace: the arch door, the silver gate and the stair",
+      "file": "gardens-terrace-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "pale-terrace",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 150,
+          "feet": 288,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 468,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 13819,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.2000000178813934,
+          "cpuMs": 3.300000011920929
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-terrace-mirror",
+      "label": "Pale Terrace: the great mirror on the upper terrace",
+      "file": "gardens-terrace-mirror-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "pale-terrace",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 312,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 632,
+          "feet": 240,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 483,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 15297,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.4000000059604645,
+          "cpuMs": 3.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-terrace-wall",
+      "label": "Pale Terrace: the garden wall and the way on",
+      "file": "gardens-terrace-wall-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "pale-terrace",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 860,
+          "feet": 160,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 500,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 15126,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.800000011920929,
+          "cpuMs": 3
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-stair",
+      "label": "Reflecting Stair: the great flight",
+      "file": "gardens-stair-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "reflecting-stair",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 128,
+          "feet": 312,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 516,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 16799,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            }
+          ],
+          "prepCpuMs": 3.4000000059604645,
+          "cpuMs": 3.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-stair-top",
+      "label": "Reflecting Stair: the brackets under the opening",
+      "file": "gardens-stair-top-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "reflecting-stair",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 470,
+          "feet": 40,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 531,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 16799,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.9000000059604645,
+          "cpuMs": 3
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-head",
+      "label": "Reflecting Stair head: the second flight and the broken bridge",
+      "file": "gardens-head-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "reflecting-stair-head",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 320,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 548,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 15893,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            }
+          ],
+          "prepCpuMs": 2.7999999821186066,
+          "cpuMs": 3
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-head-bridge",
+      "label": "Reflecting Stair head: on the bridge's middle span",
+      "file": "gardens-head-bridge-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "reflecting-stair-head",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 290,
+          "feet": 112,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 566,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 15893,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.4000000059604645,
+          "cpuMs": 3.600000023841858
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court",
+      "label": "Mirror Court: the shrine, the silver gate and the breach",
+      "file": "gardens-court-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 180,
+          "feet": 264,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 584,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 17163,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.19999998807907104
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.0999999940395355,
+          "cpuMs": 3.2999999821186066
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court-fountain",
+      "label": "Mirror Court: the fountain, the bracket and the alcove",
+      "file": "gardens-court-fountain-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 160,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 480,
+          "feet": 184,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 599,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 18028,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            }
+          ],
+          "prepCpuMs": 3.300000011920929,
+          "cpuMs": 3.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court-true",
+      "label": "Mirror Court: a true mirror shows the Vessel",
+      "file": "gardens-court-true-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 714,
+          "feet": 264,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 615,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 18384,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            }
+          ],
+          "prepCpuMs": 4.199999988079071,
+          "cpuMs": 4.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court-false",
+      "label": "Mirror Court: the false mirror shows nothing",
+      "file": "gardens-court-false-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 660,
+          "feet": 264,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 633,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 18272,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.0999999940395355,
+          "cpuMs": 3.300000011920929
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court-east",
+      "label": "Mirror Court: the stair and the way on to the Shattered Hall",
+      "file": "gardens-court-east-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 886,
+          "feet": 216,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 651,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 18384,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.20000001788139343
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.699999988079071,
+          "cpuMs": 3.9000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-corridor",
+      "label": "The Silvered Corridor: the long stair between its two gates",
+      "file": "gardens-corridor-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "silvered-corridor",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 126,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 668,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 19376,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.199999988079071,
+          "cpuMs": 3.300000011920929
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-cell",
+      "label": "Behind the Glass: the mirror-maker's cell",
+      "file": "gardens-cell-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "behind-the-glass",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 288,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 685,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 4,
+          "rects": 9592,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.0999999940395355,
+          "cpuMs": 2.199999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-hall",
+      "label": "The Shattered Hall: the great round mirror",
+      "file": "gardens-hall-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "shattered-hall",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 240,
+          "feet": 312,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 699,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 16333,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.9000000059604645,
+          "cpuMs": 3
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-gate-barred",
+      "label": "Pale Terrace: the silver gate barred from the far side",
+      "file": "gardens-gate-barred-2x.png",
+      "width": 1280,
+      "height": 720,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "pale-terrace",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 150,
+          "feet": 288,
+          "health": 8,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 713,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 0,
+            "y": 0,
+            "width": 1280,
+            "height": 720,
+            "scale": 2
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 13827,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.9000000059604645,
+          "cpuMs": 3.0999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-arch",
+      "label": "Choir Gallery: Envy's arch on its tier, the door into the Gardens",
+      "file": "gardens-arch-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "choir-gallery",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 748,
+          "feet": 184,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 731,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 15645,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.5999999940395355,
+          "cpuMs": 2.699999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-terrace",
+      "label": "Pale Terrace: the arch door, the silver gate and the stair",
+      "file": "gardens-terrace-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "pale-terrace",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 150,
+          "feet": 288,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 747,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 13819,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            }
+          ],
+          "prepCpuMs": 3.199999988079071,
+          "cpuMs": 3.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-terrace-mirror",
+      "label": "Pale Terrace: the great mirror on the upper terrace",
+      "file": "gardens-terrace-mirror-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "pale-terrace",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 312,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 632,
+          "feet": 240,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 762,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 15297,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.2999999821186066,
+          "cpuMs": 3.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-terrace-wall",
+      "label": "Pale Terrace: the garden wall and the way on",
+      "file": "gardens-terrace-wall-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "pale-terrace",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 860,
+          "feet": 160,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 778,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 15126,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.4000000059604645,
+          "cpuMs": 3.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-stair",
+      "label": "Reflecting Stair: the great flight",
+      "file": "gardens-stair-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "reflecting-stair",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 128,
+          "feet": 312,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 794,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 16799,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.2000000178813934,
+          "cpuMs": 3.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-stair-top",
+      "label": "Reflecting Stair: the brackets under the opening",
+      "file": "gardens-stair-top-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "reflecting-stair",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 470,
+          "feet": 40,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 811,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 16799,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.19999998807907104
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.4000000059604645,
+          "cpuMs": 3.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-head",
+      "label": "Reflecting Stair head: the second flight and the broken bridge",
+      "file": "gardens-head-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "reflecting-stair-head",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 320,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 828,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 15893,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.19999998807907104
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.0999999940395355,
+          "cpuMs": 3.2999999821186066
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-head-bridge",
+      "label": "Reflecting Stair head: on the bridge's middle span",
+      "file": "gardens-head-bridge-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "reflecting-stair-head",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 290,
+          "feet": 112,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 844,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 15893,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.20000001788139343
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.5999999940395355,
+          "cpuMs": 2.9000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court",
+      "label": "Mirror Court: the shrine, the silver gate and the breach",
+      "file": "gardens-court-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 180,
+          "feet": 264,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 861,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 8,
+          "rects": 17163,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.300000011920929,
+          "cpuMs": 3.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court-fountain",
+      "label": "Mirror Court: the fountain, the bracket and the alcove",
+      "file": "gardens-court-fountain-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 160,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 480,
+          "feet": 184,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 875,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 18028,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.399999976158142,
+          "cpuMs": 3.5
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court-true",
+      "label": "Mirror Court: a true mirror shows the Vessel",
+      "file": "gardens-court-true-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 714,
+          "feet": 264,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 891,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 18384,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.10000002384185791
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 4.0999999940395355,
+          "cpuMs": 4.4000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court-false",
+      "label": "Mirror Court: the false mirror shows nothing",
+      "file": "gardens-court-false-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 660,
+          "feet": 264,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 908,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 18272,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.20000001788139343
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.7999999821186066,
+          "cpuMs": 4
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-court-east",
+      "label": "Mirror Court: the stair and the way on to the Shattered Hall",
+      "file": "gardens-court-east-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "mirror-court",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 320,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 886,
+          "feet": 216,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 924,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 9,
+          "rects": 18384,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.4000000059604645,
+          "cpuMs": 3.5999999940395355
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-corridor",
+      "label": "The Silvered Corridor: the long stair between its two gates",
+      "file": "gardens-corridor-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "silvered-corridor",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 126,
+          "feet": 296,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 939,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 7,
+          "rects": 19376,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 3.0999999940395355,
+          "cpuMs": 3.2999999821186066
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-cell",
+      "label": "Behind the Glass: the mirror-maker's cell",
+      "file": "gardens-cell-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "behind-the-glass",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 300,
+          "feet": 288,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 954,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 4,
+          "rects": 9592,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2,
+          "cpuMs": 2
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-hall",
+      "label": "The Shattered Hall: the great round mirror",
+      "file": "gardens-hall-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "shattered-hall",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 240,
+          "feet": 312,
+          "health": 3,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 968,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 16333,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.0999999940395355,
+          "cpuMs": 2.199999988079071
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    },
+    {
+      "scene": "gardens-gate-barred",
+      "label": "Pale Terrace: the silver gate barred from the far side",
+      "file": "gardens-gate-barred-960x540-dpr2.png",
+      "width": 960,
+      "height": 540,
+      "dpr": 2,
+      "staged": true,
+      "snapshot": {
+        "room": "pale-terrace",
+        "tick": 40,
+        "seed": 0,
+        "relics": 7,
+        "landing": null,
+        "camera": {
+          "x": 0,
+          "y": 0,
+          "shakeX": 0,
+          "shakeY": 0
+        },
+        "player": {
+          "x": 150,
+          "feet": 288,
+          "health": 8,
+          "soul": 0,
+          "action": null
+        },
+        "target": null,
+        "drawing": {
+          "frame": 988,
+          "width": 640,
+          "height": 360,
+          "viewport": {
+            "x": 160,
+            "y": 90,
+            "width": 640,
+            "height": 360,
+            "scale": 1
+          },
+          "view": "final",
+          "lit": true,
+          "lights": 6,
+          "rects": 13827,
+          "drawCalls": 6,
+          "passes": [
+            {
+              "name": "geometry",
+              "drawCalls": 1,
+              "cpuMs": 0.09999999403953552
+            },
+            {
+              "name": "lighting",
+              "drawCalls": 1,
+              "cpuMs": 0
+            },
+            {
+              "name": "bloom",
+              "drawCalls": 3,
+              "cpuMs": 0
+            },
+            {
+              "name": "present",
+              "drawCalls": 1,
+              "cpuMs": 0
+            }
+          ],
+          "prepCpuMs": 2.800000011920929,
+          "cpuMs": 2.9000000059604645
+        },
+        "graphics": {
+          "vendor": "Google Inc. (NVIDIA)",
+          "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+        },
+        "glErrors": [],
+        "audio": {
+          "state": "running",
+          "muted": false
+        }
+      }
+    }
+  ],
+  "keyboard": {
+    "before": 76,
+    "after": 109
+  },
+  "audio": {
+    "initial": "locked",
+    "afterInput": "running",
+    "mutedWithKey": true,
+    "unmutedWithKey": true
+  },
+  "viewportChecks": [
+    {
+      "width": 640,
+      "height": 360,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 1001,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 640,
+          "height": 360,
+          "scale": 1
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 6,
+        "rects": 13827,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0.10000002384185791
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 2.9000000059604645,
+        "cpuMs": 3.100000023841858
+      }
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "dpr": 2,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 1003,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 720,
+          "scale": 2
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 6,
+        "rects": 13827,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 3,
+        "cpuMs": 3.199999988079071
+      }
+    },
+    {
+      "width": 683,
+      "height": 384,
+      "dpr": 2,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 1006,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 43,
+          "y": 24,
+          "width": 1280,
+          "height": 720,
+          "scale": 2
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 6,
+        "rects": 13827,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 3,
+        "cpuMs": 3.0999999940395355
+      }
+    },
+    {
+      "width": 1024,
+      "height": 360,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 1009,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 192,
+          "y": 0,
+          "width": 640,
+          "height": 360,
+          "scale": 1
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 6,
+        "rects": 13827,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.20000001788139343
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 2.7999999821186066,
+        "cpuMs": 3
+      }
+    },
+    {
+      "width": 420,
+      "height": 240,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": null,
+      "drawing": {
+        "frame": 1012,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 2,
+          "width": 420,
+          "height": 236,
+          "scale": 0.65625
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 6,
+        "rects": 13827,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.09999999403953552
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 3.2000000178813934,
+        "cpuMs": 3.300000011920929
+      }
+    },
+    {
+      "width": 1920,
+      "height": 1080,
+      "dpr": 1,
+      "center": {
+        "x": 320,
+        "y": 180
+      },
+      "offset": {
+        "x": 128,
+        "y": 270
+      },
+      "corner": {
+        "x": 0,
+        "y": 0
+      },
+      "drawing": {
+        "frame": 1015,
+        "width": 640,
+        "height": 360,
+        "viewport": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080,
+          "scale": 3
+        },
+        "view": "final",
+        "lit": true,
+        "lights": 6,
+        "rects": 13827,
+        "drawCalls": 6,
+        "passes": [
+          {
+            "name": "geometry",
+            "drawCalls": 1,
+            "cpuMs": 0.10000002384185791
+          },
+          {
+            "name": "lighting",
+            "drawCalls": 1,
+            "cpuMs": 0
+          },
+          {
+            "name": "bloom",
+            "drawCalls": 3,
+            "cpuMs": 0
+          },
+          {
+            "name": "present",
+            "drawCalls": 1,
+            "cpuMs": 0
+          }
+        ],
+        "prepCpuMs": 3,
+        "cpuMs": 3.100000023841858
+      }
+    }
+  ],
+  "windowChecks": {
+    "ring": {
+      "whole": 1,
+      "views": 1,
+      "share": 1,
+      "cut": []
+    },
+    "east-walk": {
+      "whole": 33,
+      "views": 33,
+      "share": 1,
+      "cut": []
+    },
+    "choir-gallery": {
+      "whole": 21,
+      "views": 33,
+      "share": 0.64,
+      "cut": [
+        210,
+        220,
+        230,
+        240,
+        250,
+        260,
+        270,
+        280,
+        290,
+        300,
+        310,
+        320
+      ]
+    }
+  },
+  "fallChecks": {
+    "ring": [
+      {
+        "x": 234,
+        "y": 63,
+        "camX": 0,
+        "visible": 0.82
+      },
+      {
+        "x": 398,
+        "y": 71,
+        "camX": 0,
+        "visible": 0.73
+      }
+    ],
+    "west-walk": [
+      {
+        "x": 346,
+        "y": 73,
+        "camX": 0,
+        "visible": 1
+      }
+    ],
+    "east-walk": [
+      {
+        "x": 390,
+        "y": 100,
+        "camX": 60,
+        "visible": 0.87
+      },
+      {
+        "x": 482,
+        "y": 100,
+        "camX": 60,
+        "visible": 1
+      },
+      {
+        "x": 574,
+        "y": 100,
+        "camX": 60,
+        "visible": 0.86
+      },
+      {
+        "x": 160,
+        "y": 237,
+        "camX": 60,
+        "visible": 0.53
+      }
+    ],
+    "choir-gallery": [
+      {
+        "x": 194,
+        "y": 151,
+        "camX": 120,
+        "visible": 0
+      },
+      {
+        "x": 418,
+        "y": 167,
+        "camX": 120,
+        "visible": 1
+      }
+    ],
+    "undercroft": [
+      {
+        "x": 463,
+        "y": 166,
+        "camX": 0,
+        "visible": 0.97
+      }
+    ]
+  },
+  "shakeChecks": {
+    "ring-full 0,-7": 0,
+    "ring-full 0,7": 0,
+    "ring-full -6,0": 0,
+    "ring-full 6,0": 0,
+    "hub:west-walk:320:0 0,-7": 0,
+    "hub:west-walk:320:0 0,7": 0,
+    "hub:west-walk:320:0 -6,0": 0,
+    "hub:west-walk:320:0 6,0": 0,
+    "hub:east-walk:320:0 0,-7": 0,
+    "hub:east-walk:320:0 0,7": 0,
+    "hub:east-walk:320:0 -6,0": 0,
+    "hub:east-walk:320:0 6,0": 0,
+    "hub:choir-gallery:320:0 0,-7": 0,
+    "hub:choir-gallery:320:0 0,7": 0,
+    "hub:choir-gallery:320:0 -6,0": 0,
+    "hub:choir-gallery:320:0 6,0": 0,
+    "hub:undercroft:320:0 0,-7": 0,
+    "hub:undercroft:320:0 0,7": 0,
+    "hub:undercroft:320:0 -6,0": 0,
+    "hub:undercroft:320:0 6,0": 0,
+    "shaft 0,-7": 0,
+    "shaft 0,7": 0,
+    "shaft -6,0": 0,
+    "shaft 6,0": 0
+  },
+  "profile": null,
+  "status": {
+    "consoleErrors": [],
+    "glErrors": [],
+    "warnings": [],
+    "network": {
+      "local": [
+        "/v2/",
+        "/v2/practice.css",
+        "/v2/src/main.js",
+        "/v2/src/engine/audio.js",
+        "/v2/src/engine/clock.js",
+        "/v2/src/engine/input.js",
+        "/v2/src/engine/renderer.js",
+        "/v2/src/game/practice.js",
+        "/v2/src/game/rooms.js",
+        "/v2/src/game/npc-rig.js",
+        "/v2/src/game/prologue.js",
+        "/v2/src/game/title-art.js",
+        "/v2/src/game/inventory.js",
+        "/v2/src/game/armory.js",
+        "/v2/src/engine/storage.js",
+        "/v2/src/game/progression.js",
+        "/v2/src/game/actors.js",
+        "/v2/src/game/malakor.js",
+        "/v2/src/game/altar.js",
+        "/v2/src/game/altar-art.js",
+        "/v2/src/game/forge.js",
+        "/v2/src/engine/physics.js",
+        "/v2/src/config.js",
+        "/v2/src/game/greybox-art.js",
+        "/v2/src/engine/camera.js",
+        "/v2/src/game/player.js",
+        "/v2/src/game/npcs.js",
+        "/v2/src/game/hazards.js",
+        "/v2/src/game/confessions.js",
+        "/v2/src/game/weapons.js",
+        "/v2/src/game/lift.js",
+        "/v2/src/game/door.js",
+        "/v2/src/game/aurelia.js",
+        "/v2/src/game/greybox-grids.js",
+        "/v2/src/game/hub-grids.js",
+        "/v2/src/game/door-grids.js",
+        "/v2/src/game/wrath-grids.js",
+        "/v2/src/game/spire-grids.js",
+        "/v2/src/game/vault-grids.js",
+        "/v2/src/game/cloister-grids.js",
+        "/v2/src/game/gardens-grids.js",
+        "/v2/src/game/vessel-rig.js",
+        "/v2/src/game/narrative.js",
+        "/v2/src/game/spire-actors.js",
+        "/v2/src/game/vault-actors.js",
+        "/v2/src/game/cloister-actors.js",
+        "/v2/src/game/obediah.js",
+        "/v2/src/game/midas.js",
+        "/v2/src/game/materials.js",
+        "/v2/src/game/ring-art.js",
+        "/v2/src/game/pride-art.js",
+        "/v2/src/game/greed-art.js",
+        "/v2/src/game/sloth-art.js",
+        "/v2/src/game/hub-art.js",
+        "/v2/src/game/quarry-art.js",
+        "/v2/src/game/levels/arenas.js",
+        "/v2/src/game/hub-backdrop.js",
+        "/v2/src/game/hub-detail.js",
+        "/v2/src/game/hub-dressing.js",
+        "/v2/src/game/spire-art.js",
+        "/v2/src/game/vault-art.js",
+        "/v2/src/game/cloister-art.js",
+        "/v2/src/game/gardens-art.js",
+        "/v2/src/game/malakor-art.js",
+        "/v2/src/game/spire-actors-art.js",
+        "/v2/src/game/vault-actors-art.js",
+        "/v2/src/game/cloister-actors-art.js",
+        "/v2/src/game/aurelia-art.js",
+        "/v2/src/game/midas-art.js",
+        "/v2/src/game/obediah-art.js",
+        "/v2/src/game/confession-art.js",
+        "/v2/src/game/forge-art.js",
+        "/v2/src/game/lift-art.js",
+        "/v2/src/game/door-art.js",
+        "/v2/src/game/aurelia-fx.js",
+        "/v2/assets/prologue/aftermath.webp",
+        "/v2/assets/prologue/reliquary.webp",
+        "/v2/assets/prologue/miracle.webp",
+        "/v2/assets/prologue/victory.webp",
+        "/v2/assets/prologue/betrayal.webp",
+        "/v2/assets/prologue/wings.webp",
+        "/v2/assets/prologue/vessel.webp",
+        "/v2/assets/prologue/descent.webp",
+        "/v2/",
+        "/v2/tools/verification.js",
+        "/v2/assets/audio/swing-1.ogg",
+        "/v2/assets/audio/swing-2.ogg",
+        "/v2/assets/audio/anvil-1.ogg",
+        "/v2/assets/audio/anvil-2.ogg",
+        "/v2/assets/audio/door.ogg",
+        "/v2/assets/audio/land-heavy.ogg",
+        "/v2/assets/audio/quill-1.ogg",
+        "/v2/assets/audio/quill-2.ogg",
+        "/v2/assets/audio/bed-narthex.ogg",
+        "/v2/assets/audio/bed-walk.ogg",
+        "/v2/assets/audio/bed-choir.ogg",
+        "/v2/assets/audio/bed-undercroft.ogg",
+        "/v2/assets/audio/bed-quarry.ogg",
+        "/v2/assets/audio/bed-furnace.ogg",
+        "/v2/assets/audio/malakor-slam.ogg",
+        "/v2/assets/audio/malakor-sweep.ogg",
+        "/v2/assets/audio/malakor-charge.ogg",
+        "/v2/assets/audio/malakor-wall.ogg",
+        "/v2/assets/audio/malakor-roar.ogg",
+        "/v2/assets/audio/malakor-hack.ogg",
+        "/v2/assets/audio/malakor-stagger.ogg",
+        "/v2/assets/audio/warden-tell.ogg",
+        "/v2/assets/audio/warden-sweep.ogg",
+        "/v2/assets/audio/impale.ogg",
+        "/v2/assets/audio/chains.ogg",
+        "/v2/assets/audio/lock-break.ogg",
+        "/v2/assets/audio/boss-seal.ogg",
+        "/v2/assets/audio/anvil-break.ogg",
+        "/v2/assets/audio/claim.ogg",
+        "/v2/assets/audio/saint.ogg",
+        "/v2/assets/audio/kindle.ogg",
+        "/v2/assets/audio/aurelia-wing-strike.ogg",
+        "/v2/assets/audio/aurelia-dive-strike.ogg",
+        "/v2/assets/audio/aurelia-reply-strike.ogg",
+        "/v2/assets/audio/aurelia-descent-strike.ogg",
+        "/v2/assets/audio/aurelia-phase.ogg",
+        "/v2/assets/audio/aurelia-stagger.ogg",
+        "/v2/assets/audio/aurelia-defeat.ogg",
+        "/v2/assets/audio/aurelia-seal.ogg",
+        "/v2/assets/audio/aurelia-hymn.ogg",
+        "/v2/assets/audio/sentinel-sweep.ogg",
+        "/v2/assets/audio/moth-ring.ogg",
+        "/v2/assets/audio/bed-spire.ogg",
+        "/v2/assets/audio/midas-slam.ogg",
+        "/v2/assets/audio/midas-weigh.ogg",
+        "/v2/assets/audio/midas-stamp.ogg",
+        "/v2/assets/audio/midas-collect.ogg",
+        "/v2/assets/audio/midas-dividend.ogg",
+        "/v2/assets/audio/midas-burst.ogg",
+        "/v2/assets/audio/midas-stagger.ogg",
+        "/v2/assets/audio/midas-defeat.ogg",
+        "/v2/assets/audio/midas-coin.ogg",
+        "/v2/assets/audio/midas-seal.ogg",
+        "/v2/assets/audio/bailiff-slam.ogg",
+        "/v2/assets/audio/shield.ogg",
+        "/v2/assets/audio/scarab-roll.ogg",
+        "/v2/assets/audio/bed-vault.ogg",
+        "/v2/assets/audio/obediah-sweep.ogg",
+        "/v2/assets/audio/obediah-weight.ogg",
+        "/v2/assets/audio/obediah-weight-land.ogg",
+        "/v2/assets/audio/obediah-hand.ogg",
+        "/v2/assets/audio/obediah-stopped.ogg",
+        "/v2/assets/audio/obediah-lower.ogg",
+        "/v2/assets/audio/obediah-stagger.ogg",
+        "/v2/assets/audio/obediah-sleep.ogg",
+        "/v2/assets/audio/obediah-wake.ogg",
+        "/v2/assets/audio/obediah-defeat.ogg",
+        "/v2/assets/audio/obediah-seal.ogg",
+        "/v2/assets/audio/custodian-swing.ogg",
+        "/v2/assets/audio/custodian-land.ogg",
+        "/v2/assets/audio/bed-cloister.ogg",
+        "/v2/assets/audio/music-title.ogg",
+        "/v2/assets/audio/music-hub-organ.ogg",
+        "/v2/assets/audio/music-hub-choir.ogg",
+        "/v2/assets/audio/music-malakor.ogg",
+        "/v2/assets/audio/music-aurelia.ogg",
+        "/v2/assets/audio/music-midas.ogg",
+        "/v2/assets/audio/music-obediah.ogg"
+      ],
+      "external": [],
+      "failed": []
+    }
+  }
+}

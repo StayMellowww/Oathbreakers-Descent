@@ -176,7 +176,7 @@ export function hubRoute() {
   descend(590, 120); mark("Back on the bridge", "choir-gallery", 120);
   climb(596, 644); mark("Pier stub C", "choir-gallery", 152);
   climb(652, 712); mark("Envy's tier", "choir-gallery", 184);
-  walk(744); mark("Envy's arch", "choir-gallery", 184, 744);
+  walk(748); mark("Envy's arch", "choir-gallery", 184, 748);
   descend(860, 288); walk(872); mark("Roland's desk station", "choir-gallery", 288, 872);
   walk(924);
   door(enter, "ring");

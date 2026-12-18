@@ -297,6 +297,26 @@ async function capture() {
     ["vault-chamber", "The Hoard Chamber: the hanging scale and the strongbox doors", "hub:hoard-chamber:250:312"],
     ["vault-flue-loft", "The Assayer's Loft: the flue's hatch, barred from the far side", "hub:assayers-loft:470:320"],
     // Milestone 4.7b: the Clockwork Cloister and the rope walk.
+    ["gardens-arch", "Choir Gallery: Envy's arch on its tier, the door into the Gardens", "hub:choir-gallery:748:184"],
+    ["gardens-terrace", "Pale Terrace: the arch door, the silver gate and the stair", "hub:pale-terrace:150:288"],
+    ["gardens-terrace-mirror", "Pale Terrace: the great mirror on the upper terrace", "hub:pale-terrace:632:240"],
+    ["gardens-terrace-wall", "Pale Terrace: the garden wall and the way on", "hub:pale-terrace:860:160"],
+    ["gardens-stair", "Reflecting Stair: the great flight", "hub:reflecting-stair:128:312"],
+    ["gardens-stair-top", "Reflecting Stair: the brackets under the opening", "hub:reflecting-stair:470:40"],
+    ["gardens-head", "Reflecting Stair head: the second flight and the broken bridge", "hub:reflecting-stair-head:300:320"],
+    ["gardens-head-bridge", "Reflecting Stair head: on the bridge's middle span", "hub:reflecting-stair-head:290:112"],
+    ["gardens-court", "Mirror Court: the shrine, the silver gate and the breach", "hub:mirror-court:180:264"],
+    ["gardens-court-fountain", "Mirror Court: the fountain, the bracket and the alcove", "hub:mirror-court:480:184"],
+    ["gardens-court-bowl", "Mirror Court: standing on the fountain's bowl", "hub:mirror-court:400:216"],
+    ["gardens-court-true", "Mirror Court: a true mirror shows the Vessel", "hub:mirror-court:714:264"],
+    ["gardens-court-true-east", "Mirror Court: a true mirror, the Vessel right of its middle", "hub:mirror-court:726:264"],
+    ["gardens-court-petal", "Mirror Court: petals drifting toward the false mirror", "hub:mirror-court:590:264:t116"],
+    ["gardens-court-false", "Mirror Court: the false mirror shows nothing", "hub:mirror-court:660:264"],
+    ["gardens-court-east", "Mirror Court: the stair and the way on to the Shattered Hall", "hub:mirror-court:886:216"],
+    ["gardens-corridor", "The Silvered Corridor: the long stair between its two gates", "hub:silvered-corridor:126:296"],
+    ["gardens-cell", "Behind the Glass: the mirror-maker's cell", "hub:behind-the-glass:300:288"],
+    ["gardens-hall", "The Shattered Hall: the great round mirror", "hub:shattered-hall:240:312"],
+    ["gardens-gate-barred", "Pale Terrace: the silver gate barred from the far side", "story:pale-terrace:150:288"],
     ["cloister-arch", "Undercroft: Sloth's arch on the quay, the door into the Cloister", "hub:undercroft:720:232"],
     ["cloister-court", "Sundial Court: the arch door and the arcade of bells", "hub:sundial-court:200:288"],
     ["cloister-court-dial", "Sundial Court: the sundial on its plinth", "hub:sundial-court:300:264"],
@@ -716,14 +736,16 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
     // The Vault's candidates, both live from the tell with 16 coins on the floor: Dividend in phase two, and a Collection.
     midas: "midas:dividend:dividendTell:2:250:x340:p2:c16", "midas-collect": "midas:collect:collectTell:2:250:x340:c16",
     // Obediah's candidates, both live from the tell in phase two: the Stopped Hour, and the Counterweight.
-    obediah: "obediah:stopped:stoppedTell:2:250:x491:p2", "obediah-weight": "obediah:weight:weightTell:2:250:x491:p2", shaft: "shaft" }[profileScene];
+    obediah: "obediah:stopped:stoppedTell:2:250:x491:p2", "obediah-weight": "obediah:weight:weightTell:2:250:x491:p2",
+    // The Gardens' two widest views of glass: Mirror Court from the fountain, and the Shattered Hall.
+    gardens: "hub:mirror-court:480:264", "gardens-hall": "hub:shattered-hall:240:312", shaft: "shaft" }[profileScene];
   await evaluate(`window.__oathM1.stage(${JSON.stringify(profileStage)})`);
   const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount}, ${JSON.stringify(profileScene)})`, Math.max(30000, frameCount * 110)) : null;
   const final = await snapshot();

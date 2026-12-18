@@ -351,9 +351,18 @@ function trialArch(rect, a, tick, state = { sealed: true }) {
     if (a.wing === 1) keystoneWings(rect, a.x, top - 3, hue, e * 0.6);
     else if (a.wing === 4) keystoneCrown(rect, a.x, top - 3, hue, e * 0.6);
     else if (a.wing === 3) keystoneGear(rect, a.x, top - 3, hue, e * 0.6);
+    else if (a.wing === 5) keystoneEye(rect, a.x, top - 3, hue, e * 0.6);
     else rect(a.x - 3, top + 1, 7, 1, hue, { z: 0.26, e: e * 0.6 });
-    if (a.wing !== 1 && a.wing !== 4 && a.wing !== 3) for (const [dx, dy, h] of [[-2, -2, 3], [-1, -4, 5], [0, -5, 6], [1, -3, 4], [2, -1, 2]]) rect(a.x + dx, top + dy, 1, h, hue, { z: 0.26, e });
+    if (![1, 3, 4, 5].includes(a.wing)) for (const [dx, dy, h] of [[-2, -2, 3], [-1, -4, 5], [0, -5, 6], [1, -3, 4], [2, -1, 2]]) rect(a.x + dx, top + dy, 1, h, hue, { z: 0.26, e });
   } else rect(a.x - 2, top - 2, 4, 5, hue.map(v => v * 0.7), { z: 0.26, e: 0.45 });
+}
+
+// Envy's keystone (4.8b): an open eye, as on the Door's medallion, its top row at y.
+function keystoneEye(rect, x, y, hue, e) {
+  const m = { z: 0.26, e }, dark = { z: 0.26 }, deep = hue.map(v => v * 0.25);
+  for (const [dy, hw] of [[2, 3], [3, 5], [4, 7], [5, 8], [6, 7], [7, 5], [8, 3]]) rect(x - hw, y + dy, hw * 2 + 1, 1, hue, m);
+  for (const [dy, hw] of [[4, 5], [5, 6], [6, 5]]) rect(x - hw, y + dy, hw * 2 + 1, 1, deep, dark);
+  rect(x - 1, y + 3, 3, 5, hue, m); rect(x, y + 4, 1, 3, deep, dark);
 }
 
 // Sloth's keystone (4.7b): a small cog with a stopped hand across it, its top row at y.

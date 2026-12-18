@@ -1920,6 +1920,198 @@ Object.assign(RECIPES, {
   },
 });
 
+// ---- The Mirror-Spire Gardens (Milestone 4.8b) -------------------------------------------------
+// A drowned garden city of glass: paler and bluer than the Cloister, spires with tall panes still
+// catching light, falls off broken aqueducts, weeping trees grown through the ruins.
+const gardensPal = { body: [0.40, 0.40, 0.62], bandColour: [0.71, 0.71, 0.92], skyBand: [0.72, 0.02, 0.5, 0.7], veil: true };
+// The Gardens' falls: thin veils of pale water with no dark edge. The body is uneven columns of three
+// tones, its outer ones broken, with long streaks running down it; it widens as it drops and breaks
+// into loose puffs of mist at `mistY`, always paler than the haze behind.
+function veilFall(L, x, top, bottom, w, tick, z, seed, mistY = bottom - 8) {
+  const cx = x + w / 2, span = bottom - top, half = w / 2 - 1;
+  const tones = [[mul(FALL_WATER, 0.92), 0.26], [FALL_WATER, 0.36], [mix(FALL_WATER, FOAM_WATER, 0.5), 0.38]];
+  for (let c = Math.ceil(-half); c <= half; c++) {
+    const rim = Math.abs(c) > half - 2, [color, e] = tones[rim ? 0 : Math.floor(hash(seed, c + 40) * 3)];
+    const drift = c / Math.max(1, half);
+    for (let y = 0; y < span; y += 8) {
+      // Breaks in the sheet fall with it: the rims are ragged, the body opens now and then.
+      if (hash(seed, c + 40, Math.floor((y - tick * 1.5) / 8)) < (rim ? 0.38 : 0.07)) continue;
+      L(Math.round(cx + c + drift * y / 90), top + y, 1, Math.min(8, span - y), color, { z, e });
+    }
+  }
+  for (let c = 0, n = Math.max(2, Math.round(w / 3)); c < n; c++) for (let k = 0, m = Math.ceil(span / 26); k < m; k++) {
+    const y = Math.round((hash(seed, c, k) * span + tick * (1.5 + hash(c, seed) * 0.8)) % span), len = Math.min(8 + Math.floor(hash(seed, c, k + 40) * 24), span - y);
+    L(Math.round(cx - half + 1 + (c + hash(seed, c, 3)) * (w - 3) / n), top + y, 1, len, FOAM_WATER, { z, e: 0.4 });
+  }
+  for (let k = 0; k < w * 2; k++) {
+    const u = hash(seed, k, 61) * 2 - 1, rise = hash(seed, k, 62), px = Math.round(cx + u * w * 1.6 + Math.sin(tick * 0.02 + k) * 1.5);
+    const y = Math.round(mistY + 2 - rise * 13 * (1 - Math.abs(u) * 0.6)), pw = 2 + Math.floor(hash(seed, k, 63) * 3);
+    L(px, y, pw, 2, mix(FALL_WATER, FOAM_WATER, 0.3), { z, e: 0.30 + 0.16 * (1 - rise) });
+  }
+}
+// A mirror spire: a tower whose face is one tall lancet of panes, some gone, some still bright.
+function mirrorSpire(L, x, base, w, h, t, seed) {
+  tower(L, x, base, w, h, t, seed, { tiers: 3, glow: 0, run: 4 });
+  const ww = Math.max(5, Math.round(w * 0.5)) | 1, wh = Math.round(h * 0.4), y0 = base - h + Math.round(h * 0.16), x0 = x - (ww >> 1);
+  const bright = mix(t.body, t.frost, 0.75), mid = mix(t.body, t.frost, 0.4);
+  archSpans(ww, wh).forEach((s, j) => {
+    if (!s) return;
+    L(x0 + s[0] - 1, y0 + j, s[1] - s[0] + 2, 1, t.rim, t.m);
+    for (let u = s[0]; u < s[1]; u++) {
+      const p = hash(seed, u >> 1, (j + u) >> 2);
+      L(x0 + u, y0 + j, 1, 1, u === ww >> 1 ? t.dark : p > 0.72 ? bright : p > 0.4 ? mid : t.deep, t.m);
+    }
+  });
+}
+// A pale weeping tree in the haze: a thin bent trunk under a dome of hanging strands.
+function farWillow(L, x, base, h, t, seed) {
+  const R = Math.round(h * 0.42), top = base - Math.round(h * 0.6), pale = mix(t.body, t.frost, 0.6), mid = mix(t.body, t.frost, 0.32);
+  for (let j = 0; j < base - top; j++) L(x + Math.round(2 * Math.sin(j * 0.12 + seed)), base - j - 1, j < 8 ? 4 : 3, 1, t.root, t.m);
+  for (let s = -R; s <= R; s += 2) {
+    const u = s / R, clump = hash(seed, Math.floor((s + R) / 7), 6);
+    if (clump < 0.12) continue;
+    const lobe = Math.max(...[[-0.6, 0.42, 0.18], [-0.05, 0.5, 0.34], [0.58, 0.44, 0.25]].map(([c, w, k]) => k * Math.sqrt(Math.max(0, 1 - ((u - c) / w) ** 2))));
+    const y = Math.round(top - lobe * h + hash(seed, s) * 4), len = Math.round(h * (0.12 + 0.36 * clump) * (0.8 + 0.3 * Math.abs(u)));
+    L(x + s, y, 2, len, hash(seed, s, 2) > 0.55 ? pale : mid, t.m); L(x + s, y + len, 1, 3, mid, t.m);
+  }
+}
+Object.assign(RECIPES, {
+  // Pale Terrace: the glass spires in the haze, the broken aqueduct pouring, a still canal behind
+  // the balustrade.
+  "pale-terrace": {
+    ...gardensPal, key: 160, pool: [0.40, 0.50, 0.62],
+    depths: [
+      L => ghostSpires(L.L, L.t, [[150, 40, -50], [420, 48, -90], [650, 36, -30]]),
+      L => {
+        const { t } = L;
+        mirrorSpire(L.L, 300, 310, 31, 230, t, 8101); mirrorSpire(L.L, 356, 310, 25, 180, t, 8102); mirrorSpire(L.L, 500, 310, 27, 206, t, 8103); mirrorSpire(L.L, 690, 310, 25, 220, t, 8104);
+        towerCity(L.L, t, 8105, [[150, 19, 150, 1], [596, 17, 160, 1]]);
+        mist(L.L, 0, 960, 232);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 120, 520, 156, 360, t, 8111, { bay: 42, pier: 8, tiers: 1, rail: true, spouts: [506], ends: [true, true] });
+        aqueduct(L.L, 586, 860, 150, 360, t, 8112, { bay: 42, pier: 8, tiers: 1, rail: true, spouts: [], ends: [true, true] });
+        roots(L.L, 130, 480, 160, 54, t, 8113); roots(L.L, 600, 840, 154, 60, t, 8114);
+        mist(L.L, 0, 960, 256);
+      },
+      L => {
+        const { t } = L;
+        farWillow(L.L, 210, 262, 92, t, 8121); farWillow(L.L, 560, 250, 84, t, 8122);
+        rubble(L.L, 40, 900, 262, t, 8123); riverBed(L.L, 0, 1000, 262, t);
+        mist(L.L, 0, 960, 292);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[500, 162, 256, 14, 244]] }, { depth: 3, river: [0, 1000, 262] }],
+  },
+  // Reflecting Stair: one thin fall down the whole stack, over the glass city.
+  "reflecting-stair": {
+    ...gardensPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[190, 40, -80], [280, 34, -20]]),
+      L => { const { t } = L; mirrorSpire(L.L, 180, 330, 27, 220, t, 8131); mirrorSpire(L.L, 262, 330, 23, 170, t, 8132); mist(L.L, 0, 700, 250); },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 120, 340, 150, 400, t, 8141, { bay: 38, pier: 8, tiers: 2, spouts: [], ends: [true, true] });
+        roots(L.L, 130, 330, 154, 60, t, 8142);
+        mist(L.L, 0, 700, 280);
+      },
+      L => { const { t } = L; farWillow(L.L, 176, 300, 76, t, 8151); mist(L.L, 0, 700, 300); },
+    ],
+    hang: [],
+    water: [{ depth: 3, falls: [[272, 50, 292, 14, 270]] }],
+  },
+  "reflecting-stair-head": {
+    ...gardensPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[150, 38, -60], [300, 44, -90]]),
+      L => { const { t } = L; mirrorSpire(L.L, 146, 330, 27, 250, t, 8161); mirrorSpire(L.L, 306, 330, 25, 200, t, 8162); mist(L.L, 0, 700, 236); },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 90, 350, 190, 400, t, 8171, { bay: 38, pier: 8, tiers: 1, rail: true, spouts: [], ends: [true, true] });
+        roots(L.L, 100, 330, 194, 50, t, 8172);
+        mist(L.L, 0, 700, 280);
+      },
+      L => { const { t } = L; drain(L.L, 276, 44, 26, t); farWillow(L.L, 150, 310, 80, t, 8181); mist(L.L, 0, 700, 330); },
+    ],
+    hang: [],
+    water: [{ depth: 3, falls: [[272, 50, 320, 14, 306]] }],
+  },
+  // Mirror Court: the far spires, the aqueduct's falls and the pool through the arches and breach.
+  "mirror-court": {
+    ...gardensPal, key: 100, pool: [0.40, 0.50, 0.62],
+    depths: [
+      L => ghostSpires(L.L, L.t, [[200, 40, -60], [390, 48, -90], [700, 40, -50]]),
+      L => {
+        const { t } = L;
+        mirrorSpire(L.L, 396, 310, 33, 250, t, 8201); mirrorSpire(L.L, 226, 310, 25, 210, t, 8202); mirrorSpire(L.L, 504, 310, 29, 214, t, 8203);
+        towerCity(L.L, t, 8204, [[190, 17, 110, 1], [430, 15, 160], [472, 15, 150, 1]]);
+        mist(L.L, 0, 960, 220);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 160, 372, 136, 360, t, 8211, { bay: 40, pier: 8, tiers: 1, rail: true, spouts: [360], ends: [true, true] });
+        aqueduct(L.L, 470, 640, 158, 360, t, 8212, { bay: 40, pier: 8, tiers: 1, spouts: [556], ends: [true, true] });
+        roots(L.L, 170, 350, 140, 50, t, 8213); roots(L.L, 480, 630, 162, 44, t, 8214);
+        mist(L.L, 0, 960, 244);
+      },
+      L => {
+        const { t } = L;
+        farWillow(L.L, 246, 240, 70, t, 8221); farWillow(L.L, 600, 246, 70, t, 8222);
+        riverBed(L.L, 0, 1100, 244, t); rubble(L.L, 100, 900, 244, t, 8223);
+        mist(L.L, 0, 960, 280);
+      },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[354, 142, 246, 13, 236], [550, 164, 246, 12, 236]] }, { depth: 3, river: [0, 1100, 244] }],
+  },
+  "silvered-corridor": {
+    ...gardensPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[60, 34, -40], [600, 30, -60]]),
+      L => { const { t } = L; mirrorSpire(L.L, 50, 300, 25, 220, t, 8231); mirrorSpire(L.L, 610, 300, 17, 250, t, 8232); mist(L.L, 0, 700, 200); },
+      L => { const { t } = L; aqueduct(L.L, 10, 160, 130, 360, t, 8241, { bay: 36, pier: 8, tiers: 1, spouts: [78], ends: [true, true] }); mist(L.L, 0, 700, 226); },
+      L => { const { t } = L; farWillow(L.L, 36, 224, 60, t, 8251); mist(L.L, 0, 700, 240); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[73, 136, 220, 10, 210]] }],
+  },
+  "behind-the-glass": {
+    ...gardensPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[366, 34, 60]]),
+      L => { const { t } = L; mirrorSpire(L.L, 358, 280, 19, 140, t, 8261); mist(L.L, 0, 700, 200); },
+      L => { const { t } = L; aqueduct(L.L, 330, 400, 116, 360, t, 8265, { bay: 36, pier: 8, tiers: 1, spouts: [380], ends: [true, true] }); mist(L.L, 0, 700, 214); },
+      L => { mist(L.L, 0, 700, 222); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[376, 122, 214, 7, 204]] }],
+  },
+  // The Shattered Hall: ruined spires, roots and a fall through the broken round glass.
+  "shattered-hall": {
+    ...gardensPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[270, 40, -40], [370, 44, -70]]),
+      L => {
+        const { t } = L;
+        mirrorSpire(L.L, 382, 300, 27, 250, t, 8271); mirrorSpire(L.L, 296, 300, 23, 210, t, 8272);
+        towerCity(L.L, t, 8273, [[244, 17, 110, 1], [336, 13, 130]]);
+        mist(L.L, 0, 700, 196);
+      },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 200, 356, 136, 360, t, 8281, { bay: 36, pier: 8, tiers: 1, spouts: [344], ends: [true, true] });
+        roots(L.L, 210, 350, 140, 40, t, 8282);
+        mist(L.L, 0, 700, 220);
+      },
+      L => { const { t } = L; farWillow(L.L, 250, 250, 70, t, 8291); mist(L.L, 0, 700, 244); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[339, 142, 226, 11, 214]] }],
+  },
+});
+
 // Paint the room's backdrop: each depth from its cache, then its animated water, with the chains
 // after the aqueduct depth.
 export function paintBackdrop(at, room, tick) {
@@ -1942,7 +2134,8 @@ export function paintBackdrop(at, room, tick) {
     for (const w of recipe.water.filter(w => w.depth === i)) {
       for (const [k, [x, top, bottom, width, soft]] of (w.falls ?? []).entries()) {
         if (x + width < x0 || x > x1) continue;
-        if (w.slag) waterfall(L, x, top, bottom, width, tick, Math.max(0.5, t.z - 0.12), room.width + k * 7 + i, 0.5, SLAG);
+        if (recipe.veil) veilFall(L, x, top, bottom, width, tick, Math.max(0.5, t.z - 0.16), room.width + k * 7 + i, soft);
+        else if (w.slag) waterfall(L, x, top, bottom, width, tick, Math.max(0.5, t.z - 0.12), room.width + k * 7 + i, 0.5, SLAG);
         else waterfall(L, x, top, bottom, width, tick, Math.max(0.5, t.z - 0.16), room.width + k * 7 + i, 0.3, undefined, soft);
       }
       if (w.river) river(L, w.river[0], w.river[1], w.river[2], tick, w.slag ? { ...t, water: SLAG.foam } : t, room.width + i, w.river[3]);

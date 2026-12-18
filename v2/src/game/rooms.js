@@ -17,6 +17,9 @@ import {
 import {
   counterweightStairGrid, counterweightStairHeadGrid, dormitoryGrid, keepersWorkshopGrid, sleepingGalleryGrid, sundialCourtGrid,
 } from "./cloister-grids.js";
+import {
+  behindTheGlassGrid, mirrorCourtGrid, paleTerraceGrid, reflectingStairGrid, reflectingStairHeadGrid, shatteredHallGrid, silveredCorridorGrid,
+} from "./gardens-grids.js";
 
 export const ROOM_SEED = 0;
 const size = CONFIG.tileSize;
@@ -88,10 +91,12 @@ const layouts = {
       2: { to: "ring", door: 4, mode: "enter", face: -1 },
       // Pride's arch (4.5b): an enter door into the Gilded Spire, a paid gate like the Wrath arch.
       3: { to: "pilgrim-landing", door: 1, mode: "enter", face: 1, wing: 1 },
+      // Envy's arch (4.8b): an enter door into the Mirror-Spire Gardens, a paid gate.
+      4: { to: "pale-terrace", door: 1, mode: "enter", face: 1, wing: 5 },
     },
     npcs: [{ id: "vespera", name: "Vespera", station: "perch", x: 480, feet: 120, face: -1 },
       { id: "roland", name: "Roland", station: "desk", x: 872, feet: 288, face: -1 }],
-    arches: [{ id: "pride", x: 164, feet: 160, wing: 1 }, { id: "envy", x: 744, feet: 184 }],
+    arches: [{ id: "pride", x: 164, feet: 160, wing: 1 }, { id: "envy", x: 748, feet: 184, wing: 5 }],
     // Pride's Relic altar (4.5e), on the tier's east end beside the arch.
     altars: [{ wing: 1, x: 200, feet: 160 }],
     pools: [{ x0: 216, x1: 688, line: 300 }],
@@ -380,7 +385,67 @@ const layouts = {
     // Obediah (4.7d), asleep on his key east of the pendulum until the Vessel crosses the room.
     actors: [{ id: "obediah", kind: "obediah", x: 420, feet: 312, face: -1 }],
   },
-
+  // Milestone 4.8b: the Envy wing, the Mirror-Spire Gardens (docs/design/WORLD.md,
+  // refs/locked/gardens-*.png). Ascended: the pale terrace, the reflecting stair up two storeys, the
+  // court of mirrors and the Shattered Hall. Off the court, a cell behind a false mirror, and the
+  // silvered corridor (passage 5-5) back down to the terrace.
+  "pale-terrace": {
+    name: "Pale Terrace", grid: paleTerraceGrid, art: "gardens", wing: 5,
+    doors: {
+      1: { to: "choir-gallery", door: 4, mode: "enter", face: 1 },
+      2: { to: "reflecting-stair", door: 1, mode: "walk", face: 1 },
+      // The silver gate: in the story it stays latched until the Vessel first comes down the corridor.
+      3: { to: "silvered-corridor", door: 2, mode: "enter", face: 1, latch: "5-5" },
+    },
+    climbs: [{ name: "Garden wall, west face", x: 768, side: 1, from: 240, to: 160 }],
+  },
+  "reflecting-stair": {
+    name: "Reflecting Stair", grid: reflectingStairGrid, art: "gardens", wing: 5, above: "reflecting-stair-head",
+    doors: { 1: { to: "pale-terrace", door: 2, mode: "walk", face: -1 } },
+    climbs: [
+      { name: "Stair's west ledge, east face", x: 112, side: -1, from: 312, to: 160 },
+      { name: "Mirror wall, west face", x: 512, side: 1, from: 184, to: 72 },
+    ],
+  },
+  "reflecting-stair-head": {
+    name: "Reflecting Stair, Head", grid: reflectingStairHeadGrid, art: "gardens", wing: 5, below: "reflecting-stair",
+    doors: { 2: { to: "mirror-court", door: 1, mode: "walk", face: 1 } },
+    climbs: [{ name: "Shaft's west wall, ledge", x: 8, side: -1, from: 224, to: 144 }],
+  },
+  "mirror-court": {
+    name: "Mirror Court", grid: mirrorCourtGrid, art: "gardens", wing: 5,
+    doors: {
+      1: { to: "reflecting-stair-head", door: 2, mode: "walk", face: -1 },
+      2: { to: "shattered-hall", door: 1, mode: "walk", face: 1 },
+      // The false mirror: the one glass that shows no reflection of the Vessel.
+      3: { to: "behind-the-glass", door: 1, mode: "enter", face: 1 },
+      4: { to: "silvered-corridor", door: 1, mode: "enter", face: 1, gate: "silver" },
+    },
+    climbs: [],
+    rest: { x: 120, feet: 264 },
+  },
+  "silvered-corridor": {
+    name: "The Silvered Corridor", grid: silveredCorridorGrid, art: "gardens", wing: 5,
+    doors: {
+      1: { to: "mirror-court", door: 4, mode: "enter", face: -1, gate: "silver" },
+      // The latch side: coming out onto the terrace unbars its gate for good.
+      2: { to: "pale-terrace", door: 3, mode: "enter", face: 1, latch: "5-5", latchSide: true },
+    },
+    climbs: [],
+  },
+  "behind-the-glass": {
+    name: "Behind the Glass", grid: behindTheGlassGrid, art: "gardens", wing: 5,
+    doors: { 1: { to: "mirror-court", door: 3, mode: "enter", face: 1 } },
+    climbs: [],
+  },
+  "shattered-hall": {
+    name: "The Shattered Hall", grid: shatteredHallGrid, art: "gardens", wing: 5,
+    doors: { 1: { to: "mirror-court", door: 2, mode: "walk", face: -1 } },
+    climbs: [
+      { name: "Shattered Hall west wall, ledge", x: 32, side: -1, from: 312, to: 232 },
+      { name: "Shattered Hall east wall, ledge", x: 608, side: 1, from: 312, to: 232 },
+    ],
+  },
 };
 export const ROOM_IDS = Object.keys(layouts);
 

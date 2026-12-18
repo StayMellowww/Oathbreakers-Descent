@@ -950,3 +950,8 @@
 - The owner approved the batch (2026-12-17). It ran after the FAL balance was refilled, for about $0.64.
 - An independent critic picked a study for each of the seven subjects; they are locked in `refs/locked/`. [Review](../docs/reviews/m04-gardens-references.md)
 - The owner approved 4.8a (2026-12-18).
+- 4.8b: built the seven Gardens rooms, Envy's arch in the Choir Gallery, and the silvered corridor (passage 5-5), latched from the corridor's side. [Review](../docs/reviews/m04-gardens-rooms.md)
+- True mirrors reflect the Vessel. The likeness stands 12 px to the side with more glass and slides across at 3 px a tick when he passes the middle (by 3 px, so it never flickers). The false mirror never reflects him.
+- Tuned while proving it: the Shattered Hall's ledges stand 80 px up (one kick; the east one took 20 kicks before), and the corridor's narrowest mirror is 32 px wide, not 28.
+- The Gardens' falls have their own renderer (`veilFall`). Other wings' falls are unchanged.
+- `capture.mjs` gained 20 `gardens-*` scenes and the `gardens` and `gardens-hall` profile scenes.

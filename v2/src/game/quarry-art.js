@@ -15,6 +15,7 @@ import { arch, archSpans, chain, hangingLantern, hash, IRON, masonry, swingLante
 import { SPIRE_ROOMS } from "./spire-art.js";
 import { VAULT_ROOMS, flueHatch } from "./vault-art.js";
 import { CLOISTER_ROOMS, ropeGate } from "./cloister-art.js";
+import { GARDENS_ROOMS, silverGate } from "./gardens-art.js";
 import { gateBarred } from "./altar.js";
 import { blocks, pierced as pierceWall } from "./ring-art.js";
 import { stairRubble, supportShelves } from "./hub-dressing.js";
@@ -689,7 +690,7 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
       } else rect(x, y, w, h, c, m);
     };
     spec.paint.call(ctx, { rect: clipped, room, tick, kit: KIT });
-  } else spec.paint.call(ctx, { rect, room, tick, kit: KIT });
+  } else spec.paint.call(ctx, { rect, room, tick, kit: KIT, game });
   cracksAndChips(rect, room);
   hangingMoss(rect, room);
   faceMoss(rect, room);
@@ -705,14 +706,14 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   drawClaim(rect, game);
   paintSaints(rect, game);
   // The paired passages' ends draw themselves, with the Up chevron only while unbarred: the assay
-  // flue's hatches (4.6b) and the rope walk's gates (4.7b).
-  for (const d of room.doors) if (d.latch) {
+  // flue's hatches (4.6b), the rope walk's gates (4.7b) and the silver gates (4.8b).
+  for (const d of room.doors) if (d.latch || d.gate) {
     const barred = gateBarred(game, d);
-    (d.latch === "1-3" ? ropeGate : flueHatch)(rect, d, barred);
+    (d.latch === "1-3" ? ropeGate : d.latch === "5-5" || d.gate === "silver" ? silverGate : flueHatch)(rect, d, barred);
     if (!barred && player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2) chevron(rect, { x: d.x, mode: "enter" }, d.feet - 58, tick, true);
   }
   for (const d of room.doors) if (room.sealed) portcullis(rect, d, tick - (room.sealedAt ?? tick), ARENA_DOOR);
-  else if (!spec.gates?.includes(d.id) && !d.latch) door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
+  else if (!spec.gates?.includes(d.id) && !d.latch && !d.gate) door(rect, d, tick, player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2);
   for (const l of ctx.lanterns) hangingLantern(rect, l, tick);
   batch.layer(0.15, 0);
   paintPlayer();
@@ -797,9 +798,9 @@ export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.cam
 }
 
 export const QUARRY_ROOMS = Object.keys(ROOMS);
-// Every room this pipeline paints: the quarry's, the Gilded Spire's (4.5b), the Vault's (4.6b) and
-// the Cloister's (4.7b).
-const SPECS = { ...ROOMS, ...SPIRE_ROOMS, ...VAULT_ROOMS, ...CLOISTER_ROOMS };
+// Every room this pipeline paints: the quarry's, the Gilded Spire's (4.5b), the Vault's (4.6b),
+// the Cloister's (4.7b) and the Gardens' (4.8b).
+const SPECS = { ...ROOMS, ...SPIRE_ROOMS, ...VAULT_ROOMS, ...CLOISTER_ROOMS, ...GARDENS_ROOMS };
 
 // ---- Teachers (Milestone 3.5) ------------------------------------------------------------------
 

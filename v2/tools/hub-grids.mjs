@@ -64,6 +64,7 @@ const out = {};
   r.fill(86, 23, 100, 35);               // Envy tier (184)
   r.mark(4, 35, "1").mark(115, 35, "2").mark(8, 35, "S");
   r.mark(20, 19, "3");                   // Pride arch: the door into the Gilded Spire (4.5b)
+  r.mark(93, 22, "4");                   // Envy arch: the door into the Mirror-Spire Gardens (4.8b)
   out.choirGalleryGrid = r.text();
 }
 // Undercroft: the public stair from the Ring deck lands on the west; steps down to the water
