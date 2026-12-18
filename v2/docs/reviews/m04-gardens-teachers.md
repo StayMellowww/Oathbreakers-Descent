@@ -67,4 +67,4 @@ After round 2 the builder closed the head as it straightens, brought the blade u
 
 ## Owner's decision
 
-Awaiting approval.
+Approved 2026-12-18, including that two jumping strikes from the slab may kill the folded Moth before it sweeps.
