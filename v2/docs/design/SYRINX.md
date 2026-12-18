@@ -1,6 +1,9 @@
-# Syrinx, the Silver Shadow · design (proposed, 4.8d)
+# Syrinx, the Silver Shadow · design (approved, 4.8d)
 
-**Status:** proposed 2026-12-18. It awaits the owner's approval, and nothing here is built.
+**Status:** approved by the owner (2026-12-18), with all three proposed choices:
+1. A reflection splits off on the first hit of each exchange.
+2. It takes the Vessel's shape.
+3. Breaking the last one makes her flinch.
 
 **Inputs:**
 - the BOSSES formula, and its hook for her: a fast duel on foot; each clean hit splits off a reflection that copies the Vessel's last moves; a pogo breaks it and restores the duel;
@@ -114,7 +117,7 @@ Run with the real controller in the Shattered Hall at zero Relics, against stand
 - **Through the Glass:** the mask can be told from the empty outlines at 640 × 360 with no HUD.
 - **Her body** never pins the Vessel against a wall without an answer.
 
-## Open choices for the owner
+## The choices put to the owner (all approved as proposed)
 
 1. **When a reflection splits off.** Proposed: on the first hit of each exchange, so every player meets the gimmick and a combo costs only one. The other choice is only on greedy hits, struck while she is attacking. That punishes carelessness more directly, but a careful player might never see a reflection.
 2. **Whose shape it takes.** Proposed: the Vessel's, as above. The other choice is Syrinx's own shape, as the studies drew it. It would look grander, but it could not be broken by a pogo.
