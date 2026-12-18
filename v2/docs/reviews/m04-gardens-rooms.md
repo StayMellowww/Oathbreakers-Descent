@@ -39,12 +39,12 @@ The corridor joins Mirror Court to Pale Terrace, inside the wing. In the story t
 
 ## Performance
 
-600 frames each, nothing else running, on the owner's machine. The Head's fall light was dimmed after these runs; neither profiled room changed.
+600 frames each, nothing else running, on the owner's machine. Retaken in 4.8c (2026-12-18): the first Mirror Court run paced into the fountain, so it hardly scrolled the room. These include the rooms' enemies.
 
 | Scene | CPU p50 / p99 | GPU p50 / p99 | Frames of 25 ms or more |
 | --- | --- | --- | --- |
-| Mirror Court | 2.1 / 2.7 ms | 0.6 / 4.6 ms | 0 |
-| The Shattered Hall | 1.5 / 1.8 ms | 1.3 / 7.4 ms | 0 |
+| Mirror Court | 2.3 / 3.1 ms | 0.6 / 6.2 ms | 0 |
+| The Shattered Hall | 1.5 / 1.9 ms | 1.1 / 6.1 ms | 0 |
 
 ## Layout changes made while proving it
 

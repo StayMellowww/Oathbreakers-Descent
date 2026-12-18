@@ -10,6 +10,7 @@ import { MOVE, hitsBox, perTick, rect } from "../engine/physics.js";
 import { MOTH, SENTINEL, mothInit, mothThink, sentinelBox, sentinelThink } from "./spire-actors.js";
 import { BAILIFF, SCARAB, bailiffShielded, bailiffThink, scarabHarmless, scarabThink } from "./vault-actors.js";
 import { CUSTODIAN, custodianThink } from "./cloister-actors.js";
+import { MIRROR_MOTH, SENTRY, mirrorMothGone, mirrorMothHarmless, mirrorMothInit, mirrorMothThink, sentryBox, sentryHelmed, sentryShielded, sentryThink } from "./gardens-actors.js";
 import { V as OBEDIAH, OBEDIAH_FRAME, obediahDefeated, obediahGuarded, obediahHarmless, obediahInit, obediahSpend, obediahThink } from "./obediah.js";
 import { M as MALAKOR, MALAKOR_LAST_LINE, malakorBox, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
 import { A, AURELIA_FRAME, aureliaDefeated, aureliaFall, aureliaInit, aureliaSpend, aureliaThink } from "./aurelia.js";
@@ -38,6 +39,10 @@ export const KINDS = {
   scarab: { w: SCARAB.w, h: SCARAB.h, hp: SCARAB.hp, contact: 1, heavy: true, think: scarabThink, harmless: scarabHarmless },
   // The Cloister's enemy (4.7c, cloister-actors.js). 5 Oathblade hits. The Bell Moth returns as `moth`.
   custodian: { w: CUSTODIAN.w, h: CUSTODIAN.h, hp: CUSTODIAN.hp, contact: 1, heavy: true, think: custodianThink },
+  // The Gardens' enemies (4.8c, gardens-actors.js). 4 and 2 Oathblade hits. The Sentry's guard turns
+  // strikes from the front; the Moth is harmless while it is only a line.
+  "glass-sentry": { w: SENTRY.w, h: SENTRY.h, hp: SENTRY.hp, contact: 1, heavy: true, think: sentryThink, box: sentryBox, shield: sentryShielded, helm: sentryHelmed },
+  "mirror-moth": { w: MIRROR_MOTH.w, h: MIRROR_MOTH.h, hp: MIRROR_MOTH.hp, contact: 1, heavy: true, kinematic: true, think: mirrorMothThink, init: mirrorMothInit, harmless: mirrorMothHarmless, guarded: mirrorMothGone },
   aurelia: { w: A.standing[0], h: A.standing[1], hp: A.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: AURELIA_FRAME, init: aureliaInit, think: aureliaThink, onDeath: aureliaDefeated, fallen: aureliaFall,
     guarded: a => a.state === "dormant", spend: aureliaSpend, claim: true },
@@ -83,6 +88,8 @@ export class Actor {
   get canTakeHit() { return this.alive && !this.spec.guarded?.(this); }
   // A shield turns the Vessel's strikes (weapons.js strikeTarget) unless the weapon pierces it.
   get shielded() { return Boolean(this.spec.shield?.(this)); }
+  // A guarded head turns the pogo too (player.js); most kinds have none.
+  get helmed() { return Boolean(this.spec.helm?.(this)); }
   // Gone from the room: dead and faded out.
   get gone() { return !this.alive && this.dying <= 0; }
 

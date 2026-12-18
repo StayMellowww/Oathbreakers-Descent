@@ -163,6 +163,14 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       // Each stage starts with the shrines cold: a shrine lit by an earlier stage would carry over.
       if (!game.story) { game.kindled = new Set(); game.kindledAt = null; game.shrine = null; }
       for (let i = 0; i < ticks; i++) game.step({ move: 0 });
+      // foe-<state>-<timer>: run on, the Vessel still and kept whole, to that tick of the room's enemy.
+      const foe = flags.find(f => f.startsWith("foe-"))?.split("-");
+      if (foe) {
+        const a = game.room.actors[0];
+        if (flags.includes("strike")) game.step({ move: 0, command: "attack" });
+        for (let i = 0; i < 1500 && !(a.state === foe[1] && a.timer >= Number(foe[2])); i++) { player.hp = 3; game.step({ move: 0 }); }
+        if (a.state !== foe[1]) throw new Error(`The enemy never reached ${name}`);
+      }
       const ride = Number(flags.find(f => /^ride\d+$/.test(f))?.slice(4) ?? -1);
       if (ride >= 0) { game.step({ move: 0, up: true }); for (let i = 0; i < ride; i++) game.step({ move: 0 }); }
       game.camera.reset(game.room, game.player);
@@ -551,13 +559,16 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         : scene === "midas" ? "midas:dividend:dividendTell:2:250:x340:p2:c16" : scene === "midas-collect" ? "midas:collect:collectTell:2:250:x340:c16"
         // Obediah's two candidates, both phase two and live from the tell: the Stopped Hour let go, and the Counterweight.
         : scene === "obediah" ? "obediah:stopped:stoppedTell:2:250:x491:p2" : scene === "obediah-weight" ? "obediah:weight:weightTell:2:250:x491:p2"
-        : scene === "gardens" ? "hub:mirror-court:480:264" : scene === "gardens-hall" ? "hub:shattered-hall:240:312" : "shaft");
+        : scene === "gardens" ? "hub:mirror-court:480:264" : scene === "gardens-hall" ? "hub:shattered-hall:240:312"
+        // The Gardens' enemies, live (4.8c).
+        : scene === "gardens-moth" ? "hub:mirror-court:620:264" : scene === "gardens-sentry" ? "hub:pale-terrace:520:240" : "shaft");
+      const gardens = { gardens: [462, 730], "gardens-hall": [60, 580], "gardens-moth": [590, 636], "gardens-sentry": [470, 620] }[scene];
       let direction = 1;
       // The ring run walks the bridge deck between the terrace and the stair, past the Ring and font.
       // The hub run crosses the whole Choir Gallery floor, so the camera scrolls end to end.
-      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : boss ? [120, 520] : aurelia ? [100, 540] : midas || obediah ? [150, 500] : [380, 600];
+      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : boss ? [120, 520] : aurelia ? [100, 540] : midas || obediah ? [150, 500] : gardens ?? [380, 600];
       test.input = () => {
-        if (boss || aurelia || midas || obediah) game.player.invul = 2;
+        if (boss || aurelia || midas || obediah || gardens) game.player.invul = 2;
         if (game.player.x >= right) direction = -1;
         if (game.player.x <= left) direction = 1;
         return { move: direction };

@@ -398,6 +398,8 @@ const layouts = {
       3: { to: "silvered-corridor", door: 2, mode: "enter", face: 1, latch: "5-5" },
     },
     climbs: [{ name: "Garden wall, west face", x: 768, side: 1, from: 240, to: 160 }],
+    // The Glass Sentry (4.8c) keeps the upper terrace; its blade never reaches the stair or the wall.
+    actors: [{ id: "sentry-terrace", kind: "glass-sentry", x: 600, feet: 240, face: -1, patrol: [488, 660] }],
   },
   "reflecting-stair": {
     name: "Reflecting Stair", grid: reflectingStairGrid, art: "gardens", wing: 5, above: "reflecting-stair-head",
@@ -423,6 +425,8 @@ const layouts = {
     },
     climbs: [],
     rest: { x: 120, feet: 264 },
+    // The Mirror Moth (4.8c), a thin line of silver in the alcove.
+    actors: [{ id: "moth-mirror", kind: "mirror-moth", x: 552, feet: 120, face: -1, patrol: [524, 640] }],
   },
   "silvered-corridor": {
     name: "The Silvered Corridor", grid: silveredCorridorGrid, art: "gardens", wing: 5,

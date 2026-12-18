@@ -152,6 +152,13 @@ export const FOLEY = {
   "custodian-swing": (a) => { a.hiss(900, 2600, .1, .18); a.glide(200, 120, .03, 0, .18, "sine"); },
   "custodian-rewind": (a) => { for (const t of [0, .09]) { a.tone(1300, .02, t, .05, "square", a.combat); a.hiss(3400, 1800, .03, .05); } a.glide(70, 110, .03, .12, .3, "triangle"); },
   "custodian-land": (a) => { a.tone(62, .16, 0, .3, "sine", a.combat); a.tone(410, .05, 0, .5, "sine", a.combat); a.tone(1030, .02, 0, .3, "sine", a.combat); a.hiss(1100, 160, .14, .2); },
+  // 4.8c: the Glass Sentry (a blade drawn over glass, rising; a thin whip of air) and the Mirror Moth
+  // (three rising glass notes, a rush of wings, one note folding shut). Recordings belong to 4.8f.
+  "sentry-tell": (a) => { a.glide(880, 1980, .035, 0, .42, "sine"); a.hiss(5200, 6800, .02, .4); a.tone(2640, .03, .4, .12, "sine", a.combat); },
+  "sentry-thrust": (a) => { a.hiss(6200, 2400, .1, .12); a.glide(1500, 700, .04, 0, .12, "triangle"); },
+  "mirror-moth-tell": (a) => { [1760, 2217, 2794].forEach((f, i) => a.tone(f, .03, i * .16, .3, "sine", a.combat)); },
+  "mirror-moth-sweep": (a) => { a.hiss(4200, 900, .09, .34); a.glide(1900, 900, .03, 0, .3, "sine"); },
+  "mirror-moth-fold": (a) => { a.tone(1480, .03, 0, .25, "sine", a.combat); a.hiss(3000, 5200, .03, .12); },
   // 4.7d: Obediah. The pendulum's tick and tock (quiet; the tempo heard), a ratchet as the key goes
   // back, a heavy chain wound up for the Counterweight, a chime as the hour hand swings round, a
   // held high note while the pendulum is caught, and a long run of chain as it is lowered.

@@ -309,6 +309,22 @@ async function capture() {
     ["gardens-court-fountain", "Mirror Court: the fountain, the bracket and the alcove", "hub:mirror-court:480:184"],
     ["gardens-court-bowl", "Mirror Court: standing on the fountain's bowl", "hub:mirror-court:400:216"],
     ["gardens-court-true", "Mirror Court: a true mirror shows the Vessel", "hub:mirror-court:714:264"],
+    // 4.8c: the Glass Sentry's beats and the Mirror Moth's.
+    ["gardens-sentry-guard", "Pale Terrace: the Glass Sentry on guard, keeping its measure", "hub:pale-terrace:430:240:t1:foe-guard-60"],
+    ["gardens-sentry-mirror", "Pale Terrace: the Sentry on guard before the great mirror", "hub:pale-terrace:700:240:t1:foe-guard-60"],
+    ["gardens-sentry-parry", "Pale Terrace: a strike turned on its guard", "hub:pale-terrace:580:240:t1:strike:foe-tell-2"],
+    ["gardens-sentry-riposte", "Pale Terrace: the quicker tell a turned strike draws", "hub:pale-terrace:580:240:t1:strike:foe-tell-24"],
+    ["gardens-sentry-tell", "Pale Terrace: the rapier drawn back, the glint running to its point", "hub:pale-terrace:520:240:t1:foe-tell-34"],
+    ["gardens-sentry-thrust", "Pale Terrace: the thrust, long and level (jump it)", "hub:pale-terrace:520:240:t1:foe-thrust-6"],
+    ["gardens-sentry-recover", "Pale Terrace: the punish, the arm out and the point down", "hub:pale-terrace:520:240:t1:foe-recover-18"],
+    ["gardens-sentry-rise", "Pale Terrace: straightening, the blade already back on guard", "hub:pale-terrace:520:240:t1:foe-rise-5"],
+    ["gardens-moth-folded", "Mirror Court: the Mirror Moth folded, one thin line in the alcove", "hub:mirror-court:620:264:t1:foe-folded-30"],
+    ["gardens-moth-shimmer", "Mirror Court: the shimmer at the line's head", "hub:mirror-court:620:264:t1:foe-shimmer-20"],
+    ["gardens-moth-curve", "Mirror Court: the wings opening, glints along the curve it will take", "hub:mirror-court:620:264:t1:foe-shimmer-40"],
+    ["gardens-moth-first", "Mirror Court: the sweep's first tick", "hub:mirror-court:620:264:t1:foe-sweep-0"],
+    ["gardens-moth-sweep", "Mirror Court: the sweep", "hub:mirror-court:620:264:t1:foe-sweep-22"],
+    ["gardens-moth-hang", "Mirror Court: the punish, the wings open", "hub:mirror-court:620:264:t1:foe-hang-20"],
+    ["gardens-moth-slab", "Mirror Court: the curve onto the alcove's own slab", "hub:mirror-court:560:152:t1:foe-shimmer-40"],
     ["gardens-court-true-east", "Mirror Court: a true mirror, the Vessel right of its middle", "hub:mirror-court:726:264"],
     ["gardens-court-petal", "Mirror Court: petals drifting toward the false mirror", "hub:mirror-court:590:264:t116"],
     ["gardens-court-false", "Mirror Court: the false mirror shows nothing", "hub:mirror-court:660:264"],
@@ -736,7 +752,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -745,7 +761,7 @@ async function capture() {
     // Obediah's candidates, both live from the tell in phase two: the Stopped Hour, and the Counterweight.
     obediah: "obediah:stopped:stoppedTell:2:250:x491:p2", "obediah-weight": "obediah:weight:weightTell:2:250:x491:p2",
     // The Gardens' two widest views of glass: Mirror Court from the fountain, and the Shattered Hall.
-    gardens: "hub:mirror-court:480:264", "gardens-hall": "hub:shattered-hall:240:312", shaft: "shaft" }[profileScene];
+    gardens: "hub:mirror-court:480:264", "gardens-hall": "hub:shattered-hall:240:312", "gardens-moth": "hub:mirror-court:620:264", "gardens-sentry": "hub:pale-terrace:520:240", shaft: "shaft" }[profileScene];
   await evaluate(`window.__oathM1.stage(${JSON.stringify(profileStage)})`);
   const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount}, ${JSON.stringify(profileScene)})`, Math.max(30000, frameCount * 110)) : null;
   const final = await snapshot();

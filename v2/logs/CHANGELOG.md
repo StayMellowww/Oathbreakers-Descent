@@ -956,3 +956,7 @@
 - The Gardens' falls have their own renderer (`veilFall`). Other wings' falls are unchanged.
 - `capture.mjs` gained 20 `gardens-*` scenes and the `gardens` and `gardens-hall` profile scenes.
 - The owner approved 4.8b (2026-12-18).
+- 4.8c: added the Glass Sentry (Pale Terrace) and the Mirror Moth (Mirror Court's alcove). [Review](../docs/reviews/m04-gardens-teachers.md)
+- A kind may now have a `helm`: a pogo on a guarded head bounces and does no harm. Only the Glass Sentry has one.
+- Tuned while proving them: the Sentry's recovery is 50 ticks (46 left too little time to strike after a full jump; 54 let one exchange win the fight), its cooldown 36, not 24, and it takes 45 ticks of footwork before its first thrust.
+- The Gardens profile scenes now pace open floor (Mirror Court's had paced into the fountain), and 4.8b's figures were measured again. New profile scenes: `gardens-moth` and `gardens-sentry`.

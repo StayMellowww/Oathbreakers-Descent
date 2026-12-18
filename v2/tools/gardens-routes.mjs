@@ -5,7 +5,7 @@
 // alcove, behind the false mirror), down the silvered corridor to the terrace and back up it, to the
 // Shattered Hall and up both its walls, then all the way back down and out to the arch. Every rise
 // beyond a base jump is a wall climb from the room's `climbs` sidecar (rooms.js), and every named
-// climb is used. The wing's enemies and Syrinx come in later steps of 4.8.
+// climb is used. The Glass Sentry and the Mirror Moth (4.8c) are felled on the way. Syrinx comes in 4.8d.
 import assert from "node:assert/strict";
 import { arrivalAt, buildRoom } from "../src/game/rooms.js";
 import { Practice } from "../src/game/practice.js";
@@ -13,17 +13,68 @@ import { gateBarred } from "../src/game/altar.js";
 import { Saves, memoryStore, newCampaign } from "../src/engine/storage.js";
 import { CORRIDOR_MIRRORS, COURT_MIRRORS, TERRACE_MIRRORS, reflections } from "../src/game/gardens-art.js";
 import { VesselRig, vesselFittings } from "../src/game/vessel-rig.js";
+import { MIRROR_MOTH, SENTRY, rapierBox, sentryShielded, sweepPath } from "../src/game/gardens-actors.js";
+import { drawGlassSentry, drawMirrorMoth } from "../src/game/gardens-actors-art.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
 
 export const GARDENS_ROOMS = ["pale-terrace", "reflecting-stair", "reflecting-stair-head", "mirror-court", "silvered-corridor", "behind-the-glass", "shattered-hall"];
+
+// The answers the Gardens' enemies teach (4.8c), on a hubDriver.
+export function gardensMoves(d) {
+  const { input, settle } = d, p = () => d.game.player, find = id => d.game.room.actors.find(a => a.id === id);
+  // Stand in its measure, jump the blade as the tell ends, strike while the arm is out.
+  function sentry(id) {
+    const out = { thrusts: 0, jumps: 0, start: d.game.tick };
+    let was = null;
+    for (let i = 0; i < 6000; i++) {
+      const a = find(id);
+      if (!a?.alive) { settle(); return { ...out, ticks: d.game.tick - out.start }; }
+      if (a.state === "thrust" && was !== "thrust") out.thrusts++;
+      was = a.state;
+      const dx = a.x - p().x, gap = Math.abs(dx), dir = Math.sign(dx) || 1;
+      if (!p().b.grounded) { input(1, 0); continue; }
+      if (a.state === "tell") { if (a.timer >= a.draw - 5) { out.jumps++; input(1, 0, { jump: true }); } else input(1, gap < 40 ? -dir : 0); continue; }
+      if (a.state === "recover" && a.timer < SENTRY.recover - 10) {
+        if (gap > 30) input(1, dir); else if (gap < 18) input(1, -dir);
+        else if (p().b.facing !== dir) input(1, dir); else input(1, 0, p().action ? {} : { command: "attack" });
+        continue;
+      }
+      input(1, a.state === "guard" ? (gap > 45 ? dir : gap < 40 ? -dir : 0) : gap < 44 ? -dir : 0);
+    }
+    throw new Error(`The duel with ${id} did not end`);
+  }
+  // Step off the curve, the way it is not going, then strike while it hangs.
+  function moth(id, stand) {
+    const out = { sweeps: 0, start: d.game.tick };
+    let was = null, to = stand;
+    for (let i = 0; i < 6000; i++) {
+      const a = find(id);
+      if (!a?.alive) { settle(); return { ...out, ticks: d.game.tick - out.start }; }
+      if (a.state === "shimmer" && was !== "shimmer") { out.sweeps++; to = p().x - a.way * 34; if (p().feet < 160) to = Math.max(526, Math.min(578, to)); }  // on the slab, not off it
+      was = a.state;
+      if (!p().b.grounded) { input(1, 0); continue; }
+      if ((a.state === "shimmer" && a.timer >= 15) || a.state === "sweep") { input(1, Math.abs(to - p().x) < 3 ? 0 : Math.sign(to - p().x)); continue; }
+      if (a.state === "hang" && a.timer < MIRROR_MOTH.hang - 10) {
+        const dx = a.x - p().x, gap = Math.abs(dx), dir = Math.sign(dx) || 1;
+        if (gap > 28) input(1, dir); else if (gap < 16) input(1, -dir);
+        else if (p().b.facing !== dir) input(1, dir); else input(1, 0, p().action ? {} : { command: "attack" });
+        continue;
+      }
+      if (a.state === "shimmer") { input(1, 0); continue; }
+      input(1, Math.abs(stand - p().x) < 3 ? 0 : Math.sign(stand - p().x));
+    }
+    throw new Error(`The duel with ${id} did not end`);
+  }
+  return { sentry, moth };
+}
 
 export function gardensRoute() {
   const d = hubDriver(new Practice(() => {}, "choir-gallery"), { soulFree: true });
   const { leap, climb, wallClimb, enter, door, settle, input } = d;
   const { walk, rest } = teacherMoves(d);
   const room = () => d.game.room, p = () => d.game.player;
-  const used = [], wards = p().hp;
+  const used = [], wards = p().hp, foes = gardensMoves(d), duels = {};
   const mark = (label, ...rest) => { d.mark(label, ...rest); assert.equal(p().hp, wards, `${label}: a Ward was lost`); };
   function named(name) {
     const c = room().climbs.find(c => c.name === name);
@@ -44,7 +95,8 @@ export function gardensRoute() {
   door(enter, "pale-terrace");
   mark("Pale Terrace, the arch door", "pale-terrace", 288, 52);
   walk(204); mark("The silver gate", "pale-terrace", 288, 204);
-  walk(560); mark("Up the terrace stair, walked", "pale-terrace", 240, 560);
+  walk(424); mark("Up the terrace stair, walked", "pale-terrace", 240, 424);
+  duels.sentry = foes.sentry("sentry-terrace"); mark("The Glass Sentry felled", "pale-terrace", 240);
   named("Garden wall, west face");
   door(() => walk(958), "reflecting-stair");
   mark("Reflecting Stair, the west ledge", "reflecting-stair", 160, 32);
@@ -66,7 +118,10 @@ export function gardensRoute() {
   door(() => walk(640), "mirror-court");
   mark("Mirror Court", "mirror-court", 264, 32);
   walk(120); rest(); mark("Rested at the shrine", "mirror-court", 264, 120);
-  // Over the dry fountain to the alcove, and down by the false mirror.
+  // The Mirror Moth, drawn out onto the court floor; then over the fountain to its alcove.
+  climb(342, 366); climb(374, 400); walk(500);
+  duels.moth = foes.moth("moth-mirror", 622); assert(duels.moth.sweeps > 0, "The Moth sweeps before it falls"); mark("The Mirror Moth felled", "mirror-court", 264);
+  climb(452, 430); climb(422, 400); walk(300);
   climb(342, 366); mark("The fountain's basin", "mirror-court", 240);
   climb(374, 400); mark("The fountain's top", "mirror-court", 216);
   climb(410, 474); mark("Bracket 184", "mirror-court", 184);
@@ -114,6 +169,7 @@ export function gardensRoute() {
   door(() => walk(0), "pale-terrace");
   mark("The terrace from the stair", "pale-terrace", 160, 920);
   walk(740); mark("Off the garden wall", "pale-terrace", 240);
+  duels.sentryAgain = foes.sentry("sentry-terrace"); mark("The Sentry, up again after the rest, felled", "pale-terrace", 240);
   walk(52); mark("The arch door again", "pale-terrace", 288, 52);
   door(enter, "choir-gallery");
   mark("The Choir Gallery from Envy's arch", "choir-gallery", 184, 748);
@@ -121,7 +177,7 @@ export function gardensRoute() {
   assert(d.cameraYs.size === 1 && d.cameraYs.has(0), "The camera must never move vertically");
   for (const id of GARDENS_ROOMS) for (const c of buildRoom(id).climbs) assert(used.some(u => u.room === id && u.name === c.name), `${id}: the climb ${c.name} is never used`);
   for (const id of GARDENS_ROOMS) assert(d.checkpoints.some(c => c.room === id), `${id} is never visited`);
-  return { checkpoints: d.checkpoints, doors: d.doors, climbs: used, wallJumps: d.wallJumps, ticks: d.game.tick };
+  return { checkpoints: d.checkpoints, doors: d.doors, climbs: used, wallJumps: d.wallJumps, ticks: d.game.tick, duels };
 }
 
 // Doors lead to doors that lead back; stacked neighbours leave matching openings in their shared
@@ -210,4 +266,133 @@ export function gardensMirrors() {
     }
   }
   return seen;
+}
+
+// The Gardens' enemies (4.8c): each whole tell before its blow, every answer it teaches, what its
+// guard turns, where it can reach, and a duel that costs no Ward.
+export function gardensEnemies() {
+  const out = {}, run = (id, x, feet) => { const d = hubDriver(new Practice(() => {}, id), { soulFree: true }); d.game.player.place(x, feet); return d; };
+  let drawn;
+  // Glass Sentry.
+  {
+    const S = SENTRY, room = buildRoom("pale-terrace"), s = room.actorSpecs.find(a => a.kind === "glass-sentry");
+    const lo = s.patrol[0] - S.w / 2 - S.reach, hi = s.patrol[1] + S.w / 2 + S.reach;
+    assert(lo > 400 + 8, "Its blade never reaches the stair's head");
+    for (const [what, x] of [...room.doors.map(t => ["door " + t.id, arrivalAt(room, t.id).x]), ["the garden wall's climb", 762]]) assert(x + 6 < lo || x - 6 > hi, `The Sentry's blade (${lo}-${hi}) reaches ${what} at ${x}`);
+    // Anywhere it thrusts at a Vessel standing still, after its whole tell, the blade lands; and a
+    // jump started in the last 14 to 4 ticks of the tell clears it.
+    const stage = (gap, face = -1, at = 580) => { const g = new Practice(() => {}, "pale-terrace"), a = g.room.actors[0]; a.b.x = at - S.w / 2; a.face = face; g.player.place(at + face * (S.w / 2 + gap), 240); g.player.b.facing = -face; return { g, a }; };
+    let thrusts = 0, jumps = 0, backs = 0;
+    for (const face of [-1, 1]) for (let gap = 16; gap <= 50; gap += 2) {
+      const { g, a } = stage(gap, face); let told = -1, live = -1;
+      for (let i = 0; i < 200 && a.state !== "recover"; i++) { g.step({ move: 0 }); if (a.state === "tell" && told < 0) told = i; if (a.state === "thrust" && live < 0) live = i; assert(live >= 0 || g.player.hp === 3, "Nothing hurts before the thrust"); }
+      assert(told >= 0 && live - told === S.tell, "The Sentry's whole tell comes before its thrust");
+      assert.equal(g.player.hp, 2, `The Sentry thrust at a Vessel ${gap} px away and missed`); thrusts++;
+      for (const late of [S.tell - 14, S.tell - 9, S.tell - 4]) {
+        const q = stage(gap, face); let t0 = -1;
+        for (let i = 0; i < 200 && q.a.state !== "recover"; i++) { if (q.a.state === "tell" && t0 < 0) t0 = i; q.g.step({ move: 0, jump: t0 >= 0 && i === t0 + late }); }
+        assert.equal(q.g.player.hp, 3, `Jumping the blade from ${gap} px, ${late} ticks into the tell, costs a Ward`); jumps++;
+      }
+      // From the far half of its reach, backing away 10 ticks into the tell is clear too.
+      if (gap >= 30) {
+        const q = stage(gap, face); let t0 = -1;
+        for (let i = 0; i < 200 && q.a.state !== "recover"; i++) { if (q.a.state === "tell" && t0 < 0) t0 = i; q.g.step({ move: t0 >= 0 && i >= t0 + 10 ? face : 0 }); }
+        assert.equal(q.g.player.hp, 3, `Backing out from ${gap} px costs a Ward`); backs++;
+      }
+    }
+    // The guard turns a strike from the front and answers with the quicker thrust; a jump a human
+    // reaction (14 ticks) after the ring still clears it. From behind, and with the arm out, it is open.
+    let riposte = 0;
+    for (const gap of [8, 12, 16, 20]) {
+      const { g, a } = stage(gap); let rang = -1, live = -1;
+      for (let i = 0; i < 140 && a.state !== "recover"; i++) {
+        if (a.state === "tell" && rang < 0) rang = i;
+        if (a.state === "thrust" && live < 0) live = i;
+        g.step({ move: 0, command: i === 1 ? "attack" : null, jump: rang >= 0 && i >= rang + 14 && g.player.b.grounded && live < 0 });
+      }
+      assert.equal(a.hp, S.hp, "The guard turns a strike from the front");
+      assert(rang >= 0 && live - rang === S.quick, "A turned strike draws the quicker thrust");
+      assert.equal(g.player.hp, 3, `Striking its guard from ${gap} px, then jumping 14 ticks after the ring, costs a Ward`); riposte++;
+    }
+    { const { g, a } = stage(20); a.face = 1; a.cool = 300; for (let i = 0; i < 14; i++) g.step({ move: 0, command: i === 0 ? "attack" : null }); assert(a.hp < S.hp, "Its back is open"); }
+    { const { g, a } = stage(20); g.step({ move: 0 }); a.state = "recover"; a.timer = 2; for (let i = 0; i < 14; i++) g.step({ move: 0, command: i === 0 ? "attack" : null }); assert(a.hp < S.hp && !sentryShielded(a), "With the arm out it is open"); }
+    // It keeps its measure: walked at, it gives ground, and never leaves its beat, its blade never its floor.
+    for (const dir of [1, -1]) {
+      const { g, a } = stage(38, -dir, dir > 0 ? 540 : 610), from = a.x;
+      for (let i = 0; i < 40; i++) g.step({ move: i < 14 ? dir : 0 });
+      assert((a.x - from) * dir >= 6 && a.state === "guard", `It gives ground to a Vessel walking in (${((a.x - from) * dir).toFixed(1)} px)`);
+      for (let i = 0; i < 900; i++) { g.player.hp = 3; g.step({ move: Math.sin(i * 0.05) > 0 ? 1 : -1 }); assert(a.x >= s.patrol[0] - 2 && a.x <= s.patrol[1] + 2, `The Sentry left its beat at ${a.x}`); const b = rapierBox(a); if (b) assert(b.x >= lo && b.x + b.w <= hi, "Its blade stays over its terrace"); if (g.room.id !== "pale-terrace") break; }
+    }
+    // A pogo on its guarded head bounces and draws the riposte, with no harm done; with the arm out it bites.
+    for (const open of [false, true]) {
+      const { g, a } = stage(30); g.step({ move: 0 }); if (open) { a.state = "recover"; a.timer = 2; }
+      g.player.place(a.x, a.box.y - 20); g.player.b.grounded = false;
+      let rang = false;
+      for (let i = 0; i < 24; i++) { g.step({ move: 0, down: true, command: i === 0 ? "attack" : undefined }); if (a.state === "tell") rang = true; }
+      assert.equal(a.hp < S.hp, open, open ? "With the arm out a pogo bites" : "The guard turns a pogo"); if (!open) assert(rang, "A turned pogo draws the riposte");
+    }
+    // Pogos alone, from any range, never win it in one exchange.
+    let pogoed = Infinity;
+    for (const gap of [12, 20, 34, 50]) {
+      const { g, a } = stage(gap); let thrusts = 0, was = null;
+      for (let i = 0; i < 1500 && a.alive; i++) {
+        const b = g.player.b, to = Math.abs(a.x - g.player.x) > 2 ? Math.sign(a.x - g.player.x) : 0; g.player.hp = 3;
+        g.step(b.grounded ? { move: to, jump: i % 2 === 0 } : { move: to, down: true, command: b.vy > 0 && !g.player.action ? "attack" : undefined });
+        if (a.state === "thrust" && was !== "thrust") thrusts++; was = a.state;
+      }
+      assert(a.alive || thrusts >= 2, `Pogos alone from ${gap} px fell the Sentry in ${thrusts} thrust(s)`); if (!a.alive) pogoed = Math.min(pogoed, thrusts);
+    }
+    const d = run("pale-terrace", 430, 240), duel = gardensMoves(d).sentry("sentry-terrace");
+    assert.equal(d.game.player.hp, 3, "The Sentry's duel costs no Ward"); assert(duel.thrusts > 0);
+    out.sentry = { tell: S.tell, quick: S.quick, recover: S.recover, reach: [lo, hi], thrusts, jumps, backs, riposte, pogoed, duel };
+  }
+  // Mirror Moth.
+  {
+    const K = MIRROR_MOTH, spec = buildRoom("mirror-court").actorSpecs.find(a => a.kind === "mirror-moth"), [lo, hi] = spec.patrol;
+    const play = (x, feet, act, n = 400) => {
+      const g = run("mirror-court", x, feet).game, a = g.room.actors[0], log = { told: -1, live: -1, hang: -1, hurt: -1 };
+      for (let i = 0; i < n && a.state !== "fold"; i++) {
+        if (a.state === "shimmer" && log.told < 0) log.told = i; if (a.state === "sweep" && log.live < 0) log.live = i; if (a.state === "hang" && log.hang < 0) { log.hang = i; break; }
+        const hp = g.player.hp; g.step(act?.(i, log, g, a) ?? { move: 0 }); if (g.player.hp < hp && log.hurt < 0) log.hurt = i;
+      }
+      return { g, a, log };
+    };
+    let woke = 0, answers = 0;
+    const stands = [];
+    for (let x = lo; x <= hi; x += 4) stands.push([x, 264]); for (let x = 526; x <= 578; x += 4) stands.push([x, 152]);
+    for (const [x, feet] of stands) {
+      const { a, log } = play(x, feet);
+      assert(log.told >= 0, `The Moth never wakes for a Vessel at ${x},${feet}`);
+      woke++;
+      const way = a.way;
+      assert.equal(log.live - log.told, K.tell, "The Moth's whole shimmer comes before its sweep");
+      assert(log.hurt >= log.live, `The Moth swept at a Vessel standing at ${x},${feet} and missed`);
+      // From every place it wakes for, stepping off the curve against its run, begun 15 or 30 ticks
+      // into the shimmer, is clear.
+      for (const late of [15, 30]) { assert(play(x, feet, (i, l) => ({ move: l.told >= 0 && i >= l.told + late ? -way : 0 })).log.hurt < 0, `Stepping off the curve at ${x},${feet}, ${late} ticks into the shimmer, costs a Ward`); answers++; }
+    }
+    assert(woke > 30, `The Moth woke for only ${woke} places`);
+    // A line of silver harms nobody, and can be struck; edge-on and gone it cannot.
+    { const { g, a } = { g: run("mirror-court", 560, 152).game }, m = g.room.actors[0]; void a; m.cool = 300; g.player.b.y = m.b.y; g.player.b.x = m.b.x; for (let i = 0; i < 10; i++) g.step({ move: 0 }); assert.equal(g.player.hp, 3, "Folded, the Moth is harmless"); assert(m.canTakeHit); m.state = "away"; assert(!m.canTakeHit); }
+    // It never wakes for a Vessel on the fountain, the bracket, at either door of the court's floor or
+    // at the false mirror.
+    for (const [x, feet] of [[120, 264], [236, 264], [400, 216], [480, 184], [660, 264], [880, 216]]) { const { log } = play(x, feet, null, 300); assert(log.told < 0, `The Moth wakes for a Vessel at ${x},${feet}`); }
+    // Every curve stays off stone: the Moth's whole body, at every point, from both perches.
+    { const map = buildRoom("mirror-court").map; const perches = run("mirror-court", 120, 264).game.room.actors[0].perches; for (const perch of perches) for (const [x, feet] of stands) for (const y of [-1.5, 0, 1.5]) { const sweep = sweepPath(map, { x: perch.x, y: perch.y + y }, { x, y: feet - 8 }); assert(sweep, `No curve from the perch at ${perch.x} to ${x},${feet}`); for (const q of sweep.path) for (const t of map.query(q.x - 7, q.y - 7, 14, 14)) assert(!(q.x - 7 < t.x + t.w && q.x + 7 > t.x && q.y - 7 < t.y + t.h && q.y + 7 > t.y), `The Moth's curve to ${x},${feet} passes through stone at ${q.x | 0},${q.y | 0}`); } }
+    // Every tick of a whole cycle draws: finite, and no larger than the Moth is.
+    drawn = { moth: 0, sentry: 0 };
+    for (const [key, id, x, feet, draw, most] of [["moth", "mirror-court", 620, 264, drawMirrorMoth, 46], ["moth", "mirror-court", 552, 152, drawMirrorMoth, 46], ["sentry", "pale-terrace", 520, 240, drawGlassSentry, 72]]) {
+      const g = run(id, x, feet).game, m = g.room.actors[0];
+      for (let i = 0; i < 420; i++) {
+        g.player.hp = 3; g.step({ move: 0 });
+        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, area = 0;
+        draw((x, y, w, h, c, mat) => { assert([x, y, w, h, ...c, mat.z, mat.e ?? 0].every(Number.isFinite), `${key}: a pixel is not finite in ${m.state} ${m.timer}`); if (key === "moth" && (mat.z < 0.147 || mat.z > 0.153)) return; x0 = Math.min(x0, x); x1 = Math.max(x1, x + w); y0 = Math.min(y0, y); y1 = Math.max(y1, y + h); area += w * h; }, m);
+        if (area) { assert(x1 - x0 <= most && y1 - y0 <= 50 && area < 1400, `${key}: ${x1 - x0}x${y1 - y0}, ${area} px drawn in ${m.state} ${m.timer}`); drawn[key] = Math.max(drawn[key], area); }
+      }
+    }
+    const duel = {};
+    for (const [where, x, feet] of [["floor", 622, 264], ["slab", 552, 152]]) { const d = run("mirror-court", x, feet); duel[where] = gardensMoves(d).moth("moth-mirror", x); assert.equal(d.game.player.hp, 3, `The Moth's duel on the ${where} costs no Ward`); assert(duel[where].sweeps > 0); }
+    out.moth = { tell: K.tell, hang: K.hang, woke, answers, drawn, duel };
+  }
+  return out;
 }

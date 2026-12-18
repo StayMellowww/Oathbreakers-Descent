@@ -225,7 +225,9 @@ export class Player {
         this.b.y=(bell?.y??wave?.y??head.y)-this.b.h;launch(this.b,MOVE.pogoSpeed*(bell?1:w.pogo));this.b.canCut=false;this.b.holding=false;
         if(wave)this.pogoHitId=wave.id;
         this.dashUsed=false;this.dashReady=this.tick;
-        if(landed&&!bell)this.melee(struck,a,a.id===2?.9:w.power);
+        // A helm on guard (the Glass Sentry's, 4.8c) turns a pogo as a shield turns a strike: the bounce, no harm.
+        if(landed&&!bell&&struck.helmed&&!WEAPONS[a.id]?.shieldPierce){struck.ward=10;this.impact=Math.max(this.impact,6);this.cue("shield");}
+        else if(landed&&!bell)this.melee(struck,a,a.id===2?.9:w.power);
         if(bell)this.cue("bell");else if(wave||landed&&a.id===5)this.cue("kick");
         this.start("recoil",3);
       }else if(this.b.grounded)this.start("recoil",6);
