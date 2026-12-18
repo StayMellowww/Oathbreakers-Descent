@@ -933,3 +933,4 @@
 - A Cloister bed (`bed-cloister`) in all six Cloister rooms, lower in the Dormitory under his theme.
 - `tools/cloister-cue-routes.mjs` (in the verifier) checks the beds, the theme, two whole fights and two avoidance runs, with their cues in order, and the Custodian's swing.
 - Prompts, picks and processing are in `assets/audio/README.md`; the chosen originals are in `refs/locked/audio/`. [Review](../docs/reviews/m04-cloister-cues.md)
+- The owner approved 4.7f (2026-12-17).

@@ -1,6 +1,6 @@
 # Review: the Clockwork Cloister's sounds and Obediah's theme (4.7f, 2026-12-17)
 
-Step 4.7f of [M4-BUILD](../design/M4-BUILD.md), built like the Vault's 4.6f ([review](m04-vault-cues.md)). The owner approved the FAL batch on 2026-12-17 ("Approved"). It came to about $1.20 against an estimate of $1.22. The prompts, picks and processing are in [assets/audio/README.md](../../assets/audio/README.md#milestone-47f-the-clockwork-cloister-and-obediah).
+Approved by the owner (2026-12-17). Step 4.7f of [M4-BUILD](../design/M4-BUILD.md), built like the Vault's 4.6f ([review](m04-vault-cues.md)). The owner approved the FAL batch on 2026-12-17 ("Approved"). It came to about $1.20 against an estimate of $1.22. The prompts, picks and processing are in [assets/audio/README.md](../../assets/audio/README.md#milestone-47f-the-clockwork-cloister-and-obediah).
 
 ## What was built
 
