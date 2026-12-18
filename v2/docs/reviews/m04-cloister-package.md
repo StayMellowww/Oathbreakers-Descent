@@ -2,6 +2,8 @@
 
 This is the last step of the Clockwork Cloister in [M4-BUILD](../design/M4-BUILD.md). It reviews the whole wing before the next one starts, against [PLAN](../PLAN.md)'s Milestone 4 evidence list, as the [Vault's review](m04-vault-package.md) did. There is no FAL spend in this step.
 
+The owner approved it on 2026-12-17.
+
 ## How to play it
 
 Run `node v2/tools/serve.mjs` and open `http://localhost:4173/v2/`.

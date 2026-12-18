@@ -942,3 +942,4 @@
 - `tools/obediah-traces.mjs` traces four whole fights. Two phase-two sequences profiled at 2.6 ms CPU and up to 3.3 ms GPU (p95, RTX 4070 Ti).
 - Capture tool fix: a boss felled in one stage no longer stays down in later stages.
 - One critic round; every Must and Should is fixed, and no critic has seen the fixes. No game code, tuning or art changed. [Package](../docs/reviews/m04-cloister-package.md)
+- The owner approved the wing review (2026-12-17).
