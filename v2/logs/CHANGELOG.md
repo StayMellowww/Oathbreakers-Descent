@@ -976,3 +976,4 @@
 - The owner approved 4.8e (2026-12-18): Envy's rewards as built.
 - 4.8f: the Gardens' sounds and Syrinx's theme, from the approved FAL batch (about $1.18): twelve effects, a bed in all seven rooms, and a theme in two parts that lifts as the great mirror bursts. [Review](../docs/reviews/m04-gardens-cues.md)
 - `setScene` takes `boss:<id>:lift` for a Keeper whose theme has a second part (`MUSIC_BOSS.<id>.lift`).
+- The owner approved 4.8f (2026-12-18): the Gardens' sounds and Syrinx's theme as built.

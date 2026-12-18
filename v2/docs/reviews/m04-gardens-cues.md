@@ -1,6 +1,6 @@
 # Review: the Mirror-Spire Gardens' sounds and Syrinx's theme (4.8f, 2026-12-18)
 
-**Awaiting the owner's approval.** Step 4.8f of [M4-BUILD](../design/M4-BUILD.md), built like the Cloister's 4.7f ([review](m04-cloister-cues.md)). The owner approved the FAL batch on 2026-12-18 ("Approved"). It came to about $1.18, as estimated. The prompts, picks and processing are in [assets/audio/README.md](../../assets/audio/README.md#milestone-48f-the-mirror-spire-gardens-and-syrinx).
+**The owner approved 4.8f (2026-12-18).** Step 4.8f of [M4-BUILD](../design/M4-BUILD.md), built like the Cloister's 4.7f ([review](m04-cloister-cues.md)). The owner approved the FAL batch on 2026-12-18 ("Approved"). It came to about $1.18, as estimated. The prompts, picks and processing are in [assets/audio/README.md](../../assets/audio/README.md#milestone-48f-the-mirror-spire-gardens-and-syrinx).
 
 ## What was built
 
