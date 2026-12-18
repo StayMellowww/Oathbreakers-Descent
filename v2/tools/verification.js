@@ -29,6 +29,8 @@ export function installVerification({ game, renderer, clock, audio, test }) {
     clock.reset();
     // A story stage leaves a record on the game; every stage starts from the practice build.
     if (game.story) Object.assign(game, { story: null, persist: null, campaign: null, shrine: null });
+    // Nor does a boss felled in an earlier stage stay down (practice remembers him for the session).
+    game.bossesDown = null; game.practiceKills = null;
     game.reset();
     game.tick = 0;
     const { player, camera } = game;
@@ -257,7 +259,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
           if (move === "stopped") a.phi = -Math.sign(a.x - 320) * Math.PI / 2;
           obediahStart(a, move, game);
           for (let i = 0; i < 600 && !(a.state === state && a.timer >= t); i++) { hold(); if (tempo) a.tempo = Number(tempo.slice(1)); game.step({ move: 0 }); }
-          if (a.state !== state) throw new Error(`Obediah never reached ${name}`);
+          if (a.state !== state) throw new Error(`Obediah never reached ${name}: ${a.state} at ${a.timer}, ${a.hp} HP`);
         }
       }
       camera.reset(game.room, player);
@@ -537,6 +539,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       if (!Number.isInteger(count) || count < 1 || count > 1200 || test.frame) throw new Error("Invalid profile request");
       const ring = scene === "ring", hub = scene === "hub", boss = scene === "boss", aurelia = scene === "aurelia";
       const midas = scene === "midas" || scene === "midas-collect";
+      const obediah = scene === "obediah" || scene === "obediah-weight";
       // The boss run is Malakor's phase two live from a Brand Leap with the rain falling and the
       // anvil broken (the heaviest sequence), the Vessel pacing the bridge out of harm's way.
       // Aurelia's run is phase two live from early in her Descent across the belfry, the Vessel pacing
@@ -545,13 +548,15 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         : aurelia ? "aurelia:descent:active:12:120:312:p2"
         // Midas-Vane's two candidates, both live from the tell with a full floor of 16 coins: phase two's
         // Dividend pouring down the shafts, and a Collection rolling all sixteen home.
-        : scene === "midas" ? "midas:dividend:dividendTell:2:250:x340:p2:c16" : scene === "midas-collect" ? "midas:collect:collectTell:2:250:x340:c16" : "shaft");
+        : scene === "midas" ? "midas:dividend:dividendTell:2:250:x340:p2:c16" : scene === "midas-collect" ? "midas:collect:collectTell:2:250:x340:c16"
+        // Obediah's two candidates, both phase two and live from the tell: the Stopped Hour let go, and the Counterweight.
+        : scene === "obediah" ? "obediah:stopped:stoppedTell:2:250:x491:p2" : scene === "obediah-weight" ? "obediah:weight:weightTell:2:250:x491:p2" : "shaft");
       let direction = 1;
       // The ring run walks the bridge deck between the terrace and the stair, past the Ring and font.
       // The hub run crosses the whole Choir Gallery floor, so the camera scrolls end to end.
-      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : boss ? [120, 520] : aurelia ? [100, 540] : midas ? [150, 500] : [380, 600];
+      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : boss ? [120, 520] : aurelia ? [100, 540] : midas || obediah ? [150, 500] : [380, 600];
       test.input = () => {
-        if (boss || aurelia || midas) game.player.invul = 2;
+        if (boss || aurelia || midas || obediah) game.player.invul = 2;
         if (game.player.x >= right) direction = -1;
         if (game.player.x <= left) direction = 1;
         return { move: direction };

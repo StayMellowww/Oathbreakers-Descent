@@ -716,12 +716,14 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
     // The Vault's candidates, both live from the tell with 16 coins on the floor: Dividend in phase two, and a Collection.
-    midas: "midas:dividend:dividendTell:2:250:x340:p2:c16", "midas-collect": "midas:collect:collectTell:2:250:x340:c16", shaft: "shaft" }[profileScene];
+    midas: "midas:dividend:dividendTell:2:250:x340:p2:c16", "midas-collect": "midas:collect:collectTell:2:250:x340:c16",
+    // Obediah's candidates, both live from the tell in phase two: the Stopped Hour, and the Counterweight.
+    obediah: "obediah:stopped:stoppedTell:2:250:x491:p2", "obediah-weight": "obediah:weight:weightTell:2:250:x491:p2", shaft: "shaft" }[profileScene];
   await evaluate(`window.__oathM1.stage(${JSON.stringify(profileStage)})`);
   const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount}, ${JSON.stringify(profileScene)})`, Math.max(30000, frameCount * 110)) : null;
   const final = await snapshot();

@@ -934,3 +934,11 @@
 - `tools/cloister-cue-routes.mjs` (in the verifier) checks the beds, the theme, two whole fights and two avoidance runs, with their cues in order, and the Custodian's swing.
 - Prompts, picks and processing are in `assets/audio/README.md`; the chosen originals are in `refs/locked/audio/`. [Review](../docs/reviews/m04-cloister-cues.md)
 - The owner approved 4.7f (2026-12-17).
+
+## 2026-12-17 · Milestone 4.7 the Cloister's wing review
+
+- `tools/cloister-campaign.mjs` (in the verifier) plays on from the Vault's story run on the same save: the Aegis given, the Cloister, Obediah, his claim and the lift home, with no Ward lost. It also proves how the Custodian and the Bell Moth respawn.
+- Both story runs now check for full Wards at the altar and on reaching the Ring; before, a Ward lost on the way between them went unseen.
+- `tools/obediah-traces.mjs` traces four whole fights. Two phase-two sequences profiled at 2.6 ms CPU and up to 3.3 ms GPU (p95, RTX 4070 Ti).
+- Capture tool fix: a boss felled in one stage no longer stays down in later stages.
+- One critic round; every Must and Should is fixed, and no critic has seen the fixes. No game code, tuning or art changed. [Package](../docs/reviews/m04-cloister-package.md)

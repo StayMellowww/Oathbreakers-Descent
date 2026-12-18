@@ -20,7 +20,8 @@ const press = (g, key) => { g.step({ move: 0, [key]: true }); g.step({ move: 0 }
 function toMenu(g) { for (let i = 0; i < 80 && g.talk && !g.talk.menu; i++) press(g, "jump"); assert(g.talk?.menu, "The talk reaches its choices"); }
 const pick = (g, label) => { const i = g.talk.topics.findIndex(t => t[0].startsWith(label)); assert(i >= 0, `Offered: ${label} (in ${g.talk.topics.map(t => t[0]).join(", ")})`); g.talk.pick = i; still(g, 2); };
 
-export function vaultCampaign() {
+// With keep, the run also hands back its disk and title, so the next wing review can play on from it.
+export function vaultCampaign({ keep = false } = {}) {
   const before = spireCampaign({ keep: true }), { disk, persist } = before, sounds = [];
   const game = new Practice(name => sounds.push(name), "ring");
   startFromTitle(game, disk, before.title("continue"), persist);
@@ -37,6 +38,7 @@ export function vaultCampaign() {
   d.walk(696); d.wallClimb(1, 168); d.mark("Statue tier by wall jumps", "east-walk", 168);
   d.climb(826, 850); d.mark("Top step", "east-walk", 152);
   d.walk(888); d.mark("Greed's altar", "east-walk", 152, 888);
+  assert.equal(game.player.hp, caps(game.story).hp, "To Greed's altar without a Ward lost");
 
   // The paid gate: the Gilded Crown, saved before the ritual is seen.
   press(game, "up"); toMenu(game); pick(game, "Gilded Crown"); toMenu(game); pick(game, "Impale the Gilded Crown");
@@ -50,6 +52,7 @@ export function vaultCampaign() {
   const h = wing.driver;
   h.walk(84); h.ride("undercroft"); h.descend(250, 288); h.walk(100); h.walk(36); h.door(h.enter, "ring");
   h.mark("The Narthex, home from the Door a third time", "ring", 280, 164);
+  assert.equal(game.player.hp, caps(game.story).hp, "Home from the Door without a Ward lost");
 
   const saved = disk.load();
   assert(saved.kills.join() === "0,1,4" && saved.locks.join() === "0,1,4", "All three victories and broken locks are saved");
@@ -71,7 +74,8 @@ export function vaultCampaign() {
   const ticks = game.tick - startTick;
   return { first: before.firstSeconds, second: before.seconds, checkpoints: d.checkpoints.length + wing.checkpoints.length,
     doors: d.doors.length + wing.doors.length, wallJumps: d.wallJumps + wing.wallJumps,
-    ticks, seconds: +(ticks / 60).toFixed(1), fight: wing.duels.midas, wornAfter: worn - 1 };
+    ticks, seconds: +(ticks / 60).toFixed(1), fight: wing.duels.midas, wornAfter: worn - 1,
+    ...(keep ? { disk, persist, title: before.title } : {}) };
 }
 
 // The Vault's enemies follow the shared respawn rule, replayed as the Spire's are on a story game:
