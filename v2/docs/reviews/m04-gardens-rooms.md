@@ -68,7 +68,7 @@ The critics judged stills, not motion. The petals and the likeness crossing behi
 
 ## Owner's decision
 
-Awaiting approval.
+Approved 2026-12-18, the false mirror and its clues included.
 
 ## Captures
 

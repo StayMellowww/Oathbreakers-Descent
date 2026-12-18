@@ -955,3 +955,4 @@
 - Tuned while proving it: the Shattered Hall's ledges stand 80 px up (one kick; the east one took 20 kicks before), and the corridor's narrowest mirror is 32 px wide, not 28.
 - The Gardens' falls have their own renderer (`veilFall`). Other wings' falls are unchanged.
 - `capture.mjs` gained 20 `gardens-*` scenes and the `gardens` and `gardens-hall` profile scenes.
+- The owner approved 4.8b (2026-12-18).
