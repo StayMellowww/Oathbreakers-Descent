@@ -5,7 +5,8 @@
 // alcove, behind the false mirror), down the silvered corridor to the terrace and back up it, to the
 // Shattered Hall and up both its walls, then all the way back down and out to the arch. Every rise
 // beyond a base jump is a wall climb from the room's `climbs` sidecar (rooms.js), and every named
-// climb is used. The Glass Sentry and the Mirror Moth (4.8c) are felled on the way. Syrinx comes in 4.8d.
+// climb is used. The Glass Sentry and the Mirror Moth (4.8c) are felled on the way. Syrinx (4.8d)
+// is fought to her fall when the Vessel first crosses the hall.
 import assert from "node:assert/strict";
 import { arrivalAt, buildRoom } from "../src/game/rooms.js";
 import { Practice } from "../src/game/practice.js";
@@ -16,6 +17,7 @@ import { VesselRig, vesselFittings } from "../src/game/vessel-rig.js";
 import { MIRROR_MOTH, SENTRY, rapierBox, sentryShielded, sweepPath } from "../src/game/gardens-actors.js";
 import { drawGlassSentry, drawMirrorMoth } from "../src/game/gardens-actors-art.js";
 import { hubDriver } from "./hub-routes.mjs";
+import { syrinxBot } from "./syrinx-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
 
 export const GARDENS_ROOMS = ["pale-terrace", "reflecting-stair", "reflecting-stair-head", "mirror-court", "silvered-corridor", "behind-the-glass", "shattered-hall"];
@@ -151,6 +153,16 @@ export function gardensRoute() {
   door(() => walk(958), "shattered-hall");
   mark("The Shattered Hall", "shattered-hall", 312, 56);
   named("Shattered Hall west wall, ledge");
+  // Syrinx (4.8d): crossing into the hall drops the seal and shows her. The proof's bot
+  // (tools/syrinx-routes.mjs) fights her to her fall without a Ward lost, and the door opens again.
+  {
+    const boss = room().actors.find(a => a.kind === "syrinx"), bot = syrinxBot(d.game), from = d.game.tick;
+    for (let i = 0; i < 16000 && boss.state !== "defeated"; i++) { input(1, 0, boss.state === "dormant" ? { move: 1 } : bot()); assert.equal(p().hp, wards, "A Ward was lost to Syrinx"); }
+    assert.equal(boss.state, "defeated", "The route must bring Syrinx down");
+    assert(!room().sealed, "The seal lifts when she falls");
+    duels.syrinx = { ticks: d.game.tick - from, moves: boss.moves.length, splits: boss.splits, breaks: boss.breaks, flinches: boss.flinches };
+    for (let i = 0; i < 200 && !p().b.grounded; i++) input(1, 0);
+  }
   walk(320); mark("The hall's floor", "shattered-hall", 312);
   named("Shattered Hall east wall, ledge");
   walk(320); mark("The hall's floor again", "shattered-hall", 312);
@@ -158,6 +170,10 @@ export function gardensRoute() {
   // Back: the hall to Envy's arch, down the shaft.
   door(() => walk(0), "mirror-court");
   mark("The court from the hall", "mirror-court", 216, 928);
+  input(20); door(() => walk(958), "shattered-hall");
+  { const spent = room().actors.find(a => a.kind === "syrinx"); assert(spent?.spent && !spent.alive && !room().sealed, "Back in the hall, Syrinx kneels spent"); }
+  walk(200); mark("The hall again, Syrinx spent", "shattered-hall", 312, 200);
+  door(() => walk(0), "mirror-court");
   walk(460); climb(452, 430); climb(422, 400); walk(300); mark("The court's west side", "mirror-court", 264, 300);
   door(() => walk(0), "reflecting-stair-head");
   mark("The head's tower top", "reflecting-stair-head", 112, 608);

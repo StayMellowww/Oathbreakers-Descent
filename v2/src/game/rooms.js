@@ -449,6 +449,8 @@ const layouts = {
       { name: "Shattered Hall west wall, ledge", x: 32, side: -1, from: 312, to: 232 },
       { name: "Shattered Hall east wall, ledge", x: 608, side: 1, from: 312, to: 232 },
     ],
+    // Syrinx (4.8d), not yet to be seen: she steps out of the great mirror once the Vessel crosses.
+    actors: [{ id: "syrinx", kind: "syrinx", x: 420, feet: 312, face: -1 }],
   },
 };
 export const ROOM_IDS = Object.keys(layouts);

@@ -5,6 +5,8 @@
 2. It takes the Vessel's shape.
 3. Breaking the last one makes her flinch.
 
+Built in 4.8d. What changed from this design is listed in the [review](../reviews/m04-syrinx.md#changed-from-the-design).
+
 **Inputs:**
 - the BOSSES formula, and its hook for her: a fast duel on foot; each clean hit splits off a reflection that copies the Vessel's last moves; a pogo breaks it and restores the duel;
 - STORY: the assassin who pierced the demon's disguise, and her Confession (her blade found no man, and now she is in every mirror at once);

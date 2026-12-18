@@ -12,6 +12,7 @@ import { BAILIFF, SCARAB, bailiffShielded, bailiffThink, scarabHarmless, scarabT
 import { CUSTODIAN, custodianThink } from "./cloister-actors.js";
 import { MIRROR_MOTH, SENTRY, mirrorMothGone, mirrorMothHarmless, mirrorMothInit, mirrorMothThink, sentryBox, sentryHelmed, sentryShielded, sentryThink } from "./gardens-actors.js";
 import { V as OBEDIAH, OBEDIAH_FRAME, obediahDefeated, obediahGuarded, obediahHarmless, obediahInit, obediahSpend, obediahThink } from "./obediah.js";
+import { V as SYRINX, SYRINX_FRAME, syrinxDefeated, syrinxFallen, syrinxGuarded, syrinxHarmless, syrinxInit, syrinxSpend, syrinxThink } from "./syrinx.js";
 import { M as MALAKOR, MALAKOR_LAST_LINE, malakorBox, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
 import { A, AURELIA_FRAME, aureliaDefeated, aureliaFall, aureliaInit, aureliaSpend, aureliaThink } from "./aurelia.js";
 import { V as MIDAS, MIDAS_FRAME, midasDefeated, midasGuarded, midasHarmless, midasInit, midasSpend, midasThink } from "./midas.js";
@@ -52,6 +53,9 @@ export const KINDS = {
   // Obediah (4.7d): the Cloister's Keeper. His claim (4.7e) gives the Quiet Clapper.
   obediah: { w: OBEDIAH.w, h: OBEDIAH.h, hp: OBEDIAH.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: OBEDIAH_FRAME, think: obediahThink, onDeath: obediahDefeated, init: obediahInit, guarded: obediahGuarded, spend: obediahSpend, harmless: obediahHarmless, claim: true },
+  // Syrinx (4.8d): the Gardens' Keeper. Her claim joins in 4.8e.
+  syrinx: { w: SYRINX.w, h: SYRINX.h, hp: SYRINX.hp, contact: 1, heavy: true, kinematic: true, boss: true,
+    frame: SYRINX_FRAME, think: syrinxThink, onDeath: syrinxDefeated, fallen: syrinxFallen, init: syrinxInit, guarded: syrinxGuarded, spend: syrinxSpend, harmless: syrinxHarmless },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
   malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: { name: "Malakor", title: "The Iron Executioner", line: MALAKOR_LAST_LINE }, claim: true,

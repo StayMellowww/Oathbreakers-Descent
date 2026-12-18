@@ -388,6 +388,37 @@ async function capture() {
     ["midas-dividend-tell", "Dividend tell: the book raised, the shafts brightening", "midas:dividend:dividendTell:36:250:x340:p2"],
     ["midas-dividend", "Dividend: coin pouring down the shafts", "midas:dividend:dividend:20:250:x340:p2"],
     ["midas-kneel", "Staggered", "midas:kneel:kneel:20:250:x340"],
+    // 4.8d: Syrinx in the Shattered Hall.
+    ["syrinx-dormant", "The Shattered Hall before: no one there", "syrinx:dormant:dormant:0:100"],
+    ["syrinx-glass", "The reveal: a figure in the great mirror", "syrinx:reveal:reveal:30:200"],
+    ["syrinx-reveal", "The reveal: stepped out of the glass", "syrinx:reveal:reveal:70:200"],
+    ["syrinx-stand", "On guard, the spear low", "syrinx:stand:ready:10:330"],
+    ["syrinx-thrust-tell", "Silver Thrust tell: drawn back, the glint at the point", "syrinx:thrust:thrustTell:22:280"],
+    ["syrinx-thrust", "Silver Thrust: the lunge", "syrinx:thrust:thrust:8:260"],
+    ["syrinx-skid", "Silver Thrust punish: the skid", "syrinx:thrust:skid:12:300"],
+    ["syrinx-vault-tell", "Crescent Vault tell: the whole arc marked", "syrinx:vault:vaultTell:30:200"],
+    ["syrinx-vault", "Crescent Vault: in the air", "syrinx:vault:vault:12:200"],
+    ["syrinx-vault-land", "Crescent Vault: the landing", "syrinx:vault:land:2:200"],
+    ["syrinx-stuck", "Crescent Vault punish: the spear in the floor", "syrinx:vault:stuck:14:240"],
+    ["syrinx-vault-ledge", "Crescent Vault at a Vessel on the ledge", "syrinx:vault:vaultTell:30:68:v232:x260"],
+    ["syrinx-blades-tell", "Turning Blades tell", "syrinx:blades:bladesTell:16:372"],
+    ["syrinx-blades", "Turning Blades: both low", "syrinx:blades:blades:5:340"],
+    ["syrinx-split", "A reflection standing up out of a hit", "syrinx:stand:ready:4:330:crowd1:later0"],
+    ["syrinx-crowd", "Phase two: three reflections standing", "syrinx:stand:ready:10:420:crowd3:p2:x500"],
+    ["syrinx-flinch", "The last reflection broken: she flinches", "syrinx:flinch:flinch:14:360"],
+    ["syrinx-kneel", "Staggered", "syrinx:kneel:kneel:20:360"],
+    ["syrinx-slip", "A rider on her head: she slips out from under", "syrinx:slip:slip:8:400"],
+    ["syrinx-burst-tell", "Half HP: the spear raised to the great mirror", "syrinx:burst:burst:30:240:crowd2"],
+    ["syrinx-burst", "Every Mirror at Once: the great mirror burst", "syrinx:burst:burst:52:240"],
+    ["syrinx-echo-tell", "Phase two: the thrust's echo, its line laid", "syrinx:thrust:skid:6:300:p2"],
+    ["syrinx-echo", "Phase two: the echo running", "syrinx:thrust:skid:18:300:p2"],
+    ["syrinx-gone", "Through the Glass: three empty outlines", "syrinx:glass:gone:16:330:p2:mask-west"],
+    ["syrinx-mask-west", "Through the Glass: the mask in the west", "syrinx:glass:shown:24:330:p2:mask-west"],
+    ["syrinx-mask-high", "Through the Glass: the mask above", "syrinx:glass:shown:30:200:p2:mask-high"],
+    ["syrinx-mask-thrust", "Through the Glass: out of the west", "syrinx:glass:thrust:14:330:p2:mask-west"],
+    ["syrinx-knee", "Through the Glass punish: one knee, the mask in her hand", "syrinx:glass:knee:16:330:p2:mask-west"],
+    ["syrinx-fall", "Every mirror dark but one standing up", "syrinx:defeated:defeated:36:300:p2"],
+    ["syrinx-defeated", "Fallen: the mask off before the last glass", "syrinx:defeated:defeated:110:300:p2"],
     // 4.7d: Obediah in the Dormitory.
     ["obediah-dormant", "The Dormitory: Obediah asleep on his key, the pendulum keeping time", "obediah:dormant:dormant:30:80"],
     ["obediah-reveal", "The reveal: he lifts his head and turns his loupe", "obediah:reveal:reveal:70:200"],
@@ -752,7 +783,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "syrinx"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -761,7 +792,9 @@ async function capture() {
     // Obediah's candidates, both live from the tell in phase two: the Stopped Hour, and the Counterweight.
     obediah: "obediah:stopped:stoppedTell:2:250:x491:p2", "obediah-weight": "obediah:weight:weightTell:2:250:x491:p2",
     // The Gardens' two widest views of glass: Mirror Court from the fountain, and the Shattered Hall.
-    gardens: "hub:mirror-court:480:264", "gardens-hall": "hub:shattered-hall:240:312", "gardens-moth": "hub:mirror-court:620:264", "gardens-sentry": "hub:pale-terrace:520:240", shaft: "shaft" }[profileScene];
+    gardens: "hub:mirror-court:480:264", "gardens-hall": "hub:shattered-hall:240:312", "gardens-moth": "hub:mirror-court:620:264", "gardens-sentry": "hub:pale-terrace:520:240",
+    // Syrinx, phase two and live from Through the Glass, three reflections standing.
+    syrinx: "syrinx:glass:gone:2:250:p2:crowd3:mask-west", shaft: "shaft" }[profileScene];
   await evaluate(`window.__oathM1.stage(${JSON.stringify(profileStage)})`);
   const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount}, ${JSON.stringify(profileScene)})`, Math.max(30000, frameCount * 110)) : null;
   const final = await snapshot();

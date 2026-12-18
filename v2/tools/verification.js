@@ -3,6 +3,7 @@ import { backdropKey, fallRects, greatWindowRect } from "../src/game/hub-backdro
 import { speakerX } from "../src/game/npcs.js";
 import { ARENA } from "../src/game/malakor.js";
 import { midasStart } from "../src/game/midas.js";
+import { ARENA as syrinxArena, syrinxStart } from "../src/game/syrinx.js";
 import { V as obediahV, obediahStart } from "../src/game/obediah.js";
 import { newCampaign } from "../src/engine/storage.js";
 import { CLAIM } from "../src/game/altar.js";
@@ -228,6 +229,43 @@ export function installVerification({ game, renderer, clock, audio, test }) {
           for (let i = 0; i < 600 && !(a.state === state && a.timer >= t); i++) { player.place(Number(vx), 312); player.hp = 3; player.invul = 0; game.step({ move: 0 }); }
           if (a.state !== state) throw new Error(`Midas-Vane never reached ${name}`);
         }
+      }
+      camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("syrinx:")) {
+      // syrinx:<move|state>:<state>:<timer>:<vessel x>[:p2][:x<boss x>][:v<vessel feet>][:crowd<n>][:mask-<west|east|high>]
+      // starts that move of Syrinx's fight (4.8d) with the Vessel standing still (kept whole) and plays
+      // it to that tick of that state. crowd: n reflections split off first, of a run, a jump and a cut.
+      const [, move, state, timer, vx, ...flags] = name.split(":"), num = (k, d) => Number(flags.find(f => new RegExp(`^${k}\\d+$`).test(f))?.slice(k.length) ?? d);
+      game.enter("shattered-hall");
+      if (!flags.includes("zero")) player.state.gates = [];
+      const vf = num("v", 312), bx = num("x", 400), crowd = num("crowd", 0), t = Number(timer), a = game.room.actors.find(a => a.kind === "syrinx");
+      const hold = () => { player.place(Number(vx), vf); player.hp = 3; player.invul = 0; player.b.facing = Math.sign(a.x - Number(vx)) || 1; };
+      const to = (each, what) => { for (let i = 0; i < 900 && !(a.state === state && a.timer >= t); i++) { each(); game.step({ move: 0 }); } if (a.state !== state) throw new Error(`Syrinx never reached ${what}: ${a.state} at ${a.timer}`); };
+      if (move === "dormant" || move === "reveal") { player.place(move === "reveal" ? 170 : Number(vx), 312); if (move === "reveal") to(() => { if (a.state !== "dormant") player.place(Number(vx), 312); }, name); else game.step({ move: 0 }); }
+      else {
+        const two = flags.includes("p2"); hold();
+        Object.assign(a, { revealed: -1000, opener: 3, phase: two ? 2 : 1, burstAt: two ? -1000 : null, glassAt: game.tick, state: "ready", timer: 0 });
+        if (two) a.hp = a.seenHp = a.lastHp = a.maxHp / 2 - 20;
+        game.room.sealed = true; game.room.sealedAt = -100;
+        const stand = () => { a.b.x = bx - a.b.w / 2; a.state = "flinch"; a.timer = 0; };
+        for (let n = 0; n < crowd; n++) {
+          player.place([200, 330, 60][n], 312); player.b.facing = 1;
+          for (let i = 0; i < 136; i++) { stand(); player.hp = 3; player.invul = 2; game.step({ move: n === 1 ? (i < 50 ? -1 : i < 64 ? 1 : 0) : i < 60 ? 1 : 0, jump: n !== 1 && i === 40, command: i === 100 ? "attack" : undefined }); if (i === 108) a.hp -= 20; }
+        }
+        if (crowd) for (let i = 0; i < num("later", 60); i++) { stand(); hold(); game.step({ move: 0 }); }
+        a.b.x = bx - a.b.w / 2; a.hits = []; a.state = "ready"; a.timer = 0; hold();
+        a.face = Math.sign(player.x - bx) || -1;
+        if (move === "stand") to(() => { hold(); a.b.x = bx - a.b.w / 2; a.timer = Math.min(a.timer, t); }, name);
+        else if (move === "kneel") { a.hits = [1, 1, 1, 1, 1].map(() => game.tick); to(hold, name); }
+        else if (move === "flinch") { a.flinchDue = true; to(hold, name); }
+        else if (move === "burst") { a.hp = a.seenHp = a.lastHp = a.maxHp / 2; to(hold, name); }
+        else if (move === "slip") { a.slipDir = a.x < 320 ? 1 : -1; a.state = "slip"; a.timer = 0; to(hold, name); }
+        else if (move === "defeated") { a.hp = 0; for (let i = 0; i < t; i++) game.step({ move: 0 }); }
+        else { syrinxStart(a, move, game); const m = flags.find(f => f.startsWith("mask-"))?.slice(5); if (m && syrinxArena.glass[m]) a.mask = m; to(hold, name); }
       }
       camera.reset(game.room, player);
       test.drawing = renderer.draw(game);
@@ -547,7 +585,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       if (!Number.isInteger(count) || count < 1 || count > 1200 || test.frame) throw new Error("Invalid profile request");
       const ring = scene === "ring", hub = scene === "hub", boss = scene === "boss", aurelia = scene === "aurelia";
       const midas = scene === "midas" || scene === "midas-collect";
-      const obediah = scene === "obediah" || scene === "obediah-weight";
+      const obediah = scene === "obediah" || scene === "obediah-weight", syrinx = scene === "syrinx";
       // The boss run is Malakor's phase two live from a Brand Leap with the rain falling and the
       // anvil broken (the heaviest sequence), the Vessel pacing the bridge out of harm's way.
       // Aurelia's run is phase two live from early in her Descent across the belfry, the Vessel pacing
@@ -559,6 +597,8 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         : scene === "midas" ? "midas:dividend:dividendTell:2:250:x340:p2:c16" : scene === "midas-collect" ? "midas:collect:collectTell:2:250:x340:c16"
         // Obediah's two candidates, both phase two and live from the tell: the Stopped Hour let go, and the Counterweight.
         : scene === "obediah" ? "obediah:stopped:stoppedTell:2:250:x491:p2" : scene === "obediah-weight" ? "obediah:weight:weightTell:2:250:x491:p2"
+        // Syrinx, phase two and live from Through the Glass, three reflections standing (4.8d).
+        : syrinx ? "syrinx:glass:gone:2:250:p2:crowd3:mask-west"
         : scene === "gardens" ? "hub:mirror-court:480:264" : scene === "gardens-hall" ? "hub:shattered-hall:240:312"
         // The Gardens' enemies, live (4.8c).
         : scene === "gardens-moth" ? "hub:mirror-court:620:264" : scene === "gardens-sentry" ? "hub:pale-terrace:520:240" : "shaft");
@@ -566,9 +606,9 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       let direction = 1;
       // The ring run walks the bridge deck between the terrace and the stair, past the Ring and font.
       // The hub run crosses the whole Choir Gallery floor, so the camera scrolls end to end.
-      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : boss ? [120, 520] : aurelia ? [100, 540] : midas || obediah ? [150, 500] : gardens ?? [380, 600];
+      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : boss ? [120, 520] : aurelia ? [100, 540] : midas || obediah || syrinx ? [150, 500] : gardens ?? [380, 600];
       test.input = () => {
-        if (boss || aurelia || midas || obediah || gardens) game.player.invul = 2;
+        if (boss || aurelia || midas || obediah || syrinx || gardens) game.player.invul = 2;
         if (game.player.x >= right) direction = -1;
         if (game.player.x <= left) direction = 1;
         return { move: direction };

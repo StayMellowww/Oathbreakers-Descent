@@ -14,6 +14,7 @@
 // not: that, its whole glass and the creeper growing out from behind its frame are its cues.
 import { archSpans, hash } from "./materials.js";
 import { cacheLayer } from "./hub-detail.js";
+import { drawSyrinxInGlass } from "./syrinx-art.js";
 import { chevron } from "./hub-art.js";
 import { vesselFittings } from "./vessel-rig.js";
 import { REST_TICKS } from "./practice.js";
@@ -361,7 +362,8 @@ export function silverGate(rect, d, barred) {
 // The great round mirror, silver-framed, its glass broken from one blow at (bx, by): a ragged hole
 // there, some shards fallen out altogether, the rest dark and cracked. The wall behind it is open,
 // so the holes show the spires.
-function roundMirror(rect, cx, cy, r, bx, by, seed) {
+// `burst` (4.8d, phase two) leaves only teeth of glass round the frame.
+function roundMirror(rect, cx, cy, r, bx, by, seed, burst = false) {
   rect = held(rect, 0.2);
   const n = 17, z = 0.415, edge = Array.from({ length: n }, (_, i) => -Math.PI + i * 2 * Math.PI / n + hash(seed, i) * 0.2);
   const hole = edge.map((_, i) => r * (0.20 + 0.30 * hash(seed, i, 2))), gone = new Set([2, 5, 6, 10, 14]);
@@ -374,6 +376,7 @@ function roundMirror(rect, cx, cy, r, bx, by, seed) {
     // Each shard is a wedge: its point reaches furthest in at its middle.
     const inner = Math.max(hole[i] * (0.7 + 1.1 * Math.abs(t - 0.5)), gone.has(i) ? r * (0.62 + 0.2 * hash(i, seed)) : 0);
     if (dist < inner) return -1;
+    if (burst && Math.hypot(x - cx, y - cy) < r * (0.97 - 0.30 * hash(i, seed, 4) * (1 - Math.abs(t - 0.5) * 1.6))) return -1;
     if (dist < inner + 1.5 || Math.min(t, 1 - t) * wide * dist < 0.8) return 3;
     return glassTone(Math.round(x - cx + 200), Math.round(y - cy + 200), seed + i * 3);
   };
@@ -666,8 +669,12 @@ export const GARDENS_ROOMS = {
   "shattered-hall": {
     sky: [0.39, 0.39, 0.61], seed: 131, light: { ...LIGHT, fogFocus: [0.5, 0.38] }, lanterns: [], furnaces: [],
     lights: () => glow([[350, 110, 150, 1.1], [320, 250, 120, 0.7], [80, 190, 60, 0.5, CANDLE], [560, 190, 60, 0.5]]),
-    paint({ rect, room, kit }) {
-      cacheLayer(rect, room, "gardens-back", rect => {
+    paint({ rect, room, kit, tick }) {
+      const syrinx = room.actors?.find(a => a.kind === "syrinx"), burst = Boolean(syrinx && syrinx.burstAt !== null);
+      // When she falls every mirror goes dark but the one she kneels to (syrinx-art.js).
+      const dark = Boolean(syrinx && !syrinx.alive && (syrinx.spent || (syrinx.sinkFrom === null && syrinx.timer >= 12)));
+      cacheLayer(rect, room, `gardens-back${burst ? "-burst" : ""}${dark ? "-dark" : ""}`, rect => {
+        const lit = rect, shade = dark ? (x, y, w, h, c, m) => lit(x, y, w, h, c.map(v => v * 0.34), { ...m, e: 0 }) : lit;
         // The back wall, open behind the great mirror.
         const cx = 312, cy = 144, r = 104, lancets = [[62, 52, 44, 128], [516, 84, 36, 96]];
         for (let y = 16; y < 312; y++) {
@@ -689,7 +696,7 @@ export const GARDENS_ROOMS = {
           archSpans(lw, lh).forEach((s, j) => { if (s) { rect(lx + s[0] - 3, ly + j, 3, 1, S.lipShade, { z: 0.415 }); rect(lx + s[1], ly + j, 3, 1, S.light, { z: 0.415 }); } });
           rect(lx + (lw >> 1) - 1, ly + 12, 3, lh - 12, NEAR, { z: 0.415 }); rect(lx - 5, ly + lh, lw + 10, 4, S.lipShade, { z: 0.415 });
         }
-        roundMirror(rect, cx, cy, r, 350, 116, 131);
+        roundMirror(shade, cx, cy, r, 350, 116, 131, burst);
         // Cracks run on out of the frame into the wall.
         for (const [x, y, a, n, s] of [[424, 84, -0.5, 60, 1], [430, 170, 0.35, 54, 2], [200, 70, 3.6, 46, 3]]) {
           let px = x, py = y, b = a;
@@ -698,9 +705,17 @@ export const GARDENS_ROOMS = {
         bough(rect, 604, 268, 3.7, 110, 21, 0.404, 6); bough(rect, 600, 60, 2.7, 84, 23, 0.404, 5); bough(rect, 36, 210, -1.1, 70, 25, 0.404, 5);
         creeper(rect, 34, 130, 18, 60, 27, 0.403); creeper(rect, 520, 606, 18, 110, 29, 0.403);
         // The fallen glass, banked on the east side, dim and flat against the wall.
-        for (const [x, w, h, l, s] of [[494, 17, 38, 20, 1], [532, 15, 30, 11, 2], [174, 14, 26, 12, 4], [470, 7, 9, 4, 5], [526, 8, 7, -3, 6], [558, 6, 10, 3, 7], [452, 5, 6, 2, 8], [164, 6, 8, -3, 9]]) shard(rect, x, 312, w, h, l, s, 0.40);
+        for (const [x, w, h, l, s] of [[494, 17, 38, 20, 1], [532, 15, 30, 11, 2], [174, 14, 26, 12, 4], [470, 7, 9, 4, 5], [526, 8, 7, -3, 6], [558, 6, 10, 3, 7], [452, 5, 6, 2, 8], [164, 6, 8, -3, 9]]) shard(shade, x, 312, w, h, l, s, 0.40);
         flowerBed(rect, 500, 532, 312, 95, 0.39); flowerBed(rect, 590, 606, 312, 96, 0.39); flowerBed(rect, 34, 80, 312, 97, 0.39); flowerBed(rect, 160, 196, 312, 99, 0.39);
       });
+      // Syrinx (4.8d): seen first in the glass; and a crack of the great mirror lights for each reflection standing.
+      if (syrinx) drawSyrinxInGlass(rect, syrinx, tick);
+      if (syrinx?.alive && !burst) syrinx.reflections.forEach((q, i) => {
+        let px = 350, py = 116, b = [2.5, 0.75, 3.7][i % 3]; const lit = Math.min(1, (tick - q.born) / 30);
+        for (let k = 0; k < 92 * lit; k++) { b += (hash(q.born % 89, k >> 2) - 0.5) * 0.12; px += Math.cos(b); py += Math.sin(b); if (Math.hypot(px - 312, py - 144) > 103) break; rect(Math.round(px), Math.round(py), 1, 1, [0.80, 0.86, 1.0], { z: 0.4, e: 0.6 }); }
+      });
+      // The glass gone, the frame itself keeps the count: an arc of its rim for each one standing.
+      if (syrinx?.alive && burst) syrinx.reflections.forEach((q, i) => { const n = 46 * Math.min(1, (tick - q.born) / 30); for (let k = 0; k < n; k++) { const b = [2.2, 0.35, 4.2][i % 3] + k * 0.0125; rect(Math.round(312 + Math.cos(b) * 106), Math.round(144 + Math.sin(b) * 106), 2, 2, [0.80, 0.86, 1.0], { z: 0.4, e: 0.6 }); } });
       gardensSolids(rect, room, this.lips, this.seed, kit, [[32, 104, 260], [552, 608, 260]]);
       cacheLayer(rect, room, "gardens-front", rect => {
         flowerBed(rect, 36, 60, 232, 101); flowerBed(rect, 574, 604, 232, 103);

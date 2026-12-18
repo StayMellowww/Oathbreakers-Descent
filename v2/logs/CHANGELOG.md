@@ -963,3 +963,7 @@
 - A kind may now have a `helm`: a pogo on a guarded head bounces and does no harm. Only the Glass Sentry has one.
 - Tuned while proving them: the Sentry's recovery is 50 ticks (46 left too little time to strike after a full jump; 54 let one exchange win the fight), its cooldown 36, not 24, and it takes 45 ticks of footwork before its first thrust.
 - The Gardens profile scenes now pace open floor (Mirror Court's had paced into the fountain), and 4.8b's figures were measured again. New profile scenes: `gardens-moth` and `gardens-sentry`.
+- 4.8d: built Syrinx in the Shattered Hall, with her reflections, Every Mirror at Once, Through the Glass and the end scene. [Review](../docs/reviews/m04-syrinx.md)
+- Tuned from her design: HP 940, not 1000 (a practised clear averaged 112 s); Silver Thrust from 34 to 190 px, not 50 to 170; no echo where a lunge leaves it no ground.
+- Added while proving her: the slip (a Vessel riding her head won in about 31 s), a whole new glint for any reflection let go from a hold, and a slide clear of the lip before she drops from a ledge.
+- `capture.mjs` gained 30 `syrinx-*` scenes and the `syrinx` profile scene. The Gardens route now fights her.

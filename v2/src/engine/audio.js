@@ -162,6 +162,29 @@ export const FOLEY = {
   // 4.7d: Obediah. The pendulum's tick and tock (quiet; the tempo heard), a ratchet as the key goes
   // back, a heavy chain wound up for the Counterweight, a chime as the hour hand swings round, a
   // held high note while the pendulum is caught, and a long run of chain as it is lowered.
+  // 4.8d: Syrinx. Glass and thin steel: a rising whisper for the thrust, three notes for the vault, a
+  // double ring for the blades; a bright splinter as a reflection splits off, a falling one as it breaks.
+  // All procedural until 4.8f.
+  "syrinx-seal": (a) => { a.tone(55, .14, 0, 1.2, "sine", a.combat); a.hiss(700, 90, .25, .9); a.tone(1976, .03, .12, 1.0, "sine", a.combat); },
+  "syrinx-split": (a) => { [2637, 3136, 3951].forEach((hz, i) => a.tone(hz, .03, i * .03, .28, "sine", a.combat)); a.hiss(5200, 2600, .06, .1); },
+  "syrinx-break": (a) => { [3951, 2960, 2217, 1661].forEach((hz, i) => a.tone(hz, .035, i * .035, .3, "sine", a.combat)); a.hiss(6000, 1500, .16, .25); },
+  "syrinx-ring": (a) => { a.tone(2349, .04, 0, .3, "sine", a.combat); a.tone(3520, .02, 0, .22, "sine", a.combat); },
+  "syrinx-glint": (a) => { a.tone(3136, .025, 0, .14, "sine", a.combat); a.tone(4186, .02, .08, .16, "sine", a.combat); },
+  "syrinx-thrust-tell": (a) => { a.hiss(900, 4200, .07, .44); a.glide(440, 1320, .03, 0, .42, "sine"); },
+  "syrinx-thrust": (a) => { a.hiss(1200, 4800, .18, .16); a.glide(1500, 500, .04, 0, .2, "triangle"); },
+  "syrinx-vault-tell": (a) => { [1175, 1480, 1976].forEach((hz, i) => a.tone(hz, .045, i * .13, .5, "sine", a.combat)); },
+  "syrinx-vault": (a) => { a.hiss(500, 2400, .12, .3); },
+  "syrinx-slip": (a) => { a.hiss(700, 3200, .12, .18); a.tone(1568, .03, 0, .2, "sine", a.combat); },
+  "syrinx-land": (a) => { a.tone(82, .16, 0, .25, "sine", a.combat); a.tone(1245, .06, 0, .5, "triangle", a.combat); a.hiss(2600, 300, .16, .18); },
+  "syrinx-blades-tell": (a) => { for (const t of [0, .12]) { a.tone(1760, .05, t, .3, "sine", a.combat); a.tone(2640, .02, t, .2, "sine", a.combat); } },
+  "syrinx-blades": (a) => { for (const t of [0, .07]) a.hiss(1600, 4200, .13, .1 + t); },
+  "syrinx-glass": (a) => { a.glide(2200, 700, .04, 0, .5, "sine"); a.hiss(4200, 900, .08, .4); },
+  "syrinx-mask": (a) => { a.tone(1318, .07, 0, .9, "sine", a.combat); a.tone(1976, .04, .02, .8, "sine", a.combat); },
+  "syrinx-flinch": (a) => { a.tone(392, .06, 0, .3, "triangle", a.combat); a.hiss(3000, 800, .08, .2); },
+  "syrinx-stagger": (a) => { a.tone(220, .07, 0, .5, "triangle", a.combat); a.hiss(1800, 300, .1, .3); },
+  "syrinx-burst-tell": (a) => { a.glide(165, 660, .05, 0, .65, "triangle"); },
+  "syrinx-burst": (a) => { a.hiss(6500, 400, .4, .9); [3951, 2637, 1976, 1318, 988].forEach((hz, i) => a.tone(hz, .04, i * .05, .7, "sine", a.combat)); a.tone(49, .2, 0, .8, "sine", a.combat); },
+  "syrinx-defeat": (a) => { [988, 740, 494, 247].forEach((hz, i) => a.tone(hz, .05, i * .28, 1.8, "sine", a.combat)); },
   "obediah-tick": (a) => { a.tone(1650, .012, 0, .06, "square", a.combat); a.tone(820, .02, 0, .05, "sine", a.combat); },
   "obediah-tock": (a) => { a.tone(1240, .012, 0, .06, "square", a.combat); a.tone(620, .02, 0, .05, "sine", a.combat); },
   "obediah-seal": (a) => { a.tone(49, .16, 0, 1.2, "sine", a.combat); a.hiss(700, 90, .3, .9); a.tone(1660, .03, .1, .4, "sine", a.combat); },
