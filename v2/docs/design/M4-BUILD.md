@@ -198,3 +198,25 @@ The rates are unchanged since 4.7a: $0.0398 an image for Nano Banana Edit and $0
 The prompts ask again for the faults the Cloister's critic found to be avoided: grey stone and haze, perspective floors, mirror symmetry, fog streaks, lit eyes and the Vessel's halo. The rooms keep the vast hazed distance, ruins, grown-in foliage and flowing water.
 
 Syrinx's tell poses (four, about $0.16) are not in this batch. They wait for her design in 4.8d and would be estimated then. No motion clips are planned. Nothing is spent until the owner approves this estimate.
+
+### FAL estimate for 4.8f (rates checked 2026-12-18)
+
+The rates are unchanged since 4.7f: ElevenLabs Music v2.5 at $0.60 a minute and ElevenLabs Sound Effects v3 at $0.002 a second.
+
+Today every Gardens sound is procedural, the seven rooms have no bed, and Syrinx has no theme. As in 4.7f, there are two candidates of each effect and the bed, and one theme, and the procedural voices stay as the fallback.
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| Syrinx's theme: a swift, cold duel (solo violin answered a moment later by its own echo, glass harmonica, plucked strings, a light quick pulse, a distant wordless voice) that lifts in its second half, 90 s, looping | ElevenLabs Music v2.5 ($0.60 a minute) | 1 | $0.90 |
+| Her blows and beats: the Silver Thrust, the vault's landing, the twin blades, a reflection splitting off, a reflection breaking, the step into the glass, the stagger (3 s each), and the great mirror's burst and her fall (5 s each) | ElevenLabs Sound Effects v3 ($0.002 a second) | 9 × 2, 62 s | $0.12 |
+| The Shattered Hall's seal | Sound Effects v3 | 1 × 2, 4 s each | $0.02 |
+| The Glass Sentry's thrust and the Mirror Moth's sweep | Sound Effects v3 | 2 × 2, 3 s each | $0.02 |
+| Gardens bed: a vast ruined garden of mirrors at night, thin wind over glass, far falling water, a faint crystalline ringing (all seven rooms; lower in the Shattered Hall, under her theme) | Sound Effects v3 | 1 × 2, 30 s each | $0.12 |
+| **Total** | | 26 candidates, 1 theme | **≈ $1.18** |
+
+Some cues stay procedural, as before, because they must keep exact timing or sound very often:
+- every tell, and the glint before a reflection strikes;
+- the ring of a blade on a reflection, her slip, her mask and her flinch;
+- the Sentry's and the Moth's tells, and the Moth's folding.
+
+The claim keeps the shared claim sound, and the Twin-Spear keeps the blade cue. Nothing is spent until the owner approves this estimate.
