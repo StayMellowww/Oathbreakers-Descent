@@ -967,3 +967,4 @@
 - Tuned from her design: HP 940, not 1000 (a practised clear averaged 112 s); Silver Thrust from 34 to 190 px, not 50 to 170; no echo where a lunge leaves it no ground.
 - Added while proving her: the slip (a Vessel riding her head won in about 31 s), a whole new glint for any reflection let go from a hold, and a slide clear of the lip before she drops from a ledge.
 - `capture.mjs` gained 30 `syrinx-*` scenes and the `syrinx` profile scene. The Gardens route now fights her.
+- The owner approved 4.8d (2026-12-18): Syrinx as built, with the slip, HP 940 and the slower never-breaking fight.

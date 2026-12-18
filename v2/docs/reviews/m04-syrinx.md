@@ -1,5 +1,7 @@
 # Milestone 4.8d · Syrinx, the Silver Shadow
 
+**Approved by the owner (2026-12-18)**, with the slip, HP 940 and the slower never-breaking fight.
+
 Built from the approved design ([SYRINX](../design/SYRINX.md)) and her lock (`refs/locked/syrinx-turn.png`), drawn in code. V1 numbers: [baseline](baselines/syrinx-v1.md).
 
 Her behaviour is in `src/game/syrinx.js`, her art in `src/game/syrinx-art.js`, and the hall's share of the fight in `gardens-art.js`. Her proof is `tools/syrinx-routes.mjs`, run by `tools/verify-rooms.mjs`.
