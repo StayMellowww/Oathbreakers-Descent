@@ -2,7 +2,7 @@
 
 Step 4.8e of [M4-BUILD](../design/M4-BUILD.md). It follows the approved patterns of the Cloister ([4.7e](m04-cloister-rewards.md)), the Vault ([4.6e](m04-vault-rewards.md)), the Spire ([4.5e](m04-spire-rewards.md)) and the Wrath wing ([altar](m03-altar.md), [forge](m03-forge.md)). Only what differs is recorded here. The pictures are in `docs/reviews/m04/gardens/rewards/` (round 3 is the last).
 
-**Awaiting the owner's approval.**
+**The owner approved 4.8e (2026-12-18).**
 
 ## What was built
 

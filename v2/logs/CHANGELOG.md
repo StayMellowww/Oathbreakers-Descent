@@ -973,3 +973,4 @@
 - Spent, Syrinx is duller than in 4.8d, and so is her image in the last glass.
 - `capture.mjs` gained the `envy-*` and `spear-*` scenes and two claim profiles (`envy-claim`, `sloth-claim`); a profile now says where each slow frame fell. The Gardens route runs through her claim.
 - Found, not fixed: one frame of 42 to 85 ms as a Remembrance's title first appears, in Obediah's claim as well as Syrinx's.
+- The owner approved 4.8e (2026-12-18): Envy's rewards as built.
