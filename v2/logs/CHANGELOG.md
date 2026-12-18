@@ -949,3 +949,4 @@
 - The owner chose the Mirror-Spire Gardens (Syrinx, Envy) as the fourth wing. Its steps and the FAL estimate for its reference studies (24 images, about $0.64) are in [M4-BUILD](../docs/design/M4-BUILD.md).
 - The owner approved the batch (2026-12-17). It ran after the FAL balance was refilled, for about $0.64.
 - An independent critic picked a study for each of the seven subjects; they are locked in `refs/locked/`. [Review](../docs/reviews/m04-gardens-references.md)
+- The owner approved 4.8a (2026-12-18).

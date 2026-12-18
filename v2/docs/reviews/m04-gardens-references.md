@@ -43,3 +43,7 @@ An independent critic viewed every image at full size ([full review with coordin
 - **The false mirror (4.8b).** No study shows how a player tells the mirror that hides Syrinx's Confession from the others. It needs one fair cue.
 
 No generated pixels ship. These guide the code-drawn Sentry, Moth, Syrinx and rooms in the next steps of 4.8.
+
+## Owner's decision
+
+The owner approved 4.8a on 2026-12-18.
