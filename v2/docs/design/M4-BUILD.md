@@ -168,3 +168,33 @@ Some cues stay procedural, as before, because the clock must follow the tempo ex
 
 The claim keeps the shared claim sound, and the Bell-Staff keeps its bell cue. Nothing is spent until the owner approves this estimate.
 
+
+## 4.8 · Mirror-Spire Gardens (owner, 2026-12-17)
+
+The owner approved the Clockwork Cloister and chose the Mirror-Spire Gardens (wing 5, Syrinx, Envy) as the fourth wing. It repeats the Cloister's steps:
+
+- **4.8a references:** the Glass Sentry, the Mirror Moth, Syrinx and the four rooms.
+- **4.8b the wing rooms:** Pale Terrace, Reflecting Stair (up), Mirror Court and the Shattered Hall trial, with Syrinx's Confession (C6) behind a false mirror in Mirror Court.
+- **4.8c teachers and the two regular enemies:** the Glass Sentry, a narrow duelist on Pale Terrace; the Mirror Moth, a pale flier whose approach is marked by a shimmer, in an alcove off Mirror Court.
+- **4.8d Syrinx:** the V1 baseline first (`src/game/bosses/syrinx.js`), then her own design. BOSSES gives only the hook: a fast duel on foot, where each clean hit splits off a reflection that copies the Vessel's last moves, and breaking a reflection with a pogo restores the duel. The design is the owner's to approve before it is built.
+- **4.8e the altar, the Confession and the forge offering:** the Veil of Envy is the wing's paired Relic, though the altar takes any. Her Remembrance forges the Mirage Twin-Spear.
+- **4.8f cues and music.**
+- **The wing review.**
+
+**The silvered corridor (passage 5-5)** is this wing's own loop, between Pale Terrace and Mirror Court. Both ends are inside the wing, so it is built in 4.8b and proved both ways at zero Relics, with a latch and a safe landing at each end. The wing waits on no other.
+
+### FAL estimate for 4.8a (rates checked 2026-12-17)
+
+The rates are unchanged since 4.7a: $0.0398 an image for Nano Banana Edit and $0.005 a processed megapixel for FLUX.2 Flash Edit. The batch is one subject larger than the Cloister's, because both regular enemies are new.
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| Glass Sentry: side view, guard and thrust tell, from the locked Vessel sheet for scale | Nano Banana Edit ($0.0398 an image) | 4 | $0.16 |
+| Mirror Moth: side view, and the shimmer that marks its approach | Nano Banana Edit | 4 | $0.16 |
+| Syrinx: turnaround and standing body (at least 2–3× the Vessel), with one reflection of her beside her | Nano Banana Edit | 4 | $0.16 |
+| Garden rooms: Pale Terrace, Reflecting Stair, Mirror Court, Shattered Hall, 3 each, from the locked descent, Spire and Cloister room studies | FLUX.2 Flash Edit (about $0.013 an image) | 12 | $0.16 |
+| **Total** | | 24 | **≈ $0.64** |
+
+The prompts ask again for the faults the Cloister's critic found to be avoided: grey stone and haze, perspective floors, mirror symmetry, fog streaks, lit eyes and the Vessel's halo. The rooms keep the vast hazed distance, ruins, grown-in foliage and flowing water.
+
+Syrinx's tell poses (four, about $0.16) are not in this batch. They wait for her design in 4.8d and would be estimated then. No motion clips are planned. Nothing is spent until the owner approves this estimate.
