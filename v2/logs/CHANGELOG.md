@@ -946,4 +946,5 @@
 
 ## 2026-12-17 · Milestone 4.8 the Mirror-Spire Gardens
 
-- The owner chose the Mirror-Spire Gardens (Syrinx, Envy) as the fourth wing. Its steps and the FAL estimate for its reference studies (24 images, about $0.64) are in [M4-BUILD](../docs/design/M4-BUILD.md). Nothing is spent yet.
+- The owner chose the Mirror-Spire Gardens (Syrinx, Envy) as the fourth wing. Its steps and the FAL estimate for its reference studies (24 images, about $0.64) are in [M4-BUILD](../docs/design/M4-BUILD.md).
+- The owner approved the batch (2026-12-17). It has not run: the FAL account is out of credits, so nothing is spent. The prompts are written and saved.

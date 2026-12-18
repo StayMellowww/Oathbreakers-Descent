@@ -1,0 +1,47 @@
+{
+  "batch": "Milestone 4.8a Mirror-Spire Gardens reference studies, round 1",
+  "date": "2026-12-17",
+  "approved": "owner, 2026-12-17 (Approved, about $0.64)",
+  "status": "Not submitted: the FAL account is out of credits (checked 2026-12-17).",
+  "inputs": {
+    "characters": "v2/refs/owner-concepts/vessel-simplified.png",
+    "rooms": "v2/refs/locked/descent-choir-gallery.png"
+  },
+  "settings": {
+    "fal-ai/nano-banana/edit": {
+      "num_images": 4,
+      "aspect_ratio": "16:9",
+      "output_format": "png",
+      "subjects": [
+        "glass-sentry",
+        "mirror-moth",
+        "syrinx-turn"
+      ]
+    },
+    "fal-ai/flux-2/flash/edit": {
+      "num_images": 3,
+      "image_size": [
+        1344,
+        768
+      ],
+      "guidance_scale": 2.5,
+      "output_format": "png",
+      "seeds": {
+        "pale-terrace": 2026121701,
+        "reflecting-stair": 2026121704,
+        "mirror-court": 2026121707,
+        "shattered-hall": 2026121710
+      }
+    }
+  },
+  "held": "Syrinx's four tell poses wait for her design (4.8d), as M4-BUILD says, and will be estimated then.",
+  "prompts": {
+    "glass-sentry": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's halo, horns or crescent slash. Draw a NEW enemy on a plain dark indigo background: the Glass Sentry, a narrow duelist about twice the hero's height, very thin and upright like a blade stood on end, armour of dark mirror-glass plates held in tarnished silver edging, a smooth blank oval mirror for a head with no face and NO glowing eyes, one long slender glass rapier, the other arm folded behind its back. Show it three times side by side at the same scale, all in strict side view facing left: on guard, rapier held upright before it; the tell, sunk low on the back leg with the rapier drawn far back and level; the thrust, one long straight lunge with the rapier at full reach in front and its back left open. A small copy of the hero stands beside it for scale. Gothic dark pixel-art game sprite style, ink silhouette, tarnished silver and black glass with indigo shadow and cold pale highlights, clean readable shapes, flat ground line, no text, no labels.",
+    "mirror-moth": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's halo, horns or crescent slash. Draw a NEW enemy on a plain dark indigo background: the Mirror Moth, a pale flier about as large as the hero, a slim dusty grey-white body with feathered antennae and NO glowing eyes, four wings that are thin panes of tarnished mirror leaded together like a broken window, one pane cracked. It carries no bell. Show it three times side by side at the same scale, all in strict side view facing left: wings folded flat and edge-on, almost invisible, only a thin broken vertical line of silver shimmer; the tell, wings snapped wide open with one hard glint on the rim; the dive, wings swept back, body straight like a dart. A small copy of the hero stands beside it for scale. Gothic dark pixel-art game sprite style, ink silhouette, tarnished silver and black glass with indigo shadow and cold pale highlights, clean readable shapes, flat ground line, no text, no labels.",
+    "syrinx-turn": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's halo, horns or crescent slash. Draw a NEW boss on a plain dark indigo background: Syrinx, the Silver Shadow, Keeper of Envy, once an assassin, about three times the hero's height, tall, lean and poised like a dancer, weight on the ball of one foot. She wears fitted dark indigo assassin's leathers under a long torn half-cape of silver cloth, cracked mirror shards grown over one shoulder, arm and hip like a spreading frost, her hair bound in a long braid, her face covered by a smooth silver mask with a single crack down it and NO glowing eyes, and holds a long slender twin-bladed spear, a blade at each end. Fully clothed, severe and dignified. Show a turnaround: side view facing left, front view, back view, all the same scale, and beyond them one reflection of her, the same side-view silhouette reversed, drawn only as a thin cold silver outline with flat dark glass inside and a break across it. A small copy of the hero stands beside her for scale. Gothic dark pixel-art game sprite style, ink silhouette, tarnished silver and black glass with indigo shadow and cold pale highlights, clean readable shapes, flat ground line, no text, no labels.",
+    "pale-terrace": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line, no perspective floor and no mirror symmetry. Change the place to the Pale Terrace of a sunken cathedral garden: a long broad stone terrace with a broken balustrade, overgrown beds of pale bone-white flowers and weeping pale trees, one tall cracked standing mirror in a tarnished silver frame off to one side, a narrow still channel of dark water set in the floor edge; beyond the balustrade, a vast hazed underground distance of crumbling spires faced with broken mirror glass, ruined arcades grown through with roots and hanging foliage, and a waterfall falling from a broken aqueduct into mist. Indigo stone, never grey; pale bone-white flowers and leaves; cold silver highlights. No people, no statues, no figures in the mirrors, no text, no snow, no fog streaks, no bright green.",
+    "reflecting-stair": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with flat ledges and stairs seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the Reflecting Stair of a sunken cathedral garden: a tall shaft going up, broken flights of stone steps and ledges climbing left and right between two unequal walls, tall leaning panes of cracked mirror fixed to the walls in tarnished silver frames with iron brackets, pale vines climbing them, a thin sheet of water running down one wall into a dark pool at the foot, cold light falling from high above; behind, a vast hazed depth of crumbling towers with dark roots and hanging foliage. Indigo stone, never grey; pale bone-white flowers and leaves; cold silver highlights. No people, no statues, no figures in the mirrors, no text, no snow, no fog streaks, no bright green.",
+    "mirror-court": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line, no perspective floor and no mirror symmetry. Change the place to the Mirror Court of a sunken cathedral garden: a wide enclosed court with a back wall of tall arched mirrors of different heights in tarnished silver frames, some whole, some cracked, one empty and open onto darkness, a dry stone fountain at one side overgrown with pale flowers, a small raised alcove high on the other side, pale creepers over the frames; through a fallen part of the wall, a vast hazed underground distance of ruined garden terraces and spires with dark roots and a waterfall. Indigo stone, never grey; pale bone-white flowers and leaves; cold silver highlights. No people, no statues, no figures in the mirrors, no text, no snow, no fog streaks, no bright green.",
+    "shattered-hall": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line, no perspective floor and no mirror symmetry. Change the place to the Shattered Hall, a boss arena at the top of a sunken cathedral garden: a wide empty flat stone floor, sheer walls on both sides with a few small stone ledges high up, one enormous round mirror filling the back wall, shattered from a single off-centre blow, its long shards still hanging in a tarnished silver frame, a few great shards fallen and standing in the floor against the side walls, pale flowers grown through the cracks; through the missing pieces of the great mirror, a vast hazed underground distance of crumbling mirror-faced spires with dark roots and a waterfall. Indigo stone, never grey; pale bone-white flowers and leaves; cold silver highlights. No people, no statues, no figures in the mirrors, no text, no snow, no fog streaks, no bright green."
+  }
+}
