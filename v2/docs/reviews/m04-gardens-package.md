@@ -2,7 +2,7 @@
 
 This is the last step of the Mirror-Spire Gardens in [M4-BUILD](../design/M4-BUILD.md). It reviews the whole wing before the next one starts, against [PLAN](../PLAN.md)'s Milestone 4 evidence list, as the [Cloister's review](m04-cloister-package.md) did. There is no FAL spend in this step.
 
-**Awaiting the owner's approval.**
+**Approved by the owner (2026-12-19).**
 
 ## How to play it
 

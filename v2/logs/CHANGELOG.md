@@ -980,3 +980,4 @@
 - The Gardens wing review (4.8): a five-boss story run, respawn checks, Syrinx's move traces, two profiles and 101 captures. [Review](../docs/reviews/m04-gardens-package.md)
 - Fixed in the test routes: crossing from the Choir Gallery's second pier stub to the bridge slid off the stub and drowned once, unseen. The hub route now checks that only its deliberate fall drowns. The room is unchanged.
 - `capture.mjs` gained the `syrinx-burst` profile.
+- The owner approved the Gardens wing review and started the Ruby Sanctum (4.9). Its plan and the 4.9a estimate are in [M4-BUILD](../docs/design/M4-BUILD.md).

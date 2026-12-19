@@ -220,3 +220,33 @@ Some cues stay procedural, as before, because they must keep exact timing or sou
 - the Sentry's and the Moth's tells, and the Moth's folding.
 
 The claim keeps the shared claim sound, and the Twin-Spear keeps the blade cue. Nothing is spent until the owner approves this estimate.
+
+## 4.9 · Ruby Sanctum (owner, 2026-12-19)
+
+The owner approved the Mirror-Spire Gardens and chose the Ruby Sanctum (wing 6, Ignis, Lust) as the fifth wing. It repeats the Gardens' steps:
+
+- **4.9a references:** the Wax Penitent, the Censer Moth, Ignis and the four rooms.
+- **4.9b the wing rooms:** Votive Aisle, Candle Tiers (down), the Pyre Altar and the Heart-Forge trial, with the Votive Niche off Candle Tiers (C7, Perrin's Last Watch).
+- **4.9c teachers and the two regular enemies:** the Wax Penitent, a shambling ground enemy halfway down Votive Aisle; the Censer Moth, a warm-lit flier over a side platform in Candle Tiers.
+- **4.9d Ignis:** the V1 baseline first (`src/game/bosses/ignis.js`), then her own design. BOSSES gives only the hook: she is blind and tracks sound, so the Vessel's attacks give it away, and her heart-censers throw sweeping beams. The design is the owner's to approve before it is built.
+- **4.9e the altar, the Confession and the forge offering:** the Lantern of Lust is the wing's paired Relic, though the altar takes any. Her Remembrance, the Wick End, forges the Cinder-Thorn Scythe.
+- **4.9f cues and music.**
+- **The wing review.**
+
+**The linen cartway (passage 2-6)** joins this wing to the Osseous Maw, which is not built. It waits for that wing, as the rope walk waited for the Cloister. 4.9b shows its Sanctum end shut, or leaves it out, and says which.
+
+### FAL estimate for 4.9a (rates checked 2026-12-19)
+
+The rates are unchanged since 4.8a: $0.0398 an image for Nano Banana Edit and $0.005 a processed megapixel for FLUX.2 Flash Edit. The batch is the same size as the Gardens', because both regular enemies are new.
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| Wax Penitent: side view, its shamble and its attack tell, from the owner's simplified Vessel for style and scale | Nano Banana Edit ($0.0398 an image) | 4 | $0.16 |
+| Censer Moth: side view, the tell and the attack, distinct from the Bell Moth and the Mirror Moth | Nano Banana Edit | 4 | $0.16 |
+| Ignis: turnaround and standing body (at least 2–3× the Vessel), blindfolded, with her heart-censers | Nano Banana Edit | 4 | $0.16 |
+| Sanctum rooms: Votive Aisle, Candle Tiers, Pyre Altar, Heart-Forge, 3 each, from the locked descent study | FLUX.2 Flash Edit (about $0.013 an image) | 12 | $0.16 |
+| **Total** | | 24 | **≈ $0.64** |
+
+The prompts ask again for the faults earlier critics found to be avoided: grey stone, perspective floors, mirror symmetry, fog streaks, lit eyes and the Vessel's halo. The rooms keep the vast hazed distance, ruins, grown-in foliage and flowing water, with crimson cloth, white wax and amber wicks over indigo stone. Ignis is fully clothed and severe: Lust here is longing and devotion, never display. Her fire must not read as Malakor's quarry.
+
+Ignis's tell poses (four, about $0.16) are not in this batch. They wait for her design in 4.9d and would be estimated then. No motion clips are planned. Nothing is spent until the owner approves this estimate.
