@@ -106,4 +106,4 @@ Her sound, which is procedural until 4.9f; the feel of the outcry's throw in the
 
 ## Owner's decision
 
-Waiting.
+**The owner approved 4.9d (2026-12-19)**, the outcry and HP 1260 included.

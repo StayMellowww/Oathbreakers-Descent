@@ -997,3 +997,4 @@
 - Added while proving her: the outcry. Three blows heard at arm's length inside two seconds and she throws the Vessel back, harmlessly. Standing beside her and cutting had won in 26 s.
 - A room's art may now have a `mood` that changes its ambient light and fog while a Keeper fights (`quarry-art.js`). Only the Heart-Forge uses it.
 - `capture.mjs` gained 27 `ignis-*` scenes and the `ignis` and `ignis-open` profiles. The Sanctum route now fights her.
+- The owner approved 4.9d (2026-12-19): Ignis as built, the outcry and HP 1260 included.
