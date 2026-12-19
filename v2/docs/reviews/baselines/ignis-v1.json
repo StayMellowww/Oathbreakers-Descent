@@ -1,0 +1,812 @@
+{
+ "name": "Ignis (V1)",
+ "source": "src/game/bosses/ignis.js at 538773c",
+ "tickRate": 60,
+ "arena": {
+  "left": 984,
+  "right": 1368,
+  "top": 88,
+  "floor": 216,
+  "width": 384,
+  "height": 128,
+  "note": "Arena-local x from the left wall, rise above the floor; V2 scales distances by 4/3"
+ },
+ "boss": {
+  "hp": 156,
+  "body": [
+   44,
+   107
+  ],
+  "startX": 260,
+  "staggerThreshold": 24,
+  "hittable": "only in recovery or stagger",
+  "movement": "as traced",
+  "phaseTwoAt": "50% HP",
+  "order": "fixed list, each move under Lust's signature rite"
+ },
+ "player": {
+  "body": [
+   10,
+   20
+  ],
+  "stance": "standing still, no input",
+  "weapon": "Oathblade",
+  "relics": 7
+ },
+ "runs": [
+  {
+   "standX": 56,
+   "transitionAt": 701,
+   "endTick": 1620,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "procession",
+     "name": "Procession",
+     "tellStart": 59,
+     "tell": 36,
+     "active": 36,
+     "recovery": 54,
+     "firstActive": 95,
+     "lastActive": 130,
+     "hazardIds": [
+      "pilgrim-n",
+      "flame-n"
+     ],
+     "reach": [
+      268,
+      0,
+      362,
+      42
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 186,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 214,
+     "lastActive": 303,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "reap",
+     "name": "Reap",
+     "tellStart": 359,
+     "tell": 30,
+     "active": 12,
+     "recovery": 54,
+     "firstActive": 389,
+     "lastActive": 400,
+     "hazardIds": [
+      "reap"
+     ],
+     "reach": [
+      37,
+      0,
+      75,
+      16
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 456,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 484,
+     "lastActive": 573,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "kindle",
+     "name": "Kindle",
+     "tellStart": 750,
+     "tell": 40,
+     "active": 32,
+     "recovery": 54,
+     "firstActive": 790,
+     "lastActive": 821,
+     "hazardIds": [
+      "kindle-n"
+     ],
+     "reach": [
+      108,
+      0,
+      276,
+      16
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 877,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 905,
+     "lastActive": 994,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "reap",
+     "name": "Reap",
+     "tellStart": 1050,
+     "tell": 30,
+     "active": 12,
+     "recovery": 54,
+     "firstActive": 1080,
+     "lastActive": 1091,
+     "hazardIds": [
+      "reap"
+     ],
+     "reach": [
+      37,
+      0,
+      75,
+      16
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 1147,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 1175,
+     "lastActive": 1264,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "procession",
+     "name": "Procession",
+     "tellStart": 1320,
+     "tell": 36,
+     "active": 36,
+     "recovery": 54,
+     "firstActive": 1356,
+     "lastActive": 1391,
+     "hazardIds": [
+      "pilgrim-n",
+      "flame-n"
+     ],
+     "reach": [
+      286,
+      0,
+      362,
+      42
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 1447,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 1475,
+     "lastActive": 1564,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 214,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 389,
+     "id": "reap",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 484,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 905,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1080,
+     "id": "reap",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1175,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1475,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 192,
+   "transitionAt": 701,
+   "endTick": 1620,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "procession",
+     "name": "Procession",
+     "tellStart": 59,
+     "tell": 36,
+     "active": 36,
+     "recovery": 54,
+     "firstActive": 95,
+     "lastActive": 130,
+     "hazardIds": [
+      "pilgrim-n",
+      "flame-n"
+     ],
+     "reach": [
+      268,
+      0,
+      362,
+      42
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 186,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 214,
+     "lastActive": 303,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "reap",
+     "name": "Reap",
+     "tellStart": 359,
+     "tell": 30,
+     "active": 12,
+     "recovery": 54,
+     "firstActive": 389,
+     "lastActive": 400,
+     "hazardIds": [
+      "reap"
+     ],
+     "reach": [
+      173,
+      0,
+      211,
+      16
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 456,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 484,
+     "lastActive": 573,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "kindle",
+     "name": "Kindle",
+     "tellStart": 750,
+     "tell": 40,
+     "active": 32,
+     "recovery": 54,
+     "firstActive": 790,
+     "lastActive": 821,
+     "hazardIds": [
+      "kindle-n"
+     ],
+     "reach": [
+      108,
+      0,
+      276,
+      16
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 877,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 905,
+     "lastActive": 994,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "reap",
+     "name": "Reap",
+     "tellStart": 1050,
+     "tell": 30,
+     "active": 12,
+     "recovery": 54,
+     "firstActive": 1080,
+     "lastActive": 1091,
+     "hazardIds": [
+      "reap"
+     ],
+     "reach": [
+      173,
+      0,
+      211,
+      16
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 1147,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 1175,
+     "lastActive": 1264,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "procession",
+     "name": "Procession",
+     "tellStart": 1320,
+     "tell": 36,
+     "active": 36,
+     "recovery": 54,
+     "firstActive": 1356,
+     "lastActive": 1391,
+     "hazardIds": [
+      "pilgrim-n",
+      "flame-n"
+     ],
+     "reach": [
+      286,
+      0,
+      362,
+      42
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 1447,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 1475,
+     "lastActive": 1564,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": -1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 255,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 389,
+     "id": "reap",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 525,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 946,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1080,
+     "id": "reap",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1216,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1516,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 316,
+   "transitionAt": 701,
+   "endTick": 1620,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "procession",
+     "name": "Procession",
+     "tellStart": 59,
+     "tell": 36,
+     "active": 36,
+     "recovery": 54,
+     "firstActive": 95,
+     "lastActive": 130,
+     "hazardIds": [
+      "pilgrim-n",
+      "flame-n"
+     ],
+     "reach": [
+      22,
+      0,
+      116,
+      42
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 186,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 214,
+     "lastActive": 303,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "reap",
+     "name": "Reap",
+     "tellStart": 359,
+     "tell": 30,
+     "active": 12,
+     "recovery": 54,
+     "firstActive": 389,
+     "lastActive": 400,
+     "hazardIds": [
+      "reap"
+     ],
+     "reach": [
+      297,
+      0,
+      335,
+      16
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 456,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 484,
+     "lastActive": 573,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "kindle",
+     "name": "Kindle",
+     "tellStart": 750,
+     "tell": 40,
+     "active": 32,
+     "recovery": 54,
+     "firstActive": 790,
+     "lastActive": 821,
+     "hazardIds": [
+      "kindle-n"
+     ],
+     "reach": [
+      108,
+      0,
+      276,
+      16
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 877,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 905,
+     "lastActive": 994,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "reap",
+     "name": "Reap",
+     "tellStart": 1050,
+     "tell": 30,
+     "active": 12,
+     "recovery": 54,
+     "firstActive": 1080,
+     "lastActive": 1091,
+     "hazardIds": [
+      "reap"
+     ],
+     "reach": [
+      297,
+      0,
+      335,
+      16
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 1147,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 1175,
+     "lastActive": 1264,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "procession",
+     "name": "Procession",
+     "tellStart": 1320,
+     "tell": 36,
+     "active": 36,
+     "recovery": 54,
+     "firstActive": 1356,
+     "lastActive": 1391,
+     "hazardIds": [
+      "pilgrim-n",
+      "flame-n"
+     ],
+     "reach": [
+      22,
+      0,
+      98,
+      42
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-lust",
+     "name": "Lantern Gaze",
+     "tellStart": 1447,
+     "tell": 28,
+     "active": 90,
+     "recovery": 54,
+     "firstActive": 1475,
+     "lastActive": 1564,
+     "hazardIds": [
+      "lantern-gaze"
+     ],
+     "reach": null,
+     "bossX": 260,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 297,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 389,
+     "id": "reap",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 567,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 988,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1080,
+     "id": "reap",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 1258,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1558,
+     "id": "lantern-gaze",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  }
+ ]
+}
