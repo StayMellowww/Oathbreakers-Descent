@@ -188,6 +188,28 @@ export const FOLEY = {
   "censer-tell": (a) => { for (let i = 0; i < 6; i++) a.tone(1180 + i * 70, .018, i * .07, .05, "square", a.combat); a.glide(110, 190, .04, 0, .6, "triangle"); },
   "censer-swing": (a) => { a.hiss(800, 2600, .12, .24); a.glide(260, 140, .05, 0, .24, "triangle"); },
   "censer-spent": (a) => { a.tone(330, .06, 0, .3, "sine", a.combat); a.tone(880, .03, 0, .2, "sine", a.combat); a.hiss(1600, 400, .06, .12); },
+  // 4.9d: Ignis. Iron, breath and a low sung line: a chain drawn tight for the swing, a rising hum for the
+  // light, one low bell stroke for the hands, a long note for the call. The Hush takes the sound away. All
+  // procedural until 4.9f.
+  "ignis-seal": (a) => { a.tone(52, .16, 0, 1.3, "sine", a.combat); a.hiss(600, 90, .28, .9); },
+  "ignis-swing-tell": (a) => { for (let i = 0; i < 6; i++) a.tone(900 + i * 70, .022, i * .06, .05, "square", a.combat); a.glide(98, 165, .05, 0, .46, "triangle"); },
+  "ignis-swing": (a) => { a.hiss(600, 2200, .18, .24); a.glide(220, 92, .07, 0, .26, "triangle"); },
+  "ignis-light-tell": (a) => { a.glide(147, 440, .05, 0, .58, "sine"); a.glide(220, 660, .025, 0, .58, "sine"); },
+  "ignis-light": (a) => { a.tone(880, .07, 0, .3, "sine", a.combat); a.tone(1320, .035, 0, .26, "sine", a.combat); a.hiss(3200, 900, .16, .24); },
+  "ignis-hands-tell": (a) => { for (const [hz, v] of [[110, .12], [221, .06], [331, .04], [466, .02]]) a.tone(hz, v, 0, .9, "sine", a.combat); },
+  "ignis-hands": (a) => { a.tone(58, .2, 0, .34, "sine", a.combat); a.hiss(1800, 160, .24, .36); },
+  "ignis-call-tell": (a) => { a.hiss(500, 1100, .05, .34); },
+  "ignis-call": (a) => { a.glide(440, 494, .07, 0, 1.3, "sine"); a.glide(660, 740, .03, .05, 1.2, "sine"); },
+  "ignis-cry": (a) => { a.glide(587, 392, .1, 0, .4, "sine"); a.glide(880, 587, .05, 0, .36, "sine"); a.hiss(1600, 300, .14, .3); },
+  "ignis-found": (a) => { a.tone(988, .045, 0, .4, "sine", a.combat); },
+  "ignis-bell": (a) => { for (const [hz, v] of [[523, .1], [1254, .05], [1678, .03]]) a.tone(hz, v, 0, 1.1, "sine", a.combat); },
+  "ignis-stagger": (a) => { a.tone(147, .09, 0, .5, "triangle", a.combat); a.hiss(1400, 260, .12, .3); },
+  "ignis-open-tell": (a) => { a.glide(196, 392, .06, 0, .8, "sine"); a.glide(294, 587, .03, 0, .8, "sine"); },
+  "ignis-open": (a) => { a.tone(41, .22, 0, 1.1, "sine", a.combat); a.hiss(2600, 120, .34, 1.0); for (const t of [0, .34]) a.tone(62, .14, t, .22, "sine", a.combat); },
+  "ignis-hush": (a) => { a.hiss(2400, 200, .12, .6); a.glide(330, 82, .05, 0, .6, "sine"); },
+  "ignis-start": (a) => { a.tone(1480, .07, 0, .16, "triangle", a.combat); a.tone(740, .06, 0, .22, "triangle", a.combat); },
+  "ignis-weep": (a) => { for (const t of [0, .42, .84]) a.glide(392, 311, .035, t, .34, "sine"); },
+  "ignis-defeat": (a) => { [392, 330, 262, 196].forEach((hz, i) => a.tone(hz, .055, i * .34, 1.7, "sine", a.combat)); },
   // 4.7d: Obediah. The pendulum's tick and tock (quiet; the tempo heard), a ratchet as the key goes
   // back, a heavy chain wound up for the Counterweight, a chime as the hour hand swings round, a
   // held high note while the pendulum is caught, and a long run of chain as it is lowered.

@@ -3,6 +3,7 @@ import { backdropKey, fallRects, greatWindowRect } from "../src/game/hub-backdro
 import { speakerX } from "../src/game/npcs.js";
 import { ARENA } from "../src/game/malakor.js";
 import { midasStart } from "../src/game/midas.js";
+import { ARENA as ignisArena, ignisStart } from "../src/game/ignis.js";
 import { ARENA as syrinxArena, syrinxStart } from "../src/game/syrinx.js";
 import { V as obediahV, obediahStart } from "../src/game/obediah.js";
 import { newCampaign } from "../src/engine/storage.js";
@@ -233,6 +234,36 @@ export function installVerification({ game, renderer, clock, audio, test }) {
           for (let i = 0; i < 600 && !(a.state === state && a.timer >= t); i++) { player.place(Number(vx), 312); player.hp = 3; player.invul = 0; game.step({ move: 0 }); }
           if (a.state !== state) throw new Error(`Midas-Vane never reached ${name}`);
         }
+      }
+      camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("ignis:")) {
+      // ignis:<move|state>:<state>:<timer>:<vessel x>[:p2][:x<boss x>][:v<vessel feet>] starts that move of
+      // Ignis's fight (4.9d) at the sound of a Vessel standing still (kept whole) and plays it to that tick.
+      const [, move, state, timer, vx, ...flags] = name.split(":"), num = (k, d) => Number(flags.find(f => new RegExp(`^${k}\\d+$`).test(f))?.slice(k.length) ?? d);
+      game.enter("heart-forge");
+      if (!flags.includes("zero")) player.state.gates = [];
+      const vf = num("v", 312), bx = num("x", 400), two = flags.includes("p2"), t = Number(timer), a = game.room.actors.find(a => a.kind === "ignis");
+      const hold = () => { player.place(Number(vx), vf); player.hp = 3; player.invul = 0; player.b.facing = Math.sign(a.x - Number(vx)) || 1; };
+      const to = each => { for (let i = 0; i < 900 && !(a.state === state && a.timer >= t); i++) { each(); game.step({ move: 0 }); } if (a.state !== state) throw new Error(`Ignis never reached ${name}: ${a.state} at ${a.timer}`); };
+      if (move === "dormant" || move === "reveal") { player.place(move === "reveal" ? 170 : Number(vx), 312); to(() => { if (a.state !== "dormant") player.place(Number(vx), 312); }); }
+      else {
+        hold(); a.b.x = bx - a.b.w / 2;
+        Object.assign(a, { revealed: -1000, opener: 3, phase: two ? 2 : 1, openAt: two ? -1000 : null, hushAt: game.tick, state: "ready", timer: 0, face: Math.sign(Number(vx) - bx) || -1 });
+        if (two) a.hp = a.lastHp = a.maxHp / 2 - 20;
+        game.room.sealed = true; game.room.sealedAt = -100;
+        a.heard = { x: Number(vx), feet: vf, ledge: ignisArena.ledges.find(l => l.feet === vf) ?? null, tick: game.tick, from: "staged" }; a.fresh = false;
+        if (move === "stand") to(() => { hold(); a.b.x = bx - a.b.w / 2; a.timer = Math.min(a.timer, t); });
+        else if (move === "kneel") { a.hits = [1, 1, 1, 1, 1].map(() => game.tick); to(hold); }
+        else if (move === "open") { a.hp = a.lastHp = a.maxHp / 2; to(hold); }
+        else if (move === "bell") { a.bells[0].rungAt = a.rungAt = game.tick; a.bells[0].ready = game.tick + 720; a.heard = { x: 176, feet: 312, ledge: null, tick: game.tick, from: "bell" }; a.fresh = a.lure = true; a.face = 1; a.timer = 30; to(hold); }
+        else if (move === "start") { ignisStart(a, "hush", game); for (let i = 0; i < 70; i++) { hold(); game.step({ move: 0 }); } player.b.facing = 1; game.step({ move: 0, command: "attack" }); to(() => { player.hp = 3; }); }
+        else if (move === "defeated") { a.hp = 0; for (let i = 0; i < t; i++) game.step({ move: 0 }); }
+        else if (move === "cry") { a.close = [game.tick, game.tick, game.tick]; a.state = "ready"; a.timer = 0; to(() => { player.hp = 3; }); }
+        else { ignisStart(a, move, game); to(hold); }
       }
       camera.reset(game.room, player);
       test.drawing = renderer.draw(game);
@@ -589,7 +620,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       if (!Number.isInteger(count) || count < 1 || count > 1200 || test.frame) throw new Error("Invalid profile request");
       const ring = scene === "ring", hub = scene === "hub", boss = scene === "boss", aurelia = scene === "aurelia";
       const midas = scene === "midas" || scene === "midas-collect";
-      const obediah = scene === "obediah" || scene === "obediah-weight", syrinx = scene === "syrinx" || scene === "syrinx-burst";
+      const obediah = scene === "obediah" || scene === "obediah-weight", syrinx = scene === "syrinx" || scene === "syrinx-burst", ignis = scene === "ignis" || scene === "ignis-open";
       // The boss run is Malakor's phase two live from a Brand Leap with the rain falling and the
       // anvil broken (the heaviest sequence), the Vessel pacing the bridge out of harm's way.
       // Aurelia's run is phase two live from early in her Descent across the belfry, the Vessel pacing
@@ -602,6 +633,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         // Obediah's two candidates, both phase two and live from the tell: the Stopped Hour let go, and the Counterweight.
         : scene === "obediah" ? "obediah:stopped:stoppedTell:2:250:x491:p2" : scene === "obediah-weight" ? "obediah:weight:weightTell:2:250:x491:p2"
         // Syrinx, phase two and live from Through the Glass, three reflections standing (4.8d).
+        : scene === "ignis-open" ? "ignis:open:open:2:250" : ignis ? "ignis:hands:handsTell:2:250:p2"
         : scene === "syrinx-burst" ? "syrinx:burst:burst:2:250:crowd2" : syrinx ? "syrinx:glass:gone:2:250:p2:crowd3:mask-west"
         : scene === "envy-claim" ? "story:shattered-hall:260:312:w5:claim0" : scene === "sloth-claim" ? "story:dormitory:300:312:w3:claim0"
         : scene === "gardens" ? "hub:mirror-court:480:264" : scene === "gardens-hall" ? "hub:shattered-hall:240:312"
@@ -615,12 +647,12 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       let direction = 1;
       // The ring run walks the bridge deck between the terrace and the stair, past the Ring and font.
       // The hub run crosses the whole Choir Gallery floor, so the camera scrolls end to end.
-      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : boss ? [120, 520] : aurelia ? [100, 540] : midas || obediah || syrinx ? [150, 500] : gardens ?? [380, 600];
+      const [left, right] = ring ? [140, 390] : hub ? [60, 900] : boss ? [120, 520] : aurelia ? [100, 540] : midas || obediah || syrinx || ignis ? [150, 500] : gardens ?? [380, 600];
       test.input = () => {
-        if (boss || aurelia || midas || obediah || syrinx || gardens) game.player.invul = 2;
+        if (boss || aurelia || midas || obediah || syrinx || ignis || gardens) game.player.invul = 2;
         if (game.player.x >= right) direction = -1;
         if (game.player.x <= left) direction = 1;
-        return { move: direction, command: scene === "sanctum-penitent" && game.tick % 90 === 0 ? "attack" : null };
+        return { move: direction, command: (ignis || scene === "sanctum-penitent") && game.tick % 90 === 0 ? "attack" : null };
       };
       test.paused = false;
       const warmup = 60;

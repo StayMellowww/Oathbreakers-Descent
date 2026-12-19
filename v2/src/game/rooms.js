@@ -515,6 +515,8 @@ const layouts = {
       { name: "Heart-Forge west wall, ledge", x: 32, side: -1, from: 312, to: 232 },
       { name: "Heart-Forge east wall, ledge", x: 608, side: 1, from: 312, to: 216 },
     ],
+    // Ignis (4.9d), singing to the great heart with her back to the door until it seals.
+    actors: [{ id: "ignis", kind: "ignis", x: 420, feet: 312, face: 1 }],
   },
 };
 export const ROOM_IDS = Object.keys(layouts);

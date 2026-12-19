@@ -7,6 +7,7 @@
 //   Votive Niche    the watchman's cell in the rock under the tiers
 //   Pyre Altar      the altar under its wax, the row of confessional stalls, the trough, the forge's gate
 //   Heart-Forge     the iron heart-censer on its chains, the broken round window, dark wall behind the fight
+import { hushed } from "./ignis.js";
 import { archSpans, hash } from "./materials.js";
 import { cacheLayer } from "./hub-detail.js";
 import { chevron } from "./hub-art.js";
@@ -356,7 +357,7 @@ const HEART_R = [[0, 32], [0.16, 35], [0.3, 36], [0.48, 31], [0.66, 20], [0.84, 
 const along = (list, t) => { let i = 0; while (i < list.length - 2 && t > list[i + 1][0]) i++; const [a, va] = list[i], [b, vb] = list[i + 1]; return va + (vb - va) * (t - a) / (b - a); };
 // How far below the heart's top its edge starts, dx from its middle: the west lobe high, the east low.
 const crown = dx => Math.min(34, 19 - Math.sqrt(Math.max(0, 20 ** 2 - (dx + 16) ** 2)) + (Math.abs(dx + 16) > 20 ? 99 : 0), 27 - Math.sqrt(Math.max(0, 18 ** 2 - (dx - 19) ** 2)) + (Math.abs(dx - 19) > 18 ? 99 : 0));
-function heartCenser(rect, room, tick) {
+function heartCenser(rect, room, tick, keeper = null) {
   const { x, top, h } = HEART, z = 0.35, rim = { z, e: 0.16 }, m = { z };
   cacheLayer(rect, room, "sanctum-heart", rect => {
     for (const [dx, y] of [[-29, top + 8], [4, top - 22], [43, top + 46]]) litChain(rect, x + dx, 14, y, z + 0.001);
@@ -394,9 +395,19 @@ function heartCenser(rect, room, tick) {
     for (const [s, w] of [[-43, 7], [33, 14]]) { rect(x + s, hy - 1, w, 9, IRON, hoop); rect(x + s, hy - 1, w, 2, IRON_LIT, { ...hoop, e: 0.1 }); rect(x + s + 2, hy + 3, 3, 3, EMPTY, { z: z - 0.002 }); }
   });
   // The coal breathes slowly, twice and a rest, like a heart.
-  const b = (tick % 150) / 150, beat = Math.max(0, Math.sin(Math.min(1, b / 0.16) * Math.PI)) + 0.7 * Math.max(0, Math.sin(Math.min(1, Math.max(0, b - 0.2) / 0.18) * Math.PI));
+  // It beats faster as Ignis fails (4.9d), and stands open from half her HP until she falls.
+  const life = keeper?.alive && keeper.revealed ? keeper.hp / keeper.maxHp : 1, period = life > 0.75 ? 150 : life > 0.5 ? 110 : life > 0.25 ? 84 : 64;
+  const since = keeper?.alive && keeper.openAt !== null ? Math.max(0, tick - keeper.openAt) : -1, open = since >= 0 ? Math.min(1, since / 24) : 0;
+  const b = (tick % period) / period, beat = Math.max(0, Math.sin(Math.min(1, b / 0.16) * Math.PI)) + 0.7 * Math.max(0, Math.sin(Math.min(1, Math.max(0, b - 0.2) / 0.18) * Math.PI));
   for (const [dx, dy] of [[-24, 32], [-12, 26], [1, 36], [15, 30], [26, 38], [-20, 64], [-8, 62], [6, 66], [17, 62], [-12, 78], [1, 82], [-4, 93]]) {
-    rect(x + dx - 1, top + dy - 1, 4, 4, EMPTY, { z: z - 0.003 }); rect(x + dx, top + dy, 2, 2, [0.74, 0.34, 0.12], { z: z - 0.004, e: 0.22 + 0.26 * beat });
+    rect(x + dx - 1, top + dy - 1, 4, 4, EMPTY, { z: z - 0.003 }); rect(x + dx, top + dy, 2, 2, [0.74, 0.34, 0.12], { z: z - 0.004, e: 0.22 + (0.26 + 0.3 * (1 - life)) * beat });
+  }
+  // Open: the iron parts down its middle and the coals show, red at the edges and gold within.
+  if (open) for (let j = 14; j < h - 6; j++) {
+    const t = j / h, hw = open * 15 * Math.sin(Math.min(1, (j - 14) / (h - 24)) * Math.PI) ** 0.7 * (0.9 + 0.1 * Math.sin(j * 1.3)), cx = x - Math.round(t * t * 5) + Math.round(Math.sin(j * 0.16) * 3);
+    if (hw < 1 || (j >= 48 && j < 55)) continue;
+    const lay = (w, c, dz, e) => { const r = Math.round(hw * w); if (r > 0) rect(cx - r, top + j, r * 2 + 1, 1, c, { z: z - dz, e }); };
+    lay(1, EMPTY, 0.005, 0); lay(0.86, [0.52, 0.12, 0.10], 0.006, 0.35 + 0.2 * beat); lay(0.6, [0.86, 0.34, 0.12], 0.007, 0.6 + 0.35 * beat); lay(0.28 + 0.1 * hash(j, tick >> 4), [1.0, 0.76, 0.40], 0.008, 0.9 + 0.4 * beat);
   }
 }
 
@@ -421,6 +432,17 @@ function forgeWall(rect, openings) {
   }
   for (let k = 0; k < 300; k++) { const a = Math.PI * 0.9 + k * Math.PI * 1.02 / 300; for (let q = 0; q < 3; q++) rect(Math.round(cx + Math.cos(a) * (34 + q)), Math.round(cy + Math.sin(a) * (34 + q)), 1, 1, q ? S.base : S.lipShade, { z: 0.414 }); }
   for (const [a, from] of [[-Math.PI, 34], [-2.36, 34], [-Math.PI / 2, 34], [-0.79, 34], [2.36, 58], [-0.05, 60]]) for (let q = from; q < r; q++) { const px = Math.round(cx + Math.cos(a) * q), py = Math.round(cy + Math.sin(a) * q); rect(px - 1, py - 1, 3, 3, S.base, { z: 0.414 }); rect(px - 1, py - 1, 1, 1, S.lipShade, { z: 0.413 }); }
+}
+
+// The forge's lights. In Ignis's Hush (4.9d) all but the great heart sink away; once it stands open it is
+// the brightest thing in the hall.
+// Before the fight the hall is dark but for the coal; it comes up as her candles light.
+const waiting = a => (!a.alive ? 0 : a.state === "dormant" ? 0.6 : a.state === "reveal" ? 0.6 * Math.max(0, 1 - a.timer / 80) : 0);
+function forgeLights(room, list) {
+  const keeper = room.actors?.find(a => a.kind === "ignis"), dark = keeper ? Math.max(hushed(keeper), waiting(keeper)) : 0, open = Boolean(keeper?.alive && keeper.openAt !== null);
+  return [...glow(list.map(([x, y, r, k, c]) => [x, y, r, k * (1 - 0.82 * dark), c])), ...glow(open || dark ? [[448, 146, 120 + 40 * Number(open), 0.5 * dark + 0.9 * Number(open), [1.0, 0.36, 0.22]]] : []),
+    // Once the heart is open its red fills the hall, floor and far wall too.
+    ...glow(open ? [[330, 285, 230, 1.0, [1.0, 0.22, 0.16]], [130, 285, 210, 1.0, [1.0, 0.22, 0.16]], [540, 285, 170, 0.8, [1.0, 0.22, 0.16]]] : [])];
 }
 
 // ---- Rooms -------------------------------------------------------------------------------------
@@ -658,7 +680,12 @@ export const SANCTUM_ROOMS = {
   },
   "heart-forge": {
     sky: [0.40, 0.35, 0.59], seed: 179, light: { ...LIGHT, fogFocus: [0.34, 0.32] }, lanterns: [], furnaces: [],
-    lights: () => glow([[214, 110, 140, 1.05], [214, 250, 120, 0.45], [424, 116, 104, 1.15], [448, 200, 60, 0.7, [0.95, 0.46, 0.24]], [61, 164, 56, 0.9, CANDLE], [541, 154, 50, 0.8, CANDLE], [572, 90, 60, 0.6], [420, 270, 110, 0.4], [320, 290, 130, 0.35]]),
+    // The Hush (4.9d) takes the hall's own light too, and the light at the window.
+    mood({ room }) {
+      const keeper = room.actors?.find(a => a.kind === "ignis"), k = keeper ? Math.max(hushed(keeper), waiting(keeper)) : 0;
+      return k ? { ambient: LIGHT.ambient.map(v => v * (1 - 0.5 * k)), fogCentre: LIGHT.fogCentre.map(v => v * (1 - 0.55 * k)), fogTop: LIGHT.fogTop.map(v => v * (1 - 0.55 * k)), mist: LIGHT.mist * (1 - 0.6 * k) } : null;
+    },
+    lights: ({ room }) => forgeLights(room, [[214, 110, 140, 1.05], [214, 250, 120, 0.45], [424, 116, 104, 1.15], [448, 200, 60, 0.7, [0.95, 0.46, 0.24]], [61, 164, 56, 0.9, CANDLE], [541, 154, 50, 0.8, CANDLE], [572, 90, 60, 0.6], [420, 270, 110, 0.4], [320, 290, 130, 0.35]]),
     paint({ rect, room, tick, kit, game }) {
       // The wall on its own layer: a cached layer replays its wide rects before its narrow ones.
       cacheLayer(rect, room, "sanctum-wall", rect => {
@@ -675,8 +702,9 @@ export const SANCTUM_ROOMS = {
         for (const l of FORGE_LEDGES) drawLedge(rect, l);
         for (const [x, y] of [[116, 60], [386, 70]]) censer(rect, kit, x, 14, y);
       });
-      heartCenser(rect, room, tick);
-      flames(rect, all(FORGE_LEDGES), tick, game.camera.x, 0.387);
+      const keeper = room.actors?.find(a => a.kind === "ignis") ?? null;
+      heartCenser(rect, room, tick, keeper);
+      if (!keeper || hushed(keeper) < 0.5) flames(rect, all(FORGE_LEDGES), tick, game.camera.x, 0.387);
       solids(rect, room, this.lips, this.seed, kit);
       cacheLayer(rect, room, "sanctum-front", rect => { for (const [a, b, y, n, s] of [[52, 84, 312, 24, 141], [336, 372, 312, 30, 143], [556, 604, 312, 26, 145]]) waxRun(rect, a, b, y, n, s); });
     },

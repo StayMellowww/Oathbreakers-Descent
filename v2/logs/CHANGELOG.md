@@ -992,3 +992,8 @@
 - The owner approved 4.9c (2026-12-19).
 - 4.9d: V1 Ignis traced (`tools/trace-v1-ignis.mjs`) and her V2 design proposed. [Design](../docs/design/IGNIS.md)
 - The owner approved Ignis's design (2026-12-19).
+- 4.9d: built Ignis in the Heart-Forge, with her two bells, the Hush, the great heart's opening and the last wick. [Review](../docs/reviews/m04-ignis.md)
+- Tuned from her design: HP 1260, not 940; the Long Light from any distance, not from 90 px; the weeping 110 ticks, not 80; one stagger in 15 seconds; blows turned as the Hush falls and breaks.
+- Added while proving her: the outcry. Three blows heard at arm's length inside two seconds and she throws the Vessel back, harmlessly. Standing beside her and cutting had won in 26 s.
+- A room's art may now have a `mood` that changes its ambient light and fog while a Keeper fights (`quarry-art.js`). Only the Heart-Forge uses it.
+- `capture.mjs` gained 27 `ignis-*` scenes and the `ignis` and `ignis-open` profiles. The Sanctum route now fights her.

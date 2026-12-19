@@ -2,6 +2,8 @@
 
 **Status:** approved by the owner (2026-12-19), with all three proposed choices (two bells, a Hush that costs no Ward by itself, a candle crown that turns pogos) and no new pose studies.
 
+**As built:** [review](../reviews/m04-ignis.md), with the numbers and rules that changed from this design.
+
 **Inputs:**
 - the BOSSES formula, and its hook for her: she tracks sound, so the Vessel's attacks give it away; sweeping beams from heart-censers;
 - STORY: the High Confessor, who heard the Archbishop's true voice through her grille and burned out her own eyes; Sister Maelis's teacher;

@@ -474,6 +474,34 @@ async function capture() {
     ["obediah-stopped", "Stopped Hour: let go at double speed", "obediah:stopped:stopped:6:400:x491:p2"],
     ["obediah-defeated", "Fallen: the clock stopped, sunk on his key", "obediah:defeated:defeated:80:300:x400"],
     ["midas-defeated", "Fallen: kneeling, the ledger held out", "midas:defeated:defeated:80:250:x340"],
+    // 4.9d: Ignis in the Heart-Forge.
+    ["ignis-dormant", "The Heart-Forge before: she sings to the great heart, her back to the door", "ignis:dormant:dormant:20:100"],
+    ["ignis-reveal", "The reveal: her head round, the candles lighting one by one", "ignis:reveal:reveal:70:200"],
+    ["ignis-stand", "Listening, the ring where she last heard the Vessel", "ignis:stand:ready:10:240"],
+    ["ignis-swing-tell", "Heart Swing tell: one censer hauled high behind", "ignis:swing:swingTell:24:330"],
+    ["ignis-swing", "Heart Swing: the censer low along the floor", "ignis:swing:swing:9:250"],
+    ["ignis-dragged", "Heart Swing punish: the weight has her arm", "ignis:swing:dragged:10:340"],
+    ["ignis-light-tell", "The Long Light tell: bent low, the thread along the floor", "ignis:light:lightTell:30:200"],
+    ["ignis-light", "The Long Light", "ignis:light:light:6:200"],
+    ["ignis-cool", "The Long Light punish: the lid cooling", "ignis:light:cool:18:330"],
+    ["ignis-hands-tell", "Votive Hands tell: both arms up, embers on the place", "ignis:hands:handsTell:28:300"],
+    ["ignis-hands", "Votive Hands: the burst", "ignis:hands:burst:5:300"],
+    ["ignis-stuck", "Votive Hands punish: her hands in the wax", "ignis:hands:stuck:16:350"],
+    ["ignis-hands-ledge", "Votive Hands at a sound on the ledge", "ignis:hands:burst:5:60:v232:x200"],
+    ["ignis-call", "The calling note going out", "ignis:call:called:14:150"],
+    ["ignis-bell", "A bell rung: she turns to it", "ignis:bell:turn:10:176"],
+    ["ignis-kneel", "Staggered", "ignis:kneel:kneel:20:360"],
+    ["ignis-cry", "Her outcry: the Vessel thrown back", "ignis:cry:cry:7:340"],
+    ["ignis-open-tell", "Half HP: she sings to the great heart", "ignis:open:open:40:260"],
+    ["ignis-open", "The Heart Opens", "ignis:open:open:66:260"],
+    ["ignis-light-back", "Phase two: the light's return, its thread behind her", "ignis:light:light:36:500:p2"],
+    ["ignis-fire", "Phase two: the place left burning", "ignis:hands:stuck:24:300:p2"],
+    ["ignis-hush-tell", "The Hush: the lights going out", "ignis:hush:hushTell:20:260:p2"],
+    ["ignis-hush", "The Hush: she listens", "ignis:hush:hush:60:260:p2"],
+    ["ignis-start", "The Hush broken: her head snaps round", "ignis:start:start:6:260:p2"],
+    ["ignis-weep", "The Hush kept: she weeps", "ignis:hush:weep:30:360:p2"],
+    ["ignis-fall", "Fallen: the candles going out one at a time", "ignis:defeated:defeated:56:300:p2"],
+    ["ignis-defeated", "The last wick", "ignis:defeated:defeated:140:300:p2"],
     // Milestone 4.8e: Envy's altar, Syrinx's claim, her Confession and the Mirage Twin-Spear.
     ["envy-altar-barred", "Choir Gallery: Envy's arch barred and chained, its altar cold", "story:choir-gallery:716:184"],
     ["envy-altar-menu", "Envy's altar: the choice", "story:choir-gallery:784:184:talk4:t10"],
@@ -852,7 +880,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "syrinx", "syrinx-burst", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "ignis", "ignis-open", "syrinx", "syrinx-burst", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -864,6 +892,8 @@ async function capture() {
     gardens: "hub:mirror-court:480:264", "gardens-hall": "hub:shattered-hall:240:312", "gardens-moth": "hub:mirror-court:620:264", "gardens-sentry": "hub:pale-terrace:520:240",
     // The Sanctum's two widest views of candles: the aisle between its banks, and the Pyre Altar.
     sanctum: "hub:votive-aisle:420:296", "sanctum-altar": "hub:pyre-altar:400:248", "sanctum-penitent": "hub:votive-aisle:520:296", "sanctum-moth": "hub:candle-tiers:512:176",
+    // Ignis, phase two and live from Votive Hands; and the great heart opening.
+    ignis: "ignis:hands:handsTell:2:250:p2", "ignis-open": "ignis:open:open:2:250",
     // Syrinx, phase two and live from Through the Glass, three reflections standing.
     syrinx: "syrinx:glass:gone:2:250:p2:crowd3:mask-west",
     // Every Mirror at Once, live from the spear raised, two reflections standing to shatter with the glass.

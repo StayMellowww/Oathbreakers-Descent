@@ -6,6 +6,7 @@
 // out to the arch. Every rise beyond a base jump is a wall climb from the room's `climbs` sidecar
 // (rooms.js), and every named climb is used. The Wax Penitent and the Censer Moth (4.9c) are felled on
 // the way in, and the Penitent again on the way out, after the rest.
+import { ignisBot, ignisOf } from "./ignis-routes.mjs";
 import assert from "node:assert/strict";
 import { arrivalAt, buildRoom } from "../src/game/rooms.js";
 import { Practice } from "../src/game/practice.js";
@@ -146,6 +147,16 @@ export function sanctumRoute() {
   walk(900); mark("Down to the trial's door, walked", "pyre-altar", 304, 900);
   walk(916); door(enter, "heart-forge");
   mark("The Heart-Forge", "heart-forge", 312, 56);
+  // Ignis (4.9d): crossing into the hall seals it. The proof's bot (tools/ignis-routes.mjs) fights her to
+  // her fall without a Ward lost, and the door opens again.
+  {
+    const boss = ignisOf(d.game), bot = ignisBot(d.game), from = d.game.tick;
+    for (let i = 0; i < 16000 && boss.state !== "defeated"; i++) { input(1, 0, boss.state === "dormant" ? { move: 1 } : bot()); assert.equal(p().hp, wards, "A Ward was lost to Ignis"); }
+    assert.equal(boss.state, "defeated", "The route must bring Ignis down");
+    assert(!room().sealed, "Her fall opens the door"); settle();
+    duels.ignis = { ticks: d.game.tick - from, moves: boss.moves.length, rung: boss.rung, kept: boss.kept };
+    mark("Ignis fallen", "heart-forge", 312);
+  }
   named("Heart-Forge west wall, ledge");
   walk(320); mark("The forge's floor", "heart-forge", 312);
   named("Heart-Forge east wall, ledge");
