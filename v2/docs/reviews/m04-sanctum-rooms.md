@@ -58,3 +58,7 @@ The critic judged stills, not motion. The flames, the coal's beat, the falls and
 ## Captures
 
 [Round 1](m04/sanctum/rooms/round-1/sheet.png) · [Round 2](m04/sanctum/rooms/round-2/sheet.png) · [Round 3](m04/sanctum/rooms/round-3/sheet.png) · [Last fixes](m04/sanctum/rooms/round-4/sheet.png)
+
+## Owner's decision
+
+Approved 2026-12-19. 4.9c, the Wax Penitent and the Censer Moth, has started.
