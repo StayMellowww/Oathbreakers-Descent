@@ -76,4 +76,4 @@ The critic judged stills and stepped simulations, not play or sound, and only th
 
 ## Owner's decision
 
-Waiting.
+Approved 2026-12-19, with the items above left as they are. The clearer grab is for the wing review.
