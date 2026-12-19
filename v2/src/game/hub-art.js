@@ -352,9 +352,19 @@ function trialArch(rect, a, tick, state = { sealed: true }) {
     else if (a.wing === 4) keystoneCrown(rect, a.x, top - 3, hue, e * 0.6);
     else if (a.wing === 3) keystoneGear(rect, a.x, top - 3, hue, e * 0.6);
     else if (a.wing === 5) keystoneEye(rect, a.x, top - 3, hue, e * 0.6);
+    else if (a.wing === 6) keystoneHeart(rect, a.x, top - 3, hue, e * 0.6);
     else rect(a.x - 3, top + 1, 7, 1, hue, { z: 0.26, e: e * 0.6 });
-    if (![1, 3, 4, 5].includes(a.wing)) for (const [dx, dy, h] of [[-2, -2, 3], [-1, -4, 5], [0, -5, 6], [1, -3, 4], [2, -1, 2]]) rect(a.x + dx, top + dy, 1, h, hue, { z: 0.26, e });
+    if (![1, 3, 4, 5, 6].includes(a.wing)) for (const [dx, dy, h] of [[-2, -2, 3], [-1, -4, 5], [0, -5, 6], [1, -3, 4], [2, -1, 2]]) rect(a.x + dx, top + dy, 1, h, hue, { z: 0.26, e });
   } else rect(a.x - 2, top - 2, 4, 5, hue.map(v => v * 0.7), { z: 0.26, e: 0.45 });
+}
+
+// Lust's keystone (4.9b): a heart with a flame's slit down it, its top row at y.
+function keystoneHeart(rect, x, y, hue, e) {
+  const m = { z: 0.26, e }, deep = hue.map(v => v * 0.25);
+  for (const s of [-1, 1]) rect(s < 0 ? x - 5 : x + 2, y, 4, 1, hue, m);
+  for (const [dy, hw] of [[1, 6], [2, 7], [3, 7], [4, 6], [5, 5], [6, 4], [7, 3], [8, 2], [9, 1], [10, 0]]) rect(x - hw, y + dy, hw * 2 + 1, 1, hue, m);
+  rect(x, y, 1, 2, deep, { z: 0.26 });
+  rect(x, y + 3, 1, 5, deep, { z: 0.26 });
 }
 
 // Envy's keystone (4.8b): an open eye, as on the Door's medallion, its top row at y.

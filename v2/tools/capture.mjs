@@ -332,6 +332,24 @@ async function capture() {
     ["gardens-corridor", "The Silvered Corridor: the long stair between its two gates", "hub:silvered-corridor:126:296"],
     ["gardens-cell", "Behind the Glass: the mirror-maker's cell", "hub:behind-the-glass:300:288"],
     ["gardens-hall", "The Shattered Hall: the great round mirror", "hub:shattered-hall:110:312"],
+    ["sanctum-arch", "East Walk: Lust's arch on its bridge, the door into the Ruby Sanctum", "hub:east-walk:476:288"],
+    ["sanctum-aisle", "Votive Aisle: the arch door, the stair and the long lit bank", "hub:votive-aisle:150:256"],
+    ["sanctum-aisle-mid", "Votive Aisle: the great arch and the Penitent's ground", "hub:votive-aisle:520:296"],
+    ["sanctum-aisle-wheel", "Votive Aisle: on a candle-wheel over the aisle", "hub:votive-aisle:520:216"],
+    ["sanctum-aisle-east", "Votive Aisle: the wax steps and the way down", "hub:votive-aisle:860:248"],
+    ["sanctum-tiers", "Candle Tiers: the first flight from the top landing", "hub:candle-tiers:60:96"],
+    ["sanctum-tiers-jetty", "Candle Tiers: the side platform over the gallery", "hub:candle-tiers:506:176"],
+    ["sanctum-tiers-low", "Candle Tiers: the second flight and the opening down", "hub:candle-tiers:150:288"],
+    ["sanctum-foot", "Candle Tiers, foot: the long flight", "hub:candle-tiers-foot:110:72"],
+    ["sanctum-foot-buttress", "Candle Tiers, foot: on the wax buttress over the cleft", "hub:candle-tiers-foot:500:216"],
+    ["sanctum-foot-grotto", "Candle Tiers, foot: the grotto and the niche's door", "hub:candle-tiers-foot:200:312"],
+    ["sanctum-niche", "The Votive Niche: the watchman's cell", "hub:votive-niche:350:288"],
+    ["sanctum-altar-west", "The Pyre Altar: the shrine, the stalls and the altar", "hub:pyre-altar:230:264"],
+    ["sanctum-altar", "The Pyre Altar: from its dais, the fallen wall beyond", "hub:pyre-altar:470:256"],
+    ["sanctum-altar-trough", "The Pyre Altar: wading the trough", "hub:pyre-altar:620:280"],
+    ["sanctum-altar-gate", "The Pyre Altar: the stair down to the forge's gate", "hub:pyre-altar:880:296"],
+    ["sanctum-forge", "The Heart-Forge: the heart-censer and the broken window", "hub:heart-forge:150:312"],
+    ["sanctum-forge-ledge", "The Heart-Forge: the east ledge", "hub:heart-forge:570:216"],
     ["gardens-gate-barred", "Pale Terrace: the silver gate barred from the far side", "story:pale-terrace:150:288"],
     ["cloister-arch", "Undercroft: Sloth's arch on the quay, the door into the Cloister", "hub:undercroft:720:232"],
     ["cloister-court", "Sundial Court: the arch door and the arcade of bells", "hub:sundial-court:200:288"],
@@ -820,7 +838,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "syrinx", "syrinx-burst", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "syrinx", "syrinx-burst", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -830,6 +848,8 @@ async function capture() {
     obediah: "obediah:stopped:stoppedTell:2:250:x491:p2", "obediah-weight": "obediah:weight:weightTell:2:250:x491:p2",
     // The Gardens' two widest views of glass: Mirror Court from the fountain, and the Shattered Hall.
     gardens: "hub:mirror-court:480:264", "gardens-hall": "hub:shattered-hall:240:312", "gardens-moth": "hub:mirror-court:620:264", "gardens-sentry": "hub:pale-terrace:520:240",
+    // The Sanctum's two widest views of candles: the aisle between its banks, and the Pyre Altar.
+    sanctum: "hub:votive-aisle:420:296", "sanctum-altar": "hub:pyre-altar:400:248",
     // Syrinx, phase two and live from Through the Glass, three reflections standing.
     syrinx: "syrinx:glass:gone:2:250:p2:crowd3:mask-west",
     // Every Mirror at Once, live from the spear raised, two reflections standing to shatter with the glass.

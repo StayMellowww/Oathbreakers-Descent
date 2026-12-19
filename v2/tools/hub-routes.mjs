@@ -61,7 +61,8 @@ export function hubDriver(game = new Practice(() => {}, "ring"), { soulFree = fa
     for (let i = 0; i < 16 && Math.abs(p().feet - feet) > 1e-6; i++) { walk(x); input(40); }
   }
   // Wall climb: stand against a face (side 1 = wall to the right), jump, then kick off the wall
-  // at each slide until the body clears the lip at top, holding into the wall throughout.
+  // at each slide until the body clears the lip at top, holding into the wall throughout. Above the
+  // lip it stops kicking, so it lands on a ledge whose wall goes on.
   function wallClimb(side, top) {
     assert(p().b.grounded, "A wall climb starts on a surface");
     input(1, side, { jump: true });
@@ -69,7 +70,7 @@ export function hubDriver(game = new Practice(() => {}, "ring"), { soulFree = fa
       const b = p().b;
       if (b.grounded && Math.abs(p().feet - top) < 1e-6) break;
       const touching = !b.grounded && game.room.map.wallAt(b, side);
-      input(1, side, touching && b.vy > -0.5 ? { jump: true } : {});
+      input(1, side, touching && b.vy > -0.5 && p().feet > top ? { jump: true } : {});
       if (b.grounded && p().feet > top + 1e-6) input(1, side, { jump: true });
     }
     settle();
@@ -134,8 +135,8 @@ export function hubRoute() {
   door(() => walk(630), "east-walk");
   mark("East Walk arrival", "east-walk", 224, 48);
   // Down the rubble stair to the bridge and Lust's arch, then up the faces by wall jumps.
-  descend(300, 288); walk(480);
-  mark("Lust's arch", "east-walk", 288, 480);
+  descend(300, 288); walk(476);
+  mark("Lust's arch", "east-walk", 288, 476);
   walk(630); wallClimb(1, 232); mark("Mid ledge by wall jumps", "east-walk", 232);
   walk(696); wallClimb(1, 168); mark("Statue tier by wall jumps", "east-walk", 168);
   climb(826, 850); mark("Top step", "east-walk", 152);

@@ -93,6 +93,8 @@ function drawHangingMoss(rect, room) {
   for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols; c++) {
     if (!solid(c, r) || solid(c, r + 1)) continue;
     const y = (r + 1) * 8, low = y >= 296;
+    // A low way kept clear of drips: [x0, x1, underside].
+    if (room.dripless?.some(([a, b, under]) => y === under && c * 8 >= a && c * 8 < b)) continue;
     // Over water the fringe breaks into clumps with gaps, so it never reads as a uniform comb.
     if (low && hash(c >> 2, r, 41) < 0.4) continue;
     // The Ring deck meets its arcade flush: no fringe hangs into the arch heads.

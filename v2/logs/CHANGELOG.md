@@ -982,3 +982,7 @@
 - `capture.mjs` gained the `syrinx-burst` profile.
 - The owner approved the Gardens wing review and started the Ruby Sanctum (4.9). Its plan and the 4.9a estimate are in [M4-BUILD](../docs/design/M4-BUILD.md).
 - 4.9a: 24 Ruby Sanctum reference studies made, about $0.64; the Wax Penitent job failed once and was retried with the owner's approval. A critic's picks are locked. [Review](../docs/reviews/m04-sanctum-references.md)
+- 4.9b: the Ruby Sanctum's six rooms built, with Lust's arch in the East Walk as their way in (barred in the story until 4.9e). Three critic rounds. [Review](../docs/reviews/m04-sanctum-rooms.md)
+- The linen cartway (passage 2-6) is left out until the Osseous Maw is built.
+- Test routes: `wallClimb` stops kicking once the Vessel is level with its target, in every wing. The Sanctum's route also checks for 24 px of headroom.
+- `hub-backdrop.js` gained `bluff`, an uneven hill or cliff top. Rooms can list low ways kept clear of drips (`dripless`).

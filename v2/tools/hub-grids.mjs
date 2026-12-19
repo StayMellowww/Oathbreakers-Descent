@@ -42,6 +42,7 @@ const out = {};
   r.fill(104, 19, 118, 20);              // top step (152)
   r.shelf(51, 64, 19).shelf(72, 82, 20); // hanging slabs (152/160), reached west from the tier
   r.mark(3, 27, "1").mark(8, 27, "S");
+  r.mark(59, 35, "2");                   // Lust arch: the door into the Ruby Sanctum (4.9b)
   r.mark(115, 18, "3");                  // Greed arch: the door into the Vault of Gilded Sorrow (4.6b)
   out.eastWalkGrid = r.text();
 }

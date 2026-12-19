@@ -20,6 +20,9 @@ import {
 import {
   behindTheGlassGrid, mirrorCourtGrid, paleTerraceGrid, reflectingStairGrid, reflectingStairHeadGrid, shatteredHallGrid, silveredCorridorGrid,
 } from "./gardens-grids.js";
+import {
+  candleTiersFootGrid, candleTiersGrid, heartForgeGrid, pyreAltarGrid, votiveAisleGrid, votiveNicheGrid,
+} from "./sanctum-grids.js";
 
 export const ROOM_SEED = 0;
 const size = CONFIG.tileSize;
@@ -72,11 +75,13 @@ const layouts = {
     name: "East Walk", grid: eastWalkGrid, art: "hub",
     doors: {
       1: { to: "ring", door: 2, mode: "walk", face: -1 },
+      // Lust's arch (4.9b): an enter door into the Ruby Sanctum, a paid gate.
+      2: { to: "votive-aisle", door: 1, mode: "enter", face: 1, wing: 6 },
       // Greed's arch (4.6b): an enter door into the Vault of Gilded Sorrow, a paid gate.
       3: { to: "counting-hall", door: 1, mode: "enter", face: -1, wing: 4 },
     },
     npcs: [],
-    arches: [{ id: "lust", x: 480, feet: 288 }, { id: "greed", x: 924, feet: 152, wing: 4 }],
+    arches: [{ id: "lust", x: 476, feet: 288, wing: 6 }, { id: "greed", x: 924, feet: 152, wing: 4 }],
     // Greed's Relic altar (4.6e), on the statue tier beside the arch: west of it, the end wall being east.
     altars: [{ wing: 4, x: 888, feet: 152 }],
   },
@@ -455,6 +460,58 @@ const layouts = {
     // Syrinx (4.8d), not yet to be seen: she steps out of the great mirror once the Vessel crosses.
     actors: [{ id: "syrinx", kind: "syrinx", x: 420, feet: 312, face: -1 }],
   },
+  // Milestone 4.9b: the Lust wing, the Ruby Sanctum (docs/design/WORLD.md, refs/locked/sanctum-*.png).
+  // Descended by candlelight: the votive aisle, the candle tiers down two storeys, the chapel of the
+  // Pyre Altar and the Heart-Forge. Under the lower tiers, past a cleft behind the pier, a grotto and
+  // the watchman's niche. The linen cartway (passage 2-6) is not built: the Osseous Maw comes later.
+  "votive-aisle": {
+    name: "Votive Aisle", grid: votiveAisleGrid, art: "sanctum", wing: 6,
+    doors: {
+      1: { to: "east-walk", door: 2, mode: "enter", face: 1 },
+      2: { to: "candle-tiers", door: 1, mode: "walk", face: 1 },
+    },
+    climbs: [],
+  },
+  "candle-tiers": {
+    name: "Candle Tiers", grid: candleTiersGrid, art: "sanctum", wing: 6, below: "candle-tiers-foot",
+    doors: { 1: { to: "votive-aisle", door: 2, mode: "walk", face: -1 } },
+    climbs: [],
+  },
+  "candle-tiers-foot": {
+    name: "Candle Tiers, Foot", grid: candleTiersFootGrid, art: "sanctum", wing: 6, above: "candle-tiers",
+    dripless: [[360, 456, 280]], // the passage under the pier
+    doors: {
+      2: { to: "pyre-altar", door: 1, mode: "walk", face: 1 },
+      3: { to: "votive-niche", door: 1, mode: "enter", face: 1 },
+    },
+    climbs: [
+      { name: "Wax buttress, east face", x: 520, side: -1, from: 312, to: 216 },
+      { name: "Wax buttress, west face", x: 480, side: 1, from: 312, to: 216 },
+    ],
+  },
+  "votive-niche": {
+    name: "The Votive Niche", grid: votiveNicheGrid, art: "sanctum", wing: 6,
+    doors: { 1: { to: "candle-tiers-foot", door: 3, mode: "enter", face: -1 } },
+    climbs: [],
+  },
+  "pyre-altar": {
+    name: "The Pyre Altar", grid: pyreAltarGrid, art: "sanctum", wing: 6,
+    doors: {
+      1: { to: "candle-tiers-foot", door: 2, mode: "walk", face: -1 },
+      // The forge's gate, at the stair's foot.
+      2: { to: "heart-forge", door: 1, mode: "enter", face: -1 },
+    },
+    climbs: [],
+    rest: { x: 120, feet: 264 },
+  },
+  "heart-forge": {
+    name: "The Heart-Forge", grid: heartForgeGrid, art: "sanctum", wing: 6,
+    doors: { 1: { to: "pyre-altar", door: 2, mode: "walk", face: -1 } },
+    climbs: [
+      { name: "Heart-Forge west wall, ledge", x: 32, side: -1, from: 312, to: 232 },
+      { name: "Heart-Forge east wall, ledge", x: 608, side: 1, from: 312, to: 216 },
+    ],
+  },
 };
 export const ROOM_IDS = Object.keys(layouts);
 
@@ -475,7 +532,7 @@ export function buildRoom(id) {
   const room = {
     id, name: layout.name, width, height, map, seed: ROOM_SEED,
     drawSolids: [], anchors: [], spikes: [], portals: [], target: null, goal: null,
-    returnGuide: layout.returnGuide, above: layout.above, below: layout.below, art: layout.art ?? null,
+    returnGuide: layout.returnGuide, above: layout.above, below: layout.below, dripless: layout.dripless, art: layout.art ?? null,
     doors: [], npcs: (layout.npcs ?? []).map(npc => ({ ...npc })), arches: (layout.arches ?? []).map(a => ({ ...a })),
     lift: layout.lift ?? null, wing: layout.wing ?? null, climbs: layout.climbs ?? [],
     greatDoor: layout.greatDoor ?? null,

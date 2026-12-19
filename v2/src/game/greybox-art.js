@@ -278,7 +278,7 @@ export function paintGreybox(batch, game, width, height) {
   // Lit rooms have their own art module and return a lighting record; the grey box stays unlit.
   if (room.art === "ring") return paintRing({ batch, rect, game, lips: exposedLips(room), paintPlayer });
   if (room.art === "hub") return paintHub({ batch, rect, game, lips: exposedLips(room), paintPlayer });
-  if (room.art === "quarry" || room.art === "spire" || room.art === "vault" || room.art === "cloister" || room.art === "gardens") return paintQuarry({ batch, rect, game, lips: exposedLips(room), paintPlayer });
+  if (room.art === "quarry" || room.art === "spire" || room.art === "vault" || room.art === "cloister" || room.art === "gardens" || room.art === "sanctum") return paintQuarry({ batch, rect, game, lips: exposedLips(room), paintPlayer });
   paintDepth(batch, x, y, width, height);
   for (const extent of room.portals ?? []) paintDoor(rect, extent);
   for (const tile of room.drawSolids) {

@@ -488,6 +488,19 @@ function roots(L, x0, x1, y, maxLen, t, seed) {
   }
 }
 
+// An uneven hill or cliff top through the points [x, y]: many small drops at unequal widths, broken
+// seams in its face, and roots hung over its own edge.
+function bluff(L, pts, t, seed, { rootLen = 26 } = {}) {
+  const at = x => { let i = 0; while (i < pts.length - 2 && x > pts[i + 1][0]) i++; const [a, ya] = pts[i], [b, yb] = pts[i + 1]; return ya + (yb - ya) * Math.min(1, Math.max(0, (x - a) / (b - a))); };
+  for (let x = pts[0][0], end = pts[pts.length - 1][0]; x < end;) {
+    const w = 3 + Math.floor(hash(seed, x, 1) * 6), y = Math.round(at(x + w / 2) + (hash(seed, x, 2) - 0.5) * 4), v = hash(seed, x, 3);
+    L(x, y, w, 360 - y, t.body, t.m); L(x, y, w, 1, t.rim, t.m);
+    if (v > 0.45) L(x, y + 10 + Math.floor(v * 40), w + 3, 1, t.seam, t.m);
+    if (v < 0.3) root(L, x + 1, y + 1, Math.round(rootLen * (0.4 + 2 * v)), t, seed + x);
+    x += w;
+  }
+}
+
 // Fallen blocks at a wall foot: stacked rectangles with lit tops.
 function rubble(L, x0, x1, base, t, seed) {
   for (let x = x0; x < x1;) {
@@ -2109,6 +2122,108 @@ Object.assign(RECIPES, {
     ],
     hang: [],
     water: [{ depth: 2, falls: [[339, 142, 226, 11, 214]] }],
+  },
+});
+
+// ---- The Ruby Sanctum (Milestone 4.9b) ---------------------------------------------------------
+// A drowned cathedral quarter in a dusk-violet haze: broken church fronts standing on root-hung cliffs,
+// water falling between them, dead trees grown through the walls.
+const sanctumPal = { body: [0.43, 0.37, 0.60], bandColour: [0.73, 0.64, 0.88], skyBand: [0.74, 0.02, 0.5, 0.7], veil: true };
+Object.assign(RECIPES, {
+  // Votive Aisle: the cathedral front through the great arch, a fall off the cliff east of it.
+  "votive-aisle": {
+    ...sanctumPal, key: 160, pool: [0.44, 0.44, 0.62],
+    depths: [
+      L => ghostSpires(L.L, L.t, [[210, 44, -70], [330, 38, -30], [470, 40, -60]]),
+      L => {
+        const { t } = L;
+        facade(L.L, { cx: 296, w: 61, wallTop: 130, base: 320, towerTop: -10 }, t, 9011);
+        towerCity(L.L, t, 9012, [[196, 21, 120, 1], [372, 19, 100], [440, 23, 70, 1], [484, 17, 130]]);
+        mist(L.L, 0, 960, 226);
+      },
+      L => {
+        const { t } = L;
+        bluff(L.L, [[-40, 196], [150, 204], [200, 221], [246, 224], [268, 246], [288, 290]], t, 9021); bluff(L.L, [[334, 262], [346, 206], [366, 187], [400, 186], [424, 170], [470, 168], [500, 154], [600, 150], [700, 160], [980, 150]], t, 9022, { rootLen: 44 });
+        chapel(L.L, 222, 23, 222, 40, t, 9023, { broken: true }); tree(L.L, 384, 186, 60, t, 9024); chapel(L.L, 442, 25, 168, 38, t, 9025, { broken: true }); tree(L.L, 528, 150, 52, t, 9026); chapel(L.L, 566, 27, 150, 44, t, 9027);
+        mist(L.L, 0, 960, 216); mist(L.L, 0, 960, 252);
+      },
+      L => { const { t } = L; rubble(L.L, 60, 940, 272, t, 9031); riverBed(L.L, 0, 1000, 272, t); mist(L.L, 0, 960, 300); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[345, 188, 268, 12, 256]] }, { depth: 3, river: [0, 1000, 272] }],
+  },
+  "candle-tiers": {
+    ...sanctumPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[300, 42, -90], [510, 38, -40]]),
+      L => { const { t } = L; facade(L.L, { cx: 338, w: 51, wallTop: 110, base: 330, towerTop: -30 }, t, 9041); towerCity(L.L, t, 9042, [[270, 17, 120, 1], [486, 21, 70], [534, 17, 110, 1]]); mist(L.L, 0, 700, 220); },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 420, 600, 150, 360, t, 9051, { bay: 40, pier: 8, tiers: 1, rail: true, spouts: [516], ends: [true, true] });
+        cliff(L.L, -1, [[180, 236], [188, 250], [196, 264], [206, 274], [230, 284], [270, 292]], t, 9052); tree(L.L, 256, 196, 56, t, 9053); roots(L.L, 430, 590, 154, 46, t, 9054);
+        bluff(L.L, [[80, 226], [146, 234], [172, 250], [196, 262], [214, 292]], t, 9061); tree(L.L, 150, 236, 46, { ...t, frost: mix(t.frost, t.body, 0.65) }, 9062);
+        mist(L.L, 0, 700, 248);
+      },
+      L => mist(L.L, 0, 700, 300),
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[510, 156, 250, 12, 238], [290, 200, 280, 9, 260]] }],
+  },
+  "candle-tiers-foot": {
+    ...sanctumPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[290, 40, -60], [450, 36, -80], [580, 36, 40]]),
+      L => { const { t } = L; facade(L.L, { cx: 326, w: 45, wallTop: 96, base: 300, towerTop: -50 }, t, 9071); towerCity(L.L, t, 9072, [[260, 15, 90, 1], [456, 19, 30], [562, 17, 170, 1], [596, 15, 200]]); mist(L.L, 0, 700, 200); },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 200, 500, 126, 360, t, 9081, { bay: 40, pier: 8, tiers: 1, rail: true, spouts: [366], ends: [true, true] });
+        roots(L.L, 210, 490, 130, 50, t, 9082); cliff(L.L, 1, [[214, 618], [224, 608], [236, 596], [262, 584]], t, 9083);
+        mist(L.L, 0, 700, 250);
+      },
+      L => { const { t } = L; cliff(L.L, 1, [[284, 590], [290, 566], [296, 520]], t, 9092); tree(L.L, 572, 291, 52, t, 9091); mist(L.L, 0, 700, 306); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[360, 132, 224, 11, 206], [582, 240, 306, 9, 296]] }],
+  },
+  "votive-niche": {
+    ...sanctumPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[256, 30, 20], [450, 30, 40]]),
+      L => { const { t } = L; towerCity(L.L, t, 9101, [[250, 17, 140], [276, 13, 160, 1], [440, 19, 130, 1], [468, 13, 156]]); mist(L.L, 0, 700, 210); },
+      L => { const { t } = L; aqueduct(L.L, 390, 500, 170, 360, t, 9105, { bay: 34, pier: 7, tiers: 1, spouts: [456], ends: [true, true] }); mist(L.L, 0, 700, 222); },
+      L => { mist(L.L, 0, 700, 230); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[451, 176, 220, 8, 210]] }],
+  },
+  // The Pyre Altar: through the fallen wall, a great church on the far cliff, a broken bridge, a fall.
+  "pyre-altar": {
+    ...sanctumPal, key: 320, pool: [0.44, 0.44, 0.62],
+    depths: [
+      L => ghostSpires(L.L, L.t, [[330, 40, -80], [420, 34, -30], [500, 36, -60]]),
+      L => { const { t } = L; facade(L.L, { cx: 404, w: 59, wallTop: 96, base: 320, towerTop: -50 }, t, 9111); towerCity(L.L, t, 9112, [[326, 19, 110, 1], [478, 21, 90, 1], [516, 15, 130]]); mist(L.L, 0, 960, 206); },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 300, 420, 158, 360, t, 9121, { bay: 40, pier: 8, tiers: 1, spouts: [], ends: [true, true] }); aqueduct(L.L, 462, 590, 158, 360, t, 9122, { bay: 40, pier: 8, tiers: 1, spouts: [478], ends: [true, true] });
+        roots(L.L, 306, 416, 162, 46, t, 9123); roots(L.L, 466, 580, 162, 50, t, 9124);
+        mist(L.L, 0, 960, 228);
+      },
+      L => { const { t } = L; tree(L.L, 410, 236, 62, t, 9131); rubble(L.L, 600, 960, 238, t, 9132); mist(L.L, 0, 960, 262); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[472, 164, 240, 12, 228]] }],
+  },
+  // The Heart-Forge: only through the round window and the small broken light by the east ledge.
+  "heart-forge": {
+    ...sanctumPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[180, 38, -50], [262, 34, -20], [578, 30, -40]]),
+      L => { const { t } = L; facade(L.L, { cx: 208, w: 47, wallTop: 92, base: 300, towerTop: -20 }, t, 9141); towerCity(L.L, t, 9142, [[148, 15, 100, 1], [276, 17, 84, 1], [572, 15, 60]]); mist(L.L, 0, 700, 170); },
+      L => { const { t } = L; cliff(L.L, -1, [[140, 146], [150, 166], [160, 174], [172, 182]], t, 9151); cliff(L.L, 1, [[108, 590], [116, 560], [124, 296], [130, 284], [138, 270], [150, 260], [166, 250]], t, 9152, { rootLen: 16 }); tree(L.L, 160, 150, 40, t, 9153); mist(L.L, 0, 700, 188); },
+      L => { mist(L.L, 0, 700, 206); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[246, 142, 200, 10, 190]] }],
   },
 });
 

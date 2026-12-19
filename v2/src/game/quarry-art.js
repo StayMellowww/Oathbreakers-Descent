@@ -16,6 +16,7 @@ import { SPIRE_ROOMS } from "./spire-art.js";
 import { VAULT_ROOMS, flueHatch } from "./vault-art.js";
 import { CLOISTER_ROOMS, ropeGate } from "./cloister-art.js";
 import { GARDENS_ROOMS, silverGate } from "./gardens-art.js";
+import { SANCTUM_ROOMS } from "./sanctum-art.js";
 import { gateBarred } from "./altar.js";
 import { blocks, pierced as pierceWall } from "./ring-art.js";
 import { stairRubble, supportShelves } from "./hub-dressing.js";
@@ -803,8 +804,8 @@ export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.cam
 
 export const QUARRY_ROOMS = Object.keys(ROOMS);
 // Every room this pipeline paints: the quarry's, the Gilded Spire's (4.5b), the Vault's (4.6b),
-// the Cloister's (4.7b) and the Gardens' (4.8b).
-const SPECS = { ...ROOMS, ...SPIRE_ROOMS, ...VAULT_ROOMS, ...CLOISTER_ROOMS, ...GARDENS_ROOMS };
+// the Cloister's (4.7b), the Gardens' (4.8b) and the Ruby Sanctum's (4.9b).
+const SPECS = { ...ROOMS, ...SPIRE_ROOMS, ...VAULT_ROOMS, ...CLOISTER_ROOMS, ...GARDENS_ROOMS, ...SANCTUM_ROOMS };
 
 // ---- Teachers (Milestone 3.5) ------------------------------------------------------------------
 
