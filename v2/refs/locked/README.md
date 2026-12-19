@@ -141,6 +141,19 @@ Picked by an independent critic for 4.8a from [round 1](../../docs/reviews/m04/g
 - **Shattered Hall (`gardens-shattered-hall.png`, c):** the most irregular break, one supported ledge a side, a clear floor. Put the blow off-centre; the fallen pieces are flat mirror glass, not crystals.
 - **All rooms:** side-on, never perspective or mirrored; indigo stone, not the batch's blue-grey slate; no fog streaks; cracks in mirrors dim, not bright white.
 
+## Ruby Sanctum lock notes (critic, 2026-12-19)
+
+Picked by an independent critic for 4.9a from [round 1](../../docs/reviews/m04/sanctum/refs/round-1/record.json) (provenance, prompts and hashes); the full notes with image coordinates are in [critic-r1.md](../../docs/reviews/m04/sanctum/refs/critic-r1.md), the review in [m04-sanctum-references](../../docs/reviews/m04-sanctum-references.md).
+
+- **Wax Penitent (`sanctum-wax-penitent.png`, wax-penitent-c):** walk, tell and blow are three outlines at 24 px, and the wax face is blank. Give it wax-penitent-d's long, thick arm, so the blow has reach, and a's upright rear for the tell. A deformed arm, never a ball on a handle: that is the Brass Bailiff. The face and the fist must not be two equal white circles.
+- **Censer Moth (`sanctum-censer-moth.png`, censer-moth-b; its tell from `sanctum-censer-moth-tell.png`, censer-moth-d):** the weakest pick. A level, furred body with the censer hung clear on a chain. No lit eye. Tell: wings up, the one censer behind and high. Attack: wings swept back, the censer far ahead on a straight chain. Not d's second censer or its purple slash. About the Vessel's size.
+- **Ignis (`ignis-turn.png`, ignis-turn-c):** gaunt, severe, fully clothed and blindfolded. No skull face and no red specks. Candles melted to one side, never an even crown. Head and candles tilted, listening. The beam is thin and level, as in ignis-turn-a; the chains long, as in d. Height and moves are settled in 4.9d.
+- **Votive Aisle (`sanctum-votive-aisle.png`, b):** side-on candle tiers, wax over the floor's edge. Break the mirror symmetry; light only some candles; the kneeler is plain wood.
+- **Candle Tiers (`sanctum-candle-tiers.png`, b):** stack it two or three storeys. Stone arches under every ledge and a thin fall on the wall, as in a. No candles on the walking line.
+- **Pyre Altar (`sanctum-pyre-altar.png`, a):** the altar square-on, floor on both sides of the channel. The row of stalls from b.
+- **Heart-Forge (`sanctum-heart-forge.png`, a; its round window from heart-forge-c, not locked):** hang the heart off-centre and above her head. No open fires, and one ledge a side.
+- **All rooms:** side-on, never perspective or mirrored; indigo stone, not the batch's slate; no fog streaks. Keep crimson cloth out of the Moth's air, lit candle banks from directly behind the Penitent, and dark wall, not haze, behind Ignis's candles.
+
 ## Audio
 
 [`audio/`](audio/) holds the mp3 originals of the shipped sounds: the chosen ElevenLabs Sound Effects v3 takes, and all five ElevenLabs Music v2.5 pieces, two of them unused title candidates. [`assets/audio/`](../../assets/audio/README.md) lists each prompt, setting and processing step. Unlike the images above, these ship after trimming, normalising and loop crossfading (owner exception: effects 2026-12-05, music 2026-12-06).

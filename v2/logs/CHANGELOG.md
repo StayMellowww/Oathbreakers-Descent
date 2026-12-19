@@ -981,3 +981,4 @@
 - Fixed in the test routes: crossing from the Choir Gallery's second pier stub to the bridge slid off the stub and drowned once, unseen. The hub route now checks that only its deliberate fall drowns. The room is unchanged.
 - `capture.mjs` gained the `syrinx-burst` profile.
 - The owner approved the Gardens wing review and started the Ruby Sanctum (4.9). Its plan and the 4.9a estimate are in [M4-BUILD](../docs/design/M4-BUILD.md).
+- 4.9a: 24 Ruby Sanctum reference studies made, about $0.64; the Wax Penitent job failed once and was retried with the owner's approval. A critic's picks are locked. [Review](../docs/reviews/m04-sanctum-references.md)

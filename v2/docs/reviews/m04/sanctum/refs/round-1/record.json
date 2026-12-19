@@ -2,7 +2,7 @@
   "batch": "Milestone 4.9a Ruby Sanctum reference studies, round 1",
   "date": "2026-12-19",
   "approved": "owner, 2026-12-19 (Approved, about $0.64)",
-  "status": "Prompts saved before the run.",
+  "status": "Run 2026-12-19. Six of seven jobs completed; the wax-penitent job failed with no_media_generated and no reason given. The owner approved one retry with a reworded prompt, which completed. 24 images.",
   "inputs": {
     "characters": "v2/refs/owner-concepts/vessel-simplified.png",
     "rooms": "v2/refs/locked/descent-choir-gallery.png"
@@ -43,5 +43,298 @@
     "candle-tiers": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with flat ledges and stairs seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the Candle Tiers of a sunken cathedral sanctuary: a tall shaft going down, unequal stone galleries and short straight flights of steps stepping down left and right between two different walls, every ledge resting on stone arches or corbels, banks of white candles crowded along the ledges with long frozen falls of wax hanging from their lips, long crimson cloths hung down the shaft, a thin stream of water running down one wall to a dark pool at the foot, pale vines; behind, a vast hazed depth of crumbling towers with roots and hanging foliage. Indigo stone, never grey and never red; deep crimson cloth only as hangings; white wax; soot; small warm amber flames. No lava, no molten metal, no embers in the air, no furnace. No people, no statues, no text, no snow, no fog streaks, no bright green.",
     "pyre-altar": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line, no perspective floor and no mirror symmetry. Change the place to the Pyre Altar of a sunken cathedral sanctuary: a wide chapel with one great stone altar off to one side, buried under a mountain of melted white candles with a single tall flame, a row of old dark wooden confessional stalls with pierced grilles against the back wall, one broken open, layered crimson cloths draped from the vault above, soot stains climbing the stone, pale flowers at the foot of the wax, a narrow channel of dark water in the floor edge; through a collapsed part of the wall on the other side, a vast hazed underground distance of ruined chapels and spires with roots, foliage and a waterfall. Indigo stone, never grey and never red; deep crimson cloth only as hangings; white wax; soot; small warm amber flames. No lava, no molten metal, no embers in the air, no furnace. No people, no statues, no text, no snow, no fog streaks, no bright green.",
     "heart-forge": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor line, no perspective floor and no mirror symmetry. Change the place to the Heart-Forge, a boss arena at the foot of a sunken cathedral sanctuary: a wide empty flat stone floor, sheer unequal walls on both sides each with one small stone ledge high up on corbels, and hanging over the back of the hall on heavy chains one enormous dark iron censer wrought like a human heart, pierced with small pointed openings and lit from within by a low amber coal, hung off-centre, with smaller cold censers on chains at other heights, long scorched crimson cloths, white wax run down the walls; behind it through a great broken round window with no glass, a vast hazed underground distance of crumbling spires with roots, hanging foliage and a waterfall. Indigo stone, never grey and never red; deep crimson cloth only as hangings; white wax; soot; small warm amber flames. No lava, no molten metal, no embers in the air, no furnace. No people, no statues, no text, no snow, no fog streaks, no bright green."
+  },
+  "failed": [
+    {
+      "subject": "wax-penitent",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed3-f86c-7602-9e0c-4cfb6251b2f7",
+      "error": "no_media_generated (422)"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "wax-penitent-a.png",
+      "subject": "wax-penitent",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed5-5749-71c2-adc4-50d077260eb9",
+      "sha256": "49eb55785b59b6f483b537ca681158fe0aa0f5e15039c1d25c7cf402fee23937",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "wax-penitent-b.png",
+      "subject": "wax-penitent",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed5-5749-71c2-adc4-50d077260eb9",
+      "sha256": "2155f5bc4ea41dbdef252e3b880a6660721a3d9727d4b3b9edb9ff29ec436187",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "wax-penitent-c.png",
+      "subject": "wax-penitent",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed5-5749-71c2-adc4-50d077260eb9",
+      "sha256": "3676bf0beaeb75d2aa39c7fff84f8476570ede87d9d1612d325147f59e0f59ec",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "wax-penitent-d.png",
+      "subject": "wax-penitent",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed5-5749-71c2-adc4-50d077260eb9",
+      "sha256": "bb5f758643df30926a8bf694487185fc6902894407ff9f2c461b069fa55590bf",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "censer-moth-a.png",
+      "subject": "censer-moth",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed3-f88e-7801-b6b2-bf8bc3599adb",
+      "sha256": "7bf2a8e382faa350644490015d763b92ff51c0b63e41c33552758d04ca67397a",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "censer-moth-b.png",
+      "subject": "censer-moth",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed3-f88e-7801-b6b2-bf8bc3599adb",
+      "sha256": "1f418e9745829256bc7081c1e6fa8e49d808774a8b89032b1fbd4d98742474d0",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "censer-moth-c.png",
+      "subject": "censer-moth",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed3-f88e-7801-b6b2-bf8bc3599adb",
+      "sha256": "bb4b94d901771a93f860440d39fd09db9e1f15cba45588a6659bf386ba54dd19",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "censer-moth-d.png",
+      "subject": "censer-moth",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed3-f88e-7801-b6b2-bf8bc3599adb",
+      "sha256": "ef0df56f8c017d149a6f2d4880b070751093d37286709c09bbc32ff4c194f681",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "ignis-turn-a.png",
+      "subject": "ignis-turn",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed3-f869-7261-bcbc-ae64c8ef1dcf",
+      "sha256": "070331ac80ab5090c1b0d8338362dbd48a74c887d08eda9ed5cb1ba7b7192ded",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "ignis-turn-b.png",
+      "subject": "ignis-turn",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed3-f869-7261-bcbc-ae64c8ef1dcf",
+      "sha256": "2a94dede111fd489892dc4fe3b3b88bf26ca46c3a03254602cef3f65d4a05a7c",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "ignis-turn-c.png",
+      "subject": "ignis-turn",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed3-f869-7261-bcbc-ae64c8ef1dcf",
+      "sha256": "58807c71167ab511a073be6dfbc09a9cf3e2b3761f2a23fc792910fc082fe8c6",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "ignis-turn-d.png",
+      "subject": "ignis-turn",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a28ed3-f869-7261-bcbc-ae64c8ef1dcf",
+      "sha256": "d5c0dbffbb1c5906a9b2e8832308e421c9d4117598ba3b2f2fd0ba7918971af4",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "votive-aisle-a.png",
+      "subject": "votive-aisle",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a28ed3-f85c-76e1-b33b-77a720dc9d46",
+      "sha256": "5e59ded7aa654743eda553f2d5b615a195493dc496b4b6f3ea9e539995f06e5c",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "votive-aisle-b.png",
+      "subject": "votive-aisle",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a28ed3-f85c-76e1-b33b-77a720dc9d46",
+      "sha256": "1889fe1bc05111c34a89ef7c5f732ec9ae74565c8bdc2605c765eb15ffea8ea4",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "votive-aisle-c.png",
+      "subject": "votive-aisle",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a28ed3-f85c-76e1-b33b-77a720dc9d46",
+      "sha256": "fed829c17517bd34489b7aac0d564ac928089ba19992a6f7fd45bdd67490201f",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "candle-tiers-a.png",
+      "subject": "candle-tiers",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a28ed3-f862-7ed0-968c-7b3a272ae10f",
+      "sha256": "679112eab3169d4fed8d91bd8516f94291403a54c36a359a10102a625a48d192",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "candle-tiers-b.png",
+      "subject": "candle-tiers",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a28ed3-f862-7ed0-968c-7b3a272ae10f",
+      "sha256": "57f41a578f7c16a70211a9fe640f48d80a8c135aadc585ae84c4df81e71caaaa",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "candle-tiers-c.png",
+      "subject": "candle-tiers",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a28ed3-f862-7ed0-968c-7b3a272ae10f",
+      "sha256": "5d402eaf4e4ee97d7bf06882aa092fe9b1d5e9878320c746658a2225fe46ac73",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "pyre-altar-a.png",
+      "subject": "pyre-altar",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a28ed3-f891-7130-8b69-a94785c2cc81",
+      "sha256": "a0457aea182c28dd927f67cbdb8ecfafc204bac76e007a7963ea77f3c8573de0",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "pyre-altar-b.png",
+      "subject": "pyre-altar",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a28ed3-f891-7130-8b69-a94785c2cc81",
+      "sha256": "d22a35b753ea814a7e3a671e5b102263ce763648d4831d372d3018256a641fbe",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "pyre-altar-c.png",
+      "subject": "pyre-altar",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a28ed3-f891-7130-8b69-a94785c2cc81",
+      "sha256": "deba625151fe38b2de798500bf4b3e7670eacb556b79e097fcbc13e5e1f64134",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "heart-forge-a.png",
+      "subject": "heart-forge",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a28ed3-f8b0-7603-8631-e9f4f412dd53",
+      "sha256": "eac4eff0415eb88755205d1645929e1e7a87466479b530c2e6fd7e8ae1e921cb",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "heart-forge-b.png",
+      "subject": "heart-forge",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a28ed3-f8b0-7603-8631-e9f4f412dd53",
+      "sha256": "6471bdac55a5b8f0aa89e9f860092a02170edd108eb0608d091b800a37fb761d",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "heart-forge-c.png",
+      "subject": "heart-forge",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a28ed3-f8b0-7603-8631-e9f4f412dd53",
+      "sha256": "549c097ee0e55acf40b605eea82d84a18d77f0ddd9b03c9f33b4142d384c92c9",
+      "size": [
+        1344,
+        768
+      ]
+    }
+  ],
+  "cost_usd": {
+    "nano_banana": {
+      "images": 12,
+      "total": 0.4776
+    },
+    "flux2_flash": {
+      "images": 12,
+      "approx_total": 0.16
+    },
+    "total_approx": 0.64,
+    "note": "Images delivered at the listed rates. Whether the failed job was charged (up to $0.16 more) is not known."
+  },
+  "retry": {
+    "subject": "wax-penitent",
+    "approved": "owner, 2026-12-19 (one retry, about $0.16)",
+    "endpoint": "fal-ai/nano-banana/edit",
+    "prompt": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's halo, horns or crescent slash. Draw a NEW enemy on a plain dark indigo background: the Wax Penitent, a slow shambling ground enemy about one and a half times the hero's height, a broad stooped hooded figure in a heavy deep crimson shroud crusted with thick white candle wax, the hood filled with smooth blank wax and NO glowing eyes, a cluster of unequal candles standing on its rounded back, two with small amber flames, one arm thick and long, ending in a heavy round lump of hardened wax. Show it three times side by side at the same scale, all in strict side view facing left: walking, stooped, the wax arm trailing behind on the ground; winding up, standing tall with the wax arm lifted high above and behind it; after the swing, bent low with the wax arm resting on the ground far in front and the candles on its back exposed. A small copy of the hero stands beside it for scale. Gothic dark pixel-art game sprite style, ink silhouette, white wax, soot black and deep crimson cloth with indigo shadow and small amber wick light, clean readable shapes, flat ground line, no text, no labels.",
+    "request_id": "01a28ed5-5749-71c2-adc4-50d077260eb9"
   }
 }
