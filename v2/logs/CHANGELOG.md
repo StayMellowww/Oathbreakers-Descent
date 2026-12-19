@@ -991,3 +991,4 @@
 - 4.9c tuning after critics: the Penitent's wax turns blows once it has heard, each turned blow leaves 20 ticks of tell (first 16), its falling hand hurts in the air, and its hand is stuck 44 ticks, not 56. The Moth hovers 28 px higher and turns blows while it hauls.
 - The owner approved 4.9c (2026-12-19).
 - 4.9d: V1 Ignis traced (`tools/trace-v1-ignis.mjs`) and her V2 design proposed. [Design](../docs/design/IGNIS.md)
+- The owner approved Ignis's design (2026-12-19).

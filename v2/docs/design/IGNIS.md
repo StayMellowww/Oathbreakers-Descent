@@ -1,6 +1,6 @@
-# Ignis, the Blind Pyre-Cantor · design (proposed, 4.9d)
+# Ignis, the Blind Pyre-Cantor · design (approved, 4.9d)
 
-**Status:** proposed 2026-12-19. Waiting for the owner. Nothing is built.
+**Status:** approved by the owner (2026-12-19), with all three proposed choices (two bells, a Hush that costs no Ward by itself, a candle crown that turns pogos) and no new pose studies.
 
 **Inputs:**
 - the BOSSES formula, and its hook for her: she tracks sound, so the Vessel's attacks give it away; sweeping beams from heart-censers;
@@ -116,7 +116,7 @@ Run with the real controller in the Heart-Forge at zero Relics, against stand-in
 - **The Hush:** it can be kept from anywhere in the hall, and broken without losing a Ward if the tells are read.
 - **Her candles and the beam's thread** read against the hall at 640 × 360 with no HUD, the dark of the Hush included.
 
-## Choices for the owner
+## The choices put to the owner (all approved as proposed)
 
 1. **The bells.** Proposed: two, as above. They turn noise into a tool, and they are the part of this fight no other Keeper has. Without them the gimmick is only a rule to obey.
 2. **The Hush.** Proposed: as above, with no Ward lost for the sound itself. A harsher version would strike at once. It would feel more dangerous, but it would punish a landing the player could not take back.
@@ -124,4 +124,4 @@ Run with the real controller in the Heart-Forge at zero Relics, against stand-in
 
 ## Reference art
 
-M4-BUILD set aside four tell-pose studies for her, about $0.16 at the rates checked on 2026-12-19. **Proposed: skip them.** The lock already shows her side, front and back and a censer held out, and Syrinx was built from her turnaround alone. If the build shows a pose that needs a study, the rates will be checked again and the owner asked first.
+M4-BUILD set aside four tell-pose studies for her, about $0.16 at the rates checked on 2026-12-19. **Skipped, as the owner approved.** The lock already shows her side, front and back and a censer held out, and Syrinx was built from her turnaround alone. If the build shows a pose that needs a study, the rates will be checked again and the owner asked first.
