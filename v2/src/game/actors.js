@@ -11,6 +11,7 @@ import { MOTH, SENTINEL, mothInit, mothThink, sentinelBox, sentinelThink } from 
 import { BAILIFF, SCARAB, bailiffShielded, bailiffThink, scarabHarmless, scarabThink } from "./vault-actors.js";
 import { CUSTODIAN, custodianThink } from "./cloister-actors.js";
 import { MIRROR_MOTH, SENTRY, mirrorMothGone, mirrorMothHarmless, mirrorMothInit, mirrorMothThink, sentryBox, sentryHelmed, sentryShielded, sentryThink } from "./gardens-actors.js";
+import { CENSER_MOTH, PENITENT, censerMothHarmless, censerMothInit, censerMothShielded, censerMothThink, penitentBox, penitentHelmed, penitentShielded, penitentThink } from "./sanctum-actors.js";
 import { V as OBEDIAH, OBEDIAH_FRAME, obediahDefeated, obediahGuarded, obediahHarmless, obediahInit, obediahSpend, obediahThink } from "./obediah.js";
 import { V as SYRINX, SYRINX_FRAME, syrinxDefeated, syrinxFallen, syrinxGuarded, syrinxHarmless, syrinxInit, syrinxSpend, syrinxThink } from "./syrinx.js";
 import { M as MALAKOR, MALAKOR_LAST_LINE, malakorBox, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
@@ -44,6 +45,11 @@ export const KINDS = {
   // strikes from the front; the Moth is harmless while it is only a line.
   "glass-sentry": { w: SENTRY.w, h: SENTRY.h, hp: SENTRY.hp, contact: 1, heavy: true, think: sentryThink, box: sentryBox, shield: sentryShielded, helm: sentryHelmed },
   "mirror-moth": { w: MIRROR_MOTH.w, h: MIRROR_MOTH.h, hp: MIRROR_MOTH.hp, contact: 1, heavy: true, kinematic: true, think: mirrorMothThink, init: mirrorMothInit, harmless: mirrorMothHarmless, guarded: mirrorMothGone },
+  // The Sanctum's enemies (4.9c, sanctum-actors.js). 4 and 2 Oathblade hits. The Penitent hunts by
+  // sound, and its wax turns blows once it has heard; the Moth turns them while it hauls, and is
+  // harmless while its censer drags it down.
+  penitent: { w: PENITENT.w, h: PENITENT.h, hp: PENITENT.hp, contact: 1, heavy: true, think: penitentThink, box: penitentBox, helm: penitentHelmed, shield: penitentShielded },
+  "censer-moth": { w: CENSER_MOTH.w, h: CENSER_MOTH.h, hp: CENSER_MOTH.hp, contact: 1, heavy: true, kinematic: true, think: censerMothThink, init: censerMothInit, harmless: censerMothHarmless, shield: censerMothShielded, helm: censerMothShielded },
   aurelia: { w: A.standing[0], h: A.standing[1], hp: A.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: AURELIA_FRAME, init: aureliaInit, think: aureliaThink, onDeath: aureliaDefeated, fallen: aureliaFall,
     guarded: a => a.state === "dormant", spend: aureliaSpend, claim: true },

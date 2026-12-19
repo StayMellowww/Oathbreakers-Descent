@@ -335,10 +335,24 @@ async function capture() {
     ["sanctum-arch", "East Walk: Lust's arch on its bridge, the door into the Ruby Sanctum", "hub:east-walk:476:288"],
     ["sanctum-aisle", "Votive Aisle: the arch door, the stair and the long lit bank", "hub:votive-aisle:150:256"],
     ["sanctum-aisle-mid", "Votive Aisle: the great arch and the Penitent's ground", "hub:votive-aisle:520:296"],
+    ["sanctum-penitent-walk", "Votive Aisle: the Wax Penitent shambling, its hand dragging", "hub:votive-aisle:420:296:t40"],
+    ["sanctum-penitent-hear", "Votive Aisle: it hears a blow, its flames standing up", "hub:votive-aisle:520:296:t1:strike:foe-hear-7"],
+    ["sanctum-penitent-tell", "Votive Aisle: the wax arm reared over the place it heard", "hub:votive-aisle:520:296:t1:strike:foe-tell-34"],
+    ["sanctum-penitent-slam", "Votive Aisle: the blow, along the floor to the place", "hub:votive-aisle:504:296:t1:strike:foe-slam-7"],
+    ["sanctum-penitent-stuck", "Votive Aisle: the punish, its fist stuck in its own wax", "hub:votive-aisle:504:296:t1:strike:foe-recover-24"],
+    ["sanctum-penitent-turned", "Votive Aisle: the arm swinging up behind it", "hub:votive-aisle:520:296:t1:strike:foe-tell-11"],
+    ["sanctum-penitent-free", "Votive Aisle: the arm going back over its hump", "hub:votive-aisle:504:296:t1:strike:foe-rise-8"],
+    ["sanctum-penitent-rise", "Votive Aisle: pulling free", "hub:votive-aisle:504:296:t1:strike:foe-rise-6"],
     ["sanctum-aisle-wheel", "Votive Aisle: on a candle-wheel over the aisle", "hub:votive-aisle:520:216"],
     ["sanctum-aisle-east", "Votive Aisle: the wax steps and the way down", "hub:votive-aisle:860:248"],
     ["sanctum-tiers", "Candle Tiers: the first flight from the top landing", "hub:candle-tiers:60:96"],
     ["sanctum-tiers-jetty", "Candle Tiers: the side platform over the gallery", "hub:candle-tiers:506:176"],
+    ["sanctum-moth-hover", "Candle Tiers: the Censer Moth over the side platform", "hub:candle-tiers:440:208:t60"],
+    ["sanctum-moth-haul", "Candle Tiers: wings up, the censer hauled high behind it", "hub:candle-tiers:512:176:t1:foe-haul-30"],
+    ["sanctum-moth-embers", "Candle Tiers: embers along the way it will sweep", "hub:candle-tiers:512:176:t1:foe-haul-44"],
+    ["sanctum-moth-swing", "Candle Tiers: the sweep (jump it)", "hub:candle-tiers:512:176:t1:foe-swing-7"],
+    ["sanctum-moth-end", "Candle Tiers: the end of the sweep, the chain straight", "hub:candle-tiers:512:176:t1:foe-swing-13"],
+    ["sanctum-moth-spent", "Candle Tiers: the punish, dragged down by the weight", "hub:candle-tiers:512:176:t1:foe-spent-24"],
     ["sanctum-tiers-low", "Candle Tiers: the second flight and the opening down", "hub:candle-tiers:150:288"],
     ["sanctum-foot", "Candle Tiers, foot: the long flight", "hub:candle-tiers-foot:110:72"],
     ["sanctum-foot-buttress", "Candle Tiers, foot: on the wax buttress over the cleft", "hub:candle-tiers-foot:500:216"],
@@ -838,7 +852,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "syrinx", "syrinx-burst", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "syrinx", "syrinx-burst", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -849,7 +863,7 @@ async function capture() {
     // The Gardens' two widest views of glass: Mirror Court from the fountain, and the Shattered Hall.
     gardens: "hub:mirror-court:480:264", "gardens-hall": "hub:shattered-hall:240:312", "gardens-moth": "hub:mirror-court:620:264", "gardens-sentry": "hub:pale-terrace:520:240",
     // The Sanctum's two widest views of candles: the aisle between its banks, and the Pyre Altar.
-    sanctum: "hub:votive-aisle:420:296", "sanctum-altar": "hub:pyre-altar:400:248",
+    sanctum: "hub:votive-aisle:420:296", "sanctum-altar": "hub:pyre-altar:400:248", "sanctum-penitent": "hub:votive-aisle:520:296", "sanctum-moth": "hub:candle-tiers:512:176",
     // Syrinx, phase two and live from Through the Glass, three reflections standing.
     syrinx: "syrinx:glass:gone:2:250:p2:crowd3:mask-west",
     // Every Mirror at Once, live from the spear raised, two reflections standing to shatter with the glass.

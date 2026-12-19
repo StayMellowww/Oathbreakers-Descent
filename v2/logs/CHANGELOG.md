@@ -986,3 +986,6 @@
 - The linen cartway (passage 2-6) is left out until the Osseous Maw is built.
 - Test routes: `wallClimb` stops kicking once the Vessel is level with its target, in every wing. The Sanctum's route also checks for 24 px of headroom.
 - `hub-backdrop.js` gained `bluff`, an uneven hill or cliff top. Rooms can list low ways kept clear of drips (`dripless`).
+- The owner approved 4.9b (2026-12-19).
+- 4.9c: the Wax Penitent (Votive Aisle) and the Censer Moth (Candle Tiers) built. [Review](../docs/reviews/m04-sanctum-teachers.md)
+- 4.9c tuning after critics: the Penitent's wax turns blows once it has heard, each turned blow leaves 20 ticks of tell (first 16), its falling hand hurts in the air, and its hand is stuck 44 ticks, not 56. The Moth hovers 28 px higher and turns blows while it hauls.

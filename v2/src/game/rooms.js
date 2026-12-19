@@ -471,11 +471,15 @@ const layouts = {
       2: { to: "candle-tiers", door: 1, mode: "walk", face: 1 },
     },
     climbs: [],
+    // The Wax Penitent (4.9c), under the candle-wheels: they carry the Vessel over it, out of its hearing.
+    actors: [{ id: "penitent-aisle", kind: "penitent", x: 560, feet: 296, face: -1, patrol: [460, 600] }],
   },
   "candle-tiers": {
     name: "Candle Tiers", grid: candleTiersGrid, art: "sanctum", wing: 6, below: "candle-tiers-foot",
     doors: { 1: { to: "votive-aisle", door: 2, mode: "walk", face: -1 } },
     climbs: [],
+    // The Censer Moth (4.9c) keeps the side platform, and wakes for nobody off it.
+    actors: [{ id: "moth-tiers", kind: "censer-moth", x: 512, feet: 94, face: -1, patrol: [478, 546] }],
   },
   "candle-tiers-foot": {
     name: "Candle Tiers, Foot", grid: candleTiersFootGrid, art: "sanctum", wing: 6, above: "candle-tiers",

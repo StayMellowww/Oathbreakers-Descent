@@ -178,6 +178,16 @@ export const FOLEY = {
   "mirror-moth-tell": (a) => { [1760, 2217, 2794].forEach((f, i) => a.tone(f, .03, i * .16, .3, "sine", a.combat)); },
   "mirror-moth-sweep": (a) => { a.hiss(4200, 900, .09, .34); a.glide(1900, 900, .03, 0, .3, "sine"); },
   "mirror-moth-fold": (a) => { a.tone(1480, .03, 0, .25, "sine", a.combat); a.hiss(3000, 5200, .03, .12); },
+  // 4.9c: the Wax Penitent (a wet breath as it hears, wax creaking as the arm goes up, a thick slap, a
+  // peel as it comes free) and the Censer Moth (a chain hauled up over a low flutter, a rush of coals,
+  // the iron knocking on the floor). Recordings belong to 4.9f.
+  "penitent-hear": (a) => { a.hiss(700, 1500, .06, .2); a.tone(196, .03, .05, .18, "triangle", a.combat); },
+  "penitent-tell": (a) => { a.glide(70, 150, .07, 0, .6, "triangle"); for (const t of [.08, .22, .36, .5]) a.hiss(900, 500, .04, .05); },
+  "penitent-slam": (a) => { a.hiss(1400, 200, .16, .22); a.glide(130, 46, .16, .07, .28, "sine"); },
+  "penitent-free": (a) => { a.hiss(500, 1700, .06, .16); a.glide(120, 210, .03, 0, .14, "triangle"); },
+  "censer-tell": (a) => { for (let i = 0; i < 6; i++) a.tone(1180 + i * 70, .018, i * .07, .05, "square", a.combat); a.glide(110, 190, .04, 0, .6, "triangle"); },
+  "censer-swing": (a) => { a.hiss(800, 2600, .12, .24); a.glide(260, 140, .05, 0, .24, "triangle"); },
+  "censer-spent": (a) => { a.tone(330, .06, 0, .3, "sine", a.combat); a.tone(880, .03, 0, .2, "sine", a.combat); a.hiss(1600, 400, .06, .12); },
   // 4.7d: Obediah. The pendulum's tick and tock (quiet; the tempo heard), a ratchet as the key goes
   // back, a heavy chain wound up for the Counterweight, a chime as the hour hand swings round, a
   // held high note while the pendulum is caught, and a long run of chain as it is lowered.

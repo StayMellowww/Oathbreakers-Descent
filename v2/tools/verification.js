@@ -608,8 +608,10 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         // The Gardens' enemies, live (4.8c).
         : scene === "gardens-moth" ? "hub:mirror-court:620:264" : scene === "gardens-sentry" ? "hub:pale-terrace:520:240"
         // The Sanctum's candle banks (4.9b).
-        : scene === "sanctum" ? "hub:votive-aisle:420:296" : scene === "sanctum-altar" ? "hub:pyre-altar:400:248" : "shaft");
-      const gardens = { gardens: [462, 730], "gardens-hall": [60, 580], "gardens-moth": [590, 636], "gardens-sentry": [470, 620], sanctum: [240, 690], "sanctum-altar": [180, 590] }[scene];
+        : scene === "sanctum" ? "hub:votive-aisle:420:296" : scene === "sanctum-altar" ? "hub:pyre-altar:400:248"
+        // The Sanctum's enemies, live (4.9c). The Vessel strikes as it paces, so the Penitent hears it.
+        : scene === "sanctum-penitent" ? "hub:votive-aisle:520:296" : scene === "sanctum-moth" ? "hub:candle-tiers:512:176" : "shaft");
+      const gardens = { gardens: [462, 730], "gardens-hall": [60, 580], "gardens-moth": [590, 636], "gardens-sentry": [470, 620], sanctum: [240, 690], "sanctum-altar": [180, 590], "sanctum-penitent": [450, 640], "sanctum-moth": [488, 536] }[scene];
       let direction = 1;
       // The ring run walks the bridge deck between the terrace and the stair, past the Ring and font.
       // The hub run crosses the whole Choir Gallery floor, so the camera scrolls end to end.
@@ -618,7 +620,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         if (boss || aurelia || midas || obediah || syrinx || gardens) game.player.invul = 2;
         if (game.player.x >= right) direction = -1;
         if (game.player.x <= left) direction = 1;
-        return { move: direction };
+        return { move: direction, command: scene === "sanctum-penitent" && game.tick % 90 === 0 ? "attack" : null };
       };
       test.paused = false;
       const warmup = 60;
