@@ -110,6 +110,24 @@ export function primaryShape(weapon, tick, x, y, face) {
   return { shape, beat, angle: mid * face };
 }
 
+// What each column under a ring of fire stands on and what hangs over it, for its picture: [surface, roof].
+// The surface is the column's own step, up a stair or down one; null over empty air; null and no room at
+// all inside a wall. Its blow ignores them, as every blow does.
+function groundUnder(map, x, floor, r) {
+  const out = [], top = floor - r - 8;
+  for (let d = -r; d <= r; d++) {
+    const cx = Math.round(x) + d + 0.5, solid = y => !map.query(cx, y, 0, 0).next().done;
+    let g = solid(floor - 4) ? floor : floor + 8; while (g > top && solid(g - 4)) g -= 8;
+    if (g <= top) { out.push([null, Infinity]); continue; }
+    // A thin shelf, or nothing within a tile below.
+    const shelf = map.shelves.find(s => !s.absent && cx >= s.x && cx < s.x + s.w && s.y >= floor - 8 && s.y <= floor + 8);
+    if (shelf && shelf.y < g) g = shelf.y; else if (g === floor + 8 && !solid(floor + 12)) g = null;
+    let roof = (g ?? floor) - 8; while (roof > top && !solid(roof - 4)) roof -= 8;
+    out.push([g, roof]);
+  }
+  return out;
+}
+
 export function makeTechniques(id, x, y, feet, face, power, map) {
   const entity = (kind, life, factor, more = {}) => ({ kind, life, factor, id, x, y, face, power, age:0, hits:new Set(), ...more });
   const floorRange = px(24);
@@ -126,7 +144,10 @@ export function makeTechniques(id, x, y, feet, face, power, map) {
     case 6: return [{...shadowThrust(x,y,face,power),factor:1}];
     case 7: {
       const at = x + px(18)*face, floor = map.floorBelow(at, feet, floorRange);
-      return [entity(floor < feet + floorRange ? "fireRing" : "wither",26,0.35,{ x:at,y:floor-px(4),inner:px(8),r:px(20) })];
+      const ring = { x:at,y:floor-px(4),inner:px(8),r:px(20) };
+      ring.ground = groundUnder(map,at,floor,Math.ceil(ring.r));
+      // Its third burn falls on its last tick; what is left to see goes out after it, harmless (4.9e).
+      return floor < feet + floorRange ? [entity("fireRing",26,0.35,ring), entity("cinders",38,0,{ ...ring,id:-1 })] : [entity("wither",26,0.35,ring)];
     }
     default: return [];
   }
@@ -146,7 +167,7 @@ export function moveTechnique(e, body, map) {
   }
   if (e.kind === "chime" && e.age >= 12) return circle(e.x,e.y+px(2),px(12));
   if (e.kind === "bite") return rect(e.x-px(11),e.y-px(4),px(22),px(8));
-  if (e.kind === "wither") return null;
+  if (e.kind === "wither" || e.kind === "cinders") return null;
   const ox = e.x, oy = e.y;
   if (e.kind === "chakram" && e.returning) {
     const dx = body.x+body.w/2-e.x, dy = body.y+body.h/2-e.y;

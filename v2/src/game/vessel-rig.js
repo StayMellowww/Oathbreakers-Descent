@@ -7,6 +7,7 @@
 // the body. Local space faces right: x grows forward, y grows down, feet rest on y = 0.
 import { WEAPONS, primaryShape } from "./armory.js";
 import { shadowCells, spearCells } from "./envy-art.js";
+import { BLADE, SCYTHE, THORNS, bladeCells } from "./lust-art.js";
 
 export const VESSEL_PALETTE = {
   k: [0.035, 0.03, 0.05],   // outline
@@ -505,6 +506,39 @@ function spearStrike(paint, { frame, up, ground }) {
   }
 }
 
+// The Cinder-Thorn Scythe's strike (4.9e): hauled over from behind the head and down through its whole
+// hook, the haft's head on the weapon's own arc and the blade leading it, its point where the hit shape
+// ends on that tick; behind it the cut burns, ember to smoke. On its feet the blade skims the floor.
+function scytheStrike(put, { frame, up, ground }) {
+  const w = WEAPONS[7], [a0, a1] = w.angles.map(d => d * Math.PI / 180), active = w.frames[1], reach = w.range;
+  const at = (angle, r) => { const x = Math.cos(angle) * r, y = -8 + Math.sin(angle) * r; return up ? [y + 8, -x - 8] : [x, y]; };
+  const seen = new Set();
+  const dot = (px, py, c, e) => { px = Math.round(px); py = Math.round(py); const key = `${px},${py}`; if (seen.has(key) || (ground && py > -1)) return; seen.add(key); put(px, py, c, { e }); };
+  // On its feet the sweep ends with the blade laid along the floor.
+  const stop = ground && !up ? Math.asin(5.5 / reach) : a1, k = Math.min(1, frame / active), tip = Math.min(stop, a0 + (a1 - a0) * k), haft = Math.max(a0 - 0.1, tip - BLADE), fade = Math.max(0, (frame - active) / 6);
+  if (frame <= active + 2) {
+    const cold = frame > active;
+    for (const [r, a, c, e] of bladeCells(reach)) { const [x, y] = at(haft + a, r); dot(x, y, c, e * (cold ? 0.7 : 1)); }
+    // The haft passes behind the hood's eye, which is never covered.
+    const eye = (px, py) => px > 1.5 && px < 7 && py > -12 && py < -6.5;
+    for (let r = -7; r <= reach - 2; r += 0.5) {
+      if (eye(...at(haft, r))) continue;
+      const hand = (r >= 3 && r < 5) || (r >= -4 && r < -2), [x, y] = at(haft, r);
+      dot(x, y, hand ? STAFF.hand : r > reach - 7 ? SCYTHE.bind : SCYTHE.woodLit, 0.6);
+      if (!hand) dot(...at(haft - 1 / Math.max(6, Math.abs(r)), r), SCYTHE.wood, 0.15);
+    }
+    for (const [r, s] of THORNS) if (!eye(...at(haft, r))) { dot(...at(haft + s * 2 / r, r), SCYTHE.thorn, 0.7); dot(...at(haft + s * 3 / r, r + 1), SCYTHE.thorn, 0.7); }
+  }
+  // The burning cut behind it, thinning as it trails, and the cinders it sheds.
+  for (const [r, c, e] of [[reach - 1, FX.edge, 0.8], [reach - 3, SCYTHE.edge, 1.1], [reach - 6, [0.88, 0.34, 0.14], 0.8], [reach - 10, FX.deep, 0.5]]) {
+    const span = Math.min(haft + BLADE * 0.4 - a0, 1.9), n = Math.ceil(Math.max(0, span) * r);
+    for (let i = 0; i < n; i++) { const q = i / n; if (hash(i >> 1, r) < q * 0.7 + fade * 0.8) continue; dot(...at(haft + BLADE * 0.4 - span * q, r), c, e * (1 - q * 0.8) * (1 - fade)); }
+  }
+  // The blade laid along the floor still cuts: sparks run off it until the blow ends.
+  if (ground && !up && a0 + (a1 - a0) * k > stop && frame <= active + 2) for (let i = 0; i < 5; i++) dot(reach * 0.45 + hash(i, frame) * reach * 0.5, -1 - Math.floor(hash(i, frame, 3) * 4), i % 2 ? SCYTHE.edge : FX.bright, 1);
+  if (frame > 2) for (let i = 0; i < 6; i++) { const a = a0 + (tip - a0) * hash(i, 5), t = frame - 1 - hash(i, 6) * 4; if (t > 0) { const [x, y] = at(a, reach - 4 - hash(i, 7) * 8); dot(x, y + t * 0.9, i % 2 ? SCYTHE.edge : [0.88, 0.34, 0.14], 1 - t / 14); } }
+}
+
 // The Aureate Chakram's strike (4.6e): the gilt ring held out at arm's length and swept round in
 // a close circle, high to low, along the weapon's own arc (its hit circle 17 px from the chest),
 // its teeth turning, a gold smear where it has been. On its feet the ring stops just over the floor
@@ -576,6 +610,7 @@ export function drawVesselEffects(rect, x, feet, facing, fx, tick, layer = "fron
   if (fx.kind === "chakram") chakramStrike(put, fx);
   if (fx.kind === "staff") staffStrike(put, fx);
   if (fx.kind === "spear") spearStrike(put, fx);
+  if (fx.kind === "scythe") scytheStrike(put, fx);
   if (fx.kind === "cast") {
     star(put, 8, -15, fx.age % 12 < 6 ? 3 : 2, FX.spark);
     star(put, 6, -9, 1, FX.bright);
@@ -615,6 +650,8 @@ export function vesselPose(player, tick) {
       ? (a.age - wind <= active + 4 ? { kind: "staff", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
       : WEAPONS[a.id]?.shape === "spear"
       ? (a.age - wind <= active + 4 ? { kind: "spear", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
+      : WEAPONS[a.id]?.shape === "hook"
+      ? (a.age - wind <= active + 5 ? { kind: "scythe", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
       : WEAPONS[a.id]?.shape === "disc"
       ? (a.age - wind <= active + 4 ? { kind: "chakram", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
       : chain

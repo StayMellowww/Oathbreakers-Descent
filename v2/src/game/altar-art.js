@@ -12,11 +12,14 @@ import { SLOTH, SLOTH_DEEP, SLOTH_HOT, CHIME, hourglassCells, quietClapper, sand
 import { ARENA as DORMITORY } from "./obediah.js";
 import { ENVY, ENVY_HOT, SILVER_GLOW, eyeCells, glassBack, greenSliver } from "./envy-art.js";
 import { lastGlass, syrinxBeats } from "./syrinx-art.js";
+import { LUST, LUST_HOT, WICK_GLOW, heartCells, redThread, wickEnd } from "./lust-art.js";
+import { ignisBeats, lastWick } from "./ignis-art.js";
+import { ARENA as FORGE } from "./ignis.js";
 
 const WRATH = [1.0, 0.36, 0.14];
 const PRIDE = [1.0, 0.80, 0.38];
 const GREED = [1.0, 0.74, 0.30];
-const SIGIL = [WRATH, PRIDE, null, SLOTH, GREED, ENVY]; // the carved sigil's colour, per wing as the other altars arrive
+const SIGIL = [WRATH, PRIDE, null, SLOTH, GREED, ENVY, LUST]; // the carved sigil's colour, per wing as the other altars arrive
 const sinColour = wing => SIGIL[wing] ?? WRATH;
 // Pride's sigil: a pair of raised wings joined at the root, an outer feather parted from each, as the Great Door's medallion has them.
 const WINGS = [
@@ -81,7 +84,7 @@ function altar(rect, a, game) {
   // Cold and carved (dark) until a Relic is given; then it burns in the Sin's colour.
   const lit = given(game, a) ? 0.9 : 0, sc = lit ? sinColour(a.wing) : [0.13, 0.09, 0.09];
   // Pride's wings and Greed's crown are carved from their cells, as the Great Door's medallions have them.
-  const cells = a.wing === 1 ? wingCells : a.wing === 3 ? hourglassCells : a.wing === 4 ? crownCells : a.wing === 5 ? eyeCells : null;
+  const cells = a.wing === 1 ? wingCells : a.wing === 3 ? hourglassCells : a.wing === 4 ? crownCells : a.wing === 5 ? eyeCells : a.wing === 6 ? heartCells : null;
   if (cells) {
     const top = a.wing >= 3 ? F - 17 : F - 18;
     for (const [dx, dy] of cells) {
@@ -151,7 +154,9 @@ function rite(rect, game) {
     // The column of light over the altar, and the ring of the strike spreading along the floor.
     // A column 9 px wide: a white core, the Relic's colour either side, fading out at its edges
     // and its top, narrowing as it fades.
-    const top = F - 150, bottom = F - 40, half = Math.max(1, Math.round(4 * k + 0.5));
+    // A platform hung over the altar stops it.
+    const over = [...game.room.map.shelves.map(s => [s, 8]), ...game.room.map.query(a.x - 4, F - 150, 8, 90)].filter(s => Array.isArray(s) ? !s[0].absent && s[0].x < a.x + 5 && s[0].x + s[0].w > a.x - 5 : true).map(s => Array.isArray(s) ? s[0].y + s[1] : s.y + s.h).filter(y => y < F - 60);
+    const top = Math.max(F - 150, ...over), bottom = F - 40, half = Math.max(1, Math.round(4 * k + 0.5));
     for (let dx = -half; dx <= half; dx++) {
       const edge = Math.abs(dx) / (half + 0.5), col = Math.abs(dx) < 1 ? c.map(v => Math.min(1, v * 0.3 + 0.75)) : c;
       for (let y = top; y < bottom; y += 4) {
@@ -283,11 +288,11 @@ export function altarLights(game) {
 const SIN = [1.0, 0.34, 0.12], SIN_HOT = [1.0, 0.72, 0.42];
 const PRIDE_HOT = [1.0, 0.95, 0.80];
 // The Sin's colours as it leaves its Keeper, and its Remembrance's light.
-const sinInk = wing => wing === 1 ? [PRIDE, PRIDE_HOT, PRIDE_HOT] : wing === 3 ? [SLOTH, SLOTH_HOT, CHIME] : wing === 4 ? [GREED, PRIDE_HOT, [1.0, 0.70, 0.40]] : wing === 5 ? [ENVY, ENVY_HOT, SILVER_GLOW] : [SIN, SIN_HOT, LINK.glow];
+const sinInk = wing => wing === 1 ? [PRIDE, PRIDE_HOT, PRIDE_HOT] : wing === 3 ? [SLOTH, SLOTH_HOT, CHIME] : wing === 4 ? [GREED, PRIDE_HOT, [1.0, 0.70, 0.40]] : wing === 5 ? [ENVY, ENVY_HOT, SILVER_GLOW] : wing === 6 ? [LUST, LUST_HOT, WICK_GLOW] : [SIN, SIN_HOT, LINK.glow];
 const LINK = { base: [0.20, 0.18, 0.24], rim: [0.42, 0.40, 0.50], glow: [1.0, 0.56, 0.24] };
 export const CLAIM_BEATS = { sin: [0, 104], link: [56, 150] };
-// Syrinx's wait for her last glass (syrinx-art.js).
-export const claimBeats = (c, a) => a?.kind === "syrinx" ? syrinxBeats(c.age, a) : CLAIM_BEATS;
+// Syrinx's wait for her last glass (syrinx-art.js), and Ignis's for her last candle (ignis-art.js).
+export const claimBeats = (c, a) => a?.kind === "syrinx" ? syrinxBeats(c.age, a) : a?.kind === "ignis" ? ignisBeats(c.age, a) : CLAIM_BEATS;
 
 function claimPoints(game) {
   const c = game.claim, a = game.room.actors?.find(x => x.spec.boss);
@@ -315,7 +320,14 @@ function claimPoints(game) {
   // Syrinx kneels to the last glass; her Remembrance comes out of the middle of it.
   if (a.kind === "syrinx") {
     const g = lastGlass(a);
-    return { c, a, glass: g, chest: { x: a.x + a.face * 6, y: a.feet - 26 }, vessel: { x: p.x, y: p.feet - 10 }, floorLink: g, over: { x: (g.x + p.x) / 2, y: a.feet - 50 } };
+    return { c, a, glass: g, low: 9, chest: { x: a.x + a.face * 6, y: a.feet - 26 }, vessel: { x: p.x, y: p.feet - 10 }, floorLink: g, over: { x: (g.x + p.x) / 2, y: a.feet - 50 } };
+  }
+  // Ignis kneels over the last wick; its stub lifts from her hands, and hangs clear of the bells' chains.
+  if (a.kind === "ignis") {
+    let ox = (a.x + p.x) / 2;
+    for (const b of FORGE.bells) if (Math.abs(ox - b) < 22) ox = b + (p.x < b ? -22 : 22);
+    const w = lastWick(a);
+    return { c, a, low: 8, chest: { x: a.x + a.face * 2, y: a.feet - 14 }, vessel: { x: p.x, y: p.feet - 10 }, floorLink: { x: w.x, y: w.y + 3 }, over: { x: ox, y: Math.min(a.feet, p.feet) - 60 } };
   }
   return {
     c, a, chest: { x: a.x + a.face * 6, y: a.feet - 34 }, vessel: { x: p.x, y: p.feet - 10 },
@@ -329,18 +341,25 @@ function linkAt(k, t) {
   const rise = Math.min(1, u / 0.45), down = Math.max(0, (u - 0.45) / 0.55);
   const r = ease(rise), d = ease(down);
   const x = k.floorLink.x + (k.over.x - k.floorLink.x) * r + (k.vessel.x - k.over.x) * d;
-  const y = k.floorLink.y + (k.over.y - k.floorLink.y) * r + (k.vessel.y - (k.glass ? 9 : 4) - k.over.y) * d;
+  const y = k.floorLink.y + (k.over.y - k.floorLink.y) * r + (k.vessel.y - (k.low ?? 4) - k.over.y) * d;
   return { x: Math.round(x), y: Math.round(y), u };
 }
 
 export function drawClaim(rect, game) {
   const k = claimPoints(game);
   if (!k) return;
-  const t = k.c.age, { tick } = game, [SIN, SIN_HOT] = sinInk(k.c.wing), pride = k.c.wing === 1, greed = k.c.wing === 4, sloth = k.c.wing === 3, envy = k.c.wing === 5;
+  const t = k.c.age, { tick } = game, [SIN, SIN_HOT] = sinInk(k.c.wing), pride = k.c.wing === 1, greed = k.c.wing === 4, sloth = k.c.wing === 3, envy = k.c.wing === 5, lust = k.c.wing === 6;
   // The Sin: embers leaving the Keeper's chest along curving paths, each arriving at the Vessel. For
   // Aurelia they are the gilt feathers of her Pride.
   const beats = claimBeats(k.c, k.a), [s0, s1] = beats.sin;
-  if (t >= s0) for (let i = 0; i < (pride ? 28 : greed ? 40 : sloth ? 110 : envy ? 90 : 70); i++) {
+  // For Ignis, red thread: it is unwound from her robe, strand after strand, and drawn into the Vessel.
+  if (lust) for (let i = 0; i < 14; i++) {
+    const start = s0 + i / 14 * (s1 - s0 - 46), head = ease(Math.max(0, Math.min(1, (t - start) / 26))), tail = ease(Math.max(0, Math.min(1, (t - start - 20) / 26)));
+    if (t < start || tail >= 1) continue;
+    const from = { x: k.chest.x + (hash(i, 1) - 0.5) * 16, y: k.chest.y - 6 + hash(i, 2) * 16 }, to = { x: k.vessel.x, y: k.vessel.y - 3 + hash(i, 3) * 6 };
+    redThread(rect, from, to, head, tail, { sag: -16 + hash(i, 4) * 30, wave: 3 + hash(i, 5) * 4, phase: t * 0.12 + i, e: 0.8 + 0.3 * hash(i, 6), floor: k.a.feet });
+  }
+  else if (t >= s0) for (let i = 0; i < (pride ? 28 : greed ? 40 : sloth ? 110 : envy ? 90 : 70); i++) {
     const start = s0 + hash(i, 1) * (s1 - s0 - 30), life = 26 + hash(i, 2) * 10, u = (t - start) / life;
     if (u < 0 || u > 1) continue;
     const bow = (hash(i, 3) - 0.5) * (pride ? 130 : 70), e = ease(u);
@@ -373,6 +392,7 @@ export function drawClaim(rect, game) {
     const l = linkAt(k, t), glow = 0.5 + 0.5 * Math.sin(tick * 0.2);
     if (pride) lowNote(rect, l.x, l.y, { tick });
     else if (envy) glassBack(rect, l.x, l.y, { tick, aloft: true, gone: Math.max(0, (l.u - 0.8) / 0.2) });
+    else if (lust) wickEnd(rect, l.x, l.y, { tick, size: Math.min(1, 0.4 + (t - beats.link[0]) / 18), coal: 1 - 0.4 * l.u, gone: Math.max(0, (l.u - 0.82) / 0.18) });
     else if (sloth) {
       // A dark halo, like the penny's, with a thin pale rim; it fades as the clapper comes down to the Vessel.
       const fade = Math.max(0, Math.min(1, (1 - l.u) / 0.25));
@@ -409,7 +429,7 @@ export function drawClaim(rect, game) {
     }
     // Its trail and its arrival ring, in the Remembrance's own light (for Obediah's clapper, Sloth's
     // pale indigo, the trail starting below its foot).
-    const trail = sloth ? CHIME : envy ? SILVER_GLOW : LINK.glow, below = sloth ? 12 : envy ? 9 : 6;
+    const trail = sloth ? CHIME : envy ? SILVER_GLOW : lust ? WICK_GLOW : LINK.glow, below = sloth ? 12 : envy || lust ? 9 : 6;
     if (l.u > 0 && l.u < 1) for (let j = 1; j < 5; j++) rect(Math.round(l.x + (hash(j, Math.floor(tick / 3)) - 0.5) * 6), l.y + below + j * 2, 1, 1, trail, { z: 0.14, e: 0.6 * (1 - j / 5) });
     if (l.u >= 1) for (let i = 0; i < 8; i++) rect(k.vessel.x + Math.round(Math.cos(i) * 6), k.vessel.y - 4 + Math.round(Math.sin(i) * 6), 1, 1, trail, { z: 0.14, e: 1.4 });
   }
@@ -421,6 +441,6 @@ export function claimLights(game) {
   const t = k.c.age, out = [], [SIN, , GLOW] = sinInk(k.c.wing);
   const beats = claimBeats(k.c, k.a), [s0, s1] = beats.sin;
   if (t > s0 && t < s1) out.push({ x: k.vessel.x, y: k.vessel.y, radius: 60, color: SIN, intensity: 1.2 * Math.min(1, (t - s0) / 30), shadow: false });
-  if (t >= beats.link[0]) { const l = linkAt(k, t); out.push({ x: l.x, y: l.y, radius: 50, color: GLOW, intensity: k.c.wing === 1 ? 0.6 : k.c.wing === 3 ? 0.9 : k.c.wing === 5 ? 0.6 : 1.5, shadow: false }); }
+  if (t >= beats.link[0]) { const l = linkAt(k, t); out.push({ x: l.x, y: l.y, radius: 50, color: GLOW, intensity: k.c.wing === 1 ? 0.6 : k.c.wing === 3 ? 0.9 : k.c.wing === 5 ? 0.6 : k.c.wing === 6 ? 0.8 : 1.5, shadow: false }); }
   return out;
 }

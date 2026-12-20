@@ -83,7 +83,8 @@ const layouts = {
     npcs: [],
     arches: [{ id: "lust", x: 476, feet: 288, wing: 6 }, { id: "greed", x: 924, feet: 152, wing: 4 }],
     // Greed's Relic altar (4.6e), on the statue tier beside the arch: west of it, the end wall being east.
-    altars: [{ wing: 4, x: 888, feet: 152 }],
+    // Lust's (4.9e), on the bridge east of its arch.
+    altars: [{ wing: 6, x: 512, feet: 288 }, { wing: 4, x: 888, feet: 152 }],
   },
   // Choir gallery: Pride's tier (west face, wall jumps), then stepping stones over the flooded
   // basin to Vespera's perch on the lone bridge and on to Envy's tier (east face, wall jumps), and
@@ -495,6 +496,8 @@ const layouts = {
   },
   "votive-niche": {
     name: "The Votive Niche", grid: votiveNicheGrid, art: "sanctum", wing: 6,
+    // A carved saint at the raised end, past the barred squint; Perrin's Last Watch is behind its face (4.9e).
+    saints: [{ page: 6, x: 490, feet: 272 }],
     doors: { 1: { to: "candle-tiers-foot", door: 3, mode: "enter", face: -1 } },
     climbs: [],
   },

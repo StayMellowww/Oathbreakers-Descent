@@ -998,3 +998,8 @@
 - A room's art may now have a `mood` that changes its ambient light and fog while a Keeper fights (`quarry-art.js`). Only the Heart-Forge uses it.
 - `capture.mjs` gained 27 `ignis-*` scenes and the `ignis` and `ignis-open` profiles. The Sanctum route now fights her.
 - The owner approved 4.9d (2026-12-19): Ignis as built, the outcry and HP 1260 included.
+- 4.9e: Lust's altar, Ignis's claim, Perrin's Last Watch and the Cinder-Thorn Scythe built. [Review](../docs/reviews/m04-sanctum-rewards.md)
+- Fixed in shared code: the game froze for good when a weapon had a tick that strikes nothing while a shield was raised in the room (the Twin-Spear, the Wing-Blades and the Scythe). `player.js` now skips those ticks.
+- Fixed in shared code: upward strikes while facing left hit on the mirrored side of their picture. `directedStrike` now mirrors them. No damage or reach changed.
+- Changed from approved looks: Ignis keeps her colour until her claim drains it; every Keeper's last line sits 9 px lower; an altar's ritual beam stops under a platform hung over it.
+- `capture.mjs` gained 39 `lust-*` and `scythe-*` scenes and the `lust-claim` profile. The Sanctum route now goes through her claim and back.

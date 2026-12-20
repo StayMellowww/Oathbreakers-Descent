@@ -617,7 +617,7 @@ const ROOMS = {
       }
       arch(rect, 650, 244, 20, 36, STONE.dark, { z: 0.19 });
       balustrade(rect, 232, 450, 288);
-      balustrade(rect, 510, 600, 288);
+      balustrade(rect, 534, 600, 288); // clear of Lust's altar (4.9e)
       balustrade(rect, 12, 120, 224);
       keeperStatue(rect, 790, 168);
       banner(rect, 690, 172, 10, 60, tick, 1.2);

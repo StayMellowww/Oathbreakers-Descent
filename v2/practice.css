@@ -204,7 +204,7 @@ html.capture header, html.capture footer { display: none; }
 #boss-line {
   position: absolute; box-sizing: border-box; pointer-events: none; margin: 0;
   left: calc(var(--px, 0px) + var(--u, 2px) * 96); width: calc(var(--u, 2px) * 448);
-  bottom: calc(var(--pb, 0px) + var(--u, 2px) * 22);
+  bottom: calc(var(--pb, 0px) + var(--u, 2px) * 13);   /* clear of the floor, where the claim plays */
   font: italic max(11px, calc(var(--u, 2px) * 8.5)) / 1.35 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   color: #dcd6e6; text-align: center; text-shadow: 0 0 calc(var(--u, 2px) * 4) #000, 0 1px 0 #000;
   padding: calc(var(--u, 2px) * 2) 0; background: linear-gradient(90deg, transparent, rgba(6, 4, 10, 0.78) 15%, rgba(6, 4, 10, 0.78) 85%, transparent);

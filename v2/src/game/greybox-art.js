@@ -6,6 +6,7 @@ import { chakram } from "./greed-art.js";
 import { groundChime } from "./sloth-art.js";
 import { drawClaim } from "./altar-art.js";
 import { shadowEcho } from "./envy-art.js";
+import { fireRing, witheredRing } from "./lust-art.js";
 
 // The grey box uses the collision data for every solid outline.
 const palette = {
@@ -158,6 +159,8 @@ function paintVessel(rect, player, tick, ground = rect, ease = 0) {
   const pose = rig.sync(player, tick);
   const facing = player.action?.face ?? player.b.facing;
   paintEchoes(ground, player, rig, facing, ease);
+  // The Cinder-Thorn Scythe's ring of fire, and its cinders after the third burn, behind the Vessel (4.9e).
+  for (const e of player.effects ?? []) if (e.kind === "fireRing" || (e.kind === "cinders" && e.age >= 26)) fireRing(ground, e);
   if (player.invul > 0 && Math.floor(player.invul / 4) % 2) return;
   drawVesselEffects(rect, player.x, player.feet, facing, pose.fx, tick, "back");
   rig.draw(rect, player, facing, vesselFittings(player));
@@ -204,6 +207,8 @@ function paintTechniques(rect, player) {
     }
     // The Bell-Staff's ground chime (4.7e).
     if (e.kind === "chime") groundChime(rect, e);
+    // The ring of fire's cinders where no floor takes it (4.9e).
+    if (e.kind === "wither") witheredRing(rect, e);
     if (e.kind === "chakram") {
       // The Aureate Chakram thrown (4.6e): the gilt ring spinning out and back, a short gold wake.
       const x = Math.round(e.x), y = Math.round(e.y), dir = e.returning ? Math.sign(player.x - e.x) || -e.face : e.face;
@@ -264,7 +269,7 @@ export function paintGreybox(batch, game, width, height) {
   const paintPlayer = () => {
     // Actors stand in the play layer, behind the Vessel. Kinds with their own art draw it.
     for (const actor of room.actors ?? []) (actor.spec.draw ?? ACTOR_ART[actor.kind] ?? paintActor)(rect, actor, game.tick);
-    if (game.claim?.wing === 5) drawClaim(rect, game);
+    if ([5, 6].includes(game.claim?.wing)) drawClaim(rect, game);
     for (const ghost of player.ghosts ?? []) {
       const fit = { wings: ghost.worn?.includes("wings"), aegis: ghost.worn?.includes("aegis"), lantern: ghost.worn?.includes("lantern") };
       drawVessel(rect, ghost.x, ghost.feet, ghost.b.facing, { id: "dash" }, fit, palette.cloak);

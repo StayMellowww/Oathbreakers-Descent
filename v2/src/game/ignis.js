@@ -300,7 +300,7 @@ export function ignisDefeated(a, game) {
 }
 export const ignisFallen = a => { a.timer++; };
 export function ignisSpend(a) {
-  Object.assign(a, { alive: false, hp: 0, lastHp: 0, dying: Infinity, state: "defeated", timer: 999, spent: true, phase: 2, openAt: -Infinity, defeatedAt: -Infinity, defeatAge: -Infinity, fires: [], note: null });
+  Object.assign(a, { alive: false, hp: 0, lastHp: 0, dying: Infinity, state: "defeated", timer: 999, spent: true, cold: 1, phase: 2, openAt: -Infinity, defeatedAt: -Infinity, defeatAge: -Infinity, fires: [], note: null });
   place(a, 320, V.low);
 }
 

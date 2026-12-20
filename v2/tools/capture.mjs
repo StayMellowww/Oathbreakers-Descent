@@ -502,6 +502,47 @@ async function capture() {
     ["ignis-weep", "The Hush kept: she weeps", "ignis:hush:weep:30:360:p2"],
     ["ignis-fall", "Fallen: the candles going out one at a time", "ignis:defeated:defeated:56:300:p2"],
     ["ignis-defeated", "The last wick", "ignis:defeated:defeated:140:300:p2"],
+    // Milestone 4.9e: Lust's altar, Ignis's claim, Perrin's Last Watch and the Cinder-Thorn Scythe.
+    ["lust-altar-barred", "East Walk: Lust's arch barred and chained, its altar cold", "story:east-walk:444:288"],
+    ["lust-altar-menu", "Lust's altar: the choice", "story:east-walk:512:288:talk4:t10"],
+    ["lust-altar-rite-hang", "Lust's ritual: the Relic over the spike", "story:east-walk:530:288:w6:paid-censer:rite54"],
+    ["lust-altar-rite-drive", "Lust's ritual: the Relic driven home", "story:east-walk:530:288:w6:paid-censer:rite70"],
+    ["lust-altar-rite-chains", "Lust's ritual: the chain falling, the bars drawing up", "story:east-walk:530:288:w6:paid-censer:rite100"],
+    ["lust-altar-paid", "East Walk: the Censer on the spike, Lust's arch open", "story:east-walk:540:288:w6:paid-censer"],
+    ["lust-claim-kneel", "Ignis kneeling over the last wick, her last line shown", "story:heart-forge:230:312:w6:claim0"],
+    ["lust-claim-thread", "The claim: the red thread unwound from her robe", "story:heart-forge:230:312:w6:claim40"],
+    ["lust-claim-lift", "The claim: the flame gone out, the Wick End leaving her hands", "story:heart-forge:230:312:w6:claim64"],
+    ["lust-claim-wick", "The claim: the Wick End hanging over the hall", "story:heart-forge:230:312:w6:claim98"],
+    ["lust-claim-late", "The claim's end: her robe gone to ash", "story:heart-forge:230:312:w6:claim146"],
+    ["lust-claim-near", "The claim with the Vessel close beside her", "story:heart-forge:384:312:w6:claim70"],
+    ["lust-spent", "The Heart-Forge after: Ignis spent", "story:heart-forge:230:312:w6:kills:locks"],
+    ["lust-lock-snap", "At the Great Door: Ignis's lock snaps", "story:door-hall:956:240:w6:kills:t58"],
+    ["lust-lock-broken", "The Door after: Ignis's lock gone", "story:door-hall:956:240:w6:kills:locks"],
+    ["lust-forge-menu", "Cassian's forge: the Wick End, forge or Ember", "story:west-walk:572:296:w6:kills:forgemenu"],
+    ["lust-forge-confirm", "The forge's confirmation: the Cinder-Thorn Scythe", "story:west-walk:572:296:w6:kills:forgeconfirm-weapon"],
+    ["lust-forge-lay", "The forging: the wick carried to the anvil", "story:west-walk:572:296:w6:kills:forge20"],
+    ["lust-forge-blow", "The forging: the second blow on the wick", "story:west-walk:572:296:w6:kills:forge64"],
+    ["lust-forge-rise", "The forging: the Scythe rising to the Vessel", "story:west-walk:572:296:w6:kills:forge-weapon:forge132"],
+    ["lust-forge-done", "After the forging: Cassian on the Scythe", "story:west-walk:572:296:w6:kills:forge-weapon:forge420"],
+    ["scythe-raise", "The Scythe's sweep begun, over the head", "story:heart-forge:180:312:w6:kills:locks:spent-weapon:slots-1:active-1:swing10"],
+    ["scythe-mid", "The Scythe's sweep half way", "story:heart-forge:180:312:w6:kills:locks:spent-weapon:slots-1:active-1:swing12"],
+    ["scythe-low", "The Scythe's sweep down to the floor", "story:heart-forge:180:312:w6:kills:locks:spent-weapon:slots-1:active-1:swing15"],
+    ["scythe-after", "The Scythe's cut burning out", "story:heart-forge:180:312:w6:kills:locks:spent-weapon:slots-1:active-1:swing18"],
+    ["scythe-left", "The Scythe swung to the left", "story:heart-forge:180:312:w6:kills:locks:spent-weapon:slots-1:active-1:swing13:left"],
+    ["scythe-up", "The Scythe swung upward", "story:heart-forge:180:312:w6:kills:locks:spent-weapon:slots-1:active-1:swing12:up"],
+    ["scythe-air", "The Scythe swung in the air", "story:heart-forge:180:200:w6:kills:locks:spent-weapon:slots-1:active-1:swing14"],
+    ["scythe-ring", "The Scythe's ring of fire: its first burn", "story:heart-forge:180:312:w6:kills:locks:spent-weapon:slots-1:active-1:lash11"],
+    ["scythe-ring-low", "The ring lying low between its burns", "story:heart-forge:180:312:w6:kills:locks:spent-weapon:slots-1:active-1:lash17"],
+    ["scythe-ring-again", "The ring's second burn", "story:heart-forge:180:312:w6:kills:locks:spent-weapon:slots-1:active-1:lash23"],
+    ["scythe-ring-out", "The ring going out", "story:heart-forge:180:312:w6:kills:locks:spent-weapon:slots-1:active-1:lash40"],
+    ["scythe-ring-stair", "The ring of fire lit up a stair", "story:west-walk:724:280:w6:kills:locks:spent-weapon:slots-1:active-1:lash13"],
+    ["lust-saint-shut", "The Votive Niche: the carved saint at the grille end", "story:votive-niche:430:272"],
+    ["lust-saint-at", "At the niche's saint: the Up cue", "story:votive-niche:490:272"],
+    ["lust-saint-draw", "Perrin's Last Watch drawn out of the niche", "story:votive-niche:490:272:saint50"],
+    ["lust-saint-read", "Perrin's Last Watch, read", "story:votive-niche:490:272:saint420"],
+    ["lust-saint-empty", "The niche after", "story:votive-niche:300:288:w6:pages"],
+    ["lust-roland", "Sir Roland reads Perrin's Last Watch", "story:choir-gallery:862:288:w6:pages:present"],
+    ["lust-card-wick", "The inventory: the Wick End", "story:west-walk:572:296:w6:kills:inv2-1"],
     // Milestone 4.8e: Envy's altar, Syrinx's claim, her Confession and the Mirage Twin-Spear.
     ["envy-altar-barred", "Choir Gallery: Envy's arch barred and chained, its altar cold", "story:choir-gallery:716:184"],
     ["envy-altar-menu", "Envy's altar: the choice", "story:choir-gallery:784:184:talk4:t10"],
@@ -880,7 +921,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "ignis", "ignis-open", "syrinx", "syrinx-burst", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "ignis", "ignis-open", "syrinx", "syrinx-burst", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -899,7 +940,7 @@ async function capture() {
     // Every Mirror at Once, live from the spear raised, two reflections standing to shatter with the glass.
     "syrinx-burst": "syrinx:burst:burst:2:250:crowd2",
     // Her claim (4.8e), from its first tick on through the fade to the Great Door.
-    "envy-claim": "story:shattered-hall:260:312:w5:claim0", "sloth-claim": "story:dormitory:300:312:w3:claim0", shaft: "shaft" }[profileScene];
+    "lust-claim": "story:heart-forge:230:312:w6:claim0", "envy-claim": "story:shattered-hall:260:312:w5:claim0", "sloth-claim": "story:dormitory:300:312:w3:claim0", shaft: "shaft" }[profileScene];
   await evaluate(`window.__oathM1.stage(${JSON.stringify(profileStage)})`);
   const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount}, ${JSON.stringify(profileScene)})`, Math.max(30000, frameCount * 110)) : null;
   const final = await snapshot();

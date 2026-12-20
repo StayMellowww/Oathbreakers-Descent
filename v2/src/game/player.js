@@ -242,7 +242,7 @@ export class Player {
           const done=a.struck.get(t)??new Set();
           if(!done.has(beat)&&strikeTarget(shape,t,a.id)){done.add(beat);a.struck.set(t,done);a.beats.add(beat);this.melee(t,a,w.power);}
           // A shield turns it (4.6c): a ring of brass, the Vessel pushed back, nothing dealt.
-          else if(!done.has(beat)&&t.shielded&&t.hp>0&&!WEAPONS[a.id]?.shieldPierce&&hitsBox(shape,t.box)){done.add(beat);a.struck.set(t,done);t.ward=10;this.pushX=-a.face*scaleLegacy(2.2);this.impact=Math.max(this.impact,6);this.cue("shield");}
+          else if(shape&&!done.has(beat)&&t.shielded&&t.hp>0&&!WEAPONS[a.id]?.shieldPierce&&hitsBox(shape,t.box)){done.add(beat);a.struck.set(t,done);t.ward=10;this.pushX=-a.face*scaleLegacy(2.2);this.impact=Math.max(this.impact,6);this.cue("shield");}
         }
       }
     }
@@ -263,10 +263,10 @@ export class Player {
     if(this.tick===this.tithe){if(this.has("crown"))this.soul=Math.min(c.soul,this.soul+3);this.tithe=0;}
     if(this.tick===this.leech)this.hp=Math.min(c.hp,this.hp+1);
     for(const e of this.effects){
-      const shape=moveTechnique(e,this.b,room.map);
+      const shape=moveTechnique(e,this.b,room.map);   // null on a tick it cannot strike
       for(const t of targets){
         // A technique that meets a shield is turned with the same ring, and spent on it.
-        if(!e.done&&!e.hits.has(t)&&t.shielded&&t.hp>0&&!WEAPONS[e.id]?.shieldPierce&&hitsBox(shape,t.box)){e.hits.add(t);t.ward=10;this.cue("shield");if(e.kind==="feather"||e.kind==="splinter")e.done=true;continue;}
+        if(shape&&!e.done&&!e.hits.has(t)&&t.shielded&&t.hp>0&&!WEAPONS[e.id]?.shieldPierce&&hitsBox(shape,t.box)){e.hits.add(t);t.ward=10;this.cue("shield");if(e.kind==="feather"||e.kind==="splinter")e.done=true;continue;}
         if(e.done||!strikeTarget(shape,t,e.id)||e.hits.has(t))continue;
         this.hit(t,e.factor*e.power,WEAPONS[e.id].hitStopMs);e.hits.add(t);
         if(e.kind==="bite")this.leech=this.tick+12;

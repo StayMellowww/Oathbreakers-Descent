@@ -588,18 +588,18 @@ export const SANCTUM_ROOMS = {
   },
   "votive-niche": {
     sky: [0.36, 0.31, 0.54], seed: 167, light: { ...DEEP, ambient: [0.31, 0.275, 0.45] }, lanterns: [], furnaces: [],
-    lights: () => glow([[260, 170, 80, 0.9], [167, 164, 56, 0.95, CANDLE], [347, 178, 56, 1.0, CANDLE], [196, 260, 60, 0.6], [446, 190, 80, 0.8]]),
+    lights: () => glow([[260, 170, 80, 0.9], [167, 164, 56, 0.95, CANDLE], [347, 178, 56, 1.0, CANDLE], [196, 260, 60, 0.6], [430, 190, 80, 0.8]]),
     paint({ rect, room, tick, kit, game }) {
       // The wall on its own layer: a cached layer replays its wide rects before its narrow ones.
       cacheLayer(rect, room, "sanctum-wall", rect => {
-        wall(rect, kit, 128, 512, 104, 288, [{ x: 232, y: 126, w: 60, h: 92, mullion: true }, { x: 410, y: 132, w: 70, h: 84 }], 167);
+        wall(rect, kit, 128, 512, 104, 288, [{ x: 232, y: 126, w: 60, h: 92, mullion: true }, { x: 400, y: 132, w: 56, h: 84 }], 167);
       });
       cacheLayer(rect, room, "sanctum-back", rect => {
         for (const x of [310, 386]) pier(rect, x, 112, x < 360 ? 288 : 280);
         // The barred squint at the raised end, where the watchman looked out over the candles.
-        for (let x = 418; x < 478; x += 10) rect(x, 136, 2, 80, IRON, { z: 0.405 });
-        for (const y of [160, 188]) { rect(411, y, 68, 2, IRON, { z: 0.404 }); rect(411, y, 68, 1, IRON_LIT, { z: 0.404 }); }
-        rect(406, 216, 78, 5, S.light, { z: 0.4 }); rect(406, 216, 78, 1, S.lip, { z: 0.4 });
+        for (let x = 408; x < 454; x += 10) rect(x, 136, 2, 80, IRON, { z: 0.405 });
+        for (const y of [160, 188]) { rect(401, y, 54, 2, IRON, { z: 0.404 }); rect(401, y, 54, 1, IRON_LIT, { z: 0.404 }); }
+        rect(396, 216, 64, 5, S.light, { z: 0.4 }); rect(396, 216, 64, 1, S.lip, { z: 0.4 });
         for (const l of NICHE_LEDGES) drawLedge(rect, l);
         // His bench and lantern (out), his long cloak on its peg, his staff against the pier.
         const m = { z: 0.33 };
@@ -611,7 +611,7 @@ export const SANCTUM_ROOMS = {
       });
       flames(rect, all(NICHE_LEDGES), tick, game.camera.x, 0.387);
       solids(rect, room, this.lips, this.seed, kit, { plain: () => true });
-      cacheLayer(rect, room, "sanctum-front", rect => { waxRun(rect, 140, 176, 288, 18, 111); waxRun(rect, 372, 400, 272, 12, 113); flowers(rect, 492, 508, 272, 115); });
+      cacheLayer(rect, room, "sanctum-front", rect => { waxRun(rect, 140, 176, 288, 18, 111); waxRun(rect, 372, 400, 272, 12, 113); });
     },
   },
   "pyre-altar": {

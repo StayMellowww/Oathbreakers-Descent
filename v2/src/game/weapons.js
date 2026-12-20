@@ -2,7 +2,8 @@ import { capsule, hitsBox, sector } from "../engine/physics.js";
 import { primaryShape, WEAPONS } from "./armory.js";
 export { WEAPONS, makeTechniques, moveTechnique } from "./armory.js";
 
-// The canonical swing faces right. Rotate its swept geometry around the hand.
+// The canonical swing faces right. Rotate its swept geometry around the hand, then mirror it for a Vessel
+// facing left, as its picture is (4.9e).
 export function directedStrike(id,frame,x,y,facing,up) {
   const strike=primaryShape(WEAPONS[id],frame,x,y,up?1:facing);
   if(!strike||!up)return strike?.shape;
@@ -12,7 +13,13 @@ export function directedStrike(id,frame,x,y,facing,up) {
     if(s.kind==="sector")return sector(px,py,s.r,s.start-Math.PI/2,s.end-Math.PI/2,s.inner);
     return capsule(px,py,x+s.ey-y,y-(s.ex-x),s.r);
   }
-  return rotate(strike.shape);
+  function mirror(s) {
+    if(Array.isArray(s))return s.map(mirror);
+    if(s.kind==="sector")return sector(2*x-s.x,s.y,s.r,Math.PI-s.end,Math.PI-s.start,s.inner);
+    return capsule(2*x-s.x,s.y,2*x-s.ex,s.ey,s.r);
+  }
+  const shape=rotate(strike.shape);
+  return facing<0?mirror(shape):shape;
 }
 // A shield (4.6c) turns weapon strikes and techniques unless the weapon pierces it; the Soul arts
 // and miracles pass it (`pierce`).

@@ -10,7 +10,8 @@ import { ignisBot, ignisOf } from "./ignis-routes.mjs";
 import assert from "node:assert/strict";
 import { arrivalAt, buildRoom } from "../src/game/rooms.js";
 import { Practice } from "../src/game/practice.js";
-import { gateBarred } from "../src/game/altar.js";
+import { CLAIM, gateBarred } from "../src/game/altar.js";
+import { DOOR_WATCH } from "../src/game/door.js";
 import { newCampaign } from "../src/engine/storage.js";
 import { CENSER_MOTH, PENITENT, armBox, censerStation, sweepAt } from "../src/game/sanctum-actors.js";
 import { drawCenserMoth, drawPenitent } from "../src/game/sanctum-actors-art.js";
@@ -66,8 +67,10 @@ export function sanctumMoves(d) {
   return { penitent, moth };
 }
 
-export function sanctumRoute() {
-  const d = hubDriver(new Practice(() => {}, "east-walk"), { soulFree: true });
+// Given a story's game, the route ends with her claim (4.9e), before the Great Door.
+export function sanctumRoute({ game = null } = {}) {
+  const story = Boolean(game);
+  const d = hubDriver(game ?? new Practice(() => {}, "east-walk"), { soulFree: true, worn: game?.player.wornCount ?? 0 });
   const { leap, climb, descend, wallClimb, enter, door, settle, input } = d;
   const { walk, rest } = teacherMoves(d);
   const room = () => d.game.room, p = () => d.game.player;
@@ -90,13 +93,21 @@ export function sanctumRoute() {
     walk(c.x - c.side * 6);
     assert(Math.abs(p().feet - c.from) < 1e-6, `${name} starts at feet ${c.from}, the Vessel is at ${p().feet}`);
     const kicks = d.wallJumps;
-    wallClimb(c.side, c.to);
+    // With the Wings worn (the story run) a held climb sails over a narrow top: steer back onto it.
+    if (story) {
+      const on = c.x + c.side * 16; input(1, c.side, { jump: true });
+      for (let i = 0; i < 600 && !(p().b.grounded && Math.abs(p().feet - c.to) < 1e-6); i++) {
+        const b = p().b, below = p().feet > c.to, kick = !b.grounded && below && b.vy > -0.5 && room().map.wallAt(b, c.side);
+        input(1, below ? c.side : Math.abs(on - p().x) < 3 ? 0 : Math.sign(on - p().x), kick || (b.grounded && below) ? { jump: true } : {});
+      }
+      settle();
+    } else wallClimb(c.side, c.to);
     mark(name, room().id, c.to);
     used.push({ room: room().id, name, kicks: d.wallJumps - kicks });
   }
 
   // Out: down to the arch on the East Walk's bridge, and in.
-  settle(); descend(300, 288); walk(476); mark("Lust's arch", "east-walk", 288, 476);
+  settle(); if (!story) descend(300, 288); walk(476); mark("Lust's arch", "east-walk", 288, 476);
   door(enter, "votive-aisle");
   mark("Votive Aisle, the arch door", "votive-aisle", 256, 52);
   walk(240); mark("Down the aisle's stair, walked", "votive-aisle", 296, 240);
@@ -132,7 +143,7 @@ export function sanctumRoute() {
   walk(40); mark("The grotto's pool end", "candle-tiers-foot", 312, 40);
   walk(244); door(enter, "votive-niche");
   mark("The Votive Niche", "votive-niche", 288, 196);
-  walk(470); mark("The niche's grille end", "votive-niche", 272, 470);
+  walk(490); mark("The carved saint, at the niche's grille end", "votive-niche", 272, 490);
   walk(196); input(20); door(enter, "candle-tiers-foot");
   mark("Back in the grotto", "candle-tiers-foot", 312, 244);
   named("Wax buttress, west face");
@@ -153,9 +164,22 @@ export function sanctumRoute() {
     const boss = ignisOf(d.game), bot = ignisBot(d.game), from = d.game.tick;
     for (let i = 0; i < 16000 && boss.state !== "defeated"; i++) { input(1, 0, boss.state === "dormant" ? { move: 1 } : bot()); assert.equal(p().hp, wards, "A Ward was lost to Ignis"); }
     assert.equal(boss.state, "defeated", "The route must bring Ignis down");
-    assert(!room().sealed, "Her fall opens the door"); settle();
+    assert(!room().sealed, "Her fall opens the door");
     duels.ignis = { ticks: d.game.tick - from, moves: boss.moves.length, rung: boss.rung, kept: boss.kept };
-    mark("Ignis fallen", "heart-forge", 312);
+    // Her claim (4.9e): the Vessel held still, then the Great Door, where her lock breaks. Back in the
+    // hall she kneels spent, and the room is walked as before.
+    const until = (done, limit) => { for (let i = 0; i < limit && !done(); i++) input(1, 0); assert(done(), "The claim did not arrive"); };
+    until(() => d.game.claim, 400);
+    const claimX = p().x;
+    until(() => { assert(room().id !== "heart-forge" || p().x === claimX, "Held still through the claim"); return room().id === "door-hall" && d.game.lockBreak; }, CLAIM.ticks + 120);
+    assert(p().x === DOOR_WATCH.x && d.game.lockBreak.wing === 6, "At the Great Door, Ignis's lock breaks");
+    until(() => !d.game.lockBreak, 200);
+    if (story) return { checkpoints: d.checkpoints, doors: d.doors, duels, wallJumps: d.wallJumps, ticks: d.game.tick, driver: d };
+    d.game.travel({ to: "heart-forge", door: 1 });
+    settle();
+    const spent = ignisOf(d.game);
+    assert(spent?.spent && spent.cold && !spent.alive && !room().sealed, "Back in the hall, Ignis kneels spent");
+    mark("The Heart-Forge, Ignis spent", "heart-forge", 312, 56);
   }
   named("Heart-Forge west wall, ledge");
   walk(320); mark("The forge's floor", "heart-forge", 312);

@@ -138,7 +138,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       } else if (claim !== null) {
         const m = game.room.actors.find(a => a.spec.boss);
         m.state = "ready"; m.revealed = 1; m.hp = 0; m.react(game);
-        if (W) { m.phase = 2; if (m.kind === "syrinx") m.burstAt = -Infinity; } else {
+        if (W) { m.phase = 2; if (m.kind === "syrinx") m.burstAt = -Infinity; if (m.kind === "ignis") { m.openAt = -Infinity; m.face = Math.sign(game.player.x - m.x) || 1; } } else {
         // The fight all but always breaks the anvil-altar (his first phase-two slam at the latest).
         const [c0, c1] = ARENA.anvil.cols, [r0, r1] = ARENA.anvil.rows;
         for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) game.room.map.cells.delete(`${c},${r}`);
@@ -635,7 +635,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         // Syrinx, phase two and live from Through the Glass, three reflections standing (4.8d).
         : scene === "ignis-open" ? "ignis:open:open:2:250" : ignis ? "ignis:hands:handsTell:2:250:p2"
         : scene === "syrinx-burst" ? "syrinx:burst:burst:2:250:crowd2" : syrinx ? "syrinx:glass:gone:2:250:p2:crowd3:mask-west"
-        : scene === "envy-claim" ? "story:shattered-hall:260:312:w5:claim0" : scene === "sloth-claim" ? "story:dormitory:300:312:w3:claim0"
+        : scene === "lust-claim" ? "story:heart-forge:230:312:w6:claim0" : scene === "envy-claim" ? "story:shattered-hall:260:312:w5:claim0" : scene === "sloth-claim" ? "story:dormitory:300:312:w3:claim0"
         : scene === "gardens" ? "hub:mirror-court:480:264" : scene === "gardens-hall" ? "hub:shattered-hall:240:312"
         // The Gardens' enemies, live (4.8c).
         : scene === "gardens-moth" ? "hub:mirror-court:620:264" : scene === "gardens-sentry" ? "hub:pale-terrace:520:240"

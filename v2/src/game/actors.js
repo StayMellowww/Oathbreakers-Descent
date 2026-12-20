@@ -63,9 +63,9 @@ export const KINDS = {
   // Syrinx (4.8d): the Gardens' Keeper. Her claim (4.8e) gives the Back of the Glass.
   syrinx: { w: SYRINX.w, h: SYRINX.h, hp: SYRINX.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: SYRINX_FRAME, think: syrinxThink, onDeath: syrinxDefeated, fallen: syrinxFallen, init: syrinxInit, guarded: syrinxGuarded, spend: syrinxSpend, harmless: syrinxHarmless, claim: true },
-  // Ignis (4.9d): the Sanctum's Keeper. Her claim (the Wick End) joins in 4.9e.
+  // Ignis (4.9d): the Sanctum's Keeper. Her claim (4.9e) gives the Wick End.
   ignis: { w: IGNIS.w, h: IGNIS.h, hp: IGNIS.hp, contact: 1, heavy: true, kinematic: true, boss: true,
-    frame: IGNIS_FRAME, think: ignisThink, onDeath: ignisDefeated, fallen: ignisFallen, init: ignisInit, guarded: ignisGuarded, spend: ignisSpend, harmless: ignisHarmless, helm: ignisHelmed, shield: ignisShielded },
+    frame: IGNIS_FRAME, think: ignisThink, onDeath: ignisDefeated, fallen: ignisFallen, init: ignisInit, guarded: ignisGuarded, spend: ignisSpend, harmless: ignisHarmless, helm: ignisHelmed, shield: ignisShielded, claim: true },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.
   malakor: { w: MALAKOR.w, h: MALAKOR.h, hp: MALAKOR.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: { name: "Malakor", title: "The Iron Executioner", line: MALAKOR_LAST_LINE }, claim: true,

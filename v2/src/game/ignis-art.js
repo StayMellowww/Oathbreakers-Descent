@@ -172,7 +172,7 @@ function raster(p, { seed = 0, face = 1, heat = 0.4, bare = false } = {}) {
 
 function emit(rect, x, f, { z = 0.15, flash = false, dim = 1, cold = 0, rim = 0 } = {}) {
   x = Math.round(x);
-  const tone = c => c.map((v, i) => { const g = (c[0] * 0.4 + c[1] * 0.4 + c[2] * 0.2) * 0.75; return mix(v, g, cold * 0.7) * dim + (1 - dim) * [0.02, 0.015, 0.03][i]; });
+  const tone = c => c.map((v, i) => { const g = (c[0] * 0.4 + c[1] * 0.4 + c[2] * 0.2) * 0.75; return mix(v, g, cold * 0.88) * dim + (1 - dim) * [0.02, 0.015, 0.03][i]; });
   for (let h = 1; h < H - 1; h++) {
     const y = F - (h - OH); if (y >= F) continue;
     let run = null, from = 0;
@@ -206,16 +206,31 @@ function flame(rect, x, y, tick, i, lean, z = 0.1455) {
   rect(x + Math.sign(s) * (Math.abs(s) > 0.5 ? 1 : 0), y - up, 1, up - 2, AMBER, { z, e: 0.9 });
 }
 
+// Her claim (4.9e): the wick leaves her hands once every candle on her head is out (the claim may begin as
+// she falls), and the flame in them gutters just before. Her Lust is unwound from her robe from the start.
+const CANDLES_OUT = 20 + CANDLES.length * 14 + 8, GUTTER = 22;
+export function ignisBeats(age, a) { const out = Math.max(56, Math.min(84, age - (a.timer - CANDLES_OUT))); return { sin: [0, 112], link: [out, 150] }; }
+export const lastWick = a => ({ x: Math.round(a.x) + a.face * 12, y: F - 18 });
+const claimAge = a => (a.drained ?? 0) * 150;
+const wickTaken = a => a.drained > 0 && claimAge(a) >= ignisBeats(claimAge(a), a).link[0];
+const wickBurns = a => (a.spent || a.cold ? 0 : !a.drained ? 1 : clamp((ignisBeats(claimAge(a), a).link[0] - claimAge(a)) / GUTTER));
+// How far it has left her: her robe's red goes with the thread, to ash.
+const emptied = a => (a.cold ? 1 : a.drained ? clamp(claimAge(a) / 118) : 0);
+
 export function drawIgnis(rect, a, tick = 0) {
   const end = a.state === "defeated", p = ignisPose(a, tick), dark = hushed(a), x = Math.round(a.x);
   raster(p, { heat: dark > 0.5 || end ? 0.1 : 0.4, seed: 2 });
-  emit(rect, x, a.face, { flash: a.flash > 0, dim: 1 - 0.12 * (a.state === "hush" || a.state === "hushTell" ? dark : 0), cold: end ? clamp((a.timer - 60) / 60) * 0.7 : 0, rim: a.alive && a.state !== "weep" ? dark : 0 });
+  emit(rect, x, a.face, { flash: a.flash > 0, dim: 1 - 0.12 * (a.state === "hush" || a.state === "hushTell" ? dark : 0), cold: end ? emptied(a) : 0, rim: a.alive && a.state !== "weep" ? dark : 0 });
   const lit = candlesLit(a), tops = candleTops(p), lean = a.state === "turn" || a.state === "start" ? 1 : a.heard && a.revealed ? Math.sign((a.heard.x - a.x) * a.face) * 0.8 : 0;
   for (let i = 0; i < lit; i++) { const [cx, ch] = tops[i]; flame(rect, x + Math.round(a.face * cx), F - Math.round(ch), tick, i, lean * a.face); }
   // Candles just gone out trail smoke.
   if (end && !a.spent || dark > 0 && a.state === "hushTell") for (let i = lit; i < tops.length; i++) { const [cx, ch] = tops[i]; for (let j = 0; j < 5; j++) rect(x + Math.round(a.face * cx + Math.sin(tick * 0.06 + j + i) * 2), F - Math.round(ch) - 2 - j * 3 - (tick >> 2) % 3, 1, 2, [0.46, 0.43, 0.55], { z: 0.146, e: 0.12 }); }
-  // The last wick, held in both hands.
-  if (end) { const hx = x + a.face * 12, hy = F - 18; rect(hx - 1, hy, 3, 4, C.waxLit, { z: 0.1445, e: 0.3 }); flame(rect, hx, hy, tick, 9, 0, 0.144); }
+  // The last wick, held in both hands; as her claim takes it (4.9e) the flame gutters and goes out, and then her hands are empty.
+  if (end && !a.cold && !wickTaken(a)) {
+    const { x: hx, y: hy } = lastWick(a), k = wickBurns(a);
+    rect(hx - 1, hy, 3, 4, C.waxLit, { z: 0.1445, e: 0.3 * k + 0.05 });
+    if (k > 0.45 && (k === 1 || hash(tick >> 1, 3) < k)) flame(rect, hx, hy, tick, 9, 0, 0.144); else if (k > 0.1) rect(hx, hy - 2, 1, 2, AMBER, { z: 0.144, e: k * 2 });
+  }
 }
 
 // The two bells: small iron censers on long chains, dark while they are spent, swinging as they ring.
@@ -310,7 +325,7 @@ export function ignisLights(a) {
   const out = [], warm = [1.0, 0.72, 0.42], dark = hushed(a), lit = candlesLit(a) / CANDLES.length, high = a.b.h + 12;
   const add = (x, y, radius, intensity, color = warm) => { if (intensity > 0.02) out.push({ x: Math.max(40, Math.min(600, x)), y, radius, color, intensity, shadow: false }); };
   add(a.x + a.face * 16, a.feet - high + 14, 84, 0.8 * lit);
-  if (a.alive) add(a.x + a.face * 12, a.feet - 20, 46, 0.6 * (1 - dark)); else add(a.x + a.face * 12, F - 20, 60, 0.9);
+  if (a.alive) add(a.x + a.face * 12, a.feet - 20, 46, 0.6 * (1 - dark)); else if (!a.cold) add(a.x + a.face * 12, F - 20, 60, 0.9 * wickBurns(a)); else add(a.x, F - 24, 54, 0.4, [0.66, 0.62, 0.90]);
   if (a.state === "dormant") add(a.x, F - 46, 70, 0.55, [0.95, 0.5, 0.3]);
   for (const b of a.bells) add(b.x, F - 58, 34, b.ready <= a.defeatedAt || b.rungAt === -Infinity ? 0.5 : 0.25);
   if (!a.alive) return out;
