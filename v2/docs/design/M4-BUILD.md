@@ -250,3 +250,27 @@ The rates are unchanged since 4.8a: $0.0398 an image for Nano Banana Edit and $0
 The prompts ask again for the faults earlier critics found to be avoided: grey stone, perspective floors, mirror symmetry, fog streaks, lit eyes and the Vessel's halo. The rooms keep the vast hazed distance, ruins, grown-in foliage and flowing water, with crimson cloth, white wax and amber wicks over indigo stone. Ignis is fully clothed and severe: Lust here is longing and devotion, never display. Her fire must not read as Malakor's quarry.
 
 Ignis's tell poses (four, about $0.16) are not in this batch. They wait for her design in 4.9d and would be estimated then. No motion clips are planned. Nothing is spent until the owner approves this estimate.
+
+### FAL estimate for 4.9f (rates checked 2026-12-19)
+
+The rates are unchanged since 4.8f: ElevenLabs Music v2.5 at $0.60 a minute and ElevenLabs Sound Effects v3 at $0.002 a second.
+
+Today every Sanctum sound is procedural, its six rooms have no bed, and Ignis has no theme. As in 4.8f, there are two candidates of each effect and the bed, and one theme, and the procedural voices stay as the fallback.
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| Ignis's theme: a slow, severe vigil (low solo cello and bowed bells under a distant wordless alto, a heartbeat drum, long silences) that rises in its second half as the great heart opens, 90 s, looping | ElevenLabs Music v2.5 ($0.60 a minute) | 1 | $0.90 |
+| Her blows and beats: the Heart Swing, the Long Light, Votive Hands, the outcry, a hanging bell rung, the candles going out for the Hush, the stagger (3 s each), and the great heart opening and her fall (5 s each) | ElevenLabs Sound Effects v3 ($0.002 a second) | 9 × 2, 62 s | $0.12 |
+| The Heart-Forge's seal | Sound Effects v3 | 1 × 2, 4 s each | $0.02 |
+| The Wax Penitent's falling hand and the Censer Moth's swing | Sound Effects v3 | 2 × 2, 3 s each | $0.02 |
+| Sanctum bed: a vast ruined sanctum at night, hundreds of candles guttering, slow dripping wax, far falling water, a faint low hum in the stone (all six rooms; lower in the Heart-Forge, under her theme) | Sound Effects v3 | 1 × 2, 30 s each | $0.12 |
+| **Total** | | 26 candidates, 1 theme | **≈ $1.18** |
+
+Her [design](IGNIS.md) asks two things of the music: it lifts when the great heart opens, and it stops for each Hush, where the player must be quiet. Both are done in code from the one take.
+
+Some cues stay procedural, as before, because they must keep exact timing or sound very often:
+- every tell, and the ring where she has heard something;
+- her call, her weeping and the opener's start;
+- the Penitent's hearing and pulling free, and the Moth's tell and its spent censer.
+
+The claim keeps the shared claim sound, and the Scythe keeps the blade cue. Nothing is spent until the owner approves this estimate.
