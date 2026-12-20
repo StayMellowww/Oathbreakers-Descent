@@ -1,0 +1,47 @@
+{
+  "batch": "Milestone 4.10a Osseous Maw reference studies, round 1",
+  "date": "2026-12-19",
+  "approved": null,
+  "status": "Not run. Waiting for the owner to approve the estimate, about $0.64.",
+  "inputs": {
+    "characters": "v2/refs/owner-concepts/vessel-simplified.png",
+    "rooms": "v2/refs/locked/descent-choir-gallery.png"
+  },
+  "settings": {
+    "fal-ai/nano-banana/edit": {
+      "num_images": 4,
+      "aspect_ratio": "16:9",
+      "output_format": "png",
+      "subjects": [
+        "rib-crawler",
+        "cistern-leech",
+        "vorag-turn"
+      ]
+    },
+    "fal-ai/flux-2/flash/edit": {
+      "num_images": 3,
+      "image_size": [
+        1344,
+        768
+      ],
+      "guidance_scale": 2.5,
+      "output_format": "png",
+      "seeds": {
+        "rib-walk": 2026121921,
+        "cistern-steps": 2026121924,
+        "offering-table": 2026121927,
+        "gullet-vault": 2026121930
+      }
+    }
+  },
+  "held": "Vorag's four tell poses wait for his design (4.10d) and will be estimated then.",
+  "prompts": {
+    "rib-crawler": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's halo, horns or crescent slash. Draw a NEW enemy on a plain dark indigo background: the Rib Crawler, a low ground enemy about as tall as the hero and twice as long, a walking cage of old ivory ribs curved over an empty dark inside, crawling on six thin jointed bone legs, a blunt jawless skull plate low at the front with empty dark sockets and NO glowing eyes, scraps of yellowed burial linen and old wax caught between the ribs. Show it three times side by side at the same scale, all in strict side view facing left: the crawl, low and level; the tell, front legs planted and rib cage reared open high like a raised trap; the attack, the ribs snapped shut down on the ground in front, its back legs lifted. A small copy of the hero stands beside it for scale. Gothic dark pixel-art game sprite style, ink silhouette, old ivory bone, yellowed wax and soot black with indigo shadow and a little dull olive-ochre, clean readable shapes, flat ground line, no blood, no gore, no text, no labels.",
+    "cistern-leech": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's halo, horns or crescent slash. Draw a NEW enemy on a plain dark indigo background: the Cistern Leech, an ambusher that hides in shallow dark water, a thick smooth soot-dark lamprey body about as long as two heroes, banded with pale bone rings, a round mouth ringed with small ivory teeth, no eyes at all. Show it three times side by side at the same scale, all in strict side view facing left beside a low stone channel edge: hidden, only a ridge of three bone rings showing above the flat water; the tell, the front third risen straight up out of the water, mouth closed, drawn back; the attack, body stretched out low and level over the channel edge, round mouth open in front. A small copy of the hero stands beside it for scale. Gothic dark pixel-art game sprite style, ink silhouette, old ivory bone, yellowed wax and soot black with indigo shadow and a little dull olive-ochre, clean readable shapes, flat ground line, no blood, no gore, no text, no labels.",
+    "vorag-turn": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's halo, horns or crescent slash. Draw a NEW boss on a plain dark indigo background: Vorag, the Ossuary Leviathan, Keeper of Gluttony, once the catacombs' consecrated guardian beast, at least three times the hero's height and far longer than he is tall, a heavy ancient eel-like beast of the flooded vaults: a huge blunt head with a wide hinged jaw of mismatched ivory teeth like worn tombstones, dark empty eye hollows with NO glowing eyes, a thick soot-dark body plated along the back with the stone lids and carved rib arches of old tombs, two short strong forelimbs with broad digging claws, a long ridged tail, melted yellow votive wax and a torn priest's stole hung round his neck, a small broken gold reliquary chain. Sad, heavy and dignified, a faithful old animal, not a demon. Show: side view facing left at rest, front view, back view, all the same scale, and beyond them one action pose in side view facing left, risen out of flat dark water with his jaw opened wide and his forelimbs on the stone edge. A small copy of the hero stands beside it for scale. Gothic dark pixel-art game sprite style, ink silhouette, old ivory bone, yellowed wax and soot black with indigo shadow and a little dull olive-ochre, clean readable shapes, flat ground line, no blood, no gore, no text, no labels.",
+    "rib-walk": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with flat floors and ledges seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the Rib Walk of a sunken catacomb: a long broad stone causeway passing under the enormous bare ribs of some ancient buried beast, built into the masonry as arches of unequal height, some broken short, niches of stacked bones far back in the wall, a dry drained channel along the floor edge, pale hanging roots and vines grown through the ribs, a tattered linen line; through the gaps between the ribs, a vast hazed underground distance of crumbling ossuary towers and bridges with hanging foliage and a waterfall falling into mist. Indigo stone, never grey; old ivory bone only as bare, clean architecture; yellowed wax; muted olive-ochre stains used sparingly, never bright green; a few small warm amber lanterns. No blood, no flesh, no corpses, no people, no statues, no text, no snow, no fog streaks, no lava.",
+    "cistern-steps": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with flat floors and ledges seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the Cistern Steps of a sunken catacomb: a tall cistern shaft going down, unequal stone landings and short straight flights of steps stepping down left and right between two different walls, every landing resting on stone arches or great bone corbels, tide marks and old wax on the walls, a thin fall of water running down one side to a dark still pool at the foot, an iron sluice gate with a long lever, a low side channel leading off, hanging roots and pale ferns; behind, a vast hazed depth of crumbling aqueducts and towers with foliage and falling water. Indigo stone, never grey; old ivory bone only as bare, clean architecture; yellowed wax; muted olive-ochre stains used sparingly, never bright green; a few small warm amber lanterns. No blood, no flesh, no corpses, no people, no statues, no text, no snow, no fog streaks, no lava.",
+    "offering-table": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with flat floors and ledges seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the Offering Table of a sunken catacomb: a wide hall with one immense long stone table standing off to one side, cracked through, set with empty tarnished chalices and bowls under falls of yellowed wax, rusted iron chutes and hooks with chains high in the back wall where offerings were let down, a great pair of jaw bones forming an uneven arch at the other side, a narrow channel of dark water in the floor edge, pale flowers and roots; through a collapsed part of the wall, a vast hazed underground distance of ruined ossuary chapels with foliage and a waterfall. Indigo stone, never grey; old ivory bone only as bare, clean architecture; yellowed wax; muted olive-ochre stains used sparingly, never bright green; a few small warm amber lanterns. No blood, no flesh, no corpses, no people, no statues, no text, no snow, no fog streaks, no lava.",
+    "gullet-vault": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with flat floors and ledges seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the Gullet-Vault, a boss arena at the foot of a sunken catacomb: a wide empty flat stone floor with a broad straight-edged pool of dark still water let into the middle of it, sheer unequal walls on both sides each with one small stone ledge high up on corbels, the vault overhead held by enormous bare ribs of unequal length closing inward like a throat, iron drain grates with thin falls of water, chains, old wax; behind it between the ribs, a vast hazed underground distance of drowned towers and broken aqueducts with roots, hanging foliage and waterfalls. Indigo stone, never grey; old ivory bone only as bare, clean architecture; yellowed wax; muted olive-ochre stains used sparingly, never bright green; a few small warm amber lanterns. No blood, no flesh, no corpses, no people, no statues, no text, no snow, no fog streaks, no lava."
+  }
+}

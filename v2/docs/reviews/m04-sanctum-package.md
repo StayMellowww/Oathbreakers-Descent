@@ -2,7 +2,7 @@
 
 This is the last step of the Ruby Sanctum in [M4-BUILD](../design/M4-BUILD.md). It reviews the whole wing before the next one starts, against [PLAN](../PLAN.md)'s Milestone 4 evidence list, as the [Gardens' review](m04-gardens-package.md) did. There is no FAL spend in this step.
 
-**Awaiting the owner's approval.**
+**The owner approved this review on 2026-12-19** and started the Osseous Maw.
 
 ## How to play it
 

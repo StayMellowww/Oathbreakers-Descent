@@ -274,3 +274,33 @@ Some cues stay procedural, as before, because they must keep exact timing or sou
 - the Penitent's hearing and pulling free, and the Moth's tell and its spent censer.
 
 The claim keeps the shared claim sound, and the Scythe keeps the blade cue. The owner approved this batch on 2026-12-19, and it is built ([review](../reviews/m04-sanctum-cues.md)).
+
+## 4.10 · Osseous Maw (owner, 2026-12-19)
+
+The owner approved the Ruby Sanctum and chose the Osseous Maw (wing 2, Vorag, Gluttony), the last wing. It repeats the Sanctum's steps:
+
+- **4.10a references:** the Rib Crawler, the Cistern Leech, Vorag and the four rooms.
+- **4.10b the wing rooms:** Rib Walk, Cistern Steps (down), the Offering Table and the Gullet-Vault trial, with the drained channel below Cistern Steps (C3, Brann's Count). The cistern lever there drains the water and opens a return stair.
+- **4.10c teachers and the two regular enemies:** the Rib Crawler, a low bone patrol on Rib Walk; the Cistern Leech, an ambusher in a lower side channel of Cistern Steps.
+- **4.10d Vorag:** the V1 baseline first (`src/game/bosses/vorag.js`), then his own design. BOSSES gives only the hook: a beast who submerges in the tide and has to be baited out, and who must not repeat Malakor's charge. The design is the owner's to approve before it is built.
+- **4.10e the altar, the Confession and the forge offering:** the Chalice of Gluttony is the wing's paired Relic, though the altar takes any. His Remembrance forges the Lamprey Greatsword.
+- **4.10f cues and music.**
+- **The wing review,** with a story run through all seven Keepers. It is the first that can see the seventh lock break and the Great Door open after real victories.
+
+**The linen cartway (passage 2-6)** can now be built. Its Sanctum end was left out of 4.9b, so 4.10b adds both ends and the latch.
+
+### FAL estimate for 4.10a (rates checked 2026-12-19)
+
+The rates are unchanged since 4.9a: $0.0398 an image for Nano Banana Edit and $0.005 a processed megapixel for FLUX.2 Flash Edit. The batch is the same size, because both regular enemies are new.
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| Rib Crawler: side view, its crawl, its tell and its attack, from the owner's simplified Vessel for style and scale | Nano Banana Edit ($0.0398 an image) | 4 | $0.16 |
+| Cistern Leech: hidden in the water, the tell and the lunge | Nano Banana Edit | 4 | $0.16 |
+| Vorag: turnaround and one action pose (at least 3× the Vessel) | Nano Banana Edit | 4 | $0.16 |
+| Maw rooms: Rib Walk, Cistern Steps, Offering Table, Gullet-Vault, 3 each, from the locked descent study | FLUX.2 Flash Edit (about $0.013 an image) | 12 | $0.16 |
+| **Total** | | 24 | **≈ $0.64** |
+
+The prompts ask again for the faults earlier critics found to be avoided: grey stone, perspective floors, mirror symmetry, fog streaks, lit eyes and the Vessel's halo. The rooms keep the vast hazed distance, ruins, grown-in foliage and flowing water, with huge pale ribs, drained channels, yellowed wax and muted bile over indigo stone. The bone is old and clean: no gore, flesh or corpses. The bile must not read as bright green.
+
+Vorag's tell poses (four, about $0.16) are not in this batch. They wait for his design in 4.10d. No motion clips are planned. The [prompts](../reviews/m04/maw/refs/round-1/record.json) are saved. Nothing is spent until the owner approves this estimate.

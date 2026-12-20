@@ -1009,3 +1009,4 @@
 - The owner approved 4.9f (2026-12-19).
 - The Ruby Sanctum wing review (4.9): a six-boss story run, respawn checks, Ignis's move traces, two profiles and 100 captures. [Review](../docs/reviews/m04-sanctum-package.md)
 - The Wax Penitent's raised hand now shuts into a fist in the 4 ticks it grabs at a pogo on its hood. Drawing only; nothing that hurts changed.
+- The owner approved the Sanctum wing review (2026-12-19) and started the Osseous Maw (4.10), the last wing. Its plan and the 4.10a estimate are in [M4-BUILD](../docs/design/M4-BUILD.md).
