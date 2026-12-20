@@ -1006,3 +1006,4 @@
 - The owner approved 4.9e (2026-12-19), the changes to approved looks and weapons included.
 - 4.9f: the Ruby Sanctum's sounds and Ignis's theme built: two loops, twelve recorded effects and a bed in six rooms. [Review](../docs/reviews/m04-sanctum-cues.md)
 - A Keeper's theme can now fall silent inside a fight (`boss:<id>:hush` in `audio.js`). Only Ignis's Hush uses it.
+- The owner approved 4.9f (2026-12-19).

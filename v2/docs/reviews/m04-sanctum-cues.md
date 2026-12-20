@@ -1,6 +1,6 @@
 # Review: the Ruby Sanctum's sounds and Ignis's theme (4.9f, 2026-12-19)
 
-**Awaiting the owner's approval.** Step 4.9f of [M4-BUILD](../design/M4-BUILD.md), built like the Gardens' 4.8f ([review](m04-gardens-cues.md)). The owner approved the FAL batch on 2026-12-19 ("Approved"). At the listed rates it comes to about $1.18, as estimated. The prompts, picks and processing are in [assets/audio/README.md](../../assets/audio/README.md#milestone-49f-the-ruby-sanctum-and-ignis).
+**The owner approved 4.9f (2026-12-19).** Step 4.9f of [M4-BUILD](../design/M4-BUILD.md), built like the Gardens' 4.8f ([review](m04-gardens-cues.md)). The owner approved the FAL batch on 2026-12-19 ("Approved"). At the listed rates it comes to about $1.18, as estimated. The prompts, picks and processing are in [assets/audio/README.md](../../assets/audio/README.md#milestone-49f-the-ruby-sanctum-and-ignis).
 
 ## What was built
 
