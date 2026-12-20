@@ -2,7 +2,7 @@
 
 Step 4.9e of [M4-BUILD](../design/M4-BUILD.md). It follows the approved patterns of the Gardens ([4.8e](m04-gardens-rewards.md)), the earlier wings and the Wrath wing ([altar](m03-altar.md), [forge](m03-forge.md)). Only what differs is recorded here. The pictures are in `docs/reviews/m04/sanctum/rewards/`.
 
-**Waiting for the owner's approval.**
+**The owner approved 4.9e (2026-12-19), the changes to approved looks and weapons included.**
 
 ## What was built
 
