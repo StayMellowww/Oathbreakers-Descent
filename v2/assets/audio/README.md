@@ -177,3 +177,29 @@ Picks were made by measurement, as before: the cleaner, steeper onset for blows,
 | `music-syrinx-lift.ogg` | her theme from the blow that bursts the great mirror | music-syrinx-a | (the same take) | 90 s | 60 to 86 s of the take: a 25 s loop with a 1 s seam, −18 LUFS, stereo 96 kb/s |
 
 Effects are processed as in 3.9. The take runs level for 60 s and then rises by about 6 dB, as asked for, so it is cut there into two loops. The rise is eased to 2.5 dB so the fight's effects stay clear over it. The first loop's length was chosen where the take's own pulse (about 0.89 s) lines up best with itself; the lift is freer and matches itself only weakly, so its seam is the one to listen for.
+
+## Milestone 4.9f: the Ruby Sanctum and Ignis
+
+Generated on 2026-12-19 after the owner approved the batch ("Approved"). One theme on **ElevenLabs Music v2.5** (90 s, $0.90). Two candidates of each effect and the bed came from **ElevenLabs Sound Effects v3**: 12 effects at 82 s and one bed at 60 s, so 142 s for about $0.28. The batch comes to about $1.18 at the listed rates, as estimated. The chosen originals are in [`refs/locked/audio/`](../../refs/locked/audio/) (`sanctum-*.mp3`, `music-ignis-a.mp3`).
+
+Picks were made by measurement, as before: the cleaner, steeper onset for blows, and the louder take where the two were alike. Every recorded cue keeps its procedural voice as the fallback. Every tell stays procedural, with her call, the ring where she has heard something, her weeping and the snap of her head, the Penitent's hearing and pulling free, and the Moth's spent censer.
+
+| File | Cue | Source | Prompt (abridged) | Settings | Processing |
+| --- | --- | --- | --- | --- | --- |
+| `ignis-swing.ogg` | `ignis-swing` (Heart Swing) | swing-b | A heavy iron censer of burning coals swung low and fast on a chain, one deep whoosh with a short rattle | 3 s, influence 0.4 | from 0.88 s, 0.45 s |
+| `ignis-light.ogg` | `ignis-light` (the Long Light, both beams) | light-b | A blade of holy light bursting from an opened censer, a searing roar with a bright glassy ring | 3 s, influence 0.4 | from 0.33 s, 1.0 s |
+| `ignis-hands.ogg` | `ignis-hands` (Votive Hands) | hands-b | Two huge hands slammed into molten wax on stone, one deep wet thud and a burst of flame | 3 s, influence 0.4 | from 0.65 s, 0.6 s |
+| `ignis-cry.ogg` | `ignis-cry` (her outcry) | cry-a | A single short sung cry from a solemn woman singer, one loud wordless note in a stone cathedral | 3 s, influence 0.6 | from 0 s, 1.8 s |
+| `ignis-bell.ogg` | `ignis-bell` (a hanging bell rung) | bell-b | A small iron bell on a long chain struck once by a sword, a clear ring that slowly fades | 3 s, influence 0.4 | from 0 s, 1.8 s |
+| `ignis-hush.ogg` | `ignis-hush` (the candles going out) | hush-a | Hundreds of candles blown out at once in a great stone hall, one long soft rush dying into silence | 3 s, influence 0.6 | from 0.58 s, 1.4 s; raised 25 dB |
+| `ignis-stagger.ogg` | `ignis-stagger` | stagger-a | A tall robed figure with iron censers stumbling to one knee on stone, cloth, chains, a dull thud | 3 s, influence 0.6 | from 1.14 s, 0.8 s; raised 20 dB |
+| `ignis-open.ogg` | `ignis-open` (the great heart) | open-a | A gigantic iron furnace shaped like a heart cracking open, a huge roar of fire and a deep double heartbeat | 5 s, influence 0.6 | 0.04 to 2.9 s, with the double beat from 3.45 s laid over its start; 2.8 s |
+| `ignis-defeat.ogg` | `ignis-defeat` | defeat-a | A tall robed candle-bearer sinking to her knees, censers set down, candles guttering out, a last long sigh | 5 s, influence 0.6 | from 0.14 s, 3.8 s; raised 24 dB |
+| `ignis-seal.ogg` | `ignis-seal` | seal-b | A massive black iron furnace door slamming shut and bolting, a hot hiss of steam after it | 4 s, influence 0.4 | from 0 s, 1.4 s |
+| `penitent-slam.ogg` | `penitent-slam` (Wax Penitent) | slam-a | A heavy arm of half-hard candle wax slapping onto stone, one thick wet thud with a sticky spatter | 3 s, influence 0.6 | from 0.42 s, 0.6 s |
+| `censer-swing.ogg` | `censer-swing` (Censer Moth) | censer-a | A small smoking censer swung past on a thin chain by a large moth, a soft whoosh with a light jingle | 3 s, influence 0.6 | from 1.34 s, 0.55 s; raised 18 dB |
+| `bed-sanctum.ogg` | all six Sanctum rooms | bed-a | A vast ruined sanctum at night: hundreds of candles guttering, slow drips of wax, water falling far away, a faint low hum in the stone | 30 s, loop, influence 0.3 | 1 s equal-power seam (29 s loop), −35 LUFS like the other beds; raised 15 dB |
+| `music-ignis.ogg` | Ignis's theme, from her reveal | music-ignis-a | A slow, severe vigil in a minor key: low solo cello, bowed bells, a distant wordless alto and a heartbeat drum at about 60 beats a minute; at one minute the music lifts | 90 s, instrumental | 0 to 54 s of the take: a 52 s loop with a 2 s equal-power seam, −20.5 LUFS, stereo 96 kb/s |
+| `music-ignis-lift.ogg` | her theme from the tick the great heart opens | music-ignis-a | (the same take) | 90 s, instrumental | 60 to 81 s of the take: a 20 s loop with a 1 s seam, −18 LUFS, stereo 96 kb/s |
+
+Effects are processed as in 3.9. The take keeps a strict four-second bar, so both loops are cut on its bars. At one minute it grows brighter more than louder: the high band rises by 15 to 25 dB and the whole by about 2 dB. The music stops for each Hush, in code.

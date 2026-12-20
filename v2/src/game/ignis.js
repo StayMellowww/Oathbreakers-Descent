@@ -316,6 +316,9 @@ export const ignisHelmed = a => a.alive;
 export const hushed = a => (!a.alive ? 0 : a.state === "hushTell" ? Math.min(1, a.timer / 24) : a.state === "hush" || a.state === "start" ? 1 : a.state === "weep" ? Math.max(0.35, 1 - a.timer / 30) : 0);
 // Her theme lifts from the tick the great heart opens (audio.js, 4.9f).
 export const ignisLifted = a => a.phase === 2 && (a.state !== "open" || a.timer >= V.open.strike);
+// It is silent for the whole of a Hush: until she cries out (broken) or rises from her weeping (kept).
+const DARK = new Set(["hushTell", "hush", "start", "weep"]);
+export const ignisTheme = a => (DARK.has(a.state) ? ":hush" : ignisLifted(a) ? ":lift" : "");
 
 export function ignisInit(a) {
   Object.assign(a, {

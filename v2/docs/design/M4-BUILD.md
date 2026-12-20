@@ -273,4 +273,4 @@ Some cues stay procedural, as before, because they must keep exact timing or sou
 - her call, her weeping and the opener's start;
 - the Penitent's hearing and pulling free, and the Moth's tell and its spent censer.
 
-The claim keeps the shared claim sound, and the Scythe keeps the blade cue. Nothing is spent until the owner approves this estimate.
+The claim keeps the shared claim sound, and the Scythe keeps the blade cue. The owner approved this batch on 2026-12-19, and it is built ([review](../reviews/m04-sanctum-cues.md)).

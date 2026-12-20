@@ -1004,3 +1004,5 @@
 - Changed from approved looks: Ignis keeps her colour until her claim drains it; every Keeper's last line sits 9 px lower; an altar's ritual beam stops under a platform hung over it.
 - `capture.mjs` gained 39 `lust-*` and `scythe-*` scenes and the `lust-claim` profile. The Sanctum route now goes through her claim and back.
 - The owner approved 4.9e (2026-12-19), the changes to approved looks and weapons included.
+- 4.9f: the Ruby Sanctum's sounds and Ignis's theme built: two loops, twelve recorded effects and a bed in six rooms. [Review](../docs/reviews/m04-sanctum-cues.md)
+- A Keeper's theme can now fall silent inside a fight (`boss:<id>:hush` in `audio.js`). Only Ignis's Hush uses it.
