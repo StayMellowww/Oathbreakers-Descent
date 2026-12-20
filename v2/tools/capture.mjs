@@ -338,6 +338,7 @@ async function capture() {
     ["sanctum-penitent-walk", "Votive Aisle: the Wax Penitent shambling, its hand dragging", "hub:votive-aisle:420:296:t40"],
     ["sanctum-penitent-hear", "Votive Aisle: it hears a blow, its flames standing up", "hub:votive-aisle:520:296:t1:strike:foe-hear-7"],
     ["sanctum-penitent-tell", "Votive Aisle: the wax arm reared over the place it heard", "hub:votive-aisle:520:296:t1:strike:foe-tell-34"],
+    ["sanctum-penitent-grab", "Votive Aisle: a blow has rung on its hood, and the raised hand shuts there", "hub:votive-aisle:520:296:t1:strike:foe-tell-38:felt"],
     ["sanctum-penitent-slam", "Votive Aisle: the blow, along the floor to the place", "hub:votive-aisle:504:296:t1:strike:foe-slam-7"],
     ["sanctum-penitent-stuck", "Votive Aisle: the punish, its fist stuck in its own wax", "hub:votive-aisle:504:296:t1:strike:foe-recover-24"],
     ["sanctum-penitent-turned", "Votive Aisle: the arm swinging up behind it", "hub:votive-aisle:520:296:t1:strike:foe-tell-11"],

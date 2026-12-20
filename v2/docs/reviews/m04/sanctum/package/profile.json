@@ -1,0 +1,236 @@
+{
+ "browser": "Chrome/159.0.8154.110",
+ "os": "win32 10.0.26300",
+ "cpu": "13th Gen Intel(R) Core(TM) i5-13600KF",
+ "gpu": {
+  "devices": [
+   {
+    "vendorId": 4318,
+    "deviceId": 10114,
+    "subSysId": 2292453443,
+    "revision": 161,
+    "vendorString": "",
+    "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+    "driverVendor": "NVIDIA",
+    "driverVersion": "32.0.16.2147"
+   },
+   {
+    "vendorId": 4318,
+    "deviceId": 10114,
+    "subSysId": 2292453443,
+    "revision": 161,
+    "vendorString": "",
+    "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+    "driverVendor": "NVIDIA",
+    "driverVersion": "32.0.16.2147"
+   },
+   {
+    "vendorId": 4318,
+    "deviceId": 10114,
+    "subSysId": 2292453443,
+    "revision": 161,
+    "vendorString": "",
+    "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+    "driverVendor": "NVIDIA",
+    "driverVersion": "32.0.16.2147"
+   },
+   {
+    "vendorId": 5140,
+    "deviceId": 140,
+    "subSysId": 0,
+    "revision": 0,
+    "vendorString": "",
+    "deviceString": "Microsoft Basic Render Driver",
+    "driverVendor": "Microsoft",
+    "driverVersion": "10.0.26100.10248"
+   }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)",
+  "requestedSoftware": false
+ },
+ "votiveHandsPhaseTwo": {
+  "scene": "ignis",
+  "frames": 600,
+  "warmupFrames": 60,
+  "frameIntervalMs": {
+   "p50": 7.400000000000091,
+   "p95": 8.399999999999636,
+   "p99": 8.699999999999818
+  },
+  "intervalsAtLeast25Ms": 0,
+  "slow": [],
+  "cpuMs": {
+   "p50": 2,
+   "p95": 2.300000011920929,
+   "p99": 3.199999988079071
+  },
+  "simulationMs": {
+   "p50": 0,
+   "p95": 0.19999998807907104,
+   "p99": 0.20000004768371582
+  },
+  "gpuMs": {
+   "p50": 2.5896960000000004,
+   "p95": 3.976192,
+   "p99": 4.523008
+  },
+  "gpuTimingAvailable": true,
+  "gpuSampleCount": 603,
+  "drawCalls": [
+   6
+  ],
+  "passes": [
+   {
+    "name": "geometry",
+    "drawCalls": 1,
+    "cpuMs": {
+     "p50": 0.09999996423721313,
+     "p95": 0.19999998807907104,
+     "p99": 0.20000004768371582
+    },
+    "gpuMs": {
+     "p50": 0.289792,
+     "p95": 0.3328,
+     "p99": 0.352256
+    }
+   },
+   {
+    "name": "lighting",
+    "drawCalls": 1,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0.10000002384185791,
+     "p99": 0.10000002384185791
+    },
+    "gpuMs": {
+     "p50": 0.089088,
+     "p95": 3.201024,
+     "p99": 3.602432
+    }
+   },
+   {
+    "name": "bloom",
+    "drawCalls": 3,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0.09999996423721313,
+     "p99": 0.10000002384185791
+    },
+    "gpuMs": {
+     "p50": 0.060416,
+     "p95": 3.127296,
+     "p99": 3.729408
+    }
+   },
+   {
+    "name": "present",
+    "drawCalls": 1,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0.10000002384185791,
+     "p99": 0.10000002384185791
+    },
+    "gpuMs": {
+     "p50": 0.157696,
+     "p95": 0.177152,
+     "p99": 2.676736
+    }
+   }
+  ]
+ },
+ "heartOpens": {
+  "scene": "ignis-open",
+  "frames": 600,
+  "warmupFrames": 60,
+  "frameIntervalMs": {
+   "p50": 7.5,
+   "p95": 8.399999999999636,
+   "p99": 8.600000000000364
+  },
+  "intervalsAtLeast25Ms": 0,
+  "slow": [],
+  "cpuMs": {
+   "p50": 2,
+   "p95": 2.199999988079071,
+   "p99": 2.399999976158142
+  },
+  "simulationMs": {
+   "p50": 0,
+   "p95": 0.19999998807907104,
+   "p99": 0.20000004768371582
+  },
+  "gpuMs": {
+   "p50": 2.675712,
+   "p95": 3.9055359999999997,
+   "p99": 4.330496000000001
+  },
+  "gpuTimingAvailable": true,
+  "gpuSampleCount": 602,
+  "drawCalls": [
+   6
+  ],
+  "passes": [
+   {
+    "name": "geometry",
+    "drawCalls": 1,
+    "cpuMs": {
+     "p50": 0.09999996423721313,
+     "p95": 0.10000002384185791,
+     "p99": 0.19999998807907104
+    },
+    "gpuMs": {
+     "p50": 0.16896,
+     "p95": 0.330752,
+     "p99": 0.3584
+    }
+   },
+   {
+    "name": "lighting",
+    "drawCalls": 1,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0.10000002384185791,
+     "p99": 0.10000002384185791
+    },
+    "gpuMs": {
+     "p50": 0.091136,
+     "p95": 3.298304,
+     "p99": 3.878912
+    }
+   },
+   {
+    "name": "bloom",
+    "drawCalls": 3,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0,
+     "p99": 0.10000002384185791
+    },
+    "gpuMs": {
+     "p50": 0.058368,
+     "p95": 3.13856,
+     "p99": 3.694592
+    }
+   },
+   {
+    "name": "present",
+    "drawCalls": 1,
+    "cpuMs": {
+     "p50": 0,
+     "p95": 0.10000002384185791,
+     "p99": 0.10000002384185791
+    },
+    "gpuMs": {
+     "p50": 0.105472,
+     "p95": 0.173056,
+     "p99": 2.926592
+    }
+   }
+  ]
+ },
+ "status": {
+  "consoleErrors": [],
+  "glErrors": [],
+  "warnings": []
+ }
+}

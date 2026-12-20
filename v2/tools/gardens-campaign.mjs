@@ -40,7 +40,8 @@ export function toEnvysAltar(d) {
   d.walk(784); d.mark("Envy's altar", "choir-gallery", 184, 784);
 }
 
-export function gardensCampaign() {
+// With keep, the run also hands back its disk and title, so the next wing review can play on from it.
+export function gardensCampaign({ keep = false } = {}) {
   const before = cloisterCampaign({ keep: true }), { disk, persist } = before, sounds = [];
   const game = new Practice(name => sounds.push(name), "ring");
   startFromTitle(game, disk, before.title("continue"), persist);
@@ -92,7 +93,8 @@ export function gardensCampaign() {
   const { disk: _disk, persist: _persist, title: _title, ...cloister } = before;
   return { cloister, checkpoints: d.checkpoints.length + wing.checkpoints.length,
     doors: d.doors.length + wing.doors.length, wallJumps: d.wallJumps + wing.wallJumps,
-    ticks, seconds: +(ticks / 60).toFixed(1), fight: wing.duels.syrinx, wornAfter: worn - 1 };
+    ticks, seconds: +(ticks / 60).toFixed(1), fight: wing.duels.syrinx, wornAfter: worn - 1,
+    ...(keep ? { disk, persist, title: before.title } : {}) };
 }
 
 // The Gardens' enemies follow the shared respawn rule, replayed as the Cloister's are on a story game:

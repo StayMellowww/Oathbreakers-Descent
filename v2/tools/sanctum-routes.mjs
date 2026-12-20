@@ -13,7 +13,7 @@ import { Practice } from "../src/game/practice.js";
 import { CLAIM, gateBarred } from "../src/game/altar.js";
 import { DOOR_WATCH } from "../src/game/door.js";
 import { newCampaign } from "../src/engine/storage.js";
-import { CENSER_MOTH, PENITENT, armBox, censerStation, sweepAt } from "../src/game/sanctum-actors.js";
+import { CENSER_MOTH, PENITENT, armBox, censerStation, handBox, sweepAt } from "../src/game/sanctum-actors.js";
 import { drawCenserMoth, drawPenitent } from "../src/game/sanctum-actors-art.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
@@ -150,7 +150,7 @@ export function sanctumRoute({ game = null } = {}) {
   walk(600);
   door(() => walk(638), "pyre-altar");
   mark("The Pyre Altar", "pyre-altar", 264, 32);
-  walk(120); rest(); mark("Rested at the shrine", "pyre-altar", 264, 120);
+  walk(120); assert.equal(p().hp, wards, "A Ward was lost before the rest could heal it"); rest(); mark("Rested at the shrine", "pyre-altar", 264, 120);
   walk(380); mark("Up onto the altar's dais, walked", "pyre-altar", 248, 380);
   walk(560); mark("Down off it", "pyre-altar", 264, 560);
   walk(620); mark("In the trough", "pyre-altar", 280, 620);
@@ -169,7 +169,8 @@ export function sanctumRoute({ game = null } = {}) {
     // Her claim (4.9e): the Vessel held still, then the Great Door, where her lock breaks. Back in the
     // hall she kneels spent, and the room is walked as before.
     const until = (done, limit) => { for (let i = 0; i < limit && !done(); i++) input(1, 0); assert(done(), "The claim did not arrive"); };
-    until(() => d.game.claim, 400);
+    // Her claim refills the Wards, so every tick before it begins is checked too.
+    until(() => { assert(d.game.claim || p().hp === wards, "A Ward was lost between her fall and her claim"); return d.game.claim; }, 400);
     const claimX = p().x;
     until(() => { assert(room().id !== "heart-forge" || p().x === claimX, "Held still through the claim"); return room().id === "door-hall" && d.game.lockBreak; }, CLAIM.ticks + 120);
     assert(p().x === DOOR_WATCH.x && d.game.lockBreak.wing === 6, "At the Great Door, Ignis's lock breaks");
@@ -340,6 +341,24 @@ export function sanctumEnemies() {
       assert(x1 - x0 <= wide && y1 - y0 <= tall && area < 2600, `${key}: ${x1 - x0}x${y1 - y0}, ${area} px drawn in ${m.state} ${m.timer}`); most = Math.max(most, area); rects = Math.max(rects, n);
     }
     out.drawn[key] = { most, rects };
+  }
+  // The Penitent's grab is seen: rung on its hood, the raised hand shuts on the very ticks it grabs, and on no other.
+  {
+    const g = run("votive-aisle", 510, 296), a = g.room.actors[0], S = PENITENT;
+    // What is drawn, how far the raised hand reaches forward, and how much of it there is.
+    const look = (state, timer, face, felt) => {
+      Object.assign(a, { state, timer, face, felt, from: null, aim: 20, heard: a.x + face * 40 });
+      const px = []; let reach = -1e9, area = 0;
+      drawPenitent((x, y, w, h, c) => { px.push([x - a.x, y, w, h, ...c].join()); if (y < a.feet - 34) { reach = Math.max(reach, (x + w / 2 - a.x) * face); area += w * h; } }, a);
+      return { px: px.join(";"), reach, area, grabs: state === "tell" && Boolean(handBox(a)) };
+    };
+    const spans = { hear: S.hear, tell: S.tell, slam: S.fall + S.active, recover: S.recover, rise: S.rise, patrol: 20, seek: 20, wait: S.wait };
+    for (const face of [-1, 1]) for (const [state, span] of Object.entries(spans)) for (let t = 0; t < span; t++) {
+      const rung = look(state, t, face, true), plain = look(state, t, face, false), where = `${state} ${t}, facing ${face}`;
+      assert.equal(rung.grabs, state === "tell" && t >= S.tell - S.grab, `The grab is the tell's last ticks: ${where}`);
+      if (!rung.grabs) assert.equal(rung.px, plain.px, `Its hand stays open: ${where}`);
+      else assert(plain.reach - rung.reach >= 2 && rung.area >= plain.area * 0.63, `Its hand shuts, and is still there: ${where} (${plain.reach - rung.reach} px shorter, ${rung.area} of ${plain.area} px)`);
+    }
   }
   return out;
 }

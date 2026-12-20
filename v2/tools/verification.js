@@ -174,6 +174,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         const a = game.room.actors[0];
         if (flags.includes("strike")) game.step({ move: 0, command: "attack" });
         for (let i = 0; i < 1500 && !(a.state === foe[1] && a.timer >= Number(foe[2])); i++) { player.hp = 3; game.step({ move: 0 }); }
+        if (flags.includes("felt")) a.felt = true;   // a blow has rung on the Penitent's hood
         if (a.state !== foe[1]) throw new Error(`The enemy never reached ${name}`);
       }
       const ride = Number(flags.find(f => /^ride\d+$/.test(f))?.slice(4) ?? -1);

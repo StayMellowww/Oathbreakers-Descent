@@ -116,7 +116,8 @@ export function drawPenitent(rect, a) {
   body.flush(rect, x0, F, f, 0.150, flash);
 
   // The arm: a robe's sleeve to the elbow, torn and hanging; a thin, knotted forearm of wax; and a
-  // wide hand, its four long fingers spread like a rake.
+  // wide hand, its four long fingers spread like a rake. Once a blow has rung on its
+  // hood they shut over the palm, in the very ticks the raised hand grabs there.
   const arm = canvas(), flat = (st === "slam" && t >= S.fall) || st === "recover";
   const dab = (x, h, r, col, e) => { for (let j = -Math.ceil(r); j <= r; j++) for (let i = -Math.ceil(r); i <= r; i++) if (i * i + j * j <= r * r + 0.3 && h + j > 0.5) arm.set(x + i, h + j, j > r * 0.4 ? col[0] : j < -r * 0.4 ? col[2] : col[1], j > r * 0.4 ? e + 0.08 : e); };
   const waxen = [WAX_LIT, WAX, WAX_DARK], cloth = [ROBE_LIT, ROBE, ROBE_DARK];
@@ -125,9 +126,10 @@ export function drawPenitent(rect, a) {
   const way = flat ? 0 : Math.atan2(eh, ex), [gx, gh] = p.hand;
   // The palm is broader than the wrist; the fingers spread from it and bend at the knuckle.
   const reach = flat ? 1.15 : 1, curl = st === "tell" ? -0.55 : flat ? -0.18 : -0.35;
+  const shut = st === "tell" && a.felt && t >= S.tell - S.grab;
   dab(gx, gh, 3, waxen, 0.14);
   [-0.85, -0.3, 0.28, 0.85].forEach((spread, i) => {
-    const a1 = way + spread * (flat ? 0.55 : 1), a2 = a1 + curl, l1 = (4.5 - Math.abs(i - 1.5) * 0.4) * reach, l2 = 4 * reach;
+    const a1 = way + spread * (flat ? 0.55 : 1), a2 = shut ? way + Math.PI + spread * 1.1 : a1 + curl, l1 = (4.5 - Math.abs(i - 1.5) * 0.4) * reach * (shut ? 0.8 : 1), l2 = 4 * reach;
     const root = [gx + Math.cos(way + Math.PI / 2) * spread * 2.4, gh + Math.sin(way + Math.PI / 2) * spread * 2.4], knuckle = [root[0] + Math.cos(a1) * l1, root[1] + Math.sin(a1) * l1], tip = [knuckle[0] + Math.cos(a2) * l2, knuckle[1] + Math.sin(a2) * l2];
     const put = col => (x, h) => { if (h > 0.5) arm.set(x, h, col, col === WAX_LIT ? 0.2 : 0.14); };
     // Thick, half-melted fingers, webbed with wax where they leave the palm.

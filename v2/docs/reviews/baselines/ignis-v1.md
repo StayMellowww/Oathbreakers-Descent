@@ -25,7 +25,7 @@ The recoveries below are the effective values: V1 takes the larger of the move's
 - **Body:** 44 × 107 V1 px. She stands at x 260 and **never moves.**
 - **Phase two** starts at 50% HP.
 - **Contacts on a player standing still:** 7 at each of the three spots, 5 of them from the rite and 2 from Reap. **Procession and Kindle never touched the player**, at any of the three.
-- **Nothing she does depends on sound.** She is called blind, but every move uses the player's position.
+- **Nothing she does depends on sound.** She is called blind, but Reap strikes where the player stands, and Procession takes its side from the player. Kindle's beds and the rite's beam are fixed.
 
 ## What carries into V2
 

@@ -1,0 +1,2013 @@
+{
+ "fights": [
+  {
+   "mode": "eager, ringing the bells",
+   "seconds": 77.8,
+   "phaseTwo": 46.8,
+   "hits": 63,
+   "staggers": 1,
+   "rung": 5,
+   "hushes": 3,
+   "kept": 3,
+   "broken": 0,
+   "cries": 12,
+   "silent": 12.6,
+   "moves": 34,
+   "calls": 0,
+   "lost": 0,
+   "defeated": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "seconds": 64.1,
+   "phaseTwo": 30,
+   "hits": 63,
+   "staggers": 2,
+   "rung": 0,
+   "hushes": 2,
+   "kept": 2,
+   "broken": 0,
+   "cries": 12,
+   "silent": 8.5,
+   "moves": 28,
+   "calls": 0,
+   "lost": 0,
+   "defeated": true
+  },
+  {
+   "mode": "practised 11",
+   "seconds": 102.5,
+   "phaseTwo": 56.9,
+   "hits": 63,
+   "staggers": 1,
+   "rung": 8,
+   "hushes": 3,
+   "kept": 3,
+   "broken": 0,
+   "cries": 7,
+   "silent": 13.5,
+   "moves": 46,
+   "calls": 2,
+   "lost": 0,
+   "defeated": true
+  },
+  {
+   "mode": "practised 3333",
+   "seconds": 107.2,
+   "phaseTwo": 68.9,
+   "hits": 63,
+   "staggers": 0,
+   "rung": 7,
+   "hushes": 4,
+   "kept": 4,
+   "broken": 0,
+   "cries": 5,
+   "silent": 17.3,
+   "moves": 48,
+   "calls": 4,
+   "lost": 0,
+   "defeated": true
+  },
+  {
+   "mode": "practised 555555",
+   "seconds": 97.9,
+   "phaseTwo": 63.5,
+   "hits": 63,
+   "staggers": 1,
+   "rung": 6,
+   "hushes": 3,
+   "kept": 3,
+   "broken": 0,
+   "cries": 5,
+   "silent": 13.5,
+   "moves": 45,
+   "calls": 1,
+   "lost": 0,
+   "defeated": true
+  }
+ ],
+ "table": [
+  {
+   "move": "hands 1",
+   "count": 28,
+   "phases": [
+    1
+   ],
+   "tell": "34",
+   "active": "10",
+   "punish": "50"
+  },
+  {
+   "move": "swing 1",
+   "count": 23,
+   "phases": [
+    1
+   ],
+   "tell": "30",
+   "active": "14",
+   "punish": "34"
+  },
+  {
+   "move": "light 1",
+   "count": 26,
+   "phases": [
+    1
+   ],
+   "tell": "36",
+   "active": "12",
+   "punish": "40"
+  },
+  {
+   "move": "hands 2",
+   "count": 29,
+   "phases": [
+    2
+   ],
+   "tell": "34",
+   "active": "10",
+   "punish": "40"
+  },
+  {
+   "move": "light 2",
+   "count": 29,
+   "phases": [
+    2
+   ],
+   "tell": "36",
+   "active": "24",
+   "punish": "32"
+  },
+  {
+   "move": "hush 2",
+   "count": 12,
+   "phases": [
+    2
+   ],
+   "tell": "40",
+   "active": "120",
+   "punish": "110"
+  },
+  {
+   "move": "swing 2",
+   "count": 24,
+   "phases": [
+    2
+   ],
+   "tell": "30",
+   "active": "14",
+   "punish": "27"
+  }
+ ],
+ "moves": [
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hands",
+   "tick": 176,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "swing",
+   "tick": 305,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "light",
+   "tick": 410,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 24,
+   "complete": false
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hands",
+   "tick": 587,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "light",
+   "tick": 727,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hands",
+   "tick": 846,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "light",
+   "tick": 975,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "swing",
+   "tick": 1094,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "light",
+   "tick": 1199,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hands",
+   "tick": 1328,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "swing",
+   "tick": 1453,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hands",
+   "tick": 1558,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "light",
+   "tick": 1687,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "swing",
+   "tick": 1806,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "light",
+   "tick": 1911,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": false
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hands",
+   "tick": 2128,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "light",
+   "tick": 2278,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hush",
+   "tick": 2428,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 110,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hands",
+   "tick": 2732,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "light",
+   "tick": 2862,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "swing",
+   "tick": 3029,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "light",
+   "tick": 3122,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hands",
+   "tick": 3272,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "swing",
+   "tick": 3409,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hush",
+   "tick": 3520,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 110,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hands",
+   "tick": 3824,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "light",
+   "tick": 3934,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "swing",
+   "tick": 4101,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "light",
+   "tick": 4208,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hands",
+   "tick": 4375,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "swing",
+   "tick": 4509,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing the bells",
+   "move": "hush",
+   "tick": 4602,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 54,
+   "complete": false
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "hands",
+   "tick": 176,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "swing",
+   "tick": 328,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "light",
+   "tick": 481,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 36,
+   "complete": false
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "hands",
+   "tick": 670,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "light",
+   "tick": 799,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "hands",
+   "tick": 926,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "light",
+   "tick": 1074,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "swing",
+   "tick": 1193,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "light",
+   "tick": 1319,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "hands",
+   "tick": 1438,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "light",
+   "tick": 1568,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "hands",
+   "tick": 1696,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "swing",
+   "tick": 1821,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "light",
+   "tick": 1926,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "swing",
+   "tick": 2045,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 25,
+   "complete": false
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "hands",
+   "tick": 2313,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "light",
+   "tick": 2447,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "hush",
+   "tick": 2606,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 110,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "hands",
+   "tick": 2910,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "swing",
+   "tick": 3020,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "light",
+   "tick": 3116,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "hands",
+   "tick": 3283,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "swing",
+   "tick": 3393,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "light",
+   "tick": 3486,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "hands",
+   "tick": 3645,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "eager, ringing none",
+   "move": "hush",
+   "tick": 3755,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 81,
+   "complete": false
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 176,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "swing",
+   "tick": 318,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 533,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 669,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "swing",
+   "tick": 794,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 899,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 1024,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "swing",
+   "tick": 1160,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 7,
+   "complete": false
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 1316,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 1435,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "swing",
+   "tick": 1603,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 1708,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 1833,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "swing",
+   "tick": 1952,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 2057,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 2193,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 2322,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 2441,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "swing",
+   "tick": 2566,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 2671,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "swing",
+   "tick": 2807,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": false
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 3021,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 3153,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hush",
+   "tick": 3303,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 110,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 3607,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "swing",
+   "tick": 3729,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 3927,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "swing",
+   "tick": 4094,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 4187,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 4297,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hush",
+   "tick": 4447,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 110,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 4751,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "swing",
+   "tick": 4861,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 4954,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "swing",
+   "tick": 5121,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 5214,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 5333,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 5500,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hush",
+   "tick": 5610,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 110,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 5914,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "hands",
+   "tick": 6081,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 11",
+   "move": "light",
+   "tick": 6191,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 15,
+   "complete": false
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 176,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 318,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 533,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 669,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 794,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 899,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 1024,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 1160,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 1282,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 1418,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 1543,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 1646,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 1771,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 1890,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 1993,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 2112,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 2237,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 2342,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": false
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 2565,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 2715,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hush",
+   "tick": 2875,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 110,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 3179,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 3346,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 3473,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 3566,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 3693,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 3860,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hush",
+   "tick": 4020,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 110,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 4324,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 4491,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 4601,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 4694,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 4804,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 4954,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 5047,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hush",
+   "tick": 5197,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 110,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 5501,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 5717,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hands",
+   "tick": 5810,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 5960,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "swing",
+   "tick": 6110,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "light",
+   "tick": 6203,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 3333",
+   "move": "hush",
+   "tick": 6353,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 69,
+   "complete": false
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 176,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 305,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 410,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 529,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 654,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 757,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 882,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 1001,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 1106,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 1225,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 22,
+   "complete": false
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 1396,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 1515,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 1640,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 1745,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 1881,
+   "phase": 1,
+   "tell": 30,
+   "active": 14,
+   "punish": 34,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 1986,
+   "phase": 1,
+   "tell": 34,
+   "active": 10,
+   "punish": 50,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 2111,
+   "phase": 1,
+   "tell": 36,
+   "active": 12,
+   "punish": 40,
+   "complete": false
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 2345,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 2498,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 2591,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hush",
+   "tick": 2741,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 110,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 3053,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 3146,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 3273,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 3440,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 3550,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 3643,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 3810,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hush",
+   "tick": 3903,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 110,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 4280,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 4390,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 4557,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 4690,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 4783,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 4933,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hush",
+   "tick": 5029,
+   "phase": 2,
+   "tell": 40,
+   "active": 120,
+   "punish": 110,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 5333,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 5443,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "hands",
+   "tick": 5610,
+   "phase": 2,
+   "tell": 34,
+   "active": 10,
+   "punish": 40,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 5720,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 27,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "light",
+   "tick": 5813,
+   "phase": 2,
+   "tell": 36,
+   "active": 24,
+   "punish": 32,
+   "complete": true
+  },
+  {
+   "mode": "practised 555555",
+   "move": "swing",
+   "tick": 5963,
+   "phase": 2,
+   "tell": 30,
+   "active": 14,
+   "punish": 15,
+   "complete": false
+  }
+ ]
+}
