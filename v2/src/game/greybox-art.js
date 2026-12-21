@@ -278,6 +278,7 @@ export function paintGreybox(batch, game, width, height) {
     // as a slope instead of popping a tile.
     // Riding the lift, the Vessel is drawn with the cage (lift.js); its body stays on the cage floor.
     const ease = (player.b.grounded ? room.map.smoothGround(player.x, player.feet) - player.feet : 0) + (game.rideOffset ?? 0);
+    if (player.swallowed) return;   // inside Vorag (4.10d)
     paintVessel(ease ? (l, t, w, h, c, m) => rect(l, t + ease, w, h, c, m) : rect, player, game.tick, rect, ease);
   };
   // Lit rooms have their own art module and return a lighting record; the grey box stays unlit.

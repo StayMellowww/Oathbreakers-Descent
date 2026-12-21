@@ -12,6 +12,7 @@ import { addWater, cacheLayer } from "./hub-detail.js";
 import { chevron } from "./hub-art.js";
 import { REST_TICKS } from "./practice.js";
 import { STONEWORK } from "./sanctum-art.js";
+import { waterLine } from "./vorag-art.js";
 import { armThrow, floodLine, leverAt, sluiceLift } from "./cistern.js";
 
 const { S, blind, wall, pier, root, strands, flowers, litChain, wallFall } = STONEWORK;
@@ -654,9 +655,13 @@ export const MAW_ROOMS = {
         for (const x of [208, 424]) { rect(x, 312, 8, 3, S.lip, { z: 0.189, o: 1 }); rect(x, 315, 8, 13, S.light, { z: 0.189, o: 1 }); }
       });
       // The pool: plain, dark, straight-edged, and shallow.
-      addWater(216, 424, 317, 0.5);
-      rect(216, 317, 208, 11, DEEP_WATER, { z: 0.5 }); rect(216, 317, 208, 1, SHEEN, { z: 0.49, e: 0.26 });
-      for (let i = 0; i < 9; i++) { const k = Math.floor(tick / 30) + i * 7; rect(219 + Math.floor(hash(i, k) * 190), 319 + Math.floor(hash(k, i) * 7), 5 + Math.floor(hash(k, i, 2) * 9), 1, [0.24, 0.26, 0.42], { z: 0.49, e: 0.08 }); }
+      // Vorag moves it (4.10d): his tide stands over both banks, and his Draught leaves the bed bare.
+      const keeper = room.actors?.find(a => a.kind === "vorag"), line = keeper ? Math.round(waterLine(keeper)) : 317;
+      if (line >= 326) { rect(216, 312, 208, 16, EMPTY, { z: 0.505 }); for (let i = 0; i < 14; i++) rect(218 + i * 15, 324 + (i % 3), 9, 1, S.base, { z: 0.5 }); rect(216, 326, 208, 2, S.dark, { z: 0.5 }); return; }
+      addWater(...(line < 312 ? [32, 608] : [216, 424]), line, 0.5);
+      rect(216, line, 208, 328 - line, DEEP_WATER, { z: 0.5 }); rect(216, line, 208, 1, SHEEN, { z: 0.49, e: 0.26 });
+      if (line < 312) for (const [a, b] of [[32, 216], [424, 608]]) { rect(a, line, b - a, 312 - line, WATER, { z: 0.16 }); rect(a, line, b - a, 1, SHEEN, { z: 0.159, e: 0.26 }); for (let i = 0; i < 6; i++) { const k = Math.floor(tick / 26) + i * 5; rect(a + 4 + Math.floor(hash(i, k) * 160), line + 1 + (i % 2), 6 + Math.floor(hash(k, i) * 9), 1, SHEEN, { z: 0.158, e: 0.16 }); } }
+      for (let i = 0; i < 9 && line < 320; i++) { const k = Math.floor(tick / 30) + i * 7; rect(219 + Math.floor(hash(i, k) * 190), 319 + Math.floor(hash(k, i) * 7), 5 + Math.floor(hash(k, i, 2) * 9), 1, [0.24, 0.26, 0.42], { z: 0.49, e: 0.08 }); }
     },
   },
 };

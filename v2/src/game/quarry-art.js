@@ -37,6 +37,7 @@ import { drawGlassSentry, drawMirrorMoth, gardensActorLights } from "./gardens-a
 import { aureliaLights, drawAurelia } from "./aurelia-art.js";
 import { drawMidas, drawMidasEffects, midasLights } from "./midas-art.js";
 import { drawSyrinx, drawSyrinxEffects, syrinxLights } from "./syrinx-art.js";
+import { drawVorag, drawVoragEffects, voragLights } from "./vorag-art.js";
 import { drawIgnis, drawIgnisEffects, ignisLights } from "./ignis-art.js";
 import { drawObediah, drawObediahEffects, drawObediahFront, obediahLights } from "./obediah-art.js";
 import { claimLights, drawClaim } from "./altar-art.js";
@@ -713,6 +714,7 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   for (const a of room.actors ?? []) if (a.kind === "obediah") drawObediahEffects(rect, a, tick);
   for (const a of room.actors ?? []) if (a.kind === "syrinx") drawSyrinxEffects(rect, a, tick);
   for (const a of room.actors ?? []) if (a.kind === "ignis") drawIgnisEffects(rect, a, tick);
+  for (const a of room.actors ?? []) if (a.kind === "vorag") drawVoragEffects(rect, a, tick);
   if (![5, 6].includes(game.claim?.wing)) drawClaim(rect, game); // Syrinx's and Ignis's are painted over them (paintGreybox)
   paintSaints(rect, game);
   // The paired passages' ends draw themselves, with the Up chevron only while unbarred: the assay
@@ -799,6 +801,7 @@ export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.cam
   for (const a of room.actors ?? []) if (a.kind === "obediah") world.push(...obediahLights(a));
   for (const a of room.actors ?? []) if (a.kind === "syrinx") world.push(...syrinxLights(a));
   for (const a of room.actors ?? []) if (a.kind === "ignis") world.push(...ignisLights(a));
+  for (const a of room.actors ?? []) if (a.kind === "vorag") world.push(...voragLights(a));
   if (spec.lights) world.push(...spec.lights(game));
   for (const d of room.doors) if (d.mode === "walk" && !spec.gates?.includes(d.id)) world.push({ x: d.x, y: d.feet - 18, radius: 60, color: [0.62, 0.60, 0.86], intensity: 0.7, shadow: false });
   const lights = world
@@ -1014,7 +1017,7 @@ function drawWarden(rect, actor, tick) {
     for (let d = 12; d < reach; d += 6) rect(X(10 + d), F - 1, 2, 1, SLAG.glow, { z: 0.15, e: 0.15 * glow });
   }
 }
-export const ACTOR_ART = { warden: drawWarden, malakor: drawMalakor, sentinel: drawSentinel, moth: drawMoth, aurelia: drawAurelia, bailiff: drawBailiff, scarab: drawScarab, custodian: drawCustodian, "glass-sentry": drawGlassSentry, "mirror-moth": drawMirrorMoth, penitent: drawPenitent, "censer-moth": drawCenserMoth, "rib-crawler": drawRibCrawler, "cistern-leech": drawCisternLeech, midas: drawMidas, obediah: drawObediah, syrinx: drawSyrinx, ignis: drawIgnis };
+export const ACTOR_ART = { warden: drawWarden, malakor: drawMalakor, vorag: drawVorag, sentinel: drawSentinel, moth: drawMoth, aurelia: drawAurelia, bailiff: drawBailiff, scarab: drawScarab, custodian: drawCustodian, "glass-sentry": drawGlassSentry, "mirror-moth": drawMirrorMoth, penitent: drawPenitent, "censer-moth": drawCenserMoth, "rib-crawler": drawRibCrawler, "cistern-leech": drawCisternLeech, midas: drawMidas, obediah: drawObediah, syrinx: drawSyrinx, ignis: drawIgnis };
 
 // The boss seal: an iron portcullis dropping over the door (fast, then a bounce).
 function portcullis(rect, d, age, way) {

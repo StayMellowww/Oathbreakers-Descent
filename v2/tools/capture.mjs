@@ -515,6 +515,39 @@ async function capture() {
     ["obediah-stopped", "Stopped Hour: let go at double speed", "obediah:stopped:stopped:6:400:x491:p2"],
     ["obediah-defeated", "Fallen: the clock stopped, sunk on his key", "obediah:defeated:defeated:80:300:x400"],
     ["midas-defeated", "Fallen: kneeling, the ledger held out", "midas:defeated:defeated:80:250:x340"],
+    // 4.10d: Vorag in the Gullet-Vault.
+    ["vorag-dormant", "The Gullet-Vault before: only the pool", "vorag:dormant:dormant:20:100"],
+    ["vorag-circle", "The reveal: his wake goes once about the pool", "vorag:reveal:reveal:50:160"],
+    ["vorag-reveal", "The reveal: he comes up slowly, his mouth shut", "vorag:reveal:reveal:128:160"],
+    ["vorag-under", "Under the water: the lid tips and the wake", "vorag:under:under:26:130"],
+    ["vorag-bite-tell", "Long Bite tell: the jaw opening, the place marked", "vorag:bite:biteTell:32:130"],
+    ["vorag-bite-fly", "Long Bite: thrown out over the bank", "vorag:bite:bite:3:130"],
+    ["vorag-bite", "Long Bite: the jaw shuts", "vorag:bite:bite:7:130:v216"],
+    ["vorag-stranded-near", "Baited at the water's edge: a short stranding", "vorag:bite:stranded:20:196:v312"],
+    ["vorag-stranded", "Baited far back: a long stranding", "vorag:bite:stranded:24:106"],
+    ["vorag-lash-tell", "Tail Lash tell: the tail standing out of the water", "vorag:lash:lashTell:28:140"],
+    ["vorag-lash", "Tail Lash: along the whole bank", "vorag:lash:lash:9:60"],
+    ["vorag-lashed", "Tail Lash punish: the tail lies on the stone", "vorag:lash:lashed:16:100"],
+    ["vorag-lash-pool", "Tail Lash along the pool", "vorag:lash:lash:6:260"],
+    ["vorag-retch-tell", "The Retch tell: the third heave, the marks", "vorag:retch:retchTell:34:90"],
+    ["vorag-retch", "The Retch: old bones in the air", "vorag:retch:retch:11:90"],
+    ["vorag-land", "The Retch: they land", "vorag:retch:cough:12:112"],
+    ["vorag-retch-ledge", "The Retch at a Vessel on the ledge", "vorag:retch:retch:12:64:v216"],
+    ["vorag-kneel", "Staggered", "vorag:kneel:kneel:20:130"],
+    ["vorag-tide", "Half HP: he beats the bed of the pool", "vorag:tide:tide:48:150"],
+    ["vorag-tide-in", "The tide over both banks", "vorag:tide:tide:112:150"],
+    ["vorag-ring", "The Rising tell: the ring", "vorag:rising:ring:30:110:p2"],
+    ["vorag-breach", "The Rising: up through the water", "vorag:rising:breach:5:110:p2"],
+    ["vorag-fallen", "The Rising punish: fallen across the bank", "vorag:rising:fallen:24:90:p2"],
+    ["vorag-draught-tell", "Great Draught tell: his arms on the lip, his mouth opening", "vorag:draught:draughtTell:32:110:p2"],
+    ["vorag-draught", "Great Draught: the hall runs to him", "vorag:draught:draught:40:110:p2"],
+    ["vorag-gulp", "Swallowed", "vorag:draught:gulp:10:190:p2:free"],
+    ["vorag-spit", "Thrown up on the bank", "vorag:draught:spit:8:190:p2:free"],
+    ["vorag-dry", "The hall dry: he lies swollen in the empty pool", "vorag:lie:lie:20:150:p2:dry"],
+    ["vorag-dry-bite", "The hall dry: a short Bite", "vorag:bite:biteTell:32:170:p2:dry"],
+    ["vorag-spill", "He brings it all up again", "vorag:spill:spill:30:150:p2:dry"],
+    ["vorag-fall", "Fallen: he hauls himself half out", "vorag:defeated:defeated:40:120"],
+    ["vorag-defeated", "At rest", "vorag:defeated:defeated:140:120"],
     // 4.9d: Ignis in the Heart-Forge.
     ["ignis-dormant", "The Heart-Forge before: she sings to the great heart, her back to the door", "ignis:dormant:dormant:20:100"],
     ["ignis-reveal", "The reveal: her head round, the candles lighting one by one", "ignis:reveal:reveal:70:200"],
@@ -962,7 +995,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "ignis", "ignis-open", "syrinx", "syrinx-burst", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -978,6 +1011,7 @@ async function capture() {
     "maw-crawler": "hub:rib-walk:540:296", "maw-leech": "hub:cistern-steps-foot:520:320:dry",
     maw: "hub:rib-walk:600:296", "maw-drain": "hub:cistern-steps-foot:492:152:pull2",
     // Ignis, phase two and live from Votive Hands; and the great heart opening.
+    vorag: "vorag:bite:biteTell:2:106", "vorag-draught": "vorag:draught:draughtTell:2:110:p2",
     ignis: "ignis:hands:handsTell:2:250:p2", "ignis-open": "ignis:open:open:2:250",
     // Syrinx, phase two and live from Through the Glass, three reflections standing.
     syrinx: "syrinx:glass:gone:2:250:p2:crowd3:mask-west",

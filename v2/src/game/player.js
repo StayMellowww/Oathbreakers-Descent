@@ -100,11 +100,13 @@ export class Player {
   }
   hit(target,damage,hitStopMs=45) {
     if(target?.canTakeHit===false)return;
-    target.hp=Math.max(0,target.hp-Math.max(1,Math.round(damage)));target.flash=8;
+    target.hp=Math.max(0,target.hp-Math.max(1,Math.round(damage*(target.hide??1))));   // `hide`: the share a thick skin lets through (4.10d)
+    target.flash=8;
     this.impact=Math.max(this.impact,hitStopMs>=85?10:6);
     this.impactX=Math.sign((target.x??target.box.x+target.box.w/2)-this.x);
     this.impactY=Math.sign(target.box.y+target.box.h/2-this.centerY);
-    this.hitStopMs=Math.max(this.hitStopMs,hitStopMs);this.cue("clang");
+    const dull=(target.hide??1)<1;
+    this.hitStopMs=Math.max(this.hitStopMs,dull?Math.round(hitStopMs*0.6):hitStopMs);this.cue(dull?"thud":"clang");
   }
   melee(target,a,factor) {
     if(target?.canTakeHit===false)return;

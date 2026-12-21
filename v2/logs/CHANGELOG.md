@@ -1024,3 +1024,9 @@
 - The owner approved 4.10c (2026-12-20).
 - 4.10d: V1 Vorag traced (`tools/trace-v1-vorag.mjs`) and his V2 design proposed. [Design](../docs/design/VORAG.md)
 - The owner approved Vorag's design (2026-12-20), with four pose studies on FAL (about $0.16).
+- 4.10d: built Vorag in the Gullet-Vault, with the Long Bite, the tide, the Great Draught and the dry hall. [Review](../docs/reviews/m04-vorag.md)
+- Tuned from his design after critics: HP 1340, not 1000; a stranding of 1.2 ticks per px of reach less 20, not 40 plus half; the Retch no longer replaces far Bites; more moves and shorter openings in the pool.
+- Added while proving him: the thick hide. Blows do half while he is risen or swimming. Cutting through his tells at the water had won as fast as a long bait.
+- Shared code: `Player.hit` reads `hide`, `strikeTarget` reads a second hurt box `head`, and a dulled blow plays `thud`. Only Vorag sets them.
+- `capture.mjs` gained 32 `vorag-*` scenes and the `vorag` and `vorag-draught` profiles. The Maw route now fights him. `tools/vorag-traces.mjs` writes his move windows.
+- **Fixed in the profiler:** a scene missing from its list measured the empty test shaft and looked fast. An unknown scene is now an error. The earlier wing and Keeper profiles checked (all drew lit rooms) were not affected.

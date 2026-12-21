@@ -7,7 +7,9 @@
 import assert from "node:assert/strict";
 import { arrivalAt, buildRoom } from "../src/game/rooms.js";
 import { Practice } from "../src/game/practice.js";
-import { gateBarred } from "../src/game/altar.js";
+import { CLAIM, gateBarred } from "../src/game/altar.js";
+import { DOOR_WATCH } from "../src/game/door.js";
+import { voragBot, voragOf } from "./vorag-routes.mjs";
 import { LEVER, floodLine } from "../src/game/cistern.js";
 import { Saves, memoryStore, newCampaign, validate } from "../src/engine/storage.js";
 import { CRAWLER, LEECH, biteBox, crawlerShut, leechBox, leechUnder, lungeBox } from "../src/game/maw-actors.js";
@@ -179,6 +181,25 @@ export function mawRoute({ game = null } = {}) {
   walk(506); settle(); mark("The east bench", "offering-table", 232); walk(560); mark("Down to the hall", "offering-table", 264, 560);
   walk(800); mark("Up the stair under the jaw, walked", "offering-table", 232, 800);
   door(() => walk(960), "gullet-vault"); mark("The Gullet-Vault", "gullet-vault", 312, 56);
+  // Vorag (4.10d): crossing into the hall seals it. The proof's bot (tools/vorag-routes.mjs) fights him to his
+  // fall without a Ward lost, and the door opens again. His claim follows as every Keeper's does.
+  {
+    const boss = voragOf(d.game), bot = voragBot(d.game), from = d.game.tick;
+    for (let i = 0; i < 16000 && boss.state !== "defeated"; i++) { input(1, 0, boss.state === "dormant" ? { move: 1 } : bot()); assert.equal(p().hp, wards, "A Ward was lost to Vorag"); }
+    assert.equal(boss.state, "defeated", "The route must bring Vorag down");
+    assert(!room().sealed, "His fall opens the door");
+    duels.vorag = { ticks: d.game.tick - from, moves: boss.moves.length, drinks: boss.drinks };
+    const until = (done, limit) => { for (let i = 0; i < limit && !done(); i++) input(1, 0); assert(done(), "The claim did not arrive"); };
+    until(() => { assert(d.game.claim || p().hp === wards, "A Ward was lost between his fall and his claim"); return d.game.claim; }, 400);
+    until(() => room().id === "door-hall" && d.game.lockBreak, CLAIM.ticks + 120);
+    assert(p().x === DOOR_WATCH.x && d.game.lockBreak.wing === 2, "At the Great Door, Vorag's lock breaks");
+    until(() => !d.game.lockBreak, 200);
+    d.game.travel({ to: "gullet-vault", door: 1 });
+    settle();
+    const spent = voragOf(d.game);
+    assert(spent?.spent && spent.cold && !spent.alive && !room().sealed, "Back in the vault, Vorag lies spent");
+    mark("The Gullet-Vault, Vorag spent", "gullet-vault", 312, 56);
+  }
   named("Gullet-Vault west wall, ledge"); walk(140); mark("The vault's floor", "gullet-vault", 312);
   for (const x of [230, 320, 410]) { walk(x); mark(`In the pool at ${x}`, "gullet-vault", 328, x); climb(224, 200); mark("Out of it, west", "gullet-vault", 312); walk(x); climb(416, 440); mark("Out of it, east", "gullet-vault", 312); }
   named("Gullet-Vault east wall, ledge"); walk(500); mark("The floor again", "gullet-vault", 312);

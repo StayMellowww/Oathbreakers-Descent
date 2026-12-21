@@ -2,6 +2,8 @@
 
 **Status:** approved by the owner (2026-12-20), with all five proposed choices and the four pose studies.
 
+**As built:** [review](../reviews/m04-vorag.md), with the numbers and rules that changed from this design.
+
 **Inputs:**
 - the BOSSES formula, and its hook for him: a beast who submerges in the tide and has to be baited out, and who must not repeat Malakor's charge;
 - STORY: the catacombs' consecrated guardian beast, who swallowed the blight of the sacrificed dead to keep it from the surface;

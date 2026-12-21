@@ -25,7 +25,8 @@ export function directedStrike(id,frame,x,y,facing,up) {
 // and miracles pass it (`pierce`).
 export function strikeTarget(shape,target,weaponId,pierce=false) {
   return Boolean(shape&&target&&target.hp>0&&target.canTakeHit!==false&&
-    (!target.shielded||pierce||WEAPONS[weaponId]?.shieldPierce)&&hitsBox(shape,target.box));
+    (!target.shielded||pierce||WEAPONS[weaponId]?.shieldPierce)&&
+    (hitsBox(shape,target.box)||Boolean(target.head&&hitsBox(shape,target.head))));   // `head`: a second place to strike (4.10d)
 }
 export function equipWeapon(state,slot,id,owned) {
   if(![0,1].includes(slot)||!owned(state,id))throw new Error("Weapon unavailable.");

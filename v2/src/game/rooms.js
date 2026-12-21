@@ -581,6 +581,8 @@ const layouts = {
   },
   "gullet-vault": {
     name: "The Gullet-Vault", grid: gulletVaultGrid, art: "maw", wing: 2,
+    // Vorag (4.10d), under the water until the Vessel comes to the bank.
+    actors: [{ id: "vorag", kind: "vorag", x: 320, feet: 328, face: -1 }],
     doors: { 1: { to: "offering-table", door: 2, mode: "walk", face: -1 } },
     climbs: [
       { name: "Gullet-Vault west wall, ledge", x: 32, side: -1, from: 312, to: 216 },

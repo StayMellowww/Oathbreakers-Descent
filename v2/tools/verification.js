@@ -4,6 +4,7 @@ import { speakerX } from "../src/game/npcs.js";
 import { ARENA } from "../src/game/malakor.js";
 import { midasStart } from "../src/game/midas.js";
 import { ARENA as ignisArena, ignisStart } from "../src/game/ignis.js";
+import { V as voragV, voragStart } from "../src/game/vorag.js";
 import { ARENA as syrinxArena, syrinxStart } from "../src/game/syrinx.js";
 import { V as obediahV, obediahStart } from "../src/game/obediah.js";
 import { newCampaign } from "../src/engine/storage.js";
@@ -240,6 +241,36 @@ export function installVerification({ game, renderer, clock, audio, test }) {
           for (let i = 0; i < 600 && !(a.state === state && a.timer >= t); i++) { player.place(Number(vx), 312); player.hp = 3; player.invul = 0; game.step({ move: 0 }); }
           if (a.state !== state) throw new Error(`Midas-Vane never reached ${name}`);
         }
+      }
+      camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("vorag:")) {
+      // vorag:<move|state>:<state>:<timer>:<vessel x>[:p2][:dry][:v<vessel feet>][:free] starts that move of Vorag's
+      // fight (4.10d) at a Vessel standing still (kept whole; let go with `free`) and plays it to that tick.
+      const [, move, state, timer, vx, ...flags] = name.split(":"), a0 = () => game.room.actors.find(a => a.kind === "vorag");
+      game.enter("gullet-vault");
+      if (!flags.includes("zero")) player.state.gates = [];
+      const a = a0(), x = Number(vx), vf = Number(flags.find(f => /^v\d+$/.test(f))?.slice(1) ?? (x > 216 && x < 424 ? 328 : 312)), t = Number(timer), two = flags.includes("p2"), dry = flags.includes("dry"), side = x < 320 ? -1 : 1;
+      player.place(x, vf);
+      const hold = () => { player.hp = 3; if (["gulp", "spit"].includes(a.state) || flags.includes("free")) return; player.place(x, vf); player.invul = 0; player.b.facing = -side; };
+      const to = each => { for (let i = 0; i < 1500 && !(a.state === state && a.timer >= t); i++) { each(); game.step({ move: 0 }); } if (a.state !== state) throw new Error(`Vorag never reached ${name}: ${a.state} at ${a.timer}`); };
+      if (move === "dormant") { player.place(x, 312); to(() => {}); }
+      else if (move === "reveal") { player.place(140, 312); to(() => { if (a.state !== "dormant") player.place(x, 312); }); }
+      else {
+        hold(); game.room.sealed = true; game.room.sealedAt = -100;
+        Object.assign(a, { revealed: -1000, opener: 3, phase: two ? 2 : 1, level: dry ? -1 : two ? 1 : 0, thirstAt: Infinity, state: dry ? "lie" : "under", timer: 0, follow: 30, face: side, lip: side < 0 ? 216 : 424 });
+        a.from = a.lip; a.wx = a.cx = a.lip - side * voragV.inset; if (two) a.hp = a.lastHp = a.maxHp / 2 - 20;
+        if (dry) a.dryUntil = game.tick + 100000;
+        if (move === "under") { a.follow = 1000; to(() => { hold(); a.timer = Math.min(a.timer, t); }); }
+        else if (move === "lie") to(hold);
+        else if (move === "spill") { a.dryUntil = game.tick + 1; to(hold); }
+        else if (move === "tide") { a.phase = 1; a.level = 0; a.hp = a.lastHp = a.maxHp / 2; to(hold); }
+        else if (move === "kneel") { voragStart(a, "bite", game); to(() => { hold(); if (a.state === "stranded" && a.timer > 10) a.hits = [1, 1, 1, 1, 1].map(() => game.tick); }); }
+        else if (move === "defeated") { a.hp = 0; for (let i = 0; i < t; i++) game.step({ move: 0 }); }
+        else { voragStart(a, move, game); to(hold); }
       }
       camera.reset(game.room, player);
       test.drawing = renderer.draw(game);
@@ -650,8 +681,12 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         // The Sanctum's enemies, live (4.9c). The Vessel strikes as it paces, so the Penitent hears it.
         : scene === "sanctum-penitent" ? "hub:votive-aisle:520:296" : scene === "sanctum-moth" ? "hub:candle-tiers:512:176"
         // The Maw's bones, and its cistern draining (4.10b).
-        : scene === "maw-crawler" ? "hub:rib-walk:540:296" : scene === "maw-leech" ? "hub:cistern-steps-foot:520:320:dry" : scene === "maw" ? "hub:rib-walk:600:296" : scene === "maw-drain" ? "hub:cistern-steps-foot:492:152:pull2" : "shaft");
-      const gardens = { gardens: [462, 730], "gardens-hall": [60, 580], "gardens-moth": [590, 636], "gardens-sentry": [470, 620], sanctum: [240, 690], "sanctum-altar": [180, 590], "sanctum-penitent": [450, 640], "sanctum-moth": [488, 536], maw: [330, 800], "maw-drain": [500, 700], "maw-crawler": [500, 650], "maw-leech": [490, 690] }[scene];
+        : scene === "maw-crawler" ? "hub:rib-walk:540:296" : scene === "maw-leech" ? "hub:cistern-steps-foot:520:320:dry" : scene === "maw" ? "hub:rib-walk:600:296" : scene === "maw-drain" ? "hub:cistern-steps-foot:492:152:pull2"
+        // Vorag from a Long Bite, and phase two from the Great Draught on into the dry hall (4.10d).
+        : scene === "vorag" ? "vorag:bite:biteTell:2:106" : scene === "vorag-draught" ? "vorag:draught:draughtTell:2:110:p2"
+        // A scene missing from this list would measure the empty shaft and look fast.
+        : scene === "shaft" ? "shaft" : (() => { throw new Error(`No profile scene ${scene}`); })());
+      const gardens = { gardens: [462, 730], "gardens-hall": [60, 580], "gardens-moth": [590, 636], "gardens-sentry": [470, 620], sanctum: [240, 690], "sanctum-altar": [180, 590], "sanctum-penitent": [450, 640], "sanctum-moth": [488, 536], maw: [330, 800], "maw-drain": [500, 700], "maw-crawler": [500, 650], "maw-leech": [490, 690], vorag: [50, 190], "vorag-draught": [50, 190] }[scene];
       let direction = 1;
       // The ring run walks the bridge deck between the terrace and the stair, past the Ring and font.
       // The hub run crosses the whole Choir Gallery floor, so the camera scrolls end to end.

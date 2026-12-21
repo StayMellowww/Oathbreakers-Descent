@@ -1,0 +1,28 @@
+{
+  "batch": "Milestone 4.10d Vorag pose studies",
+  "date": "2026-12-20",
+  "approved": "owner, 2026-12-20 (Approved, all five choices and the pose studies included; about $0.16)",
+  "status": "Run 2026-12-20. All four jobs completed. 4 images.",
+  "model": "fal-ai/nano-banana/edit",
+  "settings": {
+    "num_images": 1,
+    "aspect_ratio": "16:9",
+    "output_format": "png"
+  },
+  "input": "v2/refs/locked/vorag-turn.png",
+  "rate_usd_per_image": 0.0398,
+  "cost_usd": 0.16,
+  "requests": {
+    "quiet": "01a29678-8858-7ad0-848f-544924949fc2",
+    "bite": "01a29678-8852-77f2-b4fc-9209196faeae",
+    "stranded": "01a29678-8857-78a2-9570-63fe556dfff5",
+    "draught": "01a29678-8858-7ad0-848f-545786183e32"
+  },
+  "use": "Studies only; they never ship. They settle a blunt, heavy salamander head, a shut mouth as one long line, and a low beached pose. Not to copy: pointed teeth, bright gold, hind legs (stranded), purple mouth lining.",
+  "prompts": {
+    "quiet": "Draw the same beast as the attached sheet, ONE single pose only, large, in strict side profile facing left, on a plain dark indigo background, same gothic dark pixel-art sprite style. RISEN AND QUIET: he has risen out of a flat dark pool, chest and shoulders above the water, both broad clawed hands resting on the stone edge on the left, his long back and tail behind him to the right just breaking the water. His MOUTH IS SHUT, the jaw closed in one heavy line, no teeth showing. Change the head: a blunt, heavy, rounded head like a giant salamander or old seal, NOT a crocodile, no long snout. Empty dark eye hollow, no glow, no pupil. Along his spine stone tomb lids of uneven height and tilt, one missing and one broken; pale rib tips beside them. Dull ochre wax on the shoulders and a frayed pale priest's stole with a thin broken chain, no bright gold. Sad, tired, dignified old animal. Soot black, indigo shadow, old ivory. The small hooded hero stands at the far left for scale, about one fifth of his height. No text, no labels, no blood, no purple flesh.",
+    "bite": "Draw the same beast as the attached sheet, ONE single pose only, large, in strict side profile facing left, on a plain dark indigo background, same gothic dark pixel-art sprite style. ABOUT TO BITE: he rears back out of a flat dark pool, chest high, shoulders hunched, both broad clawed hands gripping the stone edge on the left, his neck drawn BACK like a bent spring and his heavy jaw slowly opening half wide toward the left. Inside the mouth is flat near-black, no tongue, no purple flesh. His teeth are few, wide, worn, uneven blocks like old tombstones, some missing, NOT needles or fangs. Change the head: blunt, heavy and rounded like a giant salamander or old seal, NOT a crocodile, no long snout. Empty dark eye hollow, no glow. Along his spine stone tomb lids of uneven height and tilt, one missing; pale rib tips beside them. Dull ochre wax on the shoulders, a frayed pale stole and a thin broken chain, no bright gold. Soot black, indigo shadow, old ivory. The small hooded hero stands at the far left for scale, about one fifth of his height. No text, no labels, no blood.",
+    "stranded": "Draw the same beast as the attached sheet, ONE single pose only, very long and low across the whole width, in strict side profile facing left, on a plain dark indigo background, same gothic dark pixel-art sprite style. STRANDED: he has thrown himself out of a dark pool on the right and lies flat on his belly along a level stone floor to the left, like a beached whale: chin and shut jaw pressed on the stone at the far left, neck stretched low, belly flat, both short arms bent and pushing at the floor to drag himself back, his tail still trailing down into the water at the right. Very low silhouette, head and neck about one third of his standing height. A few wide worn block teeth stuck in cracked stone, mouth otherwise shut. Blunt, heavy, rounded head like a giant salamander or old seal, NOT a crocodile, no long snout. Empty dark eye hollow, no glow. Stone tomb lids of uneven height and tilt along his spine, one missing; pale rib tips beside them. Dull ochre wax on the shoulders, a frayed pale stole and a thin broken chain, no bright gold. Soot black, indigo shadow, old ivory. The small hooded hero stands at the far left for scale. No text, no labels, no blood, no purple flesh.",
+    "draught": "Draw the same beast as the attached sheet, ONE single pose only, large, in strict side profile facing left, on a plain dark indigo background, same gothic dark pixel-art sprite style. DRINKING THE HALL DRY: he is risen in a pool, both arms spread wide along the stone edge, head low and level with the floor, his mouth stretched open as wide as it can go, a huge round near-black opening like a well, and a thin sheet of dark water runs along the floor from the left straight into his mouth. His throat and belly are swelling, round and heavy. Few, wide, worn, uneven block teeth like old tombstones, some missing, NOT needles or fangs; no tongue, no purple flesh. Blunt, heavy, rounded head like a giant salamander or old seal, NOT a crocodile, no long snout. Empty dark eye hollow, no glow. Stone tomb lids of uneven height and tilt along his spine, spread apart by the swelling, one missing; pale rib tips beside them. Dull ochre wax on the shoulders, a frayed pale stole and a thin broken chain, no bright gold. Soot black, indigo shadow, old ivory. The small hooded hero stands at the far left for scale, leaning away. No text, no labels, no blood."
+  }
+}
