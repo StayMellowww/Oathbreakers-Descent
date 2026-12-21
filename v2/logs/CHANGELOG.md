@@ -1011,3 +1011,4 @@
 - The Wax Penitent's raised hand now shuts into a fist in the 4 ticks it grabs at a pogo on its hood. Drawing only; nothing that hurts changed.
 - The owner approved the Sanctum wing review (2026-12-19) and started the Osseous Maw (4.10), the last wing. Its plan and the 4.10a estimate are in [M4-BUILD](../docs/design/M4-BUILD.md).
 - 4.10a: 24 Osseous Maw reference studies made, about $0.64, with the owner's approval. A critic's picks are locked. [Review](../docs/reviews/m04-maw-references.md)
+- The owner approved 4.10a (2026-12-20).

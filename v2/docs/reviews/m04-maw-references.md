@@ -2,7 +2,7 @@
 
 The owner chose the Osseous Maw, the last wing, and approved the batch on 2026-12-19 (about $0.64). The rates were checked the same day and are unchanged since 4.9a.
 
-**Awaiting the owner's approval of the picks.**
+The owner approved 4.10a on 2026-12-20.
 
 ## What was made
 
