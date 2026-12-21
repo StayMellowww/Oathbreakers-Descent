@@ -2227,6 +2227,117 @@ Object.assign(RECIPES, {
   },
 });
 
+// ---- The Osseous Maw (Milestone 4.10b) -----------------------------------------------------------
+// Under the city: its drained waterworks in a cold blue haze. Broken aqueducts tier over tier, root-hung
+// cliffs, falls coming down from the streets above, chapels of the drowned quarter with trees grown through.
+// A dead tree: a leaning trunk that forks and forks again, no crown. dir is the way it leans.
+function snag(L, x, base, h, t, seed, dir = 1) {
+  const limb = (x0, y0, a, len, w) => {
+    let px = x0, py = y0;
+    for (let k = 0; k < len; k++) { a += (hash(seed, Math.round(x0), k) - 0.5) * 0.24; px += Math.cos(a); py += Math.sin(a); L(Math.round(px), Math.round(py), Math.max(1, Math.round(w * (1 - 0.5 * k / len))), 1, t.root, t.m); }
+    if (w > 1 && len > 6) for (const s of [-1, 1]) limb(px, py, a + s * (0.42 + 0.35 * hash(seed, len, s + 2)), Math.round(len * (0.55 + 0.2 * hash(seed, s + 5, len))), w - 1);
+  };
+  L(x - 4, base - 2, 9, 2, t.root, t.m);
+  limb(x, base, -Math.PI / 2 + dir * 0.22, Math.round(h * 0.45), 4);
+}
+// A weeping tree: a crooked trunk under one lopsided crown, its strands hanging unevenly nearly to the ground.
+function weeper(L, x, base, h, t, seed) {
+  const leaf = mix(t.dark, [0.34, 0.32, 0.46], 0.3), pale = mix(leaf, t.frost, 0.3), top = base - Math.round(h * 0.72);
+  for (let y = top; y < base; y++) L(x + Math.round(3 * Math.sin((y - top) * 0.11)), y, y > base - 5 ? 4 : 2, 1, t.root, t.m);
+  const n = Math.round(h * 0.42);
+  for (let u = -n; u <= Math.round(n * 0.75); u++) {
+    const v = u < 0 ? -u / n : u / (n * 0.75), y = top - Math.round(h * 0.24 * Math.sqrt(1 - v * v)) + Math.round(2 * hash(seed, u >> 2)), len = Math.round(h * (0.18 + 0.34 * hash(seed, u >> 1, 3)) * (0.55 + 0.45 * v));
+    L(x + u, y, 1, Math.max(3, Math.round((top - y) * 0.9) + 4), leaf, t.m); L(x + u, y, 1, 1, pale, t.m);
+    if (hash(seed, u, 7) > 0.35) L(x + u, y + 3, 1, len, hash(seed, u, 9) > 0.7 ? pale : leaf, t.m);
+  }
+}
+const mawPal = { body: [0.35, 0.37, 0.54], bandColour: [0.64, 0.69, 0.84], skyBand: [0.72, 0.02, 0.5, 0.7], veil: true };
+Object.assign(RECIPES, {
+  // Rib Walk: through the breach under the ribs, a great double aqueduct broken at one bay, its fall.
+  "rib-walk": {
+    ...mawPal, key: 208, pool: [0.36, 0.42, 0.56],
+    depths: [
+      L => ghostSpires(L.L, L.t, [[300, 38, -40], [386, 46, -80], [470, 36, -30]]),
+      L => { const { t } = L; towerCity(L.L, t, 9211, [[288, 19, 110, 1], [330, 23, 60], [372, 17, 120, 1], [430, 25, 84, 1], [478, 17, 132], [520, 21, 96, 1]]); mist(L.L, 0, 1100, 222); },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 268, 420, 118, 360, t, 9221, { bay: 38, pier: 8, tiers: 2, spouts: [402], ends: [true, false] }); aqueduct(L.L, 470, 640, 118, 360, t, 9222, { bay: 38, pier: 8, tiers: 2, spouts: [], ends: [false, true] });
+        roots(L.L, 280, 414, 122, 40, t, 9223); roots(L.L, 474, 560, 122, 52, t, 9224); tree(L.L, 492, 116, 44, t, 9225);
+        mist(L.L, 0, 1100, 238);
+      },
+      L => { const { t } = L; bluff(L.L, [[260, 300], [330, 262], [384, 250], [420, 262], [452, 290]], t, 9231); chapel(L.L, 352, 31, 256, 50, t, 9232, { broken: true }); bluff(L.L, [[500, 292], [540, 268], [600, 258], [700, 264], [1000, 280]], t, 9233); weeper(L.L, 556, 266, 62, t, 9234); riverBed(L.L, 0, 1100, 286, t); mist(L.L, 0, 1100, 300); },
+    ],
+    hang: [],
+    water: [{ depth: 2, falls: [[397, 124, 280, 12, 262]] }, { depth: 3, river: [0, 1100, 286] }],
+  },
+  // Cistern Steps: the shaft's open side, two broken bridges one under another, a long fall past them.
+  "cistern-steps": {
+    ...mawPal, key: 60,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[300, 40, -90], [392, 36, -40]]),
+      L => { const { t } = L; facade(L.L, { cx: 352, w: 47, wallTop: 104, base: 330, towerTop: -20 }, t, 9241); towerCity(L.L, t, 9242, [[268, 17, 96, 1], [420, 19, 76, 1]]); mist(L.L, 0, 800, 232); },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 240, 330, 84, 360, t, 9251, { bay: 34, pier: 7, tiers: 1, spouts: [318], ends: [true, false] }); aqueduct(L.L, 372, 470, 146, 360, t, 9252, { bay: 34, pier: 7, tiers: 1, rail: true, spouts: [], ends: [false, true] });
+        roots(L.L, 244, 326, 88, 60, t, 9253); roots(L.L, 376, 440, 150, 40, t, 9254); mist(L.L, 0, 800, 252);
+      },
+      L => { const { t } = L; bluff(L.L, [[180, 288], [250, 272], [300, 262], [340, 276], [400, 288], [480, 280]], t, 9261); snag(L.L, 292, 270, 62, t, 9262, 1); mist(L.L, 0, 800, 300); },
+    ],
+    hang: [], water: [{ depth: 2, falls: [[313, 90, 286, 11, 262]] }],
+  },
+  "cistern-steps-foot": {
+    ...mawPal, key: 110,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[510, 38, -70], [590, 34, -20]]),
+      L => { const { t } = L; towerCity(L.L, t, 9271, [[492, 19, 70, 1], [530, 25, 30], [574, 17, 84, 1], [606, 21, 52, 1]]); mist(L.L, 0, 800, 150); },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 440, 640, 78, 300, t, 9281, { bay: 40, pier: 8, tiers: 1, rail: true, spouts: [468, 556], gap: [476, 506], ends: [true, true] });
+        roots(L.L, 508, 630, 82, 40, t, 9282); mist(L.L, 0, 800, 140);
+      },
+      L => { const { t } = L; bluff(L.L, [[440, 150], [500, 138], [560, 146], [620, 126], [700, 118]], t, 9291); weeper(L.L, 608, 131, 54, t, 9292); mist(L.L, 0, 800, 156); },
+    ],
+    hang: [], water: [{ depth: 2, falls: [[464, 84, 156, 8, 142], [551, 84, 156, 10, 142]] }],
+  },
+  "low-channel": {
+    ...mawPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[322, 26, 120], [352, 20, 150]]),
+      L => { const { t } = L; towerCity(L.L, t, 9301, [[314, 13, 214, 1], [340, 11, 224]]); mist(L.L, 0, 700, 262); },
+      L => { const { t } = L; aqueduct(L.L, 280, 390, 236, 360, t, 9305, { bay: 30, pier: 6, tiers: 1, spouts: [334], ends: [true, true] }); mist(L.L, 0, 700, 270); },
+      L => { mist(L.L, 0, 700, 280); },
+    ],
+    hang: [], water: [{ depth: 2, falls: [[330, 242, 290, 7, 272]] }],
+  },
+  // The Offering Table: past the breach, a cliff church hung with roots, and the widest fall in the wing.
+  "offering-table": {
+    ...mawPal, key: 300, pool: [0.36, 0.42, 0.56],
+    depths: [
+      L => ghostSpires(L.L, L.t, [[540, 40, -70], [612, 34, -20], [470, 32, -40]]),
+      L => { const { t } = L; facade(L.L, { cx: 552, w: 51, wallTop: 92, base: 300, towerTop: -40 }, t, 9311); towerCity(L.L, t, 9312, [[352, 21, 64, 1], [418, 17, 96, 1], [486, 17, 90, 1], [612, 21, 70, 1], [642, 15, 110]]); mist(L.L, 0, 960, 200); },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 326, 436, 92, 300, t, 9325, { bay: 36, pier: 8, tiers: 1, spouts: [398], ends: [true, true] }); roots(L.L, 332, 430, 96, 34, t, 9326);
+        cliff(L.L, 1, [[54, 620], [70, 600], [96, 586], [124, 574], [168, 566]], t, 9321, { rootLen: 40 }); bluff(L.L, [[380, 180], [440, 172], [486, 186], [520, 204], [544, 240]], t, 9322); chapel(L.L, 452, 27, 178, 46, t, 9323, { broken: true }); tree(L.L, 500, 188, 48, t, 9324);
+        mist(L.L, 0, 960, 212);
+      },
+      L => { const { t } = L; bluff(L.L, [[300, 236], [420, 226], [520, 232], [640, 222], [900, 232]], t, 9331); mist(L.L, 0, 960, 236); },
+    ],
+    hang: [], water: [{ depth: 2, falls: [[393, 98, 236, 12, 216], [596, 74, 236, 15, 216]] }],
+  },
+  // The Gullet-Vault: down the throat of ribs, a dead street of arches going away under the haze.
+  "gullet-vault": {
+    ...mawPal, key: 0,
+    depths: [
+      L => ghostSpires(L.L, L.t, [[340, 34, -20], [418, 40, -80]]),
+      L => { const { t } = L; towerCity(L.L, t, 9341, [[316, 21, 96, 1], [356, 17, 128], [398, 25, 70, 1], [440, 17, 118]]); mist(L.L, 0, 700, 214); },
+      L => { const { t } = L; aqueduct(L.L, 280, 470, 168, 360, t, 9351, { bay: 42, pier: 8, tiers: 1, rail: true, spouts: [418], ends: [true, true] }); roots(L.L, 286, 466, 172, 44, t, 9352); mist(L.L, 0, 700, 240); },
+      L => { const { t } = L; bluff(L.L, [[280, 286], [330, 268], [370, 282], [420, 290], [470, 276]], t, 9361); snag(L.L, 330, 272, 66, t, 9362, -1); mist(L.L, 0, 700, 286); },
+    ],
+    hang: [], water: [{ depth: 2, falls: [[413, 174, 292, 11, 262]] }],
+  },
+});
+
 // Paint the room's backdrop: each depth from its cache, then its animated water, with the chains
 // after the aqueduct depth.
 export function paintBackdrop(at, room, tick) {

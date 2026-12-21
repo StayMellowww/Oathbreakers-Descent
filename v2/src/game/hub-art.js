@@ -353,9 +353,19 @@ function trialArch(rect, a, tick, state = { sealed: true }) {
     else if (a.wing === 3) keystoneGear(rect, a.x, top - 3, hue, e * 0.6);
     else if (a.wing === 5) keystoneEye(rect, a.x, top - 3, hue, e * 0.6);
     else if (a.wing === 6) keystoneHeart(rect, a.x, top - 3, hue, e * 0.6);
+    else if (a.wing === 2) keystoneMaw(rect, a.x, top - 3, hue, e * 0.6);
     else rect(a.x - 3, top + 1, 7, 1, hue, { z: 0.26, e: e * 0.6 });
-    if (![1, 3, 4, 5, 6].includes(a.wing)) for (const [dx, dy, h] of [[-2, -2, 3], [-1, -4, 5], [0, -5, 6], [1, -3, 4], [2, -1, 2]]) rect(a.x + dx, top + dy, 1, h, hue, { z: 0.26, e });
+    if (![1, 2, 3, 4, 5, 6].includes(a.wing)) for (const [dx, dy, h] of [[-2, -2, 3], [-1, -4, 5], [0, -5, 6], [1, -3, 4], [2, -1, 2]]) rect(a.x + dx, top + dy, 1, h, hue, { z: 0.26, e });
   } else rect(a.x - 2, top - 2, 4, 5, hue.map(v => v * 0.7), { z: 0.26, e: 0.45 });
+}
+
+// Gluttony's keystone (4.10b): a closed mouth of blunt teeth between two ribs, its top row at y.
+function keystoneMaw(rect, x, y, hue, e) {
+  const m = { z: 0.26, e }, deep = hue.map(v => v * 0.25);
+  for (const [dy, hw] of [[1, 4], [2, 6], [3, 7], [4, 7], [5, 7], [6, 7], [7, 6], [8, 4]]) rect(x - hw, y + dy, hw * 2 + 1, 1, hue, m);
+  for (const dx of [-5, -2, 1, 4]) rect(x + dx, y + 3, 1, 4, deep, { z: 0.26 });
+  rect(x - 6, y + 5, 13, 1, deep, { z: 0.26 });
+  for (const s of [-1, 1]) for (const [dy, dx] of [[-1, 6], [0, 8], [1, 9], [3, 10], [5, 10], [7, 9], [8, 8], [10, 6]]) rect(x + s * dx - (s < 0 ? 1 : 0), y + dy, 2, 2, hue, m);
 }
 
 // Lust's keystone (4.9b): a heart with a flame's slit down it, its top row at y.

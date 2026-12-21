@@ -710,3 +710,6 @@ export const SANCTUM_ROOMS = {
     },
   },
 };
+
+// The dressed stone the Osseous Maw (maw-art.js) is built of too: the same quarry, the same masons.
+export const STONEWORK = { S, blind, wall, pier, root, strands, flowers, litChain, wallFall };

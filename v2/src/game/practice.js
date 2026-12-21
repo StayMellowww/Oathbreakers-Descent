@@ -4,6 +4,7 @@ import { RELICS } from "./armory.js";
 import { Player } from "./player.js";
 import { Talk, speakerAt, speakerX } from "./npcs.js";
 import { hammerLands, quillStarts } from "./npc-rig.js";
+import { LEVER, dryFlood, leverAt, stepFlood } from "./cistern.js";
 import { arrivalAt, buildRoom, doorAt, poolAt, portalAt, verticalExitAt } from "./rooms.js";
 import { CONFIG } from "../config.js";
 import { caps } from "./progression.js";
@@ -402,7 +403,7 @@ export class Practice {
   }
 
   enter(id, fromPortal = false) {
-    this.room = buildRoom(id);
+    this.room = this.build(id);
     this.target = this.room.target;
     this.room.actors = this.spawn(this.room);
     const { spawn, portals } = this.room;
@@ -433,12 +434,39 @@ export class Practice {
     return EDGE_VEIL * (1 - t);
   }
 
+  // Levers pulled for good (cistern.js): the story's record, or the practice session's.
+  get leversPulled() { return this.story ? (this.story.levers ??= []) : [...(this.practiceLevers ??= new Set())]; }
+  throwLever(id) {
+    if (this.leversPulled.includes(id)) return;
+    if (this.story) this.story.levers.push(id); else this.practiceLevers.add(id);
+  }
+  // A room as the levers have left it.
+  build(id) {
+    const room = buildRoom(id);
+    if (room.flood && this.leversPulled.includes(room.flood.lever)) dryFlood(room);
+    return room;
+  }
+  // Up at a lever: the Vessel hauls it over, held still; it is saved at once, before the water moves.
+  pull(lever) {
+    const { player, room } = this;
+    this.throwLever(lever.id);
+    room.flood.age = 0;
+    player.b.vx = 0;
+    player.b.facing = lever.x >= player.x ? 1 : -1;
+    player.action = null;
+    this.lock = LEVER.lock;
+    this.lastPull = { tick: this.tick, id: lever.id };
+    this.cue("lift-stop");
+    this.save();
+  }
+
   // Through a door: arrive at the matching door of the destination room.
   travel(door) {
     // Through a passage's latch side, its far hatch is unbarred for good (saved with the arrival).
     const latched = door.latch && door.latchSide && this.story && !(this.story.latches ??= []).includes(door.latch);
     if (latched) this.story.latches.push(door.latch);
-    this.room = buildRoom(door.to);
+    this.room = this.build(door.to);
+    if (this.room.flood && this.room.doors.find(d => d.id === door.door)?.drains) { this.throwLever(this.room.flood.lever); dryFlood(this.room); }
     this.target = this.room.target;
     this.room.actors = this.spawn(this.room);
     const arrival = arrivalAt(this.room, door.door);
@@ -491,7 +519,7 @@ export class Practice {
   // Carry the body, velocity and fall apex across a stacked-room edge.
   cross(id, edge) {
     const from = this.room;
-    this.room = buildRoom(id);
+    this.room = this.build(id);
     this.target = this.room.target;
     this.room.actors = this.spawn(this.room);
     const shift = edge === "bottom" ? -from.height : this.room.height;
@@ -566,6 +594,7 @@ export class Practice {
       return 0;
     }
     if (this.fade && ++this.fade.age >= this.fade.length) this.fade = null;
+    stepFlood(room);
     for (const npc of room.npcs ?? []) {
       const talking = this.talk?.npc === npc, distance = Math.hypot(player.x - npc.x, player.feet - npc.feet);
       if (hammerLands(npc, player, this.tick, talking)) this.cue("anvil", { distance });
@@ -599,8 +628,12 @@ export class Practice {
       // The altar, or the barred arch beside it (Up there asks the altar).
       const barred = npc || station ? null : room.doors.find(d => gateBarred(this, d) && player.b.grounded && Math.abs(player.feet - d.feet) < 2 && Math.abs(player.x - d.x) <= 10);
       const altar = npc || station ? null : altarAt(room, player) ?? (barred ? room.altars.find(a => a.wing === barred.wing) : null);
-      const great = npc || station || saint || altar ? null : greatDoorAt(room, player);
-      if (great) {
+      const lever = npc || station || saint || altar ? null : leverAt(room, player);
+      const great = npc || station || saint || altar || lever ? null : greatDoorAt(room, player);
+      if (lever) {
+        this.pull(lever);
+        input = { move: 0 };
+      } else if (great) {
         this.talk = new Talk({ id: "great-door", x: great.x, feet: great.feet, face: -1 }, this.campaign, this.cue, doorConversation(this));
         player.b.facing = 1;
         player.b.vx = 0;

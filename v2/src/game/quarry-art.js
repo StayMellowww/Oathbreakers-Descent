@@ -17,6 +17,7 @@ import { VAULT_ROOMS, flueHatch } from "./vault-art.js";
 import { CLOISTER_ROOMS, ropeGate } from "./cloister-art.js";
 import { GARDENS_ROOMS, silverGate } from "./gardens-art.js";
 import { SANCTUM_ROOMS } from "./sanctum-art.js";
+import { MAW_ROOMS, linenGate } from "./maw-art.js";
 import { gateBarred } from "./altar.js";
 import { blocks, pierced as pierceWall } from "./ring-art.js";
 import { stairRubble, supportShelves } from "./hub-dressing.js";
@@ -700,6 +701,7 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   hangingMoss(rect, room);
   faceMoss(rect, room);
   rubble(rect, room);
+  spec.over?.call(ctx, { rect, room, tick, kit: KIT, game }); // what lies over the grid's own detail: deep water
   for (const h of room.hazards ?? []) {
     if (h.kind === "drip") slagDrip(rect, h, room.age, spec.dripTop ?? 24);
     else if (h.kind === "cart") slagCart(rect, h, tick);
@@ -713,10 +715,10 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   if (![5, 6].includes(game.claim?.wing)) drawClaim(rect, game); // Syrinx's and Ignis's are painted over them (paintGreybox)
   paintSaints(rect, game);
   // The paired passages' ends draw themselves, with the Up chevron only while unbarred: the assay
-  // flue's hatches (4.6b), the rope walk's gates (4.7b) and the silver gates (4.8b).
+  // flue's hatches (4.6b), the rope walk's gates (4.7b), the silver gates (4.8b) and the linen cartway's (4.10b).
   for (const d of room.doors) if (d.latch || d.gate) {
     const barred = gateBarred(game, d);
-    (d.latch === "1-3" ? ropeGate : d.latch === "5-5" || d.gate === "silver" ? silverGate : flueHatch)(rect, d, barred);
+    (d.latch === "1-3" ? ropeGate : d.latch === "2-6" ? linenGate : d.latch === "5-5" || d.gate === "silver" ? silverGate : flueHatch)(rect, d, barred);
     if (!barred && player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2) chevron(rect, { x: d.x, mode: "enter" }, d.feet - 58, tick, true);
   }
   for (const d of room.doors) if (room.sealed) portcullis(rect, d, tick - (room.sealedAt ?? tick), ARENA_DOOR);
@@ -808,8 +810,8 @@ export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.cam
 
 export const QUARRY_ROOMS = Object.keys(ROOMS);
 // Every room this pipeline paints: the quarry's, the Gilded Spire's (4.5b), the Vault's (4.6b),
-// the Cloister's (4.7b), the Gardens' (4.8b) and the Ruby Sanctum's (4.9b).
-const SPECS = { ...ROOMS, ...SPIRE_ROOMS, ...VAULT_ROOMS, ...CLOISTER_ROOMS, ...GARDENS_ROOMS, ...SANCTUM_ROOMS };
+// the Cloister's (4.7b), the Gardens' (4.8b), the Ruby Sanctum's (4.9b) and the Osseous Maw's (4.10b).
+const SPECS = { ...ROOMS, ...SPIRE_ROOMS, ...VAULT_ROOMS, ...CLOISTER_ROOMS, ...GARDENS_ROOMS, ...SANCTUM_ROOMS, ...MAW_ROOMS };
 
 // ---- Teachers (Milestone 3.5) ------------------------------------------------------------------
 

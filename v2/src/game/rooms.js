@@ -1,6 +1,7 @@
 import { CONFIG } from "../config.js";
 import { rect, TileMap } from "../engine/physics.js";
 import { makeHazards } from "./hazards.js";
+import { settleFlood } from "./cistern.js";
 import { A as AURELIA } from "./aurelia.js";
 import { chamberGrid, ringGrid, shaftFloorGrid, shaftHeadGrid } from "./greybox-grids.js";
 import { choirGalleryGrid, eastWalkGrid, undercroftGrid, westWalkGrid } from "./hub-grids.js";
@@ -23,6 +24,9 @@ import {
 import {
   candleTiersFootGrid, candleTiersGrid, heartForgeGrid, pyreAltarGrid, votiveAisleGrid, votiveNicheGrid,
 } from "./sanctum-grids.js";
+import {
+  cisternStepsFootGrid, cisternStepsGrid, gulletVaultGrid, lowChannelGrid, offeringTableGrid, ribWalkGrid,
+} from "./maw-grids.js";
 
 export const ROOM_SEED = 0;
 const size = CONFIG.tileSize;
@@ -118,9 +122,11 @@ const layouts = {
       2: { to: "door-hall", door: 1, mode: "lift", ride: 1, face: -1 },
       // Sloth's arch (4.7b): an enter door into the Clockwork Cloister, a paid gate.
       3: { to: "sundial-court", door: 1, mode: "enter", face: 1, wing: 3 },
+      // Gluttony's arch (4.10b): an enter door into the Osseous Maw, a paid gate.
+      4: { to: "rib-walk", door: 1, mode: "enter", face: 1, wing: 2 },
     },
     npcs: [],
-    arches: [{ id: "gluttony", x: 520, feet: 288 }, { id: "sloth", x: 756, feet: 232, wing: 3 }],
+    arches: [{ id: "gluttony", x: 524, feet: 288, wing: 2 }, { id: "sloth", x: 756, feet: 232, wing: 3 }],
     // Sloth's Relic altar (4.7e), on the quay east of the arch, short of the lift.
     altars: [{ wing: 3, x: 788, feet: 232 }],
     lift: { x: 900, feet: 232, top: 32 },
@@ -464,7 +470,7 @@ const layouts = {
   // Milestone 4.9b: the Lust wing, the Ruby Sanctum (docs/design/WORLD.md, refs/locked/sanctum-*.png).
   // Descended by candlelight: the votive aisle, the candle tiers down two storeys, the chapel of the
   // Pyre Altar and the Heart-Forge. Under the lower tiers, past a cleft behind the pier, a grotto and
-  // the watchman's niche. The linen cartway (passage 2-6) is not built: the Osseous Maw comes later.
+  // the watchman's niche. The linen cartway (passage 2-6, 4.10b) comes in on the tiers' high bracket.
   "votive-aisle": {
     name: "Votive Aisle", grid: votiveAisleGrid, art: "sanctum", wing: 6,
     doors: {
@@ -477,7 +483,11 @@ const layouts = {
   },
   "candle-tiers": {
     name: "Candle Tiers", grid: candleTiersGrid, art: "sanctum", wing: 6, below: "candle-tiers-foot",
-    doors: { 1: { to: "votive-aisle", door: 2, mode: "walk", face: -1 } },
+    doors: {
+      1: { to: "votive-aisle", door: 2, mode: "walk", face: -1 },
+      // The linen cartway's gate (passage 2-6), on the high bracket: latched from the Maw's side.
+      2: { to: "rib-walk", door: 3, mode: "enter", face: -1, latch: "2-6" },
+    },
     climbs: [],
     // The Censer Moth (4.9c) keeps the side platform, and wakes for nobody off it.
     actors: [{ id: "moth-tiers", kind: "censer-moth", x: 512, feet: 94, face: -1, patrol: [478, 546] }],
@@ -521,6 +531,58 @@ const layouts = {
     // Ignis (4.9d), singing to the great heart with her back to the door until it seals.
     actors: [{ id: "ignis", kind: "ignis", x: 420, feet: 312, face: 1 }],
   },
+  // Milestone 4.10b: the Gluttony wing, the Osseous Maw (docs/design/WORLD.md, refs/locked/maw-*.png).
+  // West along the Rib Walk under the great beast's ribs, down the cistern's shaft, over its water, and
+  // east to the Offering Table and the Gullet-Vault. The lever on the sluice wall drains the cistern: the
+  // stair into it stands bare, and the channel under the east floor leads to the low channel.
+  "rib-walk": {
+    name: "Rib Walk", grid: ribWalkGrid, art: "maw", wing: 2,
+    doors: {
+      1: { to: "undercroft", door: 4, mode: "enter", face: -1 },
+      2: { to: "cistern-steps", door: 1, mode: "walk", face: -1 },
+      // The linen cartway's gate (passage 2-6): the latch side. Going through unbars the Sanctum's for good.
+      3: { to: "candle-tiers", door: 2, mode: "enter", face: 1, latch: "2-6", latchSide: true },
+    },
+    climbs: [],
+  },
+  "cistern-steps": {
+    name: "Cistern Steps", grid: cisternStepsGrid, art: "maw", wing: 2, below: "cistern-steps-foot",
+    doors: { 1: { to: "rib-walk", door: 2, mode: "walk", face: 1 } },
+    climbs: [],
+  },
+  "cistern-steps-foot": {
+    name: "Cistern Steps, Foot", grid: cisternStepsFootGrid, art: "maw", wing: 2, above: "cistern-steps",
+    doors: {
+      2: { to: "offering-table", door: 1, mode: "walk", face: 1 },
+      // Coming out of the low channel finds the cistern dry, always: nobody is ever shut in there by water.
+      3: { to: "low-channel", door: 1, mode: "walk", face: 1, drains: true },
+    },
+    lever: { id: "cistern", x: 492, feet: 152 },
+    flood: { lever: "cistern", x0: 208, x1: 464, line: 176, bed: 320, ticks: 190 },
+    climbs: [],
+  },
+  "low-channel": {
+    name: "The Low Channel", grid: lowChannelGrid, art: "maw", wing: 2,
+    doors: { 1: { to: "cistern-steps-foot", door: 3, mode: "walk", face: -1 } },
+    climbs: [],
+  },
+  "offering-table": {
+    name: "The Offering Table", grid: offeringTableGrid, art: "maw", wing: 2,
+    doors: {
+      1: { to: "cistern-steps-foot", door: 2, mode: "walk", face: -1 },
+      2: { to: "gullet-vault", door: 1, mode: "walk", face: 1 },
+    },
+    climbs: [],
+    rest: { x: 116, feet: 264 },
+  },
+  "gullet-vault": {
+    name: "The Gullet-Vault", grid: gulletVaultGrid, art: "maw", wing: 2,
+    doors: { 1: { to: "offering-table", door: 2, mode: "walk", face: -1 } },
+    climbs: [
+      { name: "Gullet-Vault west wall, ledge", x: 32, side: -1, from: 312, to: 216 },
+      { name: "Gullet-Vault east wall, ledge", x: 608, side: 1, from: 312, to: 240 },
+    ],
+  },
 };
 export const ROOM_IDS = Object.keys(layouts);
 
@@ -555,6 +617,8 @@ export function buildRoom(id) {
     hazards: makeHazards(layout.hazards), age: 0, rest: layout.rest ?? null,
     // Deep water the Vessel drowns in: { x0, x1, line } (world px, line = the surface).
     pools: layout.pools ?? [],
+    // Water a lever drains, and the lever (cistern.js).
+    flood: layout.flood ? { ...layout.flood, age: null } : null, lever: layout.lever ?? null,
     // Props that detail (crystals, carvings, debris) keeps clear of: [x, radius].
     keepClear: layout.keepClear ?? [],
   };
@@ -585,10 +649,13 @@ export function buildRoom(id) {
           const door = layout.doors?.[glyph];
           if (!door) throw new Error(`Room ${id} has door ${glyph} without a destination`);
           room.doors.push({ id: Number(glyph), x: center, feet: y + size, ...door });
+          // The other wing a paired passage comes out in: its gate stays shut until that wing's own arch is paid (altar.js).
+          if (door.latch && layouts[door.to].wing !== layout.wing) room.doors.at(-1).into = layouts[door.to].wing;
         }
       }
     }
   }
+  if (room.flood) settleFlood(room);
   return room;
 }
 

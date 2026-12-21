@@ -3,7 +3,7 @@
 // Heart-Forge trial, with the Votive Niche (C7, Perrin) in the grotto under the lower tiers. Rooms
 // are routed with zero Relics: jump-only rises are at most 32 px, and every taller rise is a wall
 // climb named in rooms.js. Stairs walk as slopes. Stacked rooms share world x and leave matching
-// openings. The linen cartway (passage 2-6) waits for the Osseous Maw and has no end here yet.
+// openings. The linen cartway (passage 2-6, 4.10b) comes in on the Candle Tiers' high bracket.
 import { writeFileSync } from "node:fs";
 function room(cols, rows = 45) {
   const g = Array.from({ length: rows }, () => Array(cols).fill("."));
@@ -45,7 +45,8 @@ const out = {};
   for (let i = 0; i < 10; i++) r.fill(45 - i * 2, 27 + i, 46 - i * 2, 44); // the second flight: 216 .. 288
   r.fill(12, 36, 26, 44).fill(0, 44, 11, 44, ".").fill(0, 44, 1, 44); // low landing (288) and the opening
   r.shelf(2, 5, 40).shelf(7, 11, 44);                               // opening brackets (320, 352)
-  r.shelf(60, 67, 22).shelf(71, 78, 18);                            // the side platform (176) and its high bracket (144)
+  r.shelf(60, 67, 22).shelf(71, 73, 18).fill(74, 18, 78, 19);       // the side platform (176), its high bracket (144) and the cartway's dock
+  r.mark(76, 17, "2");
   r.mark(1, 11, "1").mark(6, 11, "S");
   out.candleTiersGrid = r.text();
 }

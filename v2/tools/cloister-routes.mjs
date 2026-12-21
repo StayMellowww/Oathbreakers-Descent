@@ -127,10 +127,15 @@ export function cloisterRoute({ game = null } = {}) {
   named("Counterweight tower, west face");
   // The rope walk (passage 1-3): across to the Spire's buttress top, and back.
   walk(532); mark("The rope walk's gate", "counterweight-stair-head", 96, 532);
-  door(enter, "pilgrim-landing");
-  mark("Pilgrim Landing, on the buttress top", "pilgrim-landing", 176, 620);
-  input(20); door(enter, "counterweight-stair-head");
-  mark("Back across the rope walk", "counterweight-stair-head", 96, 532);
+  // In a story run where Pride's arch is unpaid the walk stays barred (4.10b), and the route goes on without it.
+  if (gateBarred(d.game, d.game.room.doors.find(o => o.latch === "1-3"))) {
+    input(1, 0, { up: true }); input(40, 0); mark("The rope walk, barred until Pride's arch is paid", "counterweight-stair-head", 96, 532);
+  } else {
+    door(enter, "pilgrim-landing");
+    mark("Pilgrim Landing, on the buttress top", "pilgrim-landing", 176, 620);
+    input(20); door(enter, "counterweight-stair-head");
+    mark("Back across the rope walk", "counterweight-stair-head", 96, 532);
+  }
   door(() => walk(640), "sleeping-gallery");
   mark("The Sleeping Gallery", "sleeping-gallery", 256, 32);
   walk(120); rest(); mark("Rested at the shrine", "sleeping-gallery", 256, 120);
@@ -249,12 +254,14 @@ export function cloisterLatch() {
   const disk = new Saves(memoryStore());
   const record = newCampaign();
   record.checkpoint = { room: "ring", x: null, feet: null };
+  record.gates[1] = "censer"; // the Spire's arch paid: no passage opens into an unpaid wing (4.10b, mawLatch)
   const g = new Practice(() => {}, "ring");
   g.begin(record, r => disk.write(r));
   const gate = id => buildRoom(id).doors.find(d => d.latch === "1-3");
   assert(gateBarred(g, gate("pilgrim-landing")), "In the story the Spire's gate starts barred");
   assert(!gateBarred(g, gate("counterweight-stair-head")), "The Cloister's gate is never barred");
   assert(gateBarred(g, buildRoom("undercroft").doors.find(d => d.wing === 3)), "Sloth's arch is barred until a Relic opens it");
+  g.story.gates[3] = "wings"; // now the Cloister's too
   // Standing at the barred Spire gate on the buttress top, Up does nothing.
   g.travel({ to: "pilgrim-landing", door: 3 });
   const d = hubDriver(g, { soulFree: true });

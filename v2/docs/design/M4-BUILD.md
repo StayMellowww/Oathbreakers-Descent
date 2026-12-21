@@ -287,7 +287,7 @@ The owner approved the Ruby Sanctum and chose the Osseous Maw (wing 2, Vorag, Gl
 - **4.10f cues and music.**
 - **The wing review,** with a story run through all seven Keepers. It is the first that can see the seventh lock break and the Great Door open after real victories.
 
-**The linen cartway (passage 2-6)** can now be built. Its Sanctum end was left out of 4.9b, so 4.10b adds both ends and the latch.
+**The linen cartway (passage 2-6)** can now be built. Its Sanctum end was left out of 4.9b, so 4.10b adds both ends and the latch. Built, with the wing's rooms ([review](../reviews/m04-maw-rooms.md)).
 
 ### FAL estimate for 4.10a (rates checked 2026-12-19)
 

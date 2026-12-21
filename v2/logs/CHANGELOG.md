@@ -1012,3 +1012,8 @@
 - The owner approved the Sanctum wing review (2026-12-19) and started the Osseous Maw (4.10), the last wing. Its plan and the 4.10a estimate are in [M4-BUILD](../docs/design/M4-BUILD.md).
 - 4.10a: 24 Osseous Maw reference studies made, about $0.64, with the owner's approval. A critic's picks are locked. [Review](../docs/reviews/m04-maw-references.md)
 - The owner approved 4.10a (2026-12-20).
+- 4.10b: the Osseous Maw's six rooms built, with Gluttony's keystone. [Review](../docs/reviews/m04-maw-rooms.md)
+- New device: the cistern's lever (Up). It locks the Vessel for 44 ticks, empties the cistern in about 209, once, and is saved in a new `levers` field. Older saves load with it empty.
+- The linen cartway (passage 2-6) built at both ends. The Candle Tiers' high bracket gained a dock for it. Gluttony's arch moved from x 520 to 524.
+- **Fixed: a save fault.** A passage could lead into a wing whose arch was unpaid; felling its Keeper then made every save fail. Passages 0-4, 1-3 and 2-6 now stay barred until both wings' arches are paid.
+- `capture.mjs` gained 24 `maw-*` scenes and the `maw` and `maw-drain` profiles; hub stages take `dry` and `pull<n>`.

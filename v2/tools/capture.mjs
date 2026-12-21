@@ -365,6 +365,30 @@ async function capture() {
     ["sanctum-altar-gate", "The Pyre Altar: the stair down to the forge's gate", "hub:pyre-altar:880:296"],
     ["sanctum-forge", "The Heart-Forge: the heart-censer and the broken window", "hub:heart-forge:150:312"],
     ["sanctum-forge-ledge", "The Heart-Forge: the east ledge", "hub:heart-forge:570:216"],
+    ["maw-arch", "Undercroft: Gluttony's arch on the water bridge, the door into the Osseous Maw", "hub:undercroft:524:288"],
+    ["maw-walk-east", "Rib Walk: the arch door and the stair down to the floor", "hub:rib-walk:940:248"],
+    ["maw-walk", "Rib Walk: under the great ribs, the breach behind", "hub:rib-walk:600:296"],
+    ["maw-walk-west", "Rib Walk: the linen dock and the cartway's gate", "hub:rib-walk:180:272"],
+    ["maw-head", "Cistern Steps: the way in and the corbelled slab", "hub:cistern-steps:560:144"],
+    ["maw-head-bridge", "Cistern Steps: the broken bridge over the open shaft", "hub:cistern-steps:300:192"],
+    ["maw-head-floor", "Cistern Steps: fallen to the shaft's floor, the ledges back up", "hub:cistern-steps:470:296"],
+    ["maw-foot", "Cistern Steps, foot: the landing and the stair into the water", "hub:cistern-steps-foot:150:144"],
+    ["maw-foot-ledges", "Cistern Steps, foot: over the water on the second ledge", "hub:cistern-steps-foot:322:152"],
+    ["maw-foot-lever", "Cistern Steps, foot: at the lever, the cistern full", "hub:cistern-steps-foot:492:152"],
+    ["maw-foot-pull", "Cistern Steps, foot: the lever over, the sluice drawing, the water falling", "hub:cistern-steps-foot:492:152:pull100"],
+    ["maw-foot-dry", "Cistern Steps, foot: dry, the stair bare from the bed to the landing", "hub:cistern-steps-foot:420:320:dry"],
+    ["maw-foot-channel", "Cistern Steps, foot: in the channel under the east floor", "hub:cistern-steps-foot:620:320:dry"],
+    ["maw-channel", "The Low Channel: the sump and the tallied wall", "hub:low-channel:300:304"],
+    ["maw-channel-end", "The Low Channel: its dry end", "hub:low-channel:530:272"],
+    ["maw-table", "The Offering Table: on the table, under the chutes", "hub:offering-table:300:200"],
+    ["maw-table-breach", "The Offering Table: the breach and its fall", "hub:offering-table:600:264"],
+    ["maw-table-jaw", "The Offering Table: under the jaw, before the trial's door", "hub:offering-table:818:232"],
+    ["maw-vault", "The Gullet-Vault: the ribs closing over the pool", "hub:gullet-vault:150:312"],
+    ["maw-vault-pool", "The Gullet-Vault: wading the pool", "hub:gullet-vault:320:328"],
+    ["maw-vault-ledge", "The Gullet-Vault: on the east ledge", "hub:gullet-vault:576:240"],
+    ["maw-cartway", "Candle Tiers: the linen cartway's gate on the high bracket", "hub:candle-tiers:600:144"],
+    ["maw-cartway-barred", "Candle Tiers: the cartway barred from the Maw's side", "story:candle-tiers:596:144"],
+    ["maw-arch-barred", "Undercroft: Gluttony's arch barred", "story:undercroft:500:288"],
     ["gardens-gate-barred", "Pale Terrace: the silver gate barred from the far side", "story:pale-terrace:150:288"],
     ["cloister-arch", "Undercroft: Sloth's arch on the quay, the door into the Cloister", "hub:undercroft:720:232"],
     ["cloister-court", "Sundial Court: the arch door and the arcade of bells", "hub:sundial-court:200:288"],
@@ -922,7 +946,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "ignis", "ignis-open", "syrinx", "syrinx-burst", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "ignis", "ignis-open", "syrinx", "syrinx-burst", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -934,6 +958,8 @@ async function capture() {
     gardens: "hub:mirror-court:480:264", "gardens-hall": "hub:shattered-hall:240:312", "gardens-moth": "hub:mirror-court:620:264", "gardens-sentry": "hub:pale-terrace:520:240",
     // The Sanctum's two widest views of candles: the aisle between its banks, and the Pyre Altar.
     sanctum: "hub:votive-aisle:420:296", "sanctum-altar": "hub:pyre-altar:400:248", "sanctum-penitent": "hub:votive-aisle:520:296", "sanctum-moth": "hub:candle-tiers:512:176",
+    // The Maw's widest breach and its bones; and the cistern from the tick its lever is pulled (4.10b).
+    maw: "hub:rib-walk:600:296", "maw-drain": "hub:cistern-steps-foot:492:152:pull2",
     // Ignis, phase two and live from Votive Hands; and the great heart opening.
     ignis: "ignis:hands:handsTell:2:250:p2", "ignis-open": "ignis:open:open:2:250",
     // Syrinx, phase two and live from Through the Glass, three reflections standing.

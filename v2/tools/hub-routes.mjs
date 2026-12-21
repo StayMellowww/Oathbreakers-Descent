@@ -187,7 +187,7 @@ export function hubRoute() {
   descend(164, 280); walk(164);
   door(enter, "undercroft");
   mark("Undercroft stair foot", "undercroft", 200, 36);
-  descend(400, 288); walk(520); mark("Gluttony's arch", "undercroft", 288, 520); walk(400);
+  descend(400, 288); walk(524); mark("Gluttony's arch", "undercroft", 288, 524); walk(400);
   walk(336); leap(336); mark("Water slab 256", "undercroft", 256);
   descend(560, 288);
   climb(570, 600); mark("Quay step", "undercroft", 256);

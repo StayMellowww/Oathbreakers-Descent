@@ -14,7 +14,7 @@ Step 4.9b of [M4-BUILD](../design/M4-BUILD.md). Six rooms, drawn in code from th
 
 **Lust's arch** is a paid gate like the others. It stays barred in the story until its altar is built (4.9e). Practice opens it.
 
-**The linen cartway** (passage 2-6) is not built. It waits for the Osseous Maw, where its other end is.
+**The linen cartway** (passage 2-6) is not built. It waits for the Osseous Maw, where its other end is. *Built since, in [4.10b](m04-maw-rooms.md), on the Candle Tiers' high bracket.*
 
 ## Proof
 

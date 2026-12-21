@@ -161,6 +161,8 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       const [, id, x, feet, ...flags] = name.split(":");
       const zero = flags.includes("zero") ? "zero" : null;
       const ticks = Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 40);
+      // Each stage finds the cistern full; dry has its lever pulled long ago, pull<n> pulls it n ticks ago (4.10b).
+      game.practiceLevers = new Set(flags.includes("dry") ? ["cistern"] : []);
       game.enter(id);
       if (zero !== "zero") player.state.gates = [];
       player.place(Number(x), Number(feet));
@@ -177,6 +179,8 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         if (flags.includes("felt")) a.felt = true;   // a blow has rung on the Penitent's hood
         if (a.state !== foe[1]) throw new Error(`The enemy never reached ${name}`);
       }
+      const pull = Number(flags.find(f => /^pull\d+$/.test(f))?.slice(4) ?? -1);
+      if (pull >= 0) { game.pull(game.room.lever); for (let i = 0; i < pull; i++) game.step({ move: 0 }); }
       const ride = Number(flags.find(f => /^ride\d+$/.test(f))?.slice(4) ?? -1);
       if (ride >= 0) { game.step({ move: 0, up: true }); for (let i = 0; i < ride; i++) game.step({ move: 0 }); }
       player.invul = 0;   // a struck Vessel is drawn, not caught on an unseen tick of its blink
@@ -643,8 +647,10 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         // The Sanctum's candle banks (4.9b).
         : scene === "sanctum" ? "hub:votive-aisle:420:296" : scene === "sanctum-altar" ? "hub:pyre-altar:400:248"
         // The Sanctum's enemies, live (4.9c). The Vessel strikes as it paces, so the Penitent hears it.
-        : scene === "sanctum-penitent" ? "hub:votive-aisle:520:296" : scene === "sanctum-moth" ? "hub:candle-tiers:512:176" : "shaft");
-      const gardens = { gardens: [462, 730], "gardens-hall": [60, 580], "gardens-moth": [590, 636], "gardens-sentry": [470, 620], sanctum: [240, 690], "sanctum-altar": [180, 590], "sanctum-penitent": [450, 640], "sanctum-moth": [488, 536] }[scene];
+        : scene === "sanctum-penitent" ? "hub:votive-aisle:520:296" : scene === "sanctum-moth" ? "hub:candle-tiers:512:176"
+        // The Maw's bones, and its cistern draining (4.10b).
+        : scene === "maw" ? "hub:rib-walk:600:296" : scene === "maw-drain" ? "hub:cistern-steps-foot:492:152:pull2" : "shaft");
+      const gardens = { gardens: [462, 730], "gardens-hall": [60, 580], "gardens-moth": [590, 636], "gardens-sentry": [470, 620], sanctum: [240, 690], "sanctum-altar": [180, 590], "sanctum-penitent": [450, 640], "sanctum-moth": [488, 536], maw: [330, 800], "maw-drain": [500, 700] }[scene];
       let direction = 1;
       // The ring run walks the bridge deck between the terrace and the stair, past the Ring and font.
       // The hub run crosses the whole Choir Gallery floor, so the camera scrolls end to end.

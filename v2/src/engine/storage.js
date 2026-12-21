@@ -13,6 +13,8 @@ export const WINGS = 7;
 export const START_ROOM = "ring";
 // The paired passages between wings (WORLD), by their stable IDs.
 export const PASSAGES = ["0-4", "1-3", "2-6", "5-5"];
+// Levers that change a room for good, once pulled: the cistern's (4.10b).
+export const LEVERS = ["cistern"];
 
 export function newCampaign() {
   return {
@@ -29,6 +31,7 @@ export function newCampaign() {
     locks: [],                       // wings whose lock on the Ring the Vessel has seen break
     opened: false,                   // the Great Door has opened (all seven locks broken, 4.4)
     latches: [],                     // paired passages unbarred from their latch side (4.6b): "0-4"
+    levers: [],                      // levers pulled (4.10b): "cistern"
     elapsedTicks: 0, deaths: 0, ending: null,
   };
 }
@@ -82,6 +85,8 @@ export function validate(s) {
   if (typeof s.opened !== "boolean" || (s.opened && s.locks.length !== WINGS)) fail("door");
   s.latches ??= []; // records saved before 4.6b have opened no passage
   if (!unique(s.latches) || s.latches.some(id => !PASSAGES.includes(id))) fail("latches");
+  s.levers ??= []; // records saved before 4.10b have pulled none
+  if (!unique(s.levers) || s.levers.some(id => !LEVERS.includes(id))) fail("levers");
   if (!counter(s.revision) || !counter(s.elapsedTicks) || !counter(s.deaths)) fail("counters");
   if (s.ending !== null && (s.kills.length !== WINGS || !["A", "B"].includes(s.ending?.id))) fail("ending");
   if (!Number.isFinite(s.hp) || !Number.isFinite(s.soul)) fail("health");

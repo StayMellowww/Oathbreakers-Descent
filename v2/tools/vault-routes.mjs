@@ -237,12 +237,14 @@ export function vaultLatch() {
   const disk = new Saves(memoryStore());
   const record = newCampaign();
   record.checkpoint = { room: "ring", x: null, feet: null };
+  record.gates[0] = "censer"; // the Quarry's arch paid: no passage opens into an unpaid wing (4.10b, mawLatch)
   const g = new Practice(() => {}, "ring");
   g.begin(record, r => disk.write(r));
   const hatch = id => buildRoom(id).doors.find(d => d.latch);
   assert(gateBarred(g, hatch("assayers-loft")), "In the story the Loft's hatch starts barred");
   assert(!gateBarred(g, hatch("counting-hall")), "The Vault's hatch is never barred");
   assert(gateBarred(g, buildRoom("east-walk").doors.find(d => d.wing === 4)), "Greed's arch is barred until a Relic opens it");
+  g.story.gates[4] = "wings"; // now the Vault's too
   // Standing at the barred Loft hatch, Up does nothing.
   g.travel({ to: "assayers-loft", door: 1 });
   const d = hubDriver(g, { soulFree: true });

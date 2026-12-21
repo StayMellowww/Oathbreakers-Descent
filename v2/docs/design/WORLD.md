@@ -40,7 +40,7 @@ Read each row from its Narthex arch to its Keeper. Every listed route link suppo
 | 5 · Mirror-Spire Gardens | Pale Terrace → Reflecting Stair ↑ → Mirror Court → Shattered Hall | C6 (Syrinx) behind a false mirror in Mirror Court. Silvered corridor links the terrace and court from two entrances. | Syrinx. Pale flora, indigo reflections and cold silver highlights. |
 | 6 · Ruby Sanctum | Votive Aisle → Candle Tiers ↓ → Pyre Altar → Heart-Forge | C7 (Perrin) in the Votive Niche off Candle Tiers. Linen cartway to 2. | Ignis. Layered crimson cloth, white wax, soot and amber wicks. |
 
-Keep stable passage IDs `0-4` (assay flue), `1-3` (rope walk), `2-6` (linen cartway), and `5-5` (silvered corridor). Author persistent latches and distinct portal landings at both ends. The demo includes the Narthex and Wrath only, with the paired full-game passage sealed.
+Keep stable passage IDs `0-4` (assay flue), `1-3` (rope walk), `2-6` (linen cartway), and `5-5` (silvered corridor). Author persistent latches and distinct portal landings at both ends. A passage between two wings stays barred until both wings' arches are paid (4.10b). The demo includes the Narthex and Wrath only, with the paired full-game passage sealed.
 
 ## Regular enemies
 

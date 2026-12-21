@@ -134,7 +134,7 @@ FAL spend in the Sanctum at the listed rates: about $0.64 for references and $1.
 ## Open items carried forward
 
 - **The Candle Tiers' high bracket leads nowhere.** It is an optional perch over the Moth's platform, and the Moth never wakes for a Vessel on it. Nothing was put there in 4.9c or 4.9e. It can stay as a lookout, or go.
-- **The linen cartway** (passage 2-6) waits for the Osseous Maw.
+- **The linen cartway** (passage 2-6) waits for the Osseous Maw. *Built since, in [4.10b](m04-maw-rooms.md), on the Candle Tiers' high bracket.*
 - **Hardware floor:** frame time on PLAN's laptop is unmeasured.
 - **One slow frame in every claim measured** (62 to 85 ms in hers), about 62 ticks in, as the Remembrance's title first appears. The title is the likely cause, not confirmed. Not fixed.
 - **The sounds and theme (4.9f)** were picked by measurement: nobody on the build side can listen, and the step had no critic round. The places most likely to need a change are the lift's loop point, the music's return after a Hush, her sung outcry, and four effects raised 18 to 25 dB from faint takes.
