@@ -306,6 +306,29 @@ The prompts ask again for the faults earlier critics found to be avoided: grey s
 
 Vorag's tell poses (four, about $0.16) are not in this batch. They wait for his design in 4.10d. No motion clips are planned. The [prompts](../reviews/m04/maw/refs/round-1/record.json) are saved. The owner approved this batch on 2026-12-19, and it is made ([review](../reviews/m04-maw-references.md)).
 
+### FAL estimate for 4.10f (rates checked 2026-12-21)
+
+The rates are unchanged since 4.9f: ElevenLabs Music v2.5 at $0.60 a minute and ElevenLabs Sound Effects v3 at $0.002 a second.
+
+Today every Maw sound is procedural, its six rooms have no bed, and Vorag has no theme. The cistern's lever and drain, the Greatsword's filled groove and the Ward its bite gives back make no sound at all. As in 4.9f, there are two candidates of each effect and the bed, and one theme.
+
+| Subject | Model | Count | Subtotal |
+| --- | --- | --- | --- |
+| Vorag's theme: old, heavy and sad (low bowed basses, a slow bone-and-skin drum, a far low choir on open vowels), rising at one minute as he lets the tide in, 90 s, looping | ElevenLabs Music v2.5 ($0.60 a minute) | 1 | $0.90 |
+| His blows and beats: the Long Bite, the Tail Lash, the Retch, the breach, his fall on the bank, the Great Draught, the swallow, the stagger (3 s each), and the tide let in and his end (5 s each) | ElevenLabs Sound Effects v3 ($0.002 a second) | 10 × 2, 68 s | $0.14 |
+| The Gullet-Vault's seal | Sound Effects v3 | 1 × 2, 4 s each | $0.02 |
+| The Rib Crawler's snap and the Cistern Leech's lunge | Sound Effects v3 | 2 × 2, 3 s each | $0.02 |
+| The cistern: the lever thrown and the water draining (5 s) | Sound Effects v3 | 1 × 2 | $0.02 |
+| The Lamprey Greatsword: its heavy swing, and the bite that gives back a Ward (3 s each) | Sound Effects v3 | 2 × 2 | $0.02 |
+| Maw bed: a vast flooded ossuary at night, slow water in stone channels, far drips, wind through great ribs (all six rooms; lower in the Gullet-Vault, under his theme) | Sound Effects v3 | 1 × 2, 30 s each | $0.12 |
+| **Total** | | 34 candidates, 1 theme | **≈ $1.24** |
+
+His [design](VORAG.md) asks two things of the music: it lifts when the tide comes in, and in the Great Draught every sound drops but one long breath. Both are done in code from the one take.
+
+Some cues stay procedural, as before, because they must keep exact timing or sound very often: every tell, his throw, his slide back, the spit, the swelling and the spill, the beats before the tide, the Retch's landings, the Crawler pulling free and the Leech's small water sounds. The groove filling gets a short new procedural cue. Every new recording keeps a procedural voice as its fallback. The claim keeps the shared claim sound.
+
+Nothing is spent until the owner approves this estimate.
+
 ## 4.11 · The Keepers' second look (owner, 2026-12-21)
 
 Vorag's redraw showed how much better a Keeper can look at the same pixel size. The owner asked for the other bosses to be revisited the same way: Malakor, Aurelia, Midas-Vane, Obediah, Syrinx and Ignis.
