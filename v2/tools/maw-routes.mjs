@@ -10,6 +10,8 @@ import { Practice } from "../src/game/practice.js";
 import { gateBarred } from "../src/game/altar.js";
 import { LEVER, floodLine } from "../src/game/cistern.js";
 import { Saves, memoryStore, newCampaign, validate } from "../src/engine/storage.js";
+import { CRAWLER, LEECH, biteBox, crawlerShut, leechBox, leechUnder, lungeBox } from "../src/game/maw-actors.js";
+import { drawCisternLeech, drawRibCrawler } from "../src/game/maw-actors-art.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
 
@@ -74,6 +76,49 @@ export function mawMoves(d) {
   };
 }
 
+// The wing's two enemies, fought on a hubDriver without losing a Ward (4.10c).
+export function mawFoes(d) {
+  const p = () => d.game.player, act = (move, edge) => d.input(1, move, edge);
+  const foe = id => d.game.room.actors.find(a => a.id === id && a.alive);
+  // Come up to it from the side its box is on, turned to it, and cut.
+  function cut(a, log) {
+    const P = p(), dir = Math.sign(a.x - P.x) || 1, box = a.box, gap = dir > 0 ? box.x - P.x : P.x - box.x - box.w;
+    if (gap > 12) return act(dir);
+    if (P.b.facing !== dir) return act(dir);
+    if (!P.action) log.cuts++;
+    act(0, P.action ? {} : { command: "attack" });
+  }
+  return {
+    // Stand where it looks, step back out of the open cage, come in while its teeth are stuck.
+    crawler(id) {
+      const log = { bites: 0, cuts: 0 }; let was = null;
+      for (let i = 0; i < 6000; i++) {
+        const a = foe(id); if (!a) { d.settle(); return log; }
+        const P = p(), side = Math.sign(P.x - a.x) || 1, gap = Math.abs(P.x - a.x) - CRAWLER.w / 2;
+        if (a.state === "snap" && was !== "snap") log.bites++; was = a.state;
+        if (a.state === "stuck" && a.timer < CRAWLER.stuck - 12) cut(a, log);
+        else if (a.state === "patrol") act(gap > 16 ? -side : gap < 10 ? side : 0);
+        else act(gap < CRAWLER.reach + 16 ? side : 0);
+      }
+      throw new Error(`The fight with ${id} did not end`);
+    },
+    // Come near enough to be hunted, wait for it to stand, jump the lunge, cut it as it lies there.
+    leech(id) {
+      const log = { lunges: 0, jumps: 0, cuts: 0 }; let was = null;
+      for (let i = 0; i < 9000; i++) {
+        const a = foe(id); if (!a) { d.settle(); return log; }
+        const P = p(), side = Math.sign(P.x - a.x) || 1, gap = Math.abs(P.x - a.x);
+        if (a.state === "lunge" && was !== "lunge") log.lunges++; was = a.state;
+        if (!P.b.grounded) act(0);
+        else if (a.state === "tell" && a.timer >= LEECH.tell - 4) { log.jumps++; act(0, { jump: true }); }
+        else if (a.state === "spent" && a.timer < LEECH.spent - 10) cut(a, log);
+        else act(a.state === "under" && gap > 60 ? -side : gap < 40 && P.x + side * 20 > 470 && P.x + side * 20 < 730 ? side : 0);
+      }
+      throw new Error(`The fight with ${id} did not end`);
+    },
+  };
+}
+
 export function mawRoute({ game = null } = {}) {
   const d = hubDriver(game ?? new Practice(() => {}, "undercroft"), { soulFree: true, worn: game?.player.wornCount ?? 0 });
   const { climb, descend, wallClimb, enter, door, settle, input } = d;
@@ -99,15 +144,16 @@ export function mawRoute({ game = null } = {}) {
     const kicks = d.wallJumps; wallClimb(c.side, c.to); mark(name, room().id, c.to);
     used.push({ room: room().id, name, kicks: d.wallJumps - kicks });
   }
-  const way = mawMoves({ ...d, walk, marked: mark });
+  const way = mawMoves({ ...d, walk, marked: mark }), foes = mawFoes(d), duels = {};
 
   // Out: down the public stair to the arch on the water bridge, and in.
   settle(); descend(400, 288); walk(524); mark("Gluttony's arch", "undercroft", 288, 524);
   door(enter, "rib-walk"); mark("Rib Walk, the arch door", "rib-walk", 248, 1004);
   climb(918, 820); mark("East ledge 232", "rib-walk", 232);
   climb(790, 730); mark("East ledge 208", "rib-walk", 208);
-  walk(660); mark("Dropped to the floor", "rib-walk", 296, 660);
-  walk(860); mark("Up the east stair, walked", "rib-walk", 272, 860);
+  walk(672); mark("Dropped to the floor", "rib-walk", 296, 672);
+  duels.crawler = foes.crawler("crawler-ribs"); mark("The Rib Crawler felled", "rib-walk", 296);
+  walk(866); mark("Up the east stair, walked", "rib-walk", 272, 866);
   walk(500); mark("Along the ribs", "rib-walk", 296, 500);
   climb(282, 240); mark("The linen dock", "rib-walk", 272);
   climb(266, 330); mark("West ledge 240", "rib-walk", 240);
@@ -145,6 +191,7 @@ export function mawRoute({ game = null } = {}) {
   door(() => walk(0), "cistern-steps-foot"); mark("The sluice wall's floor", "cistern-steps-foot", 152, 736);
   way.pull(); mark("The lever pulled, the cistern dry", "cistern-steps-foot", 152, 492);
   walk(440); settle(); mark("Down to the cistern's bed", "cistern-steps-foot", 320, 440);
+  duels.leech = foes.leech("leech-channel"); mark("The Cistern Leech felled", "cistern-steps-foot", 320);
   walk(700); mark("Through the sluice, along the channel", "cistern-steps-foot", 320, 700);
   door(() => walk(760), "low-channel"); mark("The low channel's mouth", "low-channel", 288, 56);
   walk(270); mark("Its sump", "low-channel", 304, 270);
@@ -156,13 +203,14 @@ export function mawRoute({ game = null } = {}) {
   walk(220); mark("Up to the linen dock, walked", "rib-walk", 272, 220);
   door(enter, "candle-tiers"); mark("Through the linen cartway: the Candle Tiers' high bracket", "candle-tiers", 144, 612); input(20);
   door(enter, "rib-walk"); mark("And back", "rib-walk", 272, 220);
+  walk(470); duels.crawlerAgain = foes.crawler("crawler-ribs"); mark("The Rib Crawler felled again, after the rest", "rib-walk", 296);
   walk(700); walk(1004); mark("The east landing, walked", "rib-walk", 248, 1004);
   door(enter, "undercroft"); mark("The Undercroft from Gluttony's arch", "undercroft", 288, 524);
   input(10);
   assert(d.cameraYs.size === 1 && d.cameraYs.has(0), "The camera must never move vertically");
   for (const id of MAW_ROOMS) for (const c of buildRoom(id).climbs) assert(used.some(u => u.room === id && u.name === c.name), `${id}: the climb ${c.name} is never used`);
   for (const id of MAW_ROOMS) assert(d.checkpoints.some(c => c.room === id), `${id} is never visited`);
-  return { checkpoints: d.checkpoints, doors: d.doors, climbs: used, wallJumps: d.wallJumps, ticks: d.game.tick, headroom, driver: d };
+  return { checkpoints: d.checkpoints, doors: d.doors, climbs: used, wallJumps: d.wallJumps, ticks: d.game.tick, headroom, duels, driver: d };
 }
 
 const story = (room, x, feet, change = () => {}) => {
@@ -171,6 +219,135 @@ const story = (room, x, feet, change = () => {}) => {
   const g = new Practice(() => {}, "ring"); g.begin(record, r => disk.write(r));
   return { g, disk, d: hubDriver(g, { soulFree: true, worn: g.player.wornCount }) };
 };
+
+// Someone who fights with no thought for the tells: always cutting, always hopping, or always pogoing.
+function mindless(g, kind, live, ticks = 2400) {
+  const a = g.room.actors[0], out = { blows: 0, hurt: 0, won: false, ticks: 0 };
+  let was = null;
+  for (let i = 0; i < ticks && a.alive; i++) {
+    const hp = g.player.hp, dx = a.x - g.player.x, dir = Math.sign(dx) || 1, b = g.player.b;
+    if (kind === "pogo") g.step(b.grounded ? { move: Math.abs(dx) > 2 ? dir : 0, jump: i % 2 === 0 } : { move: Math.abs(dx) > 2 ? dir : 0, down: true, command: b.vy > 0 && !g.player.action ? "attack" : undefined });
+    else g.step({ move: Math.abs(dx) > 24 ? dir : b.facing !== dir ? dir : 0, jump: kind === "hop" && b.grounded, command: g.player.action ? null : "attack" });
+    if (g.player.hp < hp) { out.hurt++; g.player.hp = 3; }
+    if (a.state === live && was !== live) out.blows++;
+    was = a.state; out.ticks = i;
+  }
+  return { ...out, won: !a.alive };
+}
+
+// The Maw's enemies (4.10c): each whole tell before its blow, the answer each teaches, what each can
+// reach, what turns or passes a blow, and a fight that costs no Ward.
+export function mawEnemies() {
+  const out = {}, run = (id, x, feet, dry = false) => {
+    const g = new Practice(() => {}, "ring"); if (dry) g.practiceLevers = new Set(["cistern"]);
+    g.enter(id); g.player.place(x, feet); return g;
+  };
+  // Rib Crawler.
+  {
+    const C = CRAWLER, room = buildRoom("rib-walk"), [p0, p1] = room.actorSpecs[0].patrol;
+    const lo = p0 - C.w / 2 - C.reach, hi = p1 + C.w / 2 + C.reach;
+    for (const [what, x] of [...room.doors.map(t => ["door " + t.id, arrivalAt(room, t.id).x]), ["the west ledge's drop", 460], ["the east ledge's drop", 692]]) assert(x + 4 < lo || x - 4 > hi, `The Crawler's bite (${lo}-${hi}) reaches ${what} at ${x}`);
+    const stage = (gap, face = -1, at = 574) => { const g = run("rib-walk", at + face * (C.w / 2 + gap), 296), a = g.room.actors[0]; a.b.x = at - C.w / 2; a.face = face; g.player.b.facing = -face; return { g, a }; };
+    const play = (gap, face, actOn) => {
+      const { g, a } = stage(gap, face), log = { tell: -1, snap: -1, hurt: -1 };
+      for (let i = 0; i < 160 && a.state !== "stuck"; i++) { const hp = g.player.hp; g.step(actOn?.(i, log, a, g) ?? { move: 0 }); for (const k of ["tell", "snap"]) if (a.state === k && log[k] < 0) log[k] = i; if (g.player.hp < hp && log.hurt < 0) log.hurt = i; }
+      return { g, a, log };
+    };
+    // Whatever stays in the mouth is bitten, after the whole tell; stepping back out up to 14 ticks into it is clear.
+    let bites = 0, steps = 0, jumps = 0;
+    for (const face of [-1, 1]) for (let gap = 6; gap <= 18; gap += 2) {
+      const at = `${gap} px before it, facing ${face}`, { log } = play(gap, face);
+      assert.equal(log.snap - log.tell, C.tell, `The Crawler's whole tell comes before its bite (${at})`);
+      assert(log.hurt >= log.snap + C.fall, `The bite missed, or came before its teeth, a Vessel that stood in the mouth (${at})`); bites++;
+      for (const late of [6, 10, 14]) { assert(play(gap, face, (i, l) => ({ move: l.tell >= 0 && i >= l.tell + late ? face : 0 })).log.hurt < 0, `Stepping back out ${late} ticks into the tell costs a Ward (${at})`); steps++; }
+    }
+    // Over its back from the mouth, begun early in the tell: behind it nothing is bitten.
+    for (const gap of [14, 18]) for (const when of [1, 4]) { const { g } = play(gap, -1, (i, l) => ({ move: l.tell >= 0 && i >= l.tell + when ? 1 : 0, jump: l.tell >= 0 && i === l.tell + when })); if (g.player.hp === 3) jumps++; }
+    // It never charges or leaves its beat, and its bite keeps to its floor.
+    for (const dir of [1, -1]) { const { g, a } = stage(24, dir); for (let i = 0; i < 2400; i++) { g.player.hp = 3; if (Math.abs(g.player.x - a.x) > 110) g.player.place(a.x + dir * 70, 296); const x = a.x; g.step({ move: Math.sin(i * 0.03) > 0 ? 1 : -1, command: i % 70 === 0 ? "attack" : null }); if (g.room.id !== "rib-walk") break; assert(Math.abs(a.x - x) <= C.speed + 1e-9 && a.x >= p0 - 2 && a.x <= p1 + 2, `The Crawler ran, or left its beat, at ${a.x}`); const b = biteBox(a); if (b) assert(b.x >= lo - 2 && b.x + b.w <= hi + 2, "Its bite stays on its floor"); } }
+    // It bites at nobody on the ledges.
+    for (const [x, feet] of [[430, 216], [720, 208]]) { const g = run("rib-walk", x, feet), a = g.room.actors[0]; for (let i = 0; i < 700; i++) { g.step({ move: 0 }); assert.equal(a.state, "patrol", `The Crawler bites at a Vessel on the ledge at ${x}`); } }
+    // Shut, its ribs turn a cut from before and behind, and a pogo; open or stuck, a blow goes in.
+    for (const [state, timer, side, bitesIn] of [["patrol", 0, 1, false], ["patrol", 0, -1, false], ["rise", 2, 1, false], ["tell", C.unsealed + 2, 1, true], ["stuck", 4, 1, true], ["stuck", 4, -1, true]]) {
+      const { g, a } = stage(8, 1); g.player.invul = 60; a.cool = 99; a.state = state; a.timer = timer;
+      const b = a.box; g.player.place(side > 0 ? b.x + b.w + 9 : b.x - 9, 296); g.player.b.facing = -side; let rang = false;
+      for (let i = 0; i < 10; i++) { g.step({ move: 0, command: i === 0 ? "attack" : null }); rang ||= a.ward > 0; }
+      assert.equal(a.hp < C.hp, bitesIn, `A cut in ${state} from ${side > 0 ? "before" : "behind"}`); assert.equal(rang, !bitesIn, `The ribs ring in ${state}`);
+    }
+    for (const open of [false, true]) { const { g, a } = stage(40); a.cool = 99; if (open) { a.state = "stuck"; a.timer = 2; } g.step({ move: 0 }); g.player.place(a.x - 2, a.box.y - 14); g.player.b.grounded = false; g.player.invul = 40; for (let i = 0; i < 20; i++) g.step({ move: 0, down: true, command: i === 0 ? "attack" : undefined }); assert.equal(a.hp < C.hp, open, open ? "With its teeth stuck a pogo goes in" : "Its shut ribs turn a pogo"); }
+    // Its body hurts to touch, until its teeth are in the floor.
+    for (const [state, hp, at] of [["patrol", 2, 2], ["stuck", 3, 2], ["rise", 3, 0], ["rise", 2, C.soft]]) { const { g, a } = stage(6); a.state = state; a.timer = at; a.cool = 99; g.player.place(a.x, 296); g.step({ move: 0 }); assert.equal(g.player.hp, hp, `Touching the Crawler in ${state}`); }
+    const loud = { runs: 0, free: 0, early: 0 };
+    for (const kind of ["mash", "hop", "pogo"]) for (const face of [-1, 1]) for (const behind of [false, true]) for (let gap = 8; gap <= 48; gap += 5) { const { g, a } = stage(gap, face); if (behind) a.face = -face; const r = mindless(g, kind, "snap"); loud.runs++; if (r.won && !r.hurt) loud.free++; if (r.won && !r.blows) loud.early++; }
+    // Held just out of the mouth, or at its lip, a blade that never stops does not win free either.
+    for (const face of [-1, 1]) for (let hold = 16; hold <= 34; hold += 1) {
+      const { g, a } = stage(hold, face); let hurt = 0, n = 0, was = null;
+      for (let i = 0; i < 1500 && a.alive; i++) { g.player.hp = 3; const side = Math.sign(g.player.x - a.x) || 1, gap = Math.abs(g.player.x - a.x) - C.w / 2; g.step({ move: Math.abs(gap - hold) > 1.5 ? (gap > hold ? -side : side) : g.player.b.facing === side ? -side : 0, command: g.player.action ? null : "attack" }); if (g.player.hp < 3) hurt++; if (a.state === "snap" && was !== "snap") n++; was = a.state; }
+      loud.runs++; if (!a.alive && !hurt) loud.free++; if (!a.alive && !n) loud.early++;
+    }
+    const duel = {};
+    for (const [from, x] of [["west", 470], ["east", 690]]) { const d = hubDriver(run("rib-walk", x, 296), { soulFree: true }); duel[from] = mawFoes(d).crawler("crawler-ribs"); duel[from].ticks = d.game.tick; assert.equal(d.game.player.hp, 3, `The Crawler's fight from the ${from} costs no Ward`); }
+    out.crawler = { tell: C.tell, stuck: C.stuck, reach: [lo, hi], bites, steps, jumps, loud, duel };
+    assert.equal(loud.early, 0, `The Crawler is felled before it ever bites in ${loud.early} of ${loud.runs}`);
+    assert(loud.free <= loud.runs * 0.1, `A fight that never watches it costs no Ward in ${loud.free} of ${loud.runs}`);
+  }
+  // Cistern Leech.
+  {
+    const L = LEECH, home = "cistern-steps-foot", room = buildRoom(home), [p0, p1] = room.actorSpecs[0].patrol, lo = p0 - L.reach, hi = p1 + L.reach;
+    for (const [what, x] of [...room.doors.filter(t => t.feet === 320).map(t => ["door " + t.id, arrivalAt(room, t.id).x]), ["the channel's mouth", 464]]) assert(x + 4 < lo || x - 4 > hi, `The Leech's lunge (${lo}-${hi}) reaches ${what} at ${x}`);
+    // Nothing of it until the cistern has run out: not in the full water, nor in the rush.
+    { const g = run(home, 492, 152), a = g.room.actors[0]; for (let i = 0; i < 60; i++) { g.step({ move: 0 }); assert(a.hidden && leechUnder(a), "The Leech shows in the standing water"); } g.pull(g.room.lever); while (g.room.flood.age !== Infinity) { g.step({ move: 0 }); if (g.room.flood.age !== Infinity) assert(a.hidden, "The Leech shows in the rush"); } g.step({ move: 0 }); g.step({ move: 0 }); assert(!a.hidden && a.state === "under", "Then it is there"); }
+    const play = (x, actOn, n = 500) => {
+      const g = run(home, x, 320, true), a = g.room.actors[0], log = { stir: -1, tell: -1, lunge: -1, hurt: -1, seen: 0 }; a.cool = 0;
+      for (let i = 0; i < n && a.state !== "spent"; i++) { const hp = g.player.hp; if (a.state === "under") log.seen++; g.step(actOn?.(i, log, a, g) ?? { move: 0 }); for (const k of ["stir", "tell", "lunge"]) if (a.state === k && log[k] < 0) log[k] = i; if (g.player.hp < hp && log.hurt < 0) log.hurt = i; }
+      return { g, a, log };
+    };
+    let lunges = 0, answers = 0;
+    for (let x = 480; x <= 712; x += 4) {
+      const { a, log } = play(x);
+      if (log.tell < 0) { assert(Math.abs(x - p0) > L.sense - 4 && x < p0 || x > p1 + L.sense - 4, `The Leech never stands for a Vessel at ${x}`); continue; }
+      assert(log.tell - log.stir === L.stir && log.lunge - log.tell === L.tell, `It shakes the water, then stands its whole tell (${x})`);
+      if (log.hurt < 0) { assert(Math.abs(x - a.x) + 4 > a.far, `The lunge missed a Vessel at ${x}, ${Math.abs(x - a.x)} px from it`); continue; }
+      assert(log.hurt > log.lunge, `It hurt a Vessel at ${x} before its lunge`); lunges++;
+      for (const early of [10, 7, 4]) { const q = play(x, (i, l) => ({ move: 0, jump: l.tell >= 0 && i === l.tell + L.tell - early })); for (let i = 0; i < 40; i++) q.g.step({ move: 0 }); assert.equal(q.g.player.hp, 3, `Jumping the lunge at ${x}, ${early} ticks before it, costs a Ward`); answers++; }
+    }
+    assert(lunges >= 40, `Only ${lunges} places are lunged at`);
+    // Under the water nothing touches it, and it touches nobody; walked over, it slips aside.
+    { const g = run(home, 560, 320, true), a = g.room.actors[0]; for (let i = 0; i < 400; i++) { a.cool = 99; g.step({ move: Math.sign(a.x - g.player.x), command: i % 30 === 0 ? "attack" : null }); assert(a.x >= p0 - 1e-6 && a.x <= p1 + 1e-6, "It keeps to its water"); } assert(a.hp === L.hp && g.player.hp === 3 && a.state === "under", "Under the water it cannot be cut, and harms nobody"); }
+    // Chased for good, it is crowded at the end of its water, and stands: nobody can stop the fight by standing on it.
+    for (const x of [500, 560, 600, 640, 700]) { const g = run(home, x, 320, true), a = g.room.actors[0]; a.cool = 0; let stood = -1; for (let i = 0; i < 600 && stood < 0; i++) { g.player.hp = 3; g.step({ move: Math.abs(a.x - g.player.x) > 1 ? Math.sign(a.x - g.player.x) : 0 }); if (a.state === "tell") stood = i; if (a.state === "stir" && a.crowded) assert(a.timer <= L.trodden, "Trodden on, it stirs longer"); } assert(stood > 0 && stood < 200, `Chased from ${x} the Leech never stands (${stood})`); }
+    // Stretched out it can be walked through; standing, it hurts to touch.
+    for (const [state, timer, hp] of [["spent", 4, 3], ["tell", 20, 2]]) { const g = run(home, 640, 320, true), a = g.room.actors[0]; a.state = state; a.timer = timer; a.face = 1; a.far = 80; g.player.place(a.x + (state === "spent" ? 30 : 0), 320); g.step({ move: 0 }); assert.equal(g.player.hp, hp, `Touching the Leech in ${state}`); }
+    // Standing, its tight hide turns a cut; stretched out, a cut goes in.
+    for (const [state, cut] of [["tell", false], ["spent", true]]) { const g = run(home, 560, 320, true), a = g.room.actors[0]; Object.assign(a, { state, timer: 14, face: -1, far: 60 }); g.player.place(a.x - 18, 320); g.player.b.facing = 1; g.player.invul = 60; let rang = false; for (let i = 0; i < 10; i++) { g.step({ move: 0, command: i === 0 ? "attack" : null }); rang ||= a.ward > 0; } assert(a.hp < L.hp === cut && rang === !cut, `A cut on the Leech in ${state}`); }
+    // A pogo goes in anywhere along its back.
+    for (const at of [16, 44, 74]) { const g = run(home, 640, 320, true), a = g.room.actors[0]; Object.assign(a, { state: "spent", timer: 2, face: 1, far: 88 }); g.step({ move: 0 }); g.player.place(a.x + at, 296); g.player.b.grounded = false; for (let i = 0; i < 16; i++) g.step({ move: 0, down: true, command: i === 0 ? "attack" : undefined }); assert(a.hp < L.hp, `A pogo ${at} px along its back goes in`); }
+    // Nobody is trapped: walking straight through the channel, either way, is lunged at but never held.
+    const loud = { runs: 0, free: 0, early: 0 };
+    for (const kind of ["mash", "hop", "pogo"]) for (let x = 484; x <= 708; x += 16) for (const cool of [0, 20, 40]) { const g = run(home, x, 320, true); g.room.actors[0].cool = cool; const r = mindless(g, kind, "lunge"); loud.runs++; if (r.won && !r.hurt) loud.free++; if (r.won && !r.blows) loud.early++; }
+    const duel = {};
+    for (const [from, x] of [["west", 440], ["east", 736]]) { const d = hubDriver(run(home, x, 320, true), { soulFree: true }); duel[from] = mawFoes(d).leech("leech-channel"); duel[from].ticks = d.game.tick; assert.equal(d.game.player.hp, 3, `The Leech's fight from the ${from} costs no Ward`); }
+    out.leech = { stir: L.stir, tell: L.tell, spent: L.spent, reach: [lo, hi], lunges, answers, loud, duel };
+    assert.equal(loud.early, 0, `The Leech is felled before it ever lunges in ${loud.early} of ${loud.runs}`);
+    assert(loud.free <= loud.runs * 0.1, `A fight that never watches it costs no Ward in ${loud.free} of ${loud.runs}`);
+  }
+  // Every tick of whole cycles of both draws: finite, no larger than each should be; and what is drawn of
+  // each blow reaches as far as it hurts, no further than a few pixels more.
+  out.drawn = {};
+  for (const [key, id, x, feet, draw, wide, tall, blow] of [["crawler", "rib-walk", 556, 296, drawRibCrawler, 66, 42, biteBox], ["leech", "cistern-steps-foot", 540, 320, drawCisternLeech, 112, 48, lungeBox]]) {
+    const g = run(id, x, feet, true), m = g.room.actors[0]; let most = 0, rects = 0, blows = 0, off = 0;
+    for (let i = 0; i < 900; i++) {
+      g.player.hp = 3; g.step({ move: 0 });
+      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9, area = 0, n = 0;
+      draw((x, y, w, h, c, mat) => { assert([x, y, w, h, ...c, mat.z, mat.e ?? 0].every(Number.isFinite) && w > 0 && h > 0, `${key}: a pixel is not finite in ${m.state} ${m.timer}`); if (mat.z >= 0.1499) { x0 = Math.min(x0, x); x1 = Math.max(x1, x + w); y0 = Math.min(y0, y); y1 = Math.max(y1, y + h); } area += w * h; n++; }, m, g.tick);
+      assert(x1 - x0 <= wide && y1 - y0 <= tall && area < 2600, `${key}: ${x1 - x0}x${y1 - y0}, ${area} px drawn in ${m.state} ${m.timer}`); most = Math.max(most, area); rects = Math.max(rects, n);
+      const b = blow(m); if (b) { blows++; const d = m.face > 0 ? x1 - (b.x + b.w) : b.x - x0; off = Math.max(off, Math.abs(d)); assert(d >= -2 && d <= 7 || key === "leech" && m.timer < LEECH.fall, `${key}: drawn ${d} px past its blow in ${m.state} ${m.timer}`); }
+    }
+    assert(blows > 5, `${key} never struck`); out.drawn[key] = { most, rects, off };
+  }
+  assert(crawlerShut && leechBox);
+  return out;
+}
 
 // The cistern (4.10b): deep water drowns and gives the Vessel back; the way over it works both ways with
 // the lever untouched; Up pulls it once, saved on that tick; the water falls without jumping; dry, the

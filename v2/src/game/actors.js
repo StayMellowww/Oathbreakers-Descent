@@ -12,6 +12,7 @@ import { BAILIFF, SCARAB, bailiffShielded, bailiffThink, scarabHarmless, scarabT
 import { CUSTODIAN, custodianThink } from "./cloister-actors.js";
 import { MIRROR_MOTH, SENTRY, mirrorMothGone, mirrorMothHarmless, mirrorMothInit, mirrorMothThink, sentryBox, sentryHelmed, sentryShielded, sentryThink } from "./gardens-actors.js";
 import { CENSER_MOTH, PENITENT, censerMothHarmless, censerMothInit, censerMothShielded, censerMothThink, penitentBox, penitentHelmed, penitentShielded, penitentThink } from "./sanctum-actors.js";
+import { CRAWLER, LEECH, crawlerBox, crawlerHarmless, crawlerShut, crawlerThink, leechBox, leechHarmless, leechInit, leechThink, leechTight, leechUnder } from "./maw-actors.js";
 import { V as OBEDIAH, OBEDIAH_FRAME, obediahDefeated, obediahGuarded, obediahHarmless, obediahInit, obediahSpend, obediahThink } from "./obediah.js";
 import { V as SYRINX, SYRINX_FRAME, syrinxDefeated, syrinxFallen, syrinxGuarded, syrinxHarmless, syrinxInit, syrinxSpend, syrinxThink } from "./syrinx.js";
 import { V as IGNIS, IGNIS_FRAME, ignisDefeated, ignisFallen, ignisGuarded, ignisHarmless, ignisShielded, ignisHelmed, ignisInit, ignisSpend, ignisThink } from "./ignis.js";
@@ -51,6 +52,12 @@ export const KINDS = {
   // harmless while its censer drags it down.
   penitent: { w: PENITENT.w, h: PENITENT.h, hp: PENITENT.hp, contact: 1, heavy: true, think: penitentThink, box: penitentBox, helm: penitentHelmed, shield: penitentShielded },
   "censer-moth": { w: CENSER_MOTH.w, h: CENSER_MOTH.h, hp: CENSER_MOTH.hp, contact: 1, heavy: true, kinematic: true, think: censerMothThink, init: censerMothInit, harmless: censerMothHarmless, shield: censerMothShielded, helm: censerMothShielded },
+  // The Maw's enemies (4.10c, maw-actors.js). 4 Oathblade hits each. The Crawler's ribs turn every blow
+  // while they are shut, and it is harmless with its teeth in the floor; the Leech is out of reach under
+  // the water, and harmless there and while it lies spent; standing, its hide
+  // turns blows.
+  "rib-crawler": { w: CRAWLER.w, h: CRAWLER.h, hp: CRAWLER.hp, contact: 1, heavy: true, think: crawlerThink, box: crawlerBox, shield: crawlerShut, helm: crawlerShut, harmless: crawlerHarmless },
+  "cistern-leech": { w: LEECH.w, h: LEECH.h, hp: LEECH.hp, contact: 1, heavy: true, kinematic: true, think: leechThink, init: leechInit, box: leechBox, harmless: leechHarmless, guarded: leechUnder, shield: leechTight, helm: leechTight },
   aurelia: { w: A.standing[0], h: A.standing[1], hp: A.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: AURELIA_FRAME, init: aureliaInit, think: aureliaThink, onDeath: aureliaDefeated, fallen: aureliaFall,
     guarded: a => a.state === "dormant", spend: aureliaSpend, claim: true },

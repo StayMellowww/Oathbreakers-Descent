@@ -19,7 +19,7 @@ const clamp = t => Math.max(0, Math.min(1, t)), ease = t => t * t * (3 - 2 * t),
 const hash = n => { const s = Math.sin(n * 127.1) * 43758.5; return s - Math.floor(s); };
 
 // A little canvas in the actor's own frame (x ahead, h up), laid down in runs of one colour.
-function canvas() {
+export function canvas() {
   const px = new Map(), key = (x, h) => Math.round(x) + 512 + (Math.round(h) + 256) * 1024;
   const set = (x, h, col, e = 0.08) => px.set(key(x, h), [col, e]), get = (x, h) => px.get(key(x, h));
   const flush = (rect, ax, feet, f, z, flash) => {
@@ -38,9 +38,11 @@ function canvas() {
   };
   // Every empty pixel that touches the figure.
   const outline = () => { const edge = []; for (const k of px.keys()) for (const d of [1, -1, 1024, -1024]) if (!px.has(k + d)) edge.push(k + d); for (const k of edge) px.set(k, [INK, 0]); };
-  return { set, get, flush, outline };
+  // Nothing below this height (a floor, a waterline).
+  const clip = low => { for (const k of px.keys()) if (Math.floor(k / 1024) - 256 < low) px.delete(k); };
+  return { set, get, flush, outline, clip };
 }
-const line = (p, q, put) => { const n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) * 1.5)); for (let i = 0; i <= n; i++) put(mix(p[0], q[0], i / n), mix(p[1], q[1], i / n), i / n); };
+export const line = (p, q, put) => { const n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) * 1.5)); for (let i = 0; i <= n; i++) put(mix(p[0], q[0], i / n), mix(p[1], q[1], i / n), i / n); };
 
 // ---- Wax Penitent --------------------------------------------------------------------------------
 

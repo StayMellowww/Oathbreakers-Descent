@@ -369,6 +369,22 @@ async function capture() {
     ["maw-walk-east", "Rib Walk: the arch door and the stair down to the floor", "hub:rib-walk:940:248"],
     ["maw-walk", "Rib Walk: under the great ribs, the breach behind", "hub:rib-walk:600:296"],
     ["maw-walk-west", "Rib Walk: the linen dock and the cartway's gate", "hub:rib-walk:180:272"],
+    ["maw-crawler-walk", "Rib Walk: the Rib Crawler on its beat", "hub:rib-walk:480:296:t60"],
+    ["maw-crawler-open", "Rib Walk: the cage springing open", "hub:rib-walk:536:296:t1:foe-tell-9"],
+    ["maw-crawler-tell", "Rib Walk: the cage open over the Vessel, its plate the upper lip", "hub:rib-walk:536:296:t1:foe-tell-30"],
+    ["maw-crawler-snap", "Rib Walk: the bite, thrown on its teeth", "hub:rib-walk:536:296:t1:foe-snap-4"],
+    ["maw-crawler-rung", "Rib Walk: a blow turned by its shut ribs", "hub:rib-walk:536:296:t1:foe-tell-2:cut"],
+    ["maw-crawler-stuck", "Rib Walk: its teeth in the floor, back legs in the air", "hub:rib-walk:500:296:t1:foe-stuck-20"],
+    ["maw-crawler-rise", "Rib Walk: pulling free", "hub:rib-walk:536:296:t1:foe-rise-7"],
+    ["maw-leech-under", "The channel: the Leech, a ringed hump in the water", "hub:cistern-steps-foot:500:320:t30:dry"],
+    ["maw-leech-stir", "The channel: it stirs", "hub:cistern-steps-foot:530:320:t1:dry:foe-stir-8"],
+    ["maw-leech-rise", "The channel: the column coming up through the hump", "hub:cistern-steps-foot:530:320:t1:dry:foe-tell-7"],
+    ["maw-leech-tell", "The channel: it stands, its head drawn back", "hub:cistern-steps-foot:530:320:t1:dry:foe-tell-26"],
+    ["maw-leech-turned", "The channel: a blow slides off its standing hide", "hub:cistern-steps-foot:564:320:t1:dry:foe-tell-22:cut"],
+    ["maw-leech-fall", "The channel: over and down", "hub:cistern-steps-foot:530:320:t1:dry:foe-lunge-2"],
+    ["maw-leech-lunge", "The channel: the lunge along the floor", "hub:cistern-steps-foot:530:320:t1:dry:foe-lunge-9"],
+    ["maw-leech-spent", "The channel: it lies stretched out", "hub:cistern-steps-foot:530:320:t1:dry:foe-spent-24"],
+    ["maw-leech-sink", "The channel: drawing back under", "hub:cistern-steps-foot:530:320:t1:dry:foe-sink-8"],
     ["maw-head", "Cistern Steps: the way in and the corbelled slab", "hub:cistern-steps:560:144"],
     ["maw-head-bridge", "Cistern Steps: the broken bridge over the open shaft", "hub:cistern-steps:300:192"],
     ["maw-head-floor", "Cistern Steps: fallen to the shaft's floor, the ledges back up", "hub:cistern-steps:470:296"],
@@ -946,7 +962,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "ignis", "ignis-open", "syrinx", "syrinx-burst", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "ignis", "ignis-open", "syrinx", "syrinx-burst", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -959,6 +975,7 @@ async function capture() {
     // The Sanctum's two widest views of candles: the aisle between its banks, and the Pyre Altar.
     sanctum: "hub:votive-aisle:420:296", "sanctum-altar": "hub:pyre-altar:400:248", "sanctum-penitent": "hub:votive-aisle:520:296", "sanctum-moth": "hub:candle-tiers:512:176",
     // The Maw's widest breach and its bones; and the cistern from the tick its lever is pulled (4.10b).
+    "maw-crawler": "hub:rib-walk:540:296", "maw-leech": "hub:cistern-steps-foot:520:320:dry",
     maw: "hub:rib-walk:600:296", "maw-drain": "hub:cistern-steps-foot:492:152:pull2",
     // Ignis, phase two and live from Votive Hands; and the great heart opening.
     ignis: "ignis:hands:handsTell:2:250:p2", "ignis-open": "ignis:open:open:2:250",

@@ -206,6 +206,18 @@ export const FOLEY = {
   "censer-tell": (a) => { for (let i = 0; i < 6; i++) a.tone(1180 + i * 70, .018, i * .07, .05, "square", a.combat); a.glide(110, 190, .04, 0, .6, "triangle"); },
   "censer-swing": (a) => { a.hiss(800, 2600, .12, .24); a.glide(260, 140, .05, 0, .24, "triangle"); },
   "censer-spent": (a) => { a.tone(330, .06, 0, .3, "sine", a.combat); a.tone(880, .03, 0, .2, "sine", a.combat); a.hiss(1600, 400, .06, .12); },
+  // 4.10c: the Rib Crawler (dry ribs ticking open, a clap of bone on stone, a scrape as it pulls free) and
+  // the Cistern Leech (bubbles, a wet pull upward, a rush along the water, a slap, a gulp as it goes under).
+  "crawler-tell": (a) => { for (let i = 0; i < 6; i++) a.tone(420 + i * 65, .03, i * .045, .04, "square", a.combat); a.hiss(1800, 700, .04, .3); },
+  "crawler-snap": (a) => { a.tone(190, .1, .05, .07, "square", a.combat); a.hiss(3200, 400, .16, .12); a.glide(150, 60, .12, .05, .16, "triangle"); },
+  "crawler-free": (a) => { a.hiss(500, 1500, .05, .2); for (const t of [.05, .12]) a.tone(360, .025, t, .04, "square", a.combat); },
+  "leech-stir": (a) => { for (const [i, t] of [0, .06, .13, .18].entries()) a.glide(180 + i * 40, 330 + i * 50, .035, t, .05, "sine"); },
+  "leech-splash": (a) => { a.hiss(700, 300, .08, .1); a.tone(92, .05, 0, .08, "sine", a.combat); },
+  "leech-slick": (a) => { a.hiss(1100, 260, .12, .12); a.glide(150, 70, .08, 0, .12, "sine"); },
+  "leech-tell": (a) => { a.hiss(400, 1300, .08, .4); a.glide(70, 175, .07, 0, .6, "triangle"); },
+  "leech-lunge": (a) => { a.hiss(900, 2600, .14, .26); a.glide(210, 80, .08, 0, .24, "triangle"); },
+  "leech-spent": (a) => { a.hiss(1500, 250, .11, .16); a.glide(110, 50, .1, 0, .18, "sine"); },
+  "leech-sink": (a) => { a.hiss(900, 250, .05, .24); a.glide(240, 90, .04, .04, .2, "sine"); },
   // 4.9d: Ignis. Iron, breath and a low sung line: a chain drawn tight for the swing, a rising hum for the
   // light, one low bell stroke for the hands, a long note for the call. The Hush takes the sound away. The
   // tells, the call, the weeping and the snap of her head stay procedural; the rest are recorded (4.9f).

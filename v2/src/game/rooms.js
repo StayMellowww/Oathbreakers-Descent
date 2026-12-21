@@ -544,6 +544,8 @@ const layouts = {
       3: { to: "candle-tiers", door: 2, mode: "enter", face: 1, latch: "2-6", latchSide: true },
     },
     climbs: [],
+    // The Rib Crawler (4.10c), between the two drops from the ledges.
+    actors: [{ id: "crawler-ribs", kind: "rib-crawler", x: 576, feet: 296, face: -1, patrol: [532, 616] }],
   },
   "cistern-steps": {
     name: "Cistern Steps", grid: cisternStepsGrid, art: "maw", wing: 2, below: "cistern-steps-foot",
@@ -560,6 +562,8 @@ const layouts = {
     lever: { id: "cistern", x: 492, feet: 152 },
     flood: { lever: "cistern", x0: 208, x1: 464, line: 176, bed: 320, ticks: 190 },
     climbs: [],
+    // The Cistern Leech (4.10c), in the channel, once the cistern has run out through it.
+    actors: [{ id: "leech-channel", kind: "cistern-leech", x: 600, feet: 320, face: -1, patrol: [560, 628] }],
   },
   "low-channel": {
     name: "The Low Channel", grid: lowChannelGrid, art: "maw", wing: 2,
