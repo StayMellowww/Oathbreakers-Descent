@@ -1022,3 +1022,4 @@
 - 4.10c tuning after critics: the Crawler opens at 20 px, not 26, and is stuck 50 ticks, not 58. The Leech has 80 HP, not 60, turns blows while it stands, lies spent 48 ticks, not 56, and stands after being crowded for 40 ticks.
 - `capture.mjs` gained 16 scenes (`maw-crawler-*`, `maw-leech-*`) and the `maw-crawler` and `maw-leech` profiles; hub stages take `cut`.
 - The owner approved 4.10c (2026-12-20).
+- 4.10d: V1 Vorag traced (`tools/trace-v1-vorag.mjs`) and his V2 design proposed. [Design](../docs/design/VORAG.md)

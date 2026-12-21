@@ -1,0 +1,1217 @@
+{
+ "name": "Vorag (V1)",
+ "source": "src/game/bosses/vorag.js at 538773c",
+ "tickRate": 60,
+ "arena": {
+  "left": 984,
+  "right": 1368,
+  "top": 88,
+  "floor": 216,
+  "width": 384,
+  "height": 128,
+  "note": "Arena-local x from the left wall, rise above the floor; V2 scales distances by 4/3"
+ },
+ "boss": {
+  "hp": 168,
+  "body": [
+   109,
+   99
+  ],
+  "startX": 260,
+  "staggerThreshold": 24,
+  "hittable": "only in recovery or stagger",
+  "movement": "as traced",
+  "phaseTwoAt": "50% HP",
+  "order": "fixed list, each move under Gluttony's signature rite"
+ },
+ "player": {
+  "body": [
+   10,
+   20
+  ],
+  "stance": "standing still, no input",
+  "weapon": "Oathblade",
+  "relics": 7
+ },
+ "runs": [
+  {
+   "standX": 56,
+   "transitionAt": 1033,
+   "endTick": 2334,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "ladle",
+     "name": "Ladle",
+     "tellStart": 59,
+     "tell": 33,
+     "active": 10,
+     "recovery": 66,
+     "firstActive": 92,
+     "lastActive": 101,
+     "hazardIds": [
+      "ladle"
+     ],
+     "reach": [
+      224,
+      14,
+      260,
+      20
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 169,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 202,
+     "lastActive": 279,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "gulp",
+     "name": "Gulp",
+     "tellStart": 347,
+     "tell": 36,
+     "active": 36,
+     "recovery": 66,
+     "firstActive": 383,
+     "lastActive": 418,
+     "hazardIds": [
+      "gulp-first"
+     ],
+     "reach": [
+      210,
+      52,
+      242,
+      84
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 486,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 519,
+     "lastActive": 596,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "skull-volley",
+     "name": "Skull Volley",
+     "tellStart": 664,
+     "tell": 33,
+     "active": 48,
+     "recovery": 66,
+     "firstActive": 697,
+     "lastActive": 744,
+     "hazardIds": [
+      "skull-n"
+     ],
+     "reach": [
+      76,
+      1,
+      213,
+      84
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 812,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 845,
+     "lastActive": 922,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "spill",
+     "name": "Spill",
+     "tellStart": 1082,
+     "tell": 40,
+     "active": 36,
+     "recovery": 66,
+     "firstActive": 1122,
+     "lastActive": 1157,
+     "hazardIds": [
+      "bile-n"
+     ],
+     "reach": [
+      2,
+      0,
+      132,
+      8
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 1225,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 1258,
+     "lastActive": 1335,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "gulp",
+     "name": "Gulp",
+     "tellStart": 1403,
+     "tell": 36,
+     "active": 36,
+     "recovery": 66,
+     "firstActive": 1439,
+     "lastActive": 1474,
+     "hazardIds": [
+      "gulp-second",
+      "gulp-first"
+     ],
+     "reach": [
+      210,
+      52,
+      242,
+      84
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 1542,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 1575,
+     "lastActive": 1652,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "skull-volley",
+     "name": "Skull Volley",
+     "tellStart": 1720,
+     "tell": 33,
+     "active": 48,
+     "recovery": 66,
+     "firstActive": 1753,
+     "lastActive": 1800,
+     "hazardIds": [
+      "skull-n"
+     ],
+     "reach": [
+      76,
+      1,
+      213,
+      84
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 1868,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 1901,
+     "lastActive": 1978,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "ladle",
+     "name": "Ladle",
+     "tellStart": 2046,
+     "tell": 33,
+     "active": 10,
+     "recovery": 66,
+     "firstActive": 2079,
+     "lastActive": 2088,
+     "hazardIds": [
+      "ladle"
+     ],
+     "reach": [
+      224,
+      14,
+      260,
+      20
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 2156,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 2189,
+     "lastActive": 2266,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 202,
+     "id": "bile-tide-0",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 519,
+     "id": "bile-tide-0",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 845,
+     "id": "bile-tide-0",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1122,
+     "id": "bile-1-0",
+     "damage": 4,
+     "phase": 2
+    },
+    {
+     "tick": 1258,
+     "id": "bile-tide-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1575,
+     "id": "bile-tide-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1901,
+     "id": "bile-tide-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2189,
+     "id": "bile-tide-0",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 192,
+   "transitionAt": 1033,
+   "endTick": 2334,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "ladle",
+     "name": "Ladle",
+     "tellStart": 59,
+     "tell": 33,
+     "active": 10,
+     "recovery": 66,
+     "firstActive": 92,
+     "lastActive": 101,
+     "hazardIds": [
+      "ladle"
+     ],
+     "reach": [
+      224,
+      14,
+      260,
+      20
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 169,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 202,
+     "lastActive": 279,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "gulp",
+     "name": "Gulp",
+     "tellStart": 347,
+     "tell": 36,
+     "active": 36,
+     "recovery": 66,
+     "firstActive": 383,
+     "lastActive": 418,
+     "hazardIds": [
+      "gulp-first"
+     ],
+     "reach": [
+      210,
+      52,
+      242,
+      84
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 486,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 519,
+     "lastActive": 596,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "skull-volley",
+     "name": "Skull Volley",
+     "tellStart": 664,
+     "tell": 33,
+     "active": 48,
+     "recovery": 66,
+     "firstActive": 697,
+     "lastActive": 744,
+     "hazardIds": [
+      "skull-n"
+     ],
+     "reach": [
+      76,
+      1,
+      213,
+      84
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 812,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 845,
+     "lastActive": 922,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "spill",
+     "name": "Spill",
+     "tellStart": 1082,
+     "tell": 40,
+     "active": 36,
+     "recovery": 66,
+     "firstActive": 1122,
+     "lastActive": 1157,
+     "hazardIds": [
+      "bile-n"
+     ],
+     "reach": [
+      116,
+      0,
+      268,
+      8
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 1225,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 1258,
+     "lastActive": 1335,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "gulp",
+     "name": "Gulp",
+     "tellStart": 1403,
+     "tell": 36,
+     "active": 36,
+     "recovery": 66,
+     "firstActive": 1439,
+     "lastActive": 1474,
+     "hazardIds": [
+      "gulp-second",
+      "gulp-first"
+     ],
+     "reach": [
+      210,
+      52,
+      242,
+      84
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 1542,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 1575,
+     "lastActive": 1652,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "skull-volley",
+     "name": "Skull Volley",
+     "tellStart": 1720,
+     "tell": 33,
+     "active": 48,
+     "recovery": 66,
+     "firstActive": 1753,
+     "lastActive": 1800,
+     "hazardIds": [
+      "skull-n"
+     ],
+     "reach": [
+      76,
+      1,
+      213,
+      84
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 1868,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 1901,
+     "lastActive": 1978,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "ladle",
+     "name": "Ladle",
+     "tellStart": 2046,
+     "tell": 33,
+     "active": 10,
+     "recovery": 66,
+     "firstActive": 2079,
+     "lastActive": 2088,
+     "hazardIds": [
+      "ladle"
+     ],
+     "reach": [
+      224,
+      14,
+      260,
+      20
+     ],
+     "bossX": 260,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 2156,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 2189,
+     "lastActive": 2266,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 260,
+     "face": -1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 202,
+     "id": "bile-tide-160",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 519,
+     "id": "bile-tide-160",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 845,
+     "id": "bile-tide-160",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1122,
+     "id": "bile-1-0",
+     "damage": 4,
+     "phase": 2
+    },
+    {
+     "tick": 1258,
+     "id": "bile-tide-160",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1575,
+     "id": "bile-tide-160",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1901,
+     "id": "bile-tide-160",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2189,
+     "id": "bile-tide-160",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 316,
+   "transitionAt": 1046,
+   "endTick": 2347,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "ladle",
+     "name": "Ladle",
+     "tellStart": 59,
+     "tell": 33,
+     "active": 10,
+     "recovery": 66,
+     "firstActive": 92,
+     "lastActive": 101,
+     "hazardIds": [
+      "ladle"
+     ],
+     "reach": [
+      260,
+      14,
+      296,
+      20
+     ],
+     "bossX": 260,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 182,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 215,
+     "lastActive": 292,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 164,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "gulp",
+     "name": "Gulp",
+     "tellStart": 360,
+     "tell": 36,
+     "active": 36,
+     "recovery": 66,
+     "firstActive": 396,
+     "lastActive": 431,
+     "hazardIds": [
+      "gulp-first"
+     ],
+     "reach": [
+      182,
+      52,
+      214,
+      84
+     ],
+     "bossX": 164,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 499,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 532,
+     "lastActive": 609,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 164,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "skull-volley",
+     "name": "Skull Volley",
+     "tellStart": 677,
+     "tell": 33,
+     "active": 48,
+     "recovery": 66,
+     "firstActive": 710,
+     "lastActive": 757,
+     "hazardIds": [
+      "skull-n"
+     ],
+     "reach": [
+      211,
+      1,
+      348,
+      84
+     ],
+     "bossX": 164,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 825,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 858,
+     "lastActive": 935,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 164,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 0,
+     "id": "spill",
+     "name": "Spill",
+     "tellStart": 1095,
+     "tell": 40,
+     "active": 36,
+     "recovery": 66,
+     "firstActive": 1135,
+     "lastActive": 1170,
+     "hazardIds": [
+      "bile-n"
+     ],
+     "reach": [
+      240,
+      0,
+      382,
+      8
+     ],
+     "bossX": 164,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 1238,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 1271,
+     "lastActive": 1348,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 164,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "gulp",
+     "name": "Gulp",
+     "tellStart": 1416,
+     "tell": 36,
+     "active": 36,
+     "recovery": 66,
+     "firstActive": 1452,
+     "lastActive": 1487,
+     "hazardIds": [
+      "gulp-second",
+      "gulp-first"
+     ],
+     "reach": [
+      182,
+      52,
+      214,
+      84
+     ],
+     "bossX": 164,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 1555,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 1588,
+     "lastActive": 1665,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 164,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "skull-volley",
+     "name": "Skull Volley",
+     "tellStart": 1733,
+     "tell": 33,
+     "active": 48,
+     "recovery": 66,
+     "firstActive": 1766,
+     "lastActive": 1813,
+     "hazardIds": [
+      "skull-n"
+     ],
+     "reach": [
+      211,
+      1,
+      348,
+      84
+     ],
+     "bossX": 164,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 1881,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 1914,
+     "lastActive": 1991,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 164,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "ladle",
+     "name": "Ladle",
+     "tellStart": 2059,
+     "tell": 33,
+     "active": 10,
+     "recovery": 66,
+     "firstActive": 2092,
+     "lastActive": 2101,
+     "hazardIds": [
+      "ladle"
+     ],
+     "reach": [
+      164,
+      14,
+      200,
+      20
+     ],
+     "bossX": 164,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-gluttony",
+     "name": "Bile Core Radiation",
+     "tellStart": 2169,
+     "tell": 33,
+     "active": 78,
+     "recovery": 66,
+     "firstActive": 2202,
+     "lastActive": 2279,
+     "hazardIds": [
+      "bile-mote-n",
+      "bile-tide-n"
+     ],
+     "reach": [
+      0,
+      -24,
+      376,
+      54
+     ],
+     "bossX": 164,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 165,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 215,
+     "id": "bile-tide-320",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 532,
+     "id": "bile-tide-320",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 744,
+     "id": "skull-1",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 858,
+     "id": "bile-tide-320",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1135,
+     "id": "bile-1-0",
+     "damage": 4,
+     "phase": 2
+    },
+    {
+     "tick": 1271,
+     "id": "bile-tide-320",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1588,
+     "id": "bile-tide-320",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1800,
+     "id": "skull-1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 1914,
+     "id": "bile-tide-320",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2202,
+     "id": "bile-tide-320",
+     "damage": 1,
+     "phase": 2
+    }
+   ]
+  }
+ ]
+}
