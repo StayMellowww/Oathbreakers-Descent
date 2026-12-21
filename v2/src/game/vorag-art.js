@@ -1,21 +1,14 @@
 // Vorag, drawn in code from his lock (refs/locked/vorag-turn.png, with its notes) and the four pose studies
-// (docs/reviews/m04/maw/vorag/refs; 4.10d): a long, low, soot-dark beast, one blunt heavy head, two arms and
-// no hind legs. Tomb lids of uneven height stand along his spine, one gone and one broken; pale rib tips run
-// beside them. Dull ochre wax on his shoulders, a frayed stole, a thin broken chain. His mouth is one shut
-// line unless he is biting, and his teeth are wide, worn blocks.
+// (docs/reviews/m04/maw/vorag/refs; 4.10d): a long, low, heavy beast with a blunt head, two arms and no hind
+// legs. This file poses him, lays him over the stone and out of the water, and draws what flies about him;
+// vorag-sculpt.js gives him his body.
 import { ARENA, V, isDry, isLying, isReared, lashLive, lashReach, lashedFor, reachOf, thick, upBy, voragHidden } from "./vorag.js";
 import { hash } from "./materials.js";
+import { GLOW, H, OH, OX, PALETTE, W, grid, sculpt } from "./vorag-sculpt.js";
 
 const F = ARENA.floor, FLASH = [0.95, 0.93, 1.0], DULL = [0.36, 0.34, 0.47];
-const COL = [null,
-  /* 1 ink */ [0.035, 0.03, 0.06], /* 2 hide */ [0.165, 0.145, 0.235], /* 3 hide lit */ [0.30, 0.275, 0.41], /* 4 hide dark */ [0.10, 0.085, 0.155],
-  /* 5 rim */ [0.47, 0.45, 0.58], /* 6 belly */ [0.215, 0.185, 0.27], /* 7 belly dark */ [0.12, 0.10, 0.17],
-  /* 8 stone */ [0.34, 0.33, 0.46], /* 9 stone lit */ [0.56, 0.55, 0.70], /* 10 stone dark */ [0.20, 0.19, 0.31],
-  /* 11 bone */ [0.80, 0.75, 0.66], /* 12 bone dark */ [0.47, 0.43, 0.44], /* 13 throat */ [0.022, 0.016, 0.035],
-  /* 14 wax */ [0.50, 0.39, 0.22], /* 15 wax lit */ [0.70, 0.57, 0.33], /* 16 wax dark */ [0.31, 0.235, 0.19],
-  /* 17 stole */ [0.62, 0.58, 0.62], /* 18 stole dark */ [0.38, 0.35, 0.44], /* 19 iron */ [0.42, 0.40, 0.52]];
-const GLOW = { 5: 0.14, 9: 0.16, 11: 0.2, 15: 0.08 };
-const WATER = [0.12, 0.13, 0.25], SHEEN = [0.50, 0.52, 0.76], FOAM = [0.76, 0.78, 0.95], DUST = [0.48, 0.46, 0.62], BONE = COL[11];
+const INK = [0.035, 0.03, 0.06], STONE = [0.34, 0.33, 0.46], STONE_LIT = [0.56, 0.55, 0.70], STONE_DARK = [0.20, 0.19, 0.31], BONE = [0.80, 0.75, 0.66];
+const WATER = [0.12, 0.13, 0.25], SHEEN = [0.50, 0.52, 0.76], FOAM = [0.76, 0.78, 0.95], DUST = [0.48, 0.46, 0.62];
 const clamp = (t, lo = 0, hi = 1) => Math.max(lo, Math.min(hi, t)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t);
 const mixAll = (a, b, t) => (a === null || b === null ? a ?? b : Array.isArray(a) ? a.map((v, i) => mixAll(v, b[i], t)) : typeof a === "object" ? Object.fromEntries(Object.keys(a).map(k => [k, mixAll(a[k], b[k], t)])) : mix(a, b, t));
 
@@ -77,7 +70,7 @@ export function voragPose(a, tick = 0) {
       const b = breach(a.high);
       if (t > V.rising.active) return mixAll({ ...b, gape: 0 }, lying(a.reach), ease(clamp((t - V.rising.active) / V.rising.fall)));
       const low = a.high * 0.75 * (1 - clamp(0.55 + t / 9)), p = copy(b);
-      for (const s of p.spine) s[1] -= low; p.head[1] -= low; if (t > 6) p.gape = mix(0.75, 0, clamp((t - 6) / 3)); return p;
+      for (const s of p.spine) s[1] -= low; p.head[1] -= low; if (t > 5) p.gape = mix(0.75, 0, ease(clamp((t - 5) / 5))); return p;
     }
     case "retchTell": {
       if (a.wading && !full) return sunk(wade(mixAll(QUIET, HEAVE, ease(clamp((t - 6) / 10))), t > 10 ? Math.abs(Math.sin((t - 10) / 10 * Math.PI)) : 0));
@@ -118,117 +111,11 @@ function wade(p, k) { const q = mixAll(p, p, 0); for (const s of q.spine) s[1] -
 // Turned about on the bed, squashed as he comes round.
 const turned = (p, k) => { const q = mixAll(p, p, 0), s = Math.max(0.35, k); for (const v of q.spine) v[0] = -60 + (v[0] + 60) * s; q.head[0] = -60 + (q.head[0] + 60) * s; for (const h of [q.near, q.far]) if (h) h[0] = -60 + (h[0] + 60) * s; return q; };
 
-// ---- The raster ----------------------------------------------------------------------------------
-const W = 400, H = 150, OX = 190, OH = 30, grid = new Uint8Array(W * H);
-const set = (x, h, k) => { x = Math.round(x) + OX; h = Math.round(h) + OH; if (x > 0 && x < W - 1 && h > 0 && h < H - 1) grid[h * W + x] = k; };
-const curve = (pts, n = 12) => {
-  const out = [];
-  for (let i = 0; i + 1 < pts.length; i++) {
-    const p = pts[Math.max(0, i - 1)], q = pts[i], r = pts[i + 1], s = pts[Math.min(pts.length - 1, i + 2)];
-    for (let j = 0; j < n; j++) { const t = j / n, f = k => 0.5 * (2 * q[k] + (r[k] - p[k]) * t + (2 * p[k] - 5 * q[k] + 4 * r[k] - s[k]) * t * t + (3 * q[k] - p[k] - 3 * r[k] + s[k]) * t ** 3); out.push([f(0), f(1), Math.max(1, mix(q[2], r[2], t))]); }
-  }
-  out.push(pts.at(-1)); return out;
-};
-const limb = (p, q, r0, r1, lit) => {
-  const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) * 1.3) + 1;
-  for (let i = 0; i <= n; i++) { const t = i / n, x = mix(p[0], q[0], t), h = mix(p[1], q[1], t), r = mix(r0, r1, t); for (let j = -Math.ceil(r); j <= r; j++) for (let k = -Math.ceil(r); k <= r; k++) if (k * k + j * j <= r * r + 0.4) { const l = (j - k * 0.4) / r; set(x + k, h + j, lit ? (l > 0.62 ? 3 : l < -0.45 ? 4 : 2) : l > 0.7 ? 2 : 4); } }
-};
-// One arm from the shoulder over a bent elbow to a broad hand of blunt claws.
-function arm(sh, hand, lit) {
-  // The elbow stands up and back, out of the line from shoulder to hand.
-  const dx = hand[0] - sh[0], dh = hand[1] - sh[1], l = Math.hypot(dx, dh) || 1, out = Math.max(3, 13 - l * 0.12);
-  const el = [sh[0] + dx * 0.5 - dh / l * out * 0.4, Math.max(hand[1] + 8, sh[1] + dh * 0.5 + Math.abs(dx) / l * out)];
-  limb(sh, el, 9, 6.5, lit); limb(el, [hand[0] - 3, hand[1] + 2], 5.8, 4, lit);
-  for (let k = -3; k <= 3; k++) set(el[0] + k * 0.6, el[1] - 2 - Math.abs(k) * 0.7, 4);
-  for (let i = 0; i < 4; i++) { const x = hand[0] - 5 + i * 4; limb([x - 1, hand[1] + 2], [x + 2, hand[1] + 0.6], 2, 1.4, lit); for (let k = 0; k < 4; k++) { set(x + 3 + k, hand[1] - (k > 1 ? 1 : 0), lit ? 11 : 12); if (k < 2) set(x + 3 + k, hand[1] + 1, 12); } }
-}
-// The lids along his spine: how far along (0 the tail, 1 the nape), how tall, how wide, lean; one is broken off.
-const LIDS = [[0.27, 5, 6, 0.3], [0.36, 8, 8, -0.1], [0.45, 7, 8, 0.35], [0.54, 14, 11, 0.05], [0.72, 17, 13, -0.12], [0.82, 9, 12, 0.2, 1], [0.93, 19, 13, 0.1]];
-function lid(x, h, nx, nh, [, tall, wide, lean, broken], i) {
-  const g = Math.atan2(nx, nh) + lean, ux = Math.sin(g), uh = Math.cos(g), hw = wide / 2;
-  for (let v = -4; v <= tall; v += 0.5) for (let u = -hw; u <= hw; u += 0.5) {
-    const round = v > tall - hw ? Math.sqrt(Math.max(0, hw * hw - (v - tall + hw) ** 2)) : hw;
-    if (Math.abs(u) > round || (broken && v > tall - 4 - 3 * hash(Math.round(u * 2) >> 2, i))) continue;
-    const edge = u > round - 1.3 || v > tall - 1.3 - (hw - round) * 0.2, back = u < -round + 1.6;
-    // Shallow marks cut in the stone: a ring, and two worn lines of a name.
-    const cut = !broken && tall > 12 && (Math.abs(Math.hypot(u, v - tall + hw + 0.5) - hw * 0.48) < 0.5 || ((Math.abs(v - tall * 0.42) < 0.4 || Math.abs(v - tall * 0.24) < 0.4) && Math.abs(u) < hw * 0.55)), crack = Math.abs(u - 1.5 * Math.sin(v * 0.7 + i * 2)) < 0.4 && hash(i, Math.round(v) >> 1) > 0.55;
-    set(x + ux * v + uh * u, h + uh * v - ux * u, cut || crack ? 10 : edge ? 9 : back ? 10 : 8);
-  }
-}
-// The head: a heavy rounded skull and a deep jaw hung from (x, h), looking along g.
-function skull(x, h, g, gape) {
-  const up = g + gape * 0.42, low = g - gape * 0.62, open = gape > 0.04;
-  const put = (u, v, r, k) => set(x + u * Math.cos(r) - v * Math.sin(r), h + u * Math.sin(r) + v * Math.cos(r), k);
-  // Black between the jaws first.
-  if (open) for (let r = low; r <= up; r += 0.02) for (let d = 0; d < 26; d += 0.6) set(x + d * Math.cos(r), h + d * Math.sin(r), 13);
-  // The jaw: deep and round at the hinge, blunt at the chin.
-  for (let u = -9; u <= 27; u += 0.5) {
-    const deep = 9.5 * Math.sqrt(Math.max(0, 1 - ((u - 5) / 23) ** 4)), top = open ? 0 : -0.4 + 1.4 * Math.max(0, (6 - u) / 14);
-    for (let v = -deep; v <= top; v += 0.5) put(u, v, low, v < -deep + 1.6 ? 4 : v > top - 1 ? 7 : v < -deep * 0.55 ? 6 : 2);
-  }
-  // The skull: high at the back, a heavy brow, a broad blunt nose.
-  for (let u = -13; u <= 29; u += 0.5) {
-    const k = (u - 6) / 23.5, high = 14.5 * Math.pow(Math.max(0, 1 - Math.abs(k) ** 3.2), 0.6) * (1 - 0.18 * Math.max(0, k)) + (Math.abs(u - 6) < 5 ? 1.2 * (1 - Math.abs(u - 6) / 5) : 0), base = 3 * Math.max(0, (4 - u) / 16);
-    for (let v = -base; v <= high; v += 0.5) put(u, v, up, v > high - 1.2 ? 5 : v > high - 4.5 ? 3 : v < 2.2 ? 4 : hash(Math.round(u) >> 1, Math.round(v) >> 1) > 0.9 ? 4 : 2);
-  }
-  // The eye: an empty hollow under a brow that slopes down behind; no light in it.
-  for (let v = -3; v <= 3; v += 0.5) for (let u = -3.4; u <= 3.4; u += 0.5) if ((u / 3.4) ** 2 + (v / 2.8) ** 2 <= 1) put(8 + u, 7.4 + v, up, 13);
-  for (let u = -5; u <= 5; u += 0.5) { put(8 + u, 10.4 + u * 0.22, up, 3); put(8 + u, 4.2 + 0.08 * u * u, up, 4); }
-  for (const [u, v] of [[26, 7], [26.5, 6.5], [25.5, 7.4]]) put(u, v, up, 13);
-  // Folds of skin behind the jaw.
-  for (const d of [-6, -9.5]) for (let v = -6; v < 9; v += 0.5) put(d - 0.03 * v * v + 1, v, g, 4);
-  if (!open) {
-    for (let u = -7; u <= 28; u += 0.5) put(u, u < 4 ? -0.22 * (4 - u) : 0.1 * Math.sin(u * 0.4), g, 1);
-    for (const [u, n] of [[12, 2], [19, 3], [24, 2]]) for (let j = 0; j < n; j++) { put(u, -j, g, 11); put(u + 1, -j, g, 12); }
-    return;
-  }
-  // Worn blocks, no two alike, some gone.
-  for (const [u, w, n] of [[4, 4, 3], [11, 5, 4], [22, 6, 5]]) for (let i = 0; i < w; i += 0.5) for (let j = 0; j < n; j += 0.5) put(u + i, 0.5 - j, up, i > w - 1.2 || j > n - 1 ? 12 : 11);
-  for (const [u, w, n] of [[7, 5, 3], [16, 5, 4], [23, 4, 3]]) for (let i = 0; i < w; i += 0.5) for (let j = 0; j < n; j += 0.5) put(u + i, -0.5 + j, low, i > w - 1.2 ? 12 : 11);
-}
-function raster(p, { tail = false } = {}) {
-  grid.fill(0);
-  const pts = curve(p.spine), n = pts.length - 1;
-  const normal = i => { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(n, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [-(b[1] - a[1]) / l, (b[0] - a[0]) / l]; };
-  const at = t => { const i = Math.round(t * n); return [pts[i], normal(i)]; };
-  if (!tail && p.far) { const [[x, h]] = at(0.86); arm([x + 2, h - 2], p.far, false); }
-  // Lids first: they stand up behind the ridge.
-  LIDS.forEach((l, i) => { if (tail && i > 3) return; const [q, m] = at(tail ? [0.2, 0.36, 0.52, 0.66][i] : l[0]); lid(q[0] + m[0] * q[2] * 0.86, q[1] + m[1] * q[2] * 0.86, m[0], m[1], tail ? [0, 5, 6, 0.1] : l, i); });
-  // The body: a thick tube, lit along the back, ringed under the belly.
-  let run = 0;
-  for (let i = 0; i <= n; i++) {
-    const [x, h, r] = pts[i], [nx, nh] = normal(i), next = pts[Math.min(n, i + 1)], step = Math.hypot(next[0] - x, next[1] - h);
-    for (let s = 0; s < Math.max(1, step); s += 0.6) {
-      const cx = mix(x, next[0], s / (step || 1)), ch = mix(h, next[1], s / (step || 1)), ring = (run + s) % 7 < 1.1;
-      for (let v = -r; v <= r; v += 0.55) { const l = v / r; set(cx + nx * v, ch + nh * v, l > (tail ? 0.72 : 0.93) ? 5 : l > (tail ? 0.3 : 0.66) ? 3 : l < -0.4 ? (ring ? 7 : l < -0.86 ? 4 : 6) : hash(Math.round(cx) >> 1, Math.round(v) >> 1) > 0.93 ? 4 : 2); }
-    }
-    run += step;
-  }
-  // Rib tips down the flank, beside the lids.
-  for (let i = 0; i < (tail ? 6 : 13); i++) {
-    const [q, m] = at(tail ? 0.12 + i * 0.13 : 0.2 + i * 0.056), len = q[2] * (0.34 + 0.16 * hash(i, 4)), b = q[2] * 0.72;
-    for (let j = 0; j < len; j += 0.5) { const bend = (j / len) ** 2 * 3, x = q[0] + m[0] * (b - j) - m[1] * bend, h = q[1] + m[1] * (b - j) + m[0] * bend; set(x, h, j < 1.2 || j > len - 1.4 ? 12 : 11); if (j < len * 0.6) set(x - m[1], h + m[0], 12); }
-  }
-  if (tail) return;
-  skull(p.head[0], p.head[1], p.aim, p.gape);
-  // The wax poured on his shoulders, a stole under it and a broken chain: three separate things.
-  const [q, m] = at(0.9), on = d => [q[0] + m[0] * q[2] * d, q[1] + m[1] * q[2] * d];
-  // Run down in fat tongues of any length, thickest over the ridge, a drop at the end of each.
-  for (let k = -8; k <= 9; k += 0.5) {
-    const lobe = Math.floor((k + 20) / 3.2), mid = Math.abs(((k + 20) / 3.2) % 1 - 0.45), len = q[2] * (0.34 + 1.15 * hash(lobe, 6) ** 1.4 * (1 - Math.abs(k) / 13)) - mid * mid * 22;
-    for (let j = -1.6 + Math.abs(k) * 0.12; j < len; j += 0.5) set(q[0] + m[0] * (q[2] - j) + m[1] * k, q[1] + m[1] * (q[2] - j) - m[0] * k, j < 0.6 || (j > len - 2 && mid < 0.24) ? 15 : mid > 0.4 ? 16 : 14);
-  }
-  if (p.near) { const [[x, h, r]] = at(0.84); arm([x + 1, h - r * 0.35], p.near, true); }
-  const [bx, bh] = on(-0.1), low = Math.max(2, bh - 17);
-  for (let h = bh; h > low; h--) { const s = Math.sin(h * 0.3) * 0.8, w = h - low < 4 ? (Math.round(h) % 2 ? 1 : 3) : 4; for (let k = 0; k < w; k++) set(bx + 7 + s + k, h, k === 0 || Math.round(bh - h) % 6 === 3 ? 18 : 17); }
-  const [cx, ch] = on(-0.35);
-  for (let k = 0; k < 13; k++) set(cx - 4 + k, ch - Math.sin(k / 12 * Math.PI) * 5, k % 2 ? 19 : 10);
-  for (let j = 0; j < 5; j++) set(cx + 9, ch - 1 - j, j % 2 ? 19 : 10);
-}
+// ---- Laying him down -----------------------------------------------------------------------------
 // Lay it down at world x `ox`, facing f, over the stone and out of the water.
 function emit(rect, a, ox, f, { flash = false, drop = 0, z = 0.15 } = {}) {
   ox = Math.round(ox); drop = Math.round(drop);
-  const line = Math.round(waterLine(a)), cold = a.cold ? 1 : clamp((a.drained ?? 0) * 1.3), tone = COL.map(c => c && c.map(v => mix(v, (c[0] * 0.3 + c[1] * 0.35 + c[2] * 0.35) * 0.82, cold * 0.8)));
+  const line = Math.round(waterLine(a)), cold = a.cold ? 1 : clamp((a.drained ?? 0) * 1.3), tone = PALETTE.map(c => c && c.map(v => mix(v, (c[0] * 0.3 + c[1] * 0.35 + c[2] * 0.35) * 0.82, cold * 0.8)));
   for (let h = 1; h < H - 1; h++) {
     const y = F - (h - OH) + drop;
     if (y >= ARENA.bed) continue;
@@ -240,7 +127,7 @@ function emit(rect, a, ox, f, { flash = false, drop = 0, z = 0.15 } = {}) {
         if (k) { const px = f > 0 ? ox + i - OX : ox - (i - OX), pool = px >= ARENA.west && px < ARENA.east; if (px < ARENA.left || px >= ARENA.right || y >= (pool ? Math.min(ARENA.bed, line) : F)) k = 0; }
       }
       if (k === was) continue;
-      if (was) rect(f > 0 ? ox + from - OX : ox - (i - 1 - OX), y, i - from, 1, flash && was !== 13 ? (thick(a) ? DULL : FLASH) : tone[was], { z, e: (GLOW[was] ?? 0.03) * (1 - 0.6 * cold) });
+      if (was) rect(f > 0 ? ox + from - OX : ox - (i - 1 - OX), y, i - from, 1, flash && was !== 1 ? (thick(a) ? DULL : FLASH) : tone[was], { z, e: GLOW[was] * (1 - 0.6 * cold) });
       was = k; from = i;
     }
   }
@@ -267,7 +154,7 @@ function wake(rect, a, tick, calm = 0) {
   const line = Math.round(waterLine(a)), f = a.way || 1, dry = a.level < 0.5, lo = dry ? ARENA.west : ARENA.left, hi = dry ? ARENA.east : ARENA.right;
   for (const [i, [d, h, w]] of [[22, 5, 5], [11, 9, 7], [-1, 7, 6], [-14, 11, 8], [-27, 5, 5]].entries()) {
     const x = Math.round(a.wx + f * d), tall = Math.round(h * (1 - calm) + Math.sin(tick * 0.09 + i) * 0.8);
-    for (let j = 0; j < tall; j++) { const hw = Math.max(1, Math.round(w / 2 * Math.sqrt(1 - (j / (tall + 1)) ** 2))); bits(rect, x - hw - 1, line - j - 1, hw * 2 + 2, 1, COL[1], 0, 0.1505); bits(rect, x - hw, line - j - 1, hw * 2, 1, j > tall - 3 ? COL[9] : COL[8], j > tall - 3 ? 0.3 : 0.1, 0.15); bits(rect, x - hw, line - j - 1, 1, 1, COL[10], 0.05, 0.1495); }
+    for (let j = 0; j < tall; j++) { const hw = i === 3 ? (tall - j === 4 || tall - j === 5 ? 4 : 1) : Math.max(1, Math.round(w / 2 * Math.sqrt(1 - (j / (tall + 1)) ** 2))); bits(rect, x - hw - 1, line - j - 1, hw * 2 + 2, 1, INK, 0, 0.1505); bits(rect, x - hw, line - j - 1, hw * 2, 1, j > tall - 3 ? STONE_LIT : STONE, j > tall - 3 ? 0.3 : 0.1, 0.15); bits(rect, x - hw, line - j - 1, 1, 1, STONE_DARK, 0.05, 0.1495); }
   }
   for (let i = 0; i < 9; i++) { const d = 30 - i * 12, w = 7 + i * 2, s = Math.sin(tick * 0.12 + i); const x0 = Math.round(Math.max(lo, a.wx + f * d - w / 2 + s)), x1 = Math.round(Math.min(hi, a.wx + f * d + w / 2 + s)); if (x1 > x0) bits(rect, x0, line + (i % 2), x1 - x0, 1, i < 2 ? FOAM : SHEEN, i < 2 ? 0.6 : 0.34 - i * 0.02); }
 }
@@ -279,7 +166,7 @@ const FRONT = new Set(["bite", "stranded", "kneel", "draught", "gulp", "spit", "
 export function drawVorag(rect, a, tick = 0) { 
   beast(rect, a, tick); if (FRONT.has(a.state)) about(rect, a, tick);
   // A blow his hide half swallows: a few grey chips, no more.
-  if (a.chip && thick(a) && tick - a.chip.at < 12) for (let i = 0; i < 4; i++) { const u = tick - a.chip.at; bits(rect, a.chip.x + (hash(i, a.chip.at) - 0.5) * (6 + u * 2), a.chip.y - 1.6 * u * hash(a.chip.at, i) + 0.12 * u * u, 2, 2, i % 2 ? DUST : COL[8], 0.4); }
+  if (a.chip && thick(a) && tick - a.chip.at < 12) for (let i = 0; i < 4; i++) { const u = tick - a.chip.at; bits(rect, a.chip.x + (hash(i, a.chip.at) - 0.5) * (6 + u * 2), a.chip.y - 1.6 * u * hash(a.chip.at, i) + 0.12 * u * u, 2, 2, i % 2 ? DUST : STONE, 0.4); }
 }
 export function drawVoragEffects(rect, a, tick = 0) { if (!FRONT.has(a.state)) about(rect, a, tick); }
 function beast(rect, a, tick) {
@@ -289,7 +176,7 @@ function beast(rect, a, tick) {
   if (a.state === "tide") {
     // Head down, he beats the bed of the pool with his tail until it breaks: up slowly, and down.
     const b = V.tide.beats.find(b => a.timer < b);
-    if (b) { const p = tailPose({ ...a, state: "lashTell", timer: 18, lashFeet: F }), k = ease(clamp(Math.min((a.timer - b + 24) / 12, (b - a.timer) / 3))); p.spine.forEach((q, i) => { q[1] = mix(-22, q[1], k); }); for (const q of p.spine) { q[0] *= 1.25; if (q[1] > 0) q[1] *= 1.3; } raster(p, { tail: true }); emit(rect, a, a.wx, 1); }
+    if (b) { const p = tailPose({ ...a, state: "lashTell", timer: 18, lashFeet: F }), k = ease(clamp(Math.min((a.timer - b + 24) / 12, (b - a.timer) / 3))); p.spine.forEach((q, i) => { q[1] = mix(-22, q[1], k); }); for (const q of p.spine) { q[0] *= 1.25; if (q[1] > 0) q[1] *= 1.3; } sculpt(p, { tail: true }); emit(rect, a, a.wx, 1); }
     wake(rect, a, tick, 0.2);
     for (const q of V.tide.beats) if (a.timer >= q && a.timer < q + 30) splash(rect, a.wx, waterLine(a), a.timer - q, 34, 90, 3.4, q);
     return;
@@ -300,23 +187,25 @@ function beast(rect, a, tick) {
     else {
       // Too full to turn over in the empty pool, he hauls himself round, head to the middle, and his tail is at the lip.
       const p = voragPose({ ...a, state: "lie" }, tick), round = a.state === "lashTell" ? Math.min(1, a.timer / 10) : 1, was = -a.dir;
-      if (round < 0.5) { raster(turned(p, 1 - round * 2)); emit(rect, a, a.cx + a.dir * V.inset, a.dir, { flash }); return; }
-      p.spine[0] = [-128, -13, 8]; raster(turned(p, round * 2 - 1)); emit(rect, a, clamp(a.base + was * 122, ARENA.west + 34, ARENA.east - 34), was, { flash, z: 0.152 });
+      if (round < 0.5) { sculpt(turned(p, 1 - round * 2)); emit(rect, a, a.cx + a.dir * V.inset, a.dir, { flash }); return; }
+      p.spine[0] = [-128, -13, 8]; sculpt(turned(p, round * 2 - 1)); emit(rect, a, clamp(a.base + was * 122, ARENA.west + 34, ARENA.east - 34), was, { flash, z: 0.152 });
       if (round < 1) return;
     }
-    raster(tailPose(a), { tail: true }); emit(rect, a, a.base, a.dir, { flash });
+    sculpt(tailPose(a.state === "lashTell" && a.timer > 14 && a.timer < V.lash.tell - 8 ? { ...a, timer: a.timer & ~1 } : a), { tail: true }); emit(rect, a, a.base, a.dir, { flash });
     return;
   }
   const inPool = ["lie", "crawl", "swell", "spill"].includes(a.state), down = isLying(a) || a.state === "breach";
   const ox = inPool ? a.wx + a.face * V.inset : down ? a.from : a.cx + a.face * V.inset;
-  if (a.state === "defeated" && a.fellAs?.startsWith("lash") && a.timer < 12) { raster(tailPose(a), { tail: true }); emit(rect, a, a.base, a.dir); }
-  let pose = voragPose(a, tick), face = a.face, at = ox;
+  if (a.state === "defeated" && a.fellAs?.startsWith("lash") && a.timer < 12) { sculpt(tailPose(a), { tail: true }); emit(rect, a, a.base, a.dir); }
+  // The slow heave, and a tell once he is up, are drawn on every second tick.
+  const slow = (["stranded", "fallen", "cough"].includes(a.state) && a.timer > 3) || (["biteTell", "retchTell", "draughtTell"].includes(a.state) && a.timer > 11) || a.state === "swell";
+  let pose = voragPose(slow ? { ...a, timer: a.timer & ~1 } : a, tick), face = a.face, at = ox;
   if (a.state === "lie" && a.was === "lashed" && a.timer < 10) { const k = a.timer / 5 - 1; pose = turned(pose, Math.abs(k)); if (k < 0) { face = -a.face; at = a.wx - a.face * (V.inset + 52); } }
   // From where he was struck down to where he lies.
   if (a.state === "defeated" && a.fellWait === 14 && !a.spent) at = mix(a.fellX + a.fellFace * V.inset, ox, ease(clamp(a.timer / 22)));
   if (a.state === "kneel" && a.timer < 9 && REAR.has(a.was)) at = mix(a.cx + a.face * V.inset, ox, ease(a.timer / 9));
   if (a.state === "defeated" && a.fellWait > 20 && a.timer < 22 && wet) { wake(rect, { ...a, wx: a.cx }, tick, clamp(a.timer / 30)); splash(rect, a.cx, waterLine(a), a.timer, 18, 60, 1.8, 11); }
-  raster(pose);
+  sculpt(pose);
   // Along the bed he floats a little, his head on the water; with the hall dry he is on the stone.
   const deep = down && a.lowFeet === ARENA.bed ? (wet ? Math.round(waterLine(a)) - F + 6 : a.lowFeet - F) : 0;
   emit(rect, a, at, face, { flash, drop: deep + (a.state === "sink" ? ease(a.timer / V.slide) * 60 : 0) });
@@ -346,7 +235,7 @@ function about(rect, a, tick) {
   if (["stranded", "fallen", "kneel"].includes(a.state)) {
     // The stone it cracked, and water running off him.
     const m = a.from + f * a.reach, y = a.lowFeet;
-    if (y === F && stone(m)) for (const [d, j, w] of [[-14, 0, 22], [-4, 1, 9], [6, 1, 6], [2, 2, 5]]) put(m - (f > 0 ? 0 : w) + f * d * 0.6, y + j, w, 1, COL[1], 0, 0.149);
+    if (y === F && stone(m)) for (const [d, j, w] of [[-14, 0, 22], [-4, 1, 9], [6, 1, 6], [2, 2, 5]]) put(m - (f > 0 ? 0 : w) + f * d * 0.6, y + j, w, 1, INK, 0, 0.149);
     for (let i = 0; i < 6; i++) { const u = (tick * 0.5 + i * 7) % 18; put(a.from + f * (a.reach * (0.15 + i * 0.13)), y - 18 + u, 1, 2, SHEEN, 0.4 * (1 - u / 18)); }
     if (a.state === "kneel") for (let i = 0; i < 3; i++) { const g = tick * 0.08 + i * 2.1; put(m - f * 16 + Math.cos(g) * 13, y - 32 + Math.sin(g) * 3, 2, 2, BONE, 0.8); }
   }
@@ -363,12 +252,12 @@ function about(rect, a, tick) {
   }
   for (const [i, m] of (a.marks ?? []).entries()) {
     const R = V.retch; if (!(m.t >= 0)) continue;
-    if (m.t <= R.fly) for (let j = 0; j < 5; j++) { const u = clamp((m.t - j * 0.8) / (R.fly - 3)), g = tick * 0.4 + j, x = mix((a.from === a.lip ? a.lip : a.cx) + f * 14, m.x + (j - 2) * 4, u), y = mix(F - 66, m.feet - 5, u) - Math.sin(u * Math.PI) * (m.feet < 250 ? 40 : 30); put(x - 2, y - 1, 5, 2, j % 2 ? COL[8] : BONE, 0.3); put(x + Math.cos(g) * 2 - 1, y + Math.sin(g) * 2 - 1, 3, 3, j % 2 ? COL[9] : BONE, 0.3); }
+    if (m.t <= R.fly) for (let j = 0; j < 5; j++) { const u = clamp((m.t - j * 0.8) / (R.fly - 3)), g = tick * 0.4 + j, x = mix((a.from === a.lip ? a.lip : a.cx) + f * 14, m.x + (j - 2) * 4, u), y = mix(F - 66, m.feet - 5, u) - Math.sin(u * Math.PI) * (m.feet < 250 ? 40 : 30); put(x - 2, y - 1, 5, 2, j % 2 ? STONE : BONE, 0.3); put(x + Math.cos(g) * 2 - 1, y + Math.sin(g) * 2 - 1, 3, 3, j % 2 ? STONE_LIT : BONE, 0.3); }
     else {
       const u = m.t - R.fly, live = u <= R.live, fade = clamp(1 - (u - R.live - 20) / 34);
       for (let x = m.x0; x < m.x1; x += 2) {
-        if (live) { const h = R.tall * (0.74 + 0.3 * hash(x, u)); put(x, m.feet - h, 2, h, hash(x, u, 3) > 0.6 ? DUST : COL[8], 0.25); if (hash(x, 3) > 0.35) put(x, m.feet - h * hash(x, u, 5) - 2, 2, 4, BONE, 0.35, 0.1458); }
-        else if (hash(x, i, 2) < fade) { const h = 1 + 4 * hash(x, i) * fade; put(x, m.feet - h, 2, h, hash(x, 3) > 0.5 ? BONE : COL[8], 0.2); }
+        if (live) { const h = R.tall * (0.74 + 0.3 * hash(x, u)); put(x, m.feet - h, 2, h, hash(x, u, 3) > 0.6 ? DUST : STONE, 0.25); if (hash(x, 3) > 0.35) put(x, m.feet - h * hash(x, u, 5) - 2, 2, 4, BONE, 0.35, 0.1458); }
+        else if (hash(x, i, 2) < fade) { const h = 1 + 4 * hash(x, i) * fade; put(x, m.feet - h, 2, h, hash(x, 3) > 0.5 ? BONE : STONE, 0.2); }
       }
       if (u < 20) for (let j = 0; j < 5; j++) put(m.x + (hash(j, i) - 0.5) * (14 + u * 2), m.feet - 14 * Math.sin(u / 20 * Math.PI) * hash(i, j) - 2, 2, 2, BONE, 0.3);
     }
@@ -398,7 +287,7 @@ function about(rect, a, tick) {
     for (let i = 0; i < 12; i++) { const u = ((t * 1.5 + i * 9) % 60) / 60; put(a.wx + f * (V.inset + 22 - u * 26), F - 2 - (i % 2), 5, 1, i % 3 ? SHEEN : FOAM, 0.5, 0.1452); }
     splash(rect, a.wx + f * (V.inset + 14), F, t % 14, 12, 26, 1.6, t); }
   // A blow turned on the lids.
-  if (a.ward > 4) for (let i = 0; i < 8; i++) { const g = i * 0.8, r = (11 - a.ward) * 3; put((a.crownAnchor?.x ?? a.x) + Math.cos(g) * r, a.b.y - 6 - Math.abs(Math.sin(g)) * r, 2, 2, COL[9], 1); }
+  if (a.ward > 4) for (let i = 0; i < 8; i++) { const g = i * 0.8, r = (11 - a.ward) * 3; put((a.crownAnchor?.x ?? a.x) + Math.cos(g) * r, a.b.y - 6 - Math.abs(Math.sin(g)) * r, 2, 2, STONE_LIT, 1); }
 }
 
 export function voragLights(a) {

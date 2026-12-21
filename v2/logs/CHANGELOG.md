@@ -1031,3 +1031,6 @@
 - `capture.mjs` gained 32 `vorag-*` scenes and the `vorag` and `vorag-draught` profiles. The Maw route now fights him. `tools/vorag-traces.mjs` writes his move windows.
 - **Fixed in the profiler:** a scene missing from its list measured the empty test shaft and looked fast. An unknown scene is now an error. The earlier wing and Keeper profiles checked (all drew lit rooms) were not affected.
 - The owner approved 4.10d (2026-12-21), the thick hide and HP 1340 included, except his appearance. Options for a new look come next.
+- 4.10d: the owner picked look A for Vorag, with stone crosses among the tomb lids. His body is redrawn in `vorag-sculpt.js`; the fight is unchanged. [Review](../docs/reviews/m04-vorag.md#the-new-look-2026-12-21)
+- Plan: 4.11, the Keepers' second look, added at the owner's request, after the Maw wing review and before Milestone 5. [M4-BUILD](../docs/design/M4-BUILD.md)
+- The owner approved Vorag's new look (2026-12-21).

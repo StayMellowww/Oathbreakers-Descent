@@ -286,6 +286,7 @@ The owner approved the Ruby Sanctum and chose the Osseous Maw (wing 2, Vorag, Gl
 - **4.10e the altar, the Confession and the forge offering:** the Chalice of Gluttony is the wing's paired Relic, though the altar takes any. His Remembrance forges the Lamprey Greatsword.
 - **4.10f cues and music.**
 - **The wing review,** with a story run through all seven Keepers. It is the first that can see the seventh lock break and the Great Door open after real victories.
+- **4.11 the Keepers' second look** (below), after the wing review and before Milestone 5.
 
 **The linen cartway (passage 2-6)** can now be built. Its Sanctum end was left out of 4.9b, so 4.10b adds both ends and the latch. Built, with the wing's rooms ([review](../reviews/m04-maw-rooms.md)).
 
@@ -304,3 +305,14 @@ The rates are unchanged since 4.9a: $0.0398 an image for Nano Banana Edit and $0
 The prompts ask again for the faults earlier critics found to be avoided: grey stone, perspective floors, mirror symmetry, fog streaks, lit eyes and the Vessel's halo. The rooms keep the vast hazed distance, ruins, grown-in foliage and flowing water, with huge pale ribs, drained channels, yellowed wax and muted bile over indigo stone. The bone is old and clean: no gore, flesh or corpses. The bile must not read as bright green.
 
 Vorag's tell poses (four, about $0.16) are not in this batch. They wait for his design in 4.10d. No motion clips are planned. The [prompts](../reviews/m04/maw/refs/round-1/record.json) are saved. The owner approved this batch on 2026-12-19, and it is made ([review](../reviews/m04-maw-references.md)).
+
+## 4.11 · The Keepers' second look (owner, 2026-12-21)
+
+Vorag's redraw showed how much better a Keeper can look at the same pixel size. The owner asked for the other bosses to be revisited the same way: Malakor, Aurelia, Midas-Vane, Obediah, Syrinx and Ignis.
+
+- **Audit first.** Each Keeper is set beside their locked reference and beside Vorag, in the real room, and marked for volume and shading, silhouette, detail, contrast with the wall behind, and how the tells read. Those who already hold up are left alone.
+- **Options, then the owner's pick.** For each one worth changing, two to four looks are drawn in code and captured in the real hall next to the present one, as for [Vorag](../reviews/m04/maw/vorag/looks/compare.png). Mixing is allowed. Any FAL studies are estimated and approved first.
+- **Looks only.** Moves, timings, HP and hurt boxes stay as approved. A change of design that would touch the fight goes to the owner on its own.
+- **The method** is in `src/game/vorag-sculpt.js`: parts laid down as heights, one light, a few clean tones, ink in the creases. What another Keeper needs of it moves to a shared file then.
+- **Proof:** every pose in film strips, a critic who did not build it, the full verifier, and a profile inside the frame budget. One Keeper at a time, each approved before the next.
+- Vespera is drawn to this standard from the start in Milestone 5.

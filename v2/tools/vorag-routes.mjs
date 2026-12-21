@@ -6,7 +6,8 @@
 import assert from "node:assert/strict";
 import { Practice } from "../src/game/practice.js";
 import { arrivalAt } from "../src/game/rooms.js";
-import { drawVorag, drawVoragEffects, voragLights } from "../src/game/vorag-art.js";
+import { drawVorag, drawVoragEffects, voragLights, voragPose } from "../src/game/vorag-art.js";
+import { W as SW, grid as sculpted, sculpt } from "../src/game/vorag-sculpt.js";
 import { ARENA, V, fitting, isDry, isLying, strandOf, voragHazards, voragHarmless, voragStart, whereIs } from "../src/game/vorag.js";
 
 const SHARED = new Set(["spec", "combatMap", "cue", "report"]);
@@ -419,6 +420,16 @@ export function voragRules() {
 // hurts is drawn where and when it hurts.
 export function voragDrawn(phases = [1, 2, 3]) {
   let ticks = 0, most = 0, lights = 0, compared = 0;
+  // The marks on him belong to him: moved by whole pixels, he is the same picture.
+  if (phases.includes(1)) for (const [move, state, at] of [["bite", "biteTell", 30], ["bite", "stranded", 16], ["rising", "breach", 5], ["draught", "draught", 30]]) {
+    const { game, boss } = staged({ phase: 2, vx: 130 }); voragStart(boss, move, game);
+    for (let i = 0; i < 200 && !(boss.state === state && boss.timer === at); i++) { game.player.hp = 3; game.player.invul = 9; game.step({ move: 0 }); }
+    const p = voragPose(boss, 0), by = v => v && [v[0] + 3, v[1] + 2, ...v.slice(2)], snap = v => v && v.map(Math.round);
+    const still = { ...p, spine: p.spine.map(snap), head: snap(p.head), near: snap(p.near), far: snap(p.far) };
+    sculpt(still); const was = sculpted.slice(); sculpt({ ...still, spine: still.spine.map(by), head: by(still.head), near: by(still.near), far: by(still.far) });
+    let all = 0, off = 0; for (let n = 0; n < was.length - 3 - 2 * SW; n++) if (was[n]) { all++; if (sculpted[n + 3 + 2 * SW] !== was[n]) off++; }
+    assert(all > 2000 && off < all * 0.03, `${state}: ${off} of ${all} px change when he moves by whole pixels`);
+  }
   // In the dry hall all of him is always there: what is drawn never halves from one tick to the next.
   if (phases.includes(3)) for (const move of ["bite", "lash"]) for (const vx of [170, 470]) {
     const { game, boss } = staged({ phase: 2, vx, dry: true }); voragStart(boss, move, game); let was = 0;

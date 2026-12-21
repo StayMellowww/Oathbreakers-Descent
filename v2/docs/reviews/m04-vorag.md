@@ -90,3 +90,30 @@ His sound, which is procedural until 4.10f; how the bait and the half blows feel
 ## Owner's decision
 
 **The owner approved 4.10d (2026-12-21) except his appearance**, the thick hide and HP 1340 included. He looks a little low in quality; the owner asked for further options for his look.
+
+## The new look (2026-12-21)
+
+The owner found him a little low in quality. Set beside his lock, the reasons were plain: one flat fill for the hide, a thin arm, a few square teeth, sparse lids, and the same indigo as the wall behind him.
+
+**Options.** Four looks were drawn in code and captured in the real hall ([compare](m04/maw/vorag/looks/compare.png)): A the Leviathan, B the Reliquary, C the Drowned Graveyard, D the Glutton. **The owner picked A**, with a few of the tombstones replaced by stone crosses. The hide is lighter and warmer than in the option.
+
+**How it is made.** `src/game/vorag-sculpt.js` lays every part down as a height and a material; one light shades them in seven tones each, with ink where one part stands over another. The poses, moves, timings, HP and hurt boxes are as approved. The stole and the thin chain of the first drawing are gone.
+
+- Thirteen stones along his back, three of them crosses, one short of an arm; one more cross rides on his tail, and one cuts the water when he swims.
+- He moves by whole pixels, and the slow heave and most of each tell are drawn on every second tick, so the marks on him do not shiver.
+- New in the proof: moved by whole pixels, he must be the same picture.
+
+| Scene | CPU p50 / p95 / p99 | GPU p50 / p99 | Frames of 25 ms or more |
+| --- | --- | --- | --- |
+| `vorag` | 1.5 / 2.9 / 3.3 ms | 1.8 / 3.7 ms | 0 |
+| `vorag-draught` | 1.7 / 3.5 / 3.8 ms | 2.1 / 3.7 ms | 0 |
+
+This is inside the budget of 4 ms at p95 on the owner's machine, but near it. The laptop the budget is set for has not been measured.
+
+**Critic round 4: Not ready, but close** ([review](m04/maw/vorag/critic-r4.md)). The marks on the stones stayed still while he moved; the crosses fell apart in the breach and on the tail; teeth and ribs switched in one tick. All are fixed.
+
+**Critic round 5: Ready, no Must and no Should** ([review](m04/maw/vorag/critic-r5.md)). Three Coulds are left as they are: the cross on his raised tail is small, most of the crest sinks in one tick as he turns about in the dry hall, and his first cough opens in one step. He was not seen in a browser at full speed by the critic.
+
+Captures: [Round 4](m04/maw/vorag/round-4/) · [Round 5](m04/maw/vorag/round-5/)
+
+**The owner approved the new look (2026-12-21).** The full verifier passed on it: 90 sections, none failed.
