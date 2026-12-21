@@ -120,6 +120,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         if (flags.includes("left")) game.player.b.facing = -1;
         // :up strikes upward; :walk steps back after the blow, so what it left behind is seen.
         const up = flags.includes("up"), walk = flags.includes("walk");
+        if (flags.includes("hurt")) game.player.hp = 1; { const f = flags.find(f => /^fed\d$/.test(f)); if (f) { game.player.fed = Number(f.slice(3)); game.player.fedAt = game.player.tick - 100; } }   // :hurt, :fed0 to :fed9 (the Greatsword's groove; 4.10e)
         game.step({ move: 0, up, command: swing !== null ? "attack" : "technique" });
         for (let i = 1; i < (swing ?? lash); i++) game.step({ move: walk && i > 9 ? -1 : 0, up });
       } else if (rite !== null) {
@@ -138,14 +139,20 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         still(Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 60));
       } else if (claim !== null) {
         const m = game.room.actors.find(a => a.spec.boss);
-        m.state = "ready"; m.revealed = 1; m.hp = 0; m.react(game);
+        m.state = "ready"; m.revealed = 1;
+        // Vorag falls thrown out over the bank the Vessel is on; :deep<n> under the water, :pool in the pool (4.10e).
+        if (m.kind === "vorag") { const side = game.player.x < 320 ? -1 : 1; Object.assign(m, { phase: 2, face: side, lip: side < 0 ? 216 : 424, from: side < 0 ? 216 : 424, cx: side < 0 ? 250 : 390, wx: 320, reach: 80, lowFeet: 312, timer: 20 }); m.state = flags.includes("deep") ? "under" : "stranded"; if (flags.includes("pool")) Object.assign(m, { state: "fallen", from: 330, lowFeet: 328, reach: 60 }); }
+        m.hp = 0; m.react(game);
         if (W) { m.phase = 2; if (m.kind === "syrinx") m.burstAt = -Infinity; if (m.kind === "ignis") { m.openAt = -Infinity; m.face = Math.sign(game.player.x - m.x) || 1; } } else {
         // The fight all but always breaks the anvil-altar (his first phase-two slam at the latest).
         const [c0, c1] = ARENA.anvil.cols, [r0, r1] = ARENA.anvil.rows;
         for (let c = c0; c <= c1; c++) for (let r = r0; r <= r1; r++) game.room.map.cells.delete(`${c},${r}`);
         game.room.anvilBroken = -Infinity; }
         still(CLAIM.delay + claim);
-      } else still(Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 40));
+      } else {
+        still(Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 40));
+        if (flags.includes("fed9")) { game.player.fed = 9; game.player.fedAt = game.player.tick; still(10); }
+      }
       game.camera.reset(game.room, game.player);
       if (swing === null && lash === null) game.player.b.facing = 1;
       // :inv<tab>-<row>[-e<choice>] opens the inventory there (and the slot choice).
@@ -672,7 +679,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         // Syrinx, phase two and live from Through the Glass, three reflections standing (4.8d).
         : scene === "ignis-open" ? "ignis:open:open:2:250" : ignis ? "ignis:hands:handsTell:2:250:p2"
         : scene === "syrinx-burst" ? "syrinx:burst:burst:2:250:crowd2" : syrinx ? "syrinx:glass:gone:2:250:p2:crowd3:mask-west"
-        : scene === "lust-claim" ? "story:heart-forge:230:312:w6:claim0" : scene === "envy-claim" ? "story:shattered-hall:260:312:w5:claim0" : scene === "sloth-claim" ? "story:dormitory:300:312:w3:claim0"
+        : scene === "gluttony-claim" ? "story:gullet-vault:70:312:w2:claim0" : scene === "lust-claim" ? "story:heart-forge:230:312:w6:claim0" : scene === "envy-claim" ? "story:shattered-hall:260:312:w5:claim0" : scene === "sloth-claim" ? "story:dormitory:300:312:w3:claim0"
         : scene === "gardens" ? "hub:mirror-court:480:264" : scene === "gardens-hall" ? "hub:shattered-hall:240:312"
         // The Gardens' enemies, live (4.8c).
         : scene === "gardens-moth" ? "hub:mirror-court:620:264" : scene === "gardens-sentry" ? "hub:pale-terrace:520:240"

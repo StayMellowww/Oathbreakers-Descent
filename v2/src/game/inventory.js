@@ -34,7 +34,7 @@ const WEAPON_TEXT = [
   ["Balanced slash, 6 Soul on primary contact. Technique fires a seal splinter.", "The blade was measured from a sleeping child's elbow to its fingertip. For many winters the sword was longer than the arm."],
   ["Long jointed sweep, 5 Soul. Technique lashes the chain out and draws it back.", "Five links are smooth from handling. The butcher counted them whenever somebody asked him to begin."],
   ["Paired cuts, 4 Soul once per primary. Technique throws two angled feathers.", "Aurelia trimmed the quills herself. An uneven pair had once made a choirboy fly in circles till dusk."],
-  ["Heavy cleave, 9 Soul. Technique restores 1 Ward after a successful bite.", "Along the fuller run the little grooves of milk teeth. The beast below never chewed. It only swallowed, and kept count."],
+  ["Heavy cleave, 9 Soul. Blows that land fill the groove along the blade; being struck spills it. At 9 the mouth lights, and the Technique's bite restores 1 Ward.", "Along the fuller run the little grooves of milk teeth. The beast below never chewed. It only swallowed, and kept count."],
   ["Narrow thrust, 7 Soul. Technique sends a wave along a continuous floor.", "The bell was dug from a plague field. Its clapper is wrapped in the hem of a dress to let the burial parties sleep."],
   ["Close circular sweep, 6 Soul. Technique throws the chakram, which strikes going out and coming back.", "A widow worked a file through the coin's soft center. She posted the shavings to the mint in lieu of tax."],
   ["Pierce forward for 6 Soul. A shadow repeats the thrust 0.35 seconds later from its original position.", "Syrinx kept the shadow of her first spear when the shaft was broken. In damp weather it still smells of ash wood."],

@@ -1034,3 +1034,7 @@
 - 4.10d: the owner picked look A for Vorag, with stone crosses among the tomb lids. His body is redrawn in `vorag-sculpt.js`; the fight is unchanged. [Review](../docs/reviews/m04-vorag.md#the-new-look-2026-12-21)
 - Plan: 4.11, the Keepers' second look, added at the owner's request, after the Maw wing review and before Milestone 5. [M4-BUILD](../docs/design/M4-BUILD.md)
 - The owner approved Vorag's new look (2026-12-21).
+- 4.10e: built Gluttony's altar, Vorag's claim (four gulps, then the Supper Token), Brann's Count at the Low Channel's dry end, and the Lamprey Greatsword. [Review](../docs/reviews/m04-maw-rewards.md)
+- **Tuning (4.10e):** the Greatsword's bite no longer gives a Ward each time, as in V1. Nine landed blows fill its groove; a bite then gives one Ward. Being struck or passing a door empties it. A seven-second wait was tried first and dropped. Damage, reach, speed and Soul are V1's.
+- **Shared (4.10e):** the Sin's light on the Vessel fades over ten ticks at the end of every claim.
+- **Open, for the Maw wing review:** the Greatsword with Focus wins 38, 38 and 30 of 40 careless fights against Obediah, Midas and Ignis; claims cost more CPU than the 4 ms budget on a slow reading.

@@ -31,7 +31,7 @@ export function mawMoves(d) {
       climb(460, 410); mark("The broken bridge, east half", "cistern-steps", 192);
       climb(348, 300); mark("Over the break", "cistern-steps", 192);
       walk(210); mark("The west landing", "cistern-steps", 200, 210);
-      walk(100); mark("Down the west stair, walked", "cistern-steps", 256, 100);
+      walk(96); mark("Down the west stair, walked", "cistern-steps", 256, 96);
       walk(76); settle(); mark("The opening's first bracket", "cistern-steps", 288);
       walk(30); settle(); mark("Its second bracket", "cistern-steps", 320);
       walk(76); settle(); mark("Its last bracket", "cistern-steps", 352);
@@ -121,8 +121,9 @@ export function mawFoes(d) {
   };
 }
 
+// Given a story's game, the route ends with his claim (4.10e), before the Great Door.
 export function mawRoute({ game = null } = {}) {
-  const d = hubDriver(game ?? new Practice(() => {}, "undercroft"), { soulFree: true, worn: game?.player.wornCount ?? 0 });
+  const story = Boolean(game), d = hubDriver(game ?? new Practice(() => {}, "undercroft"), { soulFree: true, worn: game?.player.wornCount ?? 0 });
   const { climb, descend, wallClimb, enter, door, settle, input } = d;
   const { walk, rest } = teacherMoves(d);
   const room = () => d.game.room, p = () => d.game.player, used = [], wards = p().hp;
@@ -149,7 +150,7 @@ export function mawRoute({ game = null } = {}) {
   const way = mawMoves({ ...d, walk, marked: mark }), foes = mawFoes(d), duels = {};
 
   // Out: down the public stair to the arch on the water bridge, and in.
-  settle(); descend(400, 288); walk(524); mark("Gluttony's arch", "undercroft", 288, 524);
+  settle(); if (!story) descend(400, 288); walk(524); mark("Gluttony's arch", "undercroft", 288, 524);
   door(enter, "rib-walk"); mark("Rib Walk, the arch door", "rib-walk", 248, 1004);
   climb(918, 820); mark("East ledge 232", "rib-walk", 232);
   climb(790, 730); mark("East ledge 208", "rib-walk", 208);
@@ -194,6 +195,7 @@ export function mawRoute({ game = null } = {}) {
     until(() => room().id === "door-hall" && d.game.lockBreak, CLAIM.ticks + 120);
     assert(p().x === DOOR_WATCH.x && d.game.lockBreak.wing === 2, "At the Great Door, Vorag's lock breaks");
     until(() => !d.game.lockBreak, 200);
+    if (story) return { checkpoints: d.checkpoints, doors: d.doors, duels, wallJumps: d.wallJumps, ticks: d.game.tick, driver: d };
     d.game.travel({ to: "gullet-vault", door: 1 });
     settle();
     const spent = voragOf(d.game);
@@ -216,7 +218,7 @@ export function mawRoute({ game = null } = {}) {
   walk(700); mark("Through the sluice, along the channel", "cistern-steps-foot", 320, 700);
   door(() => walk(760), "low-channel"); mark("The low channel's mouth", "low-channel", 288, 56);
   walk(270); mark("Its sump", "low-channel", 304, 270);
-  walk(540); mark("Its dry end", "low-channel", 272, 540);
+  walk(550); mark("The carved saint, at its dry end", "low-channel", 272, 550);
   walk(60); door(() => walk(20), "cistern-steps-foot"); mark("The channel again", "cistern-steps-foot", 320, 736);
   walk(420); walk(76); mark("Up the bared stair to the west landing, walked", "cistern-steps-foot", 112, 76);
   way.upShaft();

@@ -3,7 +3,7 @@ import { ageGallery } from "./levels/arenas.js";
 import { MOVE, perTick, scaleLegacy, stepBody, launch, circle, rect, hitsBox } from "../engine/physics.js";
 import { caps } from "./progression.js";
 import { WEAPONS, directedStrike, strikeTarget, makeTechniques, moveTechnique } from "./weapons.js";
-import { DASH_FREEZE, DASH_TICKS, shadowThrust, RELICS } from "./armory.js";
+import { DASH_FREEZE, DASH_TICKS, shadowThrust, FULL_GROOVE, grooveFull, RELICS } from "./armory.js";
 
 // The Emberwick-sized body: 8×16 (docs/reference/emberwick.md).
 export const BODY_WIDTH = 8;
@@ -49,6 +49,9 @@ export class Player {
     this.burstUntil = 0;
     this.tithe = 0;
     this.leech = 0;
+    this.fed = 0;
+    this.fedAt = -100;
+    this.spiltAt = 0;
     this.flare = 0;
     this.impact = 0;
     this.impactX = 0;
@@ -93,6 +96,7 @@ export class Player {
     }
     if(this.invul||(a?.kind==="dash"&&a.shadow&&a.age>DASH_FREEZE&&a.age<=DASH_FREEZE+7))return false;
     this.hp=Math.max(0,this.hp-1);this.invul=CONFIG.hurtTicks;this.impact=8;
+    if(this.fed){this.fed=0;this.spiltAt=this.tick;}   // the Greatsword's groove is spilled
     this.impactX=Math.sign(from-this.x);this.impactY=0;
     this.hitStopMs=Math.max(this.hitStopMs,amount>=8?85:45);
     this.pushX=scaleLegacy(3.6)*(Math.sign(this.x-from)||-this.b.facing);this.pushY=scaleLegacy(-1.25);
@@ -118,6 +122,7 @@ export class Player {
       else this.pushX=-a.face*scaleLegacy(1.5);
     }
     a.paid=true;this.soul=Math.min(c.soul,this.soul+w.soul);
+    if(a.id===3&&!grooveFull(this)&&++this.fed===FULL_GROOVE)this.fedAt=this.tick;
     if(this.has("crown")&&!this.tithe)this.tithe=this.tick+12;
     if(this.has("censer")&&this.tick>=this.burstUntil){
       this.combo=this.tick-this.chainAt<=120?this.combo+1:1;this.chainAt=this.tick;
@@ -265,13 +270,17 @@ export class Player {
     if(this.tick===this.tithe){if(this.has("crown"))this.soul=Math.min(c.soul,this.soul+3);this.tithe=0;}
     if(this.tick===this.leech)this.hp=Math.min(c.hp,this.hp+1);
     for(const e of this.effects){
+      // The bite is held in the hand: it goes where the Vessel goes, and ends if they let go of it.
+      if(e.held){e.x=this.x+e.held;e.y=this.centerY;if(this.action?.kind!=="technique")e.done=true;}
       const shape=moveTechnique(e,this.b,room.map);   // null on a tick it cannot strike
       for(const t of targets){
         // A technique that meets a shield is turned with the same ring, and spent on it.
         if(shape&&!e.done&&!e.hits.has(t)&&t.shielded&&t.hp>0&&!WEAPONS[e.id]?.shieldPierce&&hitsBox(shape,t.box)){e.hits.add(t);t.ward=10;this.cue("shield");if(e.kind==="feather"||e.kind==="splinter")e.done=true;continue;}
         if(e.done||!strikeTarget(shape,t,e.id)||e.hits.has(t))continue;
         this.hit(t,e.factor*e.power,WEAPONS[e.id].hitStopMs);e.hits.add(t);
-        if(e.kind==="bite")this.leech=this.tick+12;
+        // The Greatsword's bite gives back a Ward once nine blows have filled its groove, and empties it (4.10e). At
+        // full Wards it takes nothing and stays full.
+        if(e.kind==="bite"&&this.hp<c.hp&&grooveFull(this)){this.leech=this.tick+12;this.fed=0;this.leechFrom={x:e.x+e.face*8,y:e.y};}
         if(e.kind==="feather"||e.kind==="splinter")e.done=true;
       }
       if(e.turn){e.returning=true;e.turn=false;e.hits.clear();}

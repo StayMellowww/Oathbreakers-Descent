@@ -577,6 +577,53 @@ async function capture() {
     ["ignis-fall", "Fallen: the candles going out one at a time", "ignis:defeated:defeated:56:300:p2"],
     ["ignis-defeated", "The last wick", "ignis:defeated:defeated:140:300:p2"],
     // Milestone 4.9e: Lust's altar, Ignis's claim, Perrin's Last Watch and the Cinder-Thorn Scythe.
+    ["gluttony-altar-barred", "Undercroft: Gluttony's arch barred and chained, its altar cold", "story:undercroft:486:288"],
+    ["gluttony-altar-menu", "Gluttony's altar: the choice", "story:undercroft:562:288:talk4:t10"],
+    ["gluttony-altar-rite", "Gluttony's ritual: the Relic driven home", "story:undercroft:582:288:w2:paid-censer:rite70"],
+    ["gluttony-altar-paid", "Undercroft: the Censer on the spike, Gluttony's arch open", "story:undercroft:590:288:w2:paid-censer"],
+    ["gluttony-claim-lie", "Vorag fallen on the bank, his last line shown", "story:gullet-vault:70:312:w2:claim0"],
+    ["gluttony-claim-gulp", "The claim: the first gulp going up him", "story:gullet-vault:70:312:w2:claim16"],
+    ["gluttony-claim-run", "The claim: what he swallowed running out of him", "story:gullet-vault:70:312:w2:claim46"],
+    ["gluttony-claim-token", "The claim: the Supper Token out between his teeth", "story:gullet-vault:70:312:w2:claim104"],
+    ["gluttony-claim-over", "The claim: the token hanging over the floor", "story:gullet-vault:70:312:w2:claim112"],
+    ["gluttony-claim-late", "The claim's end: his mouth shut, gone grey", "story:gullet-vault:70:312:w2:claim136"],
+    ["gluttony-claim-far", "The claim across the water, to the other bank", "story:gullet-vault:560:312:w2:claim60"],
+    ["gluttony-claim-ledge", "The claim up to a Vessel on the west ledge", "story:gullet-vault:70:216:w2:claim60"],
+    ["gluttony-claim-pool", "The claim where he fell in the pool", "story:gullet-vault:120:312:w2:pool:claim60"],
+    ["gluttony-spent", "The Gullet-Vault after: Vorag spent", "story:gullet-vault:110:312:w2:kills:locks"],
+    ["gluttony-lock-snap", "At the Great Door: Vorag's lock snaps", "story:door-hall:956:240:w2:kills:t58"],
+    ["gluttony-forge-confirm", "The forge's confirmation: the Lamprey Greatsword", "story:west-walk:572:296:w2:kills:forgeconfirm-weapon"],
+    ["gluttony-forge-lay", "The forging: the token carried to the anvil", "story:west-walk:572:296:w2:kills:forge20"],
+    ["gluttony-forge-blow", "The forging: the second blow on the token", "story:west-walk:572:296:w2:kills:forge64"],
+    ["gluttony-forge-rise", "The forging: the Greatsword rising to the Vessel", "story:west-walk:572:296:w2:kills:forge-weapon:forge132"],
+    ["gluttony-saint-shut", "The Low Channel: the carved saint at the dry end", "story:low-channel:500:272"],
+    ["gluttony-saint-at", "At the channel's saint: the Up cue", "story:low-channel:550:272"],
+    ["gluttony-saint-draw", "Brann's Count drawn out of the wall", "story:low-channel:550:272:saint50"],
+    ["gluttony-saint-read", "Brann's Count, read", "story:low-channel:550:272:saint420"],
+    ["gluttony-roland", "Sir Roland reads Brann's Count", "story:choir-gallery:862:288:w2:pages:present"],
+    ["gluttony-card-token", "The inventory: the Supper Token", "story:west-walk:572:296:w2:kills:inv2-1"],
+    ["lamprey-drag", "The Greatsword dragged up from behind", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:swing4"],
+    ["lamprey-raise", "The Greatsword hauled over", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:swing9"],
+    ["lamprey-over", "The Greatsword coming down", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:swing12"],
+    ["lamprey-mid", "The Greatsword half way", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:swing13"],
+    ["lamprey-land", "The Greatsword on the floor", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:swing15"],
+    ["lamprey-rest", "The Greatsword resting where it fell", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:swing22"],
+    ["lamprey-heave", "The Greatsword heaved back", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:swing29"],
+    ["lamprey-left", "The Greatsword swung left", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:swing13:left"],
+    ["lamprey-up", "The Greatsword swung upward", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:swing14:up"],
+    ["lamprey-air", "The Greatsword in the air", "story:gullet-vault:110:200:w2:kills:locks:spent-weapon:slots-1:active-1:swing15"],
+    ["lamprey-aim", "The Greatsword levelled for its bite", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:lash7"],
+    ["lamprey-drink", "What the bite drank running back", "story:choir-landing:456:272:w2:kills:locks:spent-weapon:slots-1:active-1:fed9:hurt:lash19"],
+    ["lamprey-whole", "A Ward made whole", "story:choir-landing:456:272:w2:kills:locks:spent-weapon:slots-1:active-1:fed9:hurt:lash27"],
+    ["lamprey-full", "The Greatsword four blows after it drank: its groove part filled", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:fed4:swing13"],
+    ["lamprey-up-wind", "The Greatsword drawn down behind for an upward blow", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:fed4:swing6:up"],
+    ["lamprey-bite-air", "The bite, falling", "story:gullet-vault:110:200:w2:kills:locks:spent-weapon:slots-1:active-1:fed9:lash16"],
+    ["lamprey-card", "The Armory: the Lamprey Greatsword", "story:west-walk:572:296:w2:kills:locks:spent-weapon:slots-1:inv1-3"],
+    ["lamprey-ready", "The ninth blow: a ring closes on the hand", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:fed9:t70"],
+    ["lamprey-bite", "The Greatsword's bite: its mouth run out", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:lash12"],
+    ["lamprey-bite-shut", "The bite shut", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:lash15"],
+    ["lamprey-bite-back", "The mouth drawn back in", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:lash24"],
+    ["lamprey-bite-left", "The bite to the left", "story:gullet-vault:110:312:w2:kills:locks:spent-weapon:slots-1:active-1:lash12:left"],
     ["lust-altar-barred", "East Walk: Lust's arch barred and chained, its altar cold", "story:east-walk:444:288"],
     ["lust-altar-menu", "Lust's altar: the choice", "story:east-walk:512:288:talk4:t10"],
     ["lust-altar-rite-hang", "Lust's ritual: the Relic over the spike", "story:east-walk:530:288:w6:paid-censer:rite54"],
@@ -995,7 +1042,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "gluttony-claim", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -1018,7 +1065,7 @@ async function capture() {
     // Every Mirror at Once, live from the spear raised, two reflections standing to shatter with the glass.
     "syrinx-burst": "syrinx:burst:burst:2:250:crowd2",
     // Her claim (4.8e), from its first tick on through the fade to the Great Door.
-    "lust-claim": "story:heart-forge:230:312:w6:claim0", "envy-claim": "story:shattered-hall:260:312:w5:claim0", "sloth-claim": "story:dormitory:300:312:w3:claim0", shaft: "shaft" }[profileScene];
+    "gluttony-claim": "story:gullet-vault:70:312:w2:claim0", "lust-claim": "story:heart-forge:230:312:w6:claim0", "envy-claim": "story:shattered-hall:260:312:w5:claim0", "sloth-claim": "story:dormitory:300:312:w3:claim0", shaft: "shaft" }[profileScene];
   await evaluate(`window.__oathM1.stage(${JSON.stringify(profileStage)})`);
   const profileData = frameCount ? await evaluate(`window.__oathM1.profile(${frameCount}, ${JSON.stringify(profileScene)})`, Math.max(30000, frameCount * 110)) : null;
   const final = await snapshot();

@@ -74,7 +74,7 @@ export const KINDS = {
   // Ignis (4.9d): the Sanctum's Keeper. Her claim (4.9e) gives the Wick End.
   ignis: { w: IGNIS.w, h: IGNIS.h, hp: IGNIS.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: IGNIS_FRAME, think: ignisThink, onDeath: ignisDefeated, fallen: ignisFallen, init: ignisInit, guarded: ignisGuarded, spend: ignisSpend, harmless: ignisHarmless, helm: ignisHelmed, shield: ignisShielded, claim: true },
-  // Vorag (4.10d): the Maw's Keeper. Out of reach only under the water; the lids on his back turn a pogo.
+  // Vorag (4.10d): the Maw's Keeper. His claim (4.10e) gives the Supper Token. Out of reach only under the water; the lids on his back turn a pogo.
   vorag: { w: VORAG.w, h: VORAG.h, hp: VORAG.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: VORAG_FRAME, think: voragThink, onDeath: voragDefeated, fallen: voragFallen, init: voragInit, guarded: voragGuarded, spend: voragSpend, harmless: voragHarmless, helm: voragHelmed, claim: true },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.

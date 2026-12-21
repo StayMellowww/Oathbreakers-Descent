@@ -8,6 +8,7 @@
 import { WEAPONS, primaryShape } from "./armory.js";
 import { shadowCells, spearCells } from "./envy-art.js";
 import { BLADE, SCYTHE, THORNS, bladeCells } from "./lust-art.js";
+import { GLUT, GLUT_DEEP, GLUT_HOT, lampreyCells } from "./gluttony-art.js";
 
 export const VESSEL_PALETTE = {
   k: [0.035, 0.03, 0.05],   // outline
@@ -442,7 +443,7 @@ function bladeStrike(put, { frame, up, ground }) {
 // reach, high to low, the bronze bell at its crook ringing as it comes down: rings of sound open round
 // the bell, and a pale smear marks where its head has been. On its feet the bell's lip stops just over
 // the floor.
-const STAFF = { wood: [0.32, 0.24, 0.20], lit: [0.74, 0.64, 0.54], bronze: [0.72, 0.50, 0.24], bronzeLit: [0.86, 0.66, 0.36], bronzeDark: [0.34, 0.21, 0.10], chime: [0.74, 0.80, 1.0], iron: [0.17, 0.16, 0.22], hand: [0.90, 0.88, 0.98], sleeve: [0.13, 0.11, 0.19] };
+export const STAFF = { wood: [0.32, 0.24, 0.20], lit: [0.74, 0.64, 0.54], bronze: [0.72, 0.50, 0.24], bronzeLit: [0.86, 0.66, 0.36], bronzeDark: [0.34, 0.21, 0.10], chime: [0.74, 0.80, 1.0], iron: [0.17, 0.16, 0.22], hand: [0.90, 0.88, 0.98], sleeve: [0.13, 0.11, 0.19] };
 function staffStrike(put, { frame, up, ground }) {
   const w = WEAPONS[4], [a0, a1] = w.angles.map(d => d * Math.PI / 180), active = w.frames[1];
   const at = (angle, r) => { const x = 3 + Math.cos(angle) * r, y = -8 + Math.sin(angle) * r; return up ? [y + 8, -x - 8] : [x, y]; };
@@ -539,6 +540,48 @@ function scytheStrike(put, { frame, up, ground }) {
   if (frame > 2) for (let i = 0; i < 6; i++) { const a = a0 + (tip - a0) * hash(i, 5), t = frame - 1 - hash(i, 6) * 4; if (t > 0) { const [x, y] = at(a, reach - 4 - hash(i, 7) * 8); dot(x, y + t * 0.9, i % 2 ? SCYTHE.edge : [0.88, 0.34, 0.14], 1 - t / 14); } }
 }
 
+// The Lamprey Greatsword's strike (4.10e): dragged up from the floor behind, over, and down through its whole
+// arc with its mouth where the blow ends on that tick. On its feet it comes down on the floor and stays there
+// a moment, before it is heaved back to the shoulder. Behind it the air is wet with what drips off it.
+// The bite (its technique): levelled and drawn back, its mouth opening; thrust to the full reach of what it hurts, wide
+// open; shut on it; and brought home to the hand. The same sword all the way, so it is never let go of.
+function lampreyThrust(put, { age, fed, ground }) {
+  const sm = t => t * t * (3 - 2 * t), aim = Math.min(1, age / 5), wind = WEAPONS[3].technique[0], t = age - wind;   // t 1 to 4: it bites
+  const g = t > 0 ? 0 : -1.1 * (1 - aim) ** 2 + 0.04, home = Math.max(0, Math.min(1, (t - 8) / 8));
+  const back = t <= 0 ? -7 * sm(aim) + (age > 7 ? age % 2 : 0) : t === 1 ? 5 : t <= 8 ? 7 : 7 - 11 * sm(home), gape = t <= 0 ? 0.2 + 0.8 * aim : t < 4 ? 1 : t === 4 ? 0.5 : t < 9 ? 0 : 0.25;
+  const shown = age < 3 ? age / 3 : t > 13 ? 1 - (t - 13) / 5 : 1, own = new Set(), hx = Math.round(back);
+  if (shown <= 0) return;
+  for (const [x, y, c, e] of lampreyCells(hx, -8, g, WEAPONS[3].range + (t > 0 ? 1 : -1), { gape, fed })) { if ((ground && y > -1) || (x > 0 && x < 7 && y > -13 && y < -6) || own.has(x * 512 + y) || (shown < 1 && hash(x + 40, y + 40) > shown)) continue; own.add(x * 512 + y); put(x, y, c, { e }); }
+  if (shown > 0.5) for (const x of [hx + 1, hx + 5]) for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) put(x + i, -8 + j, STAFF.hand, { e: 0.5 });
+  // Its lunge, and the spittle where it shuts.
+  if (t > 0 && t < 5) for (const [y, n] of [[-14, 12], [-3, 16], [-11, 8]]) for (let i = 0; i < n; i++) if (hash(i, y + 30) > t * 0.2) put(20 - t * 2 + i - (y === -11 ? 14 : 0), y, i % 3 ? GLUT_DEEP : GLUT, { e: 0.7 * (1 - t / 6) });
+  if (t >= 3 && t < 12) for (let i = 0; i < 9; i++) { const u = t - 3, y = Math.round(-8 + (hash(i, 4) - 0.6) * u * 2.4 + u * u * 0.09); if (!ground || y < 0) put(Math.round(44 + (hash(i, 2) - 0.3) * u * 1.9), y, i % 2 ? GLUT : GLUT_HOT, { e: 1.1 - u / 10 }); }
+}
+function greatswordStrike(put, { frame, up, ground, fed }) {
+  const w = WEAPONS[3], wind = w.frames[0], active = w.frames[1], reach = w.range, D = Math.PI / 180, [a0, a1] = w.angles.map(d => d * D), low = ground && !up;
+  const stop = low ? 9 * D : a1, sm = t => t * t * (3 - 2 * t), k = Math.min(1, frame / active), turn = up ? -Math.PI / 2 : 0;
+  const lift = Math.max(0, Math.min(1, (frame - active - 8) / 6)), swung = Math.min(stop, a0 + (a1 - a0) * k);
+  // Upward it is not dragged out of the floor: it is drawn down behind from over the shoulder, whole all the way.
+  const g = frame <= 0 ? a0 + (up ? 84 : -92) * D * (1 - sm((frame + wind) / wind)) : swung - sm(lift) * 80 * D;
+  const eye = (x, y) => x > 0 && x < 7 && y > -13 && y < -6, seen = new Set();
+  const dot = (x, y, c, e) => { x = Math.round(x); y = Math.round(y); const key = `${x},${y}`; if (seen.has(key) || eye(x, y) || (ground && y > -1)) return; seen.add(key); put(x, y, c, { e }); };
+  const drawn = frame < 6 - wind ? (frame + wind - 1) / 5 : 1 - Math.max(0, frame - active - 12) / 4;   // taken up, and let go
+  if (drawn > 0) for (const [x, y, c, e] of lampreyCells(0, -8, g + turn, reach, { gape: frame > 0 && frame <= active ? 0.9 : 0.35, fed })) { if (drawn >= 1 || hash(x + 40, y + 40) < drawn) dot(x, y, c, e); }
+  for (const r of [-3, 3]) for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) put(Math.round(Math.cos(g + turn) * r) + i - 1, Math.round(-8 + Math.sin(g + turn) * r) + j - 1, STAFF.hand, { e: 0.5 * Math.min(1, drawn) });
+  if (frame <= 0) return;
+  // The wet arc behind it: broad, broken, thinning as it trails, its edge the brightest.
+  const fade = Math.max(0, (frame - active) / 6), end = Math.min(a0 + (a1 - a0) * k, stop);
+  if (fade < 1) for (const [r, c, e] of [[reach + 1, GLUT_HOT, 0.8], [reach - 1, GLUT, 0.8], [reach - 4, FX.edge, 0.6], [reach - 7, GLUT_DEEP, 0.7], [reach - 11, FX.deep, 0.5], [reach - 16, GLUT_DEEP, 0.4]]) {
+    const span = Math.min(end - a0, 1.7), n = Math.ceil(span * r);
+    for (let i = 4; i < n; i++) { const q = i / n; if (hash(i >> 2, r) < q * 0.75 + fade * 0.8) continue; const a = end - span * q + turn; dot(Math.cos(a) * r, -8 + Math.sin(a) * r, c, e * (1 - q * 0.8) * (1 - fade)); }
+  }
+  // Where it strikes the floor: chips and wet thrown up along the blade.
+  const hit = Math.ceil(active * (stop - a0) / (a1 - a0));
+  if (low && frame >= hit && frame < hit + 11) for (let i = 0; i < 16; i++) { const t = frame - hit, x = 14 + hash(i, 3) * (reach - 10) + (hash(i, 5) - 0.4) * t * 1.6, y = -4 - (2.4 + 2 * hash(i, 4)) * t + 0.24 * t * t; if (y < 0) dot(x, y, i % 3 ? (i % 2 ? GLUT : GLUT_HOT) : FX.edge, 1 - t / 13); }
+  // Drops falling out of the arc.
+  if (frame > 2 && frame < 22) for (let i = 0; i < 7; i++) { const a = a0 + (end - a0) * hash(i, 5) + turn, t = frame - 1 - hash(i, 6) * 4; if (t > 0) dot(Math.cos(a) * (reach - 2 - hash(i, 7) * 10), -8 + Math.sin(a) * (reach - 2 - hash(i, 7) * 10) + t * t * 0.11, i % 2 ? GLUT : GLUT_DEEP, 1 - t / 20); }
+}
+
 // The Aureate Chakram's strike (4.6e): the gilt ring held out at arm's length and swept round in
 // a close circle, high to low, along the weapon's own arc (its hit circle 17 px from the chest),
 // its teeth turning, a gold smear where it has been. On its feet the ring stops just over the floor
@@ -611,6 +654,8 @@ export function drawVesselEffects(rect, x, feet, facing, fx, tick, layer = "fron
   if (fx.kind === "staff") staffStrike(put, fx);
   if (fx.kind === "spear") spearStrike(put, fx);
   if (fx.kind === "scythe") scytheStrike(put, fx);
+  if (fx.kind === "greatsword") greatswordStrike(put, fx);
+  if (fx.kind === "lamprey") lampreyThrust(put, fx);
   if (fx.kind === "cast") {
     star(put, 8, -15, fx.age % 12 < 6 ? 3 : 2, FX.spark);
     star(put, 6, -9, 1, FX.bright);
@@ -640,11 +685,13 @@ export function vesselPose(player, tick) {
   const make = (id, extra = {}) => ({ id, ...extra });
   if (a?.kind === "slash") {
     const [wind, active, recover] = WEAPONS[a.id]?.frames ?? [4, 5, 9];
-    if (a.age <= wind) return make(b.grounded ? "windup" : "apex");
+    const heavy = WEAPONS[a.id]?.shape === "greatsword" ? { fx: a.age - wind <= active + 16 ? { kind: "greatsword", frame: a.age - wind, up: a.up, ground: b.grounded, fed: player.fed } : null } : null;
+    if (a.age <= wind) return make(b.grounded ? "windup" : "apex", heavy ?? {});
     const t = (a.age - wind) / active;
     const fade = t <= 1 ? 0 : Math.min(1, (a.age - wind - active) / Math.max(1, Math.min(5, recover)));
     const chain = WEAPONS[a.id]?.shape === "links";
-    const fx = WEAPONS[a.id]?.shape === "wing"
+    const fx = heavy ? heavy.fx
+      : WEAPONS[a.id]?.shape === "wing"
       ? (a.age - wind <= active + 5 ? { kind: "blades", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
       : WEAPONS[a.id]?.shape === "staff"
       ? (a.age - wind <= active + 4 ? { kind: "staff", frame: a.age - wind, up: a.up, ground: b.grounded } : null)
@@ -663,6 +710,7 @@ export function vesselPose(player, tick) {
   if (a?.kind === "dash") return make(a.age <= 3 ? "dashStart" : "dash", { fx: a.age > 3 ? { kind: "dash", age: a.age - 3 } : null });
   if (a?.kind === "stagger") return make("stagger");
   if (a?.kind === "technique" || a?.kind === "art" || a?.kind === "miracle" || a?.kind === "guard") {
+    if (a.kind === "technique" && WEAPONS[a.id]?.shape === "greatsword") return make("cast", { fx: { kind: "lamprey", age: a.age, fed: player.fed, ground: b.grounded } });
     return make("cast", { fx: a.kind === "guard" ? null : { kind: "cast", age: a.age } });
   }
   if (a?.kind === "focus") return make("focus", { fx: { kind: "aura", age: a.age } });

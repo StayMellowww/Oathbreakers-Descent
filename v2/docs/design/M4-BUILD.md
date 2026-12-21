@@ -283,9 +283,9 @@ The owner approved the Ruby Sanctum and chose the Osseous Maw (wing 2, Vorag, Gl
 - **4.10b the wing rooms:** Rib Walk, Cistern Steps (down), the Offering Table and the Gullet-Vault trial, with the drained channel below Cistern Steps (C3, Brann's Count). The cistern lever there drains the water and opens a return stair.
 - **4.10c teachers and the two regular enemies:** the Rib Crawler, a low bone patrol on Rib Walk; the Cistern Leech, an ambusher in a lower side channel of Cistern Steps. Built ([review](../reviews/m04-maw-teachers.md)).
 - **4.10d Vorag:** the V1 baseline first (`src/game/bosses/vorag.js`), then his own design. BOSSES gives only the hook: a beast who submerges in the tide and has to be baited out, and who must not repeat Malakor's charge. The design is the owner's to approve before it is built.
-- **4.10e the altar, the Confession and the forge offering:** the Chalice of Gluttony is the wing's paired Relic, though the altar takes any. His Remembrance forges the Lamprey Greatsword.
+- **4.10e the altar, the Confession and the forge offering:** the Chalice of Gluttony is the wing's paired Relic, though the altar takes any. His Remembrance forges the Lamprey Greatsword. Built ([review](../reviews/m04-maw-rewards.md)).
 - **4.10f cues and music.**
-- **The wing review,** with a story run through all seven Keepers. It is the first that can see the seventh lock break and the Great Door open after real victories.
+- **The wing review,** with a story run through all seven Keepers. It is the first that can see the seventh lock break and the Great Door open after real victories. It also takes up the Greatsword with Focus, which wins too much careless play, and the claims' CPU time ([4.10e review](../reviews/m04-maw-rewards.md)).
 - **4.11 the Keepers' second look** (below), after the wing review and before Milestone 5.
 
 **The linen cartway (passage 2-6)** can now be built. Its Sanctum end was left out of 4.9b, so 4.10b adds both ends and the latch. Built, with the wing's rooms ([review](../reviews/m04-maw-rooms.md)).

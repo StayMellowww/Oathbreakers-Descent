@@ -557,7 +557,7 @@ export const MAW_ROOMS = {
     lights: () => [...glow([[330, 236, 90, 0.95], [500, 190, 100, 0.75], [70, 250, 60, 0.6], [200, 270, 70, 0.4]]), ...lamps(CHANNEL_LAMPS.slice(1))],
     paint({ rect, room, tick, kit }) {
       layer(rect, room, "maw-wall", rect => {
-        wall(rect, kit, 32, 384, 208, 304, [{ x: 306, y: 216, w: 50, h: 62 }], 199); wall(rect, kit, 384, 608, 160, 288, [], 200);
+        wall(rect, kit, 32, 384, 208, 304, [{ x: 306, y: 216, w: 50, h: 62 }], 199); wall(rect, kit, 384, 608, 136, 288, [], 200);
       });
       layer(rect, room, "maw-back", rect => {
         for (let x = 306; x < 356; x += 9) rect(x, 216, 2, 62, IRON, { z: 0.405 }); rect(304, 246, 54, 2, IRON_LIT, { z: 0.404 }); rect(300, 278, 62, 4, S.light, { z: 0.403 }); rect(300, 278, 62, 1, S.lip, { z: 0.403 });
@@ -565,12 +565,12 @@ export const MAW_ROOMS = {
         for (const x of [100, 288, 374]) { rect(x - 5, 208, 10, 100, S.base, { z: 0.402 }); rect(x - 5, 208, 1, 100, S.lipShade, { z: 0.402 }); rect(x + 4, 208, 1, 100, S.dark, { z: 0.402 }); for (let j = 0; j < 14; j++) for (const d of [-1, 1]) rect(d < 0 ? x - 19 + j : x + 5, 208 + j, 14 - j, 1, S.base, { z: 0.402 }); }
         // The count: tallies cut in the wall in fives, a few by the mouth, close-set by the dry end.
         for (let i = 0; i < 74; i++) {
-          const u = Math.sqrt(hash(i, 61)), x = Math.round(118 + u * 452), low = x < 384, y = Math.round((low ? 218 : 172) + hash(i, 62) * (low ? 24 : 78));
-          if ([[100, 12], [152, 20], [236, 18], [331, 36], [374, 14], [404, 20], [452, 14], [500, 26]].some(([c, r]) => Math.abs(x + 5 - c) < r + 6)) continue;
+          const u = Math.sqrt(hash(i, 61)), x = Math.round(118 + u * 452), low = x < 384, y = Math.round((low ? 218 : 152) + hash(i, 62) * (low ? 24 : 98));
+          if ([[100, 12], [152, 20], [236, 18], [331, 36], [374, 14], [404, 20], [452, 14], [500, 26], [550, 20]].some(([c, r]) => Math.abs(x + 5 - c) < r + 6)) continue;
           for (let k = 0; k < 4; k++) rect(x + k * 3, y + (hash(i, k) > 0.7 ? 1 : 0), 1, 7, mix(S.lipShade, S.lip, 0.35), { z: 0.4 });
           for (let k = 0; k < 11; k++) rect(x - 1 + k, y + 6 - Math.round(k * 0.5), 1, 1, S.lip, { z: 0.399 });
         }
-        root(rect, 392, 164, 1.4, 60, 51, 0.401, 4); root(rect, 60, 210, 1.3, 50, 53, 0.401, 4); root(rect, 592, 162, 1.9, 70, 55, 0.401, 4);
+        root(rect, 392, 140, 1.4, 60, 51, 0.401, 4); root(rect, 60, 210, 1.3, 50, 53, 0.401, 4); root(rect, 592, 138, 1.9, 70, 55, 0.401, 4);
       });
       for (const [i, [x, y]] of CHANNEL_LAMPS.entries()) lamp(rect, x, y, tick, i > 0);
       solids(rect, room, this.lips, this.seed, kit);

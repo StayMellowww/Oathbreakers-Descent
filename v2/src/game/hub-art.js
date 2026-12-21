@@ -751,7 +751,7 @@ const ROOMS = {
       solids(rect, room, this.lips);
       // The Abyssal lift is drawn by paintHub (lift-art.js), as in the Door hall.
       balustrade(rect, 244, 490, 288);
-      balustrade(rect, 550, 620, 288);
+      balustrade(rect, 586, 620, 288); // clear of Gluttony's altar (4.10e)
       candleCluster(rect, 120, 200, tick, 8, 3);
       candleCluster(rect, 700, 232, tick, 9, 4);
       banner(rect, 128, 56, 10, 60, tick, 0.9);

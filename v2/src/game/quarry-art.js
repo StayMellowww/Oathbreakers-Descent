@@ -715,7 +715,7 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   for (const a of room.actors ?? []) if (a.kind === "syrinx") drawSyrinxEffects(rect, a, tick);
   for (const a of room.actors ?? []) if (a.kind === "ignis") drawIgnisEffects(rect, a, tick);
   for (const a of room.actors ?? []) if (a.kind === "vorag") drawVoragEffects(rect, a, tick);
-  if (![5, 6].includes(game.claim?.wing)) drawClaim(rect, game); // Syrinx's and Ignis's are painted over them (paintGreybox)
+  if (![2, 5, 6].includes(game.claim?.wing)) drawClaim(rect, game); // Syrinx's, Ignis's and Vorag's are painted over them (paintGreybox)
   paintSaints(rect, game);
   // The paired passages' ends draw themselves, with the Up chevron only while unbarred: the assay
   // flue's hatches (4.6b), the rope walk's gates (4.7b), the silver gates (4.8b) and the linen cartway's (4.10b).

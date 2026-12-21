@@ -128,6 +128,11 @@ function groundUnder(map, x, floor, r) {
   return out;
 }
 
+// The Lamprey Greatsword is fed by the blows it lands (4.10e): this many fill the groove along its blade, and its
+// next bite then gives back a Ward and empties it. Being struck spills it, whichever weapon is in hand.
+export const FULL_GROOVE = 9;
+export const grooveFull = player => (player.fed ?? 0) >= FULL_GROOVE;
+
 export function makeTechniques(id, x, y, feet, face, power, map) {
   const entity = (kind, life, factor, more = {}) => ({ kind, life, factor, id, x, y, face, power, age:0, hits:new Set(), ...more });
   const floorRange = px(24);
@@ -135,7 +140,8 @@ export function makeTechniques(id, x, y, feet, face, power, map) {
     case 0: return [entity("splinter",24,0.75,{ vx:px(3)*face, r:px(3) })];
     case 1: return [entity("lash",18,0.8,{ vx:px(3)*face, r:px(3), origin:x })];
     case 2: return [-1,1].map(sign => entity("feather",22,0.4,{ vx:px(2.9)*face, vy:sign*px(0.78), r:px(2) }));
-    case 3: return [entity("bite",4,1.10,{ x:x+px(24)*face })];
+    // The bite is held in the hand, and goes where the Vessel goes (4.10e).
+    case 3: return [entity("bite",4,1.10,{ x:x+px(24)*face, held:px(24)*face })];
     case 4: {
       const floor = map.floorBelow(x, feet, floorRange);
       return floor < feet + floorRange ? [entity("chime",36,0.85,{ y:floor-px(3), vx:px(2)*face })] : [];

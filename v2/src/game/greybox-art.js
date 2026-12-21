@@ -6,7 +6,9 @@ import { chakram } from "./greed-art.js";
 import { groundChime } from "./sloth-art.js";
 import { drawClaim } from "./altar-art.js";
 import { shadowEcho } from "./envy-art.js";
+import { grooveFull } from "./armory.js";
 import { fireRing, witheredRing } from "./lust-art.js";
+import { lampreyReady, lampreySpill, leechDraught } from "./gluttony-art.js";
 
 // The grey box uses the collision data for every solid outline.
 const palette = {
@@ -161,6 +163,8 @@ function paintVessel(rect, player, tick, ground = rect, ease = 0) {
   paintEchoes(ground, player, rig, facing, ease);
   // The Cinder-Thorn Scythe's ring of fire, and its cinders after the third burn, behind the Vessel (4.9e).
   for (const e of player.effects ?? []) if (e.kind === "fireRing" || (e.kind === "cinders" && e.age >= 26)) fireRing(ground, e);
+  // Seen through the blinking after a hit, which it always comes with (4.10e).
+  if (player.spiltAt && player.tick - player.spiltAt < 20) lampreySpill(rect, player, player.tick - player.spiltAt);
   if (player.invul > 0 && Math.floor(player.invul / 4) % 2) return;
   drawVesselEffects(rect, player.x, player.feet, facing, pose.fx, tick, "back");
   rig.draw(rect, player, facing, vesselFittings(player));
@@ -235,6 +239,9 @@ function paintTechniques(rect, player) {
       rect(to, y - 4, 1, 1, LASH.hot, { z: 0.139, e: 1 }); rect(to - dir, y - 3, 1, 1, LASH.hot, { z: 0.139, e: 0.9 });
     }
   }
+  if (player.weapon === 3 && grooveFull(player) && !(player.action && player.tick - player.fedAt > 22)) lampreyReady(rect, player, player.tick - player.fedAt, player.b.facing);
+  // What its bite drank, running back to the Vessel.
+  if (player.leechFrom && player.leech > 0 && player.tick - player.leech < 13) leechDraught(rect, player, player.leech - player.tick, player.leechFrom);
 }
 
 // The grey-box stand-in for an actor kind without its own art: an ink body with a pale eye slit
@@ -269,7 +276,7 @@ export function paintGreybox(batch, game, width, height) {
   const paintPlayer = () => {
     // Actors stand in the play layer, behind the Vessel. Kinds with their own art draw it.
     for (const actor of room.actors ?? []) (actor.spec.draw ?? ACTOR_ART[actor.kind] ?? paintActor)(rect, actor, game.tick);
-    if ([5, 6].includes(game.claim?.wing)) drawClaim(rect, game);
+    if ([2, 5, 6].includes(game.claim?.wing)) drawClaim(rect, game);
     for (const ghost of player.ghosts ?? []) {
       const fit = { wings: ghost.worn?.includes("wings"), aegis: ghost.worn?.includes("aegis"), lantern: ghost.worn?.includes("lantern") };
       drawVessel(rect, ghost.x, ghost.feet, ghost.b.facing, { id: "dash" }, fit, palette.cloak);

@@ -127,8 +127,9 @@ const layouts = {
     },
     npcs: [],
     arches: [{ id: "gluttony", x: 524, feet: 288, wing: 2 }, { id: "sloth", x: 756, feet: 232, wing: 3 }],
-    // Sloth's Relic altar (4.7e), on the quay east of the arch, short of the lift.
-    altars: [{ wing: 3, x: 788, feet: 232 }],
+    // Sloth's Relic altar (4.7e), on the quay east of the arch, short of the lift. Gluttony's (4.10e), on the
+    // water bridge east of its arch.
+    altars: [{ wing: 2, x: 562, feet: 288 }, { wing: 3, x: 788, feet: 232 }],
     lift: { x: 900, feet: 232, top: 32 },
   },
   // Milestone 4.2: the Great Door hall at the foot of the Abyssal lift (M4-BUILD, refs/locked/door-*.png),
@@ -567,6 +568,8 @@ const layouts = {
   },
   "low-channel": {
     name: "The Low Channel", grid: lowChannelGrid, art: "maw", wing: 2,
+    // A carved saint at the dry end, under the last of the tallies; Brann's Count is behind its face (4.10e).
+    saints: [{ page: 2, x: 550, feet: 272 }],
     doors: { 1: { to: "cistern-steps-foot", door: 3, mode: "walk", face: -1 } },
     climbs: [],
   },

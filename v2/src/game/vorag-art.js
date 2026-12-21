@@ -3,6 +3,7 @@
 // legs. This file poses him, lays him over the stone and out of the water, and draws what flies about him;
 // vorag-sculpt.js gives him his body.
 import { ARENA, V, isDry, isLying, isReared, lashLive, lashReach, lashedFor, reachOf, thick, upBy, voragHidden } from "./vorag.js";
+import { GLUT } from "./gluttony-art.js";
 import { hash } from "./materials.js";
 import { GLOW, H, OH, OX, PALETTE, W, grid, sculpt } from "./vorag-sculpt.js";
 
@@ -95,6 +96,7 @@ export function voragPose(a, tick = 0) {
     }
     case "defeated": {
       if (a.spent) return lying(reachOf(a));
+      if (a.drained > 0 && t >= downAt(a)) return claimed(a, lying(a.fellWait ? Math.max(26, reachOf(a)) : reachOf(a)));
       if (a.fellAs === "breach" && t < 12) return mixAll(voragPose({ ...a, state: "breach", timer: a.fellAt }, tick), lying(a.reach), ease(t / 12));
       if (!a.fellWait) return lying(reachOf(a));
       // Killed under the water, he comes up once more before he lies down.
@@ -111,11 +113,48 @@ function wade(p, k) { const q = mixAll(p, p, 0); for (const s of q.spine) s[1] -
 // Turned about on the bed, squashed as he comes round.
 const turned = (p, k) => { const q = mixAll(p, p, 0), s = Math.max(0.35, k); for (const v of q.spine) v[0] = -60 + (v[0] + 60) * s; q.head[0] = -60 + (q.head[0] + 60) * s; for (const h of [q.near, q.far]) if (h) h[0] = -60 + (h[0] + 60) * s; return q; };
 
+// ---- His claim (4.10e) ---------------------------------------------------------------------------
+// It waits until he lies on the stone (it may begin as he falls). Then everything he swallowed goes back up
+// him, a gulp at a time, and out of his mouth. He lies still a moment; then his jaw opens once more, for a small tin
+// token, and shuts for good.
+export const GULPS = 4, GULP = { up: 24, out: 36 };
+const downAt = a => (!a.fellWait ? 6 : a.fellWait > 20 ? 46 : 24);
+export function voragBeats(age, a) { const from = clamp(age - (a.timer - downAt(a)), 0, 46); return { sin: [from, Math.max(104, from + 72)], link: [Math.max(97, from + 54), 150] }; }
+// Gulp i at claim age t: how far up him it has come, and how far it has run once out (0 to 1 while it does).
+export function voragGulp(t, beats, i) { const [s0, s1] = beats.sin, at = s0 + i / (GULPS - 1) * (s1 - s0 - GULP.up - GULP.out); return { up: (t - at) / GULP.up, out: (t - at - GULP.up) / GULP.out }; }
+const claimAge = a => (a.drained > 0 && !a.spent ? a.drained * 150 : -1);
+// On the bed he floats a little as the water comes back, and never lies under it.
+const layAt = a => (a.lowFeet === ARENA.bed ? Math.min(ARENA.bed - F, Math.round(waterLine(a)) - F + 6) : 0);
+export const voragMouth = a => ({ x: clamp(a.from + a.face * (reachOf(a) + 9), ARENA.left + 6, ARENA.right - 6), y: F - 9 + layAt(a) });
+export const voragGround = (a, x) => (x >= ARENA.west && x < ARENA.east ? Math.round(waterLine(a)) : F);
+// The jaw: it opens as each gulp leaves him, widest for the token, and is shut before the end.
+function jaw(a) {
+  const t = claimAge(a); if (t < 0) return 0;
+  const b = voragBeats(t, a); let g = 0.55 * Math.min(clamp((t - b.link[0] + 6) / 6), clamp((b.link[0] + 24 - t) / 12));
+  for (let i = 0; i < GULPS; i++) { const u = voragGulp(t, b, i); g = Math.max(g, 0.34 * clamp((u.up - 0.8) / 0.2) * clamp(1 - (u.out - 0.14) / 0.14)); }
+  return t > 136 ? 0 : g;
+}
+// Where along him each gulp is, px ahead of his origin, for the swelling and the light under his hide.
+function lumps(a) {
+  const t = claimAge(a); if (t < 0) return [];
+  const b = voragBeats(t, a), x = reachOf(a) - 25;
+  return Array.from({ length: GULPS }, (_, i) => voragGulp(t, b, i).up).filter(u => u > 0 && u < 1).map(u => x - 104 + 122 * u);
+}
+function claimed(a, p) {
+  const l = lumps(a); if (!l.length && !jaw(a)) return p;
+  for (const s of p.spine) for (const x of l) s[2] += 4.5 * clamp(1 - Math.abs(s[0] - x) / 24);
+  p.gape = jaw(a); p.aim += p.gape * 0.62; p.head[1] += p.gape * 5; return p;
+}
+
 // ---- Laying him down -----------------------------------------------------------------------------
 // Lay it down at world x `ox`, facing f, over the stone and out of the water.
 function emit(rect, a, ox, f, { flash = false, drop = 0, z = 0.15 } = {}) {
   ox = Math.round(ox); drop = Math.round(drop);
   const line = Math.round(waterLine(a)), cold = a.cold ? 1 : clamp((a.drained ?? 0) * 1.3), tone = PALETTE.map(c => c && c.map(v => mix(v, (c[0] * 0.3 + c[1] * 0.35 + c[2] * 0.35) * 0.82, cold * 0.8)));
+  // The light of a gulp going up him, seen through his hide.
+  const glow = lumps(a).map(x => [x, x > reachOf(a) - 34 ? 12 : 13]), under = glow.length > 0;
+  const lit = (i, h) => { let k = 0; for (const [gx, gh] of glow) k = Math.max(k, 1 - Math.hypot((i - OX - gx) / 17, (h - OH - gh) / 15)); return Math.max(0, Math.min(3, Math.floor(k * 3.4 + ((i + h) & 1) * 0.5))); };
+  const sick = under && [0, 1, 2, 3].map(n => tone.map((c, k) => (c && k > 1 && k < 16 && n ? c.map((v, q) => mix(v, GLUT[q] * (0.35 + 0.6 * ((k - 2) % 7) / 6), 0.26 * n)) : c)));
   for (let h = 1; h < H - 1; h++) {
     const y = F - (h - OH) + drop;
     if (y >= ARENA.bed) continue;
@@ -126,8 +165,9 @@ function emit(rect, a, ox, f, { flash = false, drop = 0, z = 0.15 } = {}) {
         const n = h * W + i; k = grid[n] || (grid[n - 1] || grid[n + 1] || grid[n - W] || grid[n + W] ? 1 : 0);
         if (k) { const px = f > 0 ? ox + i - OX : ox - (i - OX), pool = px >= ARENA.west && px < ARENA.east; if (px < ARENA.left || px >= ARENA.right || y >= (pool ? Math.min(ARENA.bed, line) : F)) k = 0; }
       }
+      if (under && k > 1 && k < 16) k += lit(i, h) << 8;
       if (k === was) continue;
-      if (was) rect(f > 0 ? ox + from - OX : ox - (i - 1 - OX), y, i - from, 1, flash && was !== 1 ? (thick(a) ? DULL : FLASH) : tone[was], { z, e: GLOW[was] * (1 - 0.6 * cold) });
+      if (was) { const n = was >> 8, q = was & 255; rect(f > 0 ? ox + from - OX : ox - (i - 1 - OX), y, i - from, 1, flash && was !== 1 ? (thick(a) ? DULL : FLASH) : n ? sick[n][q] : tone[q], { z, e: GLOW[q] * (1 - 0.6 * cold) + n * 0.16 }); }
       was = k; from = i;
     }
   }
@@ -207,7 +247,7 @@ function beast(rect, a, tick) {
   if (a.state === "defeated" && a.fellWait > 20 && a.timer < 22 && wet) { wake(rect, { ...a, wx: a.cx }, tick, clamp(a.timer / 30)); splash(rect, a.cx, waterLine(a), a.timer, 18, 60, 1.8, 11); }
   sculpt(pose);
   // Along the bed he floats a little, his head on the water; with the hall dry he is on the stone.
-  const deep = down && a.lowFeet === ARENA.bed ? (wet ? Math.round(waterLine(a)) - F + 6 : a.lowFeet - F) : 0;
+  const deep = down ? layAt(a) : 0;
   emit(rect, a, at, face, { flash, drop: deep + (a.state === "sink" ? ease(a.timer / V.slide) * 60 : 0) });
   // His wake is there before the last of him has gone under.
   if (wet && ((a.state === "slide" && a.timer > 10) || (a.state === "sink" && a.timer > 6))) wake(rect, { ...a, wx: a.from === a.lip ? a.cx : a.from }, tick, 0.5);

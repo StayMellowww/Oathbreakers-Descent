@@ -69,11 +69,11 @@ const out = {};
   out.cisternStepsFootGrid = r.text();
 }
 // The Low Channel (80×45): the drain the cistern emptied into, cut in the rock: in by its west mouth
-// (288); a sump two steps down (304); up a short stair to the bay at its dry east end (272), where C3
-// goes in 4.10e.
+// (288); a sump two steps down (304); up a short stair to the bay at its dry east end (272), where C3's
+// saint stands (4.10e).
 {
   const r = room(80);
-  r.fill(0, 0, 79, 44).fill(4, 26, 75, 35, ".").fill(48, 20, 75, 35, ".");
+  r.fill(0, 0, 79, 44).fill(4, 26, 75, 35, ".").fill(48, 17, 75, 35, ".");   // room over the bay for the saint
   r.fill(22, 36, 45, 37, ".").fill(20, 36, 21, 36, ".").fill(46, 36, 47, 36, "."); // the sump, one step in, one out
   r.fill(52, 35, 53, 35).fill(54, 34, 75, 35);                      // the step (280) and the bay (272)
   r.mark(4, 35, "1").mark(9, 35, "S");
