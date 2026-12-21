@@ -1023,3 +1023,4 @@
 - `capture.mjs` gained 16 scenes (`maw-crawler-*`, `maw-leech-*`) and the `maw-crawler` and `maw-leech` profiles; hub stages take `cut`.
 - The owner approved 4.10c (2026-12-20).
 - 4.10d: V1 Vorag traced (`tools/trace-v1-vorag.mjs`) and his V2 design proposed. [Design](../docs/design/VORAG.md)
+- The owner approved Vorag's design (2026-12-20), with four pose studies on FAL (about $0.16).

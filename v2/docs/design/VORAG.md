@@ -1,6 +1,6 @@
-# Vorag, the Ossuary Leviathan · design (proposed, 4.10d)
+# Vorag, the Ossuary Leviathan · design (approved, 4.10d)
 
-**Status:** proposed. Awaiting the owner. Nothing is built.
+**Status:** approved by the owner (2026-12-20), with all five proposed choices and the four pose studies.
 
 **Inputs:**
 - the BOSSES formula, and its hook for him: a beast who submerges in the tide and has to be baited out, and who must not repeat Malakor's charge;
@@ -129,7 +129,7 @@ Run with the real controller in the Gullet-Vault at zero Relics, against stand-i
 - **The Draught** can always be walked out of from its tell, and being swallowed costs exactly one Ward and gives the Vessel back on safe floor.
 - **He reads against the pool and the ribs** at 640 × 360 with no HUD, wake included.
 
-## The choices put to the owner
+## The choices put to the owner (all approved as proposed)
 
 1. **Bait by distance.** Proposed: as above. The further he is tempted, the longer he lies stranded. This is the one idea the fight is built on.
 2. **He may hide.** Proposed: yes, for at most 90 ticks at a time and a third of the fight. This is an exception to the rule that a Keeper can always be hit. His wake always shows.
