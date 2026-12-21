@@ -327,7 +327,7 @@ His [design](VORAG.md) asks two things of the music: it lifts when the tide come
 
 Some cues stay procedural, as before, because they must keep exact timing or sound very often: every tell, his throw, his slide back, the spit, the swelling and the spill, the beats before the tide, the Retch's landings, the Crawler pulling free and the Leech's small water sounds. The groove filling gets a short new procedural cue. Every new recording keeps a procedural voice as its fallback. The claim keeps the shared claim sound.
 
-Nothing is spent until the owner approves this estimate.
+The owner approved this batch on 2026-12-21.
 
 ## 4.11 · The Keepers' second look (owner, 2026-12-21)
 

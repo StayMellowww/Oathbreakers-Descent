@@ -2,7 +2,7 @@
 
 Step 4.10e of [M4-BUILD](../design/M4-BUILD.md). It follows the approved patterns of the earlier wings ([4.9e](m04-sanctum-rewards.md)). Only what differs is recorded here. The pictures are in `docs/reviews/m04/maw/rewards/` ([overview](m04/maw/rewards/overview.png)).
 
-**Awaiting the owner.**
+**The owner approved 4.10e (2026-12-21),** the nine-blow rule included.
 
 ## What was built
 

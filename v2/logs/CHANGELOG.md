@@ -1038,3 +1038,4 @@
 - **Tuning (4.10e):** the Greatsword's bite no longer gives a Ward each time, as in V1. Nine landed blows fill its groove; a bite then gives one Ward. Being struck or passing a door empties it. A seven-second wait was tried first and dropped. Damage, reach, speed and Soul are V1's.
 - **Shared (4.10e):** the Sin's light on the Vessel fades over ten ticks at the end of every claim.
 - **Open, for the Maw wing review:** the Greatsword with Focus wins 38, 38 and 30 of 40 careless fights against Obediah, Midas and Ignis; claims cost more CPU than the 4 ms budget on a slow reading.
+- The owner approved 4.10e (2026-12-21), the nine-blow rule included, and the 4.10f sound batch (about $1.24).
