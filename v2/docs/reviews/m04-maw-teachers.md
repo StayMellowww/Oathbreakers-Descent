@@ -70,4 +70,4 @@ Round 2's two Shoulds and three Coulds are fixed. The critic asked for no third 
 
 ## Owner's decision
 
-Awaiting the owner.
+Approved 2026-12-20, with the items above left as they are.
