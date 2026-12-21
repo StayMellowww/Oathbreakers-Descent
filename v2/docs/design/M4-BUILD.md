@@ -303,4 +303,4 @@ The rates are unchanged since 4.9a: $0.0398 an image for Nano Banana Edit and $0
 
 The prompts ask again for the faults earlier critics found to be avoided: grey stone, perspective floors, mirror symmetry, fog streaks, lit eyes and the Vessel's halo. The rooms keep the vast hazed distance, ruins, grown-in foliage and flowing water, with huge pale ribs, drained channels, yellowed wax and muted bile over indigo stone. The bone is old and clean: no gore, flesh or corpses. The bile must not read as bright green.
 
-Vorag's tell poses (four, about $0.16) are not in this batch. They wait for his design in 4.10d. No motion clips are planned. The [prompts](../reviews/m04/maw/refs/round-1/record.json) are saved. Nothing is spent until the owner approves this estimate.
+Vorag's tell poses (four, about $0.16) are not in this batch. They wait for his design in 4.10d. No motion clips are planned. The [prompts](../reviews/m04/maw/refs/round-1/record.json) are saved. The owner approved this batch on 2026-12-19, and it is made ([review](../reviews/m04-maw-references.md)).

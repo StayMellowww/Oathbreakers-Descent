@@ -1,8 +1,8 @@
 {
   "batch": "Milestone 4.10a Osseous Maw reference studies, round 1",
   "date": "2026-12-19",
-  "approved": null,
-  "status": "Not run. Waiting for the owner to approve the estimate, about $0.64.",
+  "approved": "owner, 2026-12-19 (Approved, run the Osseous Maw batch; about $0.64)",
+  "status": "Run 2026-12-19. All seven jobs completed. 24 images.",
   "inputs": {
     "characters": "v2/refs/owner-concepts/vessel-simplified.png",
     "rooms": "v2/refs/locked/descent-choir-gallery.png"
@@ -43,5 +43,272 @@
     "cistern-steps": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with flat floors and ledges seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the Cistern Steps of a sunken catacomb: a tall cistern shaft going down, unequal stone landings and short straight flights of steps stepping down left and right between two different walls, every landing resting on stone arches or great bone corbels, tide marks and old wax on the walls, a thin fall of water running down one side to a dark still pool at the foot, an iron sluice gate with a long lever, a low side channel leading off, hanging roots and pale ferns; behind, a vast hazed depth of crumbling aqueducts and towers with foliage and falling water. Indigo stone, never grey; old ivory bone only as bare, clean architecture; yellowed wax; muted olive-ochre stains used sparingly, never bright green; a few small warm amber lanterns. No blood, no flesh, no corpses, no people, no statues, no text, no snow, no fog streaks, no lava.",
     "offering-table": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with flat floors and ledges seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the Offering Table of a sunken catacomb: a wide hall with one immense long stone table standing off to one side, cracked through, set with empty tarnished chalices and bowls under falls of yellowed wax, rusted iron chutes and hooks with chains high in the back wall where offerings were let down, a great pair of jaw bones forming an uneven arch at the other side, a narrow channel of dark water in the floor edge, pale flowers and roots; through a collapsed part of the wall, a vast hazed underground distance of ruined ossuary chapels with foliage and a waterfall. Indigo stone, never grey; old ivory bone only as bare, clean architecture; yellowed wax; muted olive-ochre stains used sparingly, never bright green; a few small warm amber lanterns. No blood, no flesh, no corpses, no people, no statues, no text, no snow, no fog streaks, no lava.",
     "gullet-vault": "Keep this image's painting style, layered depth, fog bands between depths and dark indigo stone foreground frame, strictly side-on 2D platformer view with flat floors and ledges seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the Gullet-Vault, a boss arena at the foot of a sunken catacomb: a wide empty flat stone floor with a broad straight-edged pool of dark still water let into the middle of it, sheer unequal walls on both sides each with one small stone ledge high up on corbels, the vault overhead held by enormous bare ribs of unequal length closing inward like a throat, iron drain grates with thin falls of water, chains, old wax; behind it between the ribs, a vast hazed underground distance of drowned towers and broken aqueducts with roots, hanging foliage and waterfalls. Indigo stone, never grey; old ivory bone only as bare, clean architecture; yellowed wax; muted olive-ochre stains used sparingly, never bright green; a few small warm amber lanterns. No blood, no flesh, no corpses, no people, no statues, no text, no snow, no fog streaks, no lava."
-  }
+  },
+  "outputs": [
+    {
+      "file": "rib-crawler-a.png",
+      "subject": "rib-crawler",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2915d-51ec-7392-84a8-141260f3b33a",
+      "sha256": "204640c3dbe802a31df4146068d2a22addc337aaebb4724a44d117a82e394560",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "rib-crawler-b.png",
+      "subject": "rib-crawler",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2915d-51ec-7392-84a8-141260f3b33a",
+      "sha256": "9ab0941fc91436b05fbfbe06b88175b40ed538659699862f3cacd4b21147375f",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "rib-crawler-c.png",
+      "subject": "rib-crawler",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2915d-51ec-7392-84a8-141260f3b33a",
+      "sha256": "064da4699b9c74aba9ae6d6af7fbbf379842a0aef9b2ad90bb86513a423fa410",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "rib-crawler-d.png",
+      "subject": "rib-crawler",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2915d-51ec-7392-84a8-141260f3b33a",
+      "sha256": "0b56343b5f4fc1c9ec6d8bbd45925c489ff4c07374ba120aa0a6221e7847a1c2",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "cistern-leech-a.png",
+      "subject": "cistern-leech",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2915d-51f3-74e3-8c89-5eab6ad79cd8",
+      "sha256": "6378bcf4fe37d3ab3c16d14bf5cd370f8fbc78938a8e031d8778517fb973a3ec",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "cistern-leech-b.png",
+      "subject": "cistern-leech",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2915d-51f3-74e3-8c89-5eab6ad79cd8",
+      "sha256": "b6f033da4c5dece1c8ac1db28aca1ae6bce3a196878aa180cb192243f708f3b4",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "cistern-leech-c.png",
+      "subject": "cistern-leech",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2915d-51f3-74e3-8c89-5eab6ad79cd8",
+      "sha256": "0c6e69ca2c138c0960bebf8b9d6aabdd374b08573a44529f0f9a61616e86edf6",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "cistern-leech-d.png",
+      "subject": "cistern-leech",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2915d-51f3-74e3-8c89-5eab6ad79cd8",
+      "sha256": "4fb928a65f76503c85e14e6022cf74b9d193de522eda02d7f0be8f112493f692",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "vorag-turn-a.png",
+      "subject": "vorag-turn",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2915d-51b0-70f2-abcd-ff46afd91116",
+      "sha256": "0adab4c0e67d15ceb96437c5750730b99878809a14d88f9bb5dd217bbaa8b949",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "vorag-turn-b.png",
+      "subject": "vorag-turn",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2915d-51b0-70f2-abcd-ff46afd91116",
+      "sha256": "7cb4658af080b5bfcc5ac702e9c7d09b57723a3aad666e236478640eec8f4c3a",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "vorag-turn-c.png",
+      "subject": "vorag-turn",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2915d-51b0-70f2-abcd-ff46afd91116",
+      "sha256": "85d6eb1ca68dbfa459c5689cab64e8b19a8d75d40e2e1f2eb547691c4c8f2bb7",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "vorag-turn-d.png",
+      "subject": "vorag-turn",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a2915d-51b0-70f2-abcd-ff46afd91116",
+      "sha256": "7b94718a4fc8ca6be96cfa343e5d77e5bb6ba4e54c8a0910ac8bca72725a1250",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "rib-walk-a.png",
+      "subject": "rib-walk",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2915d-51fb-7503-922d-2b9ed7e447d9",
+      "sha256": "6e968c351cca37437a81fcea34cb2e9196838be185033ada6d001d3d55017ffc",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "rib-walk-b.png",
+      "subject": "rib-walk",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2915d-51fb-7503-922d-2b9ed7e447d9",
+      "sha256": "b69d7febbbed47e199722f24b3be043e2e1f0c934cb1780eaf6c2e0b38abe67c",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "rib-walk-c.png",
+      "subject": "rib-walk",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2915d-51fb-7503-922d-2b9ed7e447d9",
+      "sha256": "a35f32e54be64eb4cd2833ff2dbc6ff7702bb64eacf9f7d7929631039e4783a6",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "cistern-steps-a.png",
+      "subject": "cistern-steps",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2915d-5210-7af0-ae46-d5937bf9d7a4",
+      "sha256": "fbc0c710ab4dc3166576d8959a3d5a3315487dbcf540fe6e2ddf8a34b8f83002",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "cistern-steps-b.png",
+      "subject": "cistern-steps",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2915d-5210-7af0-ae46-d5937bf9d7a4",
+      "sha256": "37f91862eb139e4e79fbfece43ac5cbb2cd916e43c2f744f1e51fec3d722d056",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "cistern-steps-c.png",
+      "subject": "cistern-steps",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2915d-5210-7af0-ae46-d5937bf9d7a4",
+      "sha256": "ea39b3d657c044c8b86a1c1a6039a3d3a6fb60bc4f6450c3d7bd3df24dae27ff",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "offering-table-a.png",
+      "subject": "offering-table",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2915d-51b1-73c0-b507-e8578e75bd2f",
+      "sha256": "d0c6fb0656590e5613b5ef13258b436e4ba195fe951a3dc5a3838ac9ae14c35c",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "offering-table-b.png",
+      "subject": "offering-table",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2915d-51b1-73c0-b507-e8578e75bd2f",
+      "sha256": "f90f3086bd9c20f369810f267ce334a0c924b823c66ea00e3230f3f6d2a8633f",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "offering-table-c.png",
+      "subject": "offering-table",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2915d-51b1-73c0-b507-e8578e75bd2f",
+      "sha256": "fcbba9bec411970f6cbc91b32c7606a2f816a30dfb935af2fe77afd65cab6f38",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "gullet-vault-a.png",
+      "subject": "gullet-vault",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2915d-51ff-77f1-8165-83196c785365",
+      "sha256": "824a77eeb05f3548ae9a17a84e52dae0d267f4f61f4b211f69c2b3e024787eaf",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "gullet-vault-b.png",
+      "subject": "gullet-vault",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2915d-51ff-77f1-8165-83196c785365",
+      "sha256": "5331eebbfa52d9e8cf7dc7aaab533683b39e61fb2d74151c813bb244a57686e8",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "gullet-vault-c.png",
+      "subject": "gullet-vault",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a2915d-51ff-77f1-8165-83196c785365",
+      "sha256": "4f95a30cbf68b15678696f5835051759b61eba479fcc0ba9bdb709460aa8d1a0",
+      "size": [
+        1344,
+        768
+      ]
+    }
+  ],
+  "cost_usd": "about 0.64 at the listed rates"
 }

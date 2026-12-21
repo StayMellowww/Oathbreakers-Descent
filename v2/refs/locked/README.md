@@ -154,6 +154,19 @@ Picked by an independent critic for 4.9a from [round 1](../../docs/reviews/m04/s
 - **Heart-Forge (`sanctum-heart-forge.png`, a; its round window from heart-forge-c, not locked):** hang the heart off-centre and above her head. No open fires, and one ledge a side.
 - **All rooms:** side-on, never perspective or mirrored; indigo stone, not the batch's slate; no fog streaks. Keep crimson cloth out of the Moth's air, lit candle banks from directly behind the Penitent, and dark wall, not haze, behind Ignis's candles.
 
+## Osseous Maw lock notes (critic, 2026-12-19)
+
+Picked by an independent critic for 4.10a from [round 1](../../docs/reviews/m04/maw/refs/round-1/record.json) (provenance, prompts and hashes); the full notes with image coordinates are in [critic-r1.md](../../docs/reviews/m04/maw/refs/critic-r1.md), the review in [m04-maw-references](../../docs/reviews/m04-maw-references.md). Images named as borrowed are not locked.
+
+- **Rib Crawler (`maw-rib-crawler.png`, rib-crawler-d):** the tell is a rib cage opening at the front like a trap. Take the attack from rib-crawler-c: head down, back legs high. A blunt animal skull plate, never a human skull. It snaps on the spot and does not charge, so it is not the Coin Scarab. 16–18 px tall, 32–36 long, five or six ribs.
+- **Cistern Leech (`maw-cistern-leech.png`, cistern-leech-a):** a ringed hump, a tall column, a long low lunge. The round eyeless mouth from b, in profile; the body rooted in the water, from d. Mouth closed in the tell, the head drawn back. No eyes and no snake jaws.
+- **Vorag (`vorag-turn.png`, vorag-turn-c):** the long body and tail, and the closed, sad front face. The risen pose and small chain from b, the shallow lid carvings from a. Jaw shut in every quiet pose; worn blocks for teeth; dull ochre wax, not gold; a near-black mouth, not purple. Size and moves are settled in 4.10d.
+- **Rib Walk (`maw-rib-walk.png`, b):** ribs that reach the floor as arches, unevenly spaced along the room, with a's broken stumps behind the play line. One dry channel along the floor's edge. Long bones only in the niches, no skulls.
+- **Cistern Steps (`maw-cistern-steps.png`, c):** one route crossing the shaft, not two facing stairs. Paired bone brackets under the ledges, the lever's linkage, and b's low arch and side channel. A tide line on the wall above the water.
+- **Offering Table (`maw-offering-table.png`, b):** the table spans most of the hall. Chutes and empty hooks; old wax hangs dry. The jaw arch is lower jaw bones only, from c, tall enough to walk under.
+- **Gullet-Vault (`maw-gullet-vault.png`, c):** a wide floor and plain dark pool under ribs closing from above, one bank longer; b's parallel ribs from a broken spine. One ledge a side. Keep at least 170 px of dry floor each side.
+- **All rooms:** side-on, never perspective or mirrored; indigo stone, not the batch's slate; no fog streaks; bone or lilac-grey foliage. Their layouts must not repeat the Sanctum's.
+
 ## Audio
 
 [`audio/`](audio/) holds the mp3 originals of the shipped sounds: the chosen ElevenLabs Sound Effects v3 takes, and all five ElevenLabs Music v2.5 pieces, two of them unused title candidates. [`assets/audio/`](../../assets/audio/README.md) lists each prompt, setting and processing step. Unlike the images above, these ship after trimming, normalising and loop crossfading (owner exception: effects 2026-12-05, music 2026-12-06).
