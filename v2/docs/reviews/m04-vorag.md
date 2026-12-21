@@ -89,4 +89,4 @@ His sound, which is procedural until 4.10f; how the bait and the half blows feel
 
 ## Owner's decision
 
-Waiting for the owner.
+**The owner approved 4.10d (2026-12-21) except his appearance**, the thick hide and HP 1340 included. He looks a little low in quality; the owner asked for further options for his look.

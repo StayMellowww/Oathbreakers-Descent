@@ -1030,3 +1030,4 @@
 - Shared code: `Player.hit` reads `hide`, `strikeTarget` reads a second hurt box `head`, and a dulled blow plays `thud`. Only Vorag sets them.
 - `capture.mjs` gained 32 `vorag-*` scenes and the `vorag` and `vorag-draught` profiles. The Maw route now fights him. `tools/vorag-traces.mjs` writes his move windows.
 - **Fixed in the profiler:** a scene missing from its list measured the empty test shaft and looked fast. An unknown scene is now an error. The earlier wing and Keeper profiles checked (all drew lit rooms) were not affected.
+- The owner approved 4.10d (2026-12-21), the thick hide and HP 1340 included, except his appearance. Options for a new look come next.
