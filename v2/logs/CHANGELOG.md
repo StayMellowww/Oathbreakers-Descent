@@ -1017,3 +1017,4 @@
 - The linen cartway (passage 2-6) built at both ends. The Candle Tiers' high bracket gained a dock for it. Gluttony's arch moved from x 520 to 524.
 - **Fixed: a save fault.** A passage could lead into a wing whose arch was unpaid; felling its Keeper then made every save fail. Passages 0-4, 1-3 and 2-6 now stay barred until both wings' arches are paid.
 - `capture.mjs` gained 24 `maw-*` scenes and the `maw` and `maw-drain` profiles; hub stages take `dry` and `pull<n>`.
+- The owner approved 4.10b (2026-12-20), the passage rule included.

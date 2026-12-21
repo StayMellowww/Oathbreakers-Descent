@@ -61,4 +61,4 @@ The critic judged stills, not motion. The drain, the lever's swing and the falls
 
 ## Owner's decision
 
-Waiting.
+Approved 2026-12-20, the new passage rule included. 4.10c, the Rib Crawler and the Cistern Leech, has started.
