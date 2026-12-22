@@ -98,20 +98,22 @@ const ROOM_LABELS = {
   chamber: "Practice Chamber · Descent to the right",
   shaft: "Shaft Head · Drop through the pit · Chamber door on the left",
   "shaft-floor": "Shaft Floor · Climb the west stair back to the pit",
-  ring: "Narthex crossing (the Ring is on the Great Door now) · Walk doors west and east · Up at the stairs: Choir Gallery above, Undercroft below · G cycles debug views",
-  "west-walk": "West Walk · Cassian's forge · Maelis on the balcony: wall-jump the pier · Ring to the east",
-  "east-walk": "East Walk · Lust's arch on the bridge · Greed's arch atop the statue tier · Ring to the west",
-  "choir-gallery": "Choir Gallery · Vespera's perch on the bridge: wall-jump a pier · Pride, Envy · Roland's desk · Up at a stair: Ring",
-  undercroft: "Undercroft · Gluttony's arch on the bridge: the Osseous Maw · Sloth on the quay · Up at the lift's cage: down to the Great Door · Up at the stair: Ring",
+  // The wings' rooms show their own names (5.12).
+  ring: "Narthex Crossing · Doors west and east · Up at the stairs: Choir Gallery above, Undercroft below",
+  "west-walk": "West Walk · Cassian's forge · Maelis on the balcony: wall-jump the pier · Wrath's arch to the west · East: the crossing",
+  "east-walk": "East Walk · Lust's arch on the bridge · Greed's arch atop the statue tier · West: the crossing",
+  "choir-gallery": "Choir Gallery · Vespera's perch on the bridge: wall-jump a pier · Pride, Envy · Roland's desk · Up at a stair: down to the crossing",
+  undercroft: "Undercroft · Gluttony's arch on the bridge: the Osseous Maw · Sloth on the quay · Up at the lift's cage: down to the Great Door · Up at the stair: up to the crossing",
   "door-hall": "The Great Door · Up at the Door to read it, or go through once it is open · Up at the lift's cage: back to the Undercroft",
   "door-passage": "The Passage Below · Up at the door: back to the Great Door · Up at the shrine to rest · Up at the scratched wall to read · East: the sealed gate",
   ascent: "The Ascent (grey) · Touch each light to take its Relic back · Second Jump in the air: Wings · Dash through violet curtains: Veil · Up at the shrine, then Up at the door",
-  "last-stage": "The Archbishop's stage (grey) · Nehushtar · Cut him while he casts; ↑/W with Attack strikes upward · Dash through the curtain of fire · Both sides are open",
+  "last-stage": "The Archbishop's stage (grey) · Nehushtar · Cut him while he casts; Up with Attack strikes upward · Dash through the curtain of fire · Both sides are open",
   "last-climb": "The six stones (grey) · Nehushtar, from his fourth phase · Cut him from the stones beside him · Clock-hand walls: stand at the lit height · When the way opens, climb",
   ending: "The Seal of Ash",
   "ending-b": "Oathbreaker",
   tearing: "Before the Sealed Gate",
-  "gate-hall-failing": "Before the Sealed Gate · Vespera is dead and the seal is failing · ↑/W at the gate · West: the passage and its shrine",
+  "gate-hall-failing": "Before the Sealed Gate · Vespera is dead and the seal is failing · Up at the gate · West: the passage and its shrine",
+  "gate-hall-freed": "Before the Sealed Gate · Vespera is free · Walk up to her",
   "gate-hall": "Before the Sealed Gate · Vespera guards the gate; get past her and stand on its step · West: the passage and its shrine",
 };
 
@@ -287,10 +289,10 @@ function start() {
   }
 
   function renderLabels() {
-    const slain = game.room.id === "gate-hall" && game.campaign?.vespera === "dead", label = game.ending ? (game.ending.id === "B" ? "ending-b" : "ending") : game.tearing ? "tearing" : slain ? "gate-hall-failing" : game.room.id;
+    const fate = game.room.id === "gate-hall" ? game.campaign?.vespera : null, label = game.ending ? (game.ending.id === "B" ? "ending-b" : "ending") : game.tearing ? "tearing" : fate === "dead" ? "gate-hall-failing" : fate === "freed" ? "gate-hall-freed" : game.room.id;
     if (label !== shownRoom) {
       shownRoom = label;
-      roomLabel.textContent = ROOM_LABELS[label];
+      roomLabel.textContent = ROOM_LABELS[label] ?? game.room.name;
     }
     // A Relic returned on the Ascent says so (5.4c).
     if ((game.returned ?? null) !== shownReturn) {

@@ -1097,3 +1097,9 @@
 - The owner approved 5.10 (2026-12-22), unpushed. 5.11, sound and music: the priced list started.
 - 5.11 built, awaiting the owner: the finale's sounds and music (35 effects, three beds, two lifting themes, music for both endings; about $4.04 on FAL), a listening page with both takes, and `tools/finale-cue-routes.mjs`. [Review](../docs/reviews/m05-sounds.md)
 - The owner approved 5.11 (2026-12-22) with 15 takes of their own choosing, unpushed; four are cut closer to land with the action, and Nehushtar's gathering is now recorded.
+
+## 2026-12-22 · 5.12, loose ends
+
+- The owner approved the step and up to $0.16 for four betrayal pictures. FAL refused the uploads because the balance was empty: nothing was made or charged. Prompts and line-up are saved.
+- Room hints: the crossing is no longer called the Ring, every wing room shows its name (they showed nothing), and the gate hall has its own hint once Vespera is freed.
+- Every open item in STATUS was checked, then closed, moved to the step it belongs to, or listed for the owner ([review](../docs/reviews/m05-loose-ends.md)).
