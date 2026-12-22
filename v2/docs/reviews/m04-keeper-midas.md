@@ -2,7 +2,7 @@
 
 ## The Treasurer, in the game
 
-**Waiting for the owner's approval.** [Every pose in his hall](m04/keepers/midas/final/poses.png) · [the claim](m04/keepers/midas/final/claim.png) · [spent](m04/keepers/midas/final/spent.png)
+**Approved by the owner (2026-12-22).** [Every pose in his hall](m04/keepers/midas/final/poses.png) · [the claim](m04/keepers/midas/final/claim.png) · [spent](m04/keepers/midas/final/spent.png)
 
 Film strips, a frame every four ticks: [Ledger Slam](m04/keepers/midas/final/strip-slam.png) · [in phase two](m04/keepers/midas/final/strip-slam-two.png) · [the Weighing](m04/keepers/midas/final/strip-weigh.png) · [the Audit](m04/keepers/midas/final/strip-audit.png) · [the Collection](m04/keepers/midas/final/strip-collect.png) · [Back Tally](m04/keepers/midas/final/strip-tally.png) · [in phase two](m04/keepers/midas/final/strip-tally-two.png) · [Dividend](m04/keepers/midas/final/strip-dividend.png) · [stagger](m04/keepers/midas/final/strip-kneel.png) · [Insolvent](m04/keepers/midas/final/strip-burst.png) · [fall](m04/keepers/midas/final/strip-fall.png)
 
