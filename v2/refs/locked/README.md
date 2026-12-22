@@ -170,3 +170,10 @@ Picked by an independent critic for 4.10a from [round 1](../../docs/reviews/m04/
 ## Audio
 
 [`audio/`](audio/) holds the mp3 originals of the shipped sounds: the chosen ElevenLabs Sound Effects v3 takes, and all five ElevenLabs Music v2.5 pieces, two of them unused title candidates. [`assets/audio/`](../../assets/audio/README.md) lists each prompt, setting and processing step. Unlike the images above, these ship after trimming, normalising and loop crossfading (owner exception: effects 2026-12-05, music 2026-12-06).
+
+## Vespera's hall lock notes (owner's picks, 2026-12-22)
+
+Both are FLUX.2 Flash Edit from `door-open.png`. Prompts, seeds and hashes: [round 1 record](../../docs/reviews/m05/vespera/refs/round-1/record.json).
+
+- **The hall before the gate (`door-gate-hall.png`, gate-hall-c):** the tall barred gate with its pale seal at the right, the low door and candles at the left, broken vault, and drowned towers and falls behind. The build draws a flat side-on floor, one low step at the gate, indigo stone rather than slate, and less mirrored arches.
+- **The passage (`door-passage.png`, passage-c):** a stair on solid masonry, the shrine in its niche, water below the arches. The build draws the stair side-on and the arches unequal.
