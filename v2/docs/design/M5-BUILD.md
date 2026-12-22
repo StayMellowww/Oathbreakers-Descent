@@ -47,6 +47,20 @@ None of these blocks 5.1. Each is needed by the step named.
 | Dying to the Archbishop: back to him, or back to Vespera | 5.7 | Back to him. She is freed once, and the save remembers it |
 | A laptop at the hardware floor | 5.13 | Borrow one for a single test run, or state the floor as unproven |
 
+## FAL estimate for 5.3 (rates checked 2026-12-22)
+
+**Waiting for the owner's approval.** References only; nothing here ships.
+
+| Subject | Model and settings | Count | Rate | Subtotal |
+| --- | --- | --- | --- | --- |
+| Vespera at arms: front, side and back, wings folded and open, with the collar and chain. Four different looks for the owner to pick from | Nano Banana Edit, 16:9, from the owner's simplified Vessel for style and scale | 4 | $0.0398 an image | $0.16 |
+| Her poses, from the picked look: the lance drawn back, the sword raised, the wings barring the way, hauled and kneeling | Nano Banana Edit, 16:9, from the pick | 4 | $0.0398 an image | $0.16 |
+| The hall before the sealed gate | FLUX.2 Flash Edit, 1344 x 768, from the locked `door-open.png` | 3 | about $0.013 an image | $0.04 |
+| The passage down, with the shrine | FLUX.2 Flash Edit, 1344 x 768, from the locked `door-open.png` | 3 | about $0.013 an image | $0.04 |
+| **Total** | | 14 | | **about $0.40** |
+
+The poses run only after the owner has picked her look. The first figure for this step, $0.36 for 9 images, was a rough one.
+
 ## Cost
 
 A rough figure, **not a request**. Each batch comes with its own itemized estimate at that day's rates and waits for approval. These use the rates last checked on 2026-12-19 and 2026-12-21.
