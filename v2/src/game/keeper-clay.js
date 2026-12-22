@@ -11,8 +11,10 @@ export const ramp = (a, b, c) => Array.from({ length: TONES }, (_, i) => { const
 // thin: the materials too fine to carry ink inside their own edges (metal rods, fingers).
 export function clay({ W, H, OX, OH, thin = [] }) {
   const N = W * H, grid = new Uint8Array(N), Z = new Float32Array(N), M = new Uint8Array(N), G = new Uint8Array(N), D = new Float32Array(N), fine = new Set(thin);
-  const clear = () => { Z.fill(-99); M.fill(NONE); G.fill(0); D.fill(0); grid.fill(0); };
-  const lay = (px, ph, z, m, g, d = 0) => { px = Math.round(px) + OX; ph = Math.round(ph) + OH; if (px < 1 || ph < 1 || px >= W - 1 || ph >= H - 1) return; const n = ph * W + px; if (z <= Z[n]) return; Z[n] = z; M[n] = m; G[n] = g; D[n] = d; };
+  // The box the figure fills: only it is shaded and laid down.
+  let x0 = W, x1 = 0, h0 = H, h1 = 0;
+  const clear = () => { Z.fill(-99); M.fill(NONE); G.fill(0); D.fill(0); grid.fill(0); x0 = W; x1 = 0; h0 = H; h1 = 0; };
+  const lay = (px, ph, z, m, g, d = 0) => { px = Math.round(px) + OX; ph = Math.round(ph) + OH; if (px < 1 || ph < 1 || px >= W - 1 || ph >= H - 1) return; const n = ph * W + px; if (z <= Z[n]) return; Z[n] = z; M[n] = m; G[n] = g; D[n] = d; if (px < x0) x0 = px; if (px > x1) x1 = px; if (ph < h0) h0 = ph; if (ph > h1) h1 = ph; };
   // A round limb through points [x, h, radius]; skin(run, side) may tint it along and across.
   function tube(pts, m, g, z, d = 0, squash = 1, skin = null) {
     let run = 0;
@@ -31,7 +33,7 @@ export function clay({ W, H, OX, OH, thin = [] }) {
   function shade() {
     const near = (q, g, z) => { const d = Z[q] - z; return M[q] < INK && d < 5 && d > -5 && (G[q] === g || Math.abs(d) < 1.2); };
     const inked = (q, g, z) => M[q] !== NONE && M[q] !== INK && G[q] !== g && Z[q] - z > 2.2, cast = (q, g, z) => q < N && M[q] !== NONE && G[q] !== g && Z[q] - z > 4;
-    for (let j = 1; j < H - 1; j++) for (let i = 1; i < W - 1; i++) {
+    for (let j = h0; j <= h1; j++) for (let i = x0; i <= x1; i++) {
       const n = j * W + i, m = M[n]; if (m === NONE) continue; if (m === INK) { grid[n] = 1; continue; }
       const z = Z[n], g = G[n], slim = fine.has(m);
       if (!slim && (inked(n - 1, g, z) || inked(n + 1, g, z) || inked(n - W, g, z) || inked(n + W, g, z))) { grid[n] = 1; continue; }
@@ -45,9 +47,9 @@ export function clay({ W, H, OX, OH, thin = [] }) {
   // Lay the picture down at world x, facing f, on the floor, in level runs with an ink outline round it.
   // squeeze < 1 narrows it about its middle, for a turn.
   function emit(rect, x, f, floor, palette, glow, z, squeeze = 1) {
-    const at = n => grid[n] || (grid[n - 1] || grid[n + 1] || grid[n - W] || grid[n + W] ? 1 : 0), lo = Math.ceil((1 - OX) * squeeze), hi = Math.floor((W - 2 - OX) * squeeze);
+    const at = n => grid[n] || (grid[n - 1] || grid[n + 1] || grid[n - W] || grid[n + W] ? 1 : 0), lo = Math.floor((Math.max(1, x0 - 1) - OX) * squeeze), hi = Math.ceil((Math.min(W - 2, x1 + 1) - OX) * squeeze);
     x = Math.round(x);
-    for (let h = OH; h < H - 1; h++) {
+    for (let h = Math.max(OH, h0 - 1); h <= Math.min(H - 2, h1 + 1); h++) {
       const y = floor - (h - OH) - 1; let was = 0, from = 0;
       for (let d = lo; d <= hi + 1; d++) {
         const k = d > hi ? 0 : at(h * W + OX + (squeeze === 1 ? d : clamp(Math.round(d / squeeze), 1 - OX, W - 2 - OX)));

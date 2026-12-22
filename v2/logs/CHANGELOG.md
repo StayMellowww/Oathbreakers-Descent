@@ -1055,3 +1055,5 @@
 - The owner approved Obediah's new look (2026-12-21).
 - 4.11: drew four looks for Midas-Vane as options, in scratch copies. No game change. [Options](../docs/reviews/m04-keeper-midas.md)
 - The owner picked look D, the Treasurer, for Midas-Vane, with the arms to be fixed: they seemed to come out of his chest (2026-12-21).
+- 4.11: Midas-Vane redrawn as the Treasurer in every pose (`midas-sculpt.js`, `midas-art.js`), his arms leaving from the edges of him and not his chest; a check of every drawn tick (`midasDrawn`) and film strips (`midas-strips.mjs`, on a shared `film-strip.mjs`). Moves and timings unchanged. [Review](../docs/reviews/m04-keeper-midas.md)
+- **Performance (4.11):** `keeper-clay.js` shades and lays down only the box a figure fills, with identical rects for Obediah and Midas-Vane.

@@ -26,7 +26,7 @@ He fights like an auditor, deliberate and exact. He marks where the Vessel stand
 ## Body, turning and ways past him
 
 - **Standing.** 36 × 72 px, four and a half times the Vessel's height (the owner's rule is at least two to three times). The Vessel can neither jump him (apex 43 px) nor pogo off his crown while he stands.
-- **Drawn from the lock.** The crown is grown into his skull. He wears a dull-gold face mask with dark eye cuts and no glow. His robe is ledger-black, sewn with coins, with a coin-button placket down the front that the struck coins come from. The scales sit on his shoulders as a yoke, with a pan hanging at each side, and the ledger is chained to his hand.
+- **Drawn from the lock.** The crown is grown into his skull. He wears a dull-gold face mask with dark eye cuts and no glow. His robe was ledger-black in the lock; since 4.11 it is wine-red under a pale cape edged in gold (the Treasurer, [review](../reviews/m04-keeper-midas.md)). It is sewn with coins, with a coin-button placket down the front that the struck coins come from. The scales sit on his shoulders as a yoke, with a pan hanging at each side, and the ledger is chained to his hand.
 - **Moving.** He walks at 0.6 px a tick. To turn he stops for 16 ticks and swings the yoke round, a plain cue.
 - **Ways past him:**
   - under the Audit's glide, where the hem of his robe rises 40 px off the floor;

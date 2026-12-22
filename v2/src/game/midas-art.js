@@ -1,211 +1,96 @@
-// Midas-Vane, drawn in code from his lock (refs/locked/midas-turn.png with its notes; 4.6d).
-// A tall, gaunt auditor: the crown grown into his skull as gold tines; a dull-gold face mask with
-// dark eye cuts and no glow; a ledger-black robe sewn with coins, a coin-button placket down its
-// front (the coins he scatters); the treasury scales worn as a yoke across his shoulders, a pan
-// hanging at each end; the ledger chained to his hand. Gold hands, long fingers.
+// Midas-Vane, drawn in code: his second look, "The Treasurer" (4.11, the owner's pick of 2026-12-21), after his lock
+// (refs/locked/midas-turn.png). A tall auditor in the wine-red vestments of his old office, a pale cape hemmed in
+// gold, a jewelled crown grown into his skull, a dull-gold mask with a dark eye cut and no glow, coin buttons down
+// his front (the coins he scatters), the treasury scale worn as a yoke, the ledger chained to him, and gold hands.
 //
-// drawMidas draws the figure in every pose; drawMidasEffects draws, under him, the loose coins,
-// the Audit's mark and stamp, the Back Tally's swipe and Dividend's pour.
+// midasPose turns his state into a pose; midas-sculpt.js lays it down. drawMidasEffects draws, under him, the loose
+// coins, the Audit's mark and stamp, the Back Tally's swipe and Dividend's pour.
 import { ARENA, V } from "./midas.js";
 import { hash } from "./materials.js";
+import { CLAY, GLOW as SHINE, PALETTE, sculpt } from "./midas-sculpt.js";
 
 const FLASH = [0.95, 0.93, 1.0];
-const INK = [0.06, 0.05, 0.09], ROBE = [0.11, 0.10, 0.16], ROBE_LIT = [0.22, 0.20, 0.30], ROBE_RIM = [0.34, 0.30, 0.42];
+const INK = [0.06, 0.05, 0.09];
 const GOLD = [0.66, 0.50, 0.22], GOLD_LIT = [0.92, 0.76, 0.40], GOLD_DARK = [0.34, 0.24, 0.10];
-const MASK = [0.62, 0.50, 0.28], COIN = [0.80, 0.62, 0.26], COIN_LIT = [1.0, 0.88, 0.52], GLINT = [1.0, 0.95, 0.78];
-const PAGE = [0.78, 0.72, 0.56], BOOK = [0.16, 0.10, 0.09], IRON = [0.26, 0.25, 0.32];
+const COIN = [0.80, 0.62, 0.26], COIN_LIT = [1.0, 0.88, 0.52], GLINT = [1.0, 0.95, 0.78];
+const PAGE = [0.78, 0.72, 0.56], IRON = [0.26, 0.25, 0.32];
 
-// Facing-aware pixel runs: dx forward of the centre, h up from the feet.
-// gone: 0 to 1 as the claim draws his Greed out of him (1 once spent); his gold dulls to ash.
-const ashen = (col, gone) => { if (!gone) return col; const g = (col[0] * 0.4 + col[1] * 0.4 + col[2] * 0.2) * 0.7, w = 0.8 * gone; return [col[0] + (g - col[0]) * w, col[1] + (g * 0.97 - col[1]) * w, col[2] + (g * 1.08 - col[2]) * w]; };
-function pen(rect, a, flash) {
-  const gone = a.cold ? 1 : a.drained ?? 0;
-  const f = a.face, x = Math.round(a.x), F = ARENA.floor, c = col => (flash ? FLASH : ashen(col, gone));
-  const px = (dx, h, w, col, mat, rows = 1) => { dx = Math.round(dx); h = Math.round(h); rect(f > 0 ? x + dx : x - dx - w + 1, F - h, w, rows, c(col), mat); };
-  const line = (x0, h0, x1, h1, col, mat, w = 1) => {
-    const n = Math.max(1, Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(h1 - h0))));
-    for (let i = 0; i <= n; i++) px(x0 + (x1 - x0) * i / n, h0 + (h1 - h0) * i / n, w, col, mat);
-  };
-  const disc = (cx, ch, r, col, mat) => { for (let y = -r; y <= r; y++) { const w = Math.round(Math.sqrt(r * r - y * y)); px(cx - w, ch + y, w * 2 + 1, col, mat); } };
-  return { px, line, disc };
-}
+const { round, min, max, sin, cos } = Math, clamp = (t, lo = 0, hi = 1) => max(lo, min(hi, t)), ease = t => { t = clamp(t); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t, to = (a, b, t) => a.map((v, i) => mix(v, b[i], t));
 
-// The pose: how far he has sunk (kneeling), how high his hem floats, the yoke's tilt, where the
-// ledger is held (dx, h, open or shut), the back arm, and the front pan's swing.
-function pose(a, tick) {
-  const st = a.state ?? "ready", t = a.timer;
-  const p = { sink: 0, lift: 0, lean: 0, tilt: 0, raise: 0, book: { dx: 10, h: 22, open: false }, backArm: 0, pan: null, sweep: 0, trail: 0, bow: 0 };
-  const K = Math.min(1, t / 10);
+// Fallen, he no longer thinks, so his fall is timed from its tick.
+const age = (a, tick) => (a.state === "defeated" ? (Number.isFinite(a.defeatedAt) ? max(0, tick - a.defeatedAt) : 999) : a.timer);
+
+// ---- His poses -----------------------------------------------------------------------------------
+// near is his trailing hand, far his leading one. At rest the ledger hangs shut from the trailing hand.
+const REST = { near: [-15, 20], far: [15, 20], book: [-15, 3] }, READ = { near: [-15, 20], far: [18, 27], book: [18, 29] };
+// How each open recovery ends (midas.js, quick), so he gathers himself only at its end.
+const lasts = (a, n) => (a.phase === 2 ? round(n * 2 / 3) : n), gather = (a, end, over = 10) => ease((a.timer - (end - over)) / over);
+
+export function midasPose(a, tick = 0) {
+  const st = a.state ?? "ready", t = age(a, tick), two = a.phase === 2, K = ["collect", "dividend"].includes(st) ? 1 : ease(t / 10), down = a.spent ? 1 : ease(t / 7);
+  const rest = two && !(st === "burst" && t < 12) ? READ : REST;   // phase two: the chain dropped, the book held open
+  const p = { sink: 0, lean: 0, bow: 0, trail: 0, walk: 0, tilt: 0, raise: 0, pan: null, grip: 0, near: rest.near, far: rest.far, nearUp: 0, farUp: 0, chain: two ? 0 : 1, poor: two ? 1 : 0 };
+  let book = rest.book, open = two, flat = false, back = false;
+  const hold = (h, k = 1) => { book = to(rest.book, h.book, k); p.near = to(rest.near, h.near, k); p.far = to(rest.far, h.far, k); if (h.open !== undefined && k > 0.4) open = h.open; };
   switch (st) {
-    case "dormant": p.tilt = Math.sin(tick / 50) * 0.25; p.book = { dx: 10, h: 30, open: true }; break;
-    case "reveal":
-      if (t >= V.reveal.turn - 6 && t < V.reveal.spill + 12) p.sweep = Math.min(1, Math.max(0, (t - V.reveal.spill + 14) / 14));
-      p.book = { dx: 10, h: 30, open: t < V.reveal.turn }; break;
-    case "slamTell": p.book = { dx: -2 - 4 * K, h: 62 + 22 * K, open: false, overhead: true }; p.lean = -2 * K; break;
-    case "slam": {
-      const k = Math.min(1, t / V.slam.lurchTicks);
-      p.book = { dx: -4 + 40 * k, h: 82 - 80 * k, open: false, overhead: k < 0.5 }; p.lean = 6 * k; p.sink = 6 * k; break;
+    case "ready": p.walk = Math.floor(a.x / 5) % 2; p.tilt = sin(tick / 26) * 0.14; break;   // the hem swings as he covers ground
+    case "dormant": hold({ near: [-1, 28], book: [0, 30], far: [25, 47 + round(sin(tick / 25) * 2)], open: true }); p.tilt = sin(tick / 50) * 0.25; break;   // laying a coin in the hanging scale
+    case "reveal": {
+      const k = ease((t - V.reveal.spill + 14) / 14) * (1 - ease((t - V.reveal.spill - 8) / 14)), shut = ease((t - V.reveal.turn + 8) / 8);   // he turns, and flings out the first coins
+      hold({ near: [-1, 28], book: [0, 30], far: [25, 47], open: true }, 1 - shut); p.far = to(p.far, [27, 44], k); p.farUp = k > 0.5 ? 1 : 0; p.lean = round(-3 * k); break;
     }
-    case "stuck": p.book = { dx: 36, h: 2, open: false, floor: true }; p.lean = 6; p.sink = 6 - Math.max(0, (t - V.slam.punish + 10) * 0.6); break;
-    case "weighTell": p.tilt = Math.min(1, t / 12); p.lean = -3 * Math.min(1, t / 12); p.grip = Math.min(1, t / 10); break;
-    case "weigh": p.tilt = a.pan ? 1 - 0.6 * Math.min(1, a.pan.d / 40) : 0; p.pan = a.pan ? a.pan.d : null; break;
-    case "settle": p.tilt = Math.sin(t * 0.4) * 0.4 * (1 - t / 30); break;
-    case "auditTell": p.book = { dx: 12, h: 34, open: true, write: true }; break;
-    case "auditRise": case "glide": case "auditDrop":
-      p.lift = ARENA.floor - a.feet; p.trail = st === "glide" ? 1 : 0.5; p.book = { dx: 10, h: 30, open: false }; break;
-    case "stamped": { const k = Math.max(0, 1 - Math.max(0, t - V.audit.punish + 12) / 12); p.sink = 22 * k; p.bow = 10 * k; p.book = { dx: 20, h: 2, open: false, floor: true }; break; }
-    case "collectTell": case "collect": p.raise = 3; p.book = { dx: 12, h: 50, open: true, high: true }; p.tilt = Math.sin(tick * 0.5) * 0.1; break;
-    case "count": p.sink = 26; p.bow = 12; p.book = { dx: 16, h: 2, open: true, floor: true }; p.count = true; break;
-    case "tallyTell": p.backArm = Math.min(1, t / 8); break;
-    case "tally": p.backArm = t <= V.tally.active ? 1 + t / V.tally.active : Math.max(0, 2 - (t - V.tally.active) / 10); break;
-    case "dividendTell": case "dividend": p.book = { dx: 12, h: 50, open: true }; p.lean = -4; p.raise = 10 * K; p.wide = K; break; // the book held open at the chest, the other arm flung wide, the yoke raised: never the slam's overhead
-    case "drained": p.book = { dx: 10, h: 76 - Math.min(46, t * 3), open: true }; break;
-    case "burst": p.sink = 4 * Math.max(0, 1 - t / 20); p.lean = -4 * Math.max(0, 1 - t / 30); p.book = { dx: 12, h: 26, open: true }; p.burst = t; break;
-    case "kneel": p.sink = 22; p.bow = 12; p.tilt = 0.8; p.book = { dx: -10, h: 2, open: false, floor: true }; break;
-    case "rise": { const d = V.h - (a.b?.h ?? V.h); p.sink = d * 0.65; p.bow = d * 0.3; p.book = { dx: 10, h: 22 - d * 0.4, open: a.phase === 2 }; break; }
-    case "defeated": p.sink = 26; p.bow = 12; p.book = { dx: 18 + Math.min(6, t / 10), h: 14, open: false, offered: true }; break;
+    case "slamTell": hold({ book: [-3, 84], near: [-7, 82], far: [2, 83], open: false }, ease(t / 12)); if (t > 6) { p.nearUp = p.farUp = 1; } p.lean = -2 * K; break;
+    case "slam": case "stuck": {
+      const k = st === "stuck" ? 1 : ease(t / V.slam.lurchTicks), g = st === "stuck" ? gather(a, lasts(a, V.slam.punish)) : 0;
+      // Over his head and down in front: the ledger goes by the arc, not through him.
+      const arc = mix(Math.PI * 0.56, -0.83, k), c = [6, 34], r = mix(51, 45, k) - 11 * sin(Math.PI * k); book = [c[0] + cos(arc) * r, max(1, c[1] + sin(arc) * r)]; open = false; flat = k > 0.8;
+      p.near = [book[0] - 13 + 6 * (1 - k), book[1] + 9 * k]; p.far = [book[0] - 3 + 5 * (1 - k), book[1] + 14 * k]; p.lean = 13 * k; p.sink = 9 * k; p.bow = 5 * k;
+      if (g) { book = to(book, rest.book, g); p.near = to(p.near, rest.near, g); p.far = to(p.far, rest.far, g); p.lean *= 1 - g; p.sink *= 1 - g; p.bow *= 1 - g; flat = g < 0.4; if (!flat) open = two; } break;
+    }
+    case "weighTell": p.tilt = ease(t / 12); p.lean = -3 * ease(t / 12); p.grip = K; p.far = to(rest.far, [25, 49], K); if (two) book = to(rest.book, [0, 29], K), p.near = to(rest.near, [-1, 27], K); break;   // the pan lifted in his leading hand
+    case "weigh": p.tilt = a.pan ? 1 - 0.6 * min(1, a.pan.d / 40) : 0; p.pan = a.pan ? a.pan.d : null; p.lean = 5; p.far = [31, 38]; if (two) book = [0, 29], p.near = [-1, 27]; break;
+    case "settle": { const g = ease(t / 14); p.tilt = sin(t * 0.4) * 0.4 * clamp(1 - t / 30); p.lean = 5 * (1 - g); p.far = to([31, 38], rest.far, g); if (two) book = to([0, 29], rest.book, g), p.near = to([-1, 27], rest.near, g); break; }
+    case "auditTell": hold({ book: [8, 29], near: [2, 27], far: [18, 40], open: true }, K); if (t > 8) p.far = [16 + ((t >> 2) % 4), 40 - ((t >> 4) % 3)]; break;   // held on his trailing arm, written in with the other
+    case "auditRise": case "glide": case "auditDrop": p.trail = st === "glide" ? 1 : 0.5; p.lean = st === "glide" ? 5 : 2; hold({ book: [3, 22], near: [-3, 27], far: [9, 31], open: false }); break;
+    case "stamped": { const g = 1 - gather(a, two ? V.audit.punish : lasts(a, V.audit.punish), 12) * 0.3; p.sink = 22 * g; p.bow = 9 * g; hold({ book: [22, 1], near: [-15, 7], far: [22, 9], open: false }); flat = true; break; }
+    case "collectTell": case "collect": p.raise = round(3 * K); p.tilt = sin(tick * 0.5) * 0.1; hold({ book: [-1, 33], near: [-3, 31], far: [28, 33 + round(sin(tick * 0.3))], open: true }, K); p.farUp = K > 0.6 ? 1 : 0; break;   // the hand held out for what is owed
+    case "count": {   // down from the Collection; his leading hand counts them into a heap
+      const from = { book: [-1, 33], near: [-3, 31], far: [28, 33] }, g = a.spent ? 1 : ease(t / 9); p.sink = 26 * down; p.bow = 9 * down; open = true; flat = g > 0.6;
+      book = to(from.book, [30, 1], g); p.near = to(from.near, [-15, 7], g); p.far = to(from.far, to([23, 10], [15, 6], (sin(tick * 0.28) + 1) / 2), g); break;
+    }
+    case "tallyTell": { const k = ease(t / 8); p.near = to(rest.near, [-9, 31], k); book = to(rest.book, [-9, 14], k); open = two && k < 0.3; p.lean = 3 * k; break; }
+    case "tally": { const k = ease(t / V.tally.active), g = gather(a, V.tally.active + lasts(a, V.tally.punish)); p.near = to(to([-9, 31], [-31, 27], k), rest.near, g); book = to(to([-9, 14], [-35, 11], k), rest.book, g); open = two && (k > 0.3 || g > 0); p.lean = 3 - 5 * k * (1 - g) - 3 * g; break; }
+    // The book held open ahead of him, the trailing arm flung up and wide, the yoke raised: never the slam's overhead.
+    case "dividendTell": case "dividend": hold({ book: [18, 33], near: [-29, 60], far: [18, 31], open: true }, K); p.nearUp = K > 0.4 ? 1 : 0; p.lean = -4 * K; p.raise = round(6 * K); break;
+    case "drained": { const g = ease(t / 14); p.near = to([-29, 60], rest.near, g); p.far = to([18, 31], rest.far, g); p.nearUp = g < 0.5 ? 1 : 0; book = to([18, 33], rest.book, g); open = true; p.lean = -4 * (1 - g); p.raise = round(6 * (1 - g)); break; }
+    case "burst": { const k = 1 - ease((t - 16) / 18); hold({ book: [20, 32], near: [-29, 40], far: [20, 30], open: true }, k * ease(t / 4)); open = true; p.nearUp = k > 0.5 ? 1 : 0; p.sink = round(4 * k); p.lean = -5 * k; break; }
+    // Down on both hands, the book let fall behind him; the yoke drops ahead, clear of his crown.
+    case "kneel": p.sink = 22 * down; p.bow = 9 * down; p.tilt = -0.9 * down; p.near = to(rest.near, [-16, 7], down); p.far = to(rest.far, [20, 8], down); book = to(rest.book, [-26, 1], down); flat = down > 0.6; open = two && down < 0.4; back = true; break;
+    case "rise": {   // up from whichever knee it was: the count, the stagger or the stamp
+      const d = 1 - ease(t / V.rise), from = a.riseFrom < V.audit.kneelH ? [30, 1] : tick - a.staggerFrom <= V.rise + 1 ? [-26, 1] : [22, 1]; p.sink = 24 * d; p.bow = 9 * d;
+      p.near = to(rest.near, [-15, 7], d); p.far = to(rest.far, [21, 9], d); book = to(rest.book, from, d); flat = d > 0.5; if (flat) open = from[0] === 30; break;
+    }
+    case "defeated": p.sink = 26 * down; p.bow = 8 * down; hold({ book: [24 + round(min(4, t / 12)), 13], near: [15, 12], far: [26 + round(min(4, t / 12)), 12], open: false }, down); flat = down > 0.5; break;   // the ledger closed, and held out
   }
-  if (a.phase === 2 && !["slamTell", "slam", "stuck"].includes(st)) p.book.open = true; // phase two: the chain dropped, the book held open
+  const r2 = v => v.map(round), eighth = v => round(v * 8) / 8;
+  Object.assign(p, { sink: round(p.sink), lean: round(p.lean), bow: round(p.bow), tilt: round(p.tilt * 7) / 7, grip: eighth(p.grip), near: r2(p.near), far: r2(p.far) }); if (p.pan !== null) p.pan = round(p.pan);
+  // At rest his arms go down with him.
+  p.book = { dx: round(book[0]), h: max(1, round(book[1])), open, flat, back };
   return p;
 }
-
-export function drawMidas(rect, a, tick) {
+const ashen = (col, gone) => { if (!gone) return col; const g = (col[0] * 0.4 + col[1] * 0.4 + col[2] * 0.2) * 0.7, w = 0.8 * gone; return [col[0] + (g - col[0]) * w, col[1] + (g * 0.97 - col[1]) * w, col[2] + (g * 1.08 - col[2]) * w]; };
+const STRUCK = PALETTE.map((c, i) => (i > 1 ? FLASH : c));
+export function drawMidas(rect, a, tick = 0) {
   if (!a.alive && a.state !== "defeated") return;
-  const flash = a.flash > 0, spent = a.spent;
-  const { px, line, disc } = pen(rect, a, flash);
-  const P = pose(a, tick), m = { z: 0.15 }, M = e => ({ z: 0.15, e: spent ? 0 : e * (1 - 0.85 * (a.drained ?? 0)) });
-  const L = P.lift, S = P.sink, lean = P.lean;
-  const walk = a.state === "ready" && a.b.vx !== 0 ? Math.floor(a.age / 10) % 2 : 0;
-  // Heights of the standing figure, lowered by the kneel's sink and raised by the glide.
-  const up = h => h - S + L;
-  const sh = up(46), head = up(48), crown = up(61);
-
-  // ---- The robe: ledger-black, widening to the hem, sewn with coins ------------------------------
-  const hemH = L, robeTop = sh;
-  const hemHalf = 18 + Math.round(S / 4), shHalf = 9;
-  for (let h = Math.floor(hemH); h <= robeTop; h++) {
-    const k = (robeTop - h) / Math.max(1, robeTop - hemH);
-    const half = Math.round(shHalf + (hemHalf - shHalf) * k);
-    const trail = Math.round(P.trail * k * k * 10); // gliding, the hem trails behind
-    const sway = walk ? Math.round(k * k * 2) : 0;
-    const ln = Math.round(lean * (1 - k));
-    const x0 = -half - trail + sway + ln, w = half * 2 + 1 + trail;
-    px(x0, h, w, INK, m);
-    px(x0 + 1, h, w - 2, ROBE, M(0.12));
-    px(x0 + w - 2, h, 1, ROBE_RIM, M(0.25)); // the front rim catches the light
-    // Fold columns: two-tone pleats running down the robe, spreading with the hem.
-    for (const f of [-0.6, -0.2, 0.25, 0.65]) { const fx = Math.round(x0 + w / 2 + f * half); px(fx, h, 1, INK, m); px(fx + 1, h, 1, ROBE_LIT, M(0.18)); }
-    if (h % 7 === 3) for (let i = 2; i < w - 3; i += 5) { const cx = x0 + i + ((h >> 3) % 2) * 2; if (hash(cx, h) > 0.35) px(cx, h, 1, COIN, M(0.35)); }
-  }
-  // The ragged hem.
-  for (let i = -hemHalf; i <= hemHalf; i += 3) if (hash(i, 7) > 0.4) px(i - Math.round(P.trail * 10) * (i < 0 ? 1 : 0), Math.floor(hemH) - 1, 2, INK, m);
-  // The placket: a column of coin buttons down the front, gone after the burst.
-  const plX = Math.round(4 + lean * 0.5);
-  const buttons = a.phase === 2 ? 2 : 7;
-  for (let i = 0; i < buttons; i++) { const h = sh - 4 - i * 5; if (h > hemH + 3) { px(plX, h, 2, COIN_LIT, M(0.6), 2); px(plX - 1, h, 1, GOLD_DARK, m, 2); } }
-  if (P.burst !== undefined && P.burst < 16) for (let i = 0; i < 10; i++) px(plX + (hash(i, 3) - 0.5) * P.burst * 3, sh - 8 - hash(i, 5) * 26 + P.burst * 0.4, 1, GLINT, M(1.4 * (1 - P.burst / 16)));
-  // A belt of coin plates at the waist.
-  px(-shHalf - 2 + Math.round(lean * 0.5), up(28), (shHalf + 2) * 2, GOLD_DARK, M(0.2));
-  for (let i = -8; i <= 8; i += 4) px(i + Math.round(lean * 0.5), up(28), 2, GOLD, M(0.35));
-
-  // ---- The capelet: layered scallops over the shoulders --------------------------------------------
-  for (let r = 0; r < 3; r++) {
-    const h = sh - r * 4, half = 11 + r * 3;
-    for (let i = -half; i <= half; i++) {
-      const dip = (Math.abs(i) % 5 === 0) ? 1 : 0;
-      px(i + lean, h - dip, 1, r === 2 ? ROBE_LIT : ROBE, M(0.15 + r * 0.05), 3);
-      if (dip) px(i + lean, h - 3, 1, COIN, M(0.4)); // a coin sewn at each scallop's point
-    }
-    px(-half + lean, h - 2, half * 2 + 1, INK, m);
-  }
-
-  // ---- The yoke: the treasury beam across his shoulders, a pan at each end --------------------------
-  const yH = sh + 2 + P.raise, tilt = P.tilt;
-  const end = side => ({ dx: side * 25 + lean, h: yH + 3 + Math.round(side * tilt * 7) });
-  line(-24 + lean, yH - Math.round(tilt * 6), 24 + lean, yH + Math.round(tilt * 6), GOLD_DARK, M(0.25), 1);
-  line(-24 + lean, yH + 1 - Math.round(tilt * 6), 24 + lean, yH + 1 + Math.round(tilt * 6), GOLD, M(0.45), 1);
-  px(-2 + lean, yH + 2, 5, GOLD_LIT, M(0.6), 2); // the fulcrum over his nape
-  for (const side of [-1, 1]) {
-    const e = end(side);
-    // The curl and the ring.
-    disc(e.dx, e.h + 2, 2, GOLD, M(0.5)); disc(e.dx, e.h + 2, 1, INK, m);
-    // The pan on three chains (the front pan swings out along the floor in the Weighing).
-    let pdx = e.dx, ph = Math.max(up(18), e.h - 26);
-    if (side === 1 && P.pan !== null) { pdx = V.w / 2 + P.pan; ph = 3; }
-    if (side === 1 && P.grip) ph = Math.round(ph + (e.h - 8 - ph) * P.grip); // the near pan lifted to the shoulder
-    for (const k of [-6, 0, 6]) line(e.dx, e.h, pdx + k, ph + 3, IRON, M(0.2));
-    px(pdx - 7, ph + 1, 15, GOLD_DARK, M(0.3));
-    px(pdx - 6, ph, 13, GOLD, M(0.45));
-    px(pdx - 5, ph - 1, 11, GOLD_DARK, M(0.3));
-    px(pdx - 6, ph + 1, 4, GOLD_LIT, M(0.6));
-    // Swinging out, the pan is heaped with coin to the height it hurts at (12 px).
-    if (side === 1 && P.pan !== null) for (let y = 0; y < 9; y++) { const hw = Math.round(9 * Math.sqrt(1 - (y / 9) ** 2)); px(pdx - hw, ph + 2 + y, hw * 2 + 1, y % 3 === 1 ? COIN_LIT : COIN, M(0.55)); }
-  }
-
-  // ---- The head: hood, dull-gold mask with dark eye cuts, the crown grown into the skull -------------
-  // Bowed (kneeling), the head drops and comes forward.
-  const hb = P.bow, hf = Math.round(P.bow * 0.5) + lean, H0 = head - hb, H1 = head + 17 - hb;
-  for (let h = H0; h <= H1; h++) {
-    const k = (h - H0) / (H1 - H0), half = Math.round(8 - Math.max(0, k - 0.6) * 10 - Math.max(0, 0.15 - k) * 12);
-    px(-half + hf, h, half * 2 + 1, INK, m);
-    px(-half + hf + 1, h, half * 2 - 1, h > H0 + 2 ? ROBE_LIT : ROBE, M(0.2));
-    px(-half + hf, h, 1, ROBE_RIM, M(0.45)); px(half + hf, h, 1, ROBE_RIM, M(0.55)); // the hood's rim
-  }
-  // The hood's neck runs down into the capelet, so the head never floats above the shoulders.
-  for (let h = Math.min(sh, H0) - 2; h < H0; h++) { px(-6 + hf, h, 13, INK, m); px(-5 + hf, h, 11, ROBE, M(0.15)); }
-  {
-  }
-  // The mask, set in the hood toward his facing: dull gold, two dark eye cuts (unlit), a chin seam.
-  // In shadow under the hood's lip: a long narrow plate, a ridge for the nose, eye cuts as slits.
-  const mx = 2 + hf, mh = H0 + 3;
-  px(mx - 1, mh + 11, 7, INK, m, 12);                  // the hood's shadow round it
-  px(mx, mh + 10, 5, GOLD_DARK, M(0.05), 10);
-  px(mx + 1, mh + 9, 4, MASK, M(0.08), 8);
-  px(mx + 4, mh + 8, 1, GOLD, M(0.1), 7);              // its lit edge
-  px(mx + 2, mh + 5, 1, GOLD, M(0.1), 3);              // the nose ridge
-  px(mx, mh + 7, 2, INK, m, 2); px(mx + 3, mh + 7, 2, INK, m, 2); // the eye cuts, 2 px, unlit
-  px(mx + 1, mh + 2, 3, GOLD_DARK, m);                 // the mouth seam
-  px(mx - 1, mh + 11, 7, ROBE_RIM, M(0.4));            // the hood's lip over the brow
-  // The crown: a gold band fused into the brow and tall tines of unequal height.
-  const ch = H1 - 2, kneelTrim = S > 10 ? 0.6 : 1; // sunk 3 px into the hood; shorter while he kneels
-  px(-7 + hf, ch, 15, GOLD_DARK, M(0.3), 2);
-  px(-6 + hf, ch + 1, 13, GOLD, M(0.5));
-  for (const [dx0, tall0, splay] of [[-7, 7, -1], [-3, 12, 0], [1, 9, 0], [4, 14, 0], [7, 8, 1]]) {
-    const tall = Math.round(tall0 * kneelTrim);
-    for (let k = 0; k < tall; k++) px(dx0 + hf + Math.round(splay * k / 4), ch + 2 + k, 1, k === tall - 1 ? GOLD_LIT : GOLD, M(k === tall - 1 ? 0.8 : 0.5));
-    px(dx0 + hf + 1, ch + 1 + Math.round(tall * 0.4), 1, GOLD_DARK, M(0.3), 2);
-  }
-
-  // ---- The arms and the ledger ----------------------------------------------------------------------
-  const b = P.book, shoulder = { dx: 7 + lean, h: sh - 4 };
-  const hand = { dx: b.dx - 3, h: b.h + 6 };
-  // The front arm: a long black sleeve to a gold hand on the ledger.
-  line(shoulder.dx, shoulder.h, hand.dx, hand.h, INK, m, 3);
-  line(shoulder.dx + 1, shoulder.h, hand.dx + 1, hand.h, ROBE_LIT, M(0.2));
-  // The back arm: at his side, or jerked back for the Back Tally; overhead with the book in the tell.
-  const back = P.backArm;
-  const bh = P.wide ? { dx: -16 - 4 * P.wide, h: sh + 18 * P.wide } : b.overhead ? { dx: b.dx - 8, h: b.h + 4 } : back ? { dx: -14 - 10 * Math.min(1, back), h: sh - 10 + 4 * Math.min(1, back) } : { dx: -9 + lean, h: up(22) };
-  line(-6 + lean, sh - 4, bh.dx, bh.h, INK, m, 3);
-  // Hands: gold, the fingers long.
-  for (const hd of [hand, bh]) { px(hd.dx - 1, hd.h - 2, 4, GOLD, M(0.5), 3); for (let i = 0; i < 3; i++) px(hd.dx + i, hd.h - 5, 1, GOLD_LIT, M(0.55), 3); }
-  // The ledger: shut (dark board, gilt edge) or open (two pale pages), with its chain to the belt.
-  const bw = b.open ? 14 : 9, bhgt = b.open ? 9 : 12, bx = b.dx - (b.open ? 7 : 4), by = b.h + (b.floor ? 0 : 0);
-  px(bx, by + bhgt, bw, INK, m, bhgt + 1);
-  if (b.open) {
-    px(bx + 1, by + bhgt - 1, 6, PAGE, M(0.55), bhgt - 2); px(bx + 7, by + bhgt - 1, 6, PAGE, M(0.5), bhgt - 2);
-    for (let r = 2; r < bhgt - 2; r += 2) { px(bx + 2, by + bhgt - r, 4, ROBE_LIT, M(0.2)); px(bx + 8, by + bhgt - r, 4, ROBE_LIT, M(0.2)); }
-    if (b.write && (tick >> 2) % 2) px(bx + 9 + ((tick >> 3) % 3), by + 4, 1, GOLD_LIT, M(1.0)); // the quill's gold ink
-  } else {
-    px(bx + 1, by + bhgt - 1, bw - 2, BOOK, M(0.2), bhgt - 2);
-    px(bx + bw - 2, by + bhgt - 1, 1, GOLD_LIT, M(0.6), bhgt - 2); // the gilt fore-edge
-    px(bx + 2, by + bhgt - 4, 4, GOLD, M(0.45), 3); // the clasp
-  }
-  if (a.state === "slamTell" && a.timer > V.slam.tell - 12) { const g = 2 + ((a.timer >> 1) % 2); px(bx + bw - g, by + bhgt + 2, g * 2 + 1, GLINT, M(1.4)); px(bx + bw, by + bhgt + 2 - g, 1, GLINT, M(1.4), g * 2 + 1); }
-  if (a.phase !== 2) { // the chain from the book to his belt
-    const n = 6; for (let i = 1; i < n; i++) px(bx + bw / 2 + (2 - bx - bw / 2) * i / n, by + (up(26) - by) * i / n, 1, IRON, M(0.25), 2);
-  }
-  // Counting: a small heap of the coins he took back, at his knees.
-  if (P.count) { const n = Math.min(10, a.counted ?? 0); for (let i = 0; i < n; i++) px(4 + (i % 4) * 3, 1 + Math.floor(i / 4) * 2, 2, i % 3 ? COIN : COIN_LIT, M(0.6)); }
+  // gone: 0 to 1 as the claim draws his Greed out of him (1 once spent); his gold dulls to ash.
+  const gone = a.cold ? 1 : a.drained ?? 0, tones = a.flash > 0 ? STRUCK : gone ? PALETTE.map(c => c && ashen(c, gone)) : PALETTE, shine = gone ? SHINE.map(e => e * (1 - 0.85 * gone)) : SHINE;
+  const p = midasPose(a, tick), feet = a.spent || a.state === "defeated" ? ARENA.floor : round(a.feet), turning = a.state === "turn" ? V.turn / 2 : a.state === "reveal" ? V.reveal.turn : null, d = turning === null ? 9 : Math.abs(a.timer - turning + 0.5);
+  sculpt(p); CLAY.emit(rect, a.x, a.face, feet, tones, shine, 0.15, d < 2 ? 0.55 : d < 4 ? 0.8 : 1);
+  const spark = (dx, h, w, rows, e, c = GLINT) => { dx = round(dx); h = round(h); rect(a.face > 0 ? round(a.x) + dx : round(a.x) - dx - w + 1, feet - h, w, rows, c, { z: 0.149, e }); };
+  if (a.state === "slamTell" && a.timer > V.slam.tell - 12) { const g = 2 + ((a.timer >> 1) % 2), x = p.book.dx + 6, h = p.book.h + 17; spark(x - g, h, g * 2 + 1, 1, 1.4); spark(x, h + g, 1, g * 2 + 1, 1.4); }
+  if (a.state === "auditTell" && (tick >> 2) % 2) spark(p.far[0], p.far[1] - 8, 1, 1, 1.0, GOLD_LIT);   // the quill's gold ink
+  if (a.state === "burst" && a.timer < 16) for (let i = 0; i < 10; i++) spark(5 + (hash(i, 3) - 0.5) * a.timer * 3, 38 - hash(i, 5) * 26 + a.timer * 0.4, 1, 1, 1.4 * (1 - a.timer / 16));
+  if (a.state === "count") for (let i = 0; i < min(10, a.counted ?? 0); i++) spark(3 + (i % 4) * 3, 2 + Math.floor(i / 4) * 2, 2, 1, 0.6, i % 3 ? COIN : COIN_LIT);   // the heap of what he took back
 }
 
 // ---- Effects under the figure -----------------------------------------------------------------------

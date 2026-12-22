@@ -6,7 +6,9 @@
 import assert from "node:assert/strict";
 import { Practice } from "../src/game/practice.js";
 import { arrivalAt } from "../src/game/rooms.js";
-import { ARENA, V, midasHazards } from "../src/game/midas.js";
+import { ARENA, V, midasHazards, midasStart } from "../src/game/midas.js";
+import { drawMidas, midasPose } from "../src/game/midas-art.js";
+import { shoulders } from "../src/game/midas-sculpt.js";
 
 const SHARED = new Set(["spec", "combatMap", "cue", "report"]);
 function deep(v, seen = new Map()) {
@@ -336,7 +338,39 @@ export function midasRise() {
   return out;
 }
 
+// His second look (4.11), every tick of every move, both ways about: each number finite, nothing under the floor;
+// he never vanishes or halves from one tick to the next but in a turn; his arms start at the two edges of him and
+// never stretch; the slammed ledger lands inside its reach; and he goes down when he falls.
+export function midasDrawn() {
+  let ticks = 0, most = 0;
+  for (const phase of [1, 2]) for (const move of ["slam", "weigh", "audit", "collect", "tally", "dividend", "kneel", "burst", "fall"]) for (const side of [-1, 1]) {
+    if ((move === "dividend" && phase === 1) || (move === "burst" && phase === 2)) continue;
+    const { game, boss: a } = arena(), p = game.player, vx = 320 + (move === "tally" ? -side * 50 : side * 90); let was = 0, seen = new Set();
+    Object.assign(a, { revealed: -1000, opener: 3, phase, face: side, state: "ready", timer: 0 }); if (phase === 2) a.hp = a.seenHp = a.maxHp / 2 - 20;
+    a.b.x = 320 - V.w / 2; p.place(vx, ARENA.floor);
+    if (move === "kneel") { a.hits = Array(5).fill(game.tick); a.staggerFrom = -1; } else if (move === "burst") a.hp = a.maxHp / 2; else if (move === "fall") a.hp = 0;
+    else { if (move === "collect") a.coins = Array.from({ length: 5 }, (_, i) => ({ x: 200 + i * 60, x0: 0, rise0: 0, t: 99, id: i })); midasStart(a, move, game); }
+    for (let i = 0; i < 240; i++) {
+      p.hp = 3; p.invul = 9; p.place(vx, ARENA.floor); game.step({ move: 0 }); seen.add(a.state); ticks++;
+      let area = 0, top = 0, n = 0; const at = `${move}: ${a.state} ${a.timer}`;
+      drawMidas((x, y, w, h, c, m) => { n++; area += w * h; top = Math.max(top, ARENA.floor - y); assert([x, y, w, h, m.z, m.e, ...c].every(Number.isFinite) && w > 0 && h > 0 && y + h <= ARENA.floor, `${at}: drawn at ${x}, ${y}, ${w} x ${h}`); }, a, game.tick);
+      most = Math.max(most, n);
+      if (a.state === "turn") was = 0; else { assert(!was || (area > was * 0.65 && area < was * 1.5), `${at} draws ${area} px after ${was}`); was = area; }
+      const q = midasPose(a, game.tick), sh = shoulders(q), mid = (sh.near[0] + sh.far[0]) / 2;
+      assert(sh.near[0] <= mid - 9 && sh.far[0] >= mid + 9, `${at}: his shoulders are at the edges of him`);
+      for (const arm of ["near", "far"]) { const l = Math.hypot(q[arm][0] - sh[arm][0], q[arm][1] - sh[arm][1]); assert(l <= 41, `${at}: the ${arm} arm stretches ${l.toFixed(1)} px`); }
+      if (a.state === "stuck" && a.timer < 10) assert(q.book.h <= 3 && q.book.dx + 9 <= V.w / 2 + V.slam.reach, `${at}: the ledger is on the floor, in reach`);
+      if (a.state === "defeated" && game.tick - a.defeatedAt > 12) assert(top < 66, `Fallen, he stands ${top} px`);
+      if (a.state === "ready" && a.timer > 4) { assert(top > 78 && top < 92, `Standing, he is ${top} px`); break; }
+    }
+    assert(move === "fall" || seen.size > 1, `${move} was played`);
+  }
+  assert(most < 3600, `${most} rects`);
+  return { ticks, most };
+}
+
 export function midasChecks() {
+  const picture = midasDrawn();
   // The reveal and the seal.
   const { game, boss } = arena();
   assert(!boss.canTakeHit, "Weighing at the scale he is out of reach");
@@ -381,7 +415,7 @@ export function midasChecks() {
     const range = k => ts.length ? [Math.min(...ts.map(t => t[k])), Math.max(...ts.map(t => t[k]))] : null;
     return [m, { count: ts.length, tell: range("tell"), active: range("active"), punish: range("punish") }];
   }));
-  return {
+  return { picture,
     avoidance: [p1, p2].map(r => ({ phase: r.phase, moves: r.moves, seen: r.seen, lost: r.lost })),
     tally: tally.map(t => ({ phase: t.phase, move: t.move, lost: t.lost })),
     win: { seconds: +((win.ticks) / 60).toFixed(1), lost: win.lost, hits: win.hits, staggers: win.staggers, moves: win.moves },
