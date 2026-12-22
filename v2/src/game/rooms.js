@@ -616,6 +616,8 @@ Object.assign(layouts, {
     doors: { 1: { to: "door-passage", door: 2, mode: "walk", face: -1 } },
     climbs: [],
     signs: [{ id: "gate", x: 556, feet: 312 }],
+    // Vespera (5.5), her back to the door and a hand on the bars.
+    actors: [{ id: "vespera", kind: "vespera", x: 496, feet: 312, face: 1 }],
     keepClear: [[320, 300]], // the floor of a fight (5.5): nothing on it
   },
   ...ASCENT_ROOMS, // the finale in grey (5.4c, ascent.js): practice only

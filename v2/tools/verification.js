@@ -4,6 +4,7 @@ import { speakerX } from "../src/game/npcs.js";
 import { ARENA } from "../src/game/malakor.js";
 import { midasStart } from "../src/game/midas.js";
 import { ARENA as ignisArena, ignisStart } from "../src/game/ignis.js";
+import { vesperaStart } from "../src/game/vespera.js";
 import { V as voragV, voragStart } from "../src/game/vorag.js";
 import { ARENA as syrinxArena, syrinxStart } from "../src/game/syrinx.js";
 import { V as obediahV, obediahStart } from "../src/game/obediah.js";
@@ -267,6 +268,35 @@ export function installVerification({ game, renderer, clock, audio, test }) {
           for (let i = 0; i < 600 && !(a.state === state && a.timer >= t); i++) { player.place(Number(vx), 312); player.hp = 3; player.invul = 0; game.step({ move: 0 }); }
           if (a.state !== state) throw new Error(`Midas-Vane never reached ${name}`);
         }
+      }
+      camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("vespera:")) {
+      // vespera:<move|state>:<state>:<timer>:<vessel x>[:p2][:x<her x>][:signed][:free] starts that move of Vespera's
+      // fight (5.5) at a Vessel standing still (kept whole; let go with `free`) and plays it to that tick.
+      const [, move, state, timer, vx, ...flags] = name.split(":"), x = Number(vx), t = Number(timer), two = flags.includes("p2"), signed = flags.includes("signed");
+      game.enter("gate-hall"); game.campaign.rolandRedeemed = signed;
+      const a = game.room.actors.find(m => m.kind === "vespera"), x0 = Number(flags.find(f => /^x\d+$/.test(f))?.slice(1) ?? Math.min(500, Math.max(240, x + 118)));
+      const hold = () => { player.hp = 3; if (flags.includes("free")) return; player.place(x, 312); player.invul = 0; player.b.facing = Math.sign(a.x0 - x) || 1; };
+      const to = (each, up = () => false) => { for (let i = 0; i < 1500 && !(a.state === state && a.timer >= t); i++) { each(); game.step({ move: 0, up: up() }); } if (a.state !== state) throw new Error(`Vespera never reached ${name}: ${a.state} at ${a.timer}`); };
+      player.place(x, 312);
+      if (move === "dormant") to(() => {});
+      else if (move === "reveal") { player.place(140, 312); to(() => { if (a.state !== "dormant") player.place(x, 312); }); }
+      else {
+        game.room.sealed = true; game.room.sealedAt = -100;
+        Object.assign(a, { revealed: -1000, opener: 3, told2: true, phase: two ? 2 : 1, state: "guard", timer: 0, wait: 999, x0, face: Math.sign(x - x0) || 1, up: two ? 12 : 0, spoke: Infinity, refuseAt: Infinity });
+        if (two) a.hp = a.lastHp = a.maxHp / 2 - 20;
+        if (move === "beat") { a.hp = a.lastHp = a.maxHp / 2; to(hold); }
+        else if (["guard", "leash"].includes(move)) to(hold);
+        else if (move === "say") { a.said = ["Go back up. Please."]; a.say = "Go back. I do not want this."; to(hold); }
+        else if (move === "refuse") { a.refuseAt = 0; a.wait = 1; to(hold); }
+        else if (move === "stagger") { a.hits = [1, 1, 1, 1, 1].map(() => game.tick + 1); to(hold); }
+        else if (move === "free") { a.hp = a.lastHp = a.maxHp * 0.15; let i = 0; to(() => { if (a.state !== "freeing" && a.state !== "freed") hold(); }, () => a.state === "held" && a.timer > 20 && i++ % 2 === 1); }
+        else if (move === "defeated") { a.hp = 0; for (let i = 0; i < t; i++) game.step({ move: 0 }); }
+        else { vesperaStart(a, move, game); to(hold); }
       }
       camera.reset(game.room, player);
       test.drawing = renderer.draw(game);
@@ -710,7 +740,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         // The Maw's bones, and its cistern draining (4.10b).
         : scene === "maw-crawler" ? "hub:rib-walk:540:296" : scene === "maw-leech" ? "hub:cistern-steps-foot:520:320:dry" : scene === "maw" ? "hub:rib-walk:600:296" : scene === "maw-drain" ? "hub:cistern-steps-foot:492:152:pull2"
         // Vorag from a Long Bite, and phase two from the Great Draught on into the dry hall (4.10d).
-        : scene === "vorag" ? "vorag:bite:biteTell:2:106" : scene === "vorag-draught" ? "vorag:draught:draughtTell:2:110:p2"
+        : scene === "vespera" ? "vespera:burn:burnTell:20:360:p2" : scene === "vorag" ? "vorag:bite:biteTell:2:106" : scene === "vorag-draught" ? "vorag:draught:draughtTell:2:110:p2"
         // A scene missing from this list would measure the empty shaft and look fast.
         : scene === "shaft" ? "shaft" : (() => { throw new Error(`No profile scene ${scene}`); })());
       const gardens = { gardens: [462, 730], "gardens-hall": [60, 580], "gardens-moth": [590, 636], "gardens-sentry": [470, 620], sanctum: [240, 690], "sanctum-altar": [180, 590], "sanctum-penitent": [450, 640], "sanctum-moth": [488, 536], maw: [330, 800], "maw-drain": [500, 700], "maw-crawler": [500, 650], "maw-leech": [490, 690], vorag: [50, 190], "vorag-draught": [50, 190] }[scene];

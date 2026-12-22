@@ -516,6 +516,38 @@ async function capture() {
     ["obediah-defeated", "Fallen: the clock stopped, sunk on his key", "obediah:defeated:defeated:80:300:x400"],
     ["midas-defeated", "Fallen: kneeling, the ledger held out", "midas:defeated:defeated:80:250:x340"],
     // 4.10d: Vorag in the Gullet-Vault.
+    ["vespera-dormant", "Before: her back to the door, a hand on the bars", "vespera:dormant:dormant:20:90"],
+    ["vespera-plead", "The reveal: she asks", "vespera:reveal:reveal:60:150"],
+    ["vespera-snap", "The reveal: the chain pulls her back", "vespera:reveal:reveal:106:150"],
+    ["vespera-guard", "On guard", "vespera:guard:guard:30:300"],
+    ["vespera-say", "She speaks", "vespera:say:guard:10:300"],
+    ["vespera-lance-tell", "Lance: the wind-up", "vespera:lance:lanceTell:30:200:x380"],
+    ["vespera-lance", "Lance: thrown", "vespera:lance:lance:6:200:x380"],
+    ["vespera-spent", "Lance punish: she strides after it", "vespera:lance:spent:16:260:x380"],
+    ["vespera-vow-tell", "Sword Vow: the salute", "vespera:vow:vowTell:16:300"],
+    ["vespera-cut", "Sword Vow: a cut", "vespera:vow:cut:8:320:x400"],
+    ["vespera-leap", "Sword Vow: the leap", "vespera:vow:leap:16:300"],
+    ["vespera-stuck", "Sword Vow punish: the blade is fast", "vespera:vow:stuck:16:260"],
+    ["vespera-bar-tell", "Wing Bar tell", "vespera:bar:barTell:20:300:x380"],
+    ["vespera-bar", "Wing Bar", "vespera:bar:bar:6:280:x380"],
+    ["vespera-folded", "Wing Bar punish", "vespera:bar:folded:12:300:x380"],
+    ["vespera-tight", "The leash pulls tight", "vespera:leash:tight:18:556:x320"],
+    ["vespera-haul", "Hauled along the floor", "vespera:leash:haul:10:556:x320"],
+    ["vespera-kneel", "Kneeling at the gate", "vespera:leash:kneel:20:556:x320"],
+    ["vespera-beat", "Half HP: the gate speaks", "vespera:beat:beat:40:300"],
+    ["vespera-lifted", "Half HP: lifted", "vespera:beat:beat:90:300"],
+    ["vespera-hover", "Phase two: she hovers", "vespera:guard:guard:30:300:p2"],
+    ["vespera-burn-tell", "Chain Burns tell", "vespera:burn:burnTell:24:360:p2"],
+    ["vespera-burn", "Chain Burns", "vespera:burn:burn:5:360:p2"],
+    ["vespera-knee", "Chain Burns punish", "vespera:burn:knee:20:260:p2"],
+    ["vespera-refuse", "The Refusal", "vespera:refuse:refuse:26:300:p2"],
+    ["vespera-stagger", "Staggered", "vespera:stagger:stagger:20:300"],
+    ["vespera-held", "Held, with the seven pages", "vespera:free:held:20:560:signed:p2"],
+    ["vespera-freeing", "The pages shown", "vespera:free:freeing:80:560:signed:p2"],
+    ["vespera-freed", "Freed", "vespera:free:freed:20:560:signed:p2"],
+    ["vespera-dying", "Beaten: drawn to the gate", "vespera:defeated:defeated:60:300"],
+    ["vespera-ash", "Her wings fall to ash", "vespera:defeated:defeated:220:300"],
+    ["vespera-remains", "What is left", "vespera:defeated:defeated:400:300"],
     ["vorag-dormant", "The Gullet-Vault before: only the pool", "vorag:dormant:dormant:20:100"],
     ["vorag-circle", "The reveal: his wake goes once about the pool", "vorag:reveal:reveal:50:160"],
     ["vorag-reveal", "The reveal: he comes up slowly, his mouth shut", "vorag:reveal:reveal:128:160"],
@@ -1064,7 +1096,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["beyond", "beyond-hall", "ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "gluttony-claim", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["vespera", "beyond", "beyond-hall", "ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "gluttony-claim", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { beyond: "hub:door-passage:430:296", "beyond-hall": "hub:gate-hall:320:312", ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -1080,7 +1112,7 @@ async function capture() {
     "maw-crawler": "hub:rib-walk:540:296", "maw-leech": "hub:cistern-steps-foot:520:320:dry",
     maw: "hub:rib-walk:600:296", "maw-drain": "hub:cistern-steps-foot:492:152:pull2",
     // Ignis, phase two and live from Votive Hands; and the great heart opening.
-    vorag: "vorag:bite:biteTell:2:106", "vorag-draught": "vorag:draught:draughtTell:2:110:p2",
+    vespera: "vespera:burn:burnTell:20:360:p2", vorag: "vorag:bite:biteTell:2:106", "vorag-draught": "vorag:draught:draughtTell:2:110:p2",
     ignis: "ignis:hands:handsTell:2:250:p2", "ignis-open": "ignis:open:open:2:250",
     // Syrinx, phase two and live from Through the Glass, three reflections standing.
     syrinx: "syrinx:glass:gone:2:250:p2:crowd3:mask-west",

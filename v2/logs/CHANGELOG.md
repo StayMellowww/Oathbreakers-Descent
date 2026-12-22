@@ -1082,3 +1082,5 @@
 - The owner approved 5.4c for the time being, unplayed (2026-12-22). 5.4b, the weapon review, started.
 - 5.4b measured: `tools/weapon-review.mjs` compares all eight weapons at their own reach and at full strength, correcting 5.1. Trial links for the Twin-Spear and Chain-Whip; normal play unchanged. [Review](../docs/reviews/m05-weapons.md)
 - The owner approved 5.4b (2026-12-22): the Twin-Spear recovers for 18 ticks, not 11, and the Chain-Whip deals 21, not 17. 5.5, Vespera's fight, started.
+- 5.5 built, awaiting the owner: Vespera's fight (`vespera.js`, `vespera-art.js`, `vespera-sculpt.js`, `tools/vespera-routes.mjs`), her death, her freeing with seven signed pages, the empty perch at seven locks, and `?signed=1` for practice. [Review](../docs/reviews/m05-vespera.md)
+- The owner approved 5.5 (2026-12-22). 5.6, Ending A, started.

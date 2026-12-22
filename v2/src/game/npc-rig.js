@@ -281,6 +281,7 @@ export function figurePlace(npc, player) {
 // lights its bearer, does not wash over an NPC it stands beside either.
 export function drawNpc(rect, npc, { tick, player, talking = false, loss = 0, z = 0.15 }) {
   const place = figurePlace(npc, player);
+  if (npc.away) return place;
   const near = place.near || talking;
   const working = !near;
   const g = grid();
@@ -315,7 +316,7 @@ export function drawNpc(rect, npc, { tick, player, talking = false, loss = 0, z 
     }
   }
   // A shed feather drifting down from Vespera's wing now and then.
-  if (npc.id === "vespera") {
+  if (npc.id === "vespera" && !npc.away) {
     const t = tick % 420;
     if (t < 200) {
       const fx = ox - place.face * (9 + Math.round(Math.sin(t / 14) * 3)), fy = oy - 18 + Math.round(t * 0.11);
@@ -338,7 +339,7 @@ export function drawTalkCue(rect, npc, tick, player) {
 
 // Lights the figures carry: Vespera's halo.
 export function npcLights(room, tick) {
-  return room.npcs.filter(n => n.id === "vespera").map(n => {
+  return room.npcs.filter(n => n.id === "vespera" && !n.away).map(n => {
     const place = figurePlace(n, null);
     return { x: place.x, y: place.top - 2, radius: 54, color: [1.0, 0.88, 0.70], intensity: 0.5 + 0.08 * Math.sin(tick / 50), shadow: false };
   });

@@ -327,8 +327,11 @@ export function bossFrame(game) {
   const a = game.room.actors?.find(x => x.spec.frame);
   if (!a) return null;
   if (a.spent) return null;
-  const { name, title, line } = a.spec.frame;
+  const { name, title } = a.spec.frame, line = a.spec.frame.line;
+  // Vespera (5.5) speaks while she fights, before her name is shown, and once she is freed.
+  if (a.state === "freed") return a.timer > 540 ? null : { mode: "line", name, title, fill: 0, overheated: false, line: a.freeLine };
+  if (a.state === "freeing" || (!a.revealed && a.say)) return { mode: "line", name, title, fill: 0, overheated: false, line: a.say };
   if (a.state === "defeated") return game.tick - a.defeatedAt >= LINE_DELAY ? { mode: "line", name, title, fill: 0, overheated: false, line } : { mode: "bar", name, title, fill: 0, overheated: true };
   if (!a.revealed) return null;
-  return { name, title, mode: game.tick - a.revealed < CARD_TICKS ? "card" : "bar", fill: Math.max(0, a.hp / a.maxHp), overheated: a.phase === 2 };
+  return { name, title, ...(a.say ? { line: a.say } : {}), mode: game.tick - a.revealed < CARD_TICKS ? "card" : "bar", fill: Math.max(0, a.hp / a.maxHp), overheated: a.phase === 2 };
 }

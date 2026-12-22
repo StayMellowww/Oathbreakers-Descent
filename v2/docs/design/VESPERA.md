@@ -1,6 +1,6 @@
 # Vespera, Bound Archangel · design (approved, 5.2)
 
-**Status:** approved by the owner (2026-12-22) with the recommended choices, except that she dies if she is beaten and not freed. Nothing is built. Every number is a first number, to be proved in 5.5.
+**Status:** approved by the owner (2026-12-22) with the recommended choices, except that she dies if she is beaten and not freed. Built in 5.5 with the numbers in the [review](../reviews/m05-vespera.md): her health is 800, not 1,200.
 
 **Inputs:** the [BOSSES](BOSSES.md) formula, [STORY's finale](STORY.md#the-finale), her lines in `narrative.js`, and the [V1 trace](../reviews/baselines/vespera-v1.md).
 

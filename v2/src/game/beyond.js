@@ -23,6 +23,6 @@ export function signConversation(game, sign) {
   return { name: "Words scratched in the wall", title: "Vespera's hand", silent: true, topics: [], pages: [
     "He is pulling me down to the gate, and I must fight whoever comes. My collar will only break for the soldiers' own testimony: all seven Confessions, each one signed by Roland. Pages he has not signed will not free me.",
     "If you come without them, one of us will die at that gate. I do not want it to be you, little one.",
-    testimony(game.campaign),
+    ...(game.campaign.vespera ? [] : [testimony(game.campaign)]), // over once her fight is (5.5)
   ] };
 }

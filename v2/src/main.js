@@ -104,7 +104,7 @@ const ROOM_LABELS = {
   ascent: "The Ascent (grey) · Touch each light to take its Relic back · Second Jump in the air: Wings · Dash through violet curtains: Veil · Up at the shrine, then Up at the door",
   "last-stage": "The Archbishop's stage (grey) · Both sides are open · Up at the east door: the platforms and the climb",
   "last-climb": "The six platforms (grey) · Go up from the middle one: the void follows",
-  "gate-hall": "Before the Sealed Gate · Up at the gate to read it · West: the passage and its shrine",
+  "gate-hall": "Before the Sealed Gate · Vespera guards the gate; get past her and stand on its step · West: the passage and its shrine",
 };
 
 if (verify) document.documentElement.classList.add("capture");
@@ -116,7 +116,9 @@ function start() {
   const clock = new GameClock();
   // Practice only (5.1): ?weapon=0-7 puts that weapon in hand.
   const weapon = query.has("room") && WEAPONS[Number(query.get("weapon"))] ? Number(query.get("weapon")) : 0;
-  const game = new Practice((cue, detail) => audio.play(cue, detail), startRoom, { weapon });
+  // Practice only (5.5): ?signed=1 carries all seven pages, signed, so that Vespera can be freed.
+  const signed = query.has("room") && query.get("signed") === "1";
+  const game = new Practice((cue, detail) => audio.play(cue, detail), startRoom, { weapon, signed });
   // Practice only: ?actors=dummy,walker places test actors ahead of the Vessel in the start room.
   for (const [i, kind] of (query.get("actors") ?? "").split(",").filter(k => k in KINDS).entries()) {
     game.addActor({ id: `test-${i}`, kind, x: game.player.x + 60 + i * 40, feet: game.player.feet, face: -1 });

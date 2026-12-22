@@ -27,6 +27,7 @@ function story(room, x, feet, more = {}) {
 export function beyondRoute() {
   const d = hubDriver(new Practice(() => {}, "door-hall")), { walk, mark, door, enter, settle } = d, { rest } = teacherMoves(d);
   d.game.practiceOpened = true;
+  d.game.campaign.vespera = "dead"; // her fight is over (5.5; tools/vespera-routes.mjs)
   walk(1056); mark("The open Door's threshold", "door-hall", 240, 1056);
   door(enter, "door-passage"); mark("The landing behind the Door", "door-passage", 176, 52);
   // The stair walks as a slope both ways: no jump, and the feet never leave it by more than a tile.
@@ -117,7 +118,7 @@ export function beyondChecks() {
   const reader = story("door-hall", 956, 240, { pages: [0, 1, 2], presented: [0] }).g;
   const read = (room, door, x) => { reader.travel({ to: room, door }); still(reader, 20); reader.player.place(x, reader.player.feet === 176 ? 296 : reader.player.feet); still(reader, 3); still(reader, 1, { up: true }); still(reader, 1); assert(reader.talk, `Up reads at ${x} in ${room}`); return [reader.talk.page, ...reader.talk.queue].join(" "); };
   assert(read("door-passage", 1, 600).includes("Roland has not signed 2 of them"), "The words count this campaign's pages");
-  reader.talk.closed = true; still(reader, 2);
+  reader.talk.closed = true; still(reader, 2); reader.campaign.vespera = "dead"; // nobody guards it now (5.5)
   assert(read("gate-hall", 1, GATE.x).includes("breathing"), "The gate can be read");
   return { runback, records };
 }

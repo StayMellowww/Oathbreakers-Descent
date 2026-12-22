@@ -113,7 +113,7 @@ const LIGHT = {
   fogCentre: [0.78, 0.76, 0.98], fogFocus: [0.5, 0.42], fogStrength: 0.86,
   shaft: [0.80, 0.78, 16, 0.12], mist: 0.46, bloom: 0.85, bloomThreshold: 0.76,
 };
-const cue = (rect, room, game, tick, up) => { const s = signAt(room, game.player); if (s && !game.talk) chevron(rect, { x: s.x, mode: "enter" }, s.feet - up, tick, true); };
+const cue = (rect, room, game, tick, up) => { const s = signAt(room, game.player); if (s && !game.talk && !room.sealed) chevron(rect, { x: s.x, mode: "enter" }, s.feet - up, tick, true); };
 
 const WEST = brokenLight(196, 108, 58, 210, 311, 9), MID = brokenLight(346, 170, 34, 236, 313, 16), EAST = brokenLight(556, 86, 66, 152, 317, 8);
 // The vault has fallen in over the middle of the hall: one long hole to the sky, the stumps of its ribs still leaning in.

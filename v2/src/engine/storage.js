@@ -32,6 +32,7 @@ export function newCampaign() {
     opened: false,                   // the Great Door has opened (all seven locks broken, 4.4)
     latches: [],                     // paired passages unbarred from their latch side (4.6b): "0-4"
     levers: [],                      // levers pulled (4.10b): "cistern"
+    vespera: null,                   // "dead" or "freed" once her fight is over (5.5)
     elapsedTicks: 0, deaths: 0, ending: null,
   };
 }
@@ -89,6 +90,8 @@ export function validate(s) {
   if (!unique(s.latches) || s.latches.some(id => !PASSAGES.includes(id))) fail("latches");
   s.levers ??= []; // records saved before 4.10b have pulled none
   if (!unique(s.levers) || s.levers.some(id => !LEVERS.includes(id))) fail("levers");
+  s.vespera ??= null; // records saved before 5.5 have not met her
+  if (![null, "dead", "freed"].includes(s.vespera) || (s.vespera && !s.opened) || (s.vespera === "freed" && !s.rolandRedeemed)) fail("Vespera");
   if (!counter(s.revision) || !counter(s.elapsedTicks) || !counter(s.deaths)) fail("counters");
   if (s.ending !== null && (s.kills.length !== WINGS || !["A", "B"].includes(s.ending?.id))) fail("ending");
   if (!Number.isFinite(s.hp) || !Number.isFinite(s.soul)) fail("health");

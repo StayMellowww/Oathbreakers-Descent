@@ -11,6 +11,7 @@ import { caps } from "./progression.js";
 import { Actor, KINDS, actorKey, spawnActors } from "./actors.js";
 import { CLAIM, LOCK_CUE, LOCK_TICKS, RITE, altarAt, altarConversation, gateBarred } from "./altar.js";
 import { stepHazards } from "./hazards.js";
+import { canFree, vesperaFree } from "./vespera.js";
 import { armFor, firmUnder, skyFall, stepSky } from "./ascent.js";
 import { FORGED_LINE, FORGING, forgeTopic } from "./forge.js";
 import { SAINT, emptyNiche, pageConversation, pageTitle, presentTopics, saintAt } from "./confessions.js";
@@ -74,9 +75,10 @@ export class Practice {
   // Without a campaign this is the practice build (a stripped Vessel, nothing saved). With one
   // (`{ campaign, persist }`) it is the story: the Vessel wears what the record says, arrival in
   // a checkpoint room saves through `persist(record)`, and death returns it to the checkpoint.
-  constructor(cue = () => {}, start = "chamber", { campaign = null, persist = null, weapon = 0 } = {}) {
+  constructor(cue = () => {}, start = "chamber", { campaign = null, persist = null, weapon = 0, signed = false } = {}) {
     this.cue = cue;
     this.practiceWeapon = weapon;
+    this.practiceSigned = signed; // ?signed=1: all seven pages carry Roland's name (5.5)
     this.start = start;
     this.camera = new Camera();
     this.tick = 0;
@@ -181,7 +183,19 @@ export class Practice {
       const key = actorKey(room.id, s.id);
       if (KINDS[s.kind].boss && (this.bossesDown?.has(key) || this.keepersDown.includes(room.wing))) spent.add(key);
     }
-    return spawnActors(room, this.cleared, spent);
+    // Vespera (5.5): what became of her is the campaign's, not this session's.
+    const fate = this.campaign?.vespera, hers = room.actorSpecs?.find(s => s.kind === "vespera");
+    if (hers && fate) spent.add(actorKey(room.id, hers.id));
+    const actors = spawnActors(room, this.cleared, spent);
+    if (hers && fate === "freed") KINDS.vespera.spend(actors.find(a => a.kind === "vespera"), "freed");
+    return actors;
+  }
+
+  // Vespera is dead, or freed: kept the moment it happens.
+  settleVespera(fate) {
+    if (this.campaign.vespera) return;
+    this.campaign.vespera = fate;
+    this.save();
   }
 
   // Keepers fallen: the story's kills, or the practice build's wins this session.
@@ -410,7 +424,7 @@ export class Practice {
     // The campaign record NPCs read (Keepers fallen, Relics given, Confessions). It starts as a new
     // game: the practice build strips the Vessel to prove zero-Relic routes, but no Relic has been
     // given in the story yet, so the NPCs speak as at a first meeting. No save system yet.
-    this.campaign = { kills: [], gates: [], pages: [], presented: [], rolandRedeemed: false, witness: false };
+    this.campaign = { kills: [], gates: [], pages: [], presented: [], rolandRedeemed: Boolean(this.practiceSigned), witness: false };
     this.enter(this.start);
   }
 
@@ -457,6 +471,8 @@ export class Practice {
   build(id) {
     const room = buildRoom(id);
     if (room.flood && this.leversPulled.includes(room.flood.lever)) dryFlood(room);
+    // The seventh lock takes Vespera below: her perch holds only the words she scratched (5.5).
+    for (const npc of room.npcs ?? []) if (npc.id === "vespera") npc.away = (this.campaign?.kills.length ?? 0) >= 7;
     return room;
   }
   // Up at a lever: the Vessel hauls it over, held still; it is saved at once, before the water moves.
@@ -619,7 +635,7 @@ export class Practice {
     // button held through the lock is not a fresh press when it ends.
     if (this.resting && ++this.resting.age >= REST_TICKS) this.resting = null;
     // A ritual, claim or lock break holds the Vessel still too.
-    const locked = this.stepRites() || this.lock > 0 || Boolean(this.resting);
+    const locked = this.stepRites() || this.lock > 0 || Boolean(this.resting) || room.actors.some(a => a.state === "freeing");
     if (this.lock > 0) this.lock--;
     const upPressed = !locked && Boolean(input.up) && !this.upHeld;
     const downPressed = Boolean(input.down) && !this.downHeld;
@@ -638,6 +654,9 @@ export class Practice {
       }
       talking = true;
       input = { move: 0 };
+    } else if (upPressed && canFree(room.actors.find(a => a.kind === "vespera"), player)) {
+      vesperaFree(room.actors.find(a => a.kind === "vespera"), this);
+      input = { move: 0 };
     } else if (upPressed) {
       const npc = speakerAt(room, player), station = npc ? null : restAt(room, player), saint = npc || station ? null : saintAt(room, player);
       // The altar, or the barred arch beside it (Up there asks the altar).
@@ -645,7 +664,7 @@ export class Practice {
       const altar = npc || station ? null : altarAt(room, player) ?? (barred ? room.altars.find(a => a.wing === barred.wing) : null);
       const lever = npc || station || saint || altar ? null : leverAt(room, player);
       const great = npc || station || saint || altar || lever || this.doorOpened ? null : greatDoorAt(room, player);
-      const sign = npc || station || saint || altar || lever || great ? null : signAt(room, player);
+      const sign = npc || station || saint || altar || lever || great || room.sealed ? null : signAt(room, player);
       if (lever) {
         this.pull(lever);
         input = { move: 0 };
