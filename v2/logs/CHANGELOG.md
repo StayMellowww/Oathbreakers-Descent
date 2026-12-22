@@ -1081,3 +1081,4 @@
 - 5.4c built, awaiting the owner: the Ascent, his stage, the six platforms and the climb in grey (`ascent.js`, `ascent-art.js`, `tools/ascent-routes.mjs`); the camera follows vertically in rooms taller than a screen; Relics return in practice; practice rooms refused in saves. [Review](../docs/reviews/m05-finale-in-grey.md)
 - The owner approved 5.4c for the time being, unplayed (2026-12-22). 5.4b, the weapon review, started.
 - 5.4b measured: `tools/weapon-review.mjs` compares all eight weapons at their own reach and at full strength, correcting 5.1. Trial links for the Twin-Spear and Chain-Whip; normal play unchanged. [Review](../docs/reviews/m05-weapons.md)
+- The owner approved 5.4b (2026-12-22): the Twin-Spear recovers for 18 ticks, not 11, and the Chain-Whip deals 21, not 17. 5.5, Vespera's fight, started.

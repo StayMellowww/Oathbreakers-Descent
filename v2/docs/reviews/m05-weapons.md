@@ -1,6 +1,6 @@
 # 5.4b: the weapon review
 
-All eight weapons measured, and options for two of them. **Nothing in normal play has changed**; the owner picks. Tool: `node v2/tools/weapon-review.mjs` ([numbers](m05-weapons.json)).
+All eight weapons measured, and options for two of them. **The owner approved both recommendations (2026-12-22), and they are now the real rules:** the slower Twin-Spear and the Chain-Whip at 21 ([after](m05-weapons-after.json)). Tool: `node v2/tools/weapon-review.mjs` ([numbers](m05-weapons.json)).
 
 ## A correction to 5.1
 5.1's careless player struck from 30 px with every weapon. From there the Wing-Blades and Chakram mostly miss, and the Oathblade only just reaches. Long weapons looked stronger than they are, and short ones far weaker. This review runs both that player and one who closes to nine tenths of each weapon's own reach.
@@ -39,7 +39,7 @@ A blow of 21, not 17: 48 damage a second, and 17 and 27 wins. Recommended. It st
 The other six: leave as they are.
 
 ## To try
-`?room=hoard-chamber&weapon=6&trial=slow` (or `short`, `both`); `?room=hoard-chamber&weapon=1&trial=whip`. Without `trial`, today's numbers.
+`?room=hoard-chamber&weapon=6` and `&weapon=1`. The trial links are gone.
 
 ## Limits
 - **Midas-Vane and Obediah are soft to a careless player at close range with any weapon.** The starting Oathblade beats Midas-Vane 19 times of 20, Obediah 14 and Syrinx 10 that way. That is a matter of those Keepers, not of the weapons, and is left for the owner to decide.

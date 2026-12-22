@@ -47,7 +47,7 @@ const KEY = "balance.mjs";
 export const wins = (kind, weapon, how) => RHYTHMS.flatMap(r => Array.from({ length: STARTS }, (_, s) => fight(kind, weapon, how, r, s))).filter(r => r.win).length;
 
 // Run by the verifier. Focus waits out the ticks after a blow, begins on its own if held, and gives its Ward; and
-// careless play does not creep back up: the limits sit a little over what was measured (58 of 140 with the Spear, 21 the most with any other).
+// careless play does not creep back up: the limits sit a little over what was measured (34 of 140 with the Spear, 27 the most with any other).
 export function focusWait() {
   const g = new Practice(() => {}, "chamber"), p = g.player; g.room.actors = [];
   const still = (n, input) => { for (let i = 0; i < n; i++) g.step({ move: 0, ...input }); };
@@ -76,7 +76,7 @@ export function focusWait() {
 }
 export function carelessWeapon(weapon) {
   const by = Object.fromEntries(KEEPERS.map(k => [k, wins(k, weapon, "careless")])), total = Object.values(by).reduce((a, b) => a + b);
-  assert(total <= (weapon === 6 ? 65 : 30), `Careless with the ${WEAPONS[weapon].name}: ${total} of 140 (${JSON.stringify(by)})`);
+  assert(total <= (weapon === 6 ? 40 : 32), `Careless with the ${WEAPONS[weapon].name}: ${total} of 140 (${JSON.stringify(by)})`);
   return { total, by };
 }
 

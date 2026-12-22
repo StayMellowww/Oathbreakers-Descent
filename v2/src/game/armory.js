@@ -26,12 +26,12 @@ export function shadowThrust(x,y,face,power,up=false){
 
 export const WEAPONS = [
   { name: "Inquisitor's Oathblade", frames:[4,5,9], technique:[6,1,12], shape:"arc", range:px(21), angles:[-65,55], power:1, soul:6, pogo:1, hitStopMs:45, cue:"blade", effect:"Seal splinter" },
-  { name: "Flayer's Chain-Whip", frames:[7,6,13], technique:[9,1,14], shape:"links", range:px(36), angles:[-35,15], power:0.85, soul:5, pogo:1.10, hitStopMs:45, shieldPierce:true, cue:"whip", effect:"Shield-piercing grasping chain" },
+  { name: "Flayer's Chain-Whip", frames:[7,6,13], technique:[9,1,14], shape:"links", range:px(36), angles:[-35,15], power:1.05, soul:5, pogo:1.10, hitStopMs:45, shieldPierce:true, cue:"whip", effect:"Shield-piercing grasping chain" },
   { name: "Seraphim's Wing-Blades", frames:[3,6,8], technique:[5,1,11], shape:"wing", range:px(15), angles:[-60,60], power:0.45, soul:4, pogo:1.15, hitStopMs:45, cue:"blade", effect:"Twin-feather flurry" },
   { name: "Lamprey Greatsword", frames:[10,6,18], technique:[10,1,18], shape:"greatsword", range:px(28), angles:[-100,65], power:1.60, soul:9, pogo:1.20, hitStopMs:85, cue:"greatsword", effect:"Ichor-leech bite" },
   { name: "Sanctuary Bell-Staff", frames:[6,5,12], technique:[8,1,15], shape:"staff", range:px(26), angles:[-15,15], power:0.95, soul:7, pogo:1.05, hitStopMs:45, cue:"bell", effect:"Lingering ground chime" },
   { name: "Aureate Chakram", frames:[5,5,10], technique:[6,1,12], shape:"disc", range:px(17), angles:[-80,70], power:0.85, soul:6, pogo:1.25, hitStopMs:45, cue:"blade", effect:"Returning chakram and aerial pogo-kick" },
-  { name: "Mirage Twin-Spear", frames:[5,4,11], technique:[7,1,14], shape:"spear", range:px(30), angles:[0,0], power:0.80, soul:6, pogo:1.10, echo:0.35, hitStopMs:45, cue:"blade", effect:"Delayed shadow thrust" },
+  { name: "Mirage Twin-Spear", frames:[5,4,18], technique:[7,1,14], shape:"spear", range:px(30), angles:[0,0], power:0.80, soul:6, pogo:1.10, echo:0.35, hitStopMs:45, cue:"blade", effect:"Delayed shadow thrust" },
   { name: "Cinder-Thorn Scythe", frames:[8,7,14], technique:[8,1,16], shape:"hook", range:px(30), angles:[-110,70], power:1.25, soul:7, pogo:1.15, hitStopMs:85, cue:"whip", effect:"Lingering fire ring", inner:px(6) },
 ];
 

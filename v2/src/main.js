@@ -116,10 +116,6 @@ function start() {
   const clock = new GameClock();
   // Practice only (5.1): ?weapon=0-7 puts that weapon in hand.
   const weapon = query.has("room") && WEAPONS[Number(query.get("weapon"))] ? Number(query.get("weapon")) : 0;
-  // Trials of 5.4b, until the owner picks: ?trial=slow, short or both (Twin-Spear), whip (Chain-Whip). Practice only.
-  const trial = query.has("room") && { slow: [6, { frames: [5, 4, 18] }], short: [6, { range: WEAPONS[6].range * 0.72 }],
-    both: [6, { frames: [5, 4, 15], range: WEAPONS[6].range * 0.85 }], whip: [1, { power: 1.05 }] }[query.get("trial")];
-  if (trial) Object.assign(WEAPONS[trial[0]], trial[1]);
   const game = new Practice((cue, detail) => audio.play(cue, detail), startRoom, { weapon });
   // Practice only: ?actors=dummy,walker places test actors ahead of the Vessel in the start room.
   for (const [i, kind] of (query.get("actors") ?? "").split(",").filter(k => k in KINDS).entries()) {
