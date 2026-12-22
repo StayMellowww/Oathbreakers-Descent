@@ -2,8 +2,8 @@
 // (STORY). Up at the face swings it aside and the page is kept (saved as it is found, so a
 // reload finds the niche open and the page in the records). The page is read in the dialogue box,
 // and again in the inventory. Presented to Sir Roland, each page draws his reply (keyed by page);
-// the seventh brings his countersignature, which waits for Milestone 4.
-import { CONFESSIONS, ROLAND_CONFESSION_RESPONSES } from "./narrative.js";
+// the seventh, whichever it is, also brings his countersignature (5.1).
+import { CONFESSIONS, ROLAND_CONFESSION_RESPONSES, ROLAND_COUNTERSIGN } from "./narrative.js";
 import { LEAVE } from "./npcs.js";
 
 export const SAINT_REACH = 12;
@@ -43,7 +43,7 @@ export function presentTopics(game) {
       talk.topics = [[LEAVE, null]];
       return talk.next();
     }
-    talk.queue = [ROLAND_CONFESSION_RESPONSES[i]];
+    talk.queue = [ROLAND_CONFESSION_RESPONSES[i], ...(record.rolandRedeemed ? [ROLAND_COUNTERSIGN] : [])];
     talk.topics = [...presentTopics(game), [LEAVE, null]];
     talk.next();
   }]);

@@ -9,6 +9,7 @@ import { arrivalAt } from "../src/game/rooms.js";
 import { drawVorag, drawVoragEffects, voragLights, voragPose } from "../src/game/vorag-art.js";
 import { W as SW, grid as sculpted, sculpt } from "../src/game/vorag-sculpt.js";
 import { ARENA, V, fitting, isDry, isLying, strandOf, voragHazards, voragHarmless, voragStart, whereIs } from "../src/game/vorag.js";
+import { seeded } from "./seeded.mjs";
 
 const SHARED = new Set(["spec", "combatMap", "cue", "report"]);
 function deep(v, seen = new Map()) {
@@ -190,7 +191,7 @@ export function voragWin({ bait = "any", ticks = 16000 } = {}) {
 // A practised player, as Ignis's was measured: late to an opening by 10 ticks, two cuts in each at most (three
 // where he lies long), one opening in seven let go by. Reveal to fall.
 export function voragPace({ seeds = [11, 222, 3333, 44444, 555555, 6666, 77, 888], bait = "any" } = {}) {
-  const runs = seeds.map(seed => {
+  const runs = seeded(`vorag/${bait}`, seeds, seed => {
     const { game, boss } = arena();
     let left = 0, was = null, from = 0, lost = 0, begun = 0;
     const bot = voragBot(game, { bait, canCut: sim => left > 0 && open(sim.boss) && sim.boss.timer >= (["slide", "sink"].includes(sim.boss.state) ? 0 : 10) });

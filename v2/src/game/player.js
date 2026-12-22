@@ -17,6 +17,12 @@ const STEP_CUTOFF = scaleLegacy(.01);
 // How long a parry goes on turning blockable blows from the side it faced (Milestone 4.10, wing review).
 export const PARRY_TICKS = 18;
 
+// Focus: the Soul a Ward costs, and how long after a blow it cannot begin (5.1). Nothing hurts the Vessel for 66 ticks
+// after a blow, and a Ward takes 56 of them from the stagger on, so without the wait every blow paid for its own healing.
+// Held through the wait, Focus begins as it ends. In the air the Vessel hangs still for it (owner, 2026-12-22), once
+// until it lands, whether or not it was held to the end: let go of and pressed again it would be free flight.
+export const FOCUS = { cost: 18, wait: 90 };
+
 export class Player {
   constructor(state, cue = () => {}, report = () => {}) {
     this.state = state;
@@ -46,6 +52,8 @@ export class Player {
     this.queue = null;
     this.dashUsed = false;
     this.invul = 0;
+    this.hurtAt = -1000;
+    this.hung = false;
     this.guardUntil = 0;
     this.combo = 0;
     this.chainAt = -200;
@@ -102,7 +110,7 @@ export class Player {
       this.hitStopMs=Math.max(this.hitStopMs,85);this.cue("parry");return "parry";
     }
     if(this.invul||(a?.kind==="dash"&&a.shadow&&a.age>DASH_FREEZE&&a.age<=DASH_FREEZE+7))return false;
-    this.hp=Math.max(0,this.hp-1);this.invul=CONFIG.hurtTicks;this.impact=8;
+    this.hp=Math.max(0,this.hp-1);this.hurtAt=this.tick;this.invul=CONFIG.hurtTicks;this.impact=8;
     if(this.fed){this.fed=0;this.spiltAt=this.tick;}   // the Greatsword's groove is spilled
     this.impactX=Math.sign(from-this.x);this.impactY=0;
     this.hitStopMs=Math.max(this.hitStopMs,amount>=8?85:45);
@@ -173,7 +181,7 @@ export class Player {
         } break;
       case "art": if(this.has("censer")){this.start("art",34);this.cue("whip");}break;
       case "miracle": if(this.has("lantern")&&this.soul>=12){this.soul-=12;this.start("miracle",30);this.cue("bell");}break;
-      default: if(input.focus&&!input.move&&this.b.grounded&&this.hp<caps(this.state).hp&&this.soul>=18)this.start("focus",60);
+      default: if(input.focus&&!input.move&&!input.jump&&(this.b.grounded||!this.hung)&&this.hp<caps(this.state).hp&&this.soul>=FOCUS.cost&&this.tick-this.hurtAt>=FOCUS.wait){this.start("focus",60);this.hung=!this.b.grounded;}
     }
   }
   // `target` is one hittable thing (the practice target) or a list of them (it and the room's
@@ -188,14 +196,14 @@ export class Player {
     ];
     ageGallery(room.map.shelves,this.b);
     this.tick++;this.pogoHitId=null;this.impact=Math.max(0,this.impact-1);this.flare=Math.max(0,this.flare-1);this.invul=Math.max(0,this.invul-1);
-    if(this.action?.kind==="focus"&&this.action.age<48&&(!input.focus||input.move))this.action=null;
+    if(this.action?.kind==="focus"&&this.action.age<48&&(!input.focus||input.move||input.jump))this.action=null;
     if(!this.action&&input.move)this.b.facing=Math.sign(input.move);
     this.command(input);
     const a=this.action;if(a)a.age++;
     const previousX=this.b.x,wasGrounded=this.b.grounded;
     const before=this.feet, dash=a?.kind==="dash";
     const movement=this.tick<this.slowUntil ? .65 : 1;
-    const drive=dash?{vx:a.age<=DASH_FREEZE?0:a.face*perTick(MOVE.dashSpeed)}:null;
+    const drive=dash?{vx:a.age<=DASH_FREEZE?0:a.face*perTick(MOVE.dashSpeed)}:a?.kind==="focus"&&!this.b.grounded?{vx:0}:null;
     stepBody(this.b,room.map,{move:dash||a?.kind==="focus"?0:input.move*movement*(this.has("crown")?1.12:1),
       jump:!dash&&input.jump,released:input.release,down:input.down,doubleJump:this.has("wings"),drive});
     if(dash&&a.age>=a.length)this.b.vx=a.face*perTick(MOVE.dashExit);
@@ -220,6 +228,7 @@ export class Player {
     if (this.b.grounded && input.move && Math.abs(this.travel) > STEP_CUTOFF && this.tick >= this.stepAt) {
       this.cue("step");this.stepAt=this.tick+18;
     }
+    if(this.b.grounded)this.hung=false;
     if(this.b.grounded&&!dash)this.dashUsed=false;
     const c=caps(this.state),w=WEAPONS[a?.id??this.weapon];
     if(a?.kind==="pogo"&&a.age>=3&&this.feet>=before){
@@ -271,7 +280,7 @@ export class Player {
       const burst=circle(this.x,this.feet-scaleLegacy(12),scaleLegacy(65));
       for(const t of targets)if(strikeTarget(burst,t,a.id,true))this.hit(t,c.power*1.2,w.hitStopMs);
     }
-    if(a?.kind==="focus"&&a.age===48){this.soul-=18;this.hp=Math.min(c.hp,this.hp+1);this.cue(this.has("chalice")?"focus":"organ");}
+    if(a?.kind==="focus"&&a.age===48){this.soul-=FOCUS.cost;this.hp=Math.min(c.hp,this.hp+1);this.cue(this.has("chalice")?"focus":"organ");}
     if(a?.kind==="focus"&&a.age===54&&this.has("chalice"))this.hp=Math.min(c.hp,this.hp+1);
     if(a&&a===this.action&&a.age>=a.length)this.action=null;
     if(this.tick===this.tithe){if(this.has("crown"))this.soul=Math.min(c.soul,this.soul+3);this.tithe=0;}

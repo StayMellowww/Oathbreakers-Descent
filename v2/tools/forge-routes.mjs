@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { FORGING } from "../src/game/forge.js";
 import { SAINT } from "../src/game/confessions.js";
 import { Inventory, entries, owned } from "../src/game/inventory.js";
-import { CONFESSIONS, ROLAND_CONFESSION_RESPONSES } from "../src/game/narrative.js";
+import { CONFESSIONS, ROLAND_CONFESSION_RESPONSES, ROLAND_COUNTERSIGN, ROLAND_REDEEMED_LINE } from "../src/game/narrative.js";
 import { Practice } from "../src/game/practice.js";
 import { caps } from "../src/game/progression.js";
 import { Saves, memoryStore, newCampaign } from "../src/engine/storage.js";
@@ -162,6 +162,25 @@ export function forgeChecks() {
     const { g } = campaign("choir-gallery", 862, 288);
     still(g, 3); press(g, "up"); toMenu(g);
     assert(!labels(g).some(l => l.startsWith("Present")), "Roland has nothing to be shown before a page is found");
+  }
+  // All seven, in three orders: only the seventh brings his countersignature, whichever page it is, and a reload
+  // between any two changes nothing. Ending B rests on it.
+  for (const order of [[0, 1, 2, 3, 4, 5, 6], [6, 5, 4, 3, 2, 1, 0], [3, 0, 6, 2, 5, 1, 4]]) for (const reloads of [false, true]) {
+    let { g, disk } = campaign("choir-gallery", 862, 288, { pages: [0, 1, 2, 3, 4, 5, 6] });
+    still(g, 3); press(g, "up"); toMenu(g);
+    order.forEach((page, n) => {
+      pick(g, `Present ${CONFESSIONS[page].title}`);
+      const said = [];
+      for (let i = 0; i < 80 && !g.talk.menu; i++) { if (said.at(-1) !== g.talk.page) said.push(g.talk.page); press(g, "jump"); }
+      const last = n === 6, want = [ROLAND_CONFESSION_RESPONSES[page], ...(last ? [ROLAND_COUNTERSIGN] : [])];
+      assert.deepEqual(said.filter(s => want.includes(s) || s === ROLAND_COUNTERSIGN), want, `Page ${n + 1} of 7 (${page}): his reply${last ? ", then his countersignature" : " alone"}`);
+      assert.equal(disk.load().rolandRedeemed, last, "The save says he has signed only after the seventh");
+      if (reloads && !last) { g = story(disk.load(), disk); g.player.place(862, 288); still(g, 3); press(g, "up"); toMenu(g); }
+    });
+    const after = story(disk.load(), disk); after.player.place(862, 288); still(after, 3); press(after, "up");
+    let heard = ""; for (let i = 0; i < 80 && !after.talk.menu; i++) { heard += after.talk.page; press(after, "jump"); }
+    assert(heard.includes(ROLAND_REDEEMED_LINE) && after.talk.title === "Penitent Ally", "After a reload he greets the Vessel as an ally");
+    out.countersigned = (out.countersigned ?? 0) + 1;
   }
   return out;
 }

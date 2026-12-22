@@ -72,8 +72,9 @@ export class Practice {
   // Without a campaign this is the practice build (a stripped Vessel, nothing saved). With one
   // (`{ campaign, persist }`) it is the story: the Vessel wears what the record says, arrival in
   // a checkpoint room saves through `persist(record)`, and death returns it to the checkpoint.
-  constructor(cue = () => {}, start = "chamber", { campaign = null, persist = null } = {}) {
+  constructor(cue = () => {}, start = "chamber", { campaign = null, persist = null, weapon = 0 } = {}) {
     this.cue = cue;
+    this.practiceWeapon = weapon;
     this.start = start;
     this.camera = new Camera();
     this.tick = 0;
@@ -81,6 +82,14 @@ export class Practice {
     this.persist = persist;
     if (campaign) this.begin(campaign, persist);
     else this.reset();
+  }
+
+  // The practice Vessel: no Relics, the Oathblade, and the weapon ?weapon= asked for already in hand (5.1).
+  stripped() {
+    const w = this.practiceWeapon;
+    return new Player({
+      gates: RELICS.map(relic => relic.id), spent: w ? { [w - 1]: "weapon" } : {}, slots: [0, w || null], active: w ? 1 : 0, hp: 3, soul: 0,
+    }, this.cue);
   }
 
   // Start the story from a campaign record (New Game or Continue), resting at its checkpoint.
@@ -135,7 +144,7 @@ export class Practice {
   respawnAtShrine() {
     const { room, x, feet } = this.shrine;
     this.cleared = new Set(this.bossesDown ??= new Set());
-    this.player = new Player({ gates: RELICS.map(relic => relic.id), spent: {}, slots: [0, null], active: 0, hp: 3, soul: 0 }, this.cue);
+    this.player = this.stripped();
     this.enter(room);
     this.player.place(x, feet);
     this.camera.reset(this.room, this.player);
@@ -392,9 +401,7 @@ export class Practice {
     this.cleared = new Set();
     this.bossesDown = new Set();
     this.kindled = new Set();
-    this.player = new Player({
-      gates: RELICS.map(relic => relic.id), spent: {}, slots: [0, null], active: 0, hp: 3, soul: 0,
-    }, this.cue);
+    this.player = this.stripped();
     // The campaign record NPCs read (Keepers fallen, Relics given, Confessions). It starts as a new
     // game: the practice build strips the Vessel to prove zero-Relic routes, but no Relic has been
     // given in the story yet, so the NPCs speak as at a first meeting. No save system yet.

@@ -1,0 +1,316 @@
+{
+ "keepers": [
+  "malakor",
+  "aurelia",
+  "midas",
+  "obediah",
+  "syrinx",
+  "ignis",
+  "vorag"
+ ],
+ "table": [
+  {
+   "how": "careless",
+   "rows": [
+    {
+     "weapon": "Inquisitor's Oathblade",
+     "wins": [
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Flayer's Chain-Whip",
+     "wins": [
+      0,
+      0,
+      4,
+      5,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "weapon": "Seraphim's Wing-Blades",
+     "wins": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Lamprey Greatsword",
+     "wins": [
+      0,
+      0,
+      9,
+      3,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Sanctuary Bell-Staff",
+     "wins": [
+      1,
+      0,
+      8,
+      11,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "weapon": "Aureate Chakram",
+     "wins": [
+      0,
+      0,
+      5,
+      3,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Mirage Twin-Spear",
+     "wins": [
+      19,
+      0,
+      20,
+      14,
+      2,
+      3,
+      0
+     ]
+    },
+    {
+     "weapon": "Cinder-Thorn Scythe",
+     "wins": [
+      1,
+      0,
+      10,
+      9,
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "how": "backs",
+   "rows": [
+    {
+     "weapon": "Inquisitor's Oathblade",
+     "wins": [
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Flayer's Chain-Whip",
+     "wins": [
+      0,
+      0,
+      6,
+      10,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Seraphim's Wing-Blades",
+     "wins": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Lamprey Greatsword",
+     "wins": [
+      0,
+      0,
+      9,
+      3,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Sanctuary Bell-Staff",
+     "wins": [
+      3,
+      0,
+      10,
+      9,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Aureate Chakram",
+     "wins": [
+      0,
+      0,
+      3,
+      2,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Mirage Twin-Spear",
+     "wins": [
+      15,
+      0,
+      20,
+      11,
+      5,
+      1,
+      0
+     ]
+    },
+    {
+     "weapon": "Cinder-Thorn Scythe",
+     "wins": [
+      1,
+      0,
+      10,
+      7,
+      0,
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "how": "none",
+   "rows": [
+    {
+     "weapon": "Inquisitor's Oathblade",
+     "wins": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Flayer's Chain-Whip",
+     "wins": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Seraphim's Wing-Blades",
+     "wins": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Lamprey Greatsword",
+     "wins": [
+      0,
+      0,
+      4,
+      0,
+      0,
+      1,
+      0
+     ]
+    },
+    {
+     "weapon": "Sanctuary Bell-Staff",
+     "wins": [
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Aureate Chakram",
+     "wins": [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Mirage Twin-Spear",
+     "wins": [
+      10,
+      0,
+      20,
+      1,
+      1,
+      0,
+      0
+     ]
+    },
+    {
+     "weapon": "Cinder-Thorn Scythe",
+     "wins": [
+      0,
+      0,
+      3,
+      0,
+      0,
+      1,
+      0
+     ]
+    }
+   ]
+  }
+ ]
+}

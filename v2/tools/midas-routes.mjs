@@ -9,6 +9,7 @@ import { arrivalAt } from "../src/game/rooms.js";
 import { ARENA, V, midasHazards, midasStart } from "../src/game/midas.js";
 import { drawMidas, midasPose } from "../src/game/midas-art.js";
 import { shoulders } from "../src/game/midas-sculpt.js";
+import { seeded } from "./seeded.mjs";
 
 const SHARED = new Set(["spec", "combatMap", "cue", "report"]);
 function deep(v, seen = new Map()) {
@@ -188,7 +189,7 @@ export function midasWin(ticks = 14000) {
 // in an opening's first 10 ticks), takes two cuts an opening at most and lets about one opening in
 // seven go by. The design asks for 95 to 110 seconds from the reveal to the kneel.
 export function midasPace(seeds = [11, 222, 3333, 44444, 555555, 6666, 77, 888]) {
-  const runs = seeds.map(seed => {
+  const runs = seeded("midas", seeds, seed => {
     const { game, boss } = arena();
     // The cut limit is part of the plan the bot looks ahead with, so what it tests is what it plays.
     const bot = midasBot(game, { strike: true, canCut: sim => left > 0 && sim.boss.timer >= 10 && PUNISH.has(sim.boss.state) });

@@ -104,7 +104,9 @@ function start() {
   const audio = new CathedralAudio();
   const input = new Input();
   const clock = new GameClock();
-  const game = new Practice((cue, detail) => audio.play(cue, detail), startRoom);
+  // Practice only (5.1): ?weapon=0-7 puts that weapon in hand.
+  const weapon = query.has("room") && WEAPONS[Number(query.get("weapon"))] ? Number(query.get("weapon")) : 0;
+  const game = new Practice((cue, detail) => audio.play(cue, detail), startRoom, { weapon });
   // Practice only: ?actors=dummy,walker places test actors ahead of the Vessel in the start room.
   for (const [i, kind] of (query.get("actors") ?? "").split(",").filter(k => k in KINDS).entries()) {
     game.addActor({ id: `test-${i}`, kind, x: game.player.x + 60 + i * 40, feet: game.player.feet, face: -1 });

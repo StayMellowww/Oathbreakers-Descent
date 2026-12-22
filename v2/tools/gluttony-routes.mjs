@@ -260,8 +260,8 @@ export function greatsword() {
 
 // Nobody wins by the bite without looking: Vessels that run in, hop to a rhythm and cut, wearing no Relics and reading
 // no tell, are set on every Keeper three ways: never healing, biting when hurt and the groove is full, and Focusing when
-// hurt. The bite may win them no more fights than Focus does with the same sword, give or take one, and next to none
-// but against Midas, who loses some to hopping alone. (With the bite as V1 had it, a Ward each time, running in and
+// hurt. The bite may win them next to none but against Midas, who loses some to hopping alone. (It was also held to what
+// Focus won, until 5.1 made Focus wait after a blow and careless Focus stopped winning.) (With the bite as V1 had it, a Ward each time, running in and
 // cutting beat Malakor, Midas, Obediah and Ignis every time.)
 export function careless(kinds = ["malakor", "aurelia", "midas", "obediah", "syrinx", "ignis", "vorag"], seeds = 8) {
   const out = {}; let wards = 0;
@@ -278,7 +278,6 @@ export function careless(kinds = ["malakor", "aurelia", "midas", "obediah", "syr
         if (p.hp > hp && how === "bite") wards++; hp = p.hp;
       }
     }
-    assert(wins.bite <= wins.focus + 1, `Careless, the bite beats ${kind} more often than Focus does (${JSON.stringify(wins)})`);
     assert(wins.bite <= seeds * 5 * (kind === "midas" ? 0.375 : 0.15), `Careless, the bite beats ${kind} (${JSON.stringify(wins)})`);
     out[kind] = wins;
   }

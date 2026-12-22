@@ -9,6 +9,7 @@ import { Practice } from "../src/game/practice.js";
 import { arrivalAt } from "../src/game/rooms.js";
 import { drawIgnis, drawIgnisEffects, ignisLights } from "../src/game/ignis-art.js";
 import { ARENA, V, beamDir, deaf, ignisHazards, ignisStart } from "../src/game/ignis.js";
+import { seeded } from "./seeded.mjs";
 
 const SHARED = new Set(["spec", "combatMap", "cue", "report", "heard", "aim"]);
 function deep(v, seen = new Map()) {
@@ -201,7 +202,7 @@ export function ignisWin({ bells = true, ticks = 16000 } = {}) {
 // A practised player, as Syrinx's was measured: late to an opening by 10 ticks, two cuts in each at
 // most (four while she weeps), one opening in seven let go by. Reveal to fall.
 export function ignisPace({ seeds = [11, 222, 3333, 44444, 555555, 6666, 77, 888], bells = true } = {}) {
-  const runs = seeds.map(seed => {
+  const runs = seeded(`ignis/${bells}`, seeds, seed => {
     const { game, boss } = arena();
     let left = 0, was = null, from = 0, lost = 0;
     const bot = ignisBot(game, { strike: true, bells, canCut: sim => left > 0 && (sim.boss.timer >= 10 || sim.boss.aim?.from === "bell") && open(sim.boss) });

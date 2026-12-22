@@ -9,6 +9,7 @@ import { Practice } from "../src/game/practice.js";
 import { arrivalAt } from "../src/game/rooms.js";
 import { syrinxDrawn } from "./syrinx-drawn.mjs";
 import { ARENA, V, arcAt, frameOf, reflectionBlade, reflectionGlint, reflectionLive, strikeIn, syrinxHazards, syrinxStart } from "../src/game/syrinx.js";
+import { seeded } from "./seeded.mjs";
 
 const SHARED = new Set(["spec", "combatMap", "cue", "report", "first", "frames", "blows"]);
 function deep(v, seen = new Map()) {
@@ -217,7 +218,7 @@ export function syrinxWin({ breaking = true, ticks = 16000 } = {}) {
 // most, one opening in seven let go by, and breaking the reflections as the fight teaches. The design
 // asks for 95 to 115 seconds, reveal to fall. Refusing to break any is slower, and is measured beside it.
 export function syrinxPace({ seeds = [11, 222, 3333, 44444, 555555, 6666, 77, 888], breaking = true } = {}) {
-  const runs = seeds.map(seed => {
+  const runs = seeded(`syrinx/${breaking}`, seeds, seed => {
     const { game, boss } = arena();
     let left = 0, was = null, from = 0, lost = 0;
     const bot = syrinxBot(game, { strike: true, breaking, canCut: sim => left > 0 && sim.boss.timer >= 10 && open(sim.boss) });

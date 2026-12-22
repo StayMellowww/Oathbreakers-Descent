@@ -27,6 +27,7 @@ rows.push([
   { id: "cast", fx: { kind: "cast", age: 2 } },
   { id: "dash", fx: { kind: "dash", age: 6 } },
   { id: "focus", fx: { kind: "aura", age: 30 } },
+  { id: "focusAir", fx: { kind: "aura", age: 30 } },
 ].map(p => ({ ...p, fit: FULL })));
 // 2–3: every pose, full and stripped.
 rows.push(ids.map(id => ({ id, fit: FULL })));

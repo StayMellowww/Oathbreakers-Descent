@@ -3,6 +3,8 @@ import { existsSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
+import { availableParallelism } from "node:os";
+import { Worker, isMainThread, parentPort } from "node:worker_threads";
 import { Camera, SHAKE_FALL_START } from "../src/engine/camera.js";
 import { MAX_ROOM_ROWS, buildRoom } from "../src/game/rooms.js";
 import { GameClock } from "../src/engine/clock.js";
@@ -40,11 +42,11 @@ import { parryChecks } from "./parry-routes.mjs";
 import { mawCampaign, mawRespawn } from "./maw-campaign.mjs";
 import { VAULT_ROOMS, vaultEnemies, vaultLatch, vaultRooms, vaultRoute } from "./vault-routes.mjs";
 import { CLOISTER_ROOMS, cloisterEnemies, cloisterLatch, cloisterRooms, cloisterRoute } from "./cloister-routes.mjs";
-import { midasChecks } from "./midas-routes.mjs";
-import { obediahChecks } from "./obediah-routes.mjs";
-import { syrinxChecks } from "./syrinx-routes.mjs";
-import { ignisChecks } from "./ignis-routes.mjs";
-import { voragChecks, voragFights, voragPaceChecks } from "./vorag-routes.mjs";
+import { midasChecks, midasPace } from "./midas-routes.mjs";
+import { obediahChecks, obediahPace } from "./obediah-routes.mjs";
+import { syrinxChecks, syrinxPace } from "./syrinx-routes.mjs";
+import { ignisChecks, ignisPace } from "./ignis-routes.mjs";
+import { voragChecks, voragFights, voragPaceChecks, voragPace } from "./vorag-routes.mjs";
 import { greedChecks } from "./greed-routes.mjs";
 import { slothChecks } from "./sloth-routes.mjs";
 import { envyChecks } from "./envy-routes.mjs";
@@ -62,8 +64,11 @@ import { conversation, speakerX } from "../src/game/npcs.js";
 import { PREVIOUS_KEY, SAVE_KEY, START_ROOM, Saves, memoryStore, newCampaign, validate } from "../src/engine/storage.js";
 import { caps } from "../src/game/progression.js";
 import { DEATH_TICKS, KINDS, actorKey, spawnActors } from "../src/game/actors.js";
+import { played } from "./seeded.mjs";
+import { carelessWeapon, focusWait } from "./balance.mjs";
+import { WEAPONS } from "../src/game/armory.js";
 
-const { values } = parseArgs({ options: { out: { type: "string" } } });
+const { values } = parseArgs({ args: isMainThread ? undefined : [], options: { out: { type: "string" }, serial: { type: "boolean" }, times: { type: "boolean" } } });
 const close = (actual, expected, context) =>
   assert(Math.abs(actual - expected) < 1e-7, `${context}: expected ${expected}, got ${actual}`);
 
@@ -1002,53 +1007,98 @@ function musicCheck() {
   return { layers: HUB_LAYERS.length };
 }
 
+// Every section stands alone, so they are shared out over worker threads (5.1): each runs once, in some worker, and any
+// failure fails the run. --serial runs them here in order, as before.
 // The seven-boss run plays the six-boss run first, that the five-boss run, that the four-boss run, and that the three-boss run, each with its own checks.
-const sevenBosses = mawCampaign(), sixBosses = sevenBosses.sanctum, fiveBosses = sixBosses.gardens, fourBosses = fiveBosses.cloister;
-const result = {
-  profile: profile(), rooms: roomHeights(), route: traverse(), pogo: pogo(),
-  movementWindows: coyoteAndBuffer(), corners: cornerCorrection(),
-  clock: clockAndFeedback(), gamepad: gamepad(), ring: ringCrossing(), vessel: vesselRig(),
-  wallJump: wallJumpProfile(), hubRooms: hubRooms(), hub: hubRoute(), hubArt: hubArt(), npcs: conversations(), prologue: prologueCheck(), inventory: inventoryCheck(),
-  ambience: ambienceCheck(),
-  music: musicCheck(),
-  saves: savesCheck(),
-  actors: actorsCheck(),
-  wrathRooms: wrathRooms(), wrath: wrathRoute(), teachers: wrathTeachers(), wrathArt: hubArt(WRATH_ROOMS),
-  malakor: malakorChecks(), aurelia: aureliaChecks(),
-  altar: altarChecks(),
-  forge: forgeChecks(),
-  cues: cueChecks(),
-  spireCues: spireCueChecks(),
-  vaultCues: vaultCueChecks(),
-  cloisterCues: cloisterCueChecks(),
-  gardensCues: gardensCueChecks(),
-  sanctumCues: sanctumCueChecks(),
-  mawCues: mawCueChecks(),
-  spireCampaign: spireCampaign(),
-  spireRespawn: spireRespawn(),
-  vaultCampaign: fourBosses.vault, // played inside the four-boss run, with all its own checks
-  cloisterCampaign: fourBosses,
-  cloisterRespawn: cloisterRespawn(),
-  gardensCampaign: fiveBosses,
-  gardensRespawn: gardensRespawn(),
-  sanctumCampaign: sixBosses,
-  sanctumRespawn: sanctumRespawn(),
-  mawCampaign: sevenBosses,
-  mawRespawn: mawRespawn(),
-  parry: parryChecks(),
-  vaultRespawn: vaultRespawn(),
-  malakorBody: extentChecks(),
-  campaign: campaignRoute(),
-  lift: liftChecks(),
-  door: doorChecks(),
-  oldSaves: oldSaveChecks(),
-  opening: openingChecks(),
-  spireRooms: spireRooms(), spire: spireRoute(), spireEnemies: spireEnemies(), spireArt: hubArt(SPIRE_ROOMS),
-  vaultRooms: vaultRooms(), vault: vaultRoute(), vaultLatch: vaultLatch(), vaultArt: hubArt(VAULT_ROOMS), vaultEnemies: vaultEnemies(), midas: midasChecks(), greed: greedChecks(),
-  mawRooms: mawRooms(), maw: mawRoute(), mawCistern: mawCistern(), mawLatch: mawLatch(), mawEnemies: mawEnemies(), mawArt: hubArt(MAW_ROOMS),
-  sanctumRooms: sanctumRooms(), sanctum: sanctumRoute(), sanctumEnemies: sanctumEnemies(), sanctumArt: hubArt(SANCTUM_ROOMS), cloisterRooms: cloisterRooms(), cloister: cloisterRoute(), cloisterLatch: cloisterLatch(), cloisterArt: hubArt(CLOISTER_ROOMS), gardensRooms: gardensRooms(), gardens: gardensRoute(), gardensLatch: gardensLatch(), gardensMirrors: gardensMirrors(), gardensEnemies: gardensEnemies(), gardensArt: hubArt(GARDENS_ROOMS), cloisterEnemies: cloisterEnemies(), obediah: obediahChecks(), syrinx: syrinxChecks(), ignis: ignisChecks(), vorag: voragChecks(), voragFights: voragFights(), voragPace: voragPaceChecks(), sloth: slothChecks(), envy: envyChecks(), lust: lustChecks(), gluttony: gluttonyChecks(), gluttonyRun: gluttonyRun(), greatswordCareless: greatswordCareless(),
-  pride: prideChecks(),
+const sections = {
+  mawCampaign: () => mawCampaign(), focusWait: () => focusWait(),
+  ...Object.fromEntries(WEAPONS.map((_, i) => [`careless${i}`, () => carelessWeapon(i)])),
+  profile: () => profile(), rooms: () => roomHeights(), route: () => traverse(), pogo: () => pogo(),
+  movementWindows: () => coyoteAndBuffer(), corners: () => cornerCorrection(),
+  clock: () => clockAndFeedback(), gamepad: () => gamepad(), ring: () => ringCrossing(), vessel: () => vesselRig(),
+  wallJump: () => wallJumpProfile(), hubRooms: () => hubRooms(), hub: () => hubRoute(), hubArt: () => hubArt(), npcs: () => conversations(), prologue: () => prologueCheck(), inventory: () => inventoryCheck(),
+  ambience: () => ambienceCheck(),
+  music: () => musicCheck(),
+  saves: () => savesCheck(),
+  actors: () => actorsCheck(),
+  wrathRooms: () => wrathRooms(), wrath: () => wrathRoute(), teachers: () => wrathTeachers(), wrathArt: () => hubArt(WRATH_ROOMS),
+  malakor: () => malakorChecks(), aurelia: () => aureliaChecks(),
+  altar: () => altarChecks(),
+  forge: () => forgeChecks(),
+  cues: () => cueChecks(),
+  spireCues: () => spireCueChecks(),
+  vaultCues: () => vaultCueChecks(),
+  cloisterCues: () => cloisterCueChecks(),
+  gardensCues: () => gardensCueChecks(),
+  sanctumCues: () => sanctumCueChecks(),
+  mawCues: () => mawCueChecks(),
+  spireCampaign: () => spireCampaign(),
+  spireRespawn: () => spireRespawn(),
+  cloisterRespawn: () => cloisterRespawn(),
+  gardensRespawn: () => gardensRespawn(),
+  sanctumRespawn: () => sanctumRespawn(),
+  mawRespawn: () => mawRespawn(),
+  parry: () => parryChecks(),
+  vaultRespawn: () => vaultRespawn(),
+  malakorBody: () => extentChecks(),
+  campaign: () => campaignRoute(),
+  lift: () => liftChecks(),
+  door: () => doorChecks(),
+  oldSaves: () => oldSaveChecks(),
+  opening: () => openingChecks(),
+  spireRooms: () => spireRooms(), spire: () => spireRoute(), spireEnemies: () => spireEnemies(), spireArt: () => hubArt(SPIRE_ROOMS),
+  vaultRooms: () => vaultRooms(), vault: () => vaultRoute(), vaultLatch: () => vaultLatch(), vaultArt: () => hubArt(VAULT_ROOMS), vaultEnemies: () => vaultEnemies(), midas: () => midasChecks(), greed: () => greedChecks(),
+  mawRooms: () => mawRooms(), maw: () => mawRoute(), mawCistern: () => mawCistern(), mawLatch: () => mawLatch(), mawEnemies: () => mawEnemies(), mawArt: () => hubArt(MAW_ROOMS),
+  sanctumRooms: () => sanctumRooms(), sanctum: () => sanctumRoute(), sanctumEnemies: () => sanctumEnemies(), sanctumArt: () => hubArt(SANCTUM_ROOMS), cloisterRooms: () => cloisterRooms(), cloister: () => cloisterRoute(), cloisterLatch: () => cloisterLatch(), cloisterArt: () => hubArt(CLOISTER_ROOMS), gardensRooms: () => gardensRooms(), gardens: () => gardensRoute(), gardensLatch: () => gardensLatch(), gardensMirrors: () => gardensMirrors(), gardensEnemies: () => gardensEnemies(), gardensArt: () => hubArt(GARDENS_ROOMS), cloisterEnemies: () => cloisterEnemies(), obediah: () => obediahChecks(), syrinx: () => syrinxChecks(), ignis: () => ignisChecks(), vorag: () => voragChecks(), voragFights: () => voragFights(), voragPace: () => voragPaceChecks(), sloth: () => slothChecks(), envy: () => envyChecks(), lust: () => lustChecks(), gluttony: () => gluttonyChecks(), gluttonyRun: () => gluttonyRun(), greatswordCareless: () => greatswordCareless(),
+  pride: () => prideChecks(),
 };
+// The practised clears, one job a seed (seeded.mjs), each played before the section that judges them.
+const SEEDS = [11, 222, 3333, 44444, 555555, 6666, 77, 888], FEW = [11, 222, 3333, 44444, 77];
+const clears = Object.fromEntries([
+  ["syrinx", "syrinx/true", SEEDS, seeds => syrinxPace({ seeds })], ["syrinx", "syrinx/false", FEW, seeds => syrinxPace({ seeds, breaking: false })],
+  ["ignis", "ignis/true", SEEDS, seeds => ignisPace({ seeds })], ["ignis", "ignis/false", FEW, seeds => ignisPace({ seeds, bells: false })],
+  ["obediah", "obediah", SEEDS, seeds => obediahPace(seeds)], ["midas", "midas", SEEDS, seeds => midasPace(seeds)], ["voragPace", "vorag/any", SEEDS, seeds => voragPace({ seeds })],
+].flatMap(([section, key, seeds, run]) => seeds.map(seed => [`${key}/${seed}`, { section, run: () => run([seed]).runs[0] }])));
+if (!isMainThread) {
+  parentPort.on("message", ({ name, given }) => {
+    for (const [key, value] of Object.entries(given)) played.set(key, value);
+    parentPort.postMessage({ name, value: JSON.stringify((clears[name]?.run ?? sections[name])()) ?? "null" });
+  });
+  await new Promise(() => {});
+}
+const ran = {}, took = {};
+if (values.serial) for (const [name, run] of Object.entries(sections)) ran[name] = JSON.parse(JSON.stringify(run()) ?? "null");
+else {
+  // Longest first: the whole-game run, the clears, the whole fights, then the rest.
+  const FIRST = ["mawCampaign"], NEXT = ["syrinx", "ignis", "obediah", "midas", "vorag", "voragFights", "cloisterCues", "mawCues", "sanctumCues", "gardensCues", "malakor", "malakorBody", "campaign"];
+  const queue = [...FIRST, ...Object.keys(clears), ...NEXT, ...Object.keys(sections).filter(n => !FIRST.includes(n) && !NEXT.includes(n))], at = {}, idle = [];
+  const needs = name => Object.keys(clears).filter(key => clears[key].section === name);
+  const total = queue.length; let finished = 0;
+  await new Promise((done, fail) => {
+    const workers = Array.from({ length: Math.max(1, availableParallelism() - 4) }, () => new Worker(new URL(import.meta.url)));
+    const deal = () => {
+      while (idle.length) {
+        const i = queue.findIndex(name => needs(name).every(key => key in ran)); if (i < 0) return;
+        const [name] = queue.splice(i, 1), w = idle.pop();
+        w.now = name; at[name] = performance.now(); w.postMessage({ name, given: Object.fromEntries(needs(name).map(key => [key, ran[key]])) });
+      }
+    };
+    for (const w of workers) {
+      w.on("message", ({ name, value }) => {
+        ran[name] = JSON.parse(value); took[name] = performance.now() - at[name]; idle.push(w);
+        if (++finished === total) Promise.all(workers.map(x => x.terminate())).then(done); else deal();
+      });
+      w.on("error", e => { console.error(`Section ${w.now} failed`); fail(e); });
+      idle.push(w);
+    }
+    deal();
+  });
+  for (const name of [...Object.keys(sections), ...Object.keys(clears)]) assert(name in ran, `${name} never ran`);
+}
+const sevenBosses = ran.mawCampaign, sixBosses = sevenBosses.sanctum, fiveBosses = sixBosses.gardens, fourBosses = fiveBosses.cloister;
+// The shorter story runs are played inside the seven-boss run, with all their own checks.
+const result = { ...Object.fromEntries(Object.keys(sections).map(name => [name, ran[name]])), vaultCampaign: fourBosses.vault, cloisterCampaign: fourBosses, gardensCampaign: fiveBosses, sanctumCampaign: sixBosses, mawCampaign: sevenBosses };
+if (values.times) console.log(Object.entries(took).sort((a, b) => b[1] - a[1]).slice(0, 15).map(([n, t]) => `${n} ${(t / 1000).toFixed(1)}s`).join(", "));
 if (values.out) {
   const path = resolve(values.out);
   await mkdir(dirname(path), { recursive: true });
@@ -1087,3 +1137,4 @@ console.log(`Verified Envy's rewards (4.8e): Envy's altar (the arch barred until
 console.log(`Verified Gluttony's rewards (4.10e): Gluttony's altar (the arch barred until a Relic is impaled, any Relic opening it, kept across a reload, Sloth's altar in the same room unpaid by it), Vorag's claim from ${result.gluttony.claim.cases} endings (the Vessel on both banks, both ledges and in the pool, running for the door, in his mouth, and dying on the last blow; he in the middle of every move, on each side, on the stone and on the bed; R in story and practice) saved at its first frame, his Remembrance leaving his mouth at ${result.gluttony.claim.latest} of 150 at the latest, him lying spent after, Brann's Count found at zero Relics from the lever and presented, the Supper Token spent once at the forge for the Greatsword or an Ember, the Greatsword's blow (${result.gluttony.sword.cut}) landing once on its arc at both facings and overhead, its bite (${result.gluttony.sword.bite}) giving back one Ward only after ${result.gluttony.sword.blows} blows have landed, being struck spilling them, careless fights won with it ${Object.values(result.greatswordCareless).map(r => r.bite).join(", ")} of 40 against the seven Keepers (with Focus instead, ${Object.values(result.greatswordCareless).map(r => r.focus).join(", ")}), the claim, the forging and the sword drawn where they are and as far as they hit; one story run of ${result.gluttonyRun.checkpoints} checkpoints in ${result.gluttonyRun.seconds} s with no Ward lost.`);
 console.log(`Verified Lust's rewards (4.9e): Lust's altar (the arch barred until a Relic is impaled, any Relic opening it, kept across a reload, Greed's altar in the same room unpaid by it), Ignis's claim from ${result.lust.claim.cases} endings (the Vessel on the floor, on both ledges, running for the door, close beside her and dying on the last blow; she at either wall and in the middle of six moves; R in story and practice) saved at its first frame, the last wick leaving her hands by tick ${result.lust.claim.latest} and only once her candles are out, her lock breaking once at the Great Door, her kneeling spent after, Perrin's Last Watch found at zero Relics at the Votive Niche's grille end and presented to Roland, the Wick End forged into the Cinder-Thorn Scythe or burned for an Ember, the scythe's sweep (${result.lust.scythe.cut}) drawn to its reach at every facing, its ring of fire burning ${result.lust.scythe.burns} times (${result.lust.scythe.burn} each) inside its drawn flames, no weapon stopping the game where a shield is raised (${result.lust.shields} cases) and every weapon striking up to the left as to the right, and the sixth wing in one story run (${result.lust.run.checkpoints} checkpoints, ${result.lust.run.seconds} s, no Ward lost).`);
 console.log(`Verified Sloth's rewards (4.7e): Sloth's altar (the arch barred until a Relic is impaled, any Relic opening it, kept across a reload), Obediah's claim from ${result.sloth.claim.cases} endings (on the floor, on both ledges, running for the door, dying on the last blow, and R in story and practice) saved at its first frame with his lock breaking once at the Great Door, him lying spent after, his Last Drawing found at zero Relics under his pinned drawing in the Keeper's Workshop and presented to Roland, the Quiet Clapper forged into the Sanctuary Bell-Staff or burned for an Ember, the staff striking once in the hand and its ground chime ringing out ${result.sloth.staff.chimeTicks} ticks (${result.sloth.staff.hits} hit), and the fourth boss in one story run (${result.sloth.run.checkpoints} checkpoints, ${result.sloth.run.seconds} s, no Ward lost).`);
+console.log(`Verified the balance (5.1): struck, Focus waits ${result.focusWait.began} ticks and gives its Ward at ${result.focusWait.healed}; careless play over all seven Keepers wins ${WEAPONS.map((w, i) => `${result[`careless${i}`].total} (${w.name})`).join(", ")} of 140.`);

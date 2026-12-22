@@ -46,7 +46,7 @@ Layers: sky, three background depths, play, foreground, near foreground. G-buffe
 Run from the repository root:
 
 - `node v2/tools/serve.mjs` — local server; play at `http://127.0.0.1:4173/v2/`.
-- `node v2/tools/verify-rooms.mjs [--out file]` — room and controller verifier. Replays routes with the production controller and checks room heights, the fixed camera row, landing shake, pogo, V1/V2 parity, coyote and buffer, corner correction, clock and gamepad.
+- `node v2/tools/verify-rooms.mjs [--out file] [--serial] [--times]` — room and controller verifier. Replays routes with the production controller and checks room heights, the fixed camera row, landing shake, pogo, V1/V2 parity, coyote and buffer, corner correction, clock and gamepad. Its sections run in worker threads; `--serial` runs them in order.
 - `node v2/tools/capture.mjs [--scene id] [--out dir] [--frames n] [--profile-scene shaft|ring|hub] [--software]` — headless Chrome captures at 640×360, 1280×720 and 960×540 (DPR 2), viewport checks, console/WebGL/network logs and a frame-time profile with per-pass GPU timings. `--software` runs SwiftShader as a worst-case stand-in, not a hardware sample.
 - Lit rooms: open `v2/?room=ring` to start in the Reliquary Ring. `G` cycles the renderer debug views (final, albedo, normal, depth, occluder, light, bloom).
 - Hub rooms: open `v2/?room=west-walk` (also `east-walk`, `choir-gallery`, `undercroft`). Walk doors open by walking through; enter doors open with Up.

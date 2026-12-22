@@ -10,6 +10,7 @@ import { arrivalAt } from "../src/game/rooms.js";
 import { ARENA, V, bob, handLine, obediahHazards, obediahStart } from "../src/game/obediah.js";
 import { drawObediah, obediahPose } from "../src/game/obediah-art.js";
 import { DIAL } from "../src/game/obediah-sculpt.js";
+import { seeded } from "./seeded.mjs";
 
 const SHARED = new Set(["spec", "combatMap", "cue", "report"]);
 function deep(v, seen = new Map()) {
@@ -220,7 +221,7 @@ export function obediahWin(ticks = 16000) {
 // cut in an opening's first 10 ticks), takes two cuts an opening at most and lets about one opening
 // in seven go by. The design asks for 95 to 110 seconds from the reveal to the fall.
 export function obediahPace(seeds = [11, 222, 3333, 44444, 555555, 6666, 77, 888]) {
-  const runs = seeds.map(seed => {
+  const runs = seeded("obediah", seeds, seed => {
     const { game, boss } = arena();
     const bot = obediahBot(game, { strike: true, canCut: sim => left > 0 && sim.boss.timer >= 10 && open(sim.boss) });
     const chance = () => (seed = seed * 16807 % 2147483647) / 2147483647;
