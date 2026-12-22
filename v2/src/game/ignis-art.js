@@ -16,9 +16,9 @@ const C = {
   linen: [0.74, 0.72, 0.72], linenLit: [0.92, 0.90, 0.88], linenDark: [0.46, 0.43, 0.49],
   tallow: [0.60, 0.55, 0.54], tallowLit: [0.80, 0.74, 0.68], tallowDark: [0.36, 0.31, 0.38],
   skin: [0.62, 0.57, 0.57], skinDark: [0.38, 0.32, 0.36], skinLit: [0.78, 0.73, 0.71], mouth: [0.13, 0.05, 0.08],
-  iron: [0.25, 0.23, 0.31], ironLit: [0.56, 0.53, 0.66], ironDark: [0.13, 0.11, 0.17], coal: [1.0, 0.58, 0.20], coalDim: [0.58, 0.24, 0.12],
+  iron: [0.25, 0.23, 0.31], ironLit: [0.56, 0.53, 0.66], ironDark: [0.13, 0.11, 0.17], ironHot: [0.80, 0.77, 0.90], coalHot: [1.0, 0.68, 0.28], coal: [1.0, 0.44, 0.13], coalDim: [0.58, 0.24, 0.12],
 };
-const E = { waxLit: 0.14, wax: 0.07, linenLit: 0.14, linen: 0.06, skinLit: 0.16, skin: 0.09, robeLit: 0.12, robe: 0.05, mantleLit: 0.12, ironLit: 0.2, coal: 1.0, coalDim: 0.4 };
+const E = { waxLit: 0.14, wax: 0.07, linenLit: 0.14, linen: 0.06, skinLit: 0.16, skin: 0.09, robeLit: 0.12, robe: 0.05, mantleLit: 0.12, ironLit: 0.2, ironHot: 0.3, coalHot: 0.75, coal: 0.5, coalDim: 0.4 };
 const RIM = [0.72, 0.17, 0.18];
 const FLASH = [0.97, 0.94, 0.92], GOLD = [1.0, 0.80, 0.40], HOT = [1.0, 0.94, 0.74], AMBER = [1.0, 0.56, 0.20], EMBER = [0.88, 0.34, 0.14], IRON = C.iron;
 const clamp = v => Math.max(0, Math.min(1, v)), ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
@@ -83,6 +83,17 @@ export function ignisPose(a, tick = 0) {
   }
 }
 
+// ---- Her face and her censers, by hand (4.11) ------------------------------------------------------
+const PAINT = { L: "skinLit", s: "skin", d: "skinDark", m: "mouth", n: "linenDark", l: "linen", W: "linenLit", H: "ironHot", I: "ironLit", i: "iron", k: "ironDark", O: "coalHot", o: "coal" };
+// Each: the px ahead and up of its first cell from the head's (or the heart's) middle, then its rows downward.
+const paint = (rows, i0, j0, put) => rows.forEach((row, n) => { for (let i = 0; i < row.length; i++) if (row[i] !== ".") put(i0 + i, j0 - n, PAINT[row[i]]); });
+// In profile: a hooked nose, a high cheekbone over a sunk cheek, a creased mouth and a set jaw; singing, the jaw drops.
+const FACE = ["nnldsssssLLLs..", "nnddsLLsdsLLLL.", ".nddsLLsddsLLLL", "..ddssdddsssLsd", "..dddsddsssd...", "...ddsddsdmmm..", "...ddssdssLs...", "....ddsssLLs...", ".....dddsss...."];
+const SUNG = [...FACE.slice(0, 4), "..dddsddssLs...", "...ddsddsmmms..", "...ddsddmmmm...", "...ddssdmmmm...", "....ddsssmLL...", ".....ddssLLs...", "......dddss...."];
+const LINEN = ["..nllllWWWl..", ".nllllWWWWWl.", ".nnnnnnnllWWl", "nllllWWWnnnnn", "nlllllllWWWWl", "nnnnnnnnlllWl", ".nnnnnnnnnnnn"];
+// A heart of riveted iron, round to the light, its coals seen through a smaller heart cut in its face.
+const HEART = ["......I......", "..IHI.k.IIi..", ".IHIiikiIIii.", "IHIiiiiiiiikk", "IIikkikikkikk", "IikoOkkkOokkk", "iikOOokoOOkkk", ".iikOOoOOkik.", ".iiikoOokikk.", "..iiikokikk..", "...iiikkkk...", "....ikkkk....", "......k......"];
+
 // ---- The raster ----------------------------------------------------------------------------------
 const W = 260, H = 112, OX = 110, OH = 6;
 const grid = new Array(W * H);
@@ -108,9 +119,7 @@ function raster(p, { seed = 0, face = 1, heat = 0.4, bare = false } = {}) {
   const censer = (hand, at) => {
     const [x1, h1] = at, len = Math.hypot(x1 - hand[0], h1 - hand[1]), n = Math.ceil(len), sag = Math.abs(x1 - hand[0]) * 0.12;
     for (let i = 0; i <= n; i++) { const t = i / n, x = mix(hand[0], x1, t), h = mix(hand[1], h1 + 5, t) - Math.sin(t * Math.PI) * sag; set(x, h, i % 3 === 2 ? "ironDark" : "ironLit"); if (i % 3 === 0) set(x + 1, h, "iron"); }
-    const rows = [[5, -4, -2, 2, 4], [4, -6, -1, 1, 6], [3, -6, 6], [2, -6, 6], [1, -6, 6], [0, -5, 5], [-1, -5, 5], [-2, -4, 4], [-3, -3, 3], [-4, -2, 2], [-5, -1, 1]];
-    for (const [j, ...s] of rows) for (let q = 0; q < s.length; q += 2) for (let i = s[q]; i <= s[q + 1]; i++) set(x1 + i, h1 + j, i === s[q] || j > 3 ? "ironLit" : i > s[q + 1] - 2 ? "ironDark" : "iron");
-    for (const [i, j] of [[-3, 1], [-2, 1], [0, 2], [0, 1], [2, 1], [3, 1], [-1, -1], [0, -1], [1, -1], [0, -3]]) set(x1 + i, h1 + j, heat > 0.2 ? "coal" : "coalDim");
+    paint(HEART, -6, 6, (i, j, k) => set(x1 + i, h1 + j, heat > 0.2 ? k : k === "coalHot" ? "coal" : k === "coal" ? "coalDim" : k));
   };
   // The far hand and its censer, behind her.
   const farSh = [chest[0] - 2, chest[1] - 1]; limb(farSh, [mix(farSh[0], far[0], 0.6), mix(farSh[1], far[1], 0.55) - 2], 3.4, 4.4, "robeDark"); limb([mix(farSh[0], far[0], 0.6), mix(farSh[1], far[1], 0.55) - 2], far, 3.6, 1.6, "robeDark"); disc(far[0], far[1], 1.5, "skinDark");
@@ -140,13 +149,14 @@ function raster(p, { seed = 0, face = 1, heat = 0.4, bare = false } = {}) {
   const [hx, hh] = head, tip = p.tilt * 0.16, at = (i, j, k) => set(hx + i + j * tip * 0.6, hh + j - i * tip, k);
   for (let j = -7; j <= 7; j++) for (let i = -6; i <= 5; i++) {
     if ((i / 6) ** 2 + (j / 7.4) ** 2 > 1 || (j < -3 && i < -2)) continue;
-    at(i, j, j < 2 ? (i < -2 ? "linenDark" : i < 1 ? "skinDark" : "skin") : "linen");
+    at(i, j, j < 1 ? (i < -2 ? "linenDark" : "skinDark") : "linen");
   }
-  for (const [i, j, k] of [[5, 0, "skinLit"], [6, -1, "skinLit"], [6, 0, "skin"], [5, -2, "skin"], [4, -3, "skinDark"], [5, -5, "skin"], [4, -6, "skinLit"], [3, -7, "skin"], [2, -3, "skinDark"], [1, -4, "skinDark"], [3, -1, "skinLit"], [4, 0, "skinLit"]]) at(i, j, k);
-  if (p.mouth > 0.4) for (const [i, j] of [[4, -3], [5, -3], [3, -4], [4, -4], [5, -4], [4, -5]]) at(i, j, "mouth"); else at(5, -3, "mouth"), at(4, -3, "skinDark");
-  // The blindfold: three turns of linen over the eyes and brow, knotted behind, its ends hanging.
-  for (let j = 1; j <= 7; j++) for (let i = -6; i <= 6; i++) if ((i / 6.6) ** 2 + (j / 7.8) ** 2 <= 1) at(i, j, j === 4 || j === 1 ? "linenDark" : j === 3 || j === 6 ? "linenLit" : "linen");
+  paint(p.mouth > 0.4 ? SUNG : FACE, -6, 0, at);
+  // The blindfold: turns of linen over the eyes and brow, sunk where her eyes would be, knotted behind, its ends hanging.
+  paint(LINEN, -6, 7, at);
   for (const [dx, n] of [[-6, 21], [-8, 15]]) for (let i = 0; i < n; i++) { const x = hx + dx - Math.sin(i * 0.22) * 1.2 - i * 0.06, h = hh + 2 - i; set(x, h, i > n - 3 ? "waxLit" : "linen"); set(x - 1, h, "linenDark"); }
+  // Her head tilts by whole pixels: close the pinholes that opens.
+  for (let j = -12; j <= 9; j++) for (let i = -9; i <= 9; i++) { const n = (Math.round(hh) + OH + j) * W + Math.round(hx) + OX + i; if (n > W && n < W * (H - 1) && !grid[n] && [1, -1, W, -W].filter(d => grid[n + d]).length > 2) grid[n] = grid[n - W] ?? grid[n + W]; }
   // The candles on her head, in a spill of their own wax.
   if (!bare) {
     // One low shelf of run wax, heavy at the back, with tears of it down the linen.
