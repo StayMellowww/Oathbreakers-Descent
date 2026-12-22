@@ -11,7 +11,7 @@ The second Keeper of 4.11, after [Obediah](m04-keeper-obediah.md). Four looks ar
 | **A · The Auditor** | The locked reference: a ledger-black robe sewn with coins, a scale for a yoke, gold hands | Truest to the lock | The darkest of the four against a dark wall |
 | **B · The Gilded** | The same man, turning to gold from the hem up and from the hands in | Shows his Greed at a glance, and stands out from the wall. The gold could climb higher in phase two | His gold robe is close in colour to the loose coins the player has to watch |
 | **C · The Hoarder** | An iron-bound chest strapped to his back, forced open by coins | The plainest picture of hoarding, and the heaviest outline | Busy: the chest and the scale's rear pan crowd each other |
-| **D · The Treasurer** | Wine-red vestments, a pale cape edged in gold, a jewelled crown | The strongest colour, and his old office in the Church | Leaves the lock's black robe, and red is close to the other wings' Keepers |
+| **D · The Treasurer** | Wine-red vestments, a pale cape edged in gold, a jewelled crown | The strongest colour, and his old office in the Church | Leaves the lock's black robe, and says less about Greed |
 
 **The builder's pick is B.** Parts can be mixed, such as D's cape on B.
 
