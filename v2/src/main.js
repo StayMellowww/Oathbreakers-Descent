@@ -1,3 +1,8 @@
+import { STEP_MS } from "./engine/physics.js";
+import { FOCUS } from "./game/player.js";
+import { Smoother } from "./engine/smooth.js";
+import { drawHud } from "./game/hud.js";
+import { PAUSE_LABELS, Pause } from "./game/pause.js";
 import { BEDS, CathedralAudio, HUB_ROOMS } from "./engine/audio.js";
 import { GameClock } from "./engine/clock.js";
 import { Input } from "./engine/input.js";
@@ -31,6 +36,8 @@ const PROLOGUE_ART = "./assets/prologue/";
 
 const canvas = document.querySelector("#game");
 const error = document.querySelector("#error");
+const hud = document.querySelector("#hud"), hudContext = hud.getContext("2d");
+const pauseBox = document.querySelector("#pause"), pauseOptions = document.querySelector("#pause-options"), pauseNote = document.querySelector("#pause-note"), pauseKeys = document.querySelector("#pause-keys");
 const sound = document.querySelector("#sound");
 const roomLabel = document.querySelector("#room");
 const masks = document.querySelector("#masks");
@@ -72,6 +79,9 @@ titleButtons.forEach((button, i) => {
 });
 const query = new URLSearchParams(location.search);
 const verify = query.has("verify");
+// The desktop app (5.13): the game alone, with sound from the start. ?app shows the same page in a browser.
+const desktop = globalThis.__OATH_DESKTOP__ ?? null, app = Boolean(desktop) || query.has("app");
+if (app) document.documentElement.classList.add("app");
 const keyboardHelp = controls.textContent;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
 const gameplayKeys = new Set([
@@ -124,6 +134,8 @@ function start() {
   const audio = new CathedralAudio();
   const input = new Input();
   const clock = new GameClock();
+  const smoother = new Smoother();
+  let pause = null, pauseShown = "", pausePress = {}, hudShown = "", frameAt = null;
   // Practice only (5.1): ?weapon=0-7 puts that weapon in hand.
   const weapon = query.has("room") && WEAPONS[Number(query.get("weapon"))] ? Number(query.get("weapon")) : 0;
   // Practice only (5.5): ?signed=1 carries all seven pages, signed, so that Vespera can be freed.
@@ -352,6 +364,8 @@ function start() {
     button.addEventListener("click", event => { event.stopPropagation(); unlockAudio(); if (prologue?.title) prologue.pick = i; canvas.focus({ preventScroll: true }); });
     button.addEventListener("pointerenter", () => { if (prologue?.title && !button.disabled) prologue.choice = i; });
   });
+  pauseBox.addEventListener("click", event => { const row = event.target.closest("[data-pick]"); if (row && pause) pausePress.pick = Number(row.dataset.pick); });
+  if (desktop) unlockAudio();
   inventoryBox.addEventListener("click", event => {
     const tab = event.target.closest("[data-tab]"), item = event.target.closest("[data-item]");
     if (event.target.closest("#inventory-close")) inventoryPress.close = true;
@@ -375,6 +389,19 @@ function start() {
       // In the Armory's slot choice, I closes the choice rather than the inventory.
       if (event.code === "KeyV" && !event.repeat) toggleSound();
       input.device = "keyboard";
+      return;
+    }
+    if (pause) {
+      const press = { Escape: "cancel", ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", Enter: "confirm", Space: "confirm", KeyJ: "confirm" }[event.code];
+      if (press || gameplayKeys.has(event.code)) event.preventDefault();
+      if (press && !event.repeat) pausePress[press] = true;
+      if (event.code === "KeyV" && !event.repeat) toggleSound();
+      input.device = "keyboard";
+      return;
+    }
+    if (!prologue && !game.talk && event.code === "Escape" && !event.repeat) {
+      event.preventDefault();
+      openPause();
       return;
     }
     if (!prologue && !game.talk && event.code === "KeyI" && !event.repeat) {
@@ -401,6 +428,7 @@ function start() {
       if (!event.repeat) toggleSound();
       return;
     }
+    if (app && (event.code === "KeyG" || event.code === "KeyR")) return; // for practice only
     if (event.code === "KeyG") {
       if (!event.repeat) game.view = VIEWS[(VIEWS.indexOf(game.view ?? "final") + 1) % VIEWS.length];
       return;
@@ -508,8 +536,87 @@ function start() {
     canvas.focus({ preventScroll: true });
   }
 
+  // The pause menu (5.13).
+  function openPause() {
+    if (pause || inventory || prologue || game.ending) return;
+    pause = new Pause({ story: Boolean(game.story), desktop: Boolean(desktop) });
+    pauseShown = ""; pausePress = {};
+    input.clear();
+    pauseBox.hidden = false;
+  }
+
+  function closePause() {
+    pause = null;
+    pauseBox.hidden = true;
+    input.clear();
+    clock.pause();
+    canvas.focus({ preventScroll: true });
+  }
+
+  function toggleScreen() {
+    if (desktop) desktop.toggleScreen();
+    else if (document.fullscreenElement) document.exitFullscreen();
+    else document.documentElement.requestFullscreen?.().catch(() => {});
+  }
+
+  function stepPause(now) {
+    for (const event of input.poll(now)) {
+      const press = { 9: "cancel", 1: "cancel", 0: "confirm", up: "up", down: "down" }[event];
+      if (press) pausePress[press] = true;
+    }
+    const chosen = pause.step(pausePress);
+    pausePress = {};
+    if (chosen === "resume") return closePause();
+    if (chosen === "sound") toggleSound();
+    if (chosen === "screen") toggleScreen();
+    if (chosen === "title") { closePause(); return toTitle(); }
+    if (chosen === "quit") return desktop.quit();
+    renderPause();
+  }
+
+  function renderPause() {
+    placeDialogue();
+    const on = Boolean(audio.context) && !audio.muted, key = `${pause.choice}:${pause.asked}:${on}:${input.device}`;
+    if (key === pauseShown) return;
+    pauseShown = key;
+    pauseOptions.replaceChildren(...pause.options.map((id, i) => {
+      const li = document.createElement("li");
+      li.textContent = id === "sound" ? `Sound: ${on ? "on" : "off"}` : PAUSE_LABELS[id];
+      li.dataset.pick = i;
+      li.classList.toggle("selected", i === pause.choice);
+      return li;
+    }));
+    pauseNote.textContent = pause.asked ? `Choose it again to leave.${game.story ? " You will wake where the game last saved." : ""}` : "";
+    const [a, b, x, y, lb, rb, rt, view] = input.glyphs;
+    const rows = input.device === "keyboard"
+      ? [["Move", "A/D or ←/→"], ["Jump", "Space, also off walls"], ["Attack", "J, with ↑ or ↓ to aim"], ["Technique", "K"], ["Dash", "Shift"], ["Focus", "Hold L to mend a Ward"], ["Guard", "U, with the Aegis"], ["Swap weapon", "Q"], ["Talk, enter", "↑ or W"], ["Inventory", "I"]]
+      : [["Move", "Stick or D-pad"], ["Jump", `${a}, also off walls`], ["Attack", `${x}, with Up or Down to aim`], ["Technique", `Tap ${y}`], ["Dash", rb], ["Focus", `Hold ${y} to mend a Ward`], ["Guard", `${rt}, with the Aegis`], ["Swap weapon", lb], ["Talk, enter", "Up"], ["Inventory", view]];
+    pauseKeys.replaceChildren(...rows.flatMap(([name, how]) => {
+      const dt = document.createElement("dt"), dd = document.createElement("dd");
+      dt.textContent = name; dd.textContent = how;
+      return [dt, dd];
+    }));
+  }
+
+  // Wards and Soul in the frame's corner (5.13); away while someone speaks, in the endings and in captures.
+  function renderHud() {
+    const p = game.player, most = caps(p.state), shown = !verify && !prologue && !game.ending && !game.talk && !game.tearing;
+    const cracked = game.tick - (p.heavyAt ?? -99) < 45;
+    const key = shown ? `${p.hp}/${most.hp}/${Math.floor(p.soul)}/${most.soul}/${cracked}` : "";
+    if (shown) placeDialogue();
+    if (key === hudShown) return;
+    hudShown = key;
+    hud.hidden = !shown;
+    if (!shown) return;
+    hud.setAttribute("aria-label", `Wards ${p.hp} of ${most.hp}, Soul ${Math.floor(p.soul)} of ${most.soul}`);
+    drawHud(hudContext, { hp: p.hp, most: most.hp, soul: p.soul, soulMost: most.soul, cost: FOCUS.cost, cracked });
+  }
+
+  // Draws the game, between two steps on a fast screen.
+  const paint = options => smoother.between(game, clock.elapsed / STEP_MS, () => renderer.draw(game, options));
+
   function openInventory() {
-    if (inventory || prologue || game.ending || game.talk || game.rite || game.claim || game.lockBreak || game.opening || game.forging || game.saintOpen) return;
+    if (pause || inventory || prologue || game.ending || game.talk || game.rite || game.claim || game.lockBreak || game.opening || game.forging || game.saintOpen) return;
     inventory = new Inventory(inventoryLast.tab, inventoryLast.selection);
     inventoryPress = {};
     Object.assign(shownInventory, { tab: -1, key: "", selected: null, device: null });
@@ -667,6 +774,9 @@ function start() {
   function frame(now) {
     requestAnimationFrame(frame);
     if (renderer.lost || document.hidden) { lastNow = null; return; }
+    if (!verify && frameAt !== null) smoother.measure(now - frameAt);
+    frameAt = now;
+    renderHud();
     if (prologue) { audio.setScene("title"); stepPrologue(now); lastNow = now; return; }
     // Each room with a bed plays it; the hub has its occasional music, and a Keeper his theme from
     // his reveal until he falls.
@@ -676,7 +786,12 @@ function start() {
     audio.setScene(hub ? "hub" : keeper ? `boss:${keeper.kind}${keeper.kind === "syrinx" && syrinxLifted(keeper) ? ":lift" : keeper.kind === "ignis" ? ignisTheme(keeper) : keeper.kind === "vorag" ? voragTheme(keeper) : keeper.kind === "vespera" ? vesperaTheme(keeper) : keeper.kind === "nehushtar" ? nehushtarTheme(keeper) : ""}` : endingScene(game.ending));
     if (inventory) {
       stepInventory(now);
-      if (inventory) test.drawing = renderer.draw(game, { profile: false });
+      if (inventory) test.drawing = paint({ profile: false });
+      return;
+    }
+    if (pause) {
+      stepPause(now);
+      if (pause) test.drawing = paint({ profile: false });
       return;
     }
     const workStart = performance.now();
@@ -685,12 +800,13 @@ function start() {
     game.reducedMotion = reduced.matches;
     if (!test.paused) {
       for (const event of input.poll(now)) {
-        // View or Start opens the inventory; the rest go to the game.
-        if ((event === 8 || event === 9) && !game.talk) { openInventory(); break; }
+        // View opens the inventory and Menu the pause menu; the rest go to the game.
+        if (event === 8 && !game.talk) { openInventory(); break; }
+        if (event === 9 && !game.talk) { openPause(); break; }
         input.queuePad(event);
       }
-      if (inventory) return;
-      const dt = clock.advance(now, () => game.step(test.input?.() ?? input.sample()));
+      if (inventory || pause) return;
+      const dt = clock.advance(now, () => { smoother.remember(game); return game.step(test.input?.() ?? input.sample()); });
       game.camera.animate(dt, reduced.matches);
       simulationMs = performance.now() - workStart;
     }
@@ -700,7 +816,7 @@ function start() {
     renderClaim();
     renderEnding();
     if (game.ended) toTitle();
-    test.drawing = renderer.draw(game, { profile: Boolean(test.frame) });
+    test.drawing = paint({ profile: Boolean(test.frame) });
     test.frame?.({ now, cpuMs: performance.now() - workStart, simulationMs, drawing: test.drawing });
   }
 

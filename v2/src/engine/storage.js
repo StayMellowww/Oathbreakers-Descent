@@ -111,6 +111,7 @@ export function validate(s) {
 }
 
 function browserStore() {
+  if (globalThis.__OATH_DESKTOP__) return globalThis.__OATH_DESKTOP__; // the desktop app's save files (5.13)
   try { return globalThis.localStorage ?? null; } catch { return null; }
 }
 

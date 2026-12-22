@@ -5,6 +5,7 @@ import { dirname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { availableParallelism } from "node:os";
 import { Worker, isMainThread, parentPort } from "node:worker_threads";
+import { releaseChecks } from "./release-routes.mjs";
 import { Camera, SHAKE_FALL_START } from "../src/engine/camera.js";
 import { MAX_ROOM_ROWS, buildRoom } from "../src/game/rooms.js";
 import { GameClock } from "../src/engine/clock.js";
@@ -1042,6 +1043,7 @@ const sections = {
   sanctumCues: () => sanctumCueChecks(),
   mawCues: () => mawCueChecks(),
   finaleCues: () => finaleCueChecks(),
+  release: () => releaseChecks(),
   spireCampaign: () => spireCampaign(),
   spireRespawn: () => spireRespawn(),
   cloisterRespawn: () => cloisterRespawn(),
@@ -1079,14 +1081,14 @@ const clears = Object.fromEntries([
   ["vesperaPace", "vespera/always", SEEDS, seeds => vesperaPace({ seeds, leash: "always" })], ["vesperaPace", "vespera/any", SEEDS, seeds => vesperaPace({ seeds })],
 ].flatMap(([section, key, seeds, run]) => seeds.map(seed => [`${key}/${seed}`, { section, run: () => run([seed]).runs[0] }])));
 if (!isMainThread) {
-  parentPort.on("message", ({ name, given }) => {
+  parentPort.on("message", async ({ name, given }) => {
     for (const [key, value] of Object.entries(given)) played.set(key, value);
-    parentPort.postMessage({ name, value: JSON.stringify((clears[name]?.run ?? sections[name])()) ?? "null" });
+    parentPort.postMessage({ name, value: JSON.stringify(await (clears[name]?.run ?? sections[name])()) ?? "null" });
   });
   await new Promise(() => {});
 }
 const ran = {}, took = {};
-if (values.serial) for (const [name, run] of Object.entries(sections)) ran[name] = JSON.parse(JSON.stringify(run()) ?? "null");
+if (values.serial) for (const [name, run] of Object.entries(sections)) ran[name] = JSON.parse(JSON.stringify(await run()) ?? "null");
 else {
   // Longest first: the whole-game run, the clears, the whole fights, then the rest.
   const FIRST = ["mawCampaign"], NEXT = ["oathRun", "syrinx", "ignis", "obediah", "midas", "vorag", "voragFights", "nehushtarFights", "heightsFights", "heightsSpotsa", "heightsSpotsb", "heightsSpotsc", "nehushtarSpots1a", "nehushtarSpots1b", "nehushtarSpots1c", "nehushtarSpots2a", "nehushtarSpots2b", "nehushtarSpots2c", "vesperaFights", "vesperaSpots1", "vesperaSpots2", "finaleCues", "cloisterCues", "mawCues", "sanctumCues", "gardensCues", "malakor", "malakorBody", "campaign"];
@@ -1151,6 +1153,7 @@ console.log(`Verified the Mirror-Spire Gardens route both ways (${result.gardens
 console.log(`Verified Obediah (4.7d): the seal and the waking, the clock tightening unhit to ${result.obediah.clock.floor} ticks a beat and slowed 3 a blow (${result.obediah.clock.slowed.join(", ")}) until he sleeps standing, every tell above its floor at the fastest tempo, every move begun on a beat, avoidance in both phases without a Ward lost, every move answered from ${result.obediah.spots.spots} floor and ledge spots at the fastest and slowest tempo, the lowered pendulum ${result.obediah.pendulum.top} px up from the floor between x ${result.obediah.pendulum.sweep.join(" and ")} and never over a ledge, a Vessel over or inside him never struck as he rises (${result.obediah.rise} cases), the zero-Relic win in ${result.obediah.win.hits} hits (${result.obediah.win.staggers} staggers, ${result.obediah.win.sleeps} sleeps, no Ward lost), the fight on the Cloister route (${(result.cloister.duels.obediah.ticks / 60).toFixed(1)} s), and a practised clear of ${result.obediah.pace.mean} s (${result.obediah.pace.range.join("–")}).`);
 console.log(`Verified Syrinx (4.8d): the seal and the reveal, her reflections (each retracing ${result.syrinx.reflections.path} ticks of the Vessel's own path to the pixel, glinting 20 ticks before every swing, harmless but for the blade, ringing under a strike and broken by a pogo whatever they copied (${Object.keys(result.syrinx.breakable).length} paths), capped at two and then three, never striking while her own blade is out), avoidance in both phases without a Ward lost, every move answered from ${result.syrinx.spots} floor and ledge spots, a Vessel over or inside her never struck as she rises (${result.syrinx.rise} cases), one ride on her head worth ${result.syrinx.ride.most} hit, ${result.syrinx.echo.runs} echoes kept inside their drawn line, two zero-Relic wins with no Ward lost (one breaking ${result.syrinx.wins[0].breaks} reflections, one breaking none through a crowd of ${result.syrinx.wins[1].crowd} and ${result.syrinx.wins[1].strikes} strikes), the fight on the Gardens route (${(result.gardens.duels.syrinx.ticks / 60).toFixed(1)} s), and a practised clear of ${result.syrinx.pace.mean} s (${result.syrinx.pace.range.join("–")}, ${result.syrinx.pace.outside} of ${result.syrinx.pace.of} outside 95–115), or ${result.syrinx.pace.stubborn} s breaking no reflection.`);
 console.log(`Verified Ending A (5.6): offered only at the gate, only once Vespera is dead, and asked twice; a save that fails begins nothing; closed at any of ${result.ending.beats} beats it opens again on its ${result.ending.panels}-part epilogue, and once read, Continue wakes the Vessel at the shrine with Vespera waiting; ${result.ending.lines} lines right for every count of pages; and the whole story from New Game to the seal in one run, the last stretch in ${result.mawCampaign.seal.seconds} s with Vespera beaten in ${(result.mawCampaign.seal.fight / 60).toFixed(1)} s, no Ward lost`);
+{ const r = result.release; console.log(`Verified the offline release's parts (5.13): saving killed at ${r.saved.kills} moments and the save whole each time; the demo sealed at six arches and inside ${r.demo.rooms.length} rooms; the pause menu; movement smoothing on over five rooms without changing the rules`); }
 { const f = result.finaleCues; console.log(`Verified the finale's sounds (5.11): a bed in every room past the Door, both themes opening once and looping, lifting where the fights turn and silent for the pages and the last cut, each ending's music once through; all ${f.recorded} recorded cues heard in play (${f.cues} cues; ${f.stones} stones on the Ascent), and every blow after its tell (fewest ticks: ${Object.entries(f.leads).map(([k, v]) => `${k} ${v}`).join(", ")}).`); }
 { const o = result.oath, r = result.oathRun;
 console.log(`Verified Ending B (5.10): kept at the last cut; closed at any of ${o.beats} beats it opens again on the Ring; a disk that refuses costs nothing once it recovers; the walk is the player's own, ${o.walk} s with ${o.line} s a voice; every part drawn, ${o.most} pieces at most; Continue wakes the Vessel at the shrine as it was before Vespera; and one story run on seven signed Confessions, Vespera freed, the Ascent, both halves of Nehushtar and the road, in ${r.minutes} minutes with no death.`); }

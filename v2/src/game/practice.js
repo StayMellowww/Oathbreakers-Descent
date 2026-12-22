@@ -263,7 +263,7 @@ export class Practice {
   // save fails nothing is given. Returns whether the Relic was taken.
   impale(altar, id) {
     const record = this.story, { player } = this;
-    if (!record || record.gates[altar.wing] || record.gates.includes(id)) return false;
+    if (!record || (CONFIG.IS_DEMO && altar.wing !== 0) || record.gates[altar.wing] || record.gates.includes(id)) return false;
     const before = { gate: record.gates[altar.wing], checkpoint: record.checkpoint };
     record.gates[altar.wing] = id;
     record.checkpoint = { room: this.room.id, x: player.x, feet: player.feet };

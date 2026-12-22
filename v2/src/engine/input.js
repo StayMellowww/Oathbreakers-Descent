@@ -1,8 +1,8 @@
 const keys={KeyJ:"attack",KeyK:"technique",KeyQ:"swap",KeyU:"guard",ShiftLeft:"dash",ShiftRight:"dash",KeyC:"art",KeyM:"miracle"};
 const labels={
-  xbox:["A","B","X","Y","LB","RB","RT","View / Start"],
-  ps:["Cross","Circle","Square","Triangle","L1","R1","R2","Share / Options"],
-  switch:["B","A","Y","X","L","R","ZR","− / +"],
+  xbox:["A","B","X","Y","LB","RB","RT","View"],
+  ps:["Cross","Circle","Square","Triangle","L1","R1","R2","Share"],
+  switch:["B","A","Y","X","L","R","ZR","−"],
 };
 const family=id=>/057e|nintendo|switch|joy-con/i.test(id)?"switch":
   /054c|dualsense|dualshock|playstation|wireless controller/i.test(id)?"ps":"xbox";

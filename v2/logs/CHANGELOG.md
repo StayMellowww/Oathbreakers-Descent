@@ -1103,3 +1103,9 @@
 - The owner approved the step and up to $0.16 for four betrayal pictures. FAL refused the uploads because the balance was empty: nothing was made or charged. Prompts and line-up are saved.
 - Room hints: the crossing is no longer called the Ring, every wing room shows its name (they showed nothing), and the gate hall has its own hint once Vespera is freed.
 - Every open item in STATUS was checked, then closed, moved to the step it belongs to, or listed for the owner ([review](../docs/reviews/m05-loose-ends.md)).
+
+## 2026-12-22 · 5.13, offline release, first part
+
+- The owner approved 5.12: backdrop polish goes into 5.9c, movement smoothing into 5.13, and no pictures until they add FAL credit.
+- Built the desktop app's files and save store, the demo's limits, a health display, a pause menu and movement smoothing ([review](../docs/reviews/m05-release.md)). `package.json` now packages V2 instead of V1.
+- Nothing packaged yet: Electron is not installed.

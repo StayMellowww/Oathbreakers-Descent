@@ -6,11 +6,12 @@
 // 1280 × 720 so it stays legible. Layout is in logical pixels (640 × 360). The descent art is
 // cropped so its beam of light runs down the centre line, through the logo and between the menu.
 
+import { CONFIG } from "../config.js";
 export const TITLE_W = 640, TITLE_H = 360, TITLE_SCALE = 2;
 const SERIF = `"Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif`;
 // The Vessel follows the descent the seven took before it (owner, 2026-12-06).
 export const TAGLINE = "SEVEN WENT BEFORE";
-export const VERSION = "V2 · PRACTICE BUILD";
+export const VERSION = CONFIG.IS_DEMO ? "V2 · DEMO: THE NARTHEX AND WRATH" : "V2 · PRACTICE BUILD";
 
 // Menu rows (logical px): centre y of each option, and the clickable band around it.
 export const MENU = { y: 172, step: 22, width: 150, height: 18 };

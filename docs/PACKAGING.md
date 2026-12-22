@@ -1,3 +1,5 @@
+> V1 notes, kept for reference. V2 is packaged from `v2/desktop/`: `npm install`, then `npm start`, `npm run build:win` or `npm run build:demo`. See [the release review](../v2/docs/reviews/m05-release.md).
+
 # Desktop packaging (Windows)
 
 *Oathbreaker's Descent* is a zero-dependency browser game (HTML5 + vanilla ES modules +

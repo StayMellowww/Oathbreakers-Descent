@@ -61,6 +61,9 @@ export function altarConversation(game, altar) {
     ], topics: [] };
   }
   const record = game.story, paid = record.gates[wing];
+  if (CONFIG.IS_DEMO && wing !== 0) {
+    return { ...base, title: "Sealed in the demo", pages: [`The ${sin} arch stays chained in this demo. Wrath's arch, past Cassian's forge, is the one that opens.`, "The full game opens all seven."], topics: [] };
+  }
   if (paid) {
     const relic = RELICS.find(r => r.id === paid), fixed = `The ${relic.name} ${relic.id === "wings" ? "are" : "is"} fixed on the spike.`;
     return { ...base, pages: [record.kills.includes(wing)

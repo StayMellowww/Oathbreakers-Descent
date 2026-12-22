@@ -1,0 +1,28 @@
+{
+  "appId": "com.staymellowww.oathbreakersdescent.demo",
+  "productName": "Oathbreakers Descent Demo",
+  "files": [
+    "package.json",
+    "v2/index.html",
+    "v2/practice.css",
+    "v2/src/**/*",
+    "v2/assets/**/*",
+    "v2/desktop/*.js",
+    "v2/desktop/*.cjs",
+    "!**/*.md",
+    "!node_modules/**/*"
+  ],
+  "directories": {
+    "output": "dist/demo"
+  },
+  "win": {
+    "target": [
+      "portable",
+      "nsis"
+    ]
+  },
+  "extraMetadata": {
+    "name": "oathbreakers-descent-demo",
+    "oathDemo": true
+  }
+}

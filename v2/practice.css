@@ -260,3 +260,27 @@ html.capture header, html.capture footer { display: none; }
 #masks { position: relative; }
 #masks.cracked { color: #fff; }
 #masks.cracked::after { content: ""; position: absolute; inset: -3px -6px; pointer-events: none; background: #fff; clip-path: polygon(0 44%, 22% 58%, 38% 30%, 55% 64%, 74% 36%, 100% 54%, 100% 62%, 74% 46%, 55% 76%, 38% 42%, 22% 70%, 0 54%); }
+
+/* 5.13. The desktop app shows the game alone, without the practice page around it. */
+html.app main { height: 100dvh; grid-template-rows: 1fr; }
+html.app header, html.app footer { display: none; }
+html.app #inventory header { display: flex; }
+#hud { left: calc(var(--px, 0px) + var(--u, 2px) * 10); top: calc(var(--pt, 0px) + var(--u, 2px) * 10); width: calc(var(--u, 2px) * 92); height: calc(var(--u, 2px) * 24); pointer-events: none; }
+#hud[hidden], #pause[hidden] { display: none; }
+#pause {
+  position: absolute; box-sizing: border-box; z-index: 1; text-align: center;
+  left: calc(var(--px, 0px) + var(--u, 2px) * 140); width: calc(var(--u, 2px) * 360); top: calc(var(--pt, 0px) + var(--u, 2px) * 28);
+  padding: calc(var(--u, 2px) * 10) calc(var(--u, 2px) * 16);
+  font: max(11px, calc(var(--u, 2px) * 9)) / 1.35 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  color: #dcd6e6; background: rgba(8, 7, 14, 0.94); border: 1px solid #3a3150; outline: 1px solid #0a0812; outline-offset: 2px;
+  box-shadow: 0 0 0 100vmax rgba(4, 3, 8, 0.45);
+}
+#pause h2 { margin: 0 0 calc(var(--u, 2px) * 5); font-size: 1.35em; font-weight: normal; font-variant: small-caps; letter-spacing: 0.08em; color: #e6cf98; }
+#pause ul { list-style: none; margin: 0; padding: 0; }
+#pause li { padding: calc(var(--u, 2px) * 1.5) 0; color: #a79fbd; cursor: pointer; }
+#pause li.selected { color: #fff3d0; }
+#pause li.selected::before { content: "› "; color: #e6cf98; }
+#pause li.selected::after { content: " ‹"; color: #e6cf98; }
+#pause-note { min-height: 1.4em; margin: calc(var(--u, 2px) * 3) 0; font-size: 0.85em; font-style: italic; color: #e0a890; }
+#pause dl { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: calc(var(--u, 2px) * 2) calc(var(--u, 2px) * 8); margin: 0; padding-top: calc(var(--u, 2px) * 6); border-top: 1px solid #3a3150; font-size: 0.82em; text-align: left; }
+#pause dt { color: #8f86a6; } #pause dd { margin: 0; }

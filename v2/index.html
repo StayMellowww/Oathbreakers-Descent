@@ -19,6 +19,13 @@
     <section class="viewport" aria-label="Game">
       <canvas id="game" width="640" height="360" tabindex="0" aria-label="Oathbreaker's Descent practice area" aria-describedby="controls"></canvas>
       <p id="error" role="alert" hidden></p>
+      <canvas id="hud" width="92" height="24" role="img" aria-label="Wards" hidden></canvas>
+      <div id="pause" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+        <h2 id="pause-title">Paused</h2>
+        <ul id="pause-options"></ul>
+        <p id="pause-note" aria-live="polite"></p>
+        <dl id="pause-keys"></dl>
+      </div>
       <section id="epilogue" aria-label="Ending" hidden>
         <p id="epilogue-text" aria-live="polite"></p>
         <div id="penance" hidden></div>
@@ -66,7 +73,7 @@
     <footer>
       <p id="room" aria-live="polite"></p>
       <p id="masks"></p>
-      <p id="controls">Move A/D or ←/→ · Jump Space · Attack J · Pogo ↓ + J in air · Wall jump: Space against a wall · Stairs and talk ↑/W · Dash Shift · Inventory I · Sound V</p>
+      <p id="controls">Move A/D or ←/→ · Jump Space · Attack J · Pogo ↓ + J in air · Wall jump: Space against a wall · Stairs and talk ↑/W · Dash Shift · Inventory I · Menu Esc · Sound V</p>
     </footer>
   </main>
   <script type="module" src="./src/main.js"></script>

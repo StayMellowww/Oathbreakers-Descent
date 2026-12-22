@@ -1,6 +1,6 @@
 # 5.12 · Loose ends
 
-Approved to start by the owner on 2026-12-22. Awaiting review. The full verifier passes (exit 0, 40 lines).
+Approved to start by the owner on 2026-12-22. Approved by the owner the same day; the picture waits for their word on FAL credit. The full verifier passes (exit 0, 40 lines).
 
 ## Fixed
 
@@ -23,6 +23,6 @@ FAL reported the balance as empty when the two input images were to be uploaded.
 | Practice target size, grey-box pillars, the 40 px rise, the shelf by the seam | Closed: practice rooms only, which the story never enters |
 | The veil at a vertical room change | Closed: a choice, not a fault |
 | Desktop saves, Iris Xe, a physical controller | Moved to 5.13 |
-| No smoothing between ticks | Moved to 5.13, for the owner to decide |
+| No smoothing between ticks | To be built in 5.13 (owner) |
 | Wall-jump numbers, dialogue, title screen | Wait for the owner's hands |
-| Backdrop and Vessel polish | For the owner: add to 5.9c or drop |
+| Backdrop and Vessel polish | Goes into 5.9c (owner) |

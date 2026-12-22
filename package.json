@@ -1,32 +1,34 @@
 {
   "name": "oathbreakers-descent",
-  "version": "0.1.0",
-  "description": "Oathbreaker's Descent \u2014 a gothic pixel-art metroidvania and reverse-progression boss rush.",
+  "version": "2.0.0-beta.1",
+  "description": "Oathbreaker's Descent — a gothic pixel-art metroidvania and reverse-progression boss rush.",
   "type": "module",
-  "main": "electron-main.js",
+  "main": "v2/desktop/main.js",
   "author": "StayMellowww",
   "license": "MIT",
   "private": true,
   "scripts": {
     "start": "electron .",
-    "build:win": "electron-builder --win",
-    "build": "electron-builder"
+    "build:win": "electron-builder --win --publish never",
+    "build:demo": "electron-builder --win --publish never --config v2/desktop/demo.json"
   },
   "devDependencies": {
-    "electron": "^31.7.7",
-    "electron-builder": "^24.13.3"
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
   },
   "build": {
     "appId": "com.staymellowww.oathbreakersdescent",
     "productName": "Oathbreakers Descent",
     "files": [
-      "index.html",
-      "electron-main.js",
-      "electron-preload.cjs",
       "package.json",
-      "src/**/*",
-      "assets/**/*",
-      "tools/flux_schnell_api.json"
+      "v2/index.html",
+      "v2/practice.css",
+      "v2/src/**/*",
+      "v2/assets/**/*",
+      "v2/desktop/*.js",
+      "v2/desktop/*.cjs",
+      "!**/*.md",
+      "!node_modules/**/*"
     ],
     "directories": {
       "output": "dist"

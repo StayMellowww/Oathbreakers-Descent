@@ -1,5 +1,6 @@
 export const CONFIG = Object.freeze({
-  IS_DEMO: false,
+  // The demo (5.13) is the Narthex and Wrath only. The desktop demo sets the flag; ?demo tries it in a browser.
+  IS_DEMO: globalThis.__OATH_DEMO__ === true || new URLSearchParams(globalThis.location?.search ?? "").has("demo"),
   width: 640,
   height: 360,
   tileSize: 8,
