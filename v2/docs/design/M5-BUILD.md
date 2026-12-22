@@ -1,6 +1,6 @@
-# Milestone 5 · build order (proposed 2026-12-22)
+# Milestone 5 · build order (approved 2026-12-22)
 
-**Waiting for the owner's approval.** The scope is [PLAN](../PLAN.md)'s Milestone 5 row, and the finale is [STORY](STORY.md#the-finale)'s. Milestone 4 left the Great Door open, with a passage running down to a sealed gate.
+**Approved by the owner (2026-12-22).** The scope is [PLAN](../PLAN.md)'s Milestone 5 row, and the finale is [STORY](STORY.md#the-finale)'s. Milestone 4 left the Great Door open, with a passage running down to a sealed gate.
 
 The finale is larger than V1's. V1 has one last fight and two buttons. STORY has Vespera's fight with two outcomes, the Archbishop as a second boss in Ending B, and two endings that play out in the world.
 
