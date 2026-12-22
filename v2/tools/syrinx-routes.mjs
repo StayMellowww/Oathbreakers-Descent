@@ -7,6 +7,7 @@
 import assert from "node:assert/strict";
 import { Practice } from "../src/game/practice.js";
 import { arrivalAt } from "../src/game/rooms.js";
+import { syrinxDrawn } from "./syrinx-drawn.mjs";
 import { ARENA, V, arcAt, frameOf, reflectionBlade, reflectionGlint, reflectionLive, strikeIn, syrinxHazards, syrinxStart } from "../src/game/syrinx.js";
 
 const SHARED = new Set(["spec", "combatMap", "cue", "report", "first", "frames", "blows"]);
@@ -474,7 +475,8 @@ export function syrinxChecks() {
   won.rest({ x: 180, feet: ARENA.floor });
   assert(!won.room.actors.some(a => a.kind === "syrinx" && a.alive) && !won.room.sealed, "Her fall lasts, and the door opens");
   const range = (m, k) => { const ts = all.filter(t => t.move === m).map(t => t[k]); return [Math.min(...ts), Math.max(...ts)]; };
-  return { reflections, rise, echo, ride, breakable, spots, apart: Math.min(...[p1, p2, ...wins].map(r => r.apart)), idle: Math.max(...[p1, p2, ...wins].map(r => r.idle)), pace: { mean: pace.mean, stubborn: stubborn.mean, outside: pace.runs.filter(r => r.seconds < 95 || r.seconds > 115).length, of: pace.runs.length, range: [Math.min(...pace.runs.map(r => r.seconds)), Math.max(...pace.runs.map(r => r.seconds))] },
+  const picture = syrinxDrawn();   // her second look (4.11), every tick of every move
+  return { picture, reflections, rise, echo, ride, breakable, spots, apart: Math.min(...[p1, p2, ...wins].map(r => r.apart)), idle: Math.max(...[p1, p2, ...wins].map(r => r.idle)), pace: { mean: pace.mean, stubborn: stubborn.mean, outside: pace.runs.filter(r => r.seconds < 95 || r.seconds > 115).length, of: pace.runs.length, range: [Math.min(...pace.runs.map(r => r.seconds)), Math.max(...pace.runs.map(r => r.seconds))] },
     wins: wins.map(w => ({ breaking: w.breaking, seconds: +(w.ticks / 60).toFixed(1), splits: w.splits, breaks: w.breaks, flinches: w.flinches, staggers: w.staggers, crowd: w.crowd, strikes: w.strikes })),
     avoidance: [p1, p2].map(r => ({ phase: r.phase, moves: r.moves, seen: r.seen })),
     windows: Object.fromEntries(Object.keys(tells).map(m => [m, { tell: range(m, "tell"), active: range(m, "active"), punish: range(m, "punish") }])) };

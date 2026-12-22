@@ -3,21 +3,15 @@
 // silver mask sunk in it, a long braid, fitted dark leathers, a torn silver cape, flat mirror shards
 // on one shoulder, and a spear with a blade at both ends, carried low and level.
 //
-// Each pose is a handful of joints; she is rastered from them into a small grid (so every pose keeps
-// a clean dark edge), then drawn in runs. Her empty outlines (the echo, Through the Glass) are the
+// Each pose is a handful of joints; syrinx-sculpt.js models her from them in the Keepers' clay (4.11) into a
+// small grid (so every pose keeps a clean dark edge), and it is drawn in runs. Her empty outlines (the echo, Through the Glass) are the
 // same raster's border alone. The reflections are the Vessel's own rig in flat black glass.
 import { ARENA, V, arcAt, echoAt, frameOf, reflectionBlade, reflectionGlint } from "./syrinx.js";
 import { VESSEL_PALETTE, VesselRig } from "./vessel-rig.js";
 import { hash } from "./materials.js";
+import { H, MASK, OH, OX, PALETTE, SHINE, W, sculpt } from "./syrinx-sculpt.js";
 
-const C = {
-  ink: [0.045, 0.04, 0.07], leather: [0.22, 0.21, 0.32], lit: [0.42, 0.41, 0.58], dark: [0.16, 0.15, 0.24], limbLit: [0.32, 0.31, 0.46],
-  hood: [0.24, 0.23, 0.34], hoodLit: [0.46, 0.45, 0.62], hoodDark: [0.15, 0.14, 0.23], hollow: [0.03, 0.028, 0.05], braid: [0.09, 0.08, 0.14], braidLit: [0.36, 0.34, 0.50],
-  cape: [0.42, 0.44, 0.56], capeLit: [0.66, 0.69, 0.83], capeDark: [0.25, 0.26, 0.38],
-  mask: [0.72, 0.75, 0.86], maskDim: [0.44, 0.47, 0.60], crack: [0.07, 0.06, 0.11],
-  shard: [0.74, 0.79, 0.94], shardDim: [0.40, 0.44, 0.60], shaft: [0.26, 0.25, 0.36], steel: [0.62, 0.65, 0.78], steelLit: [0.93, 0.95, 1.0],
-};
-const E = { mask: 0.36, maskDim: 0.16, shard: 0.4, shardDim: 0.12, capeLit: 0.16, cape: 0.08, hoodLit: 0.16, lit: 0.2, limbLit: 0.12, leather: 0.05, hood: 0.05, braidLit: 0.1, steel: 0.22, steelLit: 0.55 };
+const C = { lit: [0.42, 0.41, 0.58], mask: [0.72, 0.75, 0.86], maskDim: [0.44, 0.47, 0.60], crack: [0.07, 0.06, 0.11], steel: [0.62, 0.65, 0.78], steelLit: [0.93, 0.95, 1.0] };   // the pieces drawn apart from her
 const FLASH = [0.95, 0.94, 1.0], GLINT = [0.96, 0.98, 1.0], PALE = [0.62, 0.68, 0.88], BLACK = [0.035, 0.04, 0.075];
 const clamp = v => Math.max(0, Math.min(1, v)), ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
 
@@ -73,83 +67,8 @@ export function poseOf(a, tick = 0) {
   }
 }
 
-// The mask by rows from the brow down: where it begins and ends, from the hood's centre.
-const MASK = [[3, 4], [2, 5], [2, 5], [2, 6], [2, 6], [2, 6], [2, 5], [2, 5], [3, 5], [3, 4]];
-// ---- The raster ----------------------------------------------------------------------------------
-const W = 176, H = 116, OX = 88, OH = 8;                 // grid, its centre column and the rows kept under her feet
-const grid = new Array(W * H);
-function raster(p, { masked = true, seed = 0, tick = 0, spear = true } = {}) {
-  grid.fill(null);
-  const set = (x, h, k) => { x = Math.round(x) + OX; h = Math.round(h) + OH; if (x > 0 && x < W - 1 && h > 0 && h < H - 1) grid[h * W + x] = k; };
-  const disc = (x, h, r, k) => { for (let j = -Math.ceil(r); j <= r; j++) for (let i = -Math.ceil(r); i <= r; i++) if (i * i + j * j <= r * r + 0.3) set(x + i, h + j, k); };
-  // A limb that narrows, lit along its upper, forward side.
-  const limb = ([x0, h0], [x1, h1], r0, r1, k, lit) => {
-    const n = Math.max(2, Math.ceil(Math.hypot(x1 - x0, h1 - h0) * 1.5)), dx = x1 - x0, dh = h1 - h0, len = Math.hypot(dx, dh) || 1;
-    let nx = dh / len, nh = -dx / len; if (nx * 0.8 + nh * 0.6 < 0) { nx = -nx; nh = -nh; }
-    for (let i = 0; i <= n; i++) { const t = i / n, r = mix(r0, r1, t); disc(mix(x0, x1, t), mix(h0, h1, t), r, k); }
-    if (lit) for (let i = 0; i <= n; i++) { const t = i / n, r = mix(r0, r1, t) - 0.5; set(mix(x0, x1, t) + nx * r, mix(h0, h1, t) + nh * r, lit); }
-  };
-  const [hx, hh] = p.hip, [nx, nh] = p.neck, [cx, ch] = p.head, [tx, th] = p.tail;
-  const along = Math.atan2(nh - hh, nx - hx), ux = Math.cos(along), uh = Math.sin(along);
-
-  // The spear: a shaft with a leaf blade at each end, on her near side.
-  const ca = Math.cos(p.ang), sa = Math.sin(p.ang), [gx, gh] = p.sp;
-  const blade = (x, h, s) => {                            // a leaf blade, 12 long, pointing along s
-    for (let i = 0; i <= 12; i++) { const r = i < 3 ? i * 0.8 : 2.4 * (1 - (i - 3) / 9.5); for (let j = -Math.round(r); j <= Math.round(r); j++) set(x + s * ca * i - sa * j, h + s * sa * i + ca * j, j > 0 || i > 9 ? "steelLit" : "steel"); }
-    for (const j of [-3, 3]) set(x - sa * j, h + ca * j, "steel");   // the guard
-  };
-  const shaft = (from, to) => { for (let i = from; i <= to; i += 0.5) set(gx + ca * i, gh + sa * i, "shaft"); };
-  // The cape: torn silver from the shoulders to its tail, folds running down it.
-  const top = [nx - 1, nh + 1], steps = Math.ceil(Math.hypot(tx - top[0], th - top[1])) + 2;
-  for (let i = 0; i <= steps; i++) {
-    const t = i / steps, x = mix(top[0], tx, t) - Math.sin(t * Math.PI) * 2.5, h = mix(top[1], th, t), wide = mix(4.5, 12.5, Math.sqrt(t));
-    const px = -(th - top[1]) / steps, ph = (tx - top[0]) / steps, pl = Math.hypot(px, ph) || 1;
-    for (let j = -wide; j <= wide; j += 0.7) {
-      const fold = Math.floor((j / wide + 1) * 4.9), rag = t > 0.66 && hash(fold * 7 + seed, 3) * 0.34 + 0.66 < t;
-      if (rag) continue;
-      set(x + px / pl * j, h + ph / pl * j, hash(fold, seed, 8) > 0.62 && t > 0.15 + 0.5 * hash(fold, 5) ? "capeLit" : fold % 4 === 3 ? "capeDark" : "cape");
-    }
-  }
-  // The trailing leg, then the trunk: a slim waist, a fitted corselet.
-  limb(p.hip, p.k2, 4, 2.8, "dark", "limbLit"); limb(p.k2, p.f2, 2.7, 1.5, "dark", "limbLit"); limb(p.f2, [p.f2[0] + 4, p.f2[1]], 1.3, 0.7, "dark");
-  limb(p.hip, p.k1, 4.6, 3, "leather", "lit"); limb(p.k1, p.f1, 2.8, 1.6, "leather", "lit"); limb(p.f1, [p.f1[0] + 4.5, p.f1[1]], 1.4, 0.7, "leather");
-  const waist = [mix(hx, nx, 0.42), mix(hh, nh, 0.42)], chest = [mix(hx, nx, 0.8), mix(hh, nh, 0.8)];
-  limb(p.hip, waist, 4.8, 3.4, "leather", "lit"); limb(waist, chest, 3.4, 5, "leather", "lit"); limb(chest, p.neck, 5, 2.4, "leather", "lit");
-  for (const t of [0.18, 0.5, 0.66]) { const x = mix(hx, nx, t), h = mix(hh, nh, t); for (let j = -3; j <= 4; j++) set(x - uh * -j, h + -ux * j, "dark"); }  // belt and seams
-  // The far arm on the shaft, then the near one.
-  const sh = [chest[0] + ux * 2, chest[1] + uh * 2];
-  const bend = (a, b, d) => { const mx = (a[0] + b[0]) / 2, mh = (a[1] + b[1]) / 2, l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.sqrt(Math.max(0, 13 * 13 - l * l / 4)); return [mx + (b[1] - a[1]) / (l || 1) * k * d, mh - (b[0] - a[0]) / (l || 1) * k * d]; };
-  if (spear) { shaft(-p.aft + 11, p.fore - 11); blade(gx - ca * (p.aft - 12), gh - sa * (p.aft - 12), -1); blade(gx + ca * (p.fore - 12), gh + sa * (p.fore - 12), 1); }
-  const el = bend(sh, p.hand, 0.8);
-  limb(sh, el, 2.6, 2, "leather", "lit"); limb(el, p.hand, 2, 1.5, "leather", "lit"); disc(p.hand[0], p.hand[1], 1.6, "lit");
-  // The shards: flat facets of mirror packed on the near shoulder and down the upper arm.
-  for (const [dx, dh, w, h2, lean] of [[-6, 5, 4, 7, -0.5], [-2, 7, 5, 8, -0.1], [3, 5, 4, 6, 0.4], [-6, 0, 4, 5, -0.3], [-1, 1, 5, 6, 0.2], [3, 0, 3, 5, 0.1], [-3, -5, 4, 5, -0.2], [0, -9, 3, 5, 0.1]])
-    for (let j = 0; j < h2; j++) {
-      // Each is a flat pane: one corner snapped off, a lit face and one dark edge.
-      const cut = Math.max(0, j - h2 + 3);
-      for (let i = 0; i < w - cut; i++) set(sh[0] + dx + lean * j + i, sh[1] + dh + j - 3, i === 0 || j === 0 ? "ink" : i + j >= w && i + j < w + 2 ? "shard" : (dx + dh) % 2 ? "shardDim" : "shard");
-    }
-  // The braid, from the nape down her back, swinging with the cape.
-  const bx = cx - 5, bh = ch - 3, ex = mix(bx - 3, tx, 0.5), eh = mix(bh - 30, th + 8, 0.45);
-  for (let i = 0; i <= 34; i++) {                            // plaited: lit knots with a dark twist between
-    const t = i / 34, x = mix(bx, ex, t) - Math.sin(t * 3) * 2.4, h = mix(bh, eh, t);
-    const side = Math.floor(i / 4) % 2 ? 1 : -1, w = t > 0.9 ? 1 : 2;
-    for (let j = -w - 1; j <= w + 1; j++) set(x + j, h, Math.abs(j) > w ? "braid" : Math.round((j * side + i % 4) / 1.5) === 1 ? "braid" : j * side > 0 ? "braidLit" : "hood");
-  }
-  // The hood: a tall cowl, its crown drawn back to a soft point, its cloth gathered on the shoulders.
-  limb([cx - 2, ch - 3], p.neck, 5, 4.4, "hood"); limb([p.neck[0] - 4, p.neck[1] + 1], [p.neck[0] + 4, p.neck[1] + 2], 2.2, 1.8, "hood");
-  disc(cx - 1, ch + 1, 6, "hood"); disc(cx - 1, ch - 3, 5.4, "hood"); limb([cx - 2, ch + 5], [cx - 8, ch + 1], 2.4, 0.8, "hood");
-  for (let i = -6; i <= 5; i++) set(cx - 1 + i, ch + 1 + Math.round(Math.sqrt(Math.max(0, 36.3 - i * i))), "hoodLit");
-  for (const [x0, h0, x1, h1] of [[-3, 5, -6, -3], [0, 5, -3, -6], [-1, -7, 2, -10]]) for (let i = 0; i <= 8; i++) set(cx + mix(x0, x1, i / 8), ch + mix(h0, h1, i / 8), "hoodDark");
-  for (let j = -7; j <= 4; j++) for (let i = 1; i <= 5; i++) if (i * i + (j + 1.5) * (j + 1.5) * 0.8 <= 30) set(cx + i, ch + j, "hollow");
-  if (masked) {
-    // The mask in profile: a smooth pale oval narrowing to the chin, shaded toward the hood, one dark
-    // crack wandering down it and no eyes.
-    MASK.forEach(([from, to], n) => { for (let i = from; i <= to; i++) set(cx + i, ch + 4 - n, i === from ? "maskDim" : n > 6 && i === from + 1 ? "maskDim" : "mask"); });
-    for (const [i, j] of [[4, 4], [4, 3], [5, 2], [4, 1], [4, 0], [3, -1], [4, -2]]) set(cx + i, ch + j, "crack");
-  }
-  return grid;
-}
+let grid = null;
+const raster = (p, how) => { grid = sculpt(p, how); };
 
 // Draw the raster at (x, feet), facing f. `edge` draws only its border, broken: an empty outline.
 function emit(rect, x, feet, f, { z = 0.15, flash = false, gone = 0, edge = null, alpha = 1, floor = ARENA.floor, clip = null, dim = 1 } = {}) {
@@ -163,7 +82,7 @@ function emit(rect, x, feet, f, { z = 0.15, flash = false, gone = 0, edge = null
       if (i < W - 1) {
         const n = h * W + i, me = grid[n], by = !me && (grid[n - 1] || grid[n + 1] || grid[n - W] || grid[n + W]);
         if (edge) k = by && hash(i >> 2, h >> 2, edge.seed ?? 5) > (edge.gaps ?? 0.16) ? "edge" : null;
-        else k = me ?? (by ? "ink" : null);
+        else k = me || (by ? 1 : null);
         if (edge?.fill && me) k = "fill";
         if (clip && k) { const px = f > 0 ? x + i - OX : x - (i - OX); if (px < clip[0] || px >= clip[1]) k = null; }
       }
@@ -172,7 +91,7 @@ function emit(rect, x, feet, f, { z = 0.15, flash = false, gone = 0, edge = null
         const w = i - from, left = f > 0 ? x + from - OX : x - (i - 1 - OX);
         if (run === "fill") rect(left, y, w, 1, BLACK, { z: z + 0.0005, e: 0 });
         else if (run === "edge") rect(left, y, w, 1, PALE, { z, e: 0.55 * alpha });
-        else rect(left, y, w, 1, flash ? FLASH : dim < 1 ? C[run].map((v, i) => v * dim + [0.02, 0.025, 0.05][i]) : ash(C[run]), { z, e: (E[run] ?? 0.02) * (1 - 0.8 * gone) });
+        else rect(left, y, w, 1, flash ? FLASH : dim < 1 ? PALETTE[run].map((v, i) => v * dim + [0.02, 0.025, 0.05][i]) : ash(PALETTE[run]), { z, e: SHINE[run] * (1 - 0.8 * gone) });
       }
       run = k; from = i;
     }
@@ -193,7 +112,7 @@ export function drawSyrinx(rect, a, tick = 0) {
   if (end && grounded) endScene(rect, a);
   // Beaten, she keeps the mask on until the last glass stands before her; then it comes off.
   const off = a.state === "knee" || (end && grounded && a.timer >= 50);
-  raster(p, { masked: !off, tick, spear: !end });
+  raster(p, { masked: !off, spear: !end });
   // Her Envy drawn out of her (4.8e), her silver dulls.
   emit(rect, a.x, a.feet, a.face, { flash: a.flash > 0, gone: end ? 0.8 * emptied(a) : 0 });
   if (down && off) heldMask(rect, Math.round(a.x + a.face * 17), a.feet - 36, a.face);
