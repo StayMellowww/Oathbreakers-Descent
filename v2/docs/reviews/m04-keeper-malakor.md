@@ -1,4 +1,26 @@
-# Milestone 4.11 · Malakor's new look: options
+# Milestone 4.11 · Malakor's new look
+
+## The Executioner, in the game
+
+**Waiting for the owner's approval.** The owner's mix: the Executioner (A), the Headsman's red hood (C), opening into the Furnace (B) in phase two. [Every pose in his hall](m04/keepers/malakor/final/poses.png) · [the claim](m04/keepers/malakor/final/claim.png)
+
+Film strips, a frame every four ticks: [reveal](m04/keepers/malakor/final/strip-reveal.png) · [turn](m04/keepers/malakor/final/strip-turn.png) · [Chain-Sweep](m04/keepers/malakor/final/strip-sweep.png) · [in phase two](m04/keepers/malakor/final/strip-sweep-two.png) · [Anvil Slam](m04/keepers/malakor/final/strip-slam.png) · [in phase two](m04/keepers/malakor/final/strip-slam-two.png) · [Brand Leap](m04/keepers/malakor/final/strip-leap-two.png) · [Brand Charge](m04/keepers/malakor/final/strip-charge.png) · [Back-Hack](m04/keepers/malakor/final/strip-hack.png) · [in phase two](m04/keepers/malakor/final/strip-hack-two.png) · [stagger](m04/keepers/malakor/final/strip-kneel.png) · [the burst](m04/keepers/malakor/final/strip-roar.png) · [fall](m04/keepers/malakor/final/strip-fall.png) · [in phase two](m04/keepers/malakor/final/strip-fall-two.png)
+
+**The furnace.** In phase one ember cracks run over his chest, brighter and longer as he is hurt. At half his strength the roar bursts the plate: a grate of fire opens in his chest, two flues push up through his back and smoke, and the hammer splits with heat. It stays open to the end, goes out as he dies, and is cold and grey once the claim has drawn his Wrath.
+
+**Two tells look different.** In the Back-Hack he now looks over his shoulder and lifts the hammer straight up, then wheels about on the blow. In the Anvil Slam both fists are on the haft, and the hammer hangs behind his hood. Their timing, reach and what hurts are the same.
+
+**His width.** The option sketches were wider than his hurt box, which the owner had set to his drawn back on 2026-12-07. The finished figure was slimmed to it: standing, he is drawn 21 px behind and 26 in front, over a box of 20 and 24. The hammer, the chain and the brand are not counted, as before. In the blows and their tells his arms reach further, as they did.
+
+**Unchanged:** `malakor.js`, which holds his moves, timings, HP and hurt boxes, was not edited.
+
+**Checks.** `malakorDrawn` (tools/malakor-drawn.mjs) draws every tick of every move in both phases, facing both ways: numbers finite, nothing under the floor, no vanishing between ticks, shoulders at his edges, no arm overstretched, the hammer up in the slam's tell and in the stone after it, the charge under 44 px, the furnace shut in phase one, and the body down after the fall. `malakor-extent.mjs` still holds his drawing to his hurt box over a whole fight. The full verifier passes, all 96 sections.
+
+**Frame time** in his phase-two profile scene (p95; budget CPU 4 ms, GPU 10 ms): CPU 2.4 and 2.3 ms in two runs, against 2.0 for the old look; GPU 3.3 against 3.4. No slow frames.
+
+**Limits.** No independent critic has seen it, and nobody has fought him by hand with the new look.
+
+## The options
 
 The third Keeper of 4.11, after [Midas-Vane](m04-keeper-midas.md). Four looks are drawn in code and captured in the real Cinder-Anvil hall, each in the same four poses: standing, the Chain-Sweep's tell, the Anvil Slam's tell, and staggered. The first row is the present game.
 

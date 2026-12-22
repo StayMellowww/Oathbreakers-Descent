@@ -1,480 +1,153 @@
-// Malakor drawn in code (Milestone 3.6), from the locked studies (refs/locked/malakor-turn.png
-// for the body and gear, malakor-tells.png and the 3.3 motion clips for the poses) and their lock
-// notes: a pointed hood with a wide amber visor slit (never a dot), riveted slate plate with a
-// great rounded pauldron, an oxblood tabard torn at the hem, one square hammer in one fist, a
-// chain dragging in every view, and a short branding iron at the hip. No generated pixels: the
-// figure is a posable rig of polygons rasterized to pixel spans, each part shaded by its exposed
-// edges (lit tops, dark undersides and rims) and given its detail (rivets, plate seams, mail,
-// folds, ember cracks) on top, at 1:6 to the Vessel (64×96 standing, 64×36 charging).
+// Malakor drawn in code: his second look (4.11), the owner's mix of three (docs/reviews/m04-keeper-malakor.md):
+// slate plate under a blood-red hood, one square hammer, a chain of real links, and from half his strength the
+// furnace his burst chestplate leaves open. malakor-sculpt.js models him; here is what each beat of the fight
+// (malakor.js) does with him, the sparks he throws, and the marks and fire in the arena, which are 3.6's.
 import { hash } from "./materials.js";
 import { ARENA, M } from "./malakor.js";
+import { clamp, mix } from "./keeper-clay.js";
+import { CLAY, EYES, LIT, PALETTE, SHINE, sculpt } from "./malakor-sculpt.js";
 
-// ---- Palette ----------------------------------------------------------------------------------
-const PLATE = { base: [0.30, 0.30, 0.42], lit: [0.62, 0.60, 0.76], dark: [0.10, 0.10, 0.15], seam: [0.15, 0.15, 0.22] };
-const HOOD = { base: [0.23, 0.23, 0.32], lit: [0.52, 0.50, 0.64], dark: [0.07, 0.07, 0.10] };
-const SABATON = { base: [0.24, 0.24, 0.32], lit: [0.56, 0.54, 0.68], dark: [0.08, 0.08, 0.12] };
-const MAIL = { base: [0.24, 0.24, 0.33], lit: [0.46, 0.45, 0.58], dark: [0.09, 0.09, 0.13] };
-const TABARD = { base: [0.48, 0.12, 0.13], lit: [0.70, 0.24, 0.20], dark: [0.24, 0.05, 0.06] };
-const LEATHER = { base: [0.34, 0.21, 0.14], lit: [0.54, 0.36, 0.24], dark: [0.14, 0.08, 0.05] };
-const IRONHEAD = { base: [0.40, 0.40, 0.48], lit: [0.74, 0.72, 0.84], dark: [0.14, 0.14, 0.18] };
-const HAFT = { base: [0.28, 0.18, 0.13], lit: [0.46, 0.32, 0.22], dark: [0.10, 0.07, 0.05] };
-const CHAIN = [0.52, 0.50, 0.64], CHAIN_DARK = [0.18, 0.18, 0.24], RIVET = [0.86, 0.82, 0.94];
-const AMBER = [1.0, 0.60, 0.20], HOT = [1.0, 0.86, 0.60], WHITE = [1.0, 0.96, 0.90], SLAG = [0.62, 0.26, 0.07];
-const DEAD = [0.20, 0.18, 0.21], DEAD_SLIT = [0.07, 0.06, 0.07]; // cold iron, once the claim has drawn his Sin out
-const RIM = 0.14; // the lit edges glow faintly so he reads against the dim hall, as the Warden does
-const VOID = [0.015, 0.012, 0.02];
+const AMBER = [1.0, 0.60, 0.20], HOT = [1.0, 0.86, 0.60], WHITE = [1.0, 0.96, 0.90], SLAG = [0.62, 0.26, 0.07], BLOCK = [0.14, 0.14, 0.18], BLOCK_LIT = [0.52, 0.50, 0.62], LINKS = [0.42, 0.41, 0.52];
+const { PI, round, sin, cos, min, max, abs } = Math;
+const ease = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+const to = (a, b, k) => a.map((v, i) => mix(v, b[i], k));
+const quick = (a, n) => (a.phase === 2 ? round(n * 2 / 3) : n);
+const last = (t, end, n) => ease((t - (end - n)) / n);   // 0, then up to 1 over the last n ticks of a recovery
 
-// ---- Geometry helpers ---------------------------------------------------------------------------
-const rot = ([x, y], a) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)];
-const add = ([x, y], [u, v]) => [x + u, y + v];
-const lerp = (a, b, t) => a + (b - a) * t;
-function circle(cx, cy, rx, ry = rx, n = 12) {
-  return Array.from({ length: n }, (_, i) => [cx + Math.cos((i / n) * Math.PI * 2) * rx, cy + Math.sin((i / n) * Math.PI * 2) * ry]);
-}
-// A limb or rod from p to q, w wide.
-function segment(p, q, w) {
-  const dx = q[0] - p[0], dy = q[1] - p[1], l = Math.hypot(dx, dy) || 1, nx = (-dy / l) * (w / 2), ny = (dx / l) * (w / 2);
-  return [[p[0] + nx, p[1] + ny], [q[0] + nx, q[1] + ny], [q[0] - nx, q[1] - ny], [p[0] - nx, p[1] - ny]];
-}
-// Two-bone reach from a to b with bones l1, l2; the joint bends toward side (+1 forward / -1 back).
-function ik(a, b, l1, l2, side) {
-  const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.min(Math.hypot(dx, dy), l1 + l2 - 0.01);
-  const along = (d * d + l1 * l1 - l2 * l2) / (2 * d), up = Math.sqrt(Math.max(0, l1 * l1 - along * along));
-  const ux = dx / (Math.hypot(dx, dy) || 1), uy = dy / (Math.hypot(dx, dy) || 1);
-  return [a[0] + ux * along - uy * up * side, a[1] + uy * along + ux * up * side];
-}
+// ---- Poses ------------------------------------------------------------------------------------------
+// At rest the hammer's head stands on the floor before him and the chain drags behind.
+const HIP = 38, REST = { lead: [15, 33], trail: [-13, 29] }, AT_REST = [0.72, 30], OVER = { lead: [7, 79], trail: [-9, 85] };
+const drag = h => [h, [h[0] - 4, h[1] * 0.45], [h[0] - 9, 3], [-34, 2], [-48, 2]], coil = h => [h, [h[0] - 1, 4], [-10, 2], [-26, 4], [-38, 2]];
+const pile = (h, s) => [h, [s * 22, 3], [s * 36, 2], [s * 26, 5], [s * 42, 2]];
+const paths = (a, b, k) => a.map((q, i) => to(q, b[i], k));
 
-// The drawing context: world placement (centre x, feet, facing) and a span rasterizer.
-function painter(rect, cx, feet, face, sx = 1, z = 0.15, flash = false) {
-  const X = lx => cx + face * sx * lx, Y = ly => feet + ly;
-  const tone = c => (flash ? [0.86, 0.84, 0.95] : c);
-  // Fill a local polygon with a 3-tone material: lit on exposed tops and the light side, dark
-  // on exposed undersides and the far side, base inside. Returns the covered rows for details.
-  function poly(pts, mat, { e = 0, outline = true, z: pz = z } = {}) {
-    const w = pts.map(([x, y]) => [X(x), Y(y)]);
-    let y0 = Infinity, y1 = -Infinity;
-    for (const [, y] of w) { y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
-    y0 = Math.round(y0); y1 = Math.round(y1);
-    const rows = [];
-    for (let y = y0; y < y1; y++) {
-      const cy = y + 0.5, xs = [];
-      for (let i = 0; i < w.length; i++) {
-        const [ax, ay] = w[i], [bx, by] = w[(i + 1) % w.length];
-        if ((ay <= cy && by > cy) || (by <= cy && ay > cy)) xs.push(ax + ((cy - ay) / (by - ay)) * (bx - ax));
-      }
-      xs.sort((p, q) => p - q);
-      const spans = [];
-      for (let i = 0; i + 1 < xs.length; i += 2) { const a = Math.round(xs[i]), b = Math.round(xs[i + 1]); if (b > a) spans.push([a, b]); }
-      rows.push({ y, spans });
-    }
-    const covered = (r, x) => r && r.spans.some(([a, b]) => x >= a && x < b);
-    const m = e ? { z: pz, e } : { z: pz };
-    rows.forEach((r, i) => {
-      const up = rows[i - 1], down = rows[i + 1];
-      for (const [a, b] of r.spans) {
-        // Run-length by class along the span.
-        let start = a, cls = null;
-        const classOf = x => {
-          if (!outline) return "base";
-          if (!covered(up, x)) return "lit";
-          if (!covered(down, x)) return "dark";
-          if (x === a) return face * sx > 0 ? "lit" : "dark";
-          if (x === b - 1) return face * sx > 0 ? "dark" : "lit";
-          return "base";
-        };
-        for (let x = a; x <= b; x++) {
-          const c = x < b ? classOf(x) : null;
-          if (c !== cls) {
-            if (cls) rect(start, r.y, x - start, 1, tone(mat[cls]), cls === "lit" ? { ...m, ny: -0.7, e: Math.max(m.e ?? 0, outline === true ? RIM : 0) } : m);
-            start = x; cls = c;
-          }
-        }
-      }
-    });
-    return rows;
-  }
-  const px = (lx, ly, w, h, c, m = { z }) => rect(Math.round(face * sx > 0 ? X(lx) : X(lx) - w + 1), Math.round(Y(ly)), w, h, tone(c), m);
-  const dot = (p, c, m) => px(p[0], p[1], 1, 1, c, m);
-  return { poly, px, dot, X, Y, tone };
-}
-
-// ---- Poses -------------------------------------------------------------------------------------
-// Every pose is a few numbers: crouch (hip height), lean of the torso about the hip, the head's
-// bow, where the two hands are (local, unrotated), the hammer's angle, the feet, and flags.
-const STAND_HIP = 38;
-function poseOf(a, tick) {
-  const s = a.state, t = a.timer, breathe = Math.sin(tick * 0.05);
-  const p = {
-    hip: STAND_HIP, lean: 0.03 + breathe * 0.01, bow: 0.05, front: [17, -42], back: [-13, -42],
-    hammer: 1.25, feet: [8, -7], lift: [0, 0], chain: "drag", brand: "hip", kneel: false, squash: 1,
-  };
-  const walking = s === "ready" && a.walked;
-  if (walking) { const k = Math.sin(a.x * 0.25); p.feet = [8 + k * 6, -7 - k * 6]; p.lift = [Math.max(0, k) * 3, Math.max(0, -k) * 3]; }
+export function malakorPose(a, tick) {
+  const s = a.state, t = a.timer, breath = sin(tick * 0.05) > 0 ? 1 : 0;
+  const p = { hip: HIP, lean: 0.03, bow: 0.05, lead: [REST.lead[0], REST.lead[1] + breath], trail: [REST.trail[0], REST.trail[1] + breath], twist: 0, look: 1, feet: [8, -7], lift: [0, 0], kneel: false, ram: false, over: false, open: a.phase === 2 || a.cold && a.spent ? 1 : 0, sway: round(sin(tick * 0.06) * 2) / 2, brand: "hip", glow: 0, hot: 0, chainZ: 18, loop: null };
+  let ang = AT_REST[0], grip = AT_REST[1], hold = null, low, flat = false, z, haft, links = null, dim = false;
+  const rest = { lead: p.lead, trail: p.trail };
+  // Back to standing over the end of a recovery.
+  const recover = g => { p.hip = mix(p.hip, HIP, g); p.lean = mix(p.lean, 0.03, g); p.bow = mix(p.bow, 0.05, g); p.lead = to(p.lead, rest.lead, g); p.trail = to(p.trail, rest.trail, g); ang = mix(ang, AT_REST[0], g); grip = mix(grip, AT_REST[1], g); p.feet = to(p.feet, [8, -7], g); };
+  const over = k => { p.lead = to(rest.lead, OVER.lead, k); p.trail = to(rest.trail, OVER.trail, k); ang = mix(AT_REST[0], -2.5, k); grip = mix(AT_REST[1], 38, k); p.over = k > 0.45; if (p.over) haft = z = -9; };
+  const down = k => { p.hip = mix(HIP, 24, k); p.kneel = k > 0.5; };
   switch (s) {
-    case "dormant": {
-      // The strike lands on the block in front of him on the anvil cue (every 48 ticks).
-      const c = t % 48, raise = c < 6 ? 0 : c < 38 ? (c - 6) / 32 : 1 - (c - 38) / 10;
-      Object.assign(p, { kneel: true, hip: 24, lean: 0.38, bow: 0.35, front: [16 + raise * 4, -28 - raise * 22], hammer: 1.4 - raise * 2.2, back: [8, -20], chain: "coil", block: c });
-      break;
+    case "ready": if (a.walked) { const k = sin(a.x * 0.25); p.feet = [8 + k * 6, -7 - k * 6]; p.lift = [max(0, k) * 3, max(0, -k) * 3]; p.hip = HIP - 1 + abs(k); } break;
+    case "dormant": case "reveal": {
+      // On one knee at his work: the hammer comes down on the block on the anvil cue, every 48 ticks.
+      const R = M.reveal, c = s === "dormant" ? t % 48 : 0, up = c < 6 ? 0 : c < 38 ? ease((c - 6) / 32) : 1 - ((c - 38) / 10) ** 2, k = s === "reveal" ? ease((t - R.stop) / (R.rise - R.stop)) : 0;
+      if (k >= 1) { const g = ease((t - R.turn) / 14); p.lean = mix(0.03, -0.06, g); p.bow = mix(0.05, -0.1, g); break; }
+      down(1 - k); p.lean = mix(0.38, 0.03, k); p.bow = mix(0.15, 0.05, k);
+      p.lead = to(to([13, 32], [33, 51], up), rest.lead, k); p.trail = to([-6, 16], rest.trail, k); ang = mix(mix(0.6, -1.25, up), AT_REST[0], k); grip = mix(20, AT_REST[1], k); low = mix(22, 14, k); links = paths(coil(p.trail), drag(p.trail), k); break;
     }
-    case "reveal": {
-      const R = M.reveal;
-      if (t < R.stop) Object.assign(p, { kneel: true, hip: 24, lean: 0.38, bow: 0.35, front: [16, -28], hammer: 1.4, back: [8, -20], chain: "coil" });
-      else if (t < R.rise) {
-        const k = (t - R.stop) / (R.rise - R.stop);
-        Object.assign(p, { kneel: k < 0.55, hip: lerp(24, STAND_HIP, k), lean: lerp(0.38, 0.03, k), bow: lerp(0.35, 0.05, k), front: [17, lerp(-28, -42, k)], hammer: lerp(1.4, 1.25, k), chain: "coil" });
-      } else if (t < R.turn) {
-        const k = (t - R.rise) / (R.turn - R.rise);
-        p.squash = Math.max(0.35, Math.abs(Math.cos(k * Math.PI)));
-      } else Object.assign(p, { lean: -0.06, bow: -0.08 });
-      break;
+    case "turn": p.feet = [5, -5]; break;
+    case "sweepTell": {   // the chain swung up and round over him, going white
+      const second = a.chainSecond, k = ease(t / (second ? 8 : 14)); p.lean = mix(0.03, second ? 0.1 : -0.22, k); p.feet = to([8, -7], [12, -10], k);
+      p.trail = to(second ? [20, 38] : rest.trail, second ? [4, 92] : [-30, 86], k); p.lead = to(rest.lead, [20, 38], k); ang = mix(AT_REST[0], 0.75, k); p.glow = t / (second ? M.sweep.retell : M.sweep.tell); p.hot = round(p.glow * 5) / 5;
+      const [x, h] = p.trail, c = second ? 13 : -13; links = second ? [[x, h], [x + 6, h - 30], [32, 20], [30, 2], [46, 2]] : [[x, h], [x - 9, h - 40], [x - 12, 18], [-44, 2], [-58, 2]]; p.chainZ = second ? -18 : 18;
+      if (k > 0.25) p.loop = Array.from({ length: 17 }, (_, i) => { const e = i / 16 * 2 * PI + tick * 0.25; return [x + c * k + cos(e) * 13 * k, h + 4 + sin(e) * 11 * k]; }); break;
     }
-    case "turn": p.squash = Math.max(0.35, Math.abs(Math.cos((t / M.turn) * Math.PI))); p.feet = [5, -5]; break;
-    case "sweepTell": {
-      const k = Math.min(1, t / 14);
-      // The chain hand goes up above the hood and swings the loop; he leans back and lifts the
-      // hammer off the floor.
-      Object.assign(p, { lean: lerp(0.03, -0.24, k), bow: -0.06, back: [lerp(-13, -42, k), lerp(-42, -96, k)], front: [lerp(17, 14, k), lerp(-42, -50, k)], hammer: lerp(1.25, 0.9, k), chain: "loop", litArm: true, glow: t / (a.chainSecond ? M.sweep.retell : M.sweep.tell), feet: [12, -10] });
-      if (a.chainSecond) Object.assign(p, { back: [lerp(-13, 12, k), lerp(-42, -104, k)], lean: lerp(0.03, 0.12, k) });
-      break;
+    case "sweep": {   // flung out along the floor; the whipping end is drawn on its own (whip)
+      const c = a.chain, side = c && c.side !== a.face ? -1 : 1, still = c ? max(0, c.d - M.sweep.whip) : 0, k = ease(t / 4);
+      p.lean = side * 0.15; p.trail = to(side > 0 ? [-30, 86] : [4, 92], side > 0 ? [20, 38] : [-32, 40], k); if (c && c.dir < 0) p.trail = to(p.trail, side > 0 ? [11, 36] : [-14, 34], ease(1 - c.d / 80)); p.feet = [14, -12]; p.lead = [20, 36]; links = [p.trail, [side * 32, 3], [side * (32 + min(40, still)), 2]]; break;
     }
-    case "sweep": {
-      const second = a.chain && a.chain.side !== a.face;
-      Object.assign(p, { lean: second ? -0.12 : 0.16, back: second ? [-26, -36] : [26, -38], chain: "sweep", litArm: true, feet: [14, -12] });
-      break;
+    case "gather": {   // hauled in, hand under hand
+      const side = a.phase === 2 ? -1 : 1, g = last(t, quick(a, M.sweep.punish), 12), pull = sin(t * 0.45) * 4 * (1 - g);
+      p.lean = 0.02 * side; p.feet = [8, -10]; p.trail = side > 0 ? [11, 36 + pull] : [-14, 34 + pull]; recover(g); links = paths(pile(p.trail, side), drag(p.trail), g); break;
     }
-    case "gather": Object.assign(p, { lean: 0.08, back: [6, -40], chain: "gather" }); break;
     case "slamTell": {
-      const k = Math.min(1, t / 12);
-      Object.assign(p, { hip: lerp(STAND_HIP, 24, k), lean: lerp(0.03, -0.12, k), bow: -0.1, front: [lerp(17, -40, k), lerp(-42, -90, k)], back: [lerp(-13, -43, k), lerp(-42, -86, k)], hammer: lerp(1.25, -2.4, k), litArm: true, feet: [13, -11] });
-      break;
+      const k = ease(t / 12); down(0); p.hip = mix(HIP, 24, k); p.lean = mix(0.03, -0.12, k); p.bow = mix(0.05, 0.28, k); p.feet = to([8, -7], [13, -11], k); over(k);
+      if (a.leapCount === 1) {   // the Brand Leap's second blow: straight out of the stone, not from standing
+        p.hip = 24; p.lean = mix(0.6, -0.12, k); p.lead = to([35, 22], OVER.lead, k); p.trail = to([23, 28], OVER.trail, k); ang = mix(0.4, -2.5, k); grip = mix(22, 38, k); p.feet = to([14, -12], [13, -11], k); if (!p.over) haft = 24;
+      }
+      links = paths(drag(p.trail), [p.trail, [-27, 52], [-32, 22], [-40, 3], [-56, 2]], k); if (p.over) p.chainZ = -18; break;
     }
     case "leap": {
-      const k = t / M.slam.leap, swing = Math.max(0, (k - 0.7) / 0.3);
-      Object.assign(p, { hip: 30, lean: lerp(-0.1, 0.35, swing), bow: -0.05, front: [lerp(-20, 22, swing), lerp(-98, -50, swing)], back: [lerp(-24, 18, swing), lerp(-96, -52, swing)], hammer: lerp(-2.3, 0.9, swing), feet: [12, -8], lift: [6, 4], chain: "hang" });
-      break;
+      const u = clamp((t / M.slam.leap - 0.68) / 0.32) ** 2; p.hip = 30; over(1); p.lean = mix(-0.1, 0.4, u); p.bow = mix(0.2, 0, u); p.lead = to(OVER.lead, [33, 30], u); p.trail = to(OVER.trail, [21, 36], u); p.lead[1] += 6 * (1 - u); p.trail[1] += 6 * (1 - u);
+      ang = mix(-2.5, 0.5, u); grip = mix(38, 24, u); p.over = u < 0.35; if (!p.over) z = haft = 24; p.feet = [12, -8]; p.lift = [6, 4]; low = -400; links = [p.trail, [p.trail[0] - 12, p.trail[1] - 26], [-22, 12], [-30, 4], [-40, 10]]; if (u < 0.9) p.chainZ = -18; break;
     }
-    case "leapPause": case "pull": {
-      const tug = s === "pull" ? Math.sin(t * 0.5) * 0.05 : 0;
-      Object.assign(p, { hip: 24, lean: 0.62 + tug, bow: 0.2, front: [26, -26], back: [20, -28], hammer: 0.42, feet: [14, -12], chain: "drag" });
-      break;
+    case "leapPause": case "pull": {   // the head stuck in the stone
+      const end = a.leapCount === 1 ? M.slam.punish : quick(a, M.slam.punish), g = s === "pull" ? last(t, end, 12) : 0, tug = s === "pull" ? sin(t * 0.5) * 0.05 * (1 - g) : 0;
+      p.hip = 24; p.lean = 0.6 + tug; p.bow = 0.05; p.lead = [35, 22 + round(tug * 40)]; p.trail = [23, 28 + round(tug * 40)]; ang = 0.4; grip = 22; haft = 24; p.feet = [14, -12]; recover(g); if (g > 0.5) haft = 3; break;
     }
-    case "chargeTell": {
-      const scrape = (t > 8 && t < 16) || (t > 20 && t < 28) ? Math.sin(t * 1.1) * 5 : 0;
-      Object.assign(p, { hip: 28, lean: 0.5, bow: -0.15, front: [24, -30], back: [-20, -36], hammer: 3.6, brand: "hand", feet: [12 + scrape, -12], lift: [scrape ? 2 : 0, 0], glow: t / M.charge.tell });
-      break;
+    case "chargeTell": {   // the hammer slung behind, the brand out and heating, a foot scraping
+      const k = ease(t / 9), scrape = (t > 8 && t < 16) || (t > 20 && t < 28) ? sin(t * 1.1) * 5 : 0;
+      p.hip = mix(HIP, 28, k); p.lean = mix(0.03, 0.48, k); p.bow = mix(0.05, -0.1, k); p.lead = to(rest.lead, [40, 27], k); p.trail = to(rest.trail, [-20, 34], k); hold = to(rest.lead, p.trail, k); ang = mix(AT_REST[0], 3.5, k); z = haft = k > 0.15 ? -9 : undefined;
+      if (k > 0.5) p.brand = "hand"; p.glow = round(t / M.charge.tell * 8) / 8; p.feet = [mix(8, 12, k) + scrape, mix(-7, -12, k)]; p.lift = [scrape ? 2 : 0, 0]; break;
     }
-    case "charge": {
-      const k = Math.sin(a.x * 0.3);
-      // Bent double like a ram: the hood forward along his facing, all of him inside 36-40 px.
-      Object.assign(p, { hip: 18, lean: 1.42, bow: -0.2, front: [40, -16], back: [-24, -20], hammer: 3.3, brand: "hand", feet: [14 + k * 9, -12 - k * 9], lift: [Math.max(0, k) * 4, Math.max(0, -k) * 4], glow: 1, charge: true });
-      break;
+    case "charge": {   // bent double like a ram, all of him inside 40 px
+      const k = sin(a.x * 0.3); Object.assign(p, { ram: true, hip: 18, lean: 1.42, lead: [46, 13], trail: [-20, 20], brand: "hand", glow: 1, feet: [13 + k * 9, -11 - k * 9], lift: [max(0, k) * 4, max(0, -k) * 4] }); hold = p.trail; ang = 3.06; z = haft = -9; break;
     }
     case "stun": {
-      const wob = Math.sin(t * 0.35) * 0.08;
-      // Reeling off the wall: slumped forward, the hammer hanging from his fist, the helmet ringing.
-      Object.assign(p, { hip: 34, lean: 0.14 + wob, bow: 0.35, front: [6, -34], back: [-16, -34], hammer: Math.PI / 2 + 0.25, feet: [3, -14], ring: t, dim: Math.floor(t / 6) % 2 === 0 });
-      break;
+      const g = last(t, M.charge.stun, 14); p.hip = 34; p.lean = 0.14 + sin(t * 0.35) * 0.08 * (1 - g); p.bow = 0.35; p.lead = [18, 24]; p.trail = [-14, 25]; ang = 1.0; grip = 20; p.feet = [3, -14]; dim = floor6(t); recover(g); break;
     }
-    case "hackTell": { const k = Math.min(1, t / 8); Object.assign(p, { lean: lerp(0.03, 0.12, k), front: [lerp(17, 2, k), lerp(-42, -74, k)], hammer: lerp(1.25, -2.2, k), back: [-12, -44] }); break; }
-    case "hack": Object.assign(p, { lean: -0.05, front: [-20, -46], hammer: Math.PI - 0.9, back: [-8, -42], smear: t }); break;
-    case "roar": Object.assign(p, { lean: -0.24, bow: -0.35, front: [24, -66], hammer: -1.2, back: [-26, -62], roar: t }); break;
-    case "kneel": Object.assign(p, { kneel: true, hip: 24, lean: 0.3, bow: 0.35, front: [22, -24], hammer: 1.0, back: [6, -18], dim: true, stagger: t }); break;
-    case "defeated": {
-      const k = Math.min(1, (a.age - (a.defeatAge ??= a.age)) / 40);
-      Object.assign(p, { kneel: true, hip: lerp(STAND_HIP, 24, k), lean: lerp(0.1, 0.18, k), bow: lerp(0.1, 0.6, k), front: [12, -22], back: [4, -22], hammer: 0, hammerFlat: k >= 1, chain: "coil" });
-      break;
+    case "hackTell": {   // he looks behind him, and the hammer goes up over his shoulder
+      const k = ease(t / 9); p.look = t > 4 ? -1 : 1; p.lean = mix(0.03, 0.1, k); p.lead = to(rest.lead, [21, 91], k); ang = mix(AT_REST[0], -2.2, k); grip = mix(AT_REST[1], 36, k); if (k > 0.5) z = haft = 18; break;
+    }
+    case "hack": {   // wheeled about on it
+      const g = last(t, M.hack.active + quick(a, M.hack.punish), 10); p.look = g < 0.5 ? -1 : 1; p.twist = 1; p.lean = -0.16; p.lead = [-26, 38]; p.trail = [16, 34]; ang = 2.45; grip = 30; z = 24; haft = 16; recover(g); p.twist = 1 - g; break;
+    }
+    case "roar": {
+      const k = ease(t / 9), g = last(t, M.roar, 14); p.open = ease((t - 6) / 8); p.lean = 0.03 - 0.27 * k; p.bow = -0.3 * k; p.lead = to(rest.lead, [34, 76], k); p.trail = to(rest.trail, [-36, 66], k); ang = mix(AT_REST[0], -1.2, k); recover(g); break;
+    }
+    case "kneel": {
+      const g = last(t, M.stagger.kneel, 12), k = ease(t / 8) * (1 - g); down(k); p.lean = mix(0.03, 0.3, k); p.bow = mix(0.05, 0.3, k); p.lead = to(rest.lead, [27, 22], k); p.trail = to(rest.trail, [-9, 13], k); grip = mix(AT_REST[1], 24, k); dim = g < 0.5; break;
+    }
+    case "defeated": {   // to his knees; then the hammer goes over, flat
+      const n = a.age - (a.defeatAge ?? a.age), k = ease(n / 30); down(k); p.lean = mix(0.1, 0.32, k); p.bow = mix(0.1, 0.5, k); p.lead = to(rest.lead, [16, 18], k); p.trail = to(rest.trail, [-9, 13], k); flat = n >= 40; if (flat) hold = [16, 5], z = 20; links = paths(drag(p.trail), coil(p.trail), k); break;
     }
   }
+  p.heat = a.phase === 2 ? 4 : round(clamp(1 - a.hp / a.maxHp) * 8); p.fire = p.open && a.alive ? (tick >> 2) % 16 : 0; p.dim = dim;
+  p.chain = links ?? drag(p.trail);
+  const [x, h] = hold ?? p.lead; p.hammer = { x: round(x), h: round(h), a: round(ang * 50) / 50, grip: round(grip), low, flat, z, haft };
+  for (const k of ["lead", "trail", "feet", "lift"]) p[k] = p[k].map(round); p.hip = round(p.hip); p.lean = round(p.lean * 50) / 50; p.bow = round(p.bow * 50) / 50; p.glow = round(p.glow * 8) / 8;
+  p.chain = p.chain.map(q => q.map(round)); p.loop &&= p.loop.map(q => q.map(v => round(v * 2) / 2));
   return p;
 }
+function floor6(t) { return Math.floor(t / 6) % 2 === 0; }
 
-// ---- The figure ---------------------------------------------------------------------------------
+// ---- The figure ---------------------------------------------------------------------------------------
+const ashen = (col, gone) => { const g = (col[0] * 0.4 + col[1] * 0.4 + col[2] * 0.2) * 0.7, w = 0.85 * gone; return [col[0] + (g - col[0]) * w, col[1] + (g * 0.97 - col[1]) * w, col[2] + (g * 1.08 - col[2]) * w]; };
+const STRUCK = PALETTE.map((c, i) => (i > 1 ? [0.86, 0.84, 0.95] : c)), DEAD = [0.10, 0.08, 0.09];
+// gone: his Wrath drawn out by the claim. fade: his fire going down as he dies. dim: the slit in a daze.
+function tones(gone, fade, dim) {
+  const cool = (c, i) => { if (!c) return c; if (LIT[i]) { const k = EYES[i] ? max(gone, fade * 0.6, dim ? 0.5 : 0) : max(gone, fade * 0.75); return to(c, DEAD, k); } return gone ? ashen(c, gone) : c; };
+  return [PALETTE.map(cool), SHINE.map((e, i) => e * (1 - 0.9 * gone) * (LIT[i] ? 1 - 0.85 * fade : 1) * (EYES[i] ? (dim ? 0.4 : 1.3) : 1))];
+}
 export function drawMalakor(rect, a, tick) {
-  const pose = poseOf(a, tick), F = Math.round(a.feet), cx = Math.round(a.x);
-  const heat = a.phase === 2 ? 1 : Math.max(0, 1 - a.hp / a.maxHp) * 0.8;
-  const flash = a.flash > 0 && a.alive;
-  const P = painter(rect, cx, F, a.face, pose.squash, 0.15, flash);
-  const { poly, px, dot } = P;
-  const hip = [0, -pose.hip];
-  const T = p => add(hip, rot(p, pose.lean)); // torso frame to local
-  const neck = T([1, -30]);
-  // The head frame. It never tips more than about 0.5 rad, except the charge's ram, so the slit
-  // keeps its width.
-  const headAngle = pose.charge ? 1.15 : Math.max(-0.5, Math.min(0.5, pose.lean + pose.bow));
-  const H = p => add(neck, rot(p, headAngle));
-  const shoulder = T([2, -24]), shoulderFar = T([-4, -25]);
-
-  // The chain from the back hand: dragging behind, looped and glowing in the sweep's tell, along
-  // the floor in the sweep, gathered, or coiled at rest.
-  const backHand = pose.back;
-  const chainLinks = pts => {
-    let k = 0;
-    for (let i = 0; i + 1 < pts.length; i++) {
-      const [x0, y0] = pts[i], [x1, y1] = pts[i + 1], n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / 3));
-      for (let j = 0; j < n; j++, k++) {
-        const x = lerp(x0, x1, j / n), y = lerp(y0, y1, j / n);
-        const glow = pose.glow && pose.chain === "loop" ? pose.glow : 0;
-        const base = pose.chain === "sweep" ? CHAIN_DARK : k % 3 === 0 ? RIVET : CHAIN;
-        const c = glow > 0.4 ? (glow > 0.8 ? WHITE : HOT) : base, m = glow > 0.4 ? { z: 0.15, e: 0.4 + glow } : { z: 0.15 };
-        if (k % 2) px(x - 1, y - 1, 3, 2, c, m); else px(x, y - 1, 1, 2, k % 4 === 0 ? CHAIN_DARK : c, m);
-      }
-    }
-  };
-  const chainPath = () => {
-    const h = backHand;
-    switch (pose.chain) {
-      case "loop": {
-        const pts = [h];
-        for (let i = 0; i <= 16; i++) { const ang = (i / 16) * Math.PI * 2 + tick * 0.25; pts.push([h[0] - 12 + Math.cos(ang) * 12, h[1] - 2 + Math.sin(ang) * 10]); }
-        pts.push([h[0] - 18, h[1] + 30], [h[0] - 20, -1], [-44, -1]);
-        return pts;
-      }
-      case "sweep": {
-        const c = a.chain, d = c ? c.d : 0, side = c && c.side !== a.face ? -1 : 1;
-        const edge = side * (M.w / 2), wave = i => Math.round(Math.sin(i * 0.9 + tick * 0.8) * 3);
-        // Only the still part comes back as a path; the whipping end is drawn on its own.
-        const still = Math.max(0, d - M.sweep.whip);
-        return [h, [edge, -2], [edge + side * still, -1]];
-      }
-      case "hang": return [h, [h[0] - 8, h[1] + 22], [h[0] - 14, 8], [h[0] - 24, 18]];
-      case "gather": return [h, [18, -2], [34, -1], [26, -4], [40, -1]];
-      case "coil": return [h, [h[0] + 2, -4], [-6, -1], [-20, -2], [-12, -4], [-28, -1]];
-      default: return [h, [h[0] - 6, -10], [h[0] - 14, -1], [-38, -1], [-50, -2]];
-    }
-  };
-
-  // At his work: an iron block with a brand heating on it, sparks on each strike.
-  if (pose.block !== undefined) {
-    px(20, -8, 18, 8, IRONHEAD.dark); px(20, -8, 18, 1, IRONHEAD.lit); px(22, -2, 14, 2, IRONHEAD.base);
-    px(25, -10, 8, 2, AMBER, { z: 0.15, e: 0.9 }); px(28, -10, 2, 1, HOT, { z: 0.15, e: 1.3 });
-    if (pose.block < 6) for (let i = 0; i < 6; i++) {
-      const t = pose.block + 1, ang = -Math.PI / 2 + (hash(i, a.age >> 6) - 0.5) * 2.4, v = 1 + hash(i, 3) * 1.8;
-      dot([29 + Math.cos(ang) * v * t, -11 + Math.sin(ang) * v * t + 0.15 * t * t], i % 2 ? HOT : WHITE, { z: 0.14, e: 1.4 });
-    }
+  const p = malakorPose(a, tick), feet = round(a.feet), x0 = round(a.x), { dim, ...pose } = p, fallen = a.state === "defeated" ? a.age - (a.defeatAge ?? a.age) : 0;
+  const [colours, glow] = tones(a.cold ? 1 : a.drained ?? 0, clamp(fallen / 60), dim), mid = a.state === "turn" ? M.turn / 2 : a.state === "reveal" ? (M.reveal.rise + M.reveal.turn) / 2 : null, d = mid === null ? 9 : abs(a.timer - mid + 0.5);
+  // px: w by h at dx ahead, h0 over the floor. All he throws off is drawn with it.
+  const px = (dx, h0, w, h, c, e, z = 0.149) => { if (h0 >= 0 || feet < ARENA.floor) rect(a.face > 0 ? x0 + round(dx) : x0 - round(dx) - w + 1, feet - round(h0) - h, w, h, c, { z, e }); };
+  if (a.state === "dormant" || (a.state === "reveal" && a.timer < M.reveal.turn)) {   // the block, a brand heating on it
+    const f = a.state === "dormant" || a.timer < (M.reveal.rise + M.reveal.turn) / 2 ? 1 : -1, bx = (dx, h, w, k, c, e) => px(f > 0 ? dx : -dx - w + 1, h, w, k, c, e, 0.151);
+    bx(20, 0, 18, 8, BLOCK, 0); bx(20, 7, 18, 1, BLOCK_LIT, 0); bx(25, 8, 8, 2, AMBER, 0.9); bx(28, 9, 2, 1, HOT, 1.3);
   }
-  // Far side first: the far pauldron and arm, the back leg, the back of the tabard.
-  const leg = (foot, lift, far) => {
-    const hipJ = T([far ? -5 : 4, -2]);
-    let knee, footP = [foot, -lift];
-    if (pose.kneel && far) { knee = [-6, -4]; footP = [-22, -2]; }
-    else if (pose.kneel) { footP = [18, 0]; knee = [18, -22]; }
-    else { knee = ik(hipJ, footP, 21, 20, 1); knee[1] = Math.min(knee[1], -6); }
-    const mat = far ? { base: PLATE.seam, lit: PLATE.base, dark: PLATE.dark } : PLATE;
-    poly(segment(hipJ, knee, 12), far ? { base: MAIL.dark, lit: MAIL.base, dark: VOID } : MAIL);
-    poly(segment(knee, footP, 11), mat);
-    poly(circle(knee[0] + 1, knee[1], 5, 5, 10), mat);                       // knee cop
-    const toe = pose.kneel && far ? -1 : 1;
-    poly([[footP[0] - 7 * toe, footP[1] + 1], [footP[0] - 7 * toe, footP[1] - 7], [footP[0] + 3 * toe, footP[1] - 7], [footP[0] + 10 * toe, footP[1] - 2], [footP[0] + 10 * toe, footP[1] + 1]].map(([x, y]) => [x, Math.min(y, 0)]), far ? { base: SABATON.dark, lit: SABATON.base, dark: VOID } : SABATON);
-    px(footP[0] - 6 * toe, footP[1] - 6, 3, 1, far ? LEATHER.dark : LEATHER.base); // the strap
-    if (!far) px(footP[0] + 2 * toe, footP[1] - 5, 1, 1, RIVET);
-  };
-  leg(pose.feet[1], pose.lift[1], true);
-  // Back of the tabard, hanging from the belt behind.
-  const tabard = (x0, x1, len, far) => {
-    const top0 = T([x0, -6]), top1 = T([x1, -6]);
-    const sway = Math.sin(tick * 0.06 + x0) * 2 - pose.lean * 6;
-    const hemY = Math.min(-6, Math.max(top0[1], top1[1]) + len);
-    const pts = [top0, top1];
-    // A ragged hem at the knee: strips 3-8 px deep with gaps cut between them.
-    const n = 10;
-    for (let i = 0; i <= n; i++) {
-      const x = lerp(top1[0], top0[0], i / n) + sway, jag = i % 2 ? 3 + hash(x0 * 7 + i, 3) * 5 : -2;
-      pts.push([x, Math.min(-12, hemY + jag)]);
-    }
-    poly(pts, far ? { base: TABARD.dark, lit: TABARD.base, dark: VOID } : TABARD);
-    if (!far) for (const fx of [0.3, 0.62]) {
-      const tx = lerp(top0[0], top1[0], fx), bx = tx + sway;
-      for (let y = Math.round(top0[1]) + 3; y < hemY; y += 2) px(Math.round(lerp(tx, bx, (y - top0[1]) / Math.max(1, hemY - top0[1]))), y, 1, 1, TABARD.dark);
-    }
-  };
-  tabard(-17, -5, 22, true);
-  // Far arm (holds the chain) behind the body.
-  const arm = (sh, hand, far) => {
-    const elbow = ik(sh, hand, 17, 16, -1);
-    const dim = far && !pose.litArm;
-    const mat = dim ? { base: MAIL.dark, lit: MAIL.base, dark: VOID } : MAIL;
-    poly(segment(sh, elbow, 10), mat);
-    poly(segment(elbow, hand, 9), dim ? { base: PLATE.seam, lit: PLATE.base, dark: PLATE.dark } : PLATE);
-    poly(circle(hand[0], hand[1], 5, 4.5, 10), dim ? { base: PLATE.seam, lit: PLATE.base, dark: PLATE.dark } : PLATE); // gauntlet
-    return elbow;
-  };
-  chainLinks(chainPath());
-  if (pose.chain === "sweep" && a.chain) whip(P, a, tick);
-  arm(shoulderFar, backHand, true);
-  poly(circle(shoulderFar[0] - 2, shoulderFar[1] - 1, 11, 9), { base: PLATE.seam, lit: PLATE.base, dark: PLATE.dark });
-
-  // The near leg, the front tabard, the cuirass and belt.
-  leg(pose.feet[0], pose.lift[0], false);
-  const cuirass = [[-15, -4], [14, -4], [18, -13], [19, -21], [16, -28], [-16, -28], [-17, -16]].map(T);
-  poly(cuirass, PLATE);
-  // Plate seams and the lames over the belly.
-  // Two stepped lames over the belly: a dark seam with a lit lip below it, riveted at the front.
-  for (const y of [-9, -15]) {
-    poly(segment(T([-14, y]), T([18, y]), 1), { base: PLATE.seam, lit: PLATE.seam, dark: PLATE.seam }, { outline: false });
-    poly(segment(T([-13, y + 1]), T([17, y + 1]), 1), { base: PLATE.lit, lit: PLATE.lit, dark: PLATE.lit }, { outline: false });
+  sculpt(pose); CLAY.emit(rect, a.x, a.face, feet, a.flash > 0 && a.alive ? STRUCK : colours, glow, 0.15, d < 2 ? 0.55 : d < 4 ? 0.8 : 1);
+  const burst = (n, t, life, [x, h], reach, seed) => { for (let i = 0; i < n; i++) { const g = (hash(i, seed) - 0.5) * 2.8, v = 0.8 + hash(i, seed + 1) * 2, y = h + cos(g) * v * t - 0.07 * t * t; if (y > 0) px(x + sin(g) * v * t * reach, y, 1, 1, i % 3 ? AMBER : HOT, 1.4 * (1 - t / life)); } };
+  if (a.state === "dormant" && a.timer % 48 < 6 && a.timer >= 48) burst(8, a.timer % 48 + 1, 8, [29, 11], 1, 21);
+  if (a.state === "sweep" && a.chain) whip(px, a, tick);
+  if (a.state === "hack" && a.timer <= 5) {   // the blow's arc behind him
+    for (let i = 0; i <= 18; i++) { const g = 1.85 + i / 18 * 1.3; for (let r = 36; r <= 48; r += 2) { const y = 38 - sin(g) * r; if (y > 1) px(-22 + cos(g) * r, y, 2, 2, r > 44 ? WHITE : HOT, (r > 44 ? 1.4 : 0.8) * (1 - a.timer / 7), 0.151); } }
   }
-  for (const [x, y] of [[-12, -24], [-4, -26], [6, -25], [16, -12], [17, -18], [15, -24], [16, -6]]) dot(T([x, y]), RIVET);
-  // Ember cracks: brighter as he takes damage; in phase two the chestplate has burst open.
-  // Cold (his Sin drawn out by the claim, 3.7): the cracks are dead iron and the slit a dull line.
-  const fading = a.cold ? 0 : a.state === "defeated" ? Math.max(0, 1 - (a.age - (a.defeatAge ?? a.age)) / 60) : pose.dim ? 0.4 : 1;
-  const crackE = (0.25 + heat * 1.1) * fading;
-  const crack = pts => { for (let i = 0; i + 1 < pts.length; i++) for (const q of segmentDots(T(pts[i]), T(pts[i + 1]))) dot(q, a.cold ? DEAD : heat > 0.6 && fading > 0.5 ? HOT : fading < 0.5 ? SLAG : AMBER, { z: 0.15, e: crackE }); };
-  crack([[6, -23], [8, -19], [7, -16]]); crack([[8, -19], [12, -17]]);   // a Y across the breast
-  crack([[-5, -22], [-3, -19], [-4, -16], [-1, -13]]);                  // a single jagged split lower down
-  if (a.phase === 2) {
-    poly([[0, -23], [10, -24], [14, -17], [8, -10], [1, -13]].map(T), { base: SLAG, lit: HOT, dark: AMBER }, { e: 0.9 + 0.3 * Math.sin(tick * 0.2) });
-    for (const [x, y] of [[-2, -24], [15, -22], [12, -9]]) dot(T([x, y]), HOT, { z: 0.15, e: 1.2 });
+  if (a.state === "chargeTell" && p.glow > 0.4 && hash(tick, 1) > 0.4) px(p.lead[0] + 17 + hash(tick, 2) * 6, p.lead[1] - 7 + hash(tick, 3) * 7, 1, 1, HOT, 1.2);
+  if (a.state === "stun") for (let i = 0; i < 4; i++) {   // his head rings
+    const g = a.timer * 0.12 + i / 4 * 2 * PI, x = clamp(x0 + a.face * (12 + cos(g) * 14), ARENA.left + 2, ARENA.right - 4); rect(round(x), round(feet - 100 - sin(g) * 4), 2, 2, i % 2 ? AMBER : WHITE, { z: 0.14, e: 1.3 });
   }
-  poly([[-16, -2], [15, -2], [15, -7], [-16, -7]].map(T), LEATHER);
-  poly([[6, -2], [11, -2], [11, -7], [6, -7]].map(T), IRONHEAD);
-  // The branding iron at the hip (or in the fist for the charge).
-  const brandGlow = pose.glow ?? 0;
-  tabard(-4, 15, 24, false);
-  // The branding iron on the front hip, over the tabard: a banded haft and the sigil head.
-  if (pose.brand === "hip") {
-    const top = T([12, -5]), end = T([15, 9]);
-    poly(segment(top, end, 3), IRONHEAD);
-    const band = [lerp(top[0], end[0], 0.35), lerp(top[1], end[1], 0.35)];
-    px(band[0] - 1, band[1], 3, 1, IRONHEAD.base);
-    brandHead(P, end, a.cold ? 0 : 0.25 + heat * 0.5, false, a.cold);
-  }
-  // Gorget, then the hood: pointed, the cowl's mouth black, the wide amber slit across it. With
-  // the hammer overhead the arms pass behind the hood, so it is drawn after them.
-  const drawHead = () => {
-  poly([[-8, -27], [9, -27], [8, -32], [-7, -32]].map(T), PLATE);
-  const hood = [[-13, 3], [-16, -7], [-14, -17], [-10, -24], [-5, -32], [1, -28], [8, -21], [14, -13], [17, -5], [16, 3]].map(H);
-  poly(hood, HOOD);
-  for (let i = 0; i < 3; i++) poly(segment(H([-11 + i * 4, -12 - i * 5]), H([-12 + i * 4, 1]), 1), { base: HOOD.dark, lit: HOOD.dark, dark: HOOD.dark }, { outline: false });
-  // The cowl's mouth: black, with a lit lip along its top and front edge, the slit set inside it.
-  const mouth = [[3, -18], [11, -14], [15, -7], [15, 2], [5, 2], [2, -8]].map(H);
-  poly(mouth, { base: VOID, lit: HOOD.lit, dark: VOID });
-  for (const q of segmentDots(H([11, -14]), H([16, -6]))) dot(q, HOOD.lit, { z: 0.15, e: RIM });
-  // A lit rim along the hood's crown, so the point holds against arms raised behind it.
-  for (const [p0, p1] of [[[-14, -17], [-10, -24]], [[-10, -24], [-5, -32]], [[-5, -32], [1, -28]]]) for (const q of segmentDots(H(p0), H(p1))) dot(q, HOOD.lit, { z: 0.15, e: RIM * 1.5 });
-  const dying = a.state === "defeated" ? (a.age - (a.defeatAge ?? a.age)) / 60 : 0;
-  const slitE = a.cold ? 0.04 : a.state === "defeated" ? Math.max(0.12, 1.2 - dying) : pose.dim ? 0.45 : a.alive ? 1.2 + heat * 0.4 : 0.2;
-  // The slit runs level across the mouth (8 px), whatever the hood's tilt.
-  const s0 = H([5, -9]);
-  for (let i = 0; i < 8; i++) px(s0[0] + i, s0[1], 1, 2, a.cold ? DEAD_SLIT : i > 5 ? HOT : AMBER, { z: 0.15, e: a.cold ? 0 : slitE });
-  };
-
-  // The near arm with the hammer (or the brand), and the great pauldron over it.
-  // The back-hack's arc: a solid crescent on the trailing side of the blow, drawn under the hammer.
-  if (pose.smear !== undefined && pose.smear <= 4) for (let i = 0; i <= 16; i++) {
-    const ang = Math.PI - 0.9 + (i / 16) * 1.2;
-    for (let r = 34; r <= 46; r += 2) {
-      const q = [pose.front[0] + Math.cos(ang) * r, pose.front[1] + Math.sin(ang) * r];
-      if (q[1] < -1) px(q[0], q[1], 2, 2, r > 42 ? WHITE : HOT, { z: 0.15, e: (r > 42 ? 1.4 : 0.9) * (1 - pose.smear / 6) });
-    }
-  }
-  const fh = pose.front;
-  if (pose.brand === "hand") {
-    const tip = add(fh, rot([16, 0], pose.lean * 0.5 + 0.35));
-    poly(segment(fh, tip, 3), HAFT, { outline: false });
-    const g = 0.6 + brandGlow * 1.2;
-    brandHead(P, tip, g, true);
-    if (brandGlow > 0.4 && hash(tick, 1) > 0.4) dot(add(tip, [3 + hash(tick, 2) * 6, -2 - hash(tick, 3) * 5]), HOT, { z: 0.15, e: 1.2 });
-    // The hammer slung in the far hand behind him.
-    hammer(P, add(backHand, [0, 0]), pose.hammer, heat, pose);
-  } else if (pose.hammerFlat) {
-    hammer(P, [10, -4], 0, heat, pose, true);
-  } else hammer(P, fh, pose.hammer, heat, pose);
-  arm(shoulder, fh, false);
-  // The pauldron: a rounded dome with two lames below, riveted along its rim.
-  // The pauldron sits back on the shoulder, so the cuirass front shows beneath the hood.
-  const pc = add(shoulder, rot([-6, -5], pose.lean));
-  poly(circle(pc[0], pc[1], 10.5, 8.5, 16), PLATE);
-  poly(segment(add(pc, [-9, 7]), add(pc, [9, 7]), 4), PLATE);
-  poly(segment(add(pc, [-7, 10.5]), add(pc, [8, 10.5]), 3), PLATE);
-  for (let i = 0; i < 7; i++) { const ang = Math.PI + (i / 6) * Math.PI; dot([pc[0] + Math.cos(ang) * 8.5, pc[1] + Math.sin(ang) * 6.5], RIVET); }
-  px(pc[0] - 5, pc[1] - 6, 5, 1, PLATE.lit, { z: 0.15, ny: -0.9 });
-  if (heat > 0.5 && !a.cold) dot(add(pc, [3, 2]), AMBER, { z: 0.15, e: crackE });
-  drawHead();
-  // The fist that holds the hammer stays in front of the hood and chest.
-  if (pose.brand !== "hand" && !pose.hammerFlat) poly(circle(fh[0], fh[1], 5, 4.5, 10), PLATE);
-
-  // The stun: his helmet rings, stars circling above the hood for the whole stun.
-  if (pose.ring !== undefined) {
-    const top = H([1, -38]);
-    for (let i = 0; i < 4; i++) {
-      const ang = pose.ring * 0.12 + (i / 4) * Math.PI * 2;
-      let lx = top[0] + Math.cos(ang) * 14;
-      const wx = P.X(lx), bound = Math.max(ARENA.left + 2, Math.min(ARENA.right - 4, wx));
-      if (wx !== bound) lx += (bound - wx) / (a.face * pose.squash);
-      px(lx, top[1] + Math.sin(ang) * 4, 2, 2, i % 2 ? AMBER : WHITE, { z: 0.14, e: 1.3 });
-    }
-  }
-  // The stagger: sparks shaken off the armour as he goes down.
-  if (pose.stagger !== undefined && pose.stagger < 24) for (let i = 0; i < 8; i++) {
-    const t = pose.stagger, ang = -Math.PI / 2 + (hash(i, 11) - 0.5) * 2.8, v = 0.8 + hash(i, 12) * 1.6, c = T([4, -16]);
-    const q = [c[0] + Math.cos(ang) * v * t, c[1] + Math.sin(ang) * v * t + 0.08 * t * t];
-    if (q[1] < 0) dot(q, i % 2 ? AMBER : WHITE, { z: 0.14, e: 1.2 * (1 - t / 24) });
-  }
-  // The roar: the chestplate bursts in a shower of sparks.
-  if (pose.roar !== undefined && pose.roar < 50) {
-    const c = T([8, -18]);
-    for (let i = 0; i < 26; i++) {
-      const ang = -Math.PI / 2 + (hash(i, 9) - 0.5) * 2.6, v = 1 + hash(i, 4) * 2.2, t = pose.roar;
-      const q = [c[0] + Math.cos(ang) * v * t, c[1] + Math.sin(ang) * v * t + 0.06 * t * t];
-      if (q[1] < 0) dot(q, i % 3 ? AMBER : HOT, { z: 0.14, e: 1.4 * (1 - t / 50) });
-    }
-  }
-  // Overheated: embers rising off the armour.
-  if (a.phase === 2 && a.alive) for (let i = 0; i < 6; i++) {
-    const life = (tick * (0.6 + hash(i, 5) * 0.6) + i * 17) % 60;
-    dot([hash(i, 7) * 40 - 20, -40 - life * 0.9 - hash(i, 2) * 30], AMBER, { z: 0.14, e: 1.0 * (1 - life / 60) });
+  if (a.state === "kneel" && a.timer < 24) burst(8, a.timer, 24, [6, 40], 1, 11);
+  if (a.state === "roar" && a.timer > 6 && a.timer < 52) burst(26, a.timer - 6, 46, [4, 48], 1.3, 9);
+  if (a.phase === 2 && a.alive) {   // embers off his plate, and soot and sparks from the flues
+    for (let i = 0; i < 6; i++) { const life = (tick * (0.6 + hash(i, 5) * 0.6) + i * 17) % 60; px(hash(i, 7) * 40 - 20, 40 + life * 0.9 + hash(i, 2) * 30, 1, 1, AMBER, 1 - life / 60, 0.14); }
+    if (!p.ram && p.open === 1) for (let i = 0; i < 6; i++) { const life = (tick + i * 9) % 54, k = life / 54, x = -11 - 5 * (i % 2) - k * 10 + sin(life * 0.2 + i) * 2, w = k > 0.4 ? 2 : 1; px(x, p.hip + 45 + life * 0.55, w, w, i % 3 ? [0.27, 0.21, 0.26] : AMBER, i % 3 ? 0 : 1 - k, 0.152); }
   }
 }
 
-// The brand's head: a ring with a bar through it, like the sigils it burns into the floor.
-function brandHead(P, c, glow, hot, dead = false) {
-  const { px } = P, m = { z: 0.15, e: glow }, ring = dead ? DEAD : hot ? HOT : AMBER, x = c[0] - 2, y = c[1] - 2;
-  px(x + 1, y, 2, 1, ring, m); px(x + 1, y + 3, 2, 1, ring, m); px(x, y + 1, 1, 2, ring, m); px(x + 3, y + 1, 1, 2, ring, m);
-  px(x - 1, y + 1.5, 6, 1, dead ? DEAD : hot ? WHITE : SLAG, { z: 0.15, e: glow * (hot ? 1.2 : 0.8) });
-}
-
-// The sweep's whipping end: lifted off the floor, bright links, a white-hot hook at the tip and a
-// short smear behind it. The still chain behind it lies flat and dark.
-function whip(P, a, tick) {
-  const { px } = P, c = a.chain, side = c.side !== a.face ? -1 : 1, edge = side * (M.w / 2);
-  const near = Math.max(0, c.d - M.sweep.whip), tall = c.dir > 0 ? M.sweep.out : M.sweep.back;
-  for (let x = near; x <= c.d; x += 3) {
-    const k = (x - near) / Math.max(1, c.d - near), y = -2 - Math.round(Math.sin(k * Math.PI) * (tall - 4) + Math.sin(x * 0.7 + tick) * 1.5);
-    px(edge + side * x, y - 1, 2, 2, k > 0.8 ? WHITE : k > 0.4 ? HOT : CHAIN, { z: 0.15, e: k > 0.4 ? 0.6 + k : 0.1 });
-  }
-  const tip = edge + side * c.d;
-  px(tip - 1, -6, 4, 4, IRONHEAD.lit, { z: 0.15, e: 0.4 }); px(tip, -5, 2, 2, WHITE, { z: 0.15, e: 1.4 }); // the hook
-  const trail = c.dir > 0 ? -side : side; // the smear trails behind the hook's motion
-  for (let i = 1; i <= 3; i++) px(tip + trail * (3 + i * 3), -4, 3, 1, HOT, { z: 0.14, e: 0.9 - i * 0.25 });
-}
-
-// One pixel per step along a line (for cracks).
-function segmentDots(p, q) {
-  const n = Math.max(1, Math.round(Math.max(Math.abs(q[0] - p[0]), Math.abs(q[1] - p[1]))));
-  return Array.from({ length: n + 1 }, (_, i) => [lerp(p[0], q[0], i / n), lerp(p[1], q[1], i / n)]);
-}
-
-// The square hammer: a riveted iron head on a long iron-banded haft, gripped at hand; angle is
-// the direction from the grip to the head (0 points forward, π/2 down). Flat: laid on the floor.
-function hammer(P, hand, angle, heat, pose, flat = false) {
-  const { poly, dot } = P;
-  const dir = [Math.cos(angle), Math.sin(angle)], perp = [-dir[1], dir[0]];
-  let head = add(hand, [dir[0] * 40, dir[1] * 40]);
-  const pommel = add(hand, [-dir[0] * 9, -dir[1] * 9]);
-  if (flat) head = [hand[0] + 38, -9];
-  // A hammer resting or pulled keeps its head on (or in) the floor.
-  if (!flat && head[1] > -9) head = [head[0], -9];
-  poly(segment(pommel, head, 4), HAFT);
-  for (const k of [0.2, 0.5]) { const b = [lerp(pommel[0], head[0], k), lerp(pommel[1], head[1], k)]; poly(segment(add(b, [-dir[0], -dir[1]]), add(b, [dir[0], dir[1]]), 6), IRONHEAD, { outline: false }); }
-  const hw = 9, hl = 11; // half the head across the haft, half along it
-  const d2 = flat ? [0, 1] : dir, p2 = flat ? [1, 0] : perp; // flat: laid on its side
-  const corner = (u, v) => [head[0] + d2[0] * u + p2[0] * v, head[1] + d2[1] * u + p2[1] * v];
-  poly([corner(-hw, -hl), corner(hw, -hl), corner(hw, hl), corner(-hw, hl)], IRONHEAD);
-  poly([corner(-hw + 3, -hl + 3), corner(hw - 3, -hl + 3), corner(hw - 3, hl - 3), corner(-hw + 3, hl - 3)], { base: IRONHEAD.base, lit: IRONHEAD.dark, dark: IRONHEAD.lit });
-  for (const [u, v] of [[-5, -7], [5, -7], [-5, 7], [5, 7]]) dot(corner(u, v), RIVET);
-  dot(corner(1, -2), IRONHEAD.dark); dot(corner(2, -1), IRONHEAD.dark); dot(corner(-1, 3), IRONHEAD.dark);
-  if (heat > 0.6) dot(corner(0, hl - 1), AMBER, { z: 0.15, e: 0.8 });
+// The sweep's whipping end: lifted off the floor, its links heating to a white hook at the tip, a short smear behind it.
+function whip(px, a, tick) {
+  const c = a.chain, side = c.side !== a.face ? -1 : 1, edge = side * (M.w / 2), near = max(0, c.d - M.sweep.whip), tall = c.dir > 0 ? M.sweep.out : M.sweep.back, at = (x, h, w, k, col, e, z) => px(side > 0 ? edge + x : edge - x - w + 1, h, w, k, col, e, z);
+  for (let x = min(40, near); x < near; x += 4) { at(x, 1, 3, 2, LINKS, 0.05); at(x + 3, 2, 1, 1, BLOCK_LIT, 0.05); }   // the still length on the floor
+  for (let x = near, i = 0; x <= c.d; x += 3, i++) { const k = (x - near) / max(1, c.d - near), h = 1 + round(sin(k * PI) * (tall - 5) + abs(sin(x * 0.7 + tick)) * 1.5); at(x, h, i % 2 ? 2 : 3, i % 2 ? 3 : 2, k > 0.8 ? WHITE : k > 0.4 ? HOT : LINKS, k > 0.4 ? 0.6 + k : 0.1); }
+  at(c.d - 1, 2, 4, 4, BLOCK_LIT, 0.4); at(c.d, 3, 2, 2, WHITE, 1.4);
+  for (let i = 1; i <= 3; i++) at(c.d + (c.dir > 0 ? -1 : 1) * (3 + i * 3), 3, 3, 1, HOT, 0.9 - i * 0.25);
 }
 
 // ---- Effects in the arena ------------------------------------------------------------------------
@@ -553,9 +226,9 @@ export function drawMalakorEffects(rect, a, tick) {
 // Lights for the fight, in world space.
 export function malakorLights(a) {
   const F = ARENA.floor, out = [], FORGE = [1.0, 0.42, 0.14], EMBER = [1.0, 0.5, 0.2];
-  const slit = { x: a.x + a.face * 8, y: a.feet - 80 };
+  const slit = { x: a.x + a.face * 8, y: a.feet - 76 };
   if (a.alive) out.push({ x: slit.x, y: slit.y, radius: 34, color: EMBER, intensity: 0.7, shadow: false });
-  if (a.phase === 2 && a.alive) out.push({ x: a.x + a.face * 6, y: a.feet - 58, radius: 70, color: FORGE, intensity: 1.3, shadow: false });
+  if (a.phase === 2 && a.alive) out.push({ x: a.x + a.face * 4, y: a.feet - 48, radius: 70, color: FORGE, intensity: 1.3, shadow: false });
   if (a.state === "chargeTell" || a.state === "charge") out.push({ x: a.x + a.face * 36, y: a.feet - 24, radius: 60, color: EMBER, intensity: 1.2, shadow: false });
   if (a.state === "sweepTell") out.push({ x: a.x - a.face * 22, y: a.feet - 70, radius: 50, color: [1, 0.9, 0.75], intensity: 1.4 * (a.timer / M.sweep.tell), shadow: false });
   if (a.state === "slamTell" && a.target !== null) out.push({ x: a.target, y: F - 4, radius: 50, color: FORGE, intensity: 1.2 * (a.timer / a.tell), shadow: false });

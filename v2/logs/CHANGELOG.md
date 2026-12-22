@@ -1060,3 +1060,4 @@
 - The owner approved Midas-Vane's new look (2026-12-22).
 - 4.11: drew four looks for Malakor as options, in scratch copies. No game change. [Options](../docs/reviews/m04-keeper-malakor.md)
 - The owner picked a mix for Malakor (2026-12-22): the Executioner (A) with the Headsman's red hood (C), opening into the Furnace (B) in phase two.
+- 4.11: Malakor redrawn in every pose (`malakor-sculpt.js`, `malakor-art.js`): the Executioner in a red hood, opening into a furnace in phase two; a check of every drawn tick (`malakor-drawn.mjs`) and film strips (`malakor-strips.mjs`). Moves and timings unchanged. [Review](../docs/reviews/m04-keeper-malakor.md)

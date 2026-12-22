@@ -3,11 +3,14 @@
 import assert from "node:assert/strict";
 import { hitsBox, rect } from "../src/engine/physics.js";
 import { drawMalakor } from "../src/game/malakor-art.js";
+import { GEAR } from "../src/game/malakor-sculpt.js";
 import { ARENA, M, malakorBox } from "../src/game/malakor.js";
 import { Practice } from "../src/game/practice.js";
 import { malakorBot } from "./malakor-routes.mjs";
+import { malakorDrawn } from "./malakor-drawn.mjs";
 
-const CHAINISH = new Set(["0.4,0.4,0.48", "0.74,0.72,0.84", "0.14,0.14,0.18", "0.28,0.18,0.13", "0.46,0.32,0.22", "0.1,0.07,0.05", "0.52,0.5,0.64", "0.18,0.18,0.24", "0.86,0.82,0.94", "1,0.86,0.6", "1,0.96,0.9"]);
+// The hammer, the chain, the brand and the ink round them (4.11). Ink is left out of his body too, 1 px a side.
+const CARRIED = new Set(GEAR.map(c => c.join()));
 export function measureExtent() {
   const game = new Practice(() => {}, "cinder-anvil");
   game.player.place(56, ARENA.floor); game.player.b.facing = 1;
@@ -18,7 +21,7 @@ export function measureExtent() {
     if (!boss.revealed || boss.flash > 0) continue;
     let lo = Infinity, hi = -Infinity;
     drawMalakor((x, y, w, h, c, m) => {
-      if (CHAINISH.has(c.join()) || (m?.z ?? 0.15) < 0.145) return;
+      if (CARRIED.has(c.join()) || m.z !== 0.15) return;
       lo = Math.min(lo, x); hi = Math.max(hi, x + w);
     }, boss, game.tick);
     if (!Number.isFinite(lo)) continue;
@@ -44,5 +47,6 @@ export function extentChecks() {
     assert(!hitsBox(box, at(2)) && hitsBox(box, at(-1)), `Facing ${face > 0 ? "right" : "left"}, a Vessel 2 px behind his back is clear and one touching it is touched`);
     assert(hitsBox(rect(a.x - 32, a.b.y, 64, M.h), at(8)), "(The old 64 px box would have hurt a Vessel 8 px behind his back)");
   }
-  return { back: M.body.back, front: M.body.front, drawnBack: +by.ready.back[1].toFixed(1), drawnFront: +by.ready.front[1].toFixed(1) };
+  const picture = malakorDrawn();   // his second look, tick by tick (4.11)
+  return { picture, back: M.body.back, front: M.body.front, drawnBack: +by.ready.back[1].toFixed(1), drawnFront: +by.ready.front[1].toFixed(1) };
 }
