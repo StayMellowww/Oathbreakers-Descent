@@ -1,13 +1,13 @@
 # 5.6: Ending A, The Seal of Ash
 
-**Awaiting the owner's approval.** Pictures: [m05/ending-a](m05/ending-a). Play it: `/v2/?room=gate-hall&ending=a`, then Up at the gate.
+**Approved by the owner (2026-12-22).** Pictures: [m05/ending-a](m05/ending-a). Play it: `/v2/?room=gate-hall&ending=a`, then Up at the gate.
 
 ## What happens
 1. Vespera is dead, and the seal she fed goes dark. Up at the gate reads it, and offers **Step into the seal**, then asks again.
 2. The Vessel rises into the seal. The seven Sins leave it one by one and take the seven places round it. It turns to ash, and the gate shuts (8.3 s).
 3. Six short epilogue panels over the game's own rooms: the gate, Cassian, Maelis, Roland, Vespera's empty perch, the gate again. Roland's changes with the Confessions found and signed.
 4. The penance summary: time, deaths, Keepers, Confessions, the Relic given to each wing, the weapons forged.
-5. The title. **Continue wakes the Vessel at the shrine with Vespera alive again** and the ending recorded, so the same save can still free her (the plan's recommendation; the owner has not confirmed it).
+5. The title. **Continue wakes the Vessel at the shrine with Vespera alive again** and the ending recorded, so the same save can still free her (confirmed by the owner).
 
 The build plan said the Vessel steps into the Ring. It steps into the seal on the gate instead, whose seven places the Sins fill.
 

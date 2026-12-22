@@ -1085,3 +1085,4 @@
 - 5.5 built, awaiting the owner: Vespera's fight (`vespera.js`, `vespera-art.js`, `vespera-sculpt.js`, `tools/vespera-routes.mjs`), her death, her freeing with seven signed pages, the empty perch at seven locks, and `?signed=1` for practice. [Review](../docs/reviews/m05-vespera.md)
 - The owner approved 5.5 (2026-12-22). 5.6, Ending A, started.
 - 5.6 built, awaiting the owner: Ending A (`ending.js`, `ending-art.js`, `tools/ending-routes.mjs`): the choice at the gate, the sealing, the epilogue, the penance summary, the title again and Continue before Vespera. `?room=gate-hall&ending=a` for practice. [Review](../docs/reviews/m05-ending-a.md)
+- The owner approved 5.6 (2026-12-22), with Continue returning to before Vespera's fight. 5.7, the Archbishop's design, started.
