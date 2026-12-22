@@ -2,7 +2,7 @@
 
 ## The Long Case, in the game
 
-**Awaiting the owner's approval.** [Every pose in his hall](m04/keepers/obediah/final/poses.png) · [the claim](m04/keepers/obediah/final/claim.png) · [spent](m04/keepers/obediah/final/spent.png)
+**Approved by the owner (2026-12-21).** [Every pose in his hall](m04/keepers/obediah/final/poses.png) · [the claim](m04/keepers/obediah/final/claim.png) · [spent](m04/keepers/obediah/final/spent.png)
 
 Film strips, a frame every four ticks: [Key Sweep](m04/keepers/obediah/final/strip-sweep.png) · [Counterweight](m04/keepers/obediah/final/strip-weight.png) · [Hour Hand](m04/keepers/obediah/final/strip-hand.png) · [Stopped Hour](m04/keepers/obediah/final/strip-stopped.png) · [sleep](m04/keepers/obediah/final/strip-sleep.png) · [stagger](m04/keepers/obediah/final/strip-kneel.png) · [lowering](m04/keepers/obediah/final/strip-lowering.png) · [fall](m04/keepers/obediah/final/strip-fall.png)
 
