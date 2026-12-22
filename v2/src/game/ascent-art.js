@@ -4,7 +4,7 @@ import { LANTERN_RADIUS } from "./armory.js";
 import { hash } from "./materials.js";
 
 const NIGHT = [0.13, 0.11, 0.24], DAWN = [0.78, 0.62, 0.60], VOID = [0.03, 0.025, 0.06];
-const PHASES = [[[0.20, 0.15, 0.34], [0.42, 0.33, 0.56]], [[0.13, 0.20, 0.40], [0.32, 0.44, 0.64]], [[0.38, 0.24, 0.40], [0.72, 0.50, 0.56]], [[0.22, 0.20, 0.27], [0.42, 0.38, 0.44]]];
+const PHASES = [[[0.20, 0.15, 0.34], [0.42, 0.33, 0.56]], [[0.13, 0.20, 0.40], [0.32, 0.44, 0.64]], [[0.38, 0.24, 0.40], [0.72, 0.50, 0.56]], [[0.22, 0.20, 0.27], [0.42, 0.38, 0.44]], [[0.30, 0.29, 0.38], [0.56, 0.52, 0.58]], [[0.78, 0.62, 0.44], [0.98, 0.86, 0.62]]];
 const FACE = { gather: [0.30, 0.29, 0.40], still: [0.30, 0.29, 0.40], light: [0.62, 0.52, 0.30], fade: [0.52, 0.30, 0.36], beat: [0.26, 0.42, 0.52] };
 const LIP = { gather: [0.72, 0.70, 0.84], still: [0.72, 0.70, 0.84], light: [1.0, 0.88, 0.56], fade: [0.96, 0.62, 0.64], beat: [0.58, 0.88, 0.96] };
 export const RELIC_TONE = { lantern: [1.0, 0.72, 0.36], wings: [0.96, 0.92, 0.98], veil: [0.66, 0.44, 1.0], aegis: [0.62, 0.72, 0.92], censer: [0.98, 0.42, 0.28], chalice: [0.86, 0.26, 0.40], crown: [1.0, 0.82, 0.34] };
@@ -14,7 +14,7 @@ const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 export function paintSky(batch, room, camera, width, height) {
   const tall = room.height - height, up = room.sky.begins ? 0.6 + 0.4 * (1 - camera.y / tall) : room.sky.whole ? 0.6 : 1 - camera.y / tall;
   // Over his stage the sky counts his phases: violet night, deep blue, rose (5.9a).
-  const him = room.actors?.find(a => a.kind === "nehushtar"), tone = him && PHASES[Math.min(him.phase, 4) - 1];
+  const him = room.actors?.find(a => a.kind === "nehushtar"), tone = him && PHASES[Math.min(him.phase, 6) - 1];
   for (let i = 0; i < 12; i++) batch.rect(0, i * height / 12, width, height / 12, tone ? mix(tone[0], tone[1], i / 11) : mix(NIGHT, DAWN, Math.min(1, up * 0.8 + i / 12 * 0.2)));
   for (let i = 0; i < 40; i++) { // far shapes, so that rising and running can be felt
     const w = 20 + hash(i, 1) * 60, k = 0.15 + hash(i, 2) * 0.25, x = ((hash(i, 3) * 900 - camera.x * k) % 760 + 760) % 760 - 80, y = ((hash(i, 4) * 520 - camera.y * k) % 480 + 480) % 480 - 60;

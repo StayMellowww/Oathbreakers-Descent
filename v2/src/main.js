@@ -104,7 +104,7 @@ const ROOM_LABELS = {
   "door-passage": "The Passage Below · Up at the door: back to the Great Door · Up at the shrine to rest · Up at the scratched wall to read · East: the sealed gate",
   ascent: "The Ascent (grey) · Touch each light to take its Relic back · Second Jump in the air: Wings · Dash through violet curtains: Veil · Up at the shrine, then Up at the door",
   "last-stage": "The Archbishop's stage (grey) · Nehushtar · Cut him while he casts; ↑/W with Attack strikes upward · Dash through the curtain of fire · Both sides are open",
-  "last-climb": "The six platforms (grey) · Go up from the middle one: the void follows",
+  "last-climb": "The six stones (grey) · Nehushtar, from his fourth phase · Cut him from the stones beside him · Clock-hand walls: stand at the lit height · When the way opens, climb",
   ending: "The Seal of Ash",
   tearing: "Before the Sealed Gate",
   "gate-hall-failing": "Before the Sealed Gate · Vespera is dead and the seal is failing · ↑/W at the gate · West: the passage and its shrine",
@@ -199,6 +199,7 @@ function start() {
     document.querySelector("#boss-name small").textContent = f.title;
     bossBar.setAttribute("aria-label", `${f.name}'s health`);
     bossBox.classList.toggle("card", f.mode === "card");
+    bossBox.classList.toggle("speaking", Boolean(f.line) && f.mode === "bar"); // his words stand where his name was (5.9b)
     bossBox.classList.toggle("high", Boolean(f.high)); // over him, not across him (5.9a)
     bossBox.classList.toggle("overheated", f.overheated);
     bossFill.style.width = `${f.fill * 100}%`;

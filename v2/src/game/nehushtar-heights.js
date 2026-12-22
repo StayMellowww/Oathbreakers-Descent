@@ -1,0 +1,100 @@
+// Nehushtar above the broken stage (Milestone 5.9b; docs/design/ARCHBISHOP-FIGHT.md): six stones over the void, the
+// climb with him under it, two stones in the dawn, and the last blow. nehushtar.js holds his spells and calls this for
+// every phase from the fourth. `a.x0` is his middle and `a.y0` the hem of his robe, both in the room's own px.
+import { FADE_LINES as SAY, N, go, nehushtarStart, roll, spell } from "./nehushtar.js";
+
+// What his walls and curtains cross: from one side of the frame to the other, and down to the void.
+export const HEIGHTS = { left: 36, right: 612, top: 1060, floor: 1408 };
+export const H = {
+  rise: 150, say: 40, sink: 70, last: 260,
+  // Beside the six stones, in the gaps: each in reach of the stones at both its sides.
+  perches: [[136, 1340], [260, 1350], [392, 1350], [516, 1290]],
+  // The Hours: three heights, each with two stones to stand on.
+  bands: [[1306, 1362], [1250, 1298], [1194, 1242]], every: 132,
+  table: { tell: 90, life: 260 },
+  climb: { wait: 240, ray: { aim: 45, hold: 30, burn: 10, rest: 45, r: 4 }, pace: 1.1, under: 54 },
+  dawn: 110, summit: 276, two: [[252, 300], [388, 300]], stay: 140, coin: { every: 140, life: 80 },
+  held: 40, let: 300,
+};
+export const bandOf = feet => (feet > 1310 ? 0 : feet > 1240 ? 1 : 2);
+export function bandsFor(feet) { const b = bandOf(feet); return b === 0 ? [0, 1, 2] : b === 2 ? [2, 1, 0] : [1, 2, 1]; }
+export const stoneUnder = (game, x, feet) => game.room.sky?.stones.find(s => !s.shelf.absent && Math.abs(s.feet - feet) < 2 && x > s.x - 5 && x < s.x + s.w + 5);
+// The stone the Vessel stands on, or is over: the nearest below it.
+export function stoneFor(game) {
+  const p = game.player, six = game.room.sky.stones.filter(s => s.kind === "still");
+  return stoneUnder(game, p.x, p.feet) ?? six.reduce((m, s) => { const d = Math.hypot(s.x + s.w / 2 - p.x, s.feet - p.feet); return !m || d < m.d ? { s, d } : m; }, null).s;
+}
+
+export function perch(a, game) {
+  const p = game.player, all = a.phase >= 6 ? H.two : H.perches, can = all.filter(q => q[0] !== a.x0).sort((q, r) => Math.abs(q[0] - p.x) - Math.abs(r[0] - p.x));
+  return can[roll(a, Math.min(2, can.length))];
+}
+// Carried up from the broken stage: his health, his dice and what he has done.
+export function carry(a, was) { for (const k of ["hp", "lastHp", "seenHp", "seed", "told", "moves", "last", "staggers", "revealed", "maxHp"]) a[k] = was[k]; }
+
+// A fall must not land on teeth: the last footing moves to the nearest stone without them.
+function keepFooting(a, game) {
+  const table = a.spells.find(s => s.kind === "table"), f = game.safe; if (!table || !f) return;
+  const on = ([x0, x1, y]) => Math.abs(y - f.feet) < 2 && f.x > x0 - 4 && f.x < x1 + 4; if (!table.spans.some(on)) return;
+  const s = game.room.sky.stones.filter(q => q.kind === "still" && !table.spans.some(t => t[0] === q.x)).sort((q, r) => Math.abs(q.x + q.w / 2 - f.x) - Math.abs(r.x + r.w / 2 - f.x))[0];
+  game.safe = { x: s.x + s.w / 2, feet: s.feet };
+}
+
+// Everything his states do from the fourth phase on. Returns true when it has dealt with this one.
+export function thinkHeights(a, game) {
+  const p = game.player, sky = game.room.sky;
+  keepFooting(a, game);
+  switch (a.state) {
+    case "rise":
+      // The six stones take shape; he is below, and comes back up.
+      if (a.timer === 1) { game.room.sealed = true; sky.shut = true; }
+      if (a.timer === H.say) a.say = SAY[4];
+      if (a.timer >= H.rise) { a.say = null; [a.x0, a.y0] = perch(a, game); go(a, "gather"); game.cue("nehushtar-gather", { x: a.x0 }); }
+      return true;
+    case "gone":
+      if (a.timer >= N.gone) { [a.x0, a.y0] = perch(a, game); a.face = Math.sign(p.x - a.x0) || 1; go(a, "gather"); game.cue("nehushtar-gather", { x: a.x0 }); }
+      return true;
+    case "sink":
+      // The way up opens and he goes down into the void.
+      if (a.timer === 1) { sky.shut = false; game.cue("nehushtar-void", { x: a.x0 }); }
+      a.y0 += 0.4 + a.timer * 0.06;
+      if (a.timer >= H.sink) go(a, "follow");
+      return true;
+    case "follow": {
+      const C = H.climb, k = C.ray;
+      if (a.timer >= C.wait) sky.begun = true;
+      a.x0 += Math.max(-C.pace, Math.min(C.pace, Math.max(110, Math.min(530, p.x)) - a.x0)); a.y0 = sky.line + C.under; a.face = Math.sign(p.x - a.x0) || a.face;
+      if (a.timer >= 40 && !a.spells.length && p.hp > 0) { a.moves.push({ move: "ray", tick: game.tick, phase: 5 }); a.spells.push(spell("ray", a, game)); game.cue("nehushtar-ray-tell", { x: a.x0 }); }
+      if (p.b.grounded && p.feet <= H.summit) { a.phase = 6; a.spells = []; a.cuts = []; a.staggered = true; go(a, "dawn"); game.cue("nehushtar-beat", { x: a.x0 }); }
+      return true;
+    }
+    case "dawn":
+      if (a.timer === 14) a.say = SAY[6];
+      if (a.timer === 20) [a.x0, a.y0] = H.two.reduce((m, q) => (Math.abs(q[0] - p.x) > Math.abs(m[0] - p.x) ? q : m));
+      if (a.timer >= H.dawn) { a.say = null; go(a, "gather"); game.cue("nehushtar-gather", { x: a.x0 }); }
+      return true;
+    case "hang": case "cast":
+      if (a.phase < 6) return false;
+      if (a.state === "hang") go(a, "cast");
+      if (a.timer >= H.stay) { go(a, "fold"); game.cue("nehushtar-fold", { x: a.x0 }); }
+      else if (!a.spells.length && p.hp > 0 && game.tick - (a.coinAt ?? -999) >= H.coin.every) { a.coinAt = game.tick; nehushtarStart(a, "tithe", game); }
+      return true;
+    case "held":
+      // Seven hands hold him still. Nothing hurries the Vessel now; a fall costs nothing.
+      a.spells = []; sky.gentle = true; sky.kind = true;
+      return true;
+    case "let":
+      if (a.timer === 60) game.cue("nehushtar-let", { x: a.x0 });
+      if (a.timer === H.let) game.endFight?.();
+      return true;
+    default: return false;
+  }
+}
+// His health never simply runs out. At the end of it he is held; and then one more cut, whatever it is worth.
+export function nehushtarHolds(a, game) {
+  if (a.phase < 6) { a.hp = a.lastHp = 1; return true; }
+  a.hp = a.lastHp = a.seenHp = 1; a.spells = []; a.say = null;
+  if (a.state === "held") { a.hp = a.lastHp = a.seenHp = 0.001; go(a, "let"); game.cue("nehushtar-last", { x: a.x0 }); }
+  else if (a.state !== "let") { go(a, "held"); game.cue("nehushtar-held", { x: a.x0 }); }
+  return true;
+}

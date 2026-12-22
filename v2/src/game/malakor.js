@@ -334,6 +334,6 @@ export function bossFrame(game) {
   if (a.state === "freed") return a.timer > 540 ? null : { mode: "line", name, title, fill: 0, overheated: false, line: a.freeLine };
   if (a.state === "freeing" || (!a.revealed && a.say)) return { mode: "line", name, title, fill: 0, overheated: false, line: a.say };
   if (a.state === "defeated") return game.tick - a.defeatedAt >= LINE_DELAY ? { mode: "line", name, title, fill: 0, overheated: false, line } : { mode: "bar", name, title, fill: 0, overheated: true };
-  if (!a.revealed) return null;
+  if (!a.revealed || a.state === "let") return null;
   return { name, title, high: a.kind === "nehushtar", ...(a.say ? { line: a.say } : {}), mode: game.tick - a.revealed < CARD_TICKS ? "card" : "bar", fill: Math.max(0, a.hp / a.maxHp), overheated: a.phase >= 2 };
 }

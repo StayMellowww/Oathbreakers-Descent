@@ -74,6 +74,7 @@ export const ASCENT_ROOMS = {
       ],
       relics: [], curtains: [], blades: [],
     },
+    actors: [{ id: "nehushtar", kind: "nehushtar", x: 320, feet: 1340, face: -1 }],
   },
 };
 for (const layout of Object.values(ASCENT_ROOMS)) Object.assign(layout, { climbs: [], keepClear: [], dripless: true });
@@ -109,6 +110,8 @@ export function stepSky(game) {
   if (!sky) return;
   sky.age++;
   for (const s of sky.stones) {
+    // While he holds the six stones the way up is not there (5.9b).
+    if (sky.shut && s.feet < sky.begins) { s.form = 0; s.shelf.absent = 1; continue; }
     if (s.kind === "still") { if (s.feet > sky.line) s.shelf.absent = 1; continue; }
     const near = nearest(s, player), seen = s.kind === "light" ? player.has("lantern") && near <= LANTERN_RADIUS : near <= s.reach;
     if (s.kind === "light") s.form = Math.max(0, Math.min(1, s.form + (seen ? 1 : -1) / GATHER));
@@ -157,7 +160,7 @@ export function skyFall(game) {
   else if (sky.void === undefined) sky.line = foot + VOID_DROP;
   const a = player.action, dashing = a?.kind === "dash" && a.shadow && a.age > DASH_FREEZE;
   if (!dashing) for (const c of sky.curtains) if (b.x < c.x + 2 && b.x + b.w > c.x - 2 && b.y < c.y1 && b.y + b.h > c.y0) return { line: player.feet, gentle: sky.gentle, curtain: true };
-  return player.feet > sky.line + 6 ? { line: sky.line, gentle: sky.gentle } : null;
+  return player.feet > sky.line + 6 ? { line: sky.line, gentle: sky.gentle, free: sky.kind } : null;
 }
 
 // A Relic comes back: its ability, a Ward or two, and its Soul.

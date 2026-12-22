@@ -6,6 +6,7 @@ import { midasStart } from "../src/game/midas.js";
 import { ARENA as ignisArena, ignisStart } from "../src/game/ignis.js";
 import { vesperaStart } from "../src/game/vespera.js";
 import { N as NEHUSHTAR, nehushtarStart } from "../src/game/nehushtar.js";
+import { H as HEIGHTS_H } from "../src/game/nehushtar-heights.js";
 import { startTearing } from "../src/game/tearing.js";
 import { V as voragV, voragStart } from "../src/game/vorag.js";
 import { ARENA as syrinxArena, syrinxStart } from "../src/game/syrinx.js";
@@ -300,6 +301,23 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       // tearing:<age> plays the tearing-out (5.9a) to that tick, or one tick past its end to the Ascent.
       game.enter("gate-hall"); game.campaign.vespera = "freed"; game.enter("gate-hall"); player.place(480, 312); startTearing(game);
       for (let i = 0; i < Number(name.split(":")[1]); i++) game.step({ move: 0 });
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("high:")) {
+      // high:<attack|state>:<ticks>:<stone>[:q<perch>] plays the second half of his fight (5.9b) to that tick, the Vessel
+      // kept whole on stone 0-5 of the six, on a stone of the climb (ray), or on the summit's (coin, held, let).
+      const [, move, ticks, on, ...flags] = name.split(":"), n = Number(on), perch = Number(flags.find(f => /^q\d$/.test(f))?.slice(1) ?? 0), top = ["coin", "held", "let", "dawn"].includes(move);
+      game.shrine = null; game.enter("last-climb"); for (let i = 0; i < 3; i++) game.step({ move: 0 });
+      const a = game.room.actors.find(m => m.kind === "nehushtar"), sky = game.room.sky, s = sky.stones[n], hold = () => { s.form = 1; s.shelf.absent = 0; player.hp = 8; player.invul = 2; player.b.vx = 0; player.place(s.x + s.w / 2, s.feet); game.safe = { x: player.x, feet: s.feet }; };
+      hold(); const at = (top ? HEIGHTS_H.two : HEIGHTS_H.perches)[perch];
+      if (move !== "rise") Object.assign(a, { state: "hang", timer: 0, x0: at[0], y0: at[1], seed: 7, staggered: true });
+      if (top) { for (const o of sky.stones.slice(-2)) { o.form = 1; o.shelf.absent = 0; } Object.assign(sky, { shut: false, begun: true, line: HEIGHTS_H.summit + 60 }); a.phase = 6; a.hp = a.lastHp = a.seenHp = 200; if (move === "held" || move === "let") { a.hp = -5; game.step({ move: 0 }); if (move === "let") { for (let i = 0; i < 100; i++) game.step({ move: 0 }); a.hp -= 5; } } else if (move === "dawn") { a.state = "dawn"; a.timer = 0; } }
+      else if (move === "ray") { Object.assign(sky, { shut: false, begun: true, line: s.feet + 70 }); a.phase = 5; a.state = "follow"; a.timer = 39; a.hp = a.lastHp = a.seenHp = 260; a.x0 = 320; for (const o of sky.stones.slice(6)) if (Math.abs(o.feet - s.feet) < 190) o.form = 1; }
+      else if (move !== "rise") { hold(); nehushtarStart(a, move, game); a.state = "cast"; }
+      for (let i = 0; i < Number(ticks); i++) { hold(); game.step({ move: 0 }); }
+      camera.reset(game.room, player);
       test.drawing = renderer.draw(game);
       collectErrors();
       return;
@@ -777,7 +795,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         : scene === "syrinx-burst" ? "syrinx:burst:burst:2:250:crowd2" : syrinx ? "syrinx:glass:gone:2:250:p2:crowd3:mask-west"
         : scene === "gluttony-claim" ? "story:gullet-vault:70:312:w2:claim0" : scene === "lust-claim" ? "story:heart-forge:230:312:w6:claim0" : scene === "envy-claim" ? "story:shattered-hall:260:312:w5:claim0" : scene === "sloth-claim" ? "story:dormitory:300:312:w3:claim0"
         // Nehushtar (5.9a): the second phase live from the Table, and the tearing-out from his wings opening.
-        : scene === "nehushtar" ? "nehushtar:table:4:220:p2" : scene === "tearing" ? "tearing:1040"
+        : scene === "nehushtar" ? "nehushtar:table:4:220:p2" : scene === "tearing" ? "tearing:1040" : scene === "high" ? "high:hours:60:3:q2"
         : scene === "beyond" ? "hub:door-passage:430:296" : scene === "beyond-hall" ? "hub:gate-hall:320:312"
         : scene === "gardens" ? "hub:mirror-court:480:264" : scene === "gardens-hall" ? "hub:shattered-hall:240:312"
         // The Gardens' enemies, live (4.8c).

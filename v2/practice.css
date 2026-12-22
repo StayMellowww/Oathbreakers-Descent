@@ -199,6 +199,7 @@ html.capture header, html.capture footer { display: none; }
 /* The card: larger, high in the frame, then it settles into the bar. */
 #boss.card { bottom: calc(var(--pb, 0px) + var(--u, 2px) * 200); }
 #boss.card.high { bottom: calc(var(--pb, 0px) + var(--u, 2px) * 308); }
+#boss.speaking #boss-name { visibility: hidden; }
 #boss.card #boss-name { font-size: 1.9em; }
 #boss.card #boss-name small { display: block; font-size: 0.5em; margin-top: calc(var(--u, 2px) * 2); }
 #boss.card #boss-bar { opacity: 0; }

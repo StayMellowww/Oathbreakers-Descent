@@ -994,6 +994,9 @@ async function capture() {
     ["tear-wings", "The tearing-out: her wings", "tearing:950"],
     ["tear-open", "The tearing-out: six wings open", "tearing:1200"],
     ["tear-floor", "The tearing-out: the floor goes", "tearing:1484"],
+    ["high-hands", "Seven hands", "nehushtar:broken:150:240:p3"], ["high-down", "Drawn down", "nehushtar:broken:215:240:p3"], ["high-rise", "Six stones", "high:rise:100:2"],
+    ["high-halo", "The Halo over the stones", "high:halo:34:1:q0"], ["high-host", "The False Host", "high:host:46:2:q1"], ["high-hours", "The Hours: three heights", "high:hours:120:1:q2"], ["high-veil", "The Veil of Fire", "high:veil:120:3:q1"], ["high-tithe", "The Tithe", "high:tithe:70:4:q3"], ["high-table", "The Table: one stone", "high:table:110:2:q2"],
+    ["high-ray-tell", "The climb: the ray stops", "high:ray:60:12"], ["high-ray", "The climb: the ray burns", "high:ray:80:12"], ["high-dawn", "The last two", "high:dawn:70:21"], ["high-coin", "One coin", "high:coin:60:21:q1"], ["high-held", "Held by the seven", "high:held:140:21:q0"], ["high-let-1", "The wings let go", "high:let:90:21:q0"], ["high-let-2", "What was left", "high:let:170:21:q0"],
     ["nehu-gather", "Gathering, the halo first", "nehushtar:gather:10:200"],
     ["nehu-reveal", "His name", "nehushtar:reveal:70:212"],
     ["nehu-halo-tell", "The Stolen Halo: the lines", "nehushtar:halo:26:240"],
@@ -1134,7 +1137,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["nehushtar", "tearing", "vespera", "beyond", "beyond-hall", "ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "gluttony-claim", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["high", "nehushtar", "tearing", "vespera", "beyond", "beyond-hall", "ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "gluttony-claim", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { beyond: "hub:door-passage:430:296", "beyond-hall": "hub:gate-hall:320:312", ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -1150,7 +1153,7 @@ async function capture() {
     "maw-crawler": "hub:rib-walk:540:296", "maw-leech": "hub:cistern-steps-foot:520:320:dry",
     maw: "hub:rib-walk:600:296", "maw-drain": "hub:cistern-steps-foot:492:152:pull2",
     // Ignis, phase two and live from Votive Hands; and the great heart opening.
-    nehushtar: "nehushtar:table:4:220:p2", tearing: "tearing:1040",
+    high: "high:hours:60:3:q2", nehushtar: "nehushtar:table:4:220:p2", tearing: "tearing:1040",
     vespera: "vespera:burn:burnTell:20:360:p2", vorag: "vorag:bite:biteTell:2:106", "vorag-draught": "vorag:draught:draughtTell:2:110:p2",
     ignis: "ignis:hands:handsTell:2:250:p2", "ignis-open": "ignis:open:open:2:250",
     // Syrinx, phase two and live from Through the Glass, three reflections standing.

@@ -270,6 +270,14 @@ export const FOLEY = {
   "nehushtar-teeth": (a) => { a.hiss(2400, 300, .22, .16); a.tone(120, .16, 0, .16, "square", a.combat); a.tone(80, .16, .03, .2, "sine", a.combat); },
   "nehushtar-stagger": (a) => { a.glide(392, 98, .12, 0, .5, "triangle"); a.hiss(2200, 260, .18, .4); a.tone(1480, .05, .02, .5, "sine", a.combat); },
   "nehushtar-beat": (a) => { for (const [i, hz] of [147, 220, 311].entries()) a.tone(hz, .08, i * .04, 1.5, "sine", a.combat); a.tone(49, .2, 0, 1.6, "sine", a.combat); a.hiss(1600, 200, .14, .7); },
+  // Seven hands, seven voices; the void; the ray; and the end of him (5.9b).
+  "nehushtar-hands": (a) => { for (const [i, hz] of [330, 392, 440, 494, 523, 587, 659].entries()) { a.tone(hz, .07, i * .11, 1.8, "sine", a.combat); a.tone(hz / 2, .05, i * .11, 1.8, "triangle", a.combat); } },
+  "nehushtar-void": (a) => { a.tone(36, .28, 0, 2.4, "sine", a.combat); a.hiss(90, 700, .16, 2.2); },
+  "nehushtar-ray-tell": (a) => { a.glide(330, 660, .05, 0, .75, "sine"); },
+  "nehushtar-ray": (a) => { a.hiss(7000, 1800, .2, .2); a.tone(880, .08, 0, .2, "triangle", a.combat); },
+  "nehushtar-held": (a) => { for (const [i, hz] of [330, 392, 440, 494, 523, 587, 659].entries()) a.tone(hz, .06, i * .05, 2.6, "sine", a.combat); a.hiss(2400, 300, .16, .8); },
+  "nehushtar-last": (a) => { a.hiss(6400, 400, .26, .3); a.tone(98, .2, 0, .9, "sine", a.combat); },
+  "nehushtar-let": (a) => { a.hiss(700, 6000, .12, 2.4); for (const [i, hz] of [294, 440, 587, 880].entries()) a.tone(hz, .06, i * .3, 3, "sine", a.combat); },
   "nehushtar-break": (a) => { a.tone(41, .3, 0, 2, "sine", a.combat); a.hiss(3000, 90, .3, 1.6); for (let i = 0; i < 9; i++) a.tone(180 + (i * 61 % 140), .06, .1 + i * .13, .08, "square", a.combat); },
   // The tearing-out: iron giving way, a grip, seven notes each lower than the last, and the floor.
   "nehushtar-gate": (a) => { a.glide(70, 44, .2, 0, 2, "sawtooth"); for (let i = 0; i < 8; i++) a.tone(250 + (i * 47 % 110), .06, i * .22, .12, "square", a.combat); a.hiss(900, 200, .16, 1.8); },

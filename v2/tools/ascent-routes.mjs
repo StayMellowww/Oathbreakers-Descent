@@ -122,7 +122,8 @@ export function ascentRoute() {
 }
 
 export function climbRoute() {
-  const g = new Practice(() => {}, "last-climb"), S = g.room.sky.stones, by = (x, feet) => find(g, x, feet), ys = new Set(), lines = [];
+  const g = new Practice(() => {}, "last-climb"); g.room.actors.length = 0; // the hops alone; the fight is nehushtar-heights-routes.mjs
+  const S = g.room.sky.stones, by = (x, feet) => find(g, x, feet), ys = new Set(), lines = [];
   const base = g.step.bind(g); g.step = i => { const r = base(i); ys.add(Math.round(g.camera.y)); lines.push(g.room.sky.line); return r; };
   let at = by(288, 1352); const hp = g.player.hp;
   const to = s => { go(g, "last-climb", at, s, ALL); at = s; };

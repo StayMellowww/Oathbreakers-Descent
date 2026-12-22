@@ -329,7 +329,7 @@ export function paintGreybox(batch, game, width, height) {
   if (room.returnGuide) paintReturnGuide(rect, room.returnGuide);
   if (room.target?.hp > 0) paintTarget(rect, room.target);
   paintPlayer();
-  for (const a of room.actors ?? []) if (a.kind === "nehushtar") { drawNehushtarEffects(rect, a, game.tick); drawBreaking(rect, a); }
+  for (const a of room.actors ?? []) if (a.kind === "nehushtar") { drawNehushtarEffects(rect, a, game.tick, camera.y); drawBreaking(rect, a); }
   if (room.sky) paintSkyFront(rect, game, width, height);
   if (game.debug) {
     for (const tile of room.drawSolids) outline(rect, tile, palette.metal);

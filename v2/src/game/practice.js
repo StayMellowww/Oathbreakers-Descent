@@ -14,6 +14,7 @@ import { stepHazards } from "./hazards.js";
 import { commitEnding, endingVeil, startEpilogue, startSealing, stepEnding } from "./ending.js";
 import { canFree, vesperaFree } from "./vespera.js";
 import { startTearing, stepTearing, tearingReady, tearingVeil } from "./tearing.js";
+import { carry } from "./nehushtar-heights.js";
 import { armFor, firmUnder, skyFall, stepSky } from "./ascent.js";
 import { FORGED_LINE, FORGING, forgeTopic } from "./forge.js";
 import { SAINT, emptyNiche, pageConversation, pageTitle, presentTopics, saintAt } from "./confessions.js";
@@ -224,9 +225,17 @@ export class Practice {
     this.save();
   }
 
-  // Nehushtar's stage breaks under him (5.9a). Until the fall is built (5.9b) it is a dark door to the six stones.
+  // Nehushtar's stage breaks under him and the six stones take shape under the Vessel (5.9b): the same fight, carried up.
   breakStage() {
-    this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT * 2, then: () => { this.room.sealed = false; this.travel(this.room.doors.find(d => d.to === "last-climb")); } };
+    this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT * 2, then: () => {
+      const was = this.room.actors.find(a => a.kind === "nehushtar"), { hp, soul } = this.player;
+      this.room.sealed = false; this.travel(this.room.doors.find(d => d.to === "last-climb"));
+      Object.assign(this.player, { hp, soul }); if (was) carry(this.room.actors.find(a => a.kind === "nehushtar"), was);
+    } };
+  }
+  // He is gone. Until Ending B is built (5.10) the dawn fades, and the Vessel wakes at the shrine beside his stage.
+  endFight() {
+    this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT * 4, then: () => { this.room.sealed = false; this.wonLast = this.tick; this.travel({ to: "ascent", door: 1 }); } };
   }
 
   // Keepers fallen: the story's kills, or the practice build's wins this session.
@@ -606,7 +615,7 @@ export class Practice {
   drown(pool) {
     const player = this.player;
     this.splash = { x: player.x, line: pool.line, tick: this.tick };
-    player.hp = Math.max(pool.gentle ? 1 : 0, player.hp - 1);
+    player.hp = Math.max(pool.gentle ? 1 : 0, player.hp - (pool.free ? 0 : 1));
     this.cue("splash");
     if (player.hp <= 0) return;
     const facing = player.b.facing;
