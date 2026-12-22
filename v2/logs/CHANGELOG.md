@@ -1041,3 +1041,4 @@
 - The owner approved 4.10e (2026-12-21), the nine-blow rule included, and the 4.10f sound batch (about $1.24).
 - 4.10f: built the Osseous Maw's sounds: Vorag's theme (lifting as the tide comes in), sixteen recorded effects and a bed in six rooms. The cistern's lever, the Greatsword's filled groove and the Ward its bite gives back are now heard. [Review](../docs/reviews/m04-maw-cues.md)
 - **Shared (4.10f):** a Keeper's theme can take the room's bed into its silence (`still` in `MUSIC_BOSS`). Only Vorag's does.
+- The owner approved 4.10f (2026-12-21) and the start of the Maw wing review.

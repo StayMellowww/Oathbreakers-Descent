@@ -1,6 +1,6 @@
 # Review: the Osseous Maw's sounds and Vorag's theme (4.10f, 2026-12-21)
 
-**Waiting for the owner's approval.** Step 4.10f of [M4-BUILD](../design/M4-BUILD.md), built like the Sanctum's 4.9f ([review](m04-sanctum-cues.md)). The owner approved the FAL batch on 2026-12-21 ("Approved"). At the listed rates it comes to about $1.24, as estimated. The prompts, picks and processing are in [assets/audio/README.md](../../assets/audio/README.md#milestone-410f-the-osseous-maw-and-vorag).
+**The owner approved 4.10f (2026-12-21).** Step 4.10f of [M4-BUILD](../design/M4-BUILD.md), built like the Sanctum's 4.9f ([review](m04-sanctum-cues.md)). The owner approved the FAL batch on 2026-12-21 ("Approved"). At the listed rates it comes to about $1.24, as estimated. The prompts, picks and processing are in [assets/audio/README.md](../../assets/audio/README.md#milestone-410f-the-osseous-maw-and-vorag).
 
 ## What was built
 
