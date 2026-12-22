@@ -81,8 +81,8 @@ function go(g, id, from, to, relics) {
   return h;
 }
 
-export function ascentRoute() {
-  const g = new Practice(() => {}, "ascent"), have = [], marks = [], hops = { jump: 0, second: 0, dash: 0 };
+export function ascentRoute(g = new Practice(() => {}, "ascent")) {
+  const have = [], marks = [], hops = { jump: 0, second: 0, dash: 0 };
   const S = g.room.sky.stones, firm = (x, feet, w) => ({ x, feet, w, kind: "stone" });
   const mark = label => marks.push({ label, x: Math.round(g.player.x), feet: g.player.feet, wards: g.player.hp, tick: g.tick });
   let at = firm(40, 1080, 128);

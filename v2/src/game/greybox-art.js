@@ -1,6 +1,7 @@
 import { paintRing } from "./ring-art.js";
 import { paintHub } from "./hub-art.js";
 import { ACTOR_ART, paintQuarry } from "./quarry-art.js";
+import { paintOutside } from "./outside-art.js";
 import { vesselHidden } from "./ending-art.js";
 import { VESSEL_PALETTE, VesselRig, drawVessel, drawVesselEffects, vesselFittings } from "./vessel-rig.js";
 import { chakram } from "./greed-art.js";
@@ -294,6 +295,7 @@ export function paintGreybox(batch, game, width, height) {
   };
   // Lit rooms have their own art module and return a lighting record; the grey box stays unlit.
   if (room.art === "ring") return paintRing({ batch, rect, game, lips: exposedLips(room), paintPlayer });
+  if (room.art === "outside") return paintOutside({ batch, rect, game, paintPlayer });
   if (room.art === "hub") return paintHub({ batch, rect, game, lips: exposedLips(room), paintPlayer });
   if (room.art === "quarry" || room.art === "spire" || room.art === "vault" || room.art === "cloister" || room.art === "gardens" || room.art === "sanctum" || room.art === "maw" || room.art === "beyond") return paintQuarry({ batch, rect, game, lips: exposedLips(room), paintPlayer });
   if (room.sky) paintSky(batch, room, camera, width, height); else paintDepth(batch, x, y, width, height);

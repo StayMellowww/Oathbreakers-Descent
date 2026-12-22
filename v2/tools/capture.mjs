@@ -528,6 +528,16 @@ async function capture() {
     ["ending-panel-5", "Epilogue 5", "ending:epilogue:4"],
     ["ending-panel-6", "Epilogue 6", "ending:epilogue:5"],
     ["ending-summary", "The penance summary", "ending:summary:0"],
+    ["road-crack", "The Ring cracks", "road:ring:140"],
+    ["road-shatter", "The Ring breaks", "road:ring:178"],
+    ["road-dark", "The Sins go out", "road:ring:340"],
+    ["road-door", "Out of the door", "road:walk:200"],
+    ["road-cassian", "Brother Cassian", "road:walk:440"],
+    ["road-maelis", "Sister Maelis", "road:walk:830"],
+    ["road-roland", "Sir Roland", "road:walk:1210"],
+    ["road-vespera", "Vespera", "road:walk:1600"],
+    ["road-end", "The road goes on", "road:leave:110"],
+    ["road-summary", "Oathbreaker", "road:summary:0"],
     ["ending-summary-full", "The penance summary at its longest", "ending:summary:0:s7:forged"],
     ["vespera-dormant", "Before: her back to the door, a hand on the bars", "vespera:dormant:dormant:20:90"],
     ["vespera-plead", "The reveal: she asks", "vespera:reveal:reveal:60:150"],
@@ -1137,7 +1147,7 @@ async function capture() {
     }
   }
 
-  const profileScene = ["high", "nehushtar", "tearing", "vespera", "beyond", "beyond-hall", "ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "gluttony-claim", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileScene = ["road", "high", "nehushtar", "tearing", "vespera", "beyond", "beyond-hall", "ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "gluttony-claim", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
   const profileStage = { beyond: "hub:door-passage:430:296", "beyond-hall": "hub:gate-hall:320:312", ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
@@ -1153,7 +1163,7 @@ async function capture() {
     "maw-crawler": "hub:rib-walk:540:296", "maw-leech": "hub:cistern-steps-foot:520:320:dry",
     maw: "hub:rib-walk:600:296", "maw-drain": "hub:cistern-steps-foot:492:152:pull2",
     // Ignis, phase two and live from Votive Hands; and the great heart opening.
-    high: "high:hours:60:3:q2", nehushtar: "nehushtar:table:4:220:p2", tearing: "tearing:1040",
+    road: "road:walk:1000", high: "high:hours:60:3:q2", nehushtar: "nehushtar:table:4:220:p2", tearing: "tearing:1040",
     vespera: "vespera:burn:burnTell:20:360:p2", vorag: "vorag:bite:biteTell:2:106", "vorag-draught": "vorag:draught:draughtTell:2:110:p2",
     ignis: "ignis:hands:handsTell:2:250:p2", "ignis-open": "ignis:open:open:2:250",
     // Syrinx, phase two and live from Through the Glass, three reflections standing.

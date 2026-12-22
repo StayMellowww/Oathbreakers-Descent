@@ -32,5 +32,5 @@ export function drawEnding(rect, game) {
   if (at.shut > 0) { const f = 1 - clamp((e.age - s.shut) / 60), r = (R + 5) + (1 - f) * 60; for (let i = 0; i < 120; i++) { const a = i / 120 * Math.PI * 2; rect(X + Math.cos(a) * r, Y + Math.sin(a) * r, 2, 1, PALE, { z: 0.137, e: 1.3 * f }); } }
 }
 // The Vessel is drawn by the seal, or is not there at all.
-export const vesselHidden = game => Boolean(game.ending) && (game.ending.stage !== "sealing" || sealingAt(game.ending).ash > 0.5);
+export const vesselHidden = game => Boolean(game.ending) && !game.ending.outside && (game.ending.stage !== "sealing" || sealingAt(game.ending).ash > 0.5);
 export const endingLights = game => (game.ending && game.room.id === "gate-hall" ? [{ x: X, y: Y, radius: 90, color: PALE, intensity: game.ending.stage === "sealing" ? 0.3 + 0.5 * sealingAt(game.ending).up : 0.3, shadow: false }] : []);

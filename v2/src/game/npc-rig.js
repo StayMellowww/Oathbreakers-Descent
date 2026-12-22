@@ -170,14 +170,15 @@ function maelis(g, { tick, near }) {
   for (const [bx, by] of [[4.4, -5], [4.6, -4], [4.2, -3]]) g.d(bx, by + breathe, "bead");
 }
 
-function vespera(g, { tick, loss }) {
+// `bare`: on the road (5.10), her wings gone and the collar off.
+function vespera(g, { tick, loss, bare = false }) {
   const sway = Math.sin(tick / 70);
   const droop = sway * 0.8;
   // Back wing: a long fold drooping to her heels, its lower edge scalloped into feathers.
   const wing = [[-1, -21], [-4.6, -25 + droop * 0.3], [-9, -24 + droop * 0.5], [-11.6, -17 + droop], [-12, -9 + droop], [-11, -3], [-9.6, -5.4 + droop], [-8.4, -2.6], [-7, -6], [-5.6, -4], [-4.4, -9], [-2.6, -14]];
-  g.p(wing, "vf");
-  for (const [a, b] of [[[-3.6, -20], [-10.6, -8 + droop]], [[-6, -23], [-11.4, -15 + droop]]]) g.s(a, b, "vl");
-  for (const [x, y] of [[-12, -9 + droop], [-11.6, -7 + droop], [-11, -3], [-10.6, -4], [-8.4, -3], [-7.8, -4], [-5.6, -4], [-5.2, -5.4]]) g.o(x, y, "vg"); // gold feather tips
+  if (!bare) g.p(wing, "vf"); else for (const y of [-19, -17]) g.s([-2.4, y], [-4.6, y - 1.4], "vf"); // what is left of them
+  if (!bare) for (const [a, b] of [[[-3.6, -20], [-10.6, -8 + droop]], [[-6, -23], [-11.4, -15 + droop]]]) g.s(a, b, "vl");
+  if (!bare) for (const [x, y] of [[-12, -9 + droop], [-11.6, -7 + droop], [-11, -3], [-10.6, -4], [-8.4, -3], [-7.8, -4], [-5.6, -4], [-5.2, -5.4]]) g.o(x, y, "vg"); // gold feather tips
   g.p([[-2.6, -19], [2.6, -19], [4.4, -6], [5.6, 0], [-6, 0], [-4, -6]], "vr");         // gown
   for (let x = -6; x <= 5; x++) { g.o(x, -1, "vg"); if ((x + 7) % 3) g.o(x, -2, "vg"); } // the gold hem
   const shake = loss >= 5 ? (Math.floor(tick / 3) % 2 ? 0.4 : -0.4) : 0;
@@ -190,8 +191,8 @@ function vespera(g, { tick, loss }) {
   g.p([[head[0] - 1.6, head[1] - 2.4], [head[0] + 3.6, head[1] - 2.2], [head[0] + 1.6, head[1] - 0.6], [head[0] - 1, head[1] + 1.4]], "vh"); // fringe
   g.o(head[0] + 2, head[1] + 1, "ve"); g.o(head[0] + 3, head[1] + 1, "ve");
   // The black iron collar, a cold light in its seam, a short length of its chain hanging down her front.
-  for (let x = -1; x <= 3; x++) { g.o(x, -18.6, "vi"); g.o(x, -17.6, "vi"); }
-  g.o(1, -17.6, "vc"); g.o(2, -17.6, "vc"); for (let k = 0; k < 4; k++) g.o(3, -16.6 + k * 1.6, k % 2 ? "vc" : "vk");
+  if (!bare) for (let x = -1; x <= 3; x++) { g.o(x, -18.6, "vi"); g.o(x, -17.6, "vi"); }
+  if (!bare) { g.o(1, -17.6, "vc"); g.o(2, -17.6, "vc"); for (let k = 0; k < 4; k++) g.o(3, -16.6 + k * 1.6, k % 2 ? "vc" : "vk"); }
   // A broken halo, tilted, behind the head.
   const hc = [head[0] - 1.8, head[1] - 4.4 + sway * 0.4];
   for (let a = 0; a < Math.PI * 2; a += 0.12) {
@@ -271,10 +272,10 @@ function outline(cells, body) {
 // The figure's world position and facing for this tick.
 export function figurePlace(npc, player) {
   const f = FIGURES[npc.id] ?? { dx: 0, work: npc.face ?? 1 };
-  const x = npc.x + f.dx, feet = npc.feet - (f.rise ?? 0);
+  const x = npc.x + f.dx, feet = npc.feet - (npc.free ? 0 : f.rise ?? 0);
   const near = player && Math.abs(player.x - x) < NOTICE && Math.abs(player.feet - npc.feet) < 40;
-  const face = near ? (player.x >= x ? 1 : -1) : f.work;
-  return { x, feet, face, near, top: feet - (f.height ?? 20) };
+  const face = npc.look ?? (near ? (player.x >= x ? 1 : -1) : f.work);
+  return { x, feet, face, near: near || Boolean(npc.free), top: feet - (f.height ?? 20) };
 }
 
 // Figures sit on the actor layer (depth 0.15) with the Vessel, so its personal light, which never
@@ -285,7 +286,7 @@ export function drawNpc(rect, npc, { tick, player, talking = false, loss = 0, z 
   const near = place.near || talking;
   const working = !near;
   const g = grid();
-  const info = DRAW[npc.id]?.(g, { tick, near, working, loss, toward: place.face }) ?? {};
+  const info = DRAW[npc.id]?.(g, { tick, near, working, loss, bare: npc.bare, toward: place.face }) ?? {};
   const shade = sculpt(g.cells, g.body, g.at, g.layer);
   for (const [i, tone] of shade) g.cells[i] = [g.cells[i], tone];
   outline(g.cells, g.body);
@@ -316,7 +317,7 @@ export function drawNpc(rect, npc, { tick, player, talking = false, loss = 0, z 
     }
   }
   // A shed feather drifting down from Vespera's wing now and then.
-  if (npc.id === "vespera" && !npc.away) {
+  if (npc.id === "vespera" && !npc.away && !npc.bare) {
     const t = tick % 420;
     if (t < 200) {
       const fx = ox - place.face * (9 + Math.round(Math.sin(t / 14) * 3)), fy = oy - 18 + Math.round(t * 0.11);

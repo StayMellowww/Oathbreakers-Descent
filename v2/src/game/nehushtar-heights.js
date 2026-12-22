@@ -94,7 +94,7 @@ export function thinkHeights(a, game) {
 export function nehushtarHolds(a, game) {
   if (a.phase < 6) { a.hp = a.lastHp = 1; return true; }
   a.hp = a.lastHp = a.seenHp = 1; a.spells = []; a.say = null;
-  if (a.state === "held") { a.hp = a.lastHp = a.seenHp = 0.001; go(a, "let"); game.cue("nehushtar-last", { x: a.x0 }); }
+  if (a.state === "held") { a.hp = a.lastHp = a.seenHp = 0.001; go(a, "let"); game.winFight?.(); game.cue("nehushtar-last", { x: a.x0 }); }
   else if (a.state !== "let") { go(a, "held"); game.cue("nehushtar-held", { x: a.x0 }); }
   return true;
 }

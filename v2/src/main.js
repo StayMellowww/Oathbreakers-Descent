@@ -19,6 +19,7 @@ import { ignisTheme } from "./game/ignis.js";
 import { voragTheme } from "./game/vorag.js";
 import { KEEPER_NAMES, REMEMBRANCE_NAMES } from "./game/altar.js";
 import { CLAIM_BEATS } from "./game/altar-art.js";
+import { roadWords } from "./game/ending-road.js";
 import { endingText, summary } from "./game/ending.js";
 import { FORGING, weaponOf } from "./game/forge.js";
 
@@ -106,6 +107,7 @@ const ROOM_LABELS = {
   "last-stage": "The Archbishop's stage (grey) · Nehushtar · Cut him while he casts; ↑/W with Attack strikes upward · Dash through the curtain of fire · Both sides are open",
   "last-climb": "The six stones (grey) · Nehushtar, from his fourth phase · Cut him from the stones beside him · Clock-hand walls: stand at the lit height · When the way opens, climb",
   ending: "The Seal of Ash",
+  "ending-b": "Oathbreaker",
   tearing: "Before the Sealed Gate",
   "gate-hall-failing": "Before the Sealed Gate · Vespera is dead and the seal is failing · ↑/W at the gate · West: the passage and its shrine",
   "gate-hall": "Before the Sealed Gate · Vespera guards the gate; get past her and stand on its step · West: the passage and its shrine",
@@ -215,19 +217,19 @@ function start() {
   function renderEnding() {
     const e = game.ending, on = Boolean(e) && e.stage !== "sealing";
     if (on) { placeDialogue(); endingWords.style.setProperty("--fade", (reduced.matches ? 1 : endingText(e)).toFixed(3)); }
-    const key = on ? `${e.stage}:${e.index}:${input.device}` : "";
+    const key = on ? `${e.stage}:${e.index}:${e.met ?? 0}:${Boolean(roadWords(e))}:${input.device}` : "";
     if (key === endingShown) return;
     endingShown = key; endingBox.hidden = !on;
     if (!on) return;
-    const read = e.stage === "epilogue", panel = e.panels[e.index];
+    const road = e.id === "B" && e.stage !== "summary", read = road || e.stage === "epilogue", panel = road ? roadWords(e) ?? { text: "" } : e.panels[e.index];
     endingWords.hidden = !read; penance.hidden = read;
-    if (read) { endingWords.textContent = panel.text; endingWords.className = `${game.player.feet < 200 ? "low" : ""} ${panel.final ? "final" : ""}`; }
+    if (read) { endingWords.hidden = !panel.text; endingWords.textContent = panel.name ? `${panel.name}\n${panel.text}` : panel.text; endingWords.className = `${panel.name ? "spoken" : ""} ${road ? "road" : ""} ${!road && game.player.feet < 200 ? "low" : ""} ${panel.final ? "final" : ""}`; }
     else {
       const s = summary(game.campaign), make = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; }, list = make("dl");
       for (const [name, value] of s.rows) list.append(make("dt", name), make("dd", value));
       penance.replaceChildren(make("h2", s.title), list, make("h3", "Relics given, wing by wing"), make("p", s.relics.join(", ")), make("h3", "Weapons forged"), make("p", s.weapons.join(", ") || "None"), make("p", s.note, "note"));
     }
-    endingHint.textContent = `${input.device === "keyboard" ? "Space or J" : "A"} ${read ? "to continue" : "to return to the title"}`;
+    endingHint.textContent = e.stage === "walk" ? (input.device === "keyboard" ? "D or → to walk" : "Move right to walk") : `${input.device === "keyboard" ? "Space or J" : "A"} ${read ? "to continue" : "to return to the title"}`;
   }
 
   test.ending = renderEnding;
@@ -283,7 +285,7 @@ function start() {
   }
 
   function renderLabels() {
-    const slain = game.room.id === "gate-hall" && game.campaign?.vespera === "dead", label = game.ending ? "ending" : game.tearing ? "tearing" : slain ? "gate-hall-failing" : game.room.id;
+    const slain = game.room.id === "gate-hall" && game.campaign?.vespera === "dead", label = game.ending ? (game.ending.id === "B" ? "ending-b" : "ending") : game.tearing ? "tearing" : slain ? "gate-hall-failing" : game.room.id;
     if (label !== shownRoom) {
       shownRoom = label;
       roomLabel.textContent = ROOM_LABELS[label];

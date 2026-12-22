@@ -6,6 +6,7 @@
 // nothing after it can lose the save: closed at any later beat, the game opens again on the epilogue until it is read.
 import { RELICS, WEAPONS } from "./armory.js";
 import { caps } from "../engine/storage.js";
+import { startRing, stepRoad } from "./ending-road.js";
 
 // The sealed gate in her hall: where it stands, and the round seal across its bars.
 export const GATE = { x: 556, feet: 312, w: 84, h: 196, seal: { y: 206, r: 17 } };
@@ -52,19 +53,20 @@ export function duration(ticks) {
 // The penance summary, from what was kept when the ending was chosen.
 export function summary(record) {
   const e = record.ending, n = e.presented;
-  return { title: "The Seal of Ash", rows: [
+  return { title: e.id === "B" ? "Oathbreaker" : "The Seal of Ash", rows: [
     ["Time", duration(e.ticks)], ["Deaths", String(e.deaths)], ["Keepers fallen", `${e.kills} of 7`], ["Confessions", `${e.pages} of 7 found, ${n} signed`],
   ], relics: record.gates.filter(Boolean).map(id => RELICS.find(r => r.id === id).name), weapons: e.forged.map(i => WEAPONS[i].name),
-  note: n === 7 ? "Continue wakes you at the shrine, before Vespera's fight. You carry what can free her." : "Continue wakes you at the shrine, before Vespera's fight. Her collar breaks only for all seven Confessions, each one signed by Roland." };
+  note: e.id === "B" ? "Continue wakes you at the shrine, before Vespera's fight. She is chained again, and either ending can still be reached." : n === 7 ? "Continue wakes you at the shrine, before Vespera's fight. You carry what can free her." : "Continue wakes you at the shrine, before Vespera's fight. Her collar breaks only for all seven Confessions, each one signed by Roland." };
 }
 
 // ---- The record ---------------------------------------------------------------------------------
 // Keeps the ending, and puts the story back to the shrine before her. Returns the record as it was, to undo a failed save.
+// Ending B is won in the sky, where every Relic had come home: they and the Ascent's shrine go back too (5.10).
 export function commitEnding(record, id) {
   const was = structuredClone(record);
   record.ending = { id, ticks: record.elapsedTicks, deaths: record.deaths, kills: record.kills.length, pages: record.pages.length, presented: record.presented.length,
     forged: Object.keys(record.spent).filter(w => record.spent[w] === "weapon").map(w => Number(w) + 1), seen: false };
-  record.vespera = null; record.checkpoint = { ...SHRINE }; record.hp = caps(record).hp;
+  record.vespera = null; record.regained = []; record.shrines = record.shrines?.filter(r => r !== "ascent") ?? []; record.checkpoint = { ...SHRINE }; record.hp = caps(record).hp;
   return was;
 }
 
@@ -72,12 +74,13 @@ export function commitEnding(record, id) {
 // stage "sealing" in the hall, then "epilogue" (a press finishes a panel's fade, then turns it), then "summary".
 export function startSealing(game) {
   const p = game.player;
-  game.ending = { stage: "sealing", age: 0, index: 0, from: { x: p.x, feet: p.feet }, panels: epilogue(game.campaign), press: false };
+  game.ending = { id: "A", stage: "sealing", age: 0, index: 0, from: { x: p.x, feet: p.feet }, panels: epilogue(game.campaign), press: false };
   p.action = null; p.b.vx = p.b.vy = 0;
   game.cue("vespera-note", { x: GATE.x });
 }
 export function startEpilogue(game) {
-  game.ending = { stage: "epilogue", age: 0, index: 0, panels: epilogue(game.campaign), press: false };
+  if (game.campaign.ending?.id === "B") return startRing(game);
+  game.ending = { id: "A", stage: "epilogue", age: 0, index: 0, panels: epilogue(game.campaign), press: false };
   showPanel(game);
 }
 function showPanel(game) {
@@ -97,6 +100,7 @@ export function sealingAt(e) {
 export function stepEnding(game, input) {
   const e = game.ending, p = game.player, press = Boolean(input.jump || input.command === "attack" || e.press);
   e.press = false; e.age++;
+  if (e.id === "B" && e.stage !== "summary") return stepRoad(game, input, press);
   if (e.stage === "sealing") {
     const s = SEALING, at = sealingAt(e);
     p.place(at.x, at.feet); p.b.facing = 1;
@@ -115,5 +119,5 @@ export function stepEnding(game, input) {
   if (e.stage === "summary" && press && e.age > 30) game.finishEnding();
 }
 // 0 clear to 1 black, over the room behind the words.
-export const endingVeil = e => (e.stage === "sealing" ? clamp((e.age - SEALING.ticks + 40) / 40) : e.stage === "epilogue" ? 1 - clamp((e.age - PANEL.black / 2) / PANEL.fade) : 0.72);
-export const endingText = e => (e.stage === "epilogue" ? clamp((e.age - PANEL.black) / PANEL.fade) : 1);
+export const endingVeil = e => (e.id === "B" && e.stage !== "summary" ? e.veil : e.stage === "sealing" ? clamp((e.age - SEALING.ticks + 40) / 40) : e.stage === "epilogue" ? 1 - clamp((e.age - PANEL.black / 2) / PANEL.fade) : 0.72);
+export const endingText = e => (e.id === "B" && e.stage !== "summary" ? e.ink : e.stage === "epilogue" ? clamp((e.age - PANEL.black) / PANEL.fade) : 1);

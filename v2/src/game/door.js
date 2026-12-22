@@ -51,11 +51,13 @@ export function medallionPosition(i) {
 // What the save says the Door shows: sockets filled (Relic ids), locks broken and medallions lit
 // (wings). Practice reads its session's wins.
 export function doorState(game) {
+  // Ending B (5.10): the Relics have come home, and the Sins go out one by one.
+  const out = game.ending?.id === "B" ? game.ending.dark ?? 0 : null;
   return {
-    sockets: new Set(game.player.state.gates.filter(Boolean)),
-    locks: new Set(game.locksBroken),
-    lit: new Set(game.keepersDown),
-    open: Boolean(game.doorOpened),
+    sockets: new Set(out === null ? game.player.state.gates.filter(Boolean) : []),
+    locks: new Set(out === null ? game.locksBroken : [0, 1, 2, 3, 4, 5, 6]),
+    lit: new Set(out === null ? game.keepersDown : [0, 1, 2, 3, 4, 5, 6].slice(out)),
+    open: out !== null || Boolean(game.doorOpened),
   };
 }
 

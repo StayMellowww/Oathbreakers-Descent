@@ -8,6 +8,7 @@ import { RELICS } from "./armory.js";
 import { GREAT_DOOR, OPENING, doorState, medallionPosition, openingPhase } from "./door.js";
 import { LOCK, RELIC_GLOW, RING, lockPosition, ringBand, ringIron, ringLocks, socketPosition } from "./ring-art.js";
 import { arch, archSpans, banner, chain, hash, IRON, STONE } from "./materials.js";
+import { ringAt } from "./ending-road.js";
 import { cacheOrdered, candleCluster } from "./hub-detail.js";
 
 const WOOD = [0.17, 0.10, 0.11], WOOD_DARK = [0.09, 0.055, 0.07], WOOD_LIGHT = [0.25, 0.15, 0.16];
@@ -435,6 +436,25 @@ function onLeaves(rect, k, split = 0, dark = 0.3, grade = true) {
   };
 }
 
+// Ending B (5.10): white cracks run through the Ring's two halves, then it goes to pieces and lies where it fell.
+const ringSpot = (i, k, apart) => {
+  const { x, half, ring } = GREAT_DOOR, a = (i + 0.5) / 22 * Math.PI * 2, r = (RING.inner + RING.outer) / 2, rx = ring.x + Math.cos(a) * r, side = rx < x ? -1 : 1, hinge = x + side * half;
+  return { x: hinge + (rx + side * apart - hinge) * k, y: ring.y + Math.sin(a) * r, side };
+};
+function ringCracks(rect, t, k, apart) {
+  for (let i = 0; i < 22 * t; i++) { const p = ringSpot(i * 7 % 22, k, apart); for (let j = -5; j <= 5; j += 2) rect(Math.round(p.x + (hash(i, j) - 0.5) * 5), Math.round(p.y + j), 1, 2, [0.96, 0.92, 1.0], { z: 0.21, e: 0.5 + 0.8 * t }); }
+}
+function ringWreck(rect, age, k, apart) {
+  const flash = 1 - age / 26, { feet, ring, x } = GREAT_DOOR;
+  if (flash > 0) for (let i = 0; i < 90; i++) { const a = i / 90 * Math.PI * 2, r = 30 + age * 5; rect(Math.round(x + Math.cos(a) * r), Math.round(ring.y + Math.sin(a) * r), 2, 1, [0.96, 0.92, 1.0], { z: 0.2, e: 1.2 * flash }); }
+  for (let i = 0; i < 44; i++) {
+    const p = ringSpot(i % 22 + (i >= 22 ? 0.5 : 0), k, apart), vx = p.side * (0.25 + hash(i, 3) * 1.1), vy = -1.2 - hash(i, 4) * 1.6, floor = feet - 2 - (i % 3), w = 4 + Math.round(hash(i, 5) * 6), h = 4 + Math.round(hash(i, 6) * 5);
+    const land = (-vy + Math.sqrt(vy * vy + 0.36 * Math.max(0, floor - p.y))) / 0.18, t = Math.min(age, land), hop = age > land ? Math.max(0, Math.sin(Math.min(1, (age - land) / 14) * Math.PI)) * 4 : 0;
+    const X = Math.round(p.x + vx * t), Y = Math.round(Math.min(floor, p.y + vy * t + 0.09 * t * t) - hop);
+    rect(X, Y - h, w, h, [0.27, 0.23, 0.34], { z: 0.21, e: 0.3 }); rect(X, Y - h, w, 1, [0.66, 0.56, 0.74], { z: 0.21, e: 0.45 }); rect(X, Y - 1, w, 1, IRON.dark, { z: 0.21 });
+  }
+}
+
 // The whole Door group on the dais: facade, guardians, archivolt, leaves, the Ring with its sockets
 // and locks, the chains to the leaves, the medallions, banners, hung chains and candles.
 export function paintGreatDoor(rect, game, tick) {
@@ -479,8 +499,14 @@ export function paintGreatDoor(rect, game, tick) {
   const breaking = game.lockBreak ?? null, fallen = new Set(locks);
   if (breaking && breaking.age >= LOCK.shake + FALL) fallen.add(breaking.wing);
   lockChains(rect, fallen, tick, breaking);
+  const wreck = game.ending?.stage === "ring" ? ringAt(game.ending.age) : null;
+  if (wreck?.fall !== null && wreck) ringWreck(rect, wreck.fall, k, apart, tick);
+  else {
+  const shiver = wreck?.shake ? ((game.ending.age >> 1) % 2 ? 1 : -1) * Math.round(wreck.shake) : 0, steady = rect;
+  if (shiver) rect = (x, y, w, h, c, m) => steady(x + shiver, y, w, h, c, m);
   const onRing = ph ? onLeaves(rect, k, apart, 0.1) : rect;
-  kept("ring", rect => ringIron(ph ? onLeaves(rect, k, apart, 0.1) : rect, ring));
+  if (shiver) ringIron(onLeaves(rect, k, apart, 0.1), ring);
+  else kept("ring", rect => ringIron(ph ? onLeaves(rect, k, apart, 0.1) : rect, ring));
   ringBand(onRing, sockets, tick, ring, false, false);
   // Split, each half of the band gets a lit inner rim and a dark outer edge, so it reads as an iron arc
   // on its turned leaf (not a dark band lost on dark wood).
@@ -496,6 +522,9 @@ export function paintGreatDoor(rect, game, tick) {
     }
   }
   ringLocks(onRing, { locksBroken: [...locks], lockBreak: breaking }, tick, ring);
+  if (wreck?.crack) ringCracks(rect, wreck.crack, k, apart);
+  rect = steady;
+  }
   candleCluster(rect, x - 118, feet, tick, 41, 4);
   candleCluster(rect, x + 118, feet, tick, 42, 4);
   candleStand(rect, x - 188, feet, 46, tick, 43);

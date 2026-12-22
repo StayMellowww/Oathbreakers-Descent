@@ -202,17 +202,30 @@ export class Practice {
 
   // Ending A, chosen at the gate (5.6): saved before anything is shown, or not begun at all.
   beginEnding(id) {
-    const record = this.story ?? Object.assign(this.campaign, { gates: this.player.state.gates.slice(), spent: { ...this.player.state.spent }, elapsedTicks: this.tick, deaths: 0 });
-    const was = commitEnding(record, id), result = this.save();
+    const record = this.keepRecord(), was = commitEnding(record, id), result = this.save();
     if (result && result.ok === false) { for (const k of Object.keys(was)) record[k] = was[k]; return false; }
     startSealing(this);
     return true;
+  }
+  // Ending B (5.10), kept at the last blow itself. The Vessel in hand keeps its Relics to the end of the road; the
+  // record behind it goes back to the shrine. Should the disk refuse, it is tried again when the summary has been read.
+  winFight() {
+    this.keepRecord();
+    this.player.state = structuredClone(this.player.state);
+    commitEnding(this.story ?? this.campaign, "B");
+    this.save();
+  }
+  // Practice has no record of its own: an ending there is told from the session.
+  keepRecord() {
+    return this.story ?? Object.assign(this.campaign, { gates: this.player.state.gates.slice(), spent: { ...this.player.state.spent }, elapsedTicks: this.tick, deaths: 0 });
   }
   // The summary read: Continue wakes the Vessel at the shrine before Vespera's fight. `ended` shows the title (main.js).
   finishEnding() {
     this.ending = null;
     if (!this.story) return this.reset();
     this.story.ending.seen = true;
+    const cap = caps(this.story);
+    this.player.hp = cap.hp; this.player.soul = Math.min(this.player.soul, cap.soul);
     this.save();
     this.begin(this.story);
     this.ended = true;
@@ -233,9 +246,9 @@ export class Practice {
       Object.assign(this.player, { hp, soul }); if (was) carry(this.room.actors.find(a => a.kind === "nehushtar"), was);
     } };
   }
-  // He is gone. Until Ending B is built (5.10) the dawn fades, and the Vessel wakes at the shrine beside his stage.
+  // He is gone, and the dawn fades to Ending B.
   endFight() {
-    this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT * 4, then: () => { this.room.sealed = false; this.wonLast = this.tick; this.travel({ to: "ascent", door: 1 }); } };
+    this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT * 4, then: () => { this.wonLast = this.tick; startEpilogue(this); } };
   }
 
   // Keepers fallen: the story's kills, or the practice build's wins this session.
@@ -449,7 +462,9 @@ export class Practice {
   }
 
   reset() {
-    if (this.ending || this.tearing) return; // an ending, or the tearing-out, is not reset out of
+    if (this.ending || this.tearing) return;
+    if (this.campaign?.ending?.id === "B" && !this.campaign.ending.seen && this.room?.id === "last-climb") return; // his last breath
+    // an ending, or the tearing-out, is not reset out of
     // A Keeper on his knees has already lost: R goes to his claim, not back past it.
     const won = this.unclaimed;
     if (won) return this.beginClaim(won);
@@ -469,6 +484,7 @@ export class Practice {
     if (this.practiceSlain) Object.assign(this.campaign, { kills: [0, 1, 2, 3, 4, 5, 6], vespera: "dead" });
     if (this.practiceFreed) Object.assign(this.campaign, { kills: [0, 1, 2, 3, 4, 5, 6], vespera: "freed" });
     this.enter(this.start);
+    if (this.start === "outside") { this.winFight(); startEpilogue(this); } // ?room=outside: Ending B by itself (5.10)
   }
 
   enter(id, fromPortal = false) {

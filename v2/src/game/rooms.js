@@ -6,6 +6,7 @@ import { settleFlood } from "./cistern.js";
 import { A as AURELIA } from "./aurelia.js";
 import { chamberGrid, ringGrid, shaftFloorGrid, shaftHeadGrid } from "./greybox-grids.js";
 import { choirGalleryGrid, eastWalkGrid, undercroftGrid, westWalkGrid } from "./hub-grids.js";
+import { ROAD_GRID } from "./ending-road.js";
 import { doorHallGrid, doorPassageGrid, gateHallGrid } from "./door-grids.js";
 import {
   assayersLoftGrid, cinderAnvilGrid, furnaceWalkGrid, offeringFloorGrid, slagStairsFootGrid, slagStairsHeadGrid,
@@ -620,6 +621,8 @@ Object.assign(layouts, {
     actors: [{ id: "vespera", kind: "vespera", x: 496, feet: 312, face: 1 }],
     keepClear: [[320, 300]], // the floor of a fight (5.5): nothing on it
   },
+  // The road from the Church's door, in the rain: Ending B only (5.10, ending-road.js).
+  outside: { name: "Outside", grid: ROAD_GRID, art: "outside", doors: {}, climbs: [] },
   ...ASCENT_ROOMS, // the finale in grey (5.4c, ascent.js): practice only
 });
 export const ROOM_IDS = Object.keys(layouts);

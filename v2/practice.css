@@ -241,6 +241,8 @@ html.capture header, html.capture footer { display: none; }
   text-shadow: 0 0 calc(var(--u, 2px) * 4) #000, 0 1px 0 #000; background: linear-gradient(90deg, transparent, rgba(6, 4, 10, 0.86) 14%, rgba(6, 4, 10, 0.86) 86%, transparent); opacity: var(--fade, 1);
 }
 #epilogue-text.low { top: auto; bottom: calc(var(--pb, 0px) + var(--u, 2px) * 24); }
+#epilogue-text.spoken::first-line { color: #e6cf98; font-variant: small-caps; letter-spacing: 0.05em; }
+#epilogue-text.road { top: auto; bottom: calc(var(--pb, 0px) + var(--u, 2px) * 5); padding-block: calc(var(--u, 2px) * 3); line-height: 1.4; } /* under the road, clear of those on it */
 #epilogue-text.final { color: #e6cf98; }
 #penance {
   position: absolute; box-sizing: border-box; left: calc(var(--px, 0px) + var(--u, 2px) * 120); width: calc(var(--u, 2px) * 400); top: calc(var(--pt, 0px) + var(--u, 2px) * 14);

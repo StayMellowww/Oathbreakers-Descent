@@ -79,6 +79,8 @@ export const BEDS = {
   "silvered-corridor": { name: "bed-gardens", level: 0.75 },
   "behind-the-glass": { name: "bed-gardens", level: 0.75 },
   "shattered-hall": { name: "bed-gardens", level: 0.6 },
+  // Outside, in the rain (5.10): far falling water and open air, until its own bed is recorded (5.11).
+  outside: { name: "bed-gardens", level: 1.0 },
   // The Ruby Sanctum (4.9f): hundreds of candles guttering, dripping wax, far falling water, a low hum in the stone.
   "votive-aisle": { name: "bed-sanctum", level: 0.75 },
   "candle-tiers": { name: "bed-sanctum", level: 0.75 },

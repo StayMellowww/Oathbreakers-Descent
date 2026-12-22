@@ -297,6 +297,23 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       collectErrors();
       return;
     }
+    if (name.startsWith("road:")) {
+      // road:<ring|walk|leave|summary>:<n> plays Ending B (5.10) to tick n of the Ring, x n of the road, or n ticks past its end.
+      const [, stage, count] = name.split(":"), n = Number(count), go = (k, input = { move: 0 }) => { for (let i = 0; i < k; i++) game.step(input); };
+      const all = [0, 1, 2, 3, 4, 5, 6], ids = RELICS.map(r => r.id);
+      game.begin(Object.assign(newCampaign(), { gates: ids, regained: ids.slice(), kills: all.slice(), locks: all.slice(), opened: true, vespera: "freed", torn: true, pages: all.slice(), presented: all.slice(), rolandRedeemed: true, spent: { 0: "weapon", 6: "ember" }, elapsedTicks: 1534567, deaths: 31 }), () => ({ ok: true }));
+      game.player.hp = 8; game.winFight(); game.endFight(); while (!game.ending) go(1);
+      if (stage === "ring") go(n);
+      else {
+        while (game.ending.stage === "ring") go(1); go(110);
+        while (game.ending.stage === "walk" && (stage !== "walk" || game.player.x < n)) go(1, { move: 1 });
+        if (stage === "walk") go(60); if (stage === "leave") go(n); if (stage === "summary") { go(200); go(1, { move: 0, jump: true }); go(60); }
+      }
+      if (test.ending) test.ending();
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
     if (name.startsWith("tearing:")) {
       // tearing:<age> plays the tearing-out (5.9a) to that tick, or one tick past its end to the Ascent.
       game.enter("gate-hall"); game.campaign.vespera = "freed"; game.enter("gate-hall"); player.place(480, 312); startTearing(game);
@@ -795,7 +812,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         : scene === "syrinx-burst" ? "syrinx:burst:burst:2:250:crowd2" : syrinx ? "syrinx:glass:gone:2:250:p2:crowd3:mask-west"
         : scene === "gluttony-claim" ? "story:gullet-vault:70:312:w2:claim0" : scene === "lust-claim" ? "story:heart-forge:230:312:w6:claim0" : scene === "envy-claim" ? "story:shattered-hall:260:312:w5:claim0" : scene === "sloth-claim" ? "story:dormitory:300:312:w3:claim0"
         // Nehushtar (5.9a): the second phase live from the Table, and the tearing-out from his wings opening.
-        : scene === "nehushtar" ? "nehushtar:table:4:220:p2" : scene === "tearing" ? "tearing:1040" : scene === "high" ? "high:hours:60:3:q2"
+        : scene === "nehushtar" ? "nehushtar:table:4:220:p2" : scene === "tearing" ? "tearing:1040" : scene === "high" ? "high:hours:60:3:q2" : scene === "road" ? "road:walk:1000"
         : scene === "beyond" ? "hub:door-passage:430:296" : scene === "beyond-hall" ? "hub:gate-hall:320:312"
         : scene === "gardens" ? "hub:mirror-court:480:264" : scene === "gardens-hall" ? "hub:shattered-hall:240:312"
         // The Gardens' enemies, live (4.8c).
