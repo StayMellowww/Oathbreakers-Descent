@@ -2,7 +2,7 @@
 
 The first part of 4.11 in [M4-BUILD](../design/M4-BUILD.md). Each Keeper is set beside their locked reference, in their own hall, and beside Vorag's new look. Nothing in the game has changed and no FAL was spent.
 
-**Awaiting the owner's choice of who is redrawn, and in what order.**
+**The owner approved this list and order (2026-12-21).** Obediah's looks come first.
 
 [All seven at 4×](m04/keepers/audit/close.png). Each board shows the lock at top left, one pose at 2×, and five more at the game's own size.
 

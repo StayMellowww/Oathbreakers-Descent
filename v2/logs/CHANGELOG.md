@@ -1048,3 +1048,4 @@
 - **Measured, not changed:** careless play with Focus wins with most weapons, not only the Greatsword; the Twin-Spear wins most. Left for the owner.
 - The owner approved the Maw wing review (2026-12-21), the parry fix included, and the start of 4.11.
 - 4.11: audited the six earlier Keepers against their locks and Vorag. Proposed: redraw Obediah, Midas-Vane and Malakor, touch up Syrinx and Ignis, leave Aurelia. No game change. [Review](../docs/reviews/m04-keepers-audit.md)
+- The owner approved the Keepers' audit, its list and its order (2026-12-21).
