@@ -63,6 +63,21 @@ None of these blocks 5.1. Each is needed by the step named.
 
 The poses run only after the owner has picked her look. The first figure for this step, $0.36 for 9 images, was a rough one.
 
+## FAL estimate for 5.8 (rates checked 2026-12-22)
+
+**Awaiting the owner's approval.** References only; nothing here ships.
+
+| Subject | Model and settings | Count | Rate | Subtotal |
+| --- | --- | --- | --- | --- |
+| Nehushtar: the black shape in six stolen wings, front, side, folded and open. Four different looks to pick from | Nano Banana Edit, 16:9, from the simplified Vessel for style and scale, and Vespera's locked look for the wings and halo | 4 | $0.0398 an image | $0.16 |
+| His poses, from the pick: gathering, casting, hanging in the middle, held by the seven hands | Nano Banana Edit, 16:9, from the pick | 4 | $0.0398 an image | $0.16 |
+| The sky at night: the start of the Ascent, over the drowned towers | FLUX.2 Flash Edit, 1344 x 768, from the locked `door-gate-hall.png` | 3 | about $0.013 an image | $0.04 |
+| The sky at dawn: his stage and the last two platforms | the same | 3 | about $0.013 an image | $0.04 |
+| Outside, in the rain, for Ending B | the same | 3 | about $0.013 an image | $0.04 |
+| **Total** | | 17 | | **about $0.44** |
+
+The poses run only after the owner has picked his look. The attacks, the hands and the colours between night and dawn are drawn in code. The rooms are painted only after the owner has played them in grey.
+
 ## Cost
 
 A rough figure, **not a request**. Each batch comes with its own itemized estimate at that day's rates and waits for approval. These use the rates last checked on 2026-12-19 and 2026-12-21.
