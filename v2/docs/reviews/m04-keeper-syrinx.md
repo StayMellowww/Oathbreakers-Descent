@@ -1,6 +1,6 @@
 # Milestone 4.11 · Syrinx's touch-up
 
-**Waiting for the owner's approval.** The [audit](m04-keepers-audit.md) found her body one dark tone and her shards faint, with good poses. So this is a touch-up: the same joints and poses, sculpted again.
+**Approved by the owner (2026-12-22).** The [audit](m04-keepers-audit.md) found her body one dark tone and her shards faint, with good poses. So this is a touch-up: the same joints and poses, sculpted again.
 
 [Before and after](m04/keepers/syrinx/before-after.png)
 

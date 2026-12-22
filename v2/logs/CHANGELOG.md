@@ -1063,3 +1063,4 @@
 - 4.11: Malakor redrawn in every pose (`malakor-sculpt.js`, `malakor-art.js`): the Executioner in a red hood, opening into a furnace in phase two; a check of every drawn tick (`malakor-drawn.mjs`) and film strips (`malakor-strips.mjs`). Moves and timings unchanged. [Review](../docs/reviews/m04-keeper-malakor.md)
 - The owner approved Malakor's new look (2026-12-22).
 - 4.11: Syrinx touched up (`syrinx-sculpt.js`, `syrinx-art.js`): light on her body, spiked shards, a torn cape; the same poses, moves and timings. A check of every drawn tick (`syrinx-drawn.mjs`) and film strips (`syrinx-strips.mjs`). [Review](../docs/reviews/m04-keeper-syrinx.md)
+- The owner approved Syrinx's touch-up (2026-12-22).
