@@ -1,0 +1,63 @@
+{
+  "batch": "Milestone 5.8 Nehushtar's poses, round 2",
+  "date": "2026-12-22",
+  "approved": "owner, 2026-12-22 (within the 17 images, about $0.44)",
+  "status": "Four jobs completed, 4 images, no retries.",
+  "inputs": [
+    "round-1/nehushtar-c.png",
+    "round-1/nehushtar-d.png"
+  ],
+  "settings": {
+    "num_images": 1,
+    "aspect_ratio": "16:9",
+    "output_format": "png"
+  },
+  "prompt_start": "Keep exactly the character of the first image: a towering solid black robed shape, round empty black head with two small pale eye points, tall black mitre with a stitched seam, ragged black hem hanging in the air with no legs, broken golden halo mended wrongly behind the head. Take only the wide sweep and size of the wings from the second image. He now has SIX wings, three separate pairs one above the other: a high pair, a middle pair and a low ragged pair with missing feathers, all white with gold tips, each joined to his back by a visible crooked black seam. One single large figure, whole body in frame, filling most of the height. Pose: ",
+  "outputs": [
+    {
+      "file": "pose-gather.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29f0f-30f4-7e42-b0c8-88ba13d3de83",
+      "prompt_end": "appearing out of nothing. All six wings are folded closed around him like a tall narrow white and gold cocoon and are just beginning to open at the front, a black line of body and the two pale eyes showing in the gap, the broken halo already bright above. Plain dark indigo background, gothic dark pixel-art game sprite style, clean readable silhouette, no hero, no other figures, no weapon, no armour, no blood, no text, no labels.",
+      "sha256": "a246e584dea3740b3b7f683967555049708cc390743f152ccd4c3472542e47d0",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "pose-cast.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29f0f-3131-7841-925d-cb56053e3d3b",
+      "prompt_end": "casting. He faces left in three-quarter view, hanging in the air, one very long thin black arm stretched out to the left with the open palm down as if giving a blessing, the other hand held flat against his chest, all six wings spread wide behind him, head slightly bowed, calm and regal. Plain dark indigo background, gothic dark pixel-art game sprite style, clean readable silhouette, no hero, no other figures, no weapon, no magic effects, no armour, no blood, no text, no labels.",
+      "sha256": "ab65f2d37f3509dca9bb67b02852f5ea25290203425f7b6a01fd9eb9370ac3c8",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "pose-hang.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29f0f-3133-7fa3-91ab-e26e4d7d1f19",
+      "prompt_end": "passing sentence. Full front view, perfectly upright and still in the air, both long thin arms raised and spread to the sides with open hands turned up, all six wings stretched to their widest like a great fan of three clearly separate pairs, head lifted, the most imposing picture of him. Plain dark indigo background, gothic dark pixel-art game sprite style, clean readable silhouette, no hero, no other figures, no weapon, no armour, no blood, no text, no labels.",
+      "sha256": "892fae33f03a2ca4428264934cc9bbf56f3a16c66b2e4e3182330768b0c2dc2f",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "pose-held.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29f0f-312f-7322-8dbf-6042f3ada2b2",
+      "prompt_end": "held and dragged down. Seven large translucent hands made only of light, each a different soft colour (ember orange, gold, moss green, blue, amber, pale silver, rose), reach up from below on long arms of light and grip his wings, his arms and the hem of his robe. He is pulled down and tilted to one side, wings bent and crushed out of place, one long arm reaching up in vain, the halo slipping. Not violent, no wounds. Plain dark indigo background, gothic dark pixel-art game sprite style, clean readable silhouette, no hero, no other people, no weapon, no armour, no blood, no text, no labels.",
+      "sha256": "c81687e7b62e594832ec835aa25ed17fbca4b307f88553065bbd6484e3c1f787",
+      "size": [
+        1344,
+        768
+      ]
+    }
+  ],
+  "cost_usd": "about 0.16 at the listed rate"
+}

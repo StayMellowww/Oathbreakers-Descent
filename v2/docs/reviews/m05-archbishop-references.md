@@ -22,3 +22,15 @@ These are the builder's own notes. No independent critic has looked at this batc
 | Night | **C**: the least symmetrical, and the city shows best | All three put the ruins on floating islands. They must stand up out of the cloud, on something. The moon is a glow, not a disc |
 | Dawn | **C**: the sun half behind cloud, the calmest middle | A stray black figure (in all three) goes. The two sides mirror each other. The orange comes down to pale gold |
 | Outside | **C**: the widest valley, the light opening on the way out | The road is seen slightly from above; the game's is flat |
+
+## His poses, round 2
+[Sheet](m05/archbishop/refs/sheet-poses.png) · [record](m05/archbishop/refs/round-2/record.json). $0.16, no retries; the whole batch is 17 images, about $0.44.
+
+| Pose | Use | What the build must correct |
+| --- | --- | --- |
+| Gathering | The cocoon of wings just opening, the eyes and halo first. It is his arrival, and folded shut it is his leaving | Fold it tighter before it opens |
+| Casting | The best picture of him: **six wings in three clear pairs**, the long arm. The master for the wings | No seams show here; take them from the Sentence |
+| The Sentence | The widest spread, the raised hands, the stitched seams | Four wings; draw the third pair |
+| Held by the seven | His tilt, the bent wings, the arm reaching up, hands of coloured light | Far more than seven hands, some holding nothing. Seven, each in its Keeper's colour, each gripping him |
+
+No rerun is proposed: he is drawn in code, and the faults are of number, not of look.

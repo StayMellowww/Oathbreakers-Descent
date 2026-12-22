@@ -186,3 +186,14 @@ Both are FLUX.2 Flash Edit from `door-open.png`. Prompts, seeds and hashes: [rou
 
 - **The hall before the gate (`door-gate-hall.png`, gate-hall-c):** the tall barred gate with its pale seal at the right, the low door and candles at the left, broken vault, and drowned towers and falls behind. The build draws a flat side-on floor, one low step at the gate, indigo stone rather than slate, and less mirrored arches.
 - **The passage (`door-passage.png`, passage-c):** a stair on solid masonry, the shrine in its niche, water below the arches. The build draws the stair side-on and the arches unequal.
+
+## Nehushtar and the finale's scenes (5.8, owner's picks 2026-12-22)
+
+Nano Banana Edit (him) and FLUX.2 Flash Edit (scenes). Prompts and hashes: [round 1](../../docs/reviews/m05/archbishop/refs/round-1/record.json), [round 2](../../docs/reviews/m05/archbishop/refs/round-2/record.json).
+
+- **Him (`nehushtar-turn.png`, look C):** the solid black body, round empty head, two pale points, stitched mitre, ragged hem, the side view.
+- **Wingspan (`nehushtar-wingspan.png`, look D):** the size and sweep of the wings only. Black seams where they are joined on (look A).
+- **Poses (`nehushtar-pose-gather.png`, `-cast`, `-hang`, `-held`):** six wings always, as in `-cast`; exactly seven hands. Corrections in the [review](../../docs/reviews/m05-archbishop-references.md#his-poses-round-2).
+- **Night (`finale-night.png`):** the ruins stand up out of the cloud, never on floating islands; the moon is a glow.
+- **Dawn (`finale-dawn.png`):** no stray figure, no mirror symmetry, pale gold rather than orange.
+- **Outside (`outside-rain.png`):** a flat side-on road.

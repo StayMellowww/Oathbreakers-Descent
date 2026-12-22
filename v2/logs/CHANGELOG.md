@@ -1089,3 +1089,4 @@
 - 5.7 written, awaiting the owner: the Archbishop's full design ([ARCHBISHOP-FIGHT](../docs/design/ARCHBISHOP-FIGHT.md)).
 - The owner approved 5.7 (2026-12-22): the Archbishop is Nehushtar; a death restarts the fight; the Ascent's blades take two Wards. 5.8 started.
 - 5.8, round 1: 13 reference images for Nehushtar, the sky and the outside (about $0.28), awaiting the owner's picks. [Review](../docs/reviews/m05-archbishop-references.md)
+- 5.8: the owner picked Nehushtar's look C (D's wingspan, A's seams), Night C, Dawn C and Outside C; his four poses made (17 images in all, about $0.44). [Review](../docs/reviews/m05-archbishop-references.md)
