@@ -1,6 +1,6 @@
-# The finale in two fights · proposal
+# The finale in two fights · design (approved)
 
-**Status:** proposed 2026-12-22, second version. Nothing here is built. [VESPERA](VESPERA.md) stands as approved, and [STORY](STORY.md) changes only when this is approved.
+**Status:** approved by the owner (2026-12-22) with the four recommendations. Every number is a first number. [VESPERA](VESPERA.md) stands as approved.
 
 **The owner's direction (2026-12-22):**
 
@@ -116,7 +116,9 @@ The structure follows [Absolute Radiance](https://hollowknight.wiki/w/Absolute_R
 
 Then 5.11 onward as approved.
 
-## Questions for the owner
+## The choices put to the owner
+
+All approved as proposed (2026-12-22).
 
 1. **Is he still reached only with all seven signed Confessions?** Proposed: yes.
 2. **Does Vespera keep her approved leash fight?** Proposed: yes, in the hall as built.

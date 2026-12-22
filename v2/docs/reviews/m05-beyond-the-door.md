@@ -1,6 +1,6 @@
 # 5.4 · Beyond the Door
 
-**Built; not approved.** The owner asked to rethink the arena (2026-12-22): see [ARCHBISHOP](../design/ARCHBISHOP.md), which keeps both rooms as Vespera's. No FAL spending. Drawn in code against the locked [passage](../../refs/locked/door-passage.png) and [hall](../../refs/locked/door-gate-hall.png).
+**Approved by the owner (2026-12-22)** with the finale's plan in [ARCHBISHOP](../design/ARCHBISHOP.md), which keeps both rooms as Vespera's. No FAL spending. Drawn in code against the locked [passage](../../refs/locked/door-passage.png) and [hall](../../refs/locked/door-gate-hall.png).
 
 ## What was built
 
