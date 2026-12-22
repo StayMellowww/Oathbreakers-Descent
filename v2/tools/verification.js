@@ -10,6 +10,7 @@ import { V as obediahV, obediahStart } from "../src/game/obediah.js";
 import { newCampaign } from "../src/engine/storage.js";
 import { CLAIM } from "../src/game/altar.js";
 import { RELICS } from "../src/game/armory.js";
+import { returnRelic } from "../src/game/ascent.js";
 import { drawAurelia } from "../src/game/aurelia-art.js";
 const partOf = item => item.at.claim === null ? item.at.room : `${item.at.room}, the claim`;
 function statistics(values) {
@@ -159,6 +160,23 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       // :inv<tab>-<row>[-e<choice>] opens the inventory there (and the slot choice).
       const inv = flags.map(f => /^inv(\d)-(\d)(?:-e(\d))?$/.exec(f)).find(Boolean);
       if (inv) test.inventory?.(Number(inv[1]), Number(inv[2]), inv[3] === undefined ? null : Number(inv[3]));
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("sky:")) {
+      // The finale in grey (5.4c): sky:<room>:<x>:<feet>:<Relics returned>[:t<ticks>][:climb], the stones near it formed.
+      const [, id, x, feet, relics, ...flags] = name.split(":"), ticks = Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 50);
+      game.shrine = null; game.kindled = new Set(); game.enter(id);
+      for (const r of ["lantern", "wings", "veil", "aegis", "censer", "chalice", "crown"].slice(0, Number(relics))) returnRelic(game, r);
+      game.returned = null;
+      const sky = game.room.sky, on = sky.stones.find(s => s.feet === Number(feet) && Number(x) >= s.x && Number(x) < s.x + s.w);
+      if (on) { on.form = 1; on.shelf.absent = 0; }
+      game.player.place(Number(x), Number(feet)); game.safe = { x: Number(x), feet: Number(feet) };
+      if (flags.includes("climb")) { sky.begun = true; sky.line = Number(feet) + 90; }
+      game.camera.reset(game.room, game.player);
+      for (let i = 0; i < ticks; i++) game.step({ move: 0 });
+      game.camera.reset(game.room, game.player);
       test.drawing = renderer.draw(game);
       collectErrors();
       return;

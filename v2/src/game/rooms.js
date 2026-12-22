@@ -1,3 +1,4 @@
+import { ASCENT_ROOMS, makeSky } from "./ascent.js";
 import { CONFIG } from "../config.js";
 import { rect, TileMap } from "../engine/physics.js";
 import { makeHazards } from "./hazards.js";
@@ -617,8 +618,10 @@ Object.assign(layouts, {
     signs: [{ id: "gate", x: 556, feet: 312 }],
     keepClear: [[320, 300]], // the floor of a fight (5.5): nothing on it
   },
+  ...ASCENT_ROOMS, // the finale in grey (5.4c, ascent.js): practice only
 });
 export const ROOM_IDS = Object.keys(layouts);
+export const SKY_ROOMS = Object.keys(ASCENT_ROOMS);
 export const BEYOND_ROOMS = ROOM_IDS.filter(id => layouts[id].beyond);
 
 function targetAt(x, feet) {
@@ -633,7 +636,7 @@ export function buildRoom(id) {
   const rows = layout.grid.trim().split("\n");
   const width = rows[0].length * size;
   const height = rows.length * size;
-  if (rows.length > MAX_ROOM_ROWS) throw new Error(`Room ${id} is ${rows.length} rows tall; the limit is ${MAX_ROOM_ROWS}`);
+  if (rows.length > MAX_ROOM_ROWS && !layout.sky) throw new Error(`Room ${id} is ${rows.length} rows tall; the limit is ${MAX_ROOM_ROWS}`);
   const map = new TileMap(size);
   const room = {
     id, name: layout.name, width, height, map, seed: ROOM_SEED,
@@ -693,6 +696,7 @@ export function buildRoom(id) {
     }
   }
   if (room.flood) settleFlood(room);
+  room.sky = makeSky(layout.sky, map);
   return room;
 }
 

@@ -4,7 +4,7 @@
 // A desktop build swaps the store for its bridge; Node tools pass a memory store.
 import { CONFIG } from "../config.js";
 import { RELICS } from "../game/armory.js";
-import { BEYOND_ROOMS, ROOM_IDS } from "../game/rooms.js";
+import { BEYOND_ROOMS, ROOM_IDS, SKY_ROOMS } from "../game/rooms.js";
 
 export const SAVE_KEY = CONFIG.IS_DEMO ? "oathbreaker.demo-save" : "oathbreaker.save";
 export const PREVIOUS_KEY = `${SAVE_KEY}-previous`;
@@ -78,6 +78,7 @@ export function validate(s) {
   const c = s.checkpoint;
   if (!c || !ROOM_IDS.includes(c.room) || !point(c.x) || !point(c.feet) || (c.x === null) !== (c.feet === null)) fail("checkpoint");
   s.shrines ??= []; // records saved before the shrines (3.6) have none lit
+  if (SKY_ROOMS.includes(c.room) || s.shrines?.some?.(id => SKY_ROOMS.includes(id))) fail("a room that is not in the story yet");
   if (!Array.isArray(s.shrines) || !unique(s.shrines) || s.shrines.some(id => !ROOM_IDS.includes(id))) fail("shrines");
   s.locks ??= []; // records saved before 3.7 have seen no lock break
   if (!wings(s.locks) || s.locks.some(i => !s.kills.includes(i))) fail("locks");

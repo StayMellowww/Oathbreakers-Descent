@@ -18,14 +18,24 @@ export class Camera {
   strikeX = 0;
   time = 0;
 
-  // Rooms are at most one screen tall, so the camera only scrolls horizontally.
-  // Vertical travel happens through stacked-room transitions.
+  // Rooms are at most one screen tall, so the camera only scrolls horizontally, and vertical travel happens through
+  // stacked-room transitions. The finale's climbing rooms alone scroll up and down (owner, 2026-12-22).
   follow(room, player, snap = false) {
     const maxX = Math.max(0, room.width - CONFIG.width);
     const x = clamp(player.x - CONFIG.width / 2, maxX);
     const approach = snap ? 1 : 0.2;
     this.x = Math.abs(this.x - x) < 0.1 ? x : clamp(this.x + (x - this.x) * approach, maxX);
-    this.y = 0;
+    this.y = room.height > CONFIG.height ? this.rise(room, player, snap) : 0;
+  }
+
+  // Up and down by footing, not by every hop: the ground last stood on sits at y 225 of the frame, and the frame moves
+  // off it only for a body well above it or falling below it. `sky.hold` keeps the climb's first screen still.
+  rise(room, player, snap) {
+    const most = room.height - CONFIG.height;
+    if (snap || player.b.grounded) this.ground = player.feet;
+    const focus = player.feet < this.ground - 56 ? player.feet + 56 : player.feet > this.ground + 8 ? player.feet - 8 : this.ground;
+    const y = room.sky?.hold !== undefined && !room.sky.begun ? room.sky.hold : clamp(focus - 225, most);
+    return snap || Math.abs(this.y - y) < 0.1 ? y : clamp(this.y + (y - this.y) * 0.1, most);
   }
 
   reset(room, player) {

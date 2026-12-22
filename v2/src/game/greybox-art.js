@@ -7,6 +7,7 @@ import { groundChime } from "./sloth-art.js";
 import { drawClaim } from "./altar-art.js";
 import { shadowEcho } from "./envy-art.js";
 import { grooveFull } from "./armory.js";
+import { paintLanternReach, paintSky, paintSkyFront, paintStones } from "./ascent-art.js";
 import { fireRing, witheredRing } from "./lust-art.js";
 import { lampreyReady, lampreySpill, leechDraught } from "./gluttony-art.js";
 
@@ -292,14 +293,14 @@ export function paintGreybox(batch, game, width, height) {
   if (room.art === "ring") return paintRing({ batch, rect, game, lips: exposedLips(room), paintPlayer });
   if (room.art === "hub") return paintHub({ batch, rect, game, lips: exposedLips(room), paintPlayer });
   if (room.art === "quarry" || room.art === "spire" || room.art === "vault" || room.art === "cloister" || room.art === "gardens" || room.art === "sanctum" || room.art === "maw" || room.art === "beyond") return paintQuarry({ batch, rect, game, lips: exposedLips(room), paintPlayer });
-  paintDepth(batch, x, y, width, height);
+  if (room.sky) paintSky(batch, room, camera, width, height); else paintDepth(batch, x, y, width, height);
   for (const extent of room.portals ?? []) paintDoor(rect, extent);
   for (const tile of room.drawSolids) {
     rect(tile.x, tile.y, tile.w, tile.h, palette.masonry);
   }
   for (const lip of exposedLips(room)) rect(lip.x, lip.y, lip.w, 2, palette.edge);
   for (const shelf of room.map.shelves) {
-    if (shelf.absent) continue;
+    if (shelf.absent || shelf.stone) continue;
     rect(shelf.x, shelf.y, shelf.w, Math.min(shelf.h ?? 5, 5), palette.ledge);
     rect(shelf.x, shelf.y, shelf.w, 1, palette.edge);
   }
@@ -315,10 +316,17 @@ export function paintGreybox(batch, game, width, height) {
     rect(anchor.x - 3, anchor.y + 3, 6, 4, palette.gold);
     rect(anchor.x - 1, anchor.y + 8, 2, 3, palette.portal);
   }
+  if (room.sky) {
+    if (room.rest) { rect(room.rest.x - 5, room.rest.feet - 22, 10, 22, palette.recess); rect(room.rest.x - 1, room.rest.feet - 18, 2, 10, palette.gold); rect(room.rest.x - 3, room.rest.feet - 15, 6, 2, palette.gold); }
+    for (const d of room.doors) paintDoor(rect, { x: d.x - 12, y: d.feet - 40, w: 24, h: 40 });
+    paintLanternReach(rect, game);
+    paintStones(rect, game);
+  }
   if (room.goal) paintGoal(rect, room.goal);
   if (room.returnGuide) paintReturnGuide(rect, room.returnGuide);
   if (room.target?.hp > 0) paintTarget(rect, room.target);
   paintPlayer();
+  if (room.sky) paintSkyFront(rect, game, width, height);
   if (game.debug) {
     for (const tile of room.drawSolids) outline(rect, tile, palette.metal);
     outline(rect, player.b, palette.ice);

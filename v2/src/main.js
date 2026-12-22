@@ -85,6 +85,11 @@ const titleOnly = showPrologue && !query.has("prologue") && Boolean(safeGet(seen
 function safeGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
 const startRoom = ROOM_IDS.includes(query.get("room")) ? query.get("room") : "chamber";
 
+const RETURNS = {
+  lantern: "its light shows stones that are not there without it", wings: "Jump again in the air", veil: "Dash through a curtain of light",
+  aegis: "U or LB as a blade reaches you turns it back", censer: "every third blow bursts", chalice: "Focus (L) mends one Ward more", crown: "blows give back more Soul",
+};
+let shownReturn = null;
 const ROOM_LABELS = {
   chamber: "Practice Chamber · Descent to the right",
   shaft: "Shaft Head · Drop through the pit · Chamber door on the left",
@@ -96,6 +101,9 @@ const ROOM_LABELS = {
   undercroft: "Undercroft · Gluttony's arch on the bridge: the Osseous Maw · Sloth on the quay · Up at the lift's cage: down to the Great Door · Up at the stair: Ring",
   "door-hall": "The Great Door · Up at the Door to read it, or go through once it is open · Up at the lift's cage: back to the Undercroft",
   "door-passage": "The Passage Below · Up at the door: back to the Great Door · Up at the shrine to rest · Up at the scratched wall to read · East: the sealed gate",
+  ascent: "The Ascent (grey) · Touch each light to take its Relic back · Second Jump in the air: Wings · Dash through violet curtains: Veil · Up at the shrine, then Up at the door",
+  "last-stage": "The Archbishop's stage (grey) · Both sides are open · Up at the east door: the platforms and the climb",
+  "last-climb": "The six platforms (grey) · Go up from the middle one: the void follows",
   "gate-hall": "Before the Sealed Gate · Up at the gate to read it · West: the passage and its shrine",
 };
 
@@ -242,6 +250,11 @@ function start() {
     if (game.room.id !== shownRoom) {
       shownRoom = game.room.id;
       roomLabel.textContent = ROOM_LABELS[game.room.id];
+    }
+    // A Relic returned on the Ascent says so (5.4c).
+    if ((game.returned ?? null) !== shownReturn) {
+      shownReturn = game.returned ?? null;
+      if (shownReturn) roomLabel.textContent = `${shownReturn.name} returned · ${RETURNS[shownReturn.id]}`;
     }
     if (input.device !== shownDevice) {
       shownDevice = input.device;

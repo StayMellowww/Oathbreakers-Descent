@@ -11,6 +11,7 @@ import { caps } from "./progression.js";
 import { Actor, KINDS, actorKey, spawnActors } from "./actors.js";
 import { CLAIM, LOCK_CUE, LOCK_TICKS, RITE, altarAt, altarConversation, gateBarred } from "./altar.js";
 import { stepHazards } from "./hazards.js";
+import { armFor, firmUnder, skyFall, stepSky } from "./ascent.js";
 import { FORGED_LINE, FORGING, forgeTopic } from "./forge.js";
 import { SAINT, emptyNiche, pageConversation, pageTitle, presentTopics, saintAt } from "./confessions.js";
 import { conversation } from "./npcs.js";
@@ -87,10 +88,12 @@ export class Practice {
 
   // The practice Vessel: no Relics, the Oathblade, and the weapon ?weapon= asked for already in hand (5.1).
   stripped() {
-    const w = this.practiceWeapon;
-    return new Player({
-      gates: RELICS.map(relic => relic.id), spent: w ? { [w - 1]: "weapon" } : {}, slots: [0, w || null], active: w ? 1 : 0, hp: 3, soul: 0,
-    }, this.cue);
+    const w = this.practiceWeapon, state = {
+      gates: RELICS.map(relic => this.restored?.has(relic.id) ? null : relic.id), spent: w ? { [w - 1]: "weapon" } : {}, slots: [0, w || null], active: w ? 1 : 0, hp: 3, soul: 0,
+    };
+    // Relics returned on the Ascent stay returned (5.4c).
+    if (this.restored?.size) { const cap = caps(state); state.hp = cap.hp; state.soul = cap.soul; }
+    return new Player(state, this.cue);
   }
 
   // Start the story from a campaign record (New Game or Continue), resting at its checkpoint.
@@ -402,6 +405,7 @@ export class Practice {
     this.cleared = new Set();
     this.bossesDown = new Set();
     this.kindled = new Set();
+    this.restored = new Set();
     this.player = this.stripped();
     // The campaign record NPCs read (Keepers fallen, Relics given, Confessions). It starts as a new
     // game: the practice build strips the Vessel to prove zero-Relic routes, but no Relic has been
@@ -429,6 +433,7 @@ export class Practice {
     this.fade = null;
     this.resting = null;
     this.rite = this.claim = this.lockBreak = this.opening = this.forging = this.saintOpen = this.ride = null;
+    armFor(this);
   }
 
   // 0 (clear) to 1 (black): how far the frame is veiled by a door or edge fade.
@@ -491,6 +496,7 @@ export class Practice {
     this.talk = null;
     this.resting = null;
     this.fade = { kind: "in", age: 0, length: DOOR_FADE_IN };
+    armFor(this);
     this.checkpoint();
     if (latched) this.save();
   }
@@ -547,7 +553,7 @@ export class Practice {
   drown(pool) {
     const player = this.player;
     this.splash = { x: player.x, line: pool.line, tick: this.tick };
-    player.hp = Math.max(0, player.hp - 1);
+    player.hp = Math.max(pool.gentle ? 1 : 0, player.hp - 1);
     this.cue("splash");
     if (player.hp <= 0) return;
     const facing = player.b.facing;
@@ -678,6 +684,7 @@ export class Practice {
         input = { move: 0 };
       }
     }
+    stepSky(this);
     player.step(input, room, [target, ...room.actors.filter(a => a.alive), ...(room.hazards ?? []).filter(h => h.pogoAnchors)]);
     stepTarget(target, player);
     this.stepActors();
@@ -694,7 +701,7 @@ export class Practice {
       this.fallApex = player.feet;
       // The last place the Vessel stood firmly on, ground 8 px either side of its centre (never a
       // lip edge): where a drowning returns it.
-      if (!poolAt(room, player) && footing(room, player.x - 8, player.feet) && footing(room, player.x + 8, player.feet)) {
+      if (!poolAt(room, player) && firmUnder(room, player) && footing(room, player.x - 8, player.feet) && footing(room, player.x + 8, player.feet)) {
         this.safe = { x: player.x, feet: player.feet };
       }
     } else {
@@ -712,7 +719,7 @@ export class Practice {
     // begins the claim at once. (Otherwise he would stay down with no Remembrance saved.)
     const won = this.unclaimed;
     if (won && player.hp <= 0) { player.hp = caps(this.story ?? player.state).hp; this.beginClaim(won); }
-    const pool = player.hp > 0 ? poolAt(room, player) : null;
+    const pool = player.hp > 0 ? poolAt(room, player) ?? skyFall(this) : null;
     if (pool) this.drown(pool);
     if (player.hp <= 0) {
       if (this.story) this.respawn(true);
