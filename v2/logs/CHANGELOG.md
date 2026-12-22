@@ -1065,3 +1065,4 @@
 - 4.11: Syrinx touched up (`syrinx-sculpt.js`, `syrinx-art.js`): light on her body, spiked shards, a torn cape; the same poses, moves and timings. A check of every drawn tick (`syrinx-drawn.mjs`) and film strips (`syrinx-strips.mjs`). [Review](../docs/reviews/m04-keeper-syrinx.md)
 - The owner approved Syrinx's touch-up (2026-12-22).
 - 4.11: Ignis touched up (`ignis-art.js`): a new face, blindfold and heart censers; the same poses, moves and timings. [Review](../docs/reviews/m04-keeper-ignis.md)
+- The owner approved Ignis's touch-up (2026-12-22), closing 4.11 and Milestone 4. Milestone 5 started.

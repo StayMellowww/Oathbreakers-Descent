@@ -1,6 +1,6 @@
 # Milestone 4.11 · Ignis's touch-up
 
-**Waiting for the owner's approval.** The [audit](m04-keepers-audit.md) found her robe, candles and poses good, her face rough and her heart censers flat. So only her head and the censers are redrawn.
+**Approved by the owner (2026-12-22).** The [audit](m04-keepers-audit.md) found her robe, candles and poses good, her face rough and her heart censers flat. So only her head and the censers are redrawn.
 
 [Before and after](m04/keepers/ignis/before-after.png) · [every pose in her hall](m04/keepers/ignis/poses.png)
 
