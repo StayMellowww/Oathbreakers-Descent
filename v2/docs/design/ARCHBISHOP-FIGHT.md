@@ -1,6 +1,6 @@
 # The Archbishop's fight · full design (5.7)
 
-**Status:** awaiting the owner. The plan it fills in is approved ([ARCHBISHOP](ARCHBISHOP.md)). Every number is a first number, to be tuned in 5.9. A tick is a sixtieth of a second.
+**Status:** approved by the owner (2026-12-22): his name is **Nehushtar**, a death starts the fight again from phase 1, and the Ascent's blades take two Wards. The plan it fills in is approved ([ARCHBISHOP](ARCHBISHOP.md)). Every number is a first number, to be tuned in 5.9. A tick is a sixtieth of a second.
 
 ## His name
 
@@ -8,7 +8,7 @@ It is heard for the first time when he comes through the gate: Vespera says it, 
 
 | Name | Why |
 | --- | --- |
-| **Nehushtar** (proposed) | From Nehushtan, the bronze serpent that people prayed to until it was broken for being an idol. A false thing in a holy place, which is what he is |
+| **Nehushtar** (chosen) | From Nehushtan, the bronze serpent that people prayed to until it was broken for being an idol. A false thing in a holy place, which is what he is |
 | Orrovael | Sounds like an angel's name, which suits what he pretended to be. It means nothing |
 
 A web search found no known character with either name. That is a quick look, not a legal search. Title card: **Nehushtar, Who Sat in the Throne**.

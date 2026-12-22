@@ -1087,3 +1087,4 @@
 - 5.6 built, awaiting the owner: Ending A (`ending.js`, `ending-art.js`, `tools/ending-routes.mjs`): the choice at the gate, the sealing, the epilogue, the penance summary, the title again and Continue before Vespera. `?room=gate-hall&ending=a` for practice. [Review](../docs/reviews/m05-ending-a.md)
 - The owner approved 5.6 (2026-12-22), with Continue returning to before Vespera's fight. 5.7, the Archbishop's design, started.
 - 5.7 written, awaiting the owner: the Archbishop's full design ([ARCHBISHOP-FIGHT](../docs/design/ARCHBISHOP-FIGHT.md)).
+- The owner approved 5.7 (2026-12-22): the Archbishop is Nehushtar; a death restarts the fight; the Ascent's blades take two Wards. 5.8 started.
