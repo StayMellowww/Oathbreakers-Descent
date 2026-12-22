@@ -15,6 +15,7 @@ Each step ends with verifier checks and waits for the owner's approval before th
 | 5.2 | Vespera's design | `VESPERA.md`: her arena, moves, phases, what she says, the gimmick, and the moment she is freed | no | Owner's approval of the page |
 | 5.3 | Looks: Vespera at arms and the hall beyond the Door | Studies, then locks. She is drawn to 4.11's standard from the start | yes | Candidates and the owner's picks |
 | 5.4 | Beyond the Door | The passage, a rest shrine, a short way back to the fight, and her hall, built and lit; the sealed gate opens | no | Routes at zero Relics, saves, captures, frame time |
+| 5.4b | Weapon review (owner, 2026-12-22) | All eight weapons together, the Twin-Spear first: it still wins 58 of 140 careless fights ([5.1](../reviews/m05-balance.md)). Its reach and speed are untried. Before 5.5, whose HP is tuned against the weapons | no | The careless player with every weapon; the owner's pick by hand |
 | 5.5 | Vespera's fight | Built from 5.2, with both outcomes: beaten, or freed by the testimony | no | Avoidance and win replays at zero Relics, every tell and punish traced, a practised pace, frame time |
 | 5.6 | Ending A, The Seal of Ash | The Vessel steps into the Ring; the epilogue; the penance summary; what Continue does afterwards | no | A story run from New Game to Ending A; closing and reopening at every beat |
 | 5.7 | The Archbishop's design | `ARCHBISHOP.md`: his entrance, the Sins torn out, his true form, and which Keepers' moves return and how | no | Owner's approval of the page |

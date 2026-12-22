@@ -1,6 +1,6 @@
 # Milestone 5.1 · Balance, and Roland's countersignature
 
-**The owner picked the rule (2026-12-22):** Focus waits 90 ticks after a blow, and the Twin-Spear hits softer.
+**Approved by the owner (2026-12-22)**, with a weapon review to follow (5.4b). The rule picked: Focus waits 90 ticks after a blow, and the Twin-Spear hits softer.
 
 ## Focus and the Twin-Spear
 
