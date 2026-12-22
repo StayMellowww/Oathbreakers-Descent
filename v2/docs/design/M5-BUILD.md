@@ -49,7 +49,7 @@ None of these blocks 5.1. Each is needed by the step named.
 
 ## FAL estimate for 5.3 (rates checked 2026-12-22)
 
-**Waiting for the owner's approval.** References only; nothing here ships.
+**Approved by the owner (2026-12-22).** References only; nothing here ships.
 
 | Subject | Model and settings | Count | Rate | Subtotal |
 | --- | --- | --- | --- | --- |

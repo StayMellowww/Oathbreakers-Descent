@@ -1,0 +1,149 @@
+{
+  "batch": "Milestone 5.3 Vespera and the Door hall reference studies, round 1",
+  "date": "2026-12-22",
+  "approved": "owner, 2026-12-22 (14 images, about $0.40)",
+  "status": "Three jobs completed, 10 images, no retries.",
+  "inputs": {
+    "vespera": "v2/refs/owner-concepts/vessel-simplified.png",
+    "rooms": "v2/refs/locked/door-open.png"
+  },
+  "settings": {
+    "fal-ai/nano-banana/edit": {
+      "num_images": 4,
+      "aspect_ratio": "16:9",
+      "output_format": "png"
+    },
+    "fal-ai/flux-2/flash/edit": {
+      "num_images": 3,
+      "image_size": [
+        1344,
+        768
+      ],
+      "guidance_scale": 2.5,
+      "output_format": "png",
+      "seeds": {
+        "gate-hall": 2026122201,
+        "passage": 2026122204
+      }
+    }
+  },
+  "held": "Her four poses (about $0.16) wait until the owner has picked her look.",
+  "prompts": {
+    "vespera": "Use the attached character only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's hood, horns or crescent slash. Draw a NEW boss on a plain dark indigo background: Vespera, the Bound Archangel, a tall grown woman and veteran soldier of an old holy war, six times the hero's height, standing upright and weary. Long dark hair, pale sorrowful face, a BROKEN halo ring with a clear gap in it tilted behind her head, large feathered wings of ash grey and dusty lilac with worn, missing feathers, a long full-length ash-lilac gown under old dented dark steel plate on chest, shoulders and forearms, fully covered and modest. Around her neck a heavy plain iron collar glowing with pale cold white light, the brightest thing on her, with a chain of pale light running from it off behind her. She holds a long straight sword in one hand and a slender lance in the other. Dignified, sad and unwilling, a good soldier under a bad order, not a demon and not triumphant. Show, all at the same scale: front view with wings folded; strict side view facing left with wings folded; back view with wings folded; and strict side view facing left with wings open wide. A small copy of the hero stands beside her for scale. Gothic dark pixel-art game sprite style, ink silhouette, indigo shadow, ash lilac, dull steel and pale cold light, clean readable shapes, flat ground line, no gold armour, no blood, no gore, no text, no labels.",
+    "gate-hall": "Keep this image's pixel-art painting style, layered depth, hazed distance and dark indigo stone foreground frame, strictly side-on 2D platformer view with a flat floor seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the hall before the sealed gate, a boss arena deep below a cathedral: one wide empty flat stone floor from wall to wall with no platforms and no ledges, a plain low doorway in the left wall, and filling the right end of the hall one colossal pointed gate of black iron bars set in the right wall with a single low broad stone step at its foot, a dim round seal of pale cold light on the bars and faint violet light breathing from the darkness behind them. The vault overhead is high and broken, with ribs of unequal length and hanging chains; behind the hall, through tall crumbling arches of unequal size, a vast hazed underground distance of drowned towers, broken aqueducts, thin waterfalls, roots and hanging foliage. Indigo stone, never grey; pale cold light; a very few small amber candles on the left only. No medallions, no padlocks, no banners, no people, no statues, no corpses, no blood, no text, no snow, no lava.",
+    "passage": "Keep this image's pixel-art painting style, layered depth, hazed distance and dark indigo stone foreground frame, strictly side-on 2D platformer view with flat floors and stairs seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the passage below the Great Door: a long broad stair of shallow stone steps descending from an upper landing at the left down to a flat lower floor at the right, solid masonry under every step, tall ribbed vault rings of unequal height receding overhead. On the lower floor stands a small plain stone rest shrine, a low basin of still water with two candles in a shallow wall niche, and at the far right a plain low doorway with faint violet light in it. Behind, through broken arches in the back wall, a vast hazed underground distance of drowned towers, crumbling aqueducts, thin waterfalls, roots, ivy and hanging foliage grown into the stone. Quiet, cold and solemn. Indigo stone, never grey; pale violet haze; small warm amber candlelight only at the shrine. No medallions, no padlocks, no banners, no doors with rings, no people, no statues, no corpses, no blood, no text, no snow, no lava, no floating platforms."
+  },
+  "outputs": [
+    {
+      "file": "gate-hall-a.png",
+      "subject": "gate-hall",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29e39-76ca-7982-803f-af7a89e19cfb",
+      "sha256": "79bd9ffe552f036f1de5a2b5b3b3d351542fc1cdefccd01aff7f480d6e5ce3c9",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "gate-hall-b.png",
+      "subject": "gate-hall",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29e39-76ca-7982-803f-af7a89e19cfb",
+      "sha256": "d56bce9a2869843853438c983b384c6fa96577e52b17bb61ebe35cc7dffa4e0b",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "gate-hall-c.png",
+      "subject": "gate-hall",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29e39-76ca-7982-803f-af7a89e19cfb",
+      "sha256": "d7fb63f9dc6db9b06092709195064ed967b8ae1c54f3a2c5cee9718347b78947",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "passage-a.png",
+      "subject": "passage",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29e39-76b7-7b83-b512-856cb0daa739",
+      "sha256": "64c0d0678ace9b68ab7c8dd4f66b8152dcbf3a9e48abbf91cf7c5c9104e1ff91",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "passage-b.png",
+      "subject": "passage",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29e39-76b7-7b83-b512-856cb0daa739",
+      "sha256": "381905fcc439a9fb11e935e8e5705cdacbb494910a8644205fab16e668fca68f",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "passage-c.png",
+      "subject": "passage",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29e39-76b7-7b83-b512-856cb0daa739",
+      "sha256": "b9986015b617f9cba80f201ad6baaae592544f5f096e332fba605d9558511a84",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "vespera-a.png",
+      "subject": "vespera",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29e39-76c1-7eb2-910a-f1ee8e36519f",
+      "sha256": "d59cdbdde4d7c38ac59f8ebd92f2b295ea55e675b6598de19e86d8ba0fdb2efa",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "vespera-b.png",
+      "subject": "vespera",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29e39-76c1-7eb2-910a-f1ee8e36519f",
+      "sha256": "c43ef6ebfbd24630c0cc47b2015ed917ed8695fe661759c336ba193fd7fe706c",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "vespera-c.png",
+      "subject": "vespera",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29e39-76c1-7eb2-910a-f1ee8e36519f",
+      "sha256": "0f16842335f3bcacf1a351b2afbdef879cf07d8f236a51cbf0e67151766249e6",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "vespera-d.png",
+      "subject": "vespera",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29e39-76c1-7eb2-910a-f1ee8e36519f",
+      "sha256": "646970a5d7d3abdb63df5cd4abb369d96d38d3b04d71954c6c1f626b414279e7",
+      "size": [
+        1344,
+        768
+      ]
+    }
+  ],
+  "cost_usd": "about 0.24 at the listed rates"
+}

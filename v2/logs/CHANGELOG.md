@@ -1071,3 +1071,4 @@
 - The owner approved 5.1 (2026-12-22). A weapon review is planned as 5.4b. 5.2 started.
 - 5.2: Vespera's design proposed ([VESPERA](../docs/design/VESPERA.md)). No game change.
 - The owner approved Vespera's design (2026-12-22). Changed: she dies if she is beaten and not freed ([VESPERA](../docs/design/VESPERA.md), [STORY](../docs/design/STORY.md)).
+- 5.3: ten reference images made for Vespera, her hall and the passage ([references](../docs/reviews/m05-vespera-references.md)). Her last line rewritten at the owner's request ([VESPERA](../docs/design/VESPERA.md)).

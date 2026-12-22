@@ -65,7 +65,7 @@ The fight can be won without the leash. It is only slower.
 
 ## The two outcomes
 
-**Without the seven countersigned pages: she is beaten, and she dies (owner, 2026-12-22).** At zero HP the chain drags her to the gate one last time. She cannot stand. The light goes out of the chain link by link, back to her collar, and then out of the collar. Her wings fall to ash, and the broken halo is left on the step. The gate opens a little, and the Ring waits (Ending A, 5.6). Her last line, before the light reaches her: My hand is still. Thank you, little one. He is awake behind me. Shut the Door.
+**Without the seven countersigned pages: she is beaten, and she dies (owner, 2026-12-22).** At zero HP the chain drags her to the gate one last time. She cannot stand. The light goes out of the chain link by link, back to her collar, and then out of the collar. Her wings fall to ash, and the broken halo is left on the step. The gate opens a little, and the Ring waits (Ending A, 5.6). Her last line, before the light reaches her: He has let go of my hand. You carry enough already, little one. Do not carry this too. Listen. Aurelia is singing again.
 
 - **The death stays quiet.** No burst, no reward and no Remembrance: she carried no Sin.
 - **It must not surprise a player who could have saved her.** Pages found but not yet shown to Roland do not free her. 5.4 should say so before the fight, at the shrine or in her scratched note.
