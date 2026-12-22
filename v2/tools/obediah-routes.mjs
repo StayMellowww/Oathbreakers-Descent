@@ -7,7 +7,9 @@
 import assert from "node:assert/strict";
 import { Practice } from "../src/game/practice.js";
 import { arrivalAt } from "../src/game/rooms.js";
-import { ARENA, V, bob, obediahHazards, obediahStart } from "../src/game/obediah.js";
+import { ARENA, V, bob, handLine, obediahHazards, obediahStart } from "../src/game/obediah.js";
+import { drawObediah, obediahPose } from "../src/game/obediah-art.js";
+import { DIAL } from "../src/game/obediah-sculpt.js";
 
 const SHARED = new Set(["spec", "combatMap", "cue", "report"]);
 function deep(v, seen = new Map()) {
@@ -389,7 +391,36 @@ export function obediahCrossing() {
   return cases;
 }
 
+// His second look (4.11), every tick of every move, both ways about: each number finite, nothing under the
+// floor; he never vanishes or halves from one tick to the next but in a turn; standing, the Hour Hand is shot from
+// the clock's dial; the Key Sweep's key lies in the height that hurts; and he goes down when he falls.
+export function obediahDrawn() {
+  let ticks = 0, most = 0;
+  const drawn = (a, tick) => { let area = 0, top = 0, n = 0; drawObediah((x, y, w, h, c, m) => { n++; area += w * h; top = Math.max(top, ARENA.floor - y); assert([x, y, w, h, m.z, m.e, ...c].every(Number.isFinite) && w > 0 && h > 0 && y + h <= ARENA.floor, `${a.state} ${a.timer}: drawn at ${x}, ${y}, ${w} x ${h}`); }, a, tick); most = Math.max(most, n); return { area, top }; };
+  for (const phase of [1, 2]) for (const move of ["sweep", "weight", "hand", "stopped", "kneel", "sleep", "fall"]) for (const side of [-1, 1]) {
+    if (move === "stopped" && phase === 1) continue;
+    const { game, boss: a } = arena({ phase }), p = game.player, x = 320 - side * (phase === 2 ? 171 : 80);
+    Object.assign(a, { phase, revealed: -1000, state: "ready", timer: 0, face: side, lastHit: 1e9, phi: -Math.PI / 2 * side });
+    a.b.x = x - V.w / 2; if (phase === 2) { a.len = V.pendulum.lenTwo; a.swing = V.pendulum.swingTwo; }
+    if (move === "kneel") { a.hits = Array(5).fill(game.tick); a.staggerFrom = -1; } else if (move === "sleep") { a.tempo = V.tempo.slow - 1; a.hp -= 20; } else if (move === "fall") a.hp = 0; else obediahStart(a, move, game);
+    let was = 0, seen = new Set();
+    for (let i = 0; i < 200; i++) {
+      p.hp = 3; p.invul = 9; p.place(320 + side * 60, ARENA.floor); game.step({ move: 0 }); seen.add(a.state);
+      const d = drawn(a, game.tick), turning = a.state === "turn" || a.state === "sweep"; ticks++;
+      if (turning) was = 0; else { assert(!was || (d.area > was * 0.7 && d.area < was * 1.45), `${move}: ${a.state} ${a.timer} draws ${d.area} px after ${was}`); was = d.area; }
+      if (a.state === "handTell" || a.state === "hand") { const o = handLine(a, 0); assert(Math.hypot((o.x - a.x) * a.face - DIAL[0], ARENA.floor - o.y - DIAL[1]) < 5, `The Hour Hand leaves the dial (${DIAL.map(Math.round)})`); }
+      if (a.state === "sweep" && a.timer >= 4 && a.timer < V.sweep.active) { const k = obediahPose(a, game.tick); for (const at of [0, k.shaft]) { const h = k.hand[1] - Math.cos(k.ang) * at; assert(h > 0 && h <= V.sweep.height, `The swept key at ${h} px`); } }
+      if (a.state === "defeated" && game.tick - a.defeatedAt > 12) assert(d.top < 90, `Fallen, he stands ${d.top} px`);
+      if (a.state === "ready" && a.timer > 2 && move !== "fall") { assert(d.top > 98 && d.top < 112, `Standing, he is ${d.top} px`); break; }
+    }
+    assert(seen.size > (move === "fall" ? 0 : 1), `${move} was played`);
+  }
+  assert(most < 3000, `${most} rects`);
+  return { ticks, most };
+}
+
 export function obediahChecks() {
+  const picture = obediahDrawn();
   // The reveal and the seal.
   const { game, boss } = arena();
   assert(!boss.canTakeHit, "Asleep on his key he is out of reach");
@@ -445,7 +476,7 @@ export function obediahChecks() {
     const range = k => ts.length ? [Math.min(...ts.map(t => t[k])), Math.max(...ts.map(t => t[k]))] : null;
     return [m, { count: ts.length, tell: range("tell"), active: range("active"), punish: range("punish") }];
   }));
-  return {
+  return { picture,
     clock,
     avoidance: [p1, p2].map(r => ({ phase: r.phase, moves: r.moves, seen: r.seen, lost: r.lost })),
     win: { seconds: +((win.ticks) / 60).toFixed(1), lost: win.lost, hits: win.hits, staggers: win.staggers, sleeps: win.sleeps, moves: win.moves },

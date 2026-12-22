@@ -42,7 +42,7 @@ He built the Reliquary's clockwork, then learned what the Great Pendulum counted
 - **Standing.** About 30 × 84 px, with his clock frame rising to about 100 (the lock notes). That is five times the Vessel's height. He can't be jumped while he stands.
 - **Drawn from the lock:**
   - the true side profile, with the dull brass loupe and no lit eyes;
-  - the plain dark-iron clock frame on his back, with no spiked crest;
+  - the plain dark-iron clock frame on his back, with no spiked crest (since 4.11 a whole long-case clock, the owner's pick of 2026-12-21; its dial is where the Hour Hand comes from);
   - the great key as his staff.
 - **Moving.** He walks on the beat: one step per beat, so faster as the clock tightens. To turn he plants the key and pivots on it for 18 ticks.
 - **Ways past him:**

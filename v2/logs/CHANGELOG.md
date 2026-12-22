@@ -1051,3 +1051,4 @@
 - The owner approved the Keepers' audit, its list and its order (2026-12-21).
 - 4.11: drew four looks for Obediah as options, in scratch copies. No game change. [Options](../docs/reviews/m04-keeper-obediah.md)
 - The owner picked look B, the Long Case, for Obediah (2026-12-21).
+- 4.11: Obediah redrawn as the Long Case in every pose (`obediah-sculpt.js`, `obediah-art.js`), on a shared sculpting kit (`keeper-clay.js`); a check of every drawn tick (`obediahDrawn`) and a film-strip tool (`obediah-strips.mjs`). Moves and timings unchanged. [Review](../docs/reviews/m04-keeper-obediah.md)
