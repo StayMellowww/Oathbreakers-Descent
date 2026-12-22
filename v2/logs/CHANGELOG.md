@@ -1091,3 +1091,4 @@
 - 5.8, round 1: 13 reference images for Nehushtar, the sky and the outside (about $0.28), awaiting the owner's picks. [Review](../docs/reviews/m05-archbishop-references.md)
 - 5.8: the owner picked Nehushtar's look C (D's wingspan, A's seams), Night C, Dawn C and Outside C; his four poses made (17 images in all, about $0.44). [Review](../docs/reviews/m05-archbishop-references.md)
 - The owner approved 5.8's poses (2026-12-22). 5.9a, the tearing-out and phases 1–3, started.
+- 5.9a: the tearing-out (`tearing.js`), Nehushtar's seven attacks and first three phases (`nehushtar.js`, `-sculpt`, `-art`), blows of two Wards, Relics regained and the shrine above saved (`regained`, `torn`), the Ascent's blades at two Wards; proofs in `tools/nehushtar-routes.mjs`. [Review](../docs/reviews/m05-archbishop-fight.md)

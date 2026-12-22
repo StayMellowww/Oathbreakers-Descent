@@ -198,6 +198,7 @@ html.capture header, html.capture footer { display: none; }
 #boss.overheated #boss-fill { background: linear-gradient(#ffb15a, #c8401a); }
 /* The card: larger, high in the frame, then it settles into the bar. */
 #boss.card { bottom: calc(var(--pb, 0px) + var(--u, 2px) * 200); }
+#boss.card.high { bottom: calc(var(--pb, 0px) + var(--u, 2px) * 308); }
 #boss.card #boss-name { font-size: 1.9em; }
 #boss.card #boss-name small { display: block; font-size: 0.5em; margin-top: calc(var(--u, 2px) * 2); }
 #boss.card #boss-bar { opacity: 0; }
@@ -251,3 +252,8 @@ html.capture header, html.capture footer { display: none; }
 #penance dt { color: #8f86a6; } #penance dd { margin: 0; text-align: right; } #penance p { margin: 0; }
 #penance .note { margin-top: 1em; font-style: italic; color: #a79fbd; }
 #epilogue-hint { position: absolute; margin: 0; right: calc(var(--px, 0px) + var(--u, 2px) * 14); bottom: calc(var(--pb, 0px) + var(--u, 2px) * 7); font: italic max(10px, 0.6em) system-ui, sans-serif; color: #8f86a6; text-shadow: 0 0 4px #000; }
+
+/* A blow of two Wards (5.9a): a white crack across the Ward display, gone in under a second. */
+#masks { position: relative; }
+#masks.cracked { color: #fff; }
+#masks.cracked::after { content: ""; position: absolute; inset: -3px -6px; pointer-events: none; background: #fff; clip-path: polygon(0 44%, 22% 58%, 38% 30%, 55% 64%, 74% 36%, 100% 54%, 100% 62%, 74% 46%, 55% 76%, 38% 42%, 22% 70%, 0 54%); }

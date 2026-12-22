@@ -9,7 +9,8 @@ export const mix = (a, b, t) => a + (b - a) * t;
 export const ramp = (a, b, c) => Array.from({ length: TONES }, (_, i) => { const t = i / (TONES - 1); return a.map((v, k) => (t < 0.5 ? mix(v, b[k], t * 2) : mix(b[k], c[k], t * 2 - 1))); });
 
 // thin: the materials too fine to carry ink inside their own edges (metal rods, fingers).
-export function clay({ W, H, OX, OH, thin = [] }) {
+// low: the lowest row drawn; one who hangs in the air may draw below the line he hangs from (5.9a).
+export function clay({ W, H, OX, OH, thin = [], low = OH }) {
   const N = W * H, grid = new Uint8Array(N), Z = new Float32Array(N), M = new Uint8Array(N), G = new Uint8Array(N), D = new Float32Array(N), fine = new Set(thin);
   // The box the figure fills: only it is shaded and laid down.
   let x0 = W, x1 = 0, h0 = H, h1 = 0;
@@ -49,7 +50,7 @@ export function clay({ W, H, OX, OH, thin = [] }) {
   function emit(rect, x, f, floor, palette, glow, z, squeeze = 1) {
     const at = n => grid[n] || (grid[n - 1] || grid[n + 1] || grid[n - W] || grid[n + W] ? 1 : 0), lo = Math.floor((Math.max(1, x0 - 1) - OX) * squeeze), hi = Math.ceil((Math.min(W - 2, x1 + 1) - OX) * squeeze);
     x = Math.round(x);
-    for (let h = Math.max(OH, h0 - 1); h <= Math.min(H - 2, h1 + 1); h++) {
+    for (let h = Math.max(low, h0 - 1); h <= Math.min(H - 2, h1 + 1); h++) {
       const y = floor - (h - OH) - 1; let was = 0, from = 0;
       for (let d = lo; d <= hi + 1; d++) {
         const k = d > hi ? 0 : at(h * W + OX + (squeeze === 1 ? d : clamp(Math.round(d / squeeze), 1 - OX, W - 2 - OX)));

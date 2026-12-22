@@ -42,7 +42,7 @@ export function endingChecks() {
   press(g, "up"); toMenu(g); pick(g, "Leave"); still(g, 2); assert(!g.talk && !g.ending, "It can be left");
   press(g, "up"); toMenu(g); pick(g, "Step into"); toMenu(g); assert(!g.ending, "Asked twice"); pick(g, "Leave"); still(g, 2); assert(!g.ending && JSON.stringify(s.disk.load()) === was, "And left again, nothing saved");
   { const alive = story().atGate(); press(alive, "up"); assert(!alive.talk?.topics?.some(t => t[0].startsWith("Step")), "Never offered while she lives"); }
-  { const fresh = story({ pages: seven.slice(), presented: seven.slice(), rolandRedeemed: true, vespera: "freed" }).atGate(); press(fresh, "up"); assert(fresh.talk && !fresh.talk.topics.some(t => t[0].startsWith("Step")), "Never offered once she is freed"); }
+  { const fresh = story({ pages: seven.slice(), presented: seven.slice(), rolandRedeemed: true, vespera: "freed" }).atGate(); press(fresh, "up"); assert(fresh.tearing && !fresh.talk && !fresh.ending, "Never offered once she is freed: the tearing-out has begun (5.9a)"); }
   { const g2 = story().atGate(), a = vesperaOf(g2); a.revealed = 1; a.state = "guard"; a.hp = 0; still(g2, 60); press(g2, "up"); assert(!g2.talk?.topics?.some(t => t[0].startsWith("Step")), "Not while she is dying"); }
   // A save that fails begins nothing.
   { const f = story({ vespera: "dead" }), g3 = f.atGate(); f.store.fail = true; chooseSeal(g3); assert(!g3.ending && g3.campaign.vespera === "dead" && g3.campaign.ending === null, "A failed save leaves the choice to make again"); f.store.fail = false; still(g3, 3); chooseSeal(g3); assert(g3.ending, "And it can be"); }

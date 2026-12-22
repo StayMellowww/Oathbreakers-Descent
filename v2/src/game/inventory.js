@@ -4,7 +4,7 @@
 // (docs/design/STORY.md, dialogue rules); mechanics come from the V2 constants.
 import { RELICS, WEAPONS } from "./armory.js";
 import { CONFESSIONS } from "./narrative.js";
-import { caps } from "./progression.js";
+import { caps, lostRelics } from "./progression.js";
 
 export const TABS = [
   { id: "relics", label: "The Seven Relics" },
@@ -70,7 +70,7 @@ function measures(w) {
 // also strips Relics from the Vessel's body (Practice.reset) without giving them, shown as such.
 export function entries(tab, state, campaign) {
   if (tab === "relics") return RELICS.map((relic, i) => {
-    const given = campaign.gates.includes(relic.id), stripped = !given && state.gates.includes(relic.id), gate = KEEPERS[campaign.gates.indexOf(relic.id)];
+    const given = campaign.gates.includes(relic.id) && !campaign.regained?.includes(relic.id), stripped = !given && lostRelics(state).includes(relic.id), gate = KEEPERS[campaign.gates.indexOf(relic.id)];
     return {
       id: relic.id, icon: `relic-${relic.id}`, title: relic.name, kind: "Sacred Relic",
       status: given ? `Impaled · ${gate.sin} arch` : stripped ? "Stripped (practice)" : "Worn",

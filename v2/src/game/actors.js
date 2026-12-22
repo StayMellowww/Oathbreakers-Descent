@@ -17,6 +17,7 @@ import { V as OBEDIAH, OBEDIAH_FRAME, obediahDefeated, obediahGuarded, obediahHa
 import { V as SYRINX, SYRINX_FRAME, syrinxDefeated, syrinxFallen, syrinxGuarded, syrinxHarmless, syrinxInit, syrinxSpend, syrinxThink } from "./syrinx.js";
 import { V as IGNIS, IGNIS_FRAME, ignisDefeated, ignisFallen, ignisGuarded, ignisHarmless, ignisShielded, ignisHelmed, ignisInit, ignisSpend, ignisThink } from "./ignis.js";
 import { V as VESPERA, VESPERA_FRAME, vesperaDefeated, vesperaFallen, vesperaGuarded, vesperaHarmless, vesperaInit, vesperaSpend, vesperaThink } from "./vespera.js";
+import { N as NEHUSHTAR, NEHUSHTAR_FRAME, nehushtarGuarded, nehushtarInit, nehushtarThink } from "./nehushtar.js";
 import { V as VORAG, VORAG_FRAME, voragDefeated, voragFallen, voragGuarded, voragHarmless, voragHelmed, voragInit, voragSpend, voragThink } from "./vorag.js";
 import { M as MALAKOR, MALAKOR_LAST_LINE, malakorBox, malakorDefeated, malakorGuarded, malakorInit, malakorSpend, malakorThink } from "./malakor.js";
 import { A, AURELIA_FRAME, aureliaDefeated, aureliaFall, aureliaInit, aureliaSpend, aureliaThink } from "./aurelia.js";
@@ -79,6 +80,9 @@ export const KINDS = {
   vorag: { w: VORAG.w, h: VORAG.h, hp: VORAG.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: VORAG_FRAME, think: voragThink, onDeath: voragDefeated, fallen: voragFallen, init: voragInit, guarded: voragGuarded, spend: voragSpend, harmless: voragHarmless, helm: voragHelmed, claim: true },
   // Vespera (5.5): no Keeper, and no claim. What became of her is saved as `vespera` (practice.js settleVespera).
+  // Nehushtar (5.9a): his touch does no harm, and in these three phases he cannot be brought down.
+  nehushtar: { w: NEHUSHTAR.w, h: NEHUSHTAR.h, hp: NEHUSHTAR.hp, contact: 0, heavy: true, kinematic: true, boss: true,
+    frame: NEHUSHTAR_FRAME, think: nehushtarThink, init: nehushtarInit, guarded: nehushtarGuarded, harmless: () => true },
   vespera: { w: VESPERA.w, h: VESPERA.h, hp: VESPERA.hp, contact: 1, heavy: true, kinematic: true, boss: true,
     frame: VESPERA_FRAME, think: vesperaThink, onDeath: vesperaDefeated, fallen: vesperaFallen, init: vesperaInit, guarded: vesperaGuarded, spend: vesperaSpend, harmless: vesperaHarmless },
   // Malakor (3.6): a boss with a kinematic body (malakor.js moves it), never knocked back.

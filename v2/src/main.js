@@ -103,9 +103,10 @@ const ROOM_LABELS = {
   "door-hall": "The Great Door · Up at the Door to read it, or go through once it is open · Up at the lift's cage: back to the Undercroft",
   "door-passage": "The Passage Below · Up at the door: back to the Great Door · Up at the shrine to rest · Up at the scratched wall to read · East: the sealed gate",
   ascent: "The Ascent (grey) · Touch each light to take its Relic back · Second Jump in the air: Wings · Dash through violet curtains: Veil · Up at the shrine, then Up at the door",
-  "last-stage": "The Archbishop's stage (grey) · Both sides are open · Up at the east door: the platforms and the climb",
+  "last-stage": "The Archbishop's stage (grey) · Nehushtar · Cut him while he casts; ↑/W with Attack strikes upward · Dash through the curtain of fire · Both sides are open",
   "last-climb": "The six platforms (grey) · Go up from the middle one: the void follows",
   ending: "The Seal of Ash",
+  tearing: "Before the Sealed Gate",
   "gate-hall-failing": "Before the Sealed Gate · Vespera is dead and the seal is failing · ↑/W at the gate · West: the passage and its shrine",
   "gate-hall": "Before the Sealed Gate · Vespera guards the gate; get past her and stand on its step · West: the passage and its shrine",
 };
@@ -123,14 +124,16 @@ function start() {
   const signed = query.has("room") && query.get("signed") === "1";
   // Practice only (5.6): ?room=gate-hall&ending=a starts with Vespera dead and Ending A waiting at the gate.
   const slain = query.get("room") === "gate-hall" && query.get("ending") === "a";
-  const game = new Practice((cue, detail) => audio.play(cue, detail), startRoom, { weapon, signed, slain });
+  // Practice only (5.9a): &ending=b starts with her freed; walk up to her and the tearing-out begins.
+  const freed = query.get("room") === "gate-hall" && query.get("ending") === "b";
+  const game = new Practice((cue, detail) => audio.play(cue, detail), startRoom, { weapon, signed, slain, freed });
   // Practice only: ?actors=dummy,walker places test actors ahead of the Vessel in the start room.
   for (const [i, kind] of (query.get("actors") ?? "").split(",").filter(k => k in KINDS).entries()) {
     game.addActor({ id: `test-${i}`, kind, x: game.player.x + 60 + i * 40, feet: game.player.feet, face: -1 });
   }
   const test = { paused: false, frame: null, drawing: null };
   let audioPending = null;
-  let shownRoom, shownDevice, shownHealth;
+  let shownRoom, shownDevice, shownHealth, wardsCracked = false;
   // Preload the panel art so each fades in whole.
   if (showPrologue && !titleOnly) for (const { art } of PROLOGUE) if (art) new Image().src = `${PROLOGUE_ART}${art}.webp`;
   let prologue = showPrologue ? new Prologue(PROLOGUE, { title: titleOnly, canContinue: saves.exists }) : null;
@@ -196,6 +199,7 @@ function start() {
     document.querySelector("#boss-name small").textContent = f.title;
     bossBar.setAttribute("aria-label", `${f.name}'s health`);
     bossBox.classList.toggle("card", f.mode === "card");
+    bossBox.classList.toggle("high", Boolean(f.high)); // over him, not across him (5.9a)
     bossBox.classList.toggle("overheated", f.overheated);
     bossFill.style.width = `${f.fill * 100}%`;
     bossLoss.style.width = `${f.fill * 100}%`;
@@ -278,7 +282,7 @@ function start() {
   }
 
   function renderLabels() {
-    const slain = game.room.id === "gate-hall" && game.campaign?.vespera === "dead", label = game.ending ? "ending" : slain ? "gate-hall-failing" : game.room.id;
+    const slain = game.room.id === "gate-hall" && game.campaign?.vespera === "dead", label = game.ending ? "ending" : game.tearing ? "tearing" : slain ? "gate-hall-failing" : game.room.id;
     if (label !== shownRoom) {
       shownRoom = label;
       roomLabel.textContent = ROOM_LABELS[label];
@@ -298,6 +302,9 @@ function start() {
       shownHealth = game.player.hp;
       masks.textContent = `Wards ${shownHealth}/${caps(game.player.state).hp}`;
     }
+    // A blow that took two Wards cracks the display white (5.9a).
+    const cracked = game.tick - (game.player.heavyAt ?? -99) < 45;
+    if (cracked !== wardsCracked) masks.classList.toggle("cracked", wardsCracked = cracked);
   }
 
   function updateSound() {

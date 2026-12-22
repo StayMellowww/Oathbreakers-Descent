@@ -4,6 +4,7 @@
 // A desktop build swaps the store for its bridge; Node tools pass a memory store.
 import { CONFIG } from "../config.js";
 import { RELICS } from "../game/armory.js";
+import { lostRelics } from "../game/progression.js";
 import { BEYOND_ROOMS, ROOM_IDS, SKY_ROOMS } from "../game/rooms.js";
 
 export const SAVE_KEY = CONFIG.IS_DEMO ? "oathbreaker.demo-save" : "oathbreaker.save";
@@ -33,6 +34,8 @@ export function newCampaign() {
     latches: [],                     // paired passages unbarred from their latch side (4.6b): "0-4"
     levers: [],                      // levers pulled (4.10b): "cistern"
     vespera: null,                   // "dead" or "freed" once her fight is over (5.5)
+    regained: [],                    // Relics come home on the Ascent (5.9a)
+    torn: false,                     // Nehushtar's tearing-out has been seen (5.9a)
     elapsedTicks: 0, deaths: 0, ending: null,
   };
 }
@@ -51,7 +54,7 @@ export function startFromTitle(game, saves, result, persist) {
 export const owned = (s, id) => id === 0 || (Number.isInteger(id) && id >= 1 && id <= WINGS && s.spent[id - 1] === "weapon");
 
 export function caps(s) {
-  const loss = s.gates.filter(Boolean).length;
+  const loss = lostRelics(s).length;
   const embers = Object.values(s.spent).filter(v => v === "ember").length;
   return { hp: CONFIG.masksByLoss[loss], soul: 100 - loss * 10 + 2 * embers, power: 20 };
 }
@@ -79,7 +82,6 @@ export function validate(s) {
   const c = s.checkpoint;
   if (!c || !ROOM_IDS.includes(c.room) || !point(c.x) || !point(c.feet) || (c.x === null) !== (c.feet === null)) fail("checkpoint");
   s.shrines ??= []; // records saved before the shrines (3.6) have none lit
-  if (SKY_ROOMS.includes(c.room) || s.shrines?.some?.(id => SKY_ROOMS.includes(id))) fail("a room that is not in the story yet");
   if (!Array.isArray(s.shrines) || !unique(s.shrines) || s.shrines.some(id => !ROOM_IDS.includes(id))) fail("shrines");
   s.locks ??= []; // records saved before 3.7 have seen no lock break
   if (!wings(s.locks) || s.locks.some(i => !s.kills.includes(i))) fail("locks");
@@ -92,6 +94,11 @@ export function validate(s) {
   if (!unique(s.levers) || s.levers.some(id => !LEVERS.includes(id))) fail("levers");
   s.vespera ??= null; // records saved before 5.5 have not met her
   if (![null, "dead", "freed"].includes(s.vespera) || (s.vespera && !s.opened) || (s.vespera === "freed" && !s.rolandRedeemed)) fail("Vespera");
+  s.regained ??= []; s.torn ??= false; // records saved before 5.9a have not met Nehushtar
+  if (!unique(s.regained) || s.regained.some(id => !given.includes(id)) || (s.regained.length && s.vespera !== "freed")) fail("regained Relics");
+  if (typeof s.torn !== "boolean") fail("the tearing-out");
+  // Only the Ascent keeps a checkpoint: where the Vessel wakes, and its shrine.
+  if ((SKY_ROOMS.includes(c.room) || s.shrines.some(id => SKY_ROOMS.includes(id))) && (s.vespera !== "freed" || !s.torn || [c.room, ...s.shrines].some(id => SKY_ROOMS.includes(id) && id !== "ascent"))) fail("above the gate");
   if (!counter(s.revision) || !counter(s.elapsedTicks) || !counter(s.deaths)) fail("counters");
   if (s.ending !== null && (s.kills.length !== WINGS || !["A", "B"].includes(s.ending?.id) || ![s.ending.ticks, s.ending.deaths, s.ending.kills, s.ending.pages, s.ending.presented].every(counter) || !wings((s.ending.forged ?? [null]).map(i => i - 1)) || typeof s.ending.seen !== "boolean")) fail("ending");
   if (!Number.isFinite(s.hp) || !Number.isFinite(s.soul)) fail("health");

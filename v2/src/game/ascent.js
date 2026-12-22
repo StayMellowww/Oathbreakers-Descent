@@ -1,6 +1,6 @@
 // The finale in grey (Milestone 5.4c, docs/design/ARCHBISHOP.md): the Ascent, the Archbishop's stage, and the climb.
-// Playable shapes and rules only, reached in practice with ?room=ascent, last-stage or last-climb; the story has no way
-// in yet and no save may stand here (storage.js). Collision and rules live here, the drawing in ascent-art.js.
+// Playable shapes and rules only. The story comes here by the tearing-out (tearing.js, 5.9a) and wakes at the foot of
+// the Ascent or at its shrine; in practice, ?room=ascent, last-stage or last-climb. Collision and rules live here, the drawing in ascent-art.js.
 //
 //   Stones (one-way ledges of light) by kind:
 //     gather   takes shape as the Vessel comes near, and stays
@@ -59,6 +59,7 @@ export const ASCENT_ROOMS = {
     name: "The Archbishop's Stage", grid: gridOf(80, 45, [[136, 264, 368, 40]], [["S", 212, 264], ["1", 156, 264], ["2", 484, 264]]),
     doors: { 1: { to: "ascent", door: 1, mode: "enter", face: 1 }, 2: { to: "last-climb", door: 1, mode: "enter", face: -1 } },
     sky: { whole: true, void: 336, stones: [], relics: [], curtains: [], blades: [] },
+    actors: [{ id: "nehushtar", kind: "nehushtar", x: 320, feet: 224, face: -1 }],
   },
   // Phases 4-6: six platforms over the void, the climb out of them, and two far apart at the top.
   "last-climb": {
@@ -140,7 +141,7 @@ export function skyFall(game) {
       f.x += f.dir * BLADE.speed; f.age++;
       const box = { kind: "box", x: f.x - BLADE.w / 2, y: f.y - BLADE.h / 2, w: BLADE.w, h: BLADE.h };
       if (f.dir === t.face && hitsBox(box, b)) {
-        const got = player.hp > 1 || !sky.gentle ? player.hurt(8, f.x - f.dir * 20, true) : false;
+        const got = player.hp > 1 || !sky.gentle ? player.hurt(8, f.x - f.dir * 20, true, sky.gentle ? Math.min(2, player.hp - 1) : 2) : false;
         if (player.action?.kind === "guard" && player.action.caught) { f.dir = -f.dir; sky.turned++; }
         else if (got === true) f.spent = true;
       }
@@ -162,17 +163,19 @@ export function skyFall(game) {
 // A Relic comes back: its ability, a Ward or two, and its Soul.
 export function returnRelic(game, id) {
   const { player } = game, state = player.state, at = state.gates.indexOf(id);
-  if (game.story || at < 0) return;
-  state.gates[at] = null;
-  (game.restored ??= new Set()).add(id);
+  if (at < 0 || player.has(id)) return;
+  // In the story the gate keeps its record of what was given; the Relic is only home again.
+  if (game.story) (state.regained ??= []).push(id);
+  else { state.gates[at] = null; (game.restored ??= new Set()).add(id); }
   const cap = caps(state);
   player.hp = cap.hp; player.soul = cap.soul;
   game.returned = { id, name: RELICS.find(r => r.id === id).name, tick: game.tick, x: player.x, feet: player.feet };
   game.cue("kindle", { x: player.x });
+  if (game.story) game.save();
 }
 // His stages are only ever met at full strength.
 export function armFor(game) {
-  if (game.story || !game.room.sky?.whole) return;
+  if (!game.room.sky?.whole) return;
   for (const r of RELICS) if (!game.player.has(r.id)) returnRelic(game, r.id);
   game.returned = null;
 }

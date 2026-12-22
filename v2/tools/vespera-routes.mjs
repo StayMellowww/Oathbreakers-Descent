@@ -263,7 +263,7 @@ export function vesperaChecks() {
     still(g, 4); assert.equal(s.disk().vespera, "freed"); still(g, V.free.ticks);
     assert(m.state === "freed" && !g.room.sealed && m.alive && g.player.hp === 3, "She stands free");
     const again = s.enter(), v = vesperaOf(again); assert(v.state === "freed" && v.alive && !v.canTakeHit, "Freed for good");
-    for (let i = 0; i < 300; i++) again.step({ move: 1 }); assert(!again.room.sealed && again.player.hp === 3 && v.state === "freed", "And no longer an enemy");
+    for (let i = 0; i < 300 && !again.tearing; i++) { assert(!again.room.sealed && v.state === "freed"); again.step({ move: 1 }); } assert(again.tearing && again.player.hp === 3, "And no longer an enemy: walking up to her begins the tearing-out (5.9a)");
     beats[beat]++;
   }
   // With the signed pages she cannot be killed by mistake.

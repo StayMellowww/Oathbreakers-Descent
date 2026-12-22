@@ -1,7 +1,7 @@
 import { CONFIG } from "../config.js";
 import { ageGallery } from "./levels/arenas.js";
 import { MOVE, perTick, scaleLegacy, stepBody, launch, circle, rect, hitsBox } from "../engine/physics.js";
-import { caps } from "./progression.js";
+import { caps, lostRelics } from "./progression.js";
 import { WEAPONS, directedStrike, strikeTarget, makeTechniques, moveTechnique } from "./weapons.js";
 import { DASH_FREEZE, DASH_TICKS, shadowThrust, FULL_GROOVE, grooveFull, RELICS } from "./armory.js";
 
@@ -87,8 +87,8 @@ export class Player {
     this.active = this.state.active;
   }
 
-  has(id) { return !this.state.gates.includes(id); }
-  get wornCount() { return 7 - this.state.gates.filter(Boolean).length; }
+  has(id) { return !lostRelics(this.state).includes(id); }
+  get wornCount() { return 7 - lostRelics(this.state).length; }
   get x() { return this.b.x + this.b.w / 2; }
   get feet() { return this.b.y + this.b.h; }
   get centerY() { return this.b.y + this.b.h / 2; }
@@ -97,7 +97,8 @@ export class Player {
   start(kind, length, extra = {}) {
     this.action = { kind, length, age: 0, id: this.weapon, face: this.b.facing, beats: new Set(), struck: new Map(), ...extra };
   }
-  hurt(amount,from,blockable=true) {
+  // `wards`: how many a blow takes; Nehushtar's and the Ascent's blades take two (5.9a).
+  hurt(amount,from,blockable=true,wards=1) {
     if(amount<=0)return false;
     const a=this.action;
     // The rest of a blow already turned: it stays on the Vessel for up to 16 ticks, and none of them may hurt.
@@ -110,12 +111,12 @@ export class Player {
       this.hitStopMs=Math.max(this.hitStopMs,85);this.cue("parry");return "parry";
     }
     if(this.invul||(a?.kind==="dash"&&a.shadow&&a.age>DASH_FREEZE&&a.age<=DASH_FREEZE+7))return false;
-    this.hp=Math.max(0,this.hp-1);this.hurtAt=this.tick;this.invul=CONFIG.hurtTicks;this.impact=8;
+    this.hp=Math.max(0,this.hp-wards);if(wards>1)this.heavyAt=this.tick;this.hurtAt=this.tick;this.invul=CONFIG.hurtTicks;this.impact=8;
     if(this.fed){this.fed=0;this.spiltAt=this.tick;}   // the Greatsword's groove is spilled
     this.impactX=Math.sign(from-this.x);this.impactY=0;
-    this.hitStopMs=Math.max(this.hitStopMs,amount>=8?85:45);
+    this.hitStopMs=Math.max(this.hitStopMs,wards>1?130:amount>=8?85:45);
     this.pushX=scaleLegacy(3.6)*(Math.sign(this.x-from)||-this.b.facing);this.pushY=scaleLegacy(-1.25);
-    this.start("stagger",8);this.cue("armor");return true;
+    this.start("stagger",8);this.cue(wards>1?"armor-heavy":"armor");return true;
   }
   hit(target,damage,hitStopMs=45) {
     if(target?.canTakeHit===false)return;

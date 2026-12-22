@@ -52,6 +52,11 @@ export function vesperaPose(a, tick = 0) {
   const live = (p, k = 1) => { p = blend(p, p, 0); const s = Math.sin(tick / (a.phase === 2 ? 15 : 32)) * k; p.chest[1] += s * 0.5; p.head[1] += s * 0.7; p.wn = [p.wn[0] + s * 4, p.wn[1] + s * 6, p.wn[2] + s * 3, p.wn[3]]; p.wf = [p.wf[0] + s * 4, p.wf[1] + s * 6, p.wf[2] + s * 3, p.wf[3]]; p.sway += s * 0.8; return p; };
   switch (st) {
     case "dormant": return live(POSE.bars, 0.7);
+    // The tearing-out (5.9a): she turns on him, and he takes her wings.
+    case "braced": return live(b("free", "stand", 40));
+    case "strike": return t < 24 ? b("stand", "wind", 16) : blend(POSE.wind, POSE.cut, ease(clamp((t - 24) / 5)));
+    case "taken": { const p = live(b("cut", "choke", 14), 2); p.sword = null; return p; }
+    case "wingless": { const p = blend(POSE.choke, POSE.kneel, ease(clamp(t / 22))); return { ...p, wn: null, wf: null, sword: null, lance: null, farLance: null }; }
     case "reveal": { const r = V.reveal; return t < r.turn ? POSE.bars : t < r.step ? live(blend(POSE.bars, POSE.plead, ease(clamp((t - r.turn) / 14))), 0.7) : t < r.snap ? live(POSE.plead) : blend(POSE.choke, POSE.stand, ease(clamp((t - r.snap - 18) / 24))); }
     case "guard": { const p = live(blend(POSE[a.was === "spent" ? "empty" : a.was === "refuse" ? "refuse" : base], POSE[base], ease(clamp(t / 12)))); if (a.phase === 1) { p.foot = [p.foot[0] + Math.sin(t / 7) * 1.4, 0]; } if (a.say) { p.near = [15, 52]; p.sword = null; } return p; }
     case "lanceTell": { const p = b(base, "draw", 12); if (t > 12) p.near[0] -= Math.min(4, (t - 12) * 0.2); return p; }

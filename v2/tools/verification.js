@@ -5,6 +5,8 @@ import { ARENA } from "../src/game/malakor.js";
 import { midasStart } from "../src/game/midas.js";
 import { ARENA as ignisArena, ignisStart } from "../src/game/ignis.js";
 import { vesperaStart } from "../src/game/vespera.js";
+import { N as NEHUSHTAR, nehushtarStart } from "../src/game/nehushtar.js";
+import { startTearing } from "../src/game/tearing.js";
 import { V as voragV, voragStart } from "../src/game/vorag.js";
 import { ARENA as syrinxArena, syrinxStart } from "../src/game/syrinx.js";
 import { V as obediahV, obediahStart } from "../src/game/obediah.js";
@@ -290,6 +292,31 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         else { while (game.ending.stage === "sealing") go(1); const to = stage === "summary" ? game.ending.panels.length : n; for (let i = 0; i < to; i++) for (let k = 0; k < 2; k++) { game.step({ move: 0, jump: true }); go(1); } go(70); }
       }
       if (!game.ending) camera.reset(game.room, game.player); if (test.ending) test.ending();
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("tearing:")) {
+      // tearing:<age> plays the tearing-out (5.9a) to that tick, or one tick past its end to the Ascent.
+      game.enter("gate-hall"); game.campaign.vespera = "freed"; game.enter("gate-hall"); player.place(480, 312); startTearing(game);
+      for (let i = 0; i < Number(name.split(":")[1]); i++) game.step({ move: 0 });
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("nehushtar:")) {
+      // nehushtar:<attack|state>:<ticks>:<vessel x>[:p2|:p3][:x<his x>] starts that attack of his (5.9a) at a Vessel
+      // standing still, kept whole, and plays it that long.
+      const [, move, ticks, vx, ...flags] = name.split(":"), phase = flags.includes("p3") ? 3 : flags.includes("p2") ? 2 : 1;
+      game.shrine = null; game.enter("last-stage");
+      const a = game.room.actors.find(m => m.kind === "nehushtar"), hp = phase === 1 ? 1900 : NEHUSHTAR.floors[phase - 2] - 40, hold = () => { player.hp = 8; player.invul = 2; player.b.vx = 0; player.place(Number(vx), 264); };
+      hold(); game.metNehushtar = true; game.room.sealed = true;
+      if (move !== "reveal") Object.assign(a, { phase, opener: 3, seed: 7, revealed: -1000, state: "hang", timer: 0, hp, lastHp: hp, seenHp: hp, x0: phase === 3 ? 320 : Number(flags.find(f => /^x\d+$/.test(f))?.slice(1) ?? 320) });
+      if (["fold", "gather", "stagger"].includes(move)) { a.state = move; a.staggered = true; }
+      else if (move === "beat" || move === "broken") a.hp = a.lastHp = a.seenHp = NEHUSHTAR.floors[phase - 1];
+      else if (move !== "reveal" && phase < 3) { nehushtarStart(a, move, game); a.state = "cast"; }
+      for (let i = 0; i < Number(ticks); i++) { hold(); game.step({ move: 0 }); }
+      camera.reset(game.room, player);
       test.drawing = renderer.draw(game);
       collectErrors();
       return;
@@ -749,6 +776,8 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         : scene === "ignis-open" ? "ignis:open:open:2:250" : ignis ? "ignis:hands:handsTell:2:250:p2"
         : scene === "syrinx-burst" ? "syrinx:burst:burst:2:250:crowd2" : syrinx ? "syrinx:glass:gone:2:250:p2:crowd3:mask-west"
         : scene === "gluttony-claim" ? "story:gullet-vault:70:312:w2:claim0" : scene === "lust-claim" ? "story:heart-forge:230:312:w6:claim0" : scene === "envy-claim" ? "story:shattered-hall:260:312:w5:claim0" : scene === "sloth-claim" ? "story:dormitory:300:312:w3:claim0"
+        // Nehushtar (5.9a): the second phase live from the Table, and the tearing-out from his wings opening.
+        : scene === "nehushtar" ? "nehushtar:table:4:220:p2" : scene === "tearing" ? "tearing:1040"
         : scene === "beyond" ? "hub:door-passage:430:296" : scene === "beyond-hall" ? "hub:gate-hall:320:312"
         : scene === "gardens" ? "hub:mirror-court:480:264" : scene === "gardens-hall" ? "hub:shattered-hall:240:312"
         // The Gardens' enemies, live (4.8c).

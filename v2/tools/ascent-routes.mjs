@@ -161,14 +161,15 @@ export function ascentChecks() {
   // Once the shrine is lit the Ascent is done with: a death on his stage wakes at the shrine, whole.
   const up = new Practice(() => {}, "ascent"); for (const r of ALL) returnRelic(up, r);
   up.player.place(1180, 200); still(up, 5); assert(up.shrineLit("ascent"));
-  up.travel(up.room.doors[0]); still(up, 30); assert.equal(up.room.id, "last-stage");
+  up.travel(up.room.doors[0]); still(up, 10); assert.equal(up.room.id, "last-stage");
+  up.room.actors.length = 0; // the falls alone; Nehushtar's own proof is nehushtar-routes.mjs
   let fell = 0; for (let i = 0; i < 4000 && up.room.id === "last-stage"; i++) { const hp = up.player.hp; up.step({ move: -1 }); if (up.player.hp < hp) fell++; }
   assert(up.room.id === "ascent" && up.player.x === 1180 && up.player.hp === 8 && up.player.soul === 100 && ALL.every(r => up.player.has(r)), "Dead on his stage: at the shrine, at full strength");
   let back = 0; for (; back < 600 && up.room.id === "ascent"; back++) up.step({ move: up.player.x < 1306 ? 1 : 0, up: up.player.x >= 1302 && back % 6 === 0 });
   assert(back < 200, `${back} ticks from the shrine to his stage`);
   // Straight to his stage: at full strength.
   for (const id of ["last-stage", "last-climb"]) { const s = new Practice(() => {}, id); assert(s.player.hp === 8 && s.player.wornCount === 7, `${id} is met whole`); }
-  // No save may stand here yet.
-  for (const more of [{ checkpoint: { room: "ascent", x: 1180, feet: 200 } }, { shrines: ["ascent"] }]) assert.throws(() => validate(Object.assign(newCampaign(), more)), /not in the story/);
+  // No save may stand here that did not come by the tearing-out (5.9a).
+  for (const more of [{ checkpoint: { room: "ascent", x: 1180, feet: 200 } }, { shrines: ["ascent"] }]) assert.throws(() => validate(Object.assign(newCampaign(), more)), /above the gate/);
   return { back, fell };
 }

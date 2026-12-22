@@ -9,6 +9,7 @@
 //
 // He is an actor kind (actors.js) with a kinematic body: he walks the flat bridge between the
 // winch walls and is never pushed. Times are ticks at 60 Hz, sizes V2 px.
+import { tearingFrame } from "./tearing.js";
 import { hitsBox, rect } from "../engine/physics.js";
 
 export const ARENA = {
@@ -324,6 +325,7 @@ export const CARD_TICKS = 150, LINE_DELAY = 70;
 // What the boss frame shows this tick (main.js draws it in the DOM): nothing before the turn, the
 // name card for 150 ticks from the glare, the bar while he fights, and his line once he kneels.
 export function bossFrame(game) {
+  if (game.tearing) return tearingFrame(game);
   const a = game.room.actors?.find(x => x.spec.frame);
   if (!a) return null;
   if (a.spent || game.ending || (a.kind === "vespera" && a.state === "defeated" && (game.talk || a.timer > 900))) return null;
@@ -333,5 +335,5 @@ export function bossFrame(game) {
   if (a.state === "freeing" || (!a.revealed && a.say)) return { mode: "line", name, title, fill: 0, overheated: false, line: a.say };
   if (a.state === "defeated") return game.tick - a.defeatedAt >= LINE_DELAY ? { mode: "line", name, title, fill: 0, overheated: false, line } : { mode: "bar", name, title, fill: 0, overheated: true };
   if (!a.revealed) return null;
-  return { name, title, ...(a.say ? { line: a.say } : {}), mode: game.tick - a.revealed < CARD_TICKS ? "card" : "bar", fill: Math.max(0, a.hp / a.maxHp), overheated: a.phase === 2 };
+  return { name, title, high: a.kind === "nehushtar", ...(a.say ? { line: a.say } : {}), mode: game.tick - a.revealed < CARD_TICKS ? "card" : "bar", fill: Math.max(0, a.hp / a.maxHp), overheated: a.phase >= 2 };
 }

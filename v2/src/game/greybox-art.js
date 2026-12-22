@@ -8,6 +8,7 @@ import { groundChime } from "./sloth-art.js";
 import { drawClaim } from "./altar-art.js";
 import { shadowEcho } from "./envy-art.js";
 import { grooveFull } from "./armory.js";
+import { drawBreaking, drawNehushtarEffects } from "./nehushtar-art.js";
 import { paintLanternReach, paintSky, paintSkyFront, paintStones } from "./ascent-art.js";
 import { fireRing, witheredRing } from "./lust-art.js";
 import { lampreyReady, lampreySpill, leechDraught } from "./gluttony-art.js";
@@ -320,7 +321,7 @@ export function paintGreybox(batch, game, width, height) {
   }
   if (room.sky) {
     if (room.rest) { rect(room.rest.x - 5, room.rest.feet - 22, 10, 22, palette.recess); rect(room.rest.x - 1, room.rest.feet - 18, 2, 10, palette.gold); rect(room.rest.x - 3, room.rest.feet - 15, 6, 2, palette.gold); }
-    for (const d of room.doors) paintDoor(rect, { x: d.x - 12, y: d.feet - 40, w: 24, h: 40 });
+    if (!room.sealed) for (const d of room.doors) paintDoor(rect, { x: d.x - 12, y: d.feet - 40, w: 24, h: 40 });
     paintLanternReach(rect, game);
     paintStones(rect, game);
   }
@@ -328,6 +329,7 @@ export function paintGreybox(batch, game, width, height) {
   if (room.returnGuide) paintReturnGuide(rect, room.returnGuide);
   if (room.target?.hp > 0) paintTarget(rect, room.target);
   paintPlayer();
+  for (const a of room.actors ?? []) if (a.kind === "nehushtar") { drawNehushtarEffects(rect, a, game.tick); drawBreaking(rect, a); }
   if (room.sky) paintSkyFront(rect, game, width, height);
   if (game.debug) {
     for (const tile of room.drawSolids) outline(rect, tile, palette.metal);

@@ -49,6 +49,7 @@ import { midasChecks, midasPace } from "./midas-routes.mjs";
 import { obediahChecks, obediahPace } from "./obediah-routes.mjs";
 import { syrinxChecks, syrinxPace } from "./syrinx-routes.mjs";
 import { ignisChecks, ignisPace } from "./ignis-routes.mjs";
+import { nehushtarChecks, nehushtarFights, nehushtarPace, nehushtarPaceChecks, nehushtarSpotChecks, tearingChecks } from "./nehushtar-routes.mjs";
 import { vesperaChecks, vesperaFights, vesperaPace, vesperaPaceChecks, vesperaSpotChecks } from "./vespera-routes.mjs";
 import { endingChecks } from "./ending-routes.mjs";
 import { voragChecks, voragFights, voragPaceChecks, voragPace } from "./vorag-routes.mjs";
@@ -1051,6 +1052,8 @@ const sections = {
   door: () => doorChecks(),
   oldSaves: () => oldSaveChecks(),
   opening: () => openingChecks(),
+  nehushtar: () => nehushtarChecks(), nehushtarFights: () => nehushtarFights(), nehushtarPace: () => nehushtarPaceChecks(), tearing: () => tearingChecks(),
+  ...Object.fromEntries([1, 2].flatMap(phase => [0, 1, 2].map(part => [`nehushtarSpots${phase}${"abc"[part]}`, () => nehushtarSpotChecks(phase, part)]))),
   ascent: () => ascentRoute(), climb: () => climbRoute(), ascentChecks: () => ascentChecks(),
   beyond: () => beyondRoute(), beyondChecks: () => beyondChecks(), beyondArt: () => hubArt(BEYOND_ROOMS),
   spireRooms: () => spireRooms(), spire: () => spireRoute(), spireEnemies: () => spireEnemies(), spireArt: () => hubArt(SPIRE_ROOMS),
@@ -1065,6 +1068,7 @@ const clears = Object.fromEntries([
   ["syrinx", "syrinx/true", SEEDS, seeds => syrinxPace({ seeds })], ["syrinx", "syrinx/false", FEW, seeds => syrinxPace({ seeds, breaking: false })],
   ["ignis", "ignis/true", SEEDS, seeds => ignisPace({ seeds })], ["ignis", "ignis/false", FEW, seeds => ignisPace({ seeds, bells: false })],
   ["obediah", "obediah", SEEDS, seeds => obediahPace(seeds)], ["midas", "midas", SEEDS, seeds => midasPace(seeds)], ["voragPace", "vorag/any", SEEDS, seeds => voragPace({ seeds })],
+  ["nehushtarPace", "nehushtar", FEW, seeds => ({ runs: seeds.map(seed => nehushtarPace(seed)) })],
   ["vesperaPace", "vespera/always", SEEDS, seeds => vesperaPace({ seeds, leash: "always" })], ["vesperaPace", "vespera/any", SEEDS, seeds => vesperaPace({ seeds })],
 ].flatMap(([section, key, seeds, run]) => seeds.map(seed => [`${key}/${seed}`, { section, run: () => run([seed]).runs[0] }])));
 if (!isMainThread) {
@@ -1078,7 +1082,7 @@ const ran = {}, took = {};
 if (values.serial) for (const [name, run] of Object.entries(sections)) ran[name] = JSON.parse(JSON.stringify(run()) ?? "null");
 else {
   // Longest first: the whole-game run, the clears, the whole fights, then the rest.
-  const FIRST = ["mawCampaign"], NEXT = ["syrinx", "ignis", "obediah", "midas", "vorag", "voragFights", "vesperaFights", "vesperaSpots1", "vesperaSpots2", "cloisterCues", "mawCues", "sanctumCues", "gardensCues", "malakor", "malakorBody", "campaign"];
+  const FIRST = ["mawCampaign"], NEXT = ["syrinx", "ignis", "obediah", "midas", "vorag", "voragFights", "nehushtarFights", "nehushtarSpots1a", "nehushtarSpots1b", "nehushtarSpots1c", "nehushtarSpots2a", "nehushtarSpots2b", "nehushtarSpots2c", "vesperaFights", "vesperaSpots1", "vesperaSpots2", "cloisterCues", "mawCues", "sanctumCues", "gardensCues", "malakor", "malakorBody", "campaign"];
   const queue = [...FIRST, ...Object.keys(clears), ...NEXT, ...Object.keys(sections).filter(n => !FIRST.includes(n) && !NEXT.includes(n))], at = {}, idle = [];
   const needs = name => Object.keys(clears).filter(key => clears[key].section === name);
   const total = queue.length; let finished = 0;
@@ -1140,6 +1144,8 @@ console.log(`Verified the Mirror-Spire Gardens route both ways (${result.gardens
 console.log(`Verified Obediah (4.7d): the seal and the waking, the clock tightening unhit to ${result.obediah.clock.floor} ticks a beat and slowed 3 a blow (${result.obediah.clock.slowed.join(", ")}) until he sleeps standing, every tell above its floor at the fastest tempo, every move begun on a beat, avoidance in both phases without a Ward lost, every move answered from ${result.obediah.spots.spots} floor and ledge spots at the fastest and slowest tempo, the lowered pendulum ${result.obediah.pendulum.top} px up from the floor between x ${result.obediah.pendulum.sweep.join(" and ")} and never over a ledge, a Vessel over or inside him never struck as he rises (${result.obediah.rise} cases), the zero-Relic win in ${result.obediah.win.hits} hits (${result.obediah.win.staggers} staggers, ${result.obediah.win.sleeps} sleeps, no Ward lost), the fight on the Cloister route (${(result.cloister.duels.obediah.ticks / 60).toFixed(1)} s), and a practised clear of ${result.obediah.pace.mean} s (${result.obediah.pace.range.join("–")}).`);
 console.log(`Verified Syrinx (4.8d): the seal and the reveal, her reflections (each retracing ${result.syrinx.reflections.path} ticks of the Vessel's own path to the pixel, glinting 20 ticks before every swing, harmless but for the blade, ringing under a strike and broken by a pogo whatever they copied (${Object.keys(result.syrinx.breakable).length} paths), capped at two and then three, never striking while her own blade is out), avoidance in both phases without a Ward lost, every move answered from ${result.syrinx.spots} floor and ledge spots, a Vessel over or inside her never struck as she rises (${result.syrinx.rise} cases), one ride on her head worth ${result.syrinx.ride.most} hit, ${result.syrinx.echo.runs} echoes kept inside their drawn line, two zero-Relic wins with no Ward lost (one breaking ${result.syrinx.wins[0].breaks} reflections, one breaking none through a crowd of ${result.syrinx.wins[1].crowd} and ${result.syrinx.wins[1].strikes} strikes), the fight on the Gardens route (${(result.gardens.duels.syrinx.ticks / 60).toFixed(1)} s), and a practised clear of ${result.syrinx.pace.mean} s (${result.syrinx.pace.range.join("–")}, ${result.syrinx.pace.outside} of ${result.syrinx.pace.of} outside 95–115), or ${result.syrinx.pace.stubborn} s breaking no reflection.`);
 console.log(`Verified Ending A (5.6): offered only at the gate, only once Vespera is dead, and asked twice; a save that fails begins nothing; closed at any of ${result.ending.beats} beats it opens again on its ${result.ending.panels}-part epilogue, and once read, Continue wakes the Vessel at the shrine with Vespera waiting; ${result.ending.lines} lines right for every count of pages; and the whole story from New Game to the seal in one run, the last stretch in ${result.mawCampaign.seal.seconds} s with Vespera beaten in ${(result.mawCampaign.seal.fight / 60).toFixed(1)} s, no Ward lost`);
+{ const n = result.nehushtar, f = result.nehushtarFights, p = result.nehushtarPace, t = result.tearing, spots = ["1a", "1b", "1c", "2a", "2b", "2c"].reduce((s, k) => s + result[`nehushtarSpots${k}`], 0);
+console.log(`Verified Nehushtar (5.9a) at full strength with the Oathblade: ${spots} pairs of an attack and a place answered with no Ward lost, the dash asked only by the curtain; ${f.avoid.seconds} s of phases 1 and 2 outlasted whole; phases 1-3 won with ${f.wins.join(", ")} Wards of 8 left; practised clears ${p.range.join("-")} s, ${p.mean} on average; never the Table with the Hours or the curtain, nor the Tithe with the curtain, in ${n.casts} casts; two Wards a blow, one from the teeth. The tearing-out: ${t.beats} beats closed and opened again, saved at the foot of the Ascent and at each Relic, a death on his stage back at the shrine whole.`); }
 { const g = result.vespera, f = result.vesperaFights, t = result.vesperaPace;
 console.log(`Verified Vespera (5.5) at zero Relics with the Oathblade: ${result.vesperaSpots1 + result.vesperaSpots2} pairs of a move and a place answered with no Ward lost; the leash jumped from every distance (she kneels ${f.kneels.join(", ")} ticks) and never twice running; won without it in ${f.wins[0].seconds} s and with it in ${f.wins[1].seconds} s, no Ward lost; practised clears ${t.always.mean} s calling her back (${t.always.range.join("-")}) and ${t.any.mean} s not (${t.any.range.join("-")}); careless play loses; freed by hand at ${Object.keys(g.beats).length} beats with seven signed pages, never without; her death and her freeing survive a reload; ${g.drawn.ticks} ticks drawn`); }
 { const g = { ...result.vorag, ...result.voragFights }, t = result.voragPace, w = m => g.windows[m].map((x, i) => x.punish ? `${m} ${i + 1}: ${x.tell[0]}/${x.punish[0]}` : "").filter(Boolean).join(", ");

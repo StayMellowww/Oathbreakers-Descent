@@ -13,6 +13,7 @@ import { CLAIM, LOCK_CUE, LOCK_TICKS, RITE, altarAt, altarConversation, gateBarr
 import { stepHazards } from "./hazards.js";
 import { commitEnding, endingVeil, startEpilogue, startSealing, stepEnding } from "./ending.js";
 import { canFree, vesperaFree } from "./vespera.js";
+import { startTearing, stepTearing, tearingReady, tearingVeil } from "./tearing.js";
 import { armFor, firmUnder, skyFall, stepSky } from "./ascent.js";
 import { FORGED_LINE, FORGING, forgeTopic } from "./forge.js";
 import { SAINT, emptyNiche, pageConversation, pageTitle, presentTopics, saintAt } from "./confessions.js";
@@ -76,11 +77,12 @@ export class Practice {
   // Without a campaign this is the practice build (a stripped Vessel, nothing saved). With one
   // (`{ campaign, persist }`) it is the story: the Vessel wears what the record says, arrival in
   // a checkpoint room saves through `persist(record)`, and death returns it to the checkpoint.
-  constructor(cue = () => {}, start = "chamber", { campaign = null, persist = null, weapon = 0, signed = false, slain = false } = {}) {
+  constructor(cue = () => {}, start = "chamber", { campaign = null, persist = null, weapon = 0, signed = false, slain = false, freed = false } = {}) {
     this.cue = cue;
     this.practiceWeapon = weapon;
     this.practiceSigned = signed; // ?signed=1: all seven pages carry Roland's name (5.5)
     this.practiceSlain = slain; // ?ending=a: Vespera already dead, the seal failing (5.6)
+    this.practiceFreed = freed; // ?ending=b: Vespera already freed (5.9a)
     this.start = start;
     this.camera = new Camera();
     this.tick = 0;
@@ -107,6 +109,7 @@ export class Practice {
     this.persist = persist;
     this.campaign = record;
     this.ending = null;
+    this.tearing = null;
     this.respawn(false);
     // Closed before its epilogue was read, an ending opens again on it (5.6).
     if (record.ending && !record.ending.seen) startEpilogue(this);
@@ -219,6 +222,11 @@ export class Practice {
     if (this.campaign.vespera) return;
     this.campaign.vespera = fate;
     this.save();
+  }
+
+  // Nehushtar's stage breaks under him (5.9a). Until the fall is built (5.9b) it is a dark door to the six stones.
+  breakStage() {
+    this.fade = { kind: "out", age: 0, length: DOOR_FADE_OUT * 2, then: () => { this.room.sealed = false; this.travel(this.room.doors.find(d => d.to === "last-climb")); } };
   }
 
   // Keepers fallen: the story's kills, or the practice build's wins this session.
@@ -432,7 +440,7 @@ export class Practice {
   }
 
   reset() {
-    if (this.ending) return; // an ending is not reset out of
+    if (this.ending || this.tearing) return; // an ending, or the tearing-out, is not reset out of
     // A Keeper on his knees has already lost: R goes to his claim, not back past it.
     const won = this.unclaimed;
     if (won) return this.beginClaim(won);
@@ -450,10 +458,12 @@ export class Practice {
     // given in the story yet, so the NPCs speak as at a first meeting. No save system yet.
     this.campaign = { kills: [], gates: [], pages: [], presented: [], rolandRedeemed: Boolean(this.practiceSigned), witness: false };
     if (this.practiceSlain) Object.assign(this.campaign, { kills: [0, 1, 2, 3, 4, 5, 6], vespera: "dead" });
+    if (this.practiceFreed) Object.assign(this.campaign, { kills: [0, 1, 2, 3, 4, 5, 6], vespera: "freed" });
     this.enter(this.start);
   }
 
   enter(id, fromPortal = false) {
+    this.tearing = null;
     this.room = this.build(id);
     this.target = this.room.target;
     this.room.actors = this.spawn(this.room);
@@ -478,6 +488,7 @@ export class Practice {
   // 0 (clear) to 1 (black): how far the frame is veiled by a door or edge fade.
   get veil() {
     if (this.ending) return endingVeil(this.ending);
+    if (this.tearing) return tearingVeil(this.tearing);
     if (this.ride) return rideVeil(this.ride);
     const f = this.fade;
     if (!f) return 0;
@@ -636,6 +647,7 @@ export class Practice {
     this.tick++;
     if (this.ending) { stepEnding(this, input); return 0; }
     if (this.story) this.story.elapsedTicks++;
+    if (this.tearing) { stepTearing(this, input); return 0; }
     // Riding the lift: nothing moves but the cage.
     if (this.ride) {
       this.stepRide();
@@ -734,6 +746,7 @@ export class Practice {
     player.step(input, room, [target, ...room.actors.filter(a => a.alive), ...(room.hazards ?? []).filter(h => h.pogoAnchors)]);
     stepTarget(target, player);
     this.stepActors();
+    if (tearingReady(this)) { startTearing(this); return 0; }
     stepHazards(this);
     const shrine = player.hp > 0 ? restAt(room, player) : null;
     if (shrine && (!this.shrineLit(room.id) || (this.story ? this.story.checkpoint.room !== room.id || this.story.checkpoint.x !== shrine.x : this.shrine?.room !== room.id))) this.kindle(shrine);
