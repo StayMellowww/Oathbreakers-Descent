@@ -59,7 +59,7 @@ The seven heroes, each sealed in a wing with one Sin. Names, wings and Relics st
 The Abyssal lift descends from the Undercroft to a final level below. The **Reliquary Ring is redesigned as the centre of the Great Door** that the Archbishop is sealed behind (owner, 2026-12-05). Its seven locks break as the Keepers fall; when all seven are broken the Door opens.
 
 1. **Vespera, the Bound Archangel.** His command forces her to guard the Door. She fights while pleading with the Vessel to stop.
-2. **Ending A, The Seal of Ash** (the seven Confessions not all presented). The Vessel defeats Vespera. With no proof to break the Archbishop's authority, it steps into the Ring and seals itself into the Door with the seven Sins. The Archbishop stays sealed; the world gets a long quiet; nothing is fixed.
+2. **Ending A, The Seal of Ash** (the seven Confessions not all presented). The Vessel defeats Vespera, and she dies at the gate, still bound (owner, 2026-12-22). With no proof to break the Archbishop's authority, it steps into the Ring and seals itself into the Door with the seven Sins. The Archbishop stays sealed; the world gets a long quiet; nothing is fixed.
 3. **Ending B, Oathbreaker** (all seven Confessions presented and Roland's countersignature). Mid-fight, the countersigned testimony breaks Vespera's binding and she is freed. The Archbishop comes through the Door, tears the seven Sins out of the Vessel and takes his true form, a towering six-winged abyssal seraph whose attacks remix the seven Keepers. The Vessel fights him as a stripped Linen Husk. The Ring shatters, and the Vessel walks out into the rain with Cassian, Maelis, Roland and Vespera.
 
 ## Changes this makes to the build

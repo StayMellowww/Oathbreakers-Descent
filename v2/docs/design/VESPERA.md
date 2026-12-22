@@ -1,6 +1,6 @@
-# Vespera, Bound Archangel · design (proposed 2026-12-22, 5.2)
+# Vespera, Bound Archangel · design (approved, 5.2)
 
-**Status:** waiting for the owner's approval. Nothing is built. Every number is a first number, to be proved in 5.5.
+**Status:** approved by the owner (2026-12-22) with the recommended choices, except that she dies if she is beaten and not freed. Nothing is built. Every number is a first number, to be proved in 5.5.
 
 **Inputs:** the [BOSSES](BOSSES.md) formula, [STORY's finale](STORY.md#the-finale), her lines in `narrative.js`, and the [V1 trace](../reviews/baselines/vespera-v1.md).
 
@@ -65,7 +65,10 @@ The fight can be won without the leash. It is only slower.
 
 ## The two outcomes
 
-**Without the seven countersigned pages: she is beaten.** At zero HP the chain drags her to the gate one last time. She cannot stand, and the command goes quiet, because there is nobody left to hold up. She lives, still collared. The gate opens a little, and the Ring waits (Ending A, 5.6). Her last line: I could not stop my hand. You stopped it. Thank you. Now shut this Door, and stay on the right side of it.
+**Without the seven countersigned pages: she is beaten, and she dies (owner, 2026-12-22).** At zero HP the chain drags her to the gate one last time. She cannot stand. The light goes out of the chain link by link, back to her collar, and then out of the collar. Her wings fall to ash, and the broken halo is left on the step. The gate opens a little, and the Ring waits (Ending A, 5.6). Her last line, before the light reaches her: My hand is still. Thank you, little one. He is awake behind me. Shut the Door.
+
+- **The death stays quiet.** No burst, no reward and no Remembrance: she carried no Sin.
+- **It must not surprise a player who could have saved her.** Pages found but not yet shown to Roland do not free her. 5.4 should say so before the fight, at the shrine or in her scratched note.
 
 **With them: she is freed, by the player's own hand.**
 - From half HP on, the pages glow at the Vessel's breast whenever the chain is tight.
@@ -119,11 +122,13 @@ With the real controller at zero Relics, on a flat floor:
 - The freeing is offered with all seven pages countersigned, never without, and survives a reload at every beat.
 - She reads against the gate at 640 × 360, chain included.
 
-## The choices for the owner
+## The choices put to the owner
+
+Approved as proposed (2026-12-22), except the third: she dies.
 
 1. **The leash.** Proposed: as above. It is the one idea the fight is built on.
 2. **Freed by hand.** Proposed: the player presses Up at the tight chain. The other way is a scene that plays by itself at half HP.
-3. **Her fate in Ending A.** Proposed: she lives, still bound. The other way is that she dies, which is darker, but it makes the Vessel her killer when STORY says only that she is defeated.
+3. **Her fate in Ending A.** Proposed: she lives, still bound. **The owner chose that she dies.**
 4. **The burning chain.** Proposed: yes. The other way is a third sword move, plainer and easier to read.
 5. **No ledges.** Proposed: a flat hall. V1 broke the floor open in phase two. That would block the run to the gate, so I left it out.
 
