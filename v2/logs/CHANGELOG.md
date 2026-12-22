@@ -1046,3 +1046,4 @@
 - **Fixed, shared (wing review):** the Aegis's parry turned only the first tick of a blow, and the next tick hurt, against all twelve foes with a blockable blow (V1 has the same fault). A parry now turns the whole blow, and blockable blows from the side faced, for up to 18 ticks (`PARRY_TICKS`). `tools/parry-routes.mjs` proves it.
 - **Performance (wing review):** the Great Door's leaves and the Ring's iron on it are drawn once and replayed while the Door is shut or open (`cacheOrdered`), with identical pixels. The claim banner's lettering is laid out at page load, which removes the one slow frame in every claim. The profiler reports each room of a run apart.
 - **Measured, not changed:** careless play with Focus wins with most weapons, not only the Greatsword; the Twin-Spear wins most. Left for the owner.
+- The owner approved the Maw wing review (2026-12-21), the parry fix included, and the start of 4.11.

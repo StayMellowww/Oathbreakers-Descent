@@ -2,7 +2,7 @@
 
 This is the last step of the Osseous Maw, the seventh and last wing, in [M4-BUILD](../design/M4-BUILD.md). It reviews the wing against [PLAN](../PLAN.md)'s Milestone 4 evidence list, as the [Sanctum's review](m04-sanctum-package.md) did. No FAL was spent in this step.
 
-**Awaiting the owner.**
+**The owner approved this review on 2026-12-21,** the parry fix included, and started 4.11.
 
 ## How to play it
 
