@@ -1079,3 +1079,4 @@
 - The owner split the finale (2026-12-22): a regular fight with Vespera, then the Archbishop's ultimate form at full strength. The camera may now move vertically in the finale (`AGENTS.md`). Second proposal: [ARCHBISHOP](../docs/design/ARCHBISHOP.md). No game change.
 - The owner approved 5.4 and the finale in two fights (2026-12-22). [STORY](../docs/design/STORY.md) gains the empty places, and [M5-BUILD](../docs/design/M5-BUILD.md) the new order. 5.4c started.
 - 5.4c built, awaiting the owner: the Ascent, his stage, the six platforms and the climb in grey (`ascent.js`, `ascent-art.js`, `tools/ascent-routes.mjs`); the camera follows vertically in rooms taller than a screen; Relics return in practice; practice rooms refused in saves. [Review](../docs/reviews/m05-finale-in-grey.md)
+- The owner approved 5.4c for the time being, unplayed (2026-12-22). 5.4b, the weapon review, started.

@@ -1,5 +1,7 @@
 # 5.4c: the finale in grey
 
+**Approved for the time being by the owner (2026-12-22), not yet played by hand.** Ask again about its feel before 5.8 paints it.
+
 The Ascent, the Archbishop's stages and the climb, playable in plain shapes with no boss and no art ([ARCHBISHOP](../design/ARCHBISHOP.md)). Built to be judged by hand before anything is painted. Rules in `src/game/ascent.js`, drawing in `src/game/ascent-art.js`. [Pictures](m05/ascent/grey.png).
 
 **Practice only.** The story has no way in until Vespera's fight exists, and a save that stands in these rooms is refused.
