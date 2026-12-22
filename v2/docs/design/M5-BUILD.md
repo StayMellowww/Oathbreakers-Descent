@@ -65,7 +65,7 @@ The poses run only after the owner has picked her look. The first figure for thi
 
 ## FAL estimate for 5.8 (rates checked 2026-12-22)
 
-**Awaiting the owner's approval.** References only; nothing here ships.
+**Approved by the owner (2026-12-22).** References only; nothing here ships.
 
 | Subject | Model and settings | Count | Rate | Subtotal |
 | --- | --- | --- | --- | --- |

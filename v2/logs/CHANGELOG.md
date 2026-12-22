@@ -1088,3 +1088,4 @@
 - The owner approved 5.6 (2026-12-22), with Continue returning to before Vespera's fight. 5.7, the Archbishop's design, started.
 - 5.7 written, awaiting the owner: the Archbishop's full design ([ARCHBISHOP-FIGHT](../docs/design/ARCHBISHOP-FIGHT.md)).
 - The owner approved 5.7 (2026-12-22): the Archbishop is Nehushtar; a death restarts the fight; the Ascent's blades take two Wards. 5.8 started.
+- 5.8, round 1: 13 reference images for Nehushtar, the sky and the outside (about $0.28), awaiting the owner's picks. [Review](../docs/reviews/m05-archbishop-references.md)

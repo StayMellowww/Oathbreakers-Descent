@@ -1,0 +1,187 @@
+{
+  "batch": "Milestone 5.8 the Archbishop, the sky and the outside, round 1",
+  "date": "2026-12-22",
+  "approved": "owner, 2026-12-22 (17 images, about $0.44)",
+  "status": "Four jobs completed, 13 images, no retries.",
+  "inputs": {
+    "nehushtar": [
+      "v2/refs/owner-concepts/vessel-simplified.png",
+      "v2/refs/locked/vespera-halo.png"
+    ],
+    "scenes": "v2/refs/locked/door-gate-hall.png"
+  },
+  "settings": {
+    "fal-ai/nano-banana/edit": {
+      "num_images": 4,
+      "aspect_ratio": "16:9",
+      "output_format": "png"
+    },
+    "fal-ai/flux-2/flash/edit": {
+      "num_images": 3,
+      "image_size": [
+        1344,
+        768
+      ],
+      "guidance_scale": 2.5,
+      "output_format": "png",
+      "seeds": {
+        "sky-night": 2026122208,
+        "sky-dawn": 2026122211,
+        "outside": 2026122214
+      }
+    }
+  },
+  "held": "His four poses (about $0.16) wait until the owner has picked his look.",
+  "cost_usd": "about 0.28 at the listed rates",
+  "prompts": {
+    "nehushtar": "Use the first image only for art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Use the second image only for the design of the feathered wings and the broken golden halo: white feathers with gold tips. Draw a NEW final boss on a plain dark indigo background: Nehushtar, a demon who sat on a holy throne and pretended to be a saint. A towering, narrow, solid BLACK shape like a tall robed prelate made of darkness, nine times the hero's height, long tapering body ending in ragged black vestment points that hang in the air, no legs, long thin black hands with long fingers. No face at all: only two small pale points of light, set too far apart, under a tall black mitre-like crown that is part of his body. From his back spread SIX STOLEN angel wings, three pairs, bright white and gold, clearly not his own: joined on wrongly with black seams, the lowest pair ragged and missing feathers. Behind his head hangs the stolen golden halo, broken and mended the wrong way round so its pieces do not line up. The strongest contrast is pure black body against bright white and gold wings. Calm, patient and regal, never snarling. Show, all at the same scale: front view with all six wings spread wide; front view with the wings folded closed around him like a cocoon; and strict side view facing left with wings half open. A small copy of the hero stands beside him for scale. Gothic dark pixel-art game sprite style, clean readable silhouette, no armour, no weapon, no blood, no gore, no text, no labels.",
+    "sky-night": "Keep this image's pixel-art painting style, layered depth, haze and indigo and violet palette, strictly side-on 2D game backdrop with no perspective floor and no mirror symmetry. Change the place to an open night sky high above a drowned holy city, the start of a climb through the air: a vast deep violet and indigo night with layered banks of cloud, a few small cold stars, one pale hazed moon glow off to one side. Broken cathedral arches and leaning towers of unequal height rise out of the cloud far away, crumbling, overgrown with roots and hanging ivy, with thin waterfalls pouring off them into the cloud sea below. Far beneath, through gaps in the cloud, the drowned towers of a city in dark water. Large calm empty areas of sky across the middle where a game would place its platforms. Everything far away and hazed. No platforms, no floating islands, no floor, no people, no angels, no statues, no text, no blood, no snow, no lava, no orange or amber sky.",
+    "sky-dawn": "Keep this image's pixel-art painting style, layered depth and haze, strictly side-on 2D game backdrop with no perspective floor and no mirror symmetry. Change the place to an open sky at first dawn high above a drowned holy city, the stage of a final battle: lavender and dusty violet cloud at the top turning to soft rose and then pale gold light low on the horizon, the sun itself hidden behind cloud and off centre, long soft shafts of light. Broken cathedral arches and leaning towers of unequal height stand in the cloud sea far away, crumbling, with hanging ivy and thin waterfalls catching the light. Large calm bright empty areas of sky across the middle, so that a black figure would stand out clearly against it. Cool shadows, pale warm light, never strong orange or amber. Everything far away and hazed. No platforms, no floating islands, no floor, no people, no angels, no statues, no sun disc, no text, no blood, no snow, no lava.",
+    "outside": "Keep this image's pixel-art painting style, layered depth and hazed distance, strictly side-on 2D platformer view with a flat ground seen straight from the side, no perspective floor and no mirror symmetry. Change the place to the outside world in front of a great ruined cathedral, on a quiet grey morning in soft steady rain, the first open air in the whole story: at the left edge the dark cathedral doorway standing open with a little warm light inside; from it a flat wet stone road runs right across the picture to the far edge, with shallow puddles reflecting the sky, wild grass, small pale flowers and young trees growing through the old paving. Behind, a vast hazed valley of green-grey hills, a river, broken aqueducts overgrown with ivy, a few far village roofs with thin smoke, and pale light breaking through the rain clouds on the right. Gentle, sad and hopeful. Cool slate, moss green, soft lavender haze and pale silver light. No people, no statues, no corpses, no graves, no blood, no text, no snow, no lava, no floating platforms."
+  },
+  "outputs": [
+    {
+      "file": "nehushtar-a.png",
+      "subject": "nehushtar",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29f0c-a57d-74d2-832d-45ebdf26973d",
+      "sha256": "ee61713ef7cbec9728aed16172eeddbd99e3c4ede215d72bb7b57227c9bfcb9c",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "nehushtar-b.png",
+      "subject": "nehushtar",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29f0c-a57d-74d2-832d-45ebdf26973d",
+      "sha256": "2605cf34e1acc496678c3ababda26827690f8f2af9a45b8a5db9c47fe76d5a94",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "nehushtar-c.png",
+      "subject": "nehushtar",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29f0c-a57d-74d2-832d-45ebdf26973d",
+      "sha256": "b54bf4a5e50fee561158a4cace478980a82ead05e5049b00c60e95921f94c386",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "nehushtar-d.png",
+      "subject": "nehushtar",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29f0c-a57d-74d2-832d-45ebdf26973d",
+      "sha256": "f06e2218a1b4bc378074a7acb4b09c3c368f139104d83074bf4166860cd85fdc",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "outside-a.png",
+      "subject": "outside",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29f0c-a56c-7f70-b882-9d955b5bc48c",
+      "sha256": "06dd81deb442cdf49619e194837c013dece386ca4a3267c59ac233a70afd4dcf",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "outside-b.png",
+      "subject": "outside",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29f0c-a56c-7f70-b882-9d955b5bc48c",
+      "sha256": "74045f494975e58484cb2a3588e76ca3295b6855272784ffcb665cd73b796602",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "outside-c.png",
+      "subject": "outside",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29f0c-a56c-7f70-b882-9d955b5bc48c",
+      "sha256": "9f021a54416e8b14fce6edaac13c77a8b96abf4248f0e197c794b3fef11e6c5e",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "sky-dawn-a.png",
+      "subject": "sky-dawn",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29f0c-a583-7901-bfc6-05b6dd650864",
+      "sha256": "b507f7a1436fc48055869c8664dbaa9fa2769cdb724422a881f5b022398ef72e",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "sky-dawn-b.png",
+      "subject": "sky-dawn",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29f0c-a583-7901-bfc6-05b6dd650864",
+      "sha256": "4aeaaf76480a18e79a3962ec0acb3d4754b72a886ce3ec9c88c4c4403392e8e1",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "sky-dawn-c.png",
+      "subject": "sky-dawn",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29f0c-a583-7901-bfc6-05b6dd650864",
+      "sha256": "acdf931474aad726cf9739106155811e79e5673397c16fe2e02dc00062932bf2",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "sky-night-a.png",
+      "subject": "sky-night",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29f0c-a553-70f2-a947-3fc5570ba6a9",
+      "sha256": "04e8a23f80364e5786c333a9333324812a53f132cb71a3817abf0535c832f320",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "sky-night-b.png",
+      "subject": "sky-night",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29f0c-a553-70f2-a947-3fc5570ba6a9",
+      "sha256": "9a72597bdc32789aed5cc61d9f1dbac141f0980c833fc5d61558b6c32ffa8fb6",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "sky-night-c.png",
+      "subject": "sky-night",
+      "endpoint": "fal-ai/flux-2/flash/edit",
+      "request_id": "01a29f0c-a553-70f2-a947-3fc5570ba6a9",
+      "sha256": "525fecf21a2c954ee69301b29aae6bf70abf87a13ff27accf158a2c3c78f1492",
+      "size": [
+        1344,
+        768
+      ]
+    }
+  ]
+}
