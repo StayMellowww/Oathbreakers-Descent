@@ -1,0 +1,60 @@
+{
+  "batch": "Milestone 5.3 Vespera, round 2 (white and gold)",
+  "date": "2026-12-22",
+  "approved": "owner, 2026-12-22 (Redo vespera look: bright white and gold, maybe blonde hair, broken halo, still collared)",
+  "status": "One job completed, 4 images, no retries. Used the $0.16 first set aside for her poses.",
+  "inputs": {
+    "vespera": "v2/refs/owner-concepts/vessel-simplified.png"
+  },
+  "settings": {
+    "num_images": 4,
+    "aspect_ratio": "16:9",
+    "output_format": "png"
+  },
+  "prompts": {
+    "vespera": "Use the attached character only for pixel-art style, line weight and scale (the small hooded figure is the hero, 16 pixels tall in game). Do not give the new figure the hero's dark colours, hood, horns or crescent slash. Draw a NEW boss on a plain dark indigo background: Vespera, the Bound Archangel, a radiant holy archangel and veteran soldier, a tall grown woman six times the hero's height, standing upright. She is BRIGHT WHITE AND GOLD, the brightest figure in a dark world: long pale golden blonde hair, fair sorrowful face with lowered eyes, large feathered wings of luminous white with warm gold on the longest feathers, a long full-length white gown with a gold hem, and polished white and gold plate armour on chest, shoulders and forearms, fully covered and modest. Behind her head a large golden halo that is clearly BROKEN: a ring with a wide missing piece, jagged ends and two small shards floating beside the gap, the break plainly visible in every view. Around her neck a heavy, ugly collar of thick BLACK IRON, dark and crude against the white and gold, with a glowing cold seam, and from the back of the collar a thick iron chain wrapped in pale light runs down and away behind her. In one hand a long straight sword, in the other hand a long slender golden lance taller than she is. Noble, beautiful, sad and unwilling, a prisoner, not angry and not triumphant. Show four figures in one row, all the same size, feet on one flat ground line: 1 front view with wings half folded; 2 strict side view facing left with the near wing folded behind her back and clearly visible, the chain trailing behind; 3 strict side view facing left with the wings raised and spread wide behind her; 4 back view with wings folded and the chain hanging from the collar. One small copy of the hooded hero stands at the far right for scale. Gothic pixel-art game sprite style, dark ink outline, ivory, white and gold with soft lavender shadows, clean readable shapes, no blood, no gore, no text, no numbers, no labels."
+  },
+  "outputs": [
+    {
+      "file": "vespera-e.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29e53-71e9-75d3-bdeb-dfbd3a723286",
+      "sha256": "b331ce1a9e385ab655b823433c4ec224088e9edb5d5ffc09358dba25b7d530cf",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "vespera-f.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29e53-71e9-75d3-bdeb-dfbd3a723286",
+      "sha256": "e4b9f0c1aa2bce00ee09dddc44b8abb42d14b335bad061a0f3c7f214c4c293a4",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "vespera-g.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29e53-71e9-75d3-bdeb-dfbd3a723286",
+      "sha256": "b3f46fc324a6592480e5f4252ab88911e6013e90c4d07d668fbf52a92fbbf526",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "vespera-h.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29e53-71e9-75d3-bdeb-dfbd3a723286",
+      "sha256": "d7535e7e69c781a3ce09989713db44faa74cf18040e5d4c90569e0ce14e862d0",
+      "size": [
+        1344,
+        768
+      ]
+    }
+  ],
+  "cost_usd": "about 0.16 at the listed rate"
+}

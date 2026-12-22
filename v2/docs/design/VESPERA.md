@@ -34,8 +34,10 @@ The fight can be won without the leash. It is only slower.
 
 ## Body
 
-- About 96 px tall, six times the Vessel's height, with wings that open to about 150 px. The hub's stooped figure standing up straight for the first time.
-- Ash-lilac gown over old war plate, a broken halo, a straight sword and a lance. The collar is the brightest thing on her.
+- About 96 px tall, six times the Vessel's height, with wings that open to about 150 px. The hub's stooped figure standing up straight for the first time. The hub figure must be recoloured to match (5.4).
+- **Bright white and gold (owner, 2026-12-22):** blonde hair, white wings, a white gown with a gold hem under white and gold plate, a straight sword and a golden lance. Her golden halo is plainly broken.
+- **The collar is black iron,** the one dark thing on her, with a cold light in its seam. The chain is iron wrapped in that same light, bright enough to read the fight from.
+- **Not Aurelia:** Aurelia is hooded and faceless, gold-winged, with a bell staff. Vespera shows her face and hair, and her wings are white.
 - Her body (26 × 84) costs a Ward to touch, except while she is hauled or kneeling. Her wings and halo never hurt except in the Wing Bar.
 - She can always be cut, as every Keeper can.
 

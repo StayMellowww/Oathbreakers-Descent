@@ -1,6 +1,6 @@
 # Milestone 5.3 · Vespera and her hall, reference studies
 
-The owner approved the batch on 2026-12-22 (14 images, about $0.40). **Waiting for the owner to pick her look.** References only; none of this ships.
+The owner approved the batch on 2026-12-22 (14 images, about $0.40). The owner picked **Hall C and Passage C** the same day and asked for her look again in bright white and gold. **Waiting for the owner to pick from round 2.** References only; none of this ships.
 
 ## What was made
 
@@ -8,19 +8,31 @@ The owner approved the batch on 2026-12-22 (14 images, about $0.40). **Waiting f
 | --- | --- | --- | --- |
 | Vespera, four looks | Nano Banana Edit, from the owner's simplified Vessel for style and scale | 4 | $0.16 |
 | The hall before the gate; the passage down | FLUX.2 Flash Edit, from the locked `door-open.png` | 6 | about $0.08 |
-| **So far** | | 10 | **about $0.24** at the listed rates |
-| Her four poses, from the picked look | Nano Banana Edit | 4 | $0.16, not run yet |
+| Vespera again, white and gold (round 2) | Nano Banana Edit, same style image | 4 | $0.16 |
+| **So far** | | 14 | **about $0.40** at the listed rates: the whole approved sum |
+| Her four poses, from the picked look | Nano Banana Edit | 4 | $0.16 more, **needs the owner's approval** |
 
-No retries. Prompts, request ids and hashes are in [record.json](m05/vespera/refs/round-1/record.json). Sheets: [her looks](m05/vespera/refs/sheet-looks.png), [the rooms](m05/vespera/refs/sheet-rooms.png).
+No retries. Prompts, request ids and hashes are in [round 1](m05/vespera/refs/round-1/record.json) and [round 2](m05/vespera/refs/round-2/record.json). Sheets: [round 1 looks](m05/vespera/refs/sheet-looks.png), [round 2 looks](m05/vespera/refs/sheet-looks-2.png), [the rooms](m05/vespera/refs/sheet-rooms.png).
 
 These are the builder's own notes. No independent critic has looked at this batch.
 
-## Her looks
+## Her look, round 2: white and gold
+
+| Look | For | Against |
+| --- | --- | --- |
+| **E (recommended)** | The heaviest collar, with a cold light in its seam; wings folded and open in true side view; a wide gap in the halo; a heavy chain in every view but the front | Sword and lance are drawn as one; the wings have no gold |
+| F | The most broken halo, with loose shards; gold wing tips and hem; sword and lance clearly apart | One side view, wings folded; no back view; a thin chain |
+| G | The clearest back view, with the chain down it | The collar almost vanishes; one side view has no wings; sword and lance drawn as one |
+| H | The sweep of the open wings | The lance is a trident; a gold chain; the collar is hidden from the side |
+
+**Proposed:** E's body, collar, wings and chain, with F's shattered halo, gold wing tips and separate weapons. The chain still has to be drawn brighter than in any of them.
+
+## Her look, round 1: ash-lilac (turned down)
 
 | Look | For | Against |
 | --- | --- | --- |
 | A | The brightest collar in side view; real plate over the gown | No wings at all in the side view; no true side view with wings open |
-| **B (recommended)** | Wings in every view, folded and wide open; the chain hangs behind her in side view; eyes lowered, tired | The halo is whole from the back; the collar is white but hardly glows |
+| B | Wings in every view, folded and wide open; the chain hangs behind her in side view; eyes lowered, tired | The halo is whole from the back; the collar is white but hardly glows |
 | C | The saddest face; a stained hem, like her hub figure; the collar glows most | No wings in the side views, which is how the game shows her |
 | D | The widest wings | No side view at all; two swords; a hard, angry face; stray numbers |
 
