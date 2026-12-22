@@ -2,7 +2,7 @@
 
 The first Keeper of 4.11, after the [audit](m04-keepers-audit.md). Four looks are drawn in code and captured in the real Dormitory, each in the same three poses: standing, the Key Sweep's tell, and kneeling to wind. The first row is the present game.
 
-**Awaiting the owner's pick. The game itself is unchanged.** No FAL was spent.
+**The owner picked B, the Long Case (2026-12-21).** No FAL was spent.
 
 [Compare](m04/keepers/obediah/looks/compare.png) · [A](m04/keepers/obediah/looks/look-a.png) · [B](m04/keepers/obediah/looks/look-b.png) · [C](m04/keepers/obediah/looks/look-c.png) · [D](m04/keepers/obediah/looks/look-d.png)
 

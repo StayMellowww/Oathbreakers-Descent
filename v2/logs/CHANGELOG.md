@@ -1050,3 +1050,4 @@
 - 4.11: audited the six earlier Keepers against their locks and Vorag. Proposed: redraw Obediah, Midas-Vane and Malakor, touch up Syrinx and Ignis, leave Aurelia. No game change. [Review](../docs/reviews/m04-keepers-audit.md)
 - The owner approved the Keepers' audit, its list and its order (2026-12-21).
 - 4.11: drew four looks for Obediah as options, in scratch copies. No game change. [Options](../docs/reviews/m04-keeper-obediah.md)
+- The owner picked look B, the Long Case, for Obediah (2026-12-21).
