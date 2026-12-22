@@ -632,6 +632,8 @@ function drawFore(near, room, seed, top) {
       x += 240 + Math.floor(hash(seed, i, 501) * 260);
     }
   }
+  // Graves stand on ground: never where the pool in the Undercroft can show behind them (a hollow down to the last row).
+  const wet = (x0, x1) => { for (let c = Math.floor((x0 - shift) / 8); c <= Math.ceil(x1 / 8); c++) if (c > 0 && c < width / 8 && !solid(c, 44)) return true; return false; };
   // The bank: rolling rubble along the bottom. Graves sit on their own low mound, shrubs grow in
   // the gaps between them (never over a grave), as small clusters of two or three round heads.
   const bank = x => Math.round(14 + 3 * Math.sin(x * 0.031 + seed) + 2 * Math.sin(x * 0.077 + seed * 2));
@@ -679,7 +681,7 @@ function drawFore(near, room, seed, top) {
       draw = g => ruinArch(near, px, g, aw, ah, m, seed + i);
       lastTall = x;
     }
-    if (draw) pieces.push({ x0: x, x1: x + w, ground, draw });
+    if (draw && !(room.id === "undercroft" && wet(px - 2, px + w + 2))) pieces.push({ x0: x, x1: x + w, ground, draw });
     x += Math.max(w, 6) + 40 + Math.floor(hash(seed, i, 735) * 32);
   }
   const mound = x => {

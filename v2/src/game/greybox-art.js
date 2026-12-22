@@ -10,7 +10,8 @@ import { drawClaim } from "./altar-art.js";
 import { shadowEcho } from "./envy-art.js";
 import { grooveFull } from "./armory.js";
 import { drawBreaking, drawNehushtarEffects } from "./nehushtar-art.js";
-import { paintLanternReach, paintSky, paintSkyFront, paintStones } from "./ascent-art.js";
+import { paintLanternReach, paintSkyFront, paintStones } from "./ascent-art.js";
+import { paintOpenSky, skyLighting } from "./sky-art.js";
 import { fireRing, witheredRing } from "./lust-art.js";
 import { lampreyReady, lampreySpill, leechDraught } from "./gluttony-art.js";
 
@@ -298,7 +299,7 @@ export function paintGreybox(batch, game, width, height) {
   if (room.art === "outside") return paintOutside({ batch, rect, game, paintPlayer });
   if (room.art === "hub") return paintHub({ batch, rect, game, lips: exposedLips(room), paintPlayer });
   if (room.art === "quarry" || room.art === "spire" || room.art === "vault" || room.art === "cloister" || room.art === "gardens" || room.art === "sanctum" || room.art === "maw" || room.art === "beyond") return paintQuarry({ batch, rect, game, lips: exposedLips(room), paintPlayer });
-  if (room.sky) paintSky(batch, room, camera, width, height); else paintDepth(batch, x, y, width, height);
+  if (room.sky) { paintOpenSky(batch, game); batch.layer(0.2, 0); } else paintDepth(batch, x, y, width, height);
   for (const extent of room.portals ?? []) paintDoor(rect, extent);
   for (const tile of room.drawSolids) {
     rect(tile.x, tile.y, tile.w, tile.h, palette.masonry);
@@ -338,4 +339,5 @@ export function paintGreybox(batch, game, width, height) {
     outline(rect, player.b, palette.ice);
     if (room.target?.hp > 0) outline(rect, room.target.box, palette.gold);
   }
+  if (room.sky) return skyLighting(game);
 }

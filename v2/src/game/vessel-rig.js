@@ -224,7 +224,7 @@ function raster(s, fit) {
     if (stripped && ((a > 3.75 && a < 4.0) || (a > 5.3 && a < 5.55))) continue;
     set(px, py, stripped ? "z" : Math.abs(a - top) < 0.45 ? "X" : "x");
   }
-  [[top, 3], [top - 0.55, 2], [top + 0.55, 2], [top - 1.1, 2], [top + 1.1, 2], [from + 0.03, 1.5], [to - 0.03, 1.5]].forEach(([a, length], i) => {
+  [[top, 3], [top - 0.55, 2], [top + 0.55, 2], [top - 1.1, 2], [top + 1.1, 2], [from + 0.24, 2], [to - 0.24, 2]].forEach(([a, length], i) => {
     if (stripped && (i === 2 || i === 3 || i === 6)) return;
     for (let r = R + 1; r <= R + length; r += 1)
       set(Math.floor(halo[0] + Math.cos(a) * r), Math.floor(halo[1] + Math.sin(a) * r), stripped ? "z" : i === 0 ? "X" : "x");

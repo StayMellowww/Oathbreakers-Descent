@@ -198,7 +198,7 @@ void main() {
   // A violet glow behind the foreground along the bottom, rising toward the frame edge, so the
   // graves and ruins there stand in silhouette as in the owner's strip.
   // Play stone takes it at under half strength, so walls and piers stay solid.
-  if (depth >= 0.03 && bandCount > 0) colour = mix(colour, bandColour * 0.78, smoothstep(0.86, 1.0, q.y) * 0.62 * (depth < 0.47 ? 0.4 : 1.0));
+  if (depth >= 0.03 && bandCount > 0) colour = mix(colour, bandColour * 0.78, smoothstep(0.86, 1.0, q.y) * 0.62 * (depth < 0.47 ? 0.2 : 1.0));
   // 4×4 ordered dither keeps the gradients pixel-stepped instead of banded.
   int bayer[16] = int[16](0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5);
   float dither = (float(bayer[(texel.y & 3) * 4 + (texel.x & 3)]) / 16.0 - 0.47) / 48.0;

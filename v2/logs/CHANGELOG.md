@@ -1109,3 +1109,9 @@
 - The owner approved 5.12: backdrop polish goes into 5.9c, movement smoothing into 5.13, and no pictures until they add FAL credit.
 - Built the desktop app's files and save store, the demo's limits, a health display, a pause menu and movement smoothing ([review](../docs/reviews/m05-release.md)). `package.json` now packages V2 instead of V1.
 - Nothing packaged yet: Electron is not installed.
+
+## 2026-12-22 · 5.9c, the visual pass, first part
+
+- The owner asked for the parts that need no playtest, with packaging after the visual pass.
+- Painted the finale's skies from the locked night and dawn pictures (`sky-art.js`), finished Nehushtar's seven attacks, the stage's breaking and the seven hands. No finale jump, hit area or timing changed.
+- Fixed the hub's approved backdrop flaws; the Choir's high slab moved 32 px east ([review](../docs/reviews/m05-visual-pass.md)). Full verifier exit 0. The finale's platforms and floors are still plain.

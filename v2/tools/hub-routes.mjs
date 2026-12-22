@@ -174,8 +174,8 @@ export function hubRoute() {
   climb(324, 384); mark("Bridge from the stones", "choir-gallery", 120);
   assert.equal(d.game.player.hp, 2, "Only the deliberate fall drowns");
   walk(480); mark("Vespera's perch station", "choir-gallery", 120, 480);
-  climb(520, 552); mark("High slab", "choir-gallery", 88);
-  descend(590, 120); mark("Back on the bridge", "choir-gallery", 120);
+  climb(552, 584); mark("High slab", "choir-gallery", 88);
+  descend(552, 120); mark("Back on the bridge", "choir-gallery", 120);
   climb(596, 644); mark("Pier stub C", "choir-gallery", 152);
   climb(652, 712); mark("Envy's tier", "choir-gallery", 184);
   walk(748); mark("Envy's arch", "choir-gallery", 184, 748);

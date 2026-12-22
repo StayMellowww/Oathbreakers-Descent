@@ -644,7 +644,6 @@ const ROOMS = {
     lanterns: [
       { x: 236, top: 16, at: 108, kind: "chain" },
       { x: 372, top: 16, at: 70, kind: "chain" },
-      { x: 606, top: 16, at: 60, kind: "chain" },
       { x: 660, top: 16, at: 120, kind: "chain" },
       { x: 696, top: 184, at: 164, kind: "post" } /* west end: Envy's altar (4.8e) has the east */,
     ],

@@ -73,11 +73,23 @@ function beam(rect, s, w, c, e, edge = true) {
   const dx = s.ex - s.x, dy = s.ey - s.y, n = Math.max(Math.abs(dx), Math.abs(dy)), step = 3;
   for (const [grow, col, glow, z] of edge ? [[2, EDGE, 0, 0.1435], [0, c, e, 0.143]] : [[0, c, e, 0.143]]) for (let i = 0; i < n; i += step) { const x = s.x + dx * i / n, y = s.y + dy * i / n; if (y < view - 20 || y > view + 380 || x < -20 || x > 660) break; if (Math.abs(dx) > Math.abs(dy)) rect(Math.round(x), Math.round(y - w / 2 - grow / 2), step, w + grow, col, { z, e: glow }); else rect(Math.round(x - w / 2 - grow / 2), Math.round(y), w + grow, step, col, { z, e: glow }); }
 }
+// A burning ray: a frayed sheath of its colour, a white heart that breathes, and motes running outward along it. The
+// sheath stays inside the 9 px that hurt, but for single loose sparks.
+function blaze(rect, r, c, tick) {
+  beam(rect, r, 9, [c[0], c[1] * 0.84, c[2] * 0.7], 0.5); beam(rect, r, 3 + (tick >> 1) % 2, WHITE, 1.1, false);
+  const dx = r.ex - r.x, dy = r.ey - r.y, n = Math.hypot(dx, dy) || 1, ux = dx / n, uy = dy / n, pale = tint(c, WHITE, 0.5);
+  for (let i = 0; i < 34; i++) {
+    const d = (hash(i, 91) * n + tick * (5 + hash(i, 92) * 4)) % n, side = (hash(i, 93) - 0.5) * (i % 4 ? 8 : 16), x = r.x + ux * d - uy * side, y = r.y + uy * d + ux * side; if (y < view - 4 || y > view + 364) continue;
+    rect(Math.round(x), Math.round(y), i % 4 ? 2 : 1, i % 4 ? 2 : 1, i % 3 ? pale : WHITE, { z: 0.1425, e: 0.7 });
+  }
+}
+// Sparks thrown up from (x, y): `u` 0 to 1 is their life.
+function sparks(rect, x, y, c, u, n = 8, wide = 16, high = 14, seed = 0) { if (u <= 0 || u >= 1) return; for (let i = 0; i < n; i++) { const g = (hash(seed, i, 94) - 0.5) * 2, k = 0.5 + hash(seed, i, 95) * 0.5; rect(Math.round(x + g * wide * u), Math.round(y - Math.sin(u * Math.PI * k) * high * k), u < 0.5 ? 2 : 1, u < 0.5 ? 2 : 1, i % 3 ? c : WHITE, { z: 0.1422, e: 1 - u }); } }
 const ART = {
   halo(rect, s, a, tick) {
     const n = Math.floor(s.t / 40), t = s.t % 40; if (n >= s.bursts) return;
     broken(rect, s.x, s.y, 24, GOLD, 0.8, s.t / 14);
-    for (const r of rays(s, n)) if (t >= N.halo.tell) { beam(rect, r, 9, PRIDE, 1); beam(rect, r, 4, WHITE, 1.4, false); } else if (t > 2) beam(rect, r, t > 22 ? 2 : 1, t > 22 ? WHITE : PRIDE, 0.4 + t / 50, t > 10);
+    for (const r of rays(s, n)) if (t >= N.halo.tell) { blaze(rect, r, PRIDE, tick); if (r.ey > F && !a.high) { const X = r.x + (r.ex - r.x) * (F - r.y) / (r.ey - r.y); if (X > L && X < R) sparks(rect, X, F - 2, PRIDE, ((tick * 1.7) % 16) / 16, 7, 14, 12, Math.round(X)); } } else if (t > 2) beam(rect, r, t > 22 ? 2 : 1, t > 22 ? WHITE : PRIDE, 0.4 + t / 50, t > 10);
   },
   host(rect, s) {
     for (const r of s.rings) {
@@ -85,7 +97,9 @@ const ART = {
       for (const b of r.blades) {
         const show = clamp(t / 10 - (b.g / TAU) * 0.6), hot = t > N.host.tell - 10, p = bladeAt(r, b), c = Math.cos(b.g), v = Math.sin(b.g); if (show <= 0) continue;
         for (let u = -8; u <= 9; u++) { const w = u > 5 ? 1 : u < -5 ? 1 : 2; rect(Math.round(p.x + c * u) - 2 - (w >> 1), Math.round(p.y + v * u) - 2 - (w >> 1), w + 4, w + 4, EDGE, { z: 0.1435 }); }
-        for (let u = -7; u <= 9; u++) { const w = u > 5 || u < -4 ? 1 : 2; rect(Math.round(p.x + c * u) - (w >> 1), Math.round(p.y + v * u) - (w >> 1), w, w, hot && u > -4 ? WHITE : ENVY, { z: 0.143, e: 0.5 + 0.5 * show }); }
+        for (let u = -7; u <= 9; u++) { const w = u > 5 || u < -4 ? 1 : 2; rect(Math.round(p.x + c * u) - (w >> 1), Math.round(p.y + v * u) - (w >> 1), w, w, hot && u > -4 ? WHITE : u > 3 ? tint(ENVY, WHITE, 0.6) : ENVY, { z: 0.143, e: 0.5 + 0.5 * show }); }
+        for (let q = 1; q < 4; q++) for (const s of [-1, 1]) rect(Math.round(p.x - c * (3 + q * 1.5) - v * q * s) - 1, Math.round(p.y - v * (3 + q * 1.5) + c * q * s) - 1, 2, 2, q === 3 ? GOLD : FEATHER, { z: 0.1428, e: 0.4 * show }); // a feather either side of the hilt
+        if (t > N.host.tell) for (let q = 1; q < 6; q++) rect(Math.round(p.x - c * (9 + q * 4)), Math.round(p.y - v * (9 + q * 4)), q < 3 ? 2 : 1, q < 3 ? 2 : 1, ENVY, { z: 0.144, e: 0.6 - q * 0.1 });
       }
     }
   },
@@ -96,7 +110,8 @@ const ART = {
       const y = Math.round(b.y), fade = b.falling ? 1 : clamp(1 - (b.t - B.tell - B.fall) / 13); if (fade <= 0) continue;
       // An iron shaft with a burning head.
       rect(x - 2, y - B.tall - 26, 4, 30, EDGE, { z: 0.144 }); rect(x - w / 2 - 1, y - B.tall, w + 2, B.tall - 6, EDGE, { z: 0.1438 }); rect(x - w / 2 + 1, y - B.tall + 2, w - 2, B.tall - 10, b.falling ? WHITE : WRATH, { z: 0.143, e: fade }); rect(x - 3, y - 9, 6, 6, b.falling ? WHITE : WRATH, { z: 0.143, e: fade }); rect(x - 1, y - 4, 2, 4, WRATH, { z: 0.143, e: fade }); rect(x - 1, y - B.tall + 6, 2, B.tall - 18, WRATH, { z: 0.1428, e: fade });
-      if (!b.falling) for (let i = 0; i < 6; i++) { const u = b.t - B.tell - B.fall; rect(x + (i - 2.5) * (3 + u * 1.2), F - 3 - Math.sin(clamp(u / 13) * Math.PI) * (4 + i * 3 % 9), 2, 2, WRATH, { z: 0.143, e: fade }); }
+      if (b.falling) for (let i = 0; i < 14; i++) { const d = hash(i, b.t >> 1, 96) * 44, n = Math.max(1, Math.round((1 - d / 48) * w * 0.7)); rect(x - (n >> 1) + Math.round((hash(i, b.t, 97) - 0.5) * 4), y - B.tall - d, n, 4, i % 3 ? WRATH : GREED, { z: 0.1445, e: 0.8 - d / 60 }); }
+      else { const u = clamp((b.t - B.tell - B.fall) / 13); sparks(rect, x, F - 2, WRATH, u, 12, 26, 20, x); rect(x - w / 2 - u * 12, F - 1, w + u * 24, 2, u < 0.4 ? WHITE : WRATH, { z: 0.143, e: fade }); for (let i = 0; i < 5; i++) rect(x + (i - 2) * 3, y - B.tall - 6 - u * 16 - hash(i, x) * 6, 2, 3, EDGE, { z: 0.1446 }); }
     }
   },
   hours(rect, s, a, tick) {
@@ -108,11 +123,12 @@ const ART = {
       if (w.x === null) continue;
       const x = Math.round(w.x);
       for (const p of wallParts(w)) {
+        for (let q = 1; q < 4; q++) for (let y = p.y + q * 3; y < p.y + p.h; y += 11) rect(x + w.from * (6 + q * 6), y, 1, 7 - q, SLOTH, { z: 0.1445, e: 0.7 - q * 0.18 }); // where the hands were a moment ago
         rect(x - 6, p.y, 12, p.h, EDGE, { z: 0.1438 });
         // Clock hands standing end to end, spade points toward the gap.
         for (let y = p.y; y < p.y + p.h; y += 22) { const h = Math.min(22, p.y + p.h - y); rect(x - 2, y, 4, h, SLOTH, { z: 0.143, e: 0.7 }); rect(x - 1, y, 2, h, WHITE, { z: 0.1428, e: 0.9 }); if (h > 12) { rect(x - 5, y + 8, 10, 3, SLOTH, { z: 0.1428, e: 0.8 }); rect(x - 3, y + 6, 6, 7, SLOTH, { z: 0.1428, e: 0.8 }); } }
       }
-      for (const y of [g0, g1 - 2]) if (y > top && y < F - 2) rect(x - 7, y, 14, 2, WHITE, { z: 0.1425, e: 1 });
+      for (const y of [g0, g1 - 2]) if (y > top && y < F - 2) { const up = y === g0 ? -1 : 1; rect(x - 7, y, 14, 2, WHITE, { z: 0.1425, e: 1 }); for (let q = 1; q < 6; q++) rect(x - 6 + q, y + up * (q + (up > 0 ? 1 : 0)), 12 - q * 2, 1, GOLD, { z: 0.1424, e: 0.6 }); }
     }
   },
   veil(rect, s, a, tick) {
@@ -122,8 +138,12 @@ const ART = {
       if (t < 0) { if (t < -N.veil.tell) continue; const k = (t + N.veil.tell) / N.veil.tell, x = s.from < 0 ? L - 24 : R + 14; for (let y = top; y < F + 60; y += 6) { const n = 3 + k * 9 * hash(y, tick >> 2); rect(s.from < 0 ? x : x + 10 - n, y, n, 5, k > 0.7 ? WHITE : LUST, { z: 0.143, e: 0.3 + k * 0.8 }); } continue; }
       if (w.x === null) continue;
       const x = Math.round(w.x);
-      rect(x - 9, top, 18, tall, EDGE, { z: 0.1438 }); rect(x - 5, top, 10, tall, LUST, { z: 0.143, e: 0.8 }); rect(x - 2, top, 4, tall, WHITE, { z: 0.1428, e: 1.1 });
-      for (let y = 0; y < tall; y += 7) { const n = 3 + hash(y, tick >> 1) * 9, up = (y * 3 - tick * 3) % tall; rect(x + s.from * 5 - (s.from < 0 ? n : 0), top + ((up % tall) + tall) % tall, n, 3, LUST, { z: 0.1435, e: 0.6 }); }
+      rect(x - 9, top, 18, tall, EDGE, { z: 0.1438 }); for (let y = 0; y < tall; y += 4) { // cloth of fire: two folds winding round each other
+        const f = Math.sin((y + tick * 3) / 19), b = Math.sin((y + tick * 4) / 11 + 2); rect(x - 8, top + y, 16, 4, tint(LUST, EDGE, 0.42 + b * 0.12), { z: 0.143, e: 0.8 });
+        rect(Math.round(x - 3 + f * 4), top + y, 6, 4, LUST, { z: 0.1428, e: 1 }); rect(Math.round(x - 1 + f * 4), top + y, 3, 4, b > -0.4 ? WHITE : tint(LUST, WHITE, 0.5), { z: 0.1426, e: 0.9 });
+      }
+      for (let y = 0; y < tall; y += 7) { const n = 3 + hash(y, tick >> 2) * 10, up = (y * 3 - tick * 3) % tall; rect(x + s.from * 5 - (s.from < 0 ? n : 0), top + ((up % tall) + tall) % tall, n, hash(y, 98) > 0.5 ? 3 : 2, n > 9 ? tint(LUST, WHITE, 0.4) : LUST, { z: 0.1435, e: 0.6 }); }
+      sparks(rect, x, F, LUST, (tick % 14) / 14, 8, 18, 16, tick / 14 | 0);
     }
   },
   tithe(rect, s, a, tick) {
@@ -131,8 +151,10 @@ const ART = {
     for (const c of s.coins) {
       const x = Math.round(c.x), y = Math.round(c.y), k = wait ? clamp(s.t / 16) : 1, r = Math.max(1, Math.round(N.tithe.r * k)), turn = Math.abs(Math.sin(tick / 9 + c.x / 50)); if (old && tick % 6 < 3) continue;
       for (let j = -r - 1; j <= r + 1; j++) { const w = Math.sqrt(Math.max(0, (r + 1.4) ** 2 - j * j)) * (0.35 + 0.65 * turn); rect(Math.round(x - w - 1), y + j, Math.round(w * 2) + 2, 1, EDGE, { z: 0.1435 }); }
-      for (let j = -r + 1; j <= r - 1; j++) { const w = Math.sqrt(Math.max(0, r * r - j * j)) * (0.35 + 0.65 * turn); rect(Math.round(x - w), y + j, Math.max(1, Math.round(w * 2)), 1, wait ? GREED : j < 0 ? WHITE : GREED, { z: 0.143, e: 0.9 }); }
-      if (!wait) for (let i = 1; i < 5; i++) rect(x - Math.cos(c.g) * (6 + i * 5), y - Math.sin(c.g) * (6 + i * 5), 2, 2, GREED, { z: 0.144, e: 0.7 - i * 0.13 });
+      for (let j = -r + 1; j <= r - 1; j++) { const w = Math.sqrt(Math.max(0, r * r - j * j)) * (0.35 + 0.65 * turn); rect(Math.round(x - w), y + j, Math.max(1, Math.round(w * 2)), 1, wait ? GREED : j < -r * 0.4 ? tint(GREED, WHITE, 0.55) : j > r * 0.5 ? tint(GREED, EDGE, 0.3) : GREED, { z: 0.143, e: 0.9 }); }
+      if (r > 3 && turn > 0.4) { rect(x - 1, y - r + 3, 2, r * 2 - 5, EDGE, { z: 0.1428 }); rect(Math.round(x - r * 0.4 * turn), y - 1, Math.max(2, Math.round(r * 0.8 * turn)), 2, EDGE, { z: 0.1428 }); rect(Math.round(x - r * 0.6 * turn), y - r + 2, 2, 2, WHITE, { z: 0.1426, e: 1 }); } // the Church struck on it
+      if (wait) broken(rect, x, y, Math.round(r + 12 * (1 - k)), GREED, 0.5 * k);
+      if (!wait) for (let i = 1; i < 9; i++) { const d = 6 + i * 4, wob = Math.sin(tick / 4 + i) * i * 0.4; rect(Math.round(x - Math.cos(c.g) * d - Math.sin(c.g) * wob), Math.round(y - Math.sin(c.g) * d + Math.cos(c.g) * wob), i < 4 ? 3 : i < 7 ? 2 : 1, i < 4 ? 2 : 1, i % 3 ? GREED : WHITE, { z: 0.144, e: 0.7 - i * 0.07 }); }
     }
   },
   table(rect, s, a, tick) {
@@ -140,15 +162,16 @@ const ART = {
     for (const [x0, x1, F = STAGE.floor] of s.spans) {
       if (t < T.tell) { const k = t / T.tell, hot = t > T.tell - 24; rect(x0, F - 1, x1 - x0, 2, hot && tick % 6 < 3 ? WHITE : GLUT, { z: 0.144, e: 0.4 + k * 0.7 }); for (let x = x0 + 4; x < x1; x += 8) rect(x - 1, F - 2 - k * 3, 2, 1 + k * 3, GLUT, { z: 0.1438, e: 0.5 }); continue; }
       const up = clamp((t - T.tell) / 6) * (s.stays ? 1 : clamp((T.tell + T.life - t) / 14));
-      for (let x = x0 + 4; x < x1; x += 8) { const n = Math.round((T.tall + 2 + hash(x, 2) * 4) * up), sway = Math.round(Math.sin(tick / 16 + x) * 0.8); for (let j = 0; j < n; j++) { const w = Math.max(1, Math.round(6 * (1 - j / n))); rect(x - (w >> 1) - 1 + (j > n / 2 ? sway : 0), F - j - 1, w + 2, 1, EDGE, { z: 0.144 }); rect(x - (w >> 1) + (j > n / 2 ? sway : 0), F - j - 1, w, 1, j > n * 0.6 ? WHITE : tint(GLUT, WHITE, 0.35), { z: 0.143, e: 0.6 }); } }
-      rect(x0, F, x1 - x0, 2, GLUT, { z: 0.143, e: 0.7 });
+      for (let x = x0 + 4; x < x1; x += 8) { const n = Math.round((T.tall + 2 + hash(x, 2) * 4) * up), sway = Math.round(Math.sin(tick / 16 + x) * 0.8); for (let j = 0; j < n; j++) { const w = Math.max(1, Math.round(6 * (1 - j / n))); rect(x - (w >> 1) - 1 + (j > n / 2 ? sway : 0), F - j - 1, w + 2, 1, EDGE, { z: 0.144 }); rect(x - (w >> 1) + (j > n / 2 ? sway : 0), F - j - 1, w, 1, j > n * 0.72 ? WHITE : j > n * 0.3 ? tint(GLUT, FEATHER, 0.62) : tint(GLUT, EDGE, 0.25), { z: 0.143, e: j > n * 0.72 ? 0.5 : 0.6 }); } if (n > 6) rect(x + 1 + (n > 12 ? sway : 0), F - Math.round(n * 0.6), 1, Math.round(n * 0.5), tint(GLUT, EDGE, 0.45), { z: 0.1428 }); }
+      for (let x = x0; x < x1; x += 4) { const g = 1 + Math.round(hash(x, 99) * 3); rect(x, F - g, 4, g + 3, tint(GLUT, EDGE, 0.55), { z: 0.1427 }); rect(x, F - g, 4, 1, GLUT, { z: 0.1426, e: 0.6 }); } // the gums of the table
+      if (!s.stays && t < T.tell + 12) for (let x = x0 + 10; x < x1; x += 26) sparks(rect, x, F - 4, GLUT, (t - T.tell) / 12, 5, 12, 26, x);
     }
   },
   // The climb's ray: a thin line that follows, then stops and whitens, then burns.
   ray(rect, s, a, tick) {
     const k = UP.climb.ray, t = s.t, r = rayOf(s), stop = t > k.aim;
     if (t < k.aim + k.hold) { if (!stop && t % 6 > 3) return; beam(rect, r, stop ? 2 : 1, stop ? WHITE : PRIDE, stop ? 1 : 0.5, stop); broken(rect, s.x, s.y, 24, stop ? WHITE : GOLD, 0.9, t / 9); }
-    else if (t < k.aim + k.hold + k.burn) { beam(rect, r, 9, PRIDE, 1); beam(rect, r, 4, WHITE, 1.4, false); }
+    else if (t < k.aim + k.hold + k.burn) blaze(rect, r, PRIDE, tick);
   },
 };
 // Seven hands, one for each fallen Keeper, in the colours of the Sins they carried: up out of the void, and closed on him.
@@ -160,15 +183,16 @@ function lightHands(rect, a, k, from, tick) {
     // The arm: a pale bone of light in a frayed sleeve of its Sin's colour, thinner toward the void it comes from.
     for (let y = 0; y < tall * reach; y += 2) {
       const u = y / tall, x = Math.round(at(u)), Y = Math.round(from - y), w = 5 + Math.sin(clamp(u * 1.15) * Math.PI) * 5 + (u > 0.86 ? 0 : 1), drift = (Y + (tick >> 1)) >> 1;
-      for (let d = -Math.ceil(w); d <= w; d += 2) if (hash(x + d + i * 9, drift) < 0.75 * u + 0.12 - Math.abs(d) / w * 0.35) rect(x + d, Y, 2, 2, tint(c, EDGE, 0.25), { z: 0.1424, e: 0.35 + u * 0.4 });
-      if (hash(i, drift) < 0.25 + u) rect(x - 1, Y, u > 0.5 ? 4 : 2, 2, pale, { z: 0.142, e: 0.4 + u * 0.6 });
+      for (let d = -Math.ceil(w); d <= w; d += 2) if (hash(x + d + i * 9, drift) < 0.75 * u + 0.12 - Math.abs(d) / w * 0.35) rect(x + d, Y, 2, 2, tint(c, EDGE, 0.25), { z: 0.1424, e: 0.05 + u * 0.12 });
+      if (hash(i, drift) < 0.25 + u) rect(x - 1, Y, u > 0.5 ? 4 : 2, 2, pale, { z: 0.142, e: 0.15 + u * 0.2 });
+      const run = ((y - tick * 2.4 + i * 31) % 70 + 70) % 70; if (run < 8) { rect(x - 2, Y, 5, 2, WHITE, { z: 0.1419, e: 0.9 }); rect(x - 5, Y, 11, 1, c, { z: 0.1423, e: 0.2 }); } // each arm still pulses with what it carried
     }
     if (reach < 1) continue;
     // A long palm turned in, four jointed fingers closed over him, and the thumb beneath.
-    for (let r = -7; r <= 7; r++) { const w = Math.round(Math.sqrt(Math.max(0, 1 - (r / 7.6) ** 2)) * 6); rect(X1 - w - 1, Y1 + r, w * 2 + 2, 1, EDGE, { z: 0.1418 }); rect(X1 - w, Y1 + r, w * 2, 1, r < -2 ? pale : tint(c, WHITE, 0.3), { z: 0.1414, e: 0.8 }); }
+    for (let r = -7; r <= 7; r++) { const w = Math.round(Math.sqrt(Math.max(0, 1 - (r / 7.6) ** 2)) * 6); rect(X1 - w - 1, Y1 + r, w * 2 + 2, 1, EDGE, { z: 0.1418 }); rect(X1 - w, Y1 + r, w * 2, 1, r < -2 ? pale : tint(c, WHITE, 0.3), { z: 0.1414, e: 0.2 }); }
     for (let f = 0; f < 5; f++) {
-      const thumb = f === 4, n = thumb ? 9 : [13, 17, 16, 12][f], y0 = thumb ? Y1 + 6 : Y1 - 6 + f * 3.4, bend = thumb ? 0.55 : -0.5 + f * 0.22;
-      for (const [grow, col, z] of [[1, EDGE, 0.1416], [0, null, 0.1412]]) for (let q = 0; q <= n; q++) { const v = q / n, x = X1 - side * (4 + q * (1 - v * 0.25)), y = y0 + bend * q * 0.45 + v * v * (thumb ? -2 : 5), w = v > 0.75 ? 1 : 2; rect(Math.round(x) - grow, Math.round(y) - grow, 1 + grow * 2, w + grow * 2, col ?? (Math.abs(v - 0.5) < 0.06 ? WHITE : pale), { z, e: col ? 0 : 0.9 }); }
+      const thumb = f === 4, n = thumb ? 9 : [13, 17, 16, 12][f], y0 = thumb ? Y1 + 7 : Y1 - 7 + f * 4.2, bend = thumb ? 0.55 : -0.5 + f * 0.22;
+      for (const [grow, col, z] of [[1, tint(c, EDGE, 0.68), 0.1416], [0, null, 0.1412]]) for (let q = 0; q <= n; q++) { const v = q / n, x = X1 - side * (4 + q * (1 - v * 0.25)), y = y0 + bend * q * 0.45 + v * v * (thumb ? -2 : 5), w = v > 0.75 ? 1 : 2; rect(Math.round(x) - grow, Math.round(y) - grow, 1 + grow * 2, w + grow * 2, col ?? (Math.abs(v - 0.5) < 0.06 ? WHITE : pale), { z, e: col ? 0 : 0.25 }); }
     }
   }
 }
@@ -180,12 +204,16 @@ function drawLetting(rect, a, x, HEM) {
   for (let i = 0; i < 70; i++) { const u = t - 46 - i * 1.4; if (u < 0 || u > 130) continue; const g = i * 2.4, d = 30 + (i * 37) % 90; rect(x + Math.cos(g) * d + Math.sin(u / 18 + i) * 7, HEM - 74 + Math.sin(g) * d * 0.6 - u * (0.5 + (i % 5) * 0.12), 5, 2, i % 4 ? WHITE : GOLD, { z: 0.144, e: clamp(1.2 - u / 110) }); }
   const s = clamp((t - 90) / 40) * clamp(1 - (t - 210) / 60); if (s > 0) { const h = Math.max(1, Math.round(18 * s)); rect(x - 4, HEM - 40 - h, 8, h, BLACK, { z: 0.1436 }); rect(x - 3, HEM - 42 - h, 6, 4, BLACK, { z: 0.1436 }); for (const e of [-2, 1]) rect(x + e, HEM - 40 - h, 1, 1, PALE, { z: 0.1432, e: s }); }
 }
-export function drawNehushtarEffects(rect, a, tick = 0, top = 0) { view = top; for (const s of a.spells ?? []) ART[s.kind](rect, s, a, tick); }
+// The open sky already lights everything here, so a coloured light keeps its hue and only the white of it burns.
+const lit = rect => (x, y, w, h, c, m) => rect(x, y, w, h, c, m?.e && c !== WHITE ? { ...m, e: m.e * 0.3 } : m);
+export function drawNehushtarEffects(rect, a, tick = 0, top = 0) { view = top; const own = lit(rect); for (const s of a.spells ?? []) ART[s.kind](own, s, a, tick); }
 // The stage at the last of the third phase: it splits along the lines his brands have burned.
 export function drawBreaking(rect, a) {
   if (a.state !== "broken") return; const k = clamp(a.timer / 90);
   if (a.timer > 60) lightHands(rect, a, clamp((a.timer - 60) / 70), 380, a.timer);
-  for (let c = 0; c < 6; c++) { let x = L + 32 + c * 60; for (let y = F; y < F + 40 * k; y += 3) { x += (hash(y, c) - 0.5) * 7; rect(x, y, 3, 3, WHITE, { z: 0.14, e: 1 }); rect(x - 1, y, 5, 3, WRATH, { z: 0.141, e: 0.7 }); } }
+  for (let c = 0; c < 6; c++) { let x = L + 32 + c * 60; for (let y = F; y < F + 40 * k; y += 3) { x += (hash(y, c) - 0.5) * 7; rect(x, y, 3, 3, WHITE, { z: 0.14, e: 1 }); rect(x - 1, y, 5, 3, WRATH, { z: 0.141, e: 0.2 }); if (hash(y, c, 5) > 0.7) { const n = 4 + hash(y, c, 6) * 12 * k, s = hash(y, c, 7) > 0.5 ? 1 : -1; rect(s > 0 ? x : x - n, y + 1, n, 1, WRATH, { z: 0.141, e: 0.2 }); } } }
+  for (let c = 0; c < 6; c++) { const X = L + 32 + c * 60; for (let i = 0; i < 3; i++) sparks(rect, X, F - 1, i ? GOLD : WRATH, ((a.timer + i * 13 + c * 7) % 40) / 40 * (k > 0.1 ? 1 : 0), 6, 22, 34 * k + 6, c * 9 + i); }
+  for (let i = 0; i < 40; i++) { const u = ((a.timer + hash(i, 1) * 80) % 80) / 80; if (a.timer < 20 + hash(i, 1) * 60) continue; const n = 2 + Math.round(hash(i, 2) * 4); rect(L + 4 + hash(i, 3) * (R - L - 8) + (hash(i, 4) - 0.5) * 10 * u, F + 40 + u * u * 46, n, n, i % 3 ? [0.13, 0.13, 0.17] : [0.24, 0.23, 0.31], { z: 0.139 }); } // what falls from under it
 }
 
 // ---- The tearing-out, in the gate hall -----------------------------------------------------------

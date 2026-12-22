@@ -60,7 +60,7 @@ const out = {};
   r.fill(31, 21, 33, 41);                // pier stub A (168)
   r.fill(38, 18, 40, 41);                // pier stub B (144)
   r.fill(46, 15, 74, 16).fill(46, 17, 47, 41).fill(73, 17, 74, 41); // bridge (120) on piers
-  r.shelf(66, 71, 11);                   // hanging high slab (88) over the bridge's east half
+  r.shelf(70, 75, 11);                   // hanging high slab (88) over the bridge's east half
   r.fill(79, 19, 81, 41);                // pier stub C (152)
   r.fill(86, 23, 100, 35);               // Envy tier (184)
   r.mark(4, 35, "1").mark(115, 35, "2").mark(8, 35, "S");

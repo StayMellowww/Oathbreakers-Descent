@@ -960,6 +960,7 @@ const RECIPES = {
   // middle span collapsed, the channel pouring through the break; the cathedral's lit spire stands
   // in the gap. Near ruins with a grown-in tree fill the opening left of the forge.
   "west-walk": {
+    bandColour: [0.45, 0.44, 0.62],
     key: 0,
     depths: [
       L => ghostSpires(L.L, L.t, [[40, 34, -30], [130, 44, -70], [220, 30, 0], [318, 48, -90], [420, 34, -20], [500, 46, -60], [590, 32, -10], [660, 40, -50]]),
