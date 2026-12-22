@@ -1058,3 +1058,4 @@
 - 4.11: Midas-Vane redrawn as the Treasurer in every pose (`midas-sculpt.js`, `midas-art.js`), his arms leaving from the edges of him and not his chest; a check of every drawn tick (`midasDrawn`) and film strips (`midas-strips.mjs`, on a shared `film-strip.mjs`). Moves and timings unchanged. [Review](../docs/reviews/m04-keeper-midas.md)
 - **Performance (4.11):** `keeper-clay.js` shades and lays down only the box a figure fills, with identical rects for Obediah and Midas-Vane.
 - The owner approved Midas-Vane's new look (2026-12-22).
+- 4.11: drew four looks for Malakor as options, in scratch copies. No game change. [Options](../docs/reviews/m04-keeper-malakor.md)
