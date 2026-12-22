@@ -15,7 +15,7 @@ The third Keeper of 4.11, after [Midas-Vane](m04-keeper-midas.md). Four looks ar
 
 **The builder's pick is A, opening into B's furnace in phase two,** where the chestplate already bursts in the fight as approved.
 
-**All four share:** a hood narrower than his shoulders with a hollow in it and the wide amber slit; a shoulder at each edge of him, so no arm starts at his chest; a hammer about twice as big as now; and a chain of real links.
+**All four share:** a hood narrower than his shoulders with a hollow in it and the wide amber slit; a shoulder at each edge of him, so no arm starts at his chest; a hammer head about half as big again as now; and a chain of real links.
 
 **Not done yet:** these are options, not finished art. Only the four poses shown have been judged. In the Anvil Slam's tell the leading arm is lost behind the hood, and at rest the butt of the hammer's haft is cut off from the hand. His other poses, the brand at his hip, the sparks and embers, the draining after his fall, movement and frame time come with the chosen look. His moves, timings, HP and hurt boxes stay as they are. No critic has seen them.
 
