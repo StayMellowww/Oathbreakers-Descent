@@ -16,6 +16,7 @@ import { caps } from "../src/game/progression.js";
 import { Saves, memoryStore, newCampaign, startFromTitle } from "../src/engine/storage.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { mawFoes, mawMoves, mawRoute } from "./maw-routes.mjs";
+import { sealCampaign } from "./ending-routes.mjs";
 import { sanctumCampaign } from "./sanctum-campaign.mjs";
 
 const still = (g, n) => { for (let i = 0; i < n; i++) g.step({ move: 0 }); };
@@ -98,10 +99,14 @@ export function mawCampaign() {
   const s = back.room.actors.find(x => x.kind === "vorag");
   assert(s?.spent && !s.alive && !back.room.sealed, "In the Gullet-Vault, Vorag lies spent");
   const ticks = game.tick - startTick;
+  // And on to the end (5.6): down again, past Vespera, and into the seal.
+  // From the save as it was at home: the checks above have since moved the shared one by travel().
+  const own = new Saves(memoryStore()); assert(own.write(saved).ok, "The save at home is whole");
+  const seal = sealCampaign({ disk: own, persist: r => own.write(r), choice: () => before.title("continue") });
   // The six-boss run's own result, so the verifier reports it without playing it twice.
   const { disk: _disk, persist: _persist, title: _title, ...sanctum } = before;
   return { sanctum, checkpoints: d.checkpoints.length + h.checkpoints.length, doors: d.doors.length + h.doors.length, wallJumps: d.wallJumps + h.wallJumps,
-    ticks, seconds: +(ticks / 60).toFixed(1), fight: wing.duels.vorag, opening, leech, wards };
+    ticks, seconds: +(ticks / 60).toFixed(1), fight: wing.duels.vorag, seal, opening, leech, wards };
 }
 
 // The Maw's enemies follow the shared respawn rule, replayed as the Sanctum's are on a story game with the

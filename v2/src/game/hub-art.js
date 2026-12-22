@@ -873,11 +873,11 @@ export function paintHub({ batch, rect, game, lips, paintPlayer }) {
   }
   for (const n of room.npcs) station(rect, n, tick, Boolean(game.forging));
   const loss = player.state.gates.filter(Boolean).length;
-  const speaker = game.talk || game.forging ? null : speakerAt(room, player);
+  const speaker = game.talk || game.forging || game.ending ? null : speakerAt(room, player);
   for (const n of room.npcs) {
     // At the forging Cassian turns to the anvil, his hammer falling on each of its blows.
     const forging = game.forging && n.id === "cassian";
-    drawNpc(rect, n, forging ? { tick: forgeHammerTick(game.forging.age), player: null, loss } : { tick, player, talking: game.talk?.npc === n, loss });
+    drawNpc(rect, n, forging ? { tick: forgeHammerTick(game.forging.age), player: null, loss } : { tick, player: game.ending ? null : player, talking: game.talk?.npc === n, loss });
     if (n === speaker) drawTalkCue(rect, n, tick, player);
   }
   for (const d of room.doors) {

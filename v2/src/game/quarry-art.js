@@ -11,6 +11,7 @@
 //   Offering Floor    a crypt hall; the quiet antechamber with earlier Vessels chained by the door
 //   Cinder-Anvil      the crucible: a cracked bridge over the molten pit, chain-winch walls, the anvil
 import { canFree } from "./vespera.js";
+import { drawEnding, endingLights } from "./ending-art.js";
 import { heroLight } from "./armory.js";
 import { arch, archSpans, chain, hangingLantern, hash, IRON, masonry, swingLantern } from "./materials.js";
 import { SPIRE_ROOMS } from "./spire-art.js";
@@ -734,6 +735,7 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   batch.layer(0.15, 0);
   paintPlayer();
   for (const a of room.actors ?? []) if (a.kind === "obediah") drawObediahFront(rect, a, tick);
+  if (game.ending) drawEnding(rect, game);
   // Over her: the pages' light on the Vessel, and the Up that shows them (5.5).
   for (const a of room.actors ?? []) if (a.kind === "vespera") { drawTestimony(rect, a, player, tick); if (canFree(a, player)) chevron(rect, { x: player.x, mode: "enter" }, player.feet - 74, tick, true); }
   // The rock frame stays at the room's ends (1:1, as the hub's framing does): a faster near
@@ -809,6 +811,7 @@ export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.cam
   for (const a of room.actors ?? []) if (a.kind === "ignis") world.push(...ignisLights(a));
   for (const a of room.actors ?? []) if (a.kind === "vorag") world.push(...voragLights(a));
   for (const a of room.actors ?? []) if (a.kind === "vespera") world.push(...vesperaLights(a));
+  world.push(...endingLights(game));
   if (spec.lights) world.push(...spec.lights(game));
   for (const d of room.doors) if (d.mode === "walk" && !spec.gates?.includes(d.id)) world.push({ x: d.x, y: d.feet - 18, radius: 60, color: [0.62, 0.60, 0.86], intensity: 0.7, shadow: false });
   const lights = world

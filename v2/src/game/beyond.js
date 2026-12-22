@@ -1,4 +1,6 @@
 // Beyond the Great Door (Milestone 5.4): what the Vessel can read there with Up. Plain words, no quotation marks.
+import { endingReady, sealConversation } from "./ending.js";
+
 export const SIGN_REACH = 14, PAGES = 7;
 
 export const signAt = (room, player) => player.b.grounded
@@ -16,6 +18,7 @@ export function testimony(record) {
 }
 
 export function signConversation(game, sign) {
+  if (sign.id === "gate" && endingReady(game)) return sealConversation(game); // Ending A (5.6)
   if (sign.id === "gate") return { name: "The sealed gate", title: "Shut", silent: true, topics: [], pages: [
     "A gate of black iron bars. There is no lock on it and no handle. A round seal holds it shut, and the seal gives off a pale, cold light.",
     "Behind the bars it is dark. Something very large is breathing in there.",

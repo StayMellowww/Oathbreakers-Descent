@@ -33,6 +33,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
     test.paused = true;
     test.closeInventory?.();
     clock.reset();
+    game.ending = null; // nor an ending
     // A story stage leaves a record on the game; every stage starts from the practice build.
     if (game.story) Object.assign(game, { story: null, persist: null, campaign: null, shrine: null });
     // Nor does a boss felled in an earlier stage stay down (practice remembers him for the session).
@@ -270,6 +271,25 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         }
       }
       camera.reset(game.room, player);
+      test.drawing = renderer.draw(game);
+      collectErrors();
+      return;
+    }
+    if (name.startsWith("ending:")) {
+      // ending:<gate|choice|sealing|epilogue|summary>:<n>[:s<signed>] plays Ending A (5.6) to tick, panel or line n.
+      const [, stage, count, ...flags] = name.split(":"), n = Number(count), signed = Number(flags.find(f => /^s\d$/.test(f))?.slice(1) ?? 2), first = k => Array.from({ length: k }, (_, i) => i);
+      const record = Object.assign(newCampaign(), { gates: RELICS.map(r => r.id), kills: first(7), locks: first(7), opened: true, vespera: "dead", pages: first(Math.min(7, signed + 1)), presented: first(signed), spent: flags.includes("forged") ? Object.fromEntries(first(7).map(i => [i, "weapon"])) : { 0: "weapon", 6: "ember" }, elapsedTicks: 1234567, deaths: 23 });
+      record.checkpoint = { room: "door-passage", x: 712, feet: 296 };
+      game.begin(record, () => ({ ok: true })); game.travel({ to: "gate-hall", door: 1 }); game.player.place(550, 312);
+      const go = k => { for (let i = 0; i < k; i++) game.step({ move: 0 }); };
+      go(30);
+      if (stage === "gate" || stage === "choice") { if (stage === "choice") { game.step({ move: 0, up: true }); go(1); for (let i = 0; i < n; i++) { game.step({ move: 0, jump: true }); go(1); } go(260); } }
+      else {
+        game.beginEnding("A");
+        if (stage === "sealing") go(n);
+        else { while (game.ending.stage === "sealing") go(1); const to = stage === "summary" ? game.ending.panels.length : n; for (let i = 0; i < to; i++) for (let k = 0; k < 2; k++) { game.step({ move: 0, jump: true }); go(1); } go(70); }
+      }
+      if (!game.ending) camera.reset(game.room, game.player); if (test.ending) test.ending();
       test.drawing = renderer.draw(game);
       collectErrors();
       return;

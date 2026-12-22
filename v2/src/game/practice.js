@@ -11,6 +11,7 @@ import { caps } from "./progression.js";
 import { Actor, KINDS, actorKey, spawnActors } from "./actors.js";
 import { CLAIM, LOCK_CUE, LOCK_TICKS, RITE, altarAt, altarConversation, gateBarred } from "./altar.js";
 import { stepHazards } from "./hazards.js";
+import { commitEnding, endingVeil, startEpilogue, startSealing, stepEnding } from "./ending.js";
 import { canFree, vesperaFree } from "./vespera.js";
 import { armFor, firmUnder, skyFall, stepSky } from "./ascent.js";
 import { FORGED_LINE, FORGING, forgeTopic } from "./forge.js";
@@ -75,10 +76,11 @@ export class Practice {
   // Without a campaign this is the practice build (a stripped Vessel, nothing saved). With one
   // (`{ campaign, persist }`) it is the story: the Vessel wears what the record says, arrival in
   // a checkpoint room saves through `persist(record)`, and death returns it to the checkpoint.
-  constructor(cue = () => {}, start = "chamber", { campaign = null, persist = null, weapon = 0, signed = false } = {}) {
+  constructor(cue = () => {}, start = "chamber", { campaign = null, persist = null, weapon = 0, signed = false, slain = false } = {}) {
     this.cue = cue;
     this.practiceWeapon = weapon;
     this.practiceSigned = signed; // ?signed=1: all seven pages carry Roland's name (5.5)
+    this.practiceSlain = slain; // ?ending=a: Vespera already dead, the seal failing (5.6)
     this.start = start;
     this.camera = new Camera();
     this.tick = 0;
@@ -104,7 +106,10 @@ export class Practice {
     this.bossesDown = new Set(); // A practice kneel or a previous campaign cannot clear this record's fights.
     this.persist = persist;
     this.campaign = record;
+    this.ending = null;
     this.respawn(false);
+    // Closed before its epilogue was read, an ending opens again on it (5.6).
+    if (record.ending && !record.ending.seen) startEpilogue(this);
   }
 
   // Back to the checkpoint with full Wards, as after resting. A death counts and is saved.
@@ -189,6 +194,24 @@ export class Practice {
     const actors = spawnActors(room, this.cleared, spent);
     if (hers && fate === "freed") KINDS.vespera.spend(actors.find(a => a.kind === "vespera"), "freed");
     return actors;
+  }
+
+  // Ending A, chosen at the gate (5.6): saved before anything is shown, or not begun at all.
+  beginEnding(id) {
+    const record = this.story ?? Object.assign(this.campaign, { gates: this.player.state.gates.slice(), spent: { ...this.player.state.spent }, elapsedTicks: this.tick, deaths: 0 });
+    const was = commitEnding(record, id), result = this.save();
+    if (result && result.ok === false) { for (const k of Object.keys(was)) record[k] = was[k]; return false; }
+    startSealing(this);
+    return true;
+  }
+  // The summary read: Continue wakes the Vessel at the shrine before Vespera's fight. `ended` shows the title (main.js).
+  finishEnding() {
+    this.ending = null;
+    if (!this.story) return this.reset();
+    this.story.ending.seen = true;
+    this.save();
+    this.begin(this.story);
+    this.ended = true;
   }
 
   // Vespera is dead, or freed: kept the moment it happens.
@@ -409,6 +432,7 @@ export class Practice {
   }
 
   reset() {
+    if (this.ending) return; // an ending is not reset out of
     // A Keeper on his knees has already lost: R goes to his claim, not back past it.
     const won = this.unclaimed;
     if (won) return this.beginClaim(won);
@@ -425,6 +449,7 @@ export class Practice {
     // game: the practice build strips the Vessel to prove zero-Relic routes, but no Relic has been
     // given in the story yet, so the NPCs speak as at a first meeting. No save system yet.
     this.campaign = { kills: [], gates: [], pages: [], presented: [], rolandRedeemed: Boolean(this.practiceSigned), witness: false };
+    if (this.practiceSlain) Object.assign(this.campaign, { kills: [0, 1, 2, 3, 4, 5, 6], vespera: "dead" });
     this.enter(this.start);
   }
 
@@ -452,6 +477,7 @@ export class Practice {
 
   // 0 (clear) to 1 (black): how far the frame is veiled by a door or edge fade.
   get veil() {
+    if (this.ending) return endingVeil(this.ending);
     if (this.ride) return rideVeil(this.ride);
     const f = this.fade;
     if (!f) return 0;
@@ -608,6 +634,7 @@ export class Practice {
     const { grounded, vy } = player.b;
     const feet = player.feet;
     this.tick++;
+    if (this.ending) { stepEnding(this, input); return 0; }
     if (this.story) this.story.elapsedTicks++;
     // Riding the lift: nothing moves but the cage.
     if (this.ride) {

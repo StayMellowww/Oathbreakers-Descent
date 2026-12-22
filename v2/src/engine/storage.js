@@ -93,7 +93,7 @@ export function validate(s) {
   s.vespera ??= null; // records saved before 5.5 have not met her
   if (![null, "dead", "freed"].includes(s.vespera) || (s.vespera && !s.opened) || (s.vespera === "freed" && !s.rolandRedeemed)) fail("Vespera");
   if (!counter(s.revision) || !counter(s.elapsedTicks) || !counter(s.deaths)) fail("counters");
-  if (s.ending !== null && (s.kills.length !== WINGS || !["A", "B"].includes(s.ending?.id))) fail("ending");
+  if (s.ending !== null && (s.kills.length !== WINGS || !["A", "B"].includes(s.ending?.id) || ![s.ending.ticks, s.ending.deaths, s.ending.kills, s.ending.pages, s.ending.presented].every(counter) || !wings((s.ending.forged ?? [null]).map(i => i - 1)) || typeof s.ending.seen !== "boolean")) fail("ending");
   if (!Number.isFinite(s.hp) || !Number.isFinite(s.soul)) fail("health");
   const cap = caps(s);
   s.hp = Math.max(1, Math.min(cap.hp, Math.round(s.hp)));

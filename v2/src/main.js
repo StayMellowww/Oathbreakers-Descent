@@ -19,6 +19,7 @@ import { ignisTheme } from "./game/ignis.js";
 import { voragTheme } from "./game/vorag.js";
 import { KEEPER_NAMES, REMEMBRANCE_NAMES } from "./game/altar.js";
 import { CLAIM_BEATS } from "./game/altar-art.js";
+import { endingText, summary } from "./game/ending.js";
 import { FORGING, weaponOf } from "./game/forge.js";
 
 // Prologue panels: generated art, shipped by owner exception (AGENTS.md). Sources in
@@ -104,6 +105,8 @@ const ROOM_LABELS = {
   ascent: "The Ascent (grey) · Touch each light to take its Relic back · Second Jump in the air: Wings · Dash through violet curtains: Veil · Up at the shrine, then Up at the door",
   "last-stage": "The Archbishop's stage (grey) · Both sides are open · Up at the east door: the platforms and the climb",
   "last-climb": "The six platforms (grey) · Go up from the middle one: the void follows",
+  ending: "The Seal of Ash",
+  "gate-hall-failing": "Before the Sealed Gate · Vespera is dead and the seal is failing · ↑/W at the gate · West: the passage and its shrine",
   "gate-hall": "Before the Sealed Gate · Vespera guards the gate; get past her and stand on its step · West: the passage and its shrine",
 };
 
@@ -118,7 +121,9 @@ function start() {
   const weapon = query.has("room") && WEAPONS[Number(query.get("weapon"))] ? Number(query.get("weapon")) : 0;
   // Practice only (5.5): ?signed=1 carries all seven pages, signed, so that Vespera can be freed.
   const signed = query.has("room") && query.get("signed") === "1";
-  const game = new Practice((cue, detail) => audio.play(cue, detail), startRoom, { weapon, signed });
+  // Practice only (5.6): ?room=gate-hall&ending=a starts with Vespera dead and Ending A waiting at the gate.
+  const slain = query.get("room") === "gate-hall" && query.get("ending") === "a";
+  const game = new Practice((cue, detail) => audio.play(cue, detail), startRoom, { weapon, signed, slain });
   // Practice only: ?actors=dummy,walker places test actors ahead of the Vessel in the start room.
   for (const [i, kind] of (query.get("actors") ?? "").split(",").filter(k => k in KINDS).entries()) {
     game.addActor({ id: `test-${i}`, kind, x: game.player.x + 60 + i * 40, feet: game.player.feet, face: -1 });
@@ -198,6 +203,30 @@ function start() {
     if (f.line) bossLine.textContent = f.line;
   }
 
+  // An ending (5.6): the epilogue's words over the game's own rooms, then the penance summary.
+  const endingBox = document.querySelector("#epilogue"), endingWords = document.querySelector("#epilogue-text"), penance = document.querySelector("#penance"), endingHint = document.querySelector("#epilogue-hint");
+  let endingShown = "";
+  endingBox.addEventListener("click", () => { unlockAudio(); if (game.ending) game.ending.press = true; canvas.focus({ preventScroll: true }); });
+  function renderEnding() {
+    const e = game.ending, on = Boolean(e) && e.stage !== "sealing";
+    if (on) { placeDialogue(); endingWords.style.setProperty("--fade", (reduced.matches ? 1 : endingText(e)).toFixed(3)); }
+    const key = on ? `${e.stage}:${e.index}:${input.device}` : "";
+    if (key === endingShown) return;
+    endingShown = key; endingBox.hidden = !on;
+    if (!on) return;
+    const read = e.stage === "epilogue", panel = e.panels[e.index];
+    endingWords.hidden = !read; penance.hidden = read;
+    if (read) { endingWords.textContent = panel.text; endingWords.className = `${game.player.feet < 200 ? "low" : ""} ${panel.final ? "final" : ""}`; }
+    else {
+      const s = summary(game.campaign), make = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; }, list = make("dl");
+      for (const [name, value] of s.rows) list.append(make("dt", name), make("dd", value));
+      penance.replaceChildren(make("h2", s.title), list, make("h3", "Relics given, wing by wing"), make("p", s.relics.join(", ")), make("h3", "Weapons forged"), make("p", s.weapons.join(", ") || "None"), make("p", s.note, "note"));
+    }
+    endingHint.textContent = `${input.device === "keyboard" ? "Space or J" : "A"} ${read ? "to continue" : "to return to the title"}`;
+  }
+
+  test.ending = renderEnding;
+
   function renderTalk() {
     const talk = game.talk;
     if (!talk) {
@@ -249,9 +278,10 @@ function start() {
   }
 
   function renderLabels() {
-    if (game.room.id !== shownRoom) {
-      shownRoom = game.room.id;
-      roomLabel.textContent = ROOM_LABELS[game.room.id];
+    const slain = game.room.id === "gate-hall" && game.campaign?.vespera === "dead", label = game.ending ? "ending" : slain ? "gate-hall-failing" : game.room.id;
+    if (label !== shownRoom) {
+      shownRoom = label;
+      roomLabel.textContent = ROOM_LABELS[label];
     }
     // A Relic returned on the Ascent says so (5.4c).
     if ((game.returned ?? null) !== shownReturn) {
@@ -431,6 +461,14 @@ function start() {
     }
   }
 
+  // After an ending: the title again, its Continue waking the Vessel at the shrine (5.6).
+  function toTitle() {
+    game.ended = false;
+    prologue = new Prologue(PROLOGUE, { title: true, canContinue: saves.exists });
+    prologueShown = { index: -1, title: null, device: null, choice: -1 };
+    input.clear();
+  }
+
   function stepPrologue(now) {
     for (const event of input.poll(now)) input.queuePad(event);
     const s = input.sample();
@@ -457,7 +495,7 @@ function start() {
   }
 
   function openInventory() {
-    if (inventory || prologue || game.talk || game.rite || game.claim || game.lockBreak || game.opening || game.forging || game.saintOpen) return;
+    if (inventory || prologue || game.ending || game.talk || game.rite || game.claim || game.lockBreak || game.opening || game.forging || game.saintOpen) return;
     inventory = new Inventory(inventoryLast.tab, inventoryLast.selection);
     inventoryPress = {};
     Object.assign(shownInventory, { tab: -1, key: "", selected: null, device: null });
@@ -646,6 +684,8 @@ function start() {
     renderTalk();
     renderBoss();
     renderClaim();
+    renderEnding();
+    if (game.ended) toTitle();
     test.drawing = renderer.draw(game, { profile: Boolean(test.frame) });
     test.frame?.({ now, cpuMs: performance.now() - workStart, simulationMs, drawing: test.drawing });
   }

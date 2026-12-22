@@ -5,6 +5,8 @@
 //   Before the Sealed Gate  the arena: a flat floor, the broken vault with its chains, the barred gate and its seal
 import { archSpans, hash } from "./materials.js";
 import { chevron } from "./hub-art.js";
+import { GATE, endingReady } from "./ending.js";
+import { vesselHidden } from "./ending-art.js";
 import { signAt } from "./beyond.js";
 import { STONEWORK } from "./sanctum-art.js";
 import { WATERWORK } from "./maw-art.js";
@@ -12,9 +14,9 @@ import { WATERWORK } from "./maw-art.js";
 const { S, blind, pier, root, strands, flowers, litChain } = STONEWORK;
 const { layer, breached, lancetRow, relief, solids, glow, shrineLight, IRON, IRON_LIT, EMPTY, NEAR, NEAR_DARK, mix } = WATERWORK;
 const BAR = [0.05, 0.045, 0.08], BAR_LIT = [0.30, 0.27, 0.44], DARK = [0.13, 0.07, 0.25];
-const VIOLET = [0.58, 0.36, 0.98], SEAL = [0.84, 0.90, 1.0], WARM = [1.0, 0.70, 0.42], FEATHER = [0.94, 0.93, 0.97];
+const VIOLET = [0.58, 0.36, 0.98], SEAL = [0.84, 0.90, 1.0], SEAL_LIT = SEAL, WARM = [1.0, 0.70, 0.42], FEATHER = [0.94, 0.93, 0.97];
 const WAX = [[0.90, 0.86, 0.80], [0.60, 0.54, 0.58]];
-export const GATE = { x: 556, feet: 312, w: 84, h: 196, seal: { y: 206, r: 17 } };
+export { GATE };
 
 // An arched light whose head has partly fallen in: rows of open spans, the breaks stepping in courses.
 const brokenLight = (x, w, y0, h, seed, bite) => {
@@ -85,9 +87,10 @@ function sealedGate(rect, room, tick) {
     for (let j = -seal.r - 2; j <= seal.r + 2; j++) { const a = Math.floor(Math.sqrt((seal.r + 2) ** 2 - j * j)); rect(x - a, seal.y + j, a * 2 + 1, 1, BAR, { z: 0.377 }); }
   });
   // Its lines: two rings, eight marks and a cross, pale and cold, steady.
-  const f = 0.62 + 0.08 * Math.sin(tick / 40), dot = (px, py, e = f) => rect(px, py, 1, 1, SEAL, { z: 0.376, e });
+  const f = room.failing ? 0.1 + 0.16 * hash(tick >> 3, 5) : 0.62 + 0.08 * Math.sin(tick / 40), SEAL = room.failing ? mix(SEAL_LIT, BAR, 0.72 - f) : SEAL_LIT, dot = (px, py, e = f) => rect(px, py, 1, 1, SEAL, { z: 0.376, e });
   for (const [r, n] of [[seal.r, 108], [seal.r - 5, 76]]) for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2; dot(Math.round(x + Math.cos(a) * r), Math.round(seal.y + Math.sin(a) * r)); }
   for (let i = 0; i < 8; i++) { const a = (i + 0.5) / 8 * Math.PI * 2; for (const r of [seal.r - 3, seal.r - 2]) dot(Math.round(x + Math.cos(a) * r), Math.round(seal.y + Math.sin(a) * r)); }
+  if (room.held) return; // the Vessel stands where the cross was (5.6)
   rect(x, seal.y - 8, 1, 17, SEAL, { z: 0.376, e: f }); rect(x - 5, seal.y - 3, 11, 1, SEAL, { z: 0.376, e: f }); for (const [dx, dy] of [[-3, 4], [3, 4], [-4, 6], [4, 6]]) dot(x + dx, seal.y + dy);
 }
 // The gate's step: a broad slab let into the floor, level with it, iron-edged, worn pale in the middle.
@@ -113,7 +116,7 @@ const LIGHT = {
   fogCentre: [0.78, 0.76, 0.98], fogFocus: [0.5, 0.42], fogStrength: 0.86,
   shaft: [0.80, 0.78, 16, 0.12], mist: 0.46, bloom: 0.85, bloomThreshold: 0.76,
 };
-const cue = (rect, room, game, tick, up) => { const s = signAt(room, game.player); if (s && !game.talk && !room.sealed) chevron(rect, { x: s.x, mode: "enter" }, s.feet - up, tick, true); };
+const cue = (rect, room, game, tick, up) => { const s = signAt(room, game.player); if (s && !game.talk && !game.ending && !room.sealed) chevron(rect, { x: s.x, mode: "enter" }, s.feet - up, tick, true); };
 
 const WEST = brokenLight(196, 108, 58, 210, 311, 9), MID = brokenLight(346, 170, 34, 236, 313, 16), EAST = brokenLight(556, 86, 66, 152, 317, 8);
 // The vault has fallen in over the middle of the hall: one long hole to the sky, the stumps of its ribs still leaning in.
@@ -164,15 +167,15 @@ export const BEYOND_ART = {
   "gate-hall": {
     sky: [0.40, 0.39, 0.60], seed: 251, light: { ...LIGHT, fogFocus: [0.5, 0.36] }, lanterns: [], furnaces: [],
     lights: game => {
-      const b = breath(game.tick);
+      const b = breath(game.tick), { room } = game;
       return [
         ...glow([[208, 140, 110, 0.85], [332, 120, 170, 1.2], [332, 262, 120, 0.55], [448, 150, 90, 0.7], [320, 30, 130, 0.6]]),
         { x: 86, y: 296, radius: 92, color: WARM, intensity: 1.35, shadow: false }, { x: 142, y: 300, radius: 58, color: WARM, intensity: 0.9, shadow: false },
         { x: GATE.x, y: 286, radius: 128, color: VIOLET, intensity: 1.3 + 0.8 * b, shadow: false },
-        { x: GATE.x, y: GATE.seal.y, radius: 78, color: SEAL, intensity: 1.15, shadow: false },
+        { x: GATE.x, y: GATE.seal.y, radius: 78, color: SEAL, intensity: room.failing ? 0.35 : room.held ? 0.6 : 1.15, shadow: false },
       ];
     },
-    paint({ rect, room, tick, kit }) {
+    paint({ rect, room, tick, kit, game }) {
       layer(rect, room, "beyond-wall", rect => breached(rect, 32, 608, 16, 312, hallHole, 251));
       layer(rect, room, "beyond-back", rect => {
         vaultRib(rect, 40, 164, 100, 74, 0.409); vaultRib(rect, 164, 258, 92, 60, 0.409, 0.5); vaultRib(rect, 484, 612, 92, 66, 0.409);
@@ -185,6 +188,8 @@ export const BEYOND_ART = {
         swag(rect, 60, 40, 158, 34, 26, 0.386); swag(rect, 492, 36, 600, 44, 22, 0.386);
         flowers(rect, 176, 200, 312, 71, 0.41); flowers(rect, 462, 486, 312, 73, 0.41);
       });
+      room.failing = endingReady(game) || game.ending?.stage === "sealing" && game.ending.age < 360;
+      room.held = vesselHidden(game);
       sealedGate(rect, room, tick);
       solids(rect, room, this.lips, this.seed, kit);
       candles(rect, 72, 312, [[0, 10], [7, 17], [14, 12], [21, 6]], tick, 0.4); candles(rect, 136, 312, [[0, 8], [6, 13], [12, 6]], tick, 0.4);

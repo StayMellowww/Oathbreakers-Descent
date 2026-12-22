@@ -1,6 +1,7 @@
 import { paintRing } from "./ring-art.js";
 import { paintHub } from "./hub-art.js";
 import { ACTOR_ART, paintQuarry } from "./quarry-art.js";
+import { vesselHidden } from "./ending-art.js";
 import { VESSEL_PALETTE, VesselRig, drawVessel, drawVesselEffects, vesselFittings } from "./vessel-rig.js";
 import { chakram } from "./greed-art.js";
 import { groundChime } from "./sloth-art.js";
@@ -275,6 +276,7 @@ export function paintGreybox(batch, game, width, height) {
     if (px < width && py < height && right > 0 && bottom > 0) batch.rect(px, py, right - px, bottom - py, color, material);
   };
   const paintPlayer = () => {
+    if (vesselHidden(game)) return;   // sealed in the gate, or not there (5.6)
     // Actors stand in the play layer, behind the Vessel. Kinds with their own art draw it.
     for (const actor of room.actors ?? []) (actor.spec.draw ?? ACTOR_ART[actor.kind] ?? paintActor)(rect, actor, game.tick);
     if ([2, 5, 6].includes(game.claim?.wing)) drawClaim(rect, game);

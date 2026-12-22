@@ -229,3 +229,25 @@ html.capture header, html.capture footer { display: none; }
 #inventory-detail .item-slots button.chosen { color: #f2deae; border-color: #b79a62; background: #2a2236; }
 #inventory-detail .item-slots button:disabled { color: #6f6886; cursor: default; }
 #inventory-detail .item-slots .item-note { grid-column: 1 / -1; margin: 0; font-size: 0.85em; }
+
+/* An ending (5.6): words over the rooms the Vessel leaves behind, then the penance summary. */
+#epilogue { position: absolute; inset: 0; z-index: 1; overflow: hidden; cursor: pointer; font: max(12px, calc(var(--u, 2px) * 9.5)) / 1.5 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; color: #ece6f2; }
+#epilogue[hidden], #epilogue-text[hidden], #penance[hidden] { display: none; }
+#epilogue-text {
+  position: absolute; box-sizing: border-box; margin: 0; left: calc(var(--px, 0px) + var(--u, 2px) * 70); width: calc(var(--u, 2px) * 500);
+  top: calc(var(--pt, 0px) + var(--u, 2px) * 26); padding: calc(var(--u, 2px) * 9) calc(var(--u, 2px) * 40); text-align: center; white-space: pre-line; text-wrap: balance;
+  text-shadow: 0 0 calc(var(--u, 2px) * 4) #000, 0 1px 0 #000; background: linear-gradient(90deg, transparent, rgba(6, 4, 10, 0.86) 14%, rgba(6, 4, 10, 0.86) 86%, transparent); opacity: var(--fade, 1);
+}
+#epilogue-text.low { top: auto; bottom: calc(var(--pb, 0px) + var(--u, 2px) * 24); }
+#epilogue-text.final { color: #e6cf98; }
+#penance {
+  position: absolute; box-sizing: border-box; left: calc(var(--px, 0px) + var(--u, 2px) * 120); width: calc(var(--u, 2px) * 400); top: calc(var(--pt, 0px) + var(--u, 2px) * 14);
+  max-height: calc(var(--u, 2px) * 326); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4a4160 transparent;
+  padding: calc(var(--u, 2px) * 12) calc(var(--u, 2px) * 20); background: rgba(8, 7, 14, 0.94); border: 1px solid #3a3150; outline: 1px solid #0a0812; outline-offset: 2px; font-size: max(10px, calc(var(--u, 2px) * 8.5));
+}
+#penance h2 { margin: 0; text-align: center; font-size: 1.5em; font-weight: normal; font-variant: small-caps; letter-spacing: 0.05em; color: #e6cf98; }
+#penance h3 { margin: 0.8em 0 0.1em; font-size: 1em; font-weight: normal; font-variant: small-caps; letter-spacing: 0.05em; color: #b79a62; }
+#penance dl { display: grid; grid-template-columns: auto 1fr; gap: 0.1em 1.4em; margin: 0.7em 0 0; }
+#penance dt { color: #8f86a6; } #penance dd { margin: 0; text-align: right; } #penance p { margin: 0; }
+#penance .note { margin-top: 1em; font-style: italic; color: #a79fbd; }
+#epilogue-hint { position: absolute; margin: 0; right: calc(var(--px, 0px) + var(--u, 2px) * 14); bottom: calc(var(--pb, 0px) + var(--u, 2px) * 7); font: italic max(10px, 0.6em) system-ui, sans-serif; color: #8f86a6; text-shadow: 0 0 4px #000; }

@@ -326,7 +326,7 @@ export const CARD_TICKS = 150, LINE_DELAY = 70;
 export function bossFrame(game) {
   const a = game.room.actors?.find(x => x.spec.frame);
   if (!a) return null;
-  if (a.spent) return null;
+  if (a.spent || game.ending || (a.kind === "vespera" && a.state === "defeated" && (game.talk || a.timer > 900))) return null;
   const { name, title } = a.spec.frame, line = a.spec.frame.line;
   // Vespera (5.5) speaks while she fights, before her name is shown, and once she is freed.
   if (a.state === "freed") return a.timer > 540 ? null : { mode: "line", name, title, fill: 0, overheated: false, line: a.freeLine };
