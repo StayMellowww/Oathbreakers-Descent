@@ -1,6 +1,6 @@
 # The finale in two fights · design (approved)
 
-**Status:** approved by the owner (2026-12-22) with the four recommendations. Every number is a first number. [VESPERA](VESPERA.md) stands as approved.
+**Status:** approved by the owner (2026-12-22) with the four recommendations. Every number is a first number. The fight in full: [ARCHBISHOP-FIGHT](ARCHBISHOP-FIGHT.md). [VESPERA](VESPERA.md) stands as approved.
 
 **The owner's direction (2026-12-22):**
 
