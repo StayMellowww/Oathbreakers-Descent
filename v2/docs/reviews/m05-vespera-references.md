@@ -1,5 +1,7 @@
 # Milestone 5.3 · Vespera and her hall, reference studies
 
+**Approved by the owner (2026-12-22).**
+
 The owner approved the batch on 2026-12-22 (14 images, about $0.40). The owner picked **Hall C and Passage C** the same day and asked for her look again in bright white and gold. From round 2 the owner approved **look E with F's halo, gold wing tips and separate weapons** (2026-12-22). References only; none of this ships.
 
 ## What was made
@@ -12,7 +14,7 @@ The owner approved the batch on 2026-12-22 (14 images, about $0.40). The owner p
 | Her four poses, from E and F (round 3) | Nano Banana Edit | 4 | $0.16, approved separately |
 | **Total** | | 18 | **about $0.56** at the listed rates |
 
-No retries. Prompts, request ids and hashes are in [round 1](m05/vespera/refs/round-1/record.json) , [round 2](m05/vespera/refs/round-2/record.json) and [round 3](m05/vespera/refs/round-3/record.json). Sheets: [round 1 looks](m05/vespera/refs/sheet-looks.png), [round 2 looks](m05/vespera/refs/sheet-looks-2.png), [the poses](m05/vespera/refs/sheet-poses.png), [the rooms](m05/vespera/refs/sheet-rooms.png).
+No retries. Prompts, request ids and hashes are in [round 1](m05/vespera/refs/round-1/record.json), [round 2](m05/vespera/refs/round-2/record.json) and [round 3](m05/vespera/refs/round-3/record.json). Sheets: [round 1 looks](m05/vespera/refs/sheet-looks.png), [round 2 looks](m05/vespera/refs/sheet-looks-2.png), [the poses](m05/vespera/refs/sheet-poses.png), [the rooms](m05/vespera/refs/sheet-rooms.png).
 
 These are the builder's own notes. No independent critic has looked at this batch.
 
