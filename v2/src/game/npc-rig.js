@@ -39,12 +39,14 @@ const TONES = {
   ms: [[0.80, 0.70, 0.66], [0.70, 0.60, 0.57], [0.55, 0.46, 0.45]],
   mc: [0.12, 0.10, 0.14], mt: [0.62, 0.58, 0.64], bead: [0.78, 0.74, 0.62],
   // Vespera
-  vf: [[0.82, 0.80, 0.88], [0.66, 0.64, 0.74], [0.46, 0.44, 0.56]],
-  vl: [0.40, 0.38, 0.50],
-  vr: [[0.52, 0.48, 0.60], [0.40, 0.37, 0.48], [0.27, 0.25, 0.35]],
-  vs: [[0.92, 0.89, 0.92], [0.82, 0.78, 0.84], [0.64, 0.60, 0.68]],
-  vh: [[0.24, 0.22, 0.32], [0.16, 0.15, 0.23], [0.10, 0.09, 0.15]],
-  vq: [0.52, 0.14, 0.22], halo: [0.96, 0.82, 0.52], haloDim: [0.62, 0.50, 0.32], ve: [0.20, 0.16, 0.24],
+  // Bright white and gold, blonde, her golden halo broken, a black iron collar (owner, 2026-12-22; 5.4).
+  vf: [[0.95, 0.94, 0.95], [0.80, 0.79, 0.84], [0.56, 0.54, 0.66]],
+  vl: [0.38, 0.36, 0.54], vg: [0.80, 0.54, 0.16],
+  vr: [[0.92, 0.90, 0.91], [0.76, 0.74, 0.79], [0.50, 0.48, 0.60]],
+  vs: [[0.86, 0.72, 0.64], [0.74, 0.59, 0.54], [0.56, 0.42, 0.43]],
+  vh: [[0.88, 0.75, 0.40], [0.72, 0.57, 0.26], [0.50, 0.37, 0.18]],
+  vi: [0.045, 0.04, 0.07], vc: [0.66, 0.80, 1.0], vk: [0.20, 0.20, 0.30],
+  halo: [0.96, 0.70, 0.22], haloDim: [0.66, 0.44, 0.14], ve: [0.24, 0.17, 0.22],
   // Roland
   ri: [[0.40, 0.42, 0.52], [0.25, 0.26, 0.33], [0.14, 0.14, 0.19]],
   rg: [[0.80, 0.66, 0.36], [0.62, 0.49, 0.26], [0.42, 0.32, 0.18]],
@@ -54,7 +56,7 @@ const TONES = {
 };
 const EMISSIVE = {
   cr: 0.08, ca: 0.20, cs: 0.50, cw: 0.70, mr: 0.06, mq: 0.08, mv: 0.04, mw: 0.60, ms: 0.35, mc: 0.02, mt: 0.45, bead: 0.5,
-  vf: 0.30, vl: 0.16, vr: 0.16, vs: 0.30, vh: 0.10, vq: 0.25, halo: 0.9, haloDim: 0.45,
+  vf: 0.26, vl: 0.12, vg: 0.32, vr: 0.20, vs: 0.18, vh: 0.20, vc: 0.9, vk: 0.12, halo: 0.6, haloDim: 0.35,
   ri: 0.18, rg: 0.45, rc: 0.50, rC: 0.06, quill: 0.4, rE: 0.9, wd: 0.08, ir: 0.25,
 };
 const SCULPT = new Set(Object.entries(TONES).filter(([, v]) => Array.isArray(v[0])).map(([k]) => k));
@@ -175,21 +177,25 @@ function vespera(g, { tick, loss }) {
   const wing = [[-1, -21], [-4.6, -25 + droop * 0.3], [-9, -24 + droop * 0.5], [-11.6, -17 + droop], [-12, -9 + droop], [-11, -3], [-9.6, -5.4 + droop], [-8.4, -2.6], [-7, -6], [-5.6, -4], [-4.4, -9], [-2.6, -14]];
   g.p(wing, "vf");
   for (const [a, b] of [[[-3.6, -20], [-10.6, -8 + droop]], [[-6, -23], [-11.4, -15 + droop]]]) g.s(a, b, "vl");
+  for (const [x, y] of [[-12, -9 + droop], [-11.6, -7 + droop], [-11, -3], [-10.6, -4], [-8.4, -3], [-7.8, -4], [-5.6, -4], [-5.2, -5.4]]) g.o(x, y, "vg"); // gold feather tips
   g.p([[-2.6, -19], [2.6, -19], [4.4, -6], [5.6, 0], [-6, 0], [-4, -6]], "vr");         // gown
-  for (let x = -6; x <= 5; x++) { g.o(x, -1, "vq"); if ((x + 7) % 3) g.o(x, -2, "vq"); } // the stained hem
+  for (let x = -6; x <= 5; x++) { g.o(x, -1, "vg"); if ((x + 7) % 3) g.o(x, -2, "vg"); } // the gold hem
   const shake = loss >= 5 ? (Math.floor(tick / 3) % 2 ? 0.4 : -0.4) : 0;
   g.s([1.4, -17.6], [3, -10.6 + shake * 0.5], "vr", 2);
   g.d(3.2 + shake, -10, "vs");
-  // Bowed head: dark hair falling down the back, a pale face turned down.
+  // Bowed head: blonde hair falling down the back, a pale face turned down.
   const head = [1.4, -22.4];
   g.p([[head[0] - 3.6, head[1] - 1.4], [head[0] - 1, head[1] - 4.2], [head[0] + 2.6, head[1] - 3.4], [head[0] + 3.4, head[1] - 0.8], [head[0] + 0.4, head[1] - 1.6], [head[0] - 2, head[1] + 4], [head[0] - 3.2, head[1] + 10], [head[0] - 5, head[1] + 3]], "vh");
   g.e([head[0] + 0.8, head[1] + 0.6], 2.8, 3, "vs");
   g.p([[head[0] - 1.6, head[1] - 2.4], [head[0] + 3.6, head[1] - 2.2], [head[0] + 1.6, head[1] - 0.6], [head[0] - 1, head[1] + 1.4]], "vh"); // fringe
   g.o(head[0] + 2, head[1] + 1, "ve"); g.o(head[0] + 3, head[1] + 1, "ve");
+  // The black iron collar, a cold light in its seam, a short length of its chain hanging down her front.
+  for (let x = -1; x <= 3; x++) { g.o(x, -18.6, "vi"); g.o(x, -17.6, "vi"); }
+  g.o(1, -17.6, "vc"); g.o(2, -17.6, "vc"); for (let k = 0; k < 4; k++) g.o(3, -16.6 + k * 1.6, k % 2 ? "vc" : "vk");
   // A broken halo, tilted, behind the head.
   const hc = [head[0] - 1.8, head[1] - 4.4 + sway * 0.4];
   for (let a = 0; a < Math.PI * 2; a += 0.12) {
-    if (a > 0.5 && a < 1.3) continue; // the break
+    if ((a > 0.4 && a < 1.5) || (a > 3.0 && a < 3.4)) continue; // the breaks
     g.d(hc[0] + Math.cos(a) * 4.4, hc[1] + Math.sin(a) * 1.5 + Math.cos(a) * 0.8, a > 3.4 && a < 5.6 ? "halo" : "haloDim");
   }
 }
@@ -334,6 +340,6 @@ export function drawTalkCue(rect, npc, tick, player) {
 export function npcLights(room, tick) {
   return room.npcs.filter(n => n.id === "vespera").map(n => {
     const place = figurePlace(n, null);
-    return { x: place.x, y: place.top - 2, radius: 54, color: [0.86, 0.78, 0.98], intensity: 0.9 + 0.1 * Math.sin(tick / 50), shadow: false };
+    return { x: place.x, y: place.top - 2, radius: 54, color: [1.0, 0.88, 0.70], intensity: 0.5 + 0.08 * Math.sin(tick / 50), shadow: false };
   });
 }

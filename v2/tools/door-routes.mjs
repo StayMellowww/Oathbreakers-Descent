@@ -142,10 +142,15 @@ export function doorChecks() {
     // Seven locks broken: the Door opens first (4.4), then reads open.
     if (g.opening) still(g, OPENING.ticks);
     g.player.place(GREAT_DOOR.x, GREAT_DOOR.feet); still(g, 2); press(g, "up");
+    if (l === 7) { // open, Up goes through it (5.4, beyond-routes.mjs)
+      assert(!g.talk && g.fade?.door.to === "door-passage", "Up at the open Door goes through it");
+      states.push({ kills: k, locks: l, relics: r, rects: count, lights: lighting.lights.length });
+      continue;
+    }
     assert.equal(g.talk?.id, "great-door", "Up at the Door reads it");
     const pages = [g.talk.page, ...g.talk.queue].join(" ");
-    assert(l < 7 ? pages.includes("seven locks on the Ring chain them shut") : pages.includes("stands open"), l < 7 ? "It says what holds the Door" : "With seven locks broken it says the Door stands open");
-    assert(l === 0 ? pages.includes("None of the locks is broken") : l === 7 ? pages.includes("All seven locks are broken") : pages.includes(`${l} of the seven locks`), `It counts the broken locks (${l})`);
+    assert(pages.includes("seven locks on the Ring chain them shut"), "It says what holds the Door");
+    assert(l === 0 ? pages.includes("None of the locks is broken") : pages.includes(`${l} of the seven locks`), `It counts the broken locks (${l})`);
     assert(k ? pages.includes("burn") : pages.includes("seven medallions are dark"), "It says which medallions burn");
     assert(!/["“”]/.test(pages), "No quotation marks");
     g.talk.closed = true; still(g, 2);
@@ -227,9 +232,7 @@ export function openingChecks() {
   const lights = paintGreybox({ layer() {}, rect() {} }, back, 640, 360).lights;
   assert(lights.some(l => l.passage) && lights.filter(l => l.medallion !== undefined).length === 7, "Open: the passage lit and all seven medallions burning");
   back.player.place(GREAT_DOOR.x, GREAT_DOOR.feet); still(back, 2); press(back, "up");
-  const pages = [back.talk.page, ...back.talk.queue].join(" ");
-  assert(pages.includes("stands open") && pages.includes("sealed gate") && !/["“”]/.test(pages), "Up at the open Door says so plainly");
-  back.talk.closed = true; still(back, 2);
+  assert(!back.talk && back.fade?.door.to === "door-passage", "Up at the open Door goes through it");
 
   // Six locks: never opens.
   const six = campaign("door-hall", DOOR_WATCH.x, DOOR_WATCH.feet, { gates: RELICS.map((r, i) => i < 6 ? r.id : null), kills: first(6), locks: first(6) }).g;

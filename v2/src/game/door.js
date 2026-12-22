@@ -68,15 +68,10 @@ export function greatDoorAt(room, player) {
 
 const list = names => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 
-// Up at the Door: what it is and how far the Vessel has come, said plainly.
+// Up at the shut Door (open, Up goes through it: rooms.js): what it is and how far the Vessel has come, said plainly.
 export function doorConversation(game) {
   const { sockets, locks, lit } = doorState(game);
   const broken = locks.size, held = RELICS.filter(r => sockets.has(r.id)).length;
-  if (doorState(game).open) return { name: "The Great Door", title: "Open", silent: true, topics: [], pages: [
-    "The Great Door stands open. All seven locks are broken, and the Reliquary Ring is split in two, half on each leaf.",
-    "Over the door, all seven medallions burn.",
-    "Beyond the threshold a passage runs down to a sealed gate. It does not open yet.",
-  ] };
   const pages = ["The Great Door. The Reliquary Ring is set across the seam of its two leaves, and seven locks on the Ring chain them shut, one for each Keeper."];
   if (!broken) pages.push("None of the locks is broken yet. A lock breaks when its Keeper dies.");
   else if (broken < 7) pages.push(`${broken} of the seven locks ${broken === 1 ? "is" : "are"} broken: ${list([...locks].sort().map(w => `${KEEPER_NAMES[w]}'s`))}. ${7 - broken} still hold.`);

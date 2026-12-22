@@ -4,7 +4,7 @@
 // A desktop build swaps the store for its bridge; Node tools pass a memory store.
 import { CONFIG } from "../config.js";
 import { RELICS } from "../game/armory.js";
-import { ROOM_IDS } from "../game/rooms.js";
+import { BEYOND_ROOMS, ROOM_IDS } from "../game/rooms.js";
 
 export const SAVE_KEY = CONFIG.IS_DEMO ? "oathbreaker.demo-save" : "oathbreaker.save";
 export const PREVIOUS_KEY = `${SAVE_KEY}-previous`;
@@ -83,6 +83,7 @@ export function validate(s) {
   if (!wings(s.locks) || s.locks.some(i => !s.kills.includes(i))) fail("locks");
   s.opened ??= false; // records saved before 4.4 have not seen the Door open
   if (typeof s.opened !== "boolean" || (s.opened && s.locks.length !== WINGS)) fail("door");
+  if (!s.opened && (BEYOND_ROOMS.includes(c.room) || s.shrines.some(id => BEYOND_ROOMS.includes(id)))) fail("beyond the Door");
   s.latches ??= []; // records saved before 4.6b have opened no passage
   if (!unique(s.latches) || s.latches.some(id => !PASSAGES.includes(id))) fail("latches");
   s.levers ??= []; // records saved before 4.10b have pulled none

@@ -40,6 +40,9 @@ export const BEDS = {
   undercroft: { name: "bed-undercroft", level: 0.9 },
   // The Great Door hall (4.2) shares the Undercroft's deep water and stone, a little quieter.
   "door-hall": { name: "bed-undercroft", level: 0.75 },
+  // Beyond the Door (5.4) it runs on, thinner, until 5.11 gives these rooms their own.
+  "door-passage": { name: "bed-undercroft", level: 0.65 },
+  "gate-hall": { name: "bed-undercroft", level: 0.5 },
   // The Wrath wing (3.9): the furnace's roar where the fires are, the quarry's wind and stone between.
   "furnace-walk": { name: "bed-furnace", level: 0.75 },
   "slag-stairs": { name: "bed-quarry", level: 0.75 },

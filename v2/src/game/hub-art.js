@@ -884,6 +884,8 @@ export function paintHub({ batch, rect, game, lips, paintPlayer }) {
     const near = player.b.grounded && Math.abs(player.x - d.x) <= 10 && Math.abs(player.feet - d.feet) < 2;
     // The lift's cage is its door: only the Up cue, over the cage's roof lamp, and none while riding.
     if (d.mode === "lift") { if (!game.ride && !game.talk) chevron(rect, d, d.feet - 58, tick, near); continue; }
+    // The Great Door is drawn by door-art.js; open, it wears only the cue.
+    if (d.great) { if (game.doorOpened && !game.talk) chevron(rect, d, d.feet - 44, tick, near); continue; }
     door(rect, d, tick, near, { cueOnly: room.arches.some(a => Math.abs(a.x - d.x) < 4 && a.feet === d.feet) });
   }
   lanterns(rect, spec.lanterns, tick);

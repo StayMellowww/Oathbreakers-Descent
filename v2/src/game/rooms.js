@@ -5,7 +5,7 @@ import { settleFlood } from "./cistern.js";
 import { A as AURELIA } from "./aurelia.js";
 import { chamberGrid, ringGrid, shaftFloorGrid, shaftHeadGrid } from "./greybox-grids.js";
 import { choirGalleryGrid, eastWalkGrid, undercroftGrid, westWalkGrid } from "./hub-grids.js";
-import { doorHallGrid } from "./door-grids.js";
+import { doorHallGrid, doorPassageGrid, gateHallGrid } from "./door-grids.js";
 import {
   assayersLoftGrid, cinderAnvilGrid, furnaceWalkGrid, offeringFloorGrid, slagStairsFootGrid, slagStairsHeadGrid,
 } from "./wrath-grids.js";
@@ -137,7 +137,11 @@ const layouts = {
   // walked stair climbs to the dais where the Great Door stands with the Ring across its seam.
   "door-hall": {
     name: "The Great Door", grid: doorHallGrid, art: "hub",
-    doors: { 1: { to: "undercroft", door: 2, mode: "lift", ride: -1, face: 1 } },
+    doors: {
+      1: { to: "undercroft", door: 2, mode: "lift", ride: -1, face: 1 },
+      // The threshold (5.4): Up at the Door goes through, once it stands open (altar.js gateBarred).
+      2: { to: "door-passage", door: 1, mode: "enter", face: -1, great: true, x: 1056 },
+    },
     npcs: [], arches: [],
     lift: { x: 84, feet: 280, top: -8 },
     greatDoor: { x: 1056, feet: 240 },
@@ -593,7 +597,29 @@ const layouts = {
     ],
   },
 };
+Object.assign(layouts, {
+  // Beyond the Great Door (5.4). `beyond` rooms are reached only through the open Door (storage.js holds a save to it).
+  "door-passage": {
+    name: "The Passage Below", grid: doorPassageGrid, art: "beyond", beyond: true,
+    doors: {
+      1: { to: "door-hall", door: 2, mode: "enter", face: 1 },
+      2: { to: "gate-hall", door: 1, mode: "walk", face: 1 },
+    },
+    climbs: [],
+    rest: { x: 712, feet: 296 },
+    signs: [{ id: "scratches", x: 600, feet: 296 }],
+    keepClear: [[52, 30], [600, 34], [712, 44]],
+  },
+  "gate-hall": {
+    name: "Before the Sealed Gate", grid: gateHallGrid, art: "beyond", beyond: true,
+    doors: { 1: { to: "door-passage", door: 2, mode: "walk", face: -1 } },
+    climbs: [],
+    signs: [{ id: "gate", x: 556, feet: 312 }],
+    keepClear: [[320, 300]], // the floor of a fight (5.5): nothing on it
+  },
+});
 export const ROOM_IDS = Object.keys(layouts);
+export const BEYOND_ROOMS = ROOM_IDS.filter(id => layouts[id].beyond);
 
 function targetAt(x, feet) {
   return {
@@ -620,6 +646,8 @@ export function buildRoom(id) {
     altars: (layout.altars ?? []).map(a => ({ ...a })),
     // Carved saints' faces with a Confession behind (3.8): { page, x, feet }.
     saints: (layout.saints ?? []).map(s => ({ ...s })),
+    // Things to read with Up (beyond.js): { id, x, feet }.
+    signs: (layout.signs ?? []).map(s => ({ ...s })),
     // Enemies authored for the room: { id, kind, x, feet, face } (actors.js spawns them).
     actorSpecs: (layout.actors ?? []).map(spec => ({ ...spec })),
     // Timing hazards (hazards.js), rebuilt with the room, and the rest station { x, feet }.

@@ -44,7 +44,8 @@ export function altarAt(room, player) {
 // A paid arch is barred in the story until a Relic opens it; a paired passage's far hatch is
 // barred until the Vessel comes through from its latch side (4.6b). Neither end opens into a wing whose
 // own arch is unpaid (4.10b): a passage joins two wings, it never stands in for a gate.
-export const gateBarred = (game, door) => Boolean(game.story && (
+// The Great Door's threshold (5.4) is barred until the Door has opened, in practice too.
+export const gateBarred = (game, door) => Boolean(door?.great ? !game.doorOpened : game.story && (
   (Number.isInteger(door?.wing) && !game.story.gates[door.wing]) ||
   (door?.latch && Number.isInteger(door.into) && !game.story.gates[door.into]) ||
   (door?.latch && !door.latchSide && !(game.story.latches ??= []).includes(door.latch))));

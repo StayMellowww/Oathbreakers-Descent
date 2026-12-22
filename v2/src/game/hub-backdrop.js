@@ -2338,6 +2338,43 @@ Object.assign(RECIPES, {
   },
 });
 
+// ---- Beyond the Great Door (Milestone 5.4) ----------------------------------------------------------
+// The drowned city under the Door: lavender haze, taller and emptier than the Maw's, aqueducts stepping down into
+// open water (refs/locked/door-passage.png, door-gate-hall.png).
+const beyondPal = { body: [0.37, 0.36, 0.56], bandColour: [0.68, 0.67, 0.88], skyBand: [0.72, 0.02, 0.5, 0.72], veil: true };
+Object.assign(RECIPES, {
+  "door-passage": {
+    ...beyondPal, key: 80, pool: [0.40, 0.42, 0.60],
+    depths: [
+      L => ghostSpires(L.L, L.t, [[210, 38, -30], [300, 48, -90], [392, 34, 10], [470, 46, -60], [600, 40, -40]]),
+      L => { const { t } = L; facade(L.L, { cx: 452, w: 61, wallTop: 96, base: 310, towerTop: -50 }, t, 9401); towerCity(L.L, t, 9402, [[206, 19, 96, 1], [246, 23, 60], [292, 17, 118, 1], [352, 21, 84, 1], [540, 19, 96], [590, 25, 60, 1], [640, 17, 120]]); mist(L.L, 0, 1000, 216); },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 180, 420, 128, 360, t, 9411, { bay: 42, pier: 8, tiers: 1, rail: true, spouts: [262], ends: [true, false] });
+        aqueduct(L.L, 470, 720, 152, 360, t, 9412, { bay: 46, pier: 9, tiers: 1, spouts: [592], ends: [false, true] });
+        roots(L.L, 186, 414, 132, 50, t, 9413); roots(L.L, 474, 700, 156, 44, t, 9414); tree(L.L, 500, 150, 46, t, 9415);
+        mist(L.L, 0, 1000, 236);
+      },
+      L => { const { t } = L; bluff(L.L, [[180, 236], [250, 222], [320, 246], [372, 262]], t, 9421); snag(L.L, 262, 224, 70, t, 9422, 1); bluff(L.L, [[520, 262], [570, 246], [640, 232], [760, 226], [980, 240]], t, 9423); weeper(L.L, 634, 234, 60, t, 9424); riverBed(L.L, 0, 1000, 254, t); mist(L.L, 0, 1000, 268); },
+    ],
+    hang: [], water: [{ depth: 2, falls: [[257, 134, 256, 11, 238], [587, 158, 256, 13, 238]] }, { depth: 3, river: [0, 1000, 254] }],
+  },
+  "gate-hall": {
+    ...beyondPal, key: 0, pool: [0.40, 0.42, 0.60],
+    depths: [
+      L => ghostSpires(L.L, L.t, [[186, 36, -20], [262, 42, -80], [360, 38, -50], [440, 44, -100]]),
+      L => { const { t } = L; towerCity(L.L, t, 9431, [[190, 21, 110, 1], [236, 17, 140], [292, 27, 58], [338, 19, 112, 1], [380, 23, 82, 1], [438, 21, 96], [474, 17, 130, 1]]); mist(L.L, 0, 700, 214); },
+      L => {
+        const { t } = L;
+        aqueduct(L.L, 160, 500, 160, 360, t, 9441, { bay: 44, pier: 9, tiers: 1, rail: true, spouts: [214, 442], gap: [312, 356], ends: [true, true] });
+        roots(L.L, 166, 308, 164, 46, t, 9442); roots(L.L, 360, 494, 164, 52, t, 9443); mist(L.L, 0, 700, 240);
+      },
+      L => { const { t } = L; bluff(L.L, [[160, 268], [220, 252], [270, 270], [300, 286]], t, 9451); chapel(L.L, 204, 25, 260, 44, t, 9452, { broken: true }); bluff(L.L, [[360, 284], [410, 262], [470, 250], [560, 262]], t, 9453); snag(L.L, 424, 262, 62, t, 9454, -1); riverBed(L.L, 0, 700, 276, t); mist(L.L, 0, 700, 290); },
+    ],
+    hang: [], water: [{ depth: 2, falls: [[209, 166, 280, 10, 262], [437, 166, 280, 12, 262]] }, { depth: 3, river: [0, 700, 276] }],
+  },
+});
+
 // Paint the room's backdrop: each depth from its cache, then its animated water, with the chains
 // after the aqueduct depth.
 export function paintBackdrop(at, room, tick) {

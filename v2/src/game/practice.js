@@ -17,6 +17,7 @@ import { conversation } from "./npcs.js";
 import { equipWeapon } from "./weapons.js";
 import { owned } from "../engine/storage.js";
 import { LIFT, rideOffset, rideVeil } from "./lift.js";
+import { signAt, signConversation } from "./beyond.js";
 import { DOOR_WATCH, OPENING, doorConversation, doorInView, greatDoorAt } from "./door.js";
 
 // Rooms where the story Vessel's place is saved on arrival (until rest stations exist, 3.5): the
@@ -637,12 +638,19 @@ export class Practice {
       const barred = npc || station ? null : room.doors.find(d => gateBarred(this, d) && player.b.grounded && Math.abs(player.feet - d.feet) < 2 && Math.abs(player.x - d.x) <= 10);
       const altar = npc || station ? null : altarAt(room, player) ?? (barred ? room.altars.find(a => a.wing === barred.wing) : null);
       const lever = npc || station || saint || altar ? null : leverAt(room, player);
-      const great = npc || station || saint || altar || lever ? null : greatDoorAt(room, player);
+      const great = npc || station || saint || altar || lever || this.doorOpened ? null : greatDoorAt(room, player);
+      const sign = npc || station || saint || altar || lever || great ? null : signAt(room, player);
       if (lever) {
         this.pull(lever);
         input = { move: 0 };
       } else if (great) {
         this.talk = new Talk({ id: "great-door", x: great.x, feet: great.feet, face: -1 }, this.campaign, this.cue, doorConversation(this));
+        player.b.facing = 1;
+        player.b.vx = 0;
+        talking = true;
+        input = { move: 0 };
+      } else if (sign) {
+        this.talk = new Talk({ id: sign.id, x: sign.x, feet: sign.feet, face: -1 }, this.campaign, this.cue, signConversation(this, sign));
         player.b.facing = 1;
         player.b.vx = 0;
         talking = true;

@@ -665,3 +665,6 @@ export const MAW_ROOMS = {
     },
   },
 };
+
+// What the rooms beyond the Great Door (beyond-art.js) borrow.
+export const WATERWORK = { layer, breached, lancetRow, drain, relief, solids, lamp, glow, lamps, shrineLight, IRON, IRON_LIT, EMPTY, NEAR, NEAR_DARK, mix };

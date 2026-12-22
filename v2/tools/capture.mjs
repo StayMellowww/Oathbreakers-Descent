@@ -940,7 +940,17 @@ async function capture() {
     ["open-split", "The Ring cracks and splits at the seam, light behind it", "story:door-hall:956:240:keepers7:locks7:gates7:t66"],
     ["open-swing", "The leaves swing in, a half of the Ring on each", "story:door-hall:956:240:keepers7:locks7:gates7:t120"],
     ["open-done", "The Great Door open: the passage and the sealed gate beyond", "story:door-hall:956:240:keepers7:locks7:gates7:opened"],
-    ["open-read", "Up at the open Door: its account", "story:door-hall:1056:240:keepers7:locks7:gates7:opened:talk1"],
+    ["open-threshold", "At the open Door: the cue to go through", "story:door-hall:1056:240:keepers7:locks7:gates7:opened"],
+    ["beyond-landing", "The Passage Below: the landing behind the Door", "story:door-passage:52:176:keepers7:locks7:gates7:opened"],
+    ["beyond-stair", "The Passage Below: on the stair, the drowned city through the arches", "story:door-passage:300:248:keepers7:locks7:gates7:opened"],
+    ["beyond-words", "The Passage Below: Vespera's words scratched in the wall", "story:door-passage:600:296:keepers7:locks7:gates7:opened"],
+    ["beyond-words-read", "Reading them", "story:door-passage:600:296:keepers7:locks7:gates7:opened:talk1"],
+    ["beyond-shrine", "The Passage Below: the shrine and the way to the gate", "story:door-passage:790:296:keepers7:locks7:gates7:opened"],
+    ["beyond-hall", "Before the Sealed Gate: in from the west", "story:gate-hall:80:312:keepers7:locks7:gates7:opened"],
+    ["beyond-hall-mid", "Before the Sealed Gate: the middle of the floor", "story:gate-hall:320:312:keepers7:locks7:gates7:opened:t150"],
+    ["beyond-gate", "Before the Sealed Gate: at the gate", "story:gate-hall:556:312:keepers7:locks7:gates7:opened"],
+    ["beyond-gate-read", "Reading it", "story:gate-hall:556:312:keepers7:locks7:gates7:opened:talk1"],
+    ["beyond-hall-zero", "Before the Sealed Gate: no Relics, no Lantern", "hub:gate-hall:320:312:zero"],
     ["open-six", "Six locks broken: the Door stays shut", "story:door-hall:956:240:keepers6:locks6:gates6"],
     ["door-read", "Up at the Door: the plain account of its locks", "story:door-hall:1056:240:keepers1:locks1:gates1:talk1"],
   ];
@@ -1042,8 +1052,8 @@ async function capture() {
     }
   }
 
-  const profileScene = ["ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "gluttony-claim", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
-  const profileStage = { ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
+  const profileScene = ["beyond", "beyond-hall", "ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "gluttony-claim", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileStage = { beyond: "hub:door-passage:430:296", "beyond-hall": "hub:gate-hall:320:312", ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
     // The Vault's candidates, both live from the tell with 16 coins on the floor: Dividend in phase two, and a Collection.

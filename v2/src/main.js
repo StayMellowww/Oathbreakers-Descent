@@ -94,7 +94,9 @@ const ROOM_LABELS = {
   "east-walk": "East Walk · Lust's arch on the bridge · Greed's arch atop the statue tier · Ring to the west",
   "choir-gallery": "Choir Gallery · Vespera's perch on the bridge: wall-jump a pier · Pride, Envy · Roland's desk · Up at a stair: Ring",
   undercroft: "Undercroft · Gluttony's arch on the bridge: the Osseous Maw · Sloth on the quay · Up at the lift's cage: down to the Great Door · Up at the stair: Ring",
-  "door-hall": "The Great Door · Up at the Door to read it · Up at the lift's cage: back to the Undercroft",
+  "door-hall": "The Great Door · Up at the Door to read it, or go through once it is open · Up at the lift's cage: back to the Undercroft",
+  "door-passage": "The Passage Below · Up at the door: back to the Great Door · Up at the shrine to rest · Up at the scratched wall to read · East: the sealed gate",
+  "gate-hall": "Before the Sealed Gate · Up at the gate to read it · West: the passage and its shrine",
 };
 
 if (verify) document.documentElement.classList.add("capture");
