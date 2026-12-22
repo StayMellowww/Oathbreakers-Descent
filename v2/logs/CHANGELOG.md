@@ -1096,3 +1096,4 @@
 - 5.10 built, awaiting the owner: Ending B, Oathbreaker (`ending-road.js`, `outside-art.js`, the Ring's breaking in `door-art.js`, `tools/oath-routes.mjs`), kept at the last cut, with one story run from Vespera to Continue. `?room=outside` for practice. [Review](../docs/reviews/m05-ending-b.md)
 - The owner approved 5.10 (2026-12-22), unpushed. 5.11, sound and music: the priced list started.
 - 5.11 built, awaiting the owner: the finale's sounds and music (35 effects, three beds, two lifting themes, music for both endings; about $4.04 on FAL), a listening page with both takes, and `tools/finale-cue-routes.mjs`. [Review](../docs/reviews/m05-sounds.md)
+- The owner approved 5.11 (2026-12-22) with 15 takes of their own choosing, unpushed; four are cut closer to land with the action, and Nehushtar's gathering is now recorded.

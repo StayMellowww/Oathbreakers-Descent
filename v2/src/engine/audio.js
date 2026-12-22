@@ -31,11 +31,11 @@ export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "lan
   "vorag-bite", "vorag-lash", "vorag-retch", "vorag-breach", "vorag-fall", "vorag-draught", "vorag-swallow", "vorag-stagger",
   "vorag-tide", "vorag-defeat", "vorag-seal", "crawler-snap", "leech-lunge", "cistern-drain", "greatsword", "lamprey-drink",
   "bed-maw", "music-vorag", "music-vorag-lift",
-  // 5.11: the finale (see RECORDED; every tell, and his gathering, stay procedural).
+  // 5.11: the finale (see RECORDED; every tell stays procedural).
   "relic-home", "stone-form", "armor-heavy", "ring-break", "gate-shut",
   "vespera-lance", "vespera-stick", "vespera-cut", "vespera-land", "vespera-bar", "vespera-burn", "vespera-tight", "vespera-haul",
   "vespera-thrown", "vespera-stagger", "vespera-snap", "vespera-defeat",
-  "nehushtar-ray", "nehushtar-host", "nehushtar-brand", "nehushtar-wall", "nehushtar-veil", "nehushtar-coin", "nehushtar-teeth", "nehushtar-stagger", "nehushtar-beat",
+  "nehushtar-gather", "nehushtar-ray", "nehushtar-host", "nehushtar-brand", "nehushtar-wall", "nehushtar-veil", "nehushtar-coin", "nehushtar-teeth", "nehushtar-stagger", "nehushtar-beat",
   "nehushtar-last", "nehushtar-gate", "nehushtar-wings", "nehushtar-open", "nehushtar-floor", "nehushtar-break", "nehushtar-hands", "nehushtar-void", "nehushtar-let",
   "bed-beyond", "bed-sky", "bed-rain", "music-vespera", "music-vespera-lift", "music-nehushtar", "music-nehushtar-lift",
   "music-ending-a", "music-ending-b"];
@@ -185,7 +185,7 @@ export const RECORDED = {
   "vespera-lance": [0.75, 0.05], "vespera-stick": [0.9, 0.05], "vespera-cut": [0.7, 0.05], "vespera-land": [0.8, 0.03],
   "vespera-bar": [0.85, 0.04], "vespera-burn": [0.75, 0.03], "vespera-tight": [0.75, 0.02], "vespera-haul": [0.7, 0.04],
   "vespera-thrown": [0.9, 0.03], "vespera-stagger": [0.65, 0.03], "vespera-snap": [0.85, 0], "vespera-defeat": [0.95, 0],
-  "nehushtar-ray": [0.7, 0.03], "nehushtar-host": [0.6, 0.05], "nehushtar-brand": [0.65, 0.06], "nehushtar-wall": [0.65, 0.04],
+  "nehushtar-gather": [0.6, 0.03], "nehushtar-ray": [0.95, 0.03], "nehushtar-host": [0.6, 0.05], "nehushtar-brand": [0.65, 0.06], "nehushtar-wall": [0.65, 0.04],
   "nehushtar-veil": [0.75, 0.03], "nehushtar-coin": [0.8, 0.04], "nehushtar-teeth": [0.95, 0.04], "nehushtar-stagger": [0.75, 0.03],
   "nehushtar-beat": [0.8, 0], "nehushtar-last": [0.95, 0], "nehushtar-gate": [0.8, 0], "nehushtar-wings": [0.85, 0],
   "nehushtar-open": [0.8, 0], "nehushtar-floor": [0.95, 0], "nehushtar-break": [0.85, 0], "nehushtar-hands": [0.75, 0],

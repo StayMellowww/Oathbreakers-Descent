@@ -111,8 +111,8 @@ function endings() {
 
 export function finaleCueChecks() {
   for (const [id, bed] of Object.entries(ROOMS)) assert(BEDS[id]?.name === bed && ships(bed), `${id} has its bed`);
-  assert.equal(FINALE_RECORDED.length, 35); for (const c of FINALE_RECORDED) assert(ships(c), `${c} ships`);
-  for (const c of ["nehushtar-gather", "nehushtar-sin", "vespera-note"]) assert(!RECORDED[c], `${c} stays procedural`);
+  assert.equal(FINALE_RECORDED.length, 36); for (const c of FINALE_RECORDED) assert(ships(c), `${c} ships`);
+  for (const c of ["nehushtar-fold", "nehushtar-sin", "vespera-note"]) assert(!RECORDED[c], `${c} stays procedural`);
   const main = readFileSync(new URL("../src/main.js", import.meta.url), "utf8"); for (const f of ["vesperaTheme(keeper)", "nehushtarTheme(keeper)", "endingScene(game.ending)"]) assert(main.includes(f), `The game asks for ${f}`);
   themes();
   const fallen = herFight(false), freed = herFight(true), [one, two] = hisFight(), climb = new Practice(() => {}, "ascent"), up = hear(climb);
