@@ -1,0 +1,2289 @@
+{
+ "name": "Vespera (V1)",
+ "source": "src/game/bosses/vespera.js at 538773c",
+ "tickRate": 60,
+ "arena": {
+  "left": 624,
+  "right": 1032,
+  "top": 88,
+  "floor": 216,
+  "width": 408,
+  "height": 128,
+  "sx": 1.0625,
+  "note": "Arena-local x from the left wall, rise above the floor; V2 scales distances by 4/3"
+ },
+ "boss": {
+  "hp": 180,
+  "body": [
+   42,
+   129
+  ],
+  "startX": 276.25,
+  "staggerThreshold": 24,
+  "hittable": "only in recovery or stagger",
+  "movement": "as traced",
+  "phaseTwoAt": "50% HP",
+  "order": "fixed list, each move's times at least the final rite's; the rite's own hazards as traced"
+ },
+ "player": {
+  "body": [
+   10,
+   20
+  ],
+  "stance": "standing still, no input",
+  "weapon": "Oathblade",
+  "relics": 0
+ },
+ "runs": [
+  {
+   "standX": 60,
+   "transitionAt": 1743,
+   "endTick": 4032,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "investiture",
+     "name": "Holy Lance",
+     "tellStart": 59,
+     "tell": 36,
+     "active": 12,
+     "recovery": 60,
+     "firstActive": 95,
+     "lastActive": 106,
+     "hazardIds": [
+      "investiture"
+     ],
+     "reach": [
+      43,
+      0,
+      77,
+      112
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 168,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 198,
+     "lastActive": 293,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      47,
+      -25,
+      375,
+      140
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "litany",
+     "name": "Litany",
+     "tellStart": 355,
+     "tell": 36,
+     "active": 52,
+     "recovery": 60,
+     "firstActive": 391,
+     "lastActive": 442,
+     "hazardIds": [
+      "litany-first",
+      "litany-second"
+     ],
+     "reach": [
+      226,
+      0,
+      286,
+      8
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 504,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 534,
+     "lastActive": 629,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      33,
+      -25,
+      350,
+      140
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "feather-barrage",
+     "name": "Radiant Volley",
+     "tellStart": 691,
+     "tell": 36,
+     "active": 42,
+     "recovery": 60,
+     "firstActive": 727,
+     "lastActive": 768,
+     "hazardIds": [
+      "feather-n"
+     ],
+     "reach": [
+      120,
+      28,
+      277,
+      92
+     ],
+     "bossX": 276,
+     "airHeight": 76,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 830,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 860,
+     "lastActive": 955,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      47,
+      -25,
+      375,
+      140
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 6,
+     "id": "sword-combo",
+     "name": "Threefold Sword Vow",
+     "tellStart": 1017,
+     "tell": 40,
+     "active": 30,
+     "recovery": 60,
+     "firstActive": 1057,
+     "lastActive": 1086,
+     "hazardIds": [
+      "sword-cut-n"
+     ],
+     "reach": [
+      12,
+      14,
+      108,
+      52
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 7,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 1186,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 1216,
+     "lastActive": 1311,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      33,
+      -25,
+      350,
+      140
+     ],
+     "bossX": 163,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 8,
+     "id": "unmaking",
+     "name": "Unmaking",
+     "tellStart": 1373,
+     "tell": 44,
+     "active": 30,
+     "recovery": 60,
+     "firstActive": 1417,
+     "lastActive": 1446,
+     "hazardIds": [
+      "unmaking-n"
+     ],
+     "reach": [
+      91,
+      0,
+      317,
+      112
+     ],
+     "bossX": 163,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 9,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 1508,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 1538,
+     "lastActive": 1633,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      47,
+      -25,
+      375,
+      140
+     ],
+     "bossX": 163,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 1792,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 1822,
+     "lastActive": 1917,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -22,
+      -25,
+      414,
+      145
+     ],
+     "bossX": 163,
+     "airHeight": 26,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "abyssal-surge",
+     "name": "Abyssal Surge",
+     "tellStart": 1979,
+     "tell": 42,
+     "active": 48,
+     "recovery": 60,
+     "firstActive": 2021,
+     "lastActive": 2068,
+     "hazardIds": [
+      "abyssal-surge"
+     ],
+     "reach": [
+      -44,
+      0,
+      415,
+      18
+     ],
+     "bossX": 163,
+     "airHeight": 26,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 2130,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 2160,
+     "lastActive": 2255,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -22,
+      -25,
+      414,
+      145
+     ],
+     "bossX": 163,
+     "airHeight": 26,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "feather-barrage",
+     "name": "Radiant Volley",
+     "tellStart": 2317,
+     "tell": 36,
+     "active": 42,
+     "recovery": 60,
+     "firstActive": 2353,
+     "lastActive": 2394,
+     "hazardIds": [
+      "feather-n"
+     ],
+     "reach": [
+      7,
+      28,
+      164,
+      92
+     ],
+     "bossX": 163,
+     "airHeight": 76,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 2456,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 2486,
+     "lastActive": 2581,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -22,
+      -25,
+      414,
+      145
+     ],
+     "bossX": 163,
+     "airHeight": 26,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "sword-combo",
+     "name": "Threefold Sword Vow",
+     "tellStart": 2643,
+     "tell": 40,
+     "active": 30,
+     "recovery": 60,
+     "firstActive": 2683,
+     "lastActive": 2712,
+     "hazardIds": [
+      "sword-cut-n"
+     ],
+     "reach": [
+      12,
+      14,
+      108,
+      52
+     ],
+     "bossX": 163,
+     "airHeight": 26,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 2774,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 2804,
+     "lastActive": 2899,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -22,
+      -25,
+      414,
+      145
+     ],
+     "bossX": 61,
+     "airHeight": 26,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 8,
+     "id": "litany",
+     "name": "Litany",
+     "tellStart": 2961,
+     "tell": 36,
+     "active": 52,
+     "recovery": 60,
+     "firstActive": 2997,
+     "lastActive": 3048,
+     "hazardIds": [
+      "litany-first",
+      "litany-second"
+     ],
+     "reach": [
+      11,
+      0,
+      71,
+      8
+     ],
+     "bossX": 61,
+     "airHeight": 26,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 9,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 3110,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 3140,
+     "lastActive": 3235,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -22,
+      -25,
+      414,
+      145
+     ],
+     "bossX": 61,
+     "airHeight": 26,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 10,
+     "id": "investiture",
+     "name": "Holy Lance",
+     "tellStart": 3297,
+     "tell": 36,
+     "active": 12,
+     "recovery": 60,
+     "firstActive": 3333,
+     "lastActive": 3344,
+     "hazardIds": [
+      "investiture"
+     ],
+     "reach": [
+      43,
+      0,
+      77,
+      112
+     ],
+     "bossX": 61,
+     "airHeight": 26,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 11,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 3406,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 3436,
+     "lastActive": 3531,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -22,
+      -25,
+      414,
+      145
+     ],
+     "bossX": 61,
+     "airHeight": 26,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 12,
+     "id": "unmaking",
+     "name": "Unmaking",
+     "tellStart": 3593,
+     "tell": 44,
+     "active": 30,
+     "recovery": 60,
+     "firstActive": 3637,
+     "lastActive": 3666,
+     "hazardIds": [
+      "unmaking-n"
+     ],
+     "reach": [
+      91,
+      0,
+      334,
+      112
+     ],
+     "bossX": 61,
+     "airHeight": 26,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 13,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 3728,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 3758,
+     "lastActive": 3853,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -22,
+      -25,
+      414,
+      145
+     ],
+     "bossX": 61,
+     "airHeight": 26,
+     "face": -1
+    },
+    {
+     "phase": 2,
+     "index": 14,
+     "id": "petition",
+     "name": "Petition",
+     "tellStart": 3915,
+     "tell": 40,
+     "active": 16,
+     "recovery": 60,
+     "firstActive": 3955,
+     "lastActive": 3970,
+     "hazardIds": [
+      "petition"
+     ],
+     "reach": [
+      39,
+      -21,
+      81,
+      21
+     ],
+     "bossX": 61,
+     "airHeight": 26,
+     "face": -1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 95,
+     "id": "investiture",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 198,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 227,
+     "id": "light-spear-ascent-0",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 534,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 860,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 889,
+     "id": "light-spear-ascent-0",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1075,
+     "id": "sword-cut-2",
+     "damage": 9,
+     "phase": 1
+    },
+    {
+     "tick": 1169,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1216,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1538,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1567,
+     "id": "light-spear-ascent-0",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1731,
+     "id": "investiture",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 1822,
+     "id": "light-spear-ascent-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 1898,
+     "id": "beam-wall",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2056,
+     "id": "abyssal-surge",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 2486,
+     "id": "light-spear-ascent-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2562,
+     "id": "beam-wall",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2701,
+     "id": "sword-cut-2",
+     "damage": 9,
+     "phase": 2
+    },
+    {
+     "tick": 2997,
+     "id": "litany-first",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 3033,
+     "id": "litany-second",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 3140,
+     "id": "light-spear-ascent-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 3216,
+     "id": "beam-wall",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 3333,
+     "id": "investiture",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 3758,
+     "id": "light-spear-ascent-0",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 3834,
+     "id": "beam-wall",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 3955,
+     "id": "petition",
+     "damage": 6,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 204,
+   "transitionAt": 1743,
+   "endTick": 4032,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "investiture",
+     "name": "Holy Lance",
+     "tellStart": 59,
+     "tell": 36,
+     "active": 12,
+     "recovery": 60,
+     "firstActive": 95,
+     "lastActive": 106,
+     "hazardIds": [
+      "investiture"
+     ],
+     "reach": [
+      187,
+      0,
+      221,
+      112
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 168,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 198,
+     "lastActive": 293,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      58,
+      -25,
+      375,
+      140
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "litany",
+     "name": "Litany",
+     "tellStart": 355,
+     "tell": 36,
+     "active": 52,
+     "recovery": 60,
+     "firstActive": 391,
+     "lastActive": 442,
+     "hazardIds": [
+      "litany-first",
+      "litany-second"
+     ],
+     "reach": [
+      226,
+      0,
+      286,
+      8
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 504,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 534,
+     "lastActive": 629,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      33,
+      -25,
+      350,
+      140
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "feather-barrage",
+     "name": "Radiant Volley",
+     "tellStart": 691,
+     "tell": 36,
+     "active": 42,
+     "recovery": 60,
+     "firstActive": 727,
+     "lastActive": 768,
+     "hazardIds": [
+      "feather-n"
+     ],
+     "reach": [
+      120,
+      28,
+      277,
+      92
+     ],
+     "bossX": 276,
+     "airHeight": 76,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 830,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 860,
+     "lastActive": 955,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      58,
+      -25,
+      375,
+      140
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 6,
+     "id": "sword-combo",
+     "name": "Threefold Sword Vow",
+     "tellStart": 1017,
+     "tell": 40,
+     "active": 30,
+     "recovery": 60,
+     "firstActive": 1057,
+     "lastActive": 1086,
+     "hazardIds": [
+      "sword-cut-n"
+     ],
+     "reach": [
+      156,
+      14,
+      252,
+      52
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 7,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 1186,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 1216,
+     "lastActive": 1311,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      33,
+      -25,
+      350,
+      140
+     ],
+     "bossX": 103,
+     "airHeight": 0,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 8,
+     "id": "unmaking",
+     "name": "Unmaking",
+     "tellStart": 1373,
+     "tell": 44,
+     "active": 30,
+     "recovery": 60,
+     "firstActive": 1417,
+     "lastActive": 1446,
+     "hazardIds": [
+      "unmaking-n"
+     ],
+     "reach": [
+      91,
+      0,
+      317,
+      112
+     ],
+     "bossX": 103,
+     "airHeight": 0,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 9,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 1508,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 1538,
+     "lastActive": 1633,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      58,
+      -25,
+      375,
+      140
+     ],
+     "bossX": 103,
+     "airHeight": 0,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 1792,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 1822,
+     "lastActive": 1917,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 103,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "abyssal-surge",
+     "name": "Abyssal Surge",
+     "tellStart": 1979,
+     "tell": 42,
+     "active": 48,
+     "recovery": 60,
+     "firstActive": 2021,
+     "lastActive": 2068,
+     "hazardIds": [
+      "abyssal-surge"
+     ],
+     "reach": [
+      -7,
+      0,
+      452,
+      18
+     ],
+     "bossX": 103,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 2130,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 2160,
+     "lastActive": 2255,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 103,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "feather-barrage",
+     "name": "Radiant Volley",
+     "tellStart": 2317,
+     "tell": 36,
+     "active": 42,
+     "recovery": 60,
+     "firstActive": 2353,
+     "lastActive": 2394,
+     "hazardIds": [
+      "feather-n"
+     ],
+     "reach": [
+      102,
+      28,
+      259,
+      92
+     ],
+     "bossX": 103,
+     "airHeight": 76,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 2456,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 2486,
+     "lastActive": 2581,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 103,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "sword-combo",
+     "name": "Threefold Sword Vow",
+     "tellStart": 2643,
+     "tell": 40,
+     "active": 30,
+     "recovery": 60,
+     "firstActive": 2683,
+     "lastActive": 2712,
+     "hazardIds": [
+      "sword-cut-n"
+     ],
+     "reach": [
+      156,
+      14,
+      252,
+      52
+     ],
+     "bossX": 103,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 2774,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 2804,
+     "lastActive": 2899,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 203,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 8,
+     "id": "litany",
+     "name": "Litany",
+     "tellStart": 2961,
+     "tell": 36,
+     "active": 52,
+     "recovery": 60,
+     "firstActive": 2997,
+     "lastActive": 3048,
+     "hazardIds": [
+      "litany-first",
+      "litany-second"
+     ],
+     "reach": [
+      193,
+      0,
+      253,
+      8
+     ],
+     "bossX": 203,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 9,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 3110,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 3140,
+     "lastActive": 3235,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 203,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 10,
+     "id": "investiture",
+     "name": "Holy Lance",
+     "tellStart": 3297,
+     "tell": 36,
+     "active": 12,
+     "recovery": 60,
+     "firstActive": 3333,
+     "lastActive": 3344,
+     "hazardIds": [
+      "investiture"
+     ],
+     "reach": [
+      187,
+      0,
+      221,
+      112
+     ],
+     "bossX": 203,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 11,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 3406,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 3436,
+     "lastActive": 3531,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 203,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 12,
+     "id": "unmaking",
+     "name": "Unmaking",
+     "tellStart": 3593,
+     "tell": 44,
+     "active": 30,
+     "recovery": 60,
+     "firstActive": 3637,
+     "lastActive": 3666,
+     "hazardIds": [
+      "unmaking-n"
+     ],
+     "reach": [
+      91,
+      0,
+      334,
+      112
+     ],
+     "bossX": 203,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 13,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 3728,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 3758,
+     "lastActive": 3853,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 203,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 14,
+     "id": "petition",
+     "name": "Petition",
+     "tellStart": 3915,
+     "tell": 40,
+     "active": 16,
+     "recovery": 60,
+     "firstActive": 3955,
+     "lastActive": 3970,
+     "hazardIds": [
+      "petition"
+     ],
+     "reach": [
+      183,
+      -21,
+      225,
+      21
+     ],
+     "bossX": 203,
+     "airHeight": 26,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 95,
+     "id": "investiture",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 198,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 534,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 860,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1075,
+     "id": "sword-cut-2",
+     "damage": 9,
+     "phase": 1
+    },
+    {
+     "tick": 1169,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1216,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1417,
+     "id": "unmaking-1-0",
+     "damage": 6,
+     "phase": 1
+    },
+    {
+     "tick": 1538,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1731,
+     "id": "investiture",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 1866,
+     "id": "beam-wall",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2040,
+     "id": "abyssal-surge",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 2530,
+     "id": "beam-wall",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2701,
+     "id": "sword-cut-2",
+     "damage": 9,
+     "phase": 2
+    },
+    {
+     "tick": 2997,
+     "id": "litany-first",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 3033,
+     "id": "litany-second",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 3184,
+     "id": "beam-wall",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 3333,
+     "id": "investiture",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 3637,
+     "id": "unmaking-1-0",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 3802,
+     "id": "beam-wall",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 3955,
+     "id": "petition",
+     "damage": 6,
+     "phase": 2
+    }
+   ]
+  },
+  {
+   "standX": 336,
+   "transitionAt": 1743,
+   "endTick": 4032,
+   "moves": [
+    {
+     "phase": 1,
+     "index": 0,
+     "id": "investiture",
+     "name": "Holy Lance",
+     "tellStart": 59,
+     "tell": 36,
+     "active": 12,
+     "recovery": 60,
+     "firstActive": 95,
+     "lastActive": 106,
+     "hazardIds": [
+      "investiture"
+     ],
+     "reach": [
+      319,
+      0,
+      353,
+      112
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": -1
+    },
+    {
+     "phase": 1,
+     "index": 1,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 168,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 198,
+     "lastActive": 293,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      58,
+      -25,
+      375,
+      140
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 2,
+     "id": "litany",
+     "name": "Litany",
+     "tellStart": 355,
+     "tell": 36,
+     "active": 52,
+     "recovery": 60,
+     "firstActive": 391,
+     "lastActive": 442,
+     "hazardIds": [
+      "litany-first",
+      "litany-second"
+     ],
+     "reach": [
+      266,
+      0,
+      326,
+      8
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 3,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 504,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 534,
+     "lastActive": 629,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      33,
+      -25,
+      350,
+      140
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 4,
+     "id": "feather-barrage",
+     "name": "Radiant Volley",
+     "tellStart": 691,
+     "tell": 36,
+     "active": 42,
+     "recovery": 60,
+     "firstActive": 727,
+     "lastActive": 768,
+     "hazardIds": [
+      "feather-n"
+     ],
+     "reach": [
+      276,
+      28,
+      411,
+      92
+     ],
+     "bossX": 276,
+     "airHeight": 76,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 5,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 830,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 860,
+     "lastActive": 955,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      58,
+      -25,
+      375,
+      140
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 6,
+     "id": "sword-combo",
+     "name": "Threefold Sword Vow",
+     "tellStart": 1017,
+     "tell": 40,
+     "active": 30,
+     "recovery": 60,
+     "firstActive": 1057,
+     "lastActive": 1086,
+     "hazardIds": [
+      "sword-cut-n"
+     ],
+     "reach": [
+      288,
+      14,
+      384,
+      52
+     ],
+     "bossX": 276,
+     "airHeight": 0,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 7,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 1186,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 1216,
+     "lastActive": 1311,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      33,
+      -25,
+      350,
+      140
+     ],
+     "bossX": 233,
+     "airHeight": 0,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 8,
+     "id": "unmaking",
+     "name": "Unmaking",
+     "tellStart": 1373,
+     "tell": 44,
+     "active": 30,
+     "recovery": 60,
+     "firstActive": 1417,
+     "lastActive": 1446,
+     "hazardIds": [
+      "unmaking-n"
+     ],
+     "reach": [
+      91,
+      0,
+      317,
+      112
+     ],
+     "bossX": 233,
+     "airHeight": 0,
+     "face": 1
+    },
+    {
+     "phase": 1,
+     "index": 9,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 1508,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 1538,
+     "lastActive": 1633,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "shadow-shroud"
+     ],
+     "reach": [
+      58,
+      -25,
+      375,
+      140
+     ],
+     "bossX": 233,
+     "airHeight": 0,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 1,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 1792,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 1822,
+     "lastActive": 1917,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 233,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 2,
+     "id": "abyssal-surge",
+     "name": "Abyssal Surge",
+     "tellStart": 1979,
+     "tell": 42,
+     "active": 48,
+     "recovery": 60,
+     "firstActive": 2021,
+     "lastActive": 2068,
+     "hazardIds": [
+      "abyssal-surge"
+     ],
+     "reach": [
+      -7,
+      0,
+      452,
+      18
+     ],
+     "bossX": 233,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 3,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 2130,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 2160,
+     "lastActive": 2255,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 233,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 4,
+     "id": "feather-barrage",
+     "name": "Radiant Volley",
+     "tellStart": 2317,
+     "tell": 36,
+     "active": 42,
+     "recovery": 60,
+     "firstActive": 2353,
+     "lastActive": 2394,
+     "hazardIds": [
+      "feather-n"
+     ],
+     "reach": [
+      232,
+      28,
+      389,
+      92
+     ],
+     "bossX": 233,
+     "airHeight": 76,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 5,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 2456,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 2486,
+     "lastActive": 2581,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 233,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 6,
+     "id": "sword-combo",
+     "name": "Threefold Sword Vow",
+     "tellStart": 2643,
+     "tell": 40,
+     "active": 30,
+     "recovery": 60,
+     "firstActive": 2683,
+     "lastActive": 2712,
+     "hazardIds": [
+      "sword-cut-n"
+     ],
+     "reach": [
+      288,
+      14,
+      384,
+      52
+     ],
+     "bossX": 233,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 7,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 2774,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 2804,
+     "lastActive": 2899,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 335,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 8,
+     "id": "litany",
+     "name": "Litany",
+     "tellStart": 2961,
+     "tell": 36,
+     "active": 52,
+     "recovery": 60,
+     "firstActive": 2997,
+     "lastActive": 3048,
+     "hazardIds": [
+      "litany-first",
+      "litany-second"
+     ],
+     "reach": [
+      325,
+      0,
+      385,
+      8
+     ],
+     "bossX": 335,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 9,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 3110,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 3140,
+     "lastActive": 3235,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 335,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 10,
+     "id": "investiture",
+     "name": "Holy Lance",
+     "tellStart": 3297,
+     "tell": 36,
+     "active": 12,
+     "recovery": 60,
+     "firstActive": 3333,
+     "lastActive": 3344,
+     "hazardIds": [
+      "investiture"
+     ],
+     "reach": [
+      319,
+      0,
+      353,
+      112
+     ],
+     "bossX": 335,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 11,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 3406,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 3436,
+     "lastActive": 3531,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 335,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 12,
+     "id": "unmaking",
+     "name": "Unmaking",
+     "tellStart": 3593,
+     "tell": 44,
+     "active": 30,
+     "recovery": 60,
+     "firstActive": 3637,
+     "lastActive": 3666,
+     "hazardIds": [
+      "unmaking-n"
+     ],
+     "reach": [
+      91,
+      0,
+      334,
+      112
+     ],
+     "bossX": 335,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 13,
+     "id": "rite-final",
+     "name": "Radiant Volley",
+     "tellStart": 3728,
+     "tell": 30,
+     "active": 96,
+     "recovery": 60,
+     "firstActive": 3758,
+     "lastActive": 3853,
+     "hazardIds": [
+      "light-spear-ascent-n",
+      "falling-debris-n",
+      "beam-wall"
+     ],
+     "reach": [
+      -6,
+      -25,
+      430,
+      145
+     ],
+     "bossX": 335,
+     "airHeight": 26,
+     "face": 1
+    },
+    {
+     "phase": 2,
+     "index": 14,
+     "id": "petition",
+     "name": "Petition",
+     "tellStart": 3915,
+     "tell": 40,
+     "active": 16,
+     "recovery": 60,
+     "firstActive": 3955,
+     "lastActive": 3970,
+     "hazardIds": [
+      "petition"
+     ],
+     "reach": [
+      315,
+      -21,
+      357,
+      21
+     ],
+     "bossX": 335,
+     "airHeight": 26,
+     "face": 1
+    }
+   ],
+   "contacts": [
+    {
+     "tick": 95,
+     "id": "investiture",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 198,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 534,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 547,
+     "id": "light-spear-ascent-3",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 860,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1075,
+     "id": "sword-cut-2",
+     "damage": 9,
+     "phase": 1
+    },
+    {
+     "tick": 1169,
+     "id": "repulse",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1216,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1229,
+     "id": "light-spear-ascent-3",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1538,
+     "id": "shadow-shroud",
+     "damage": 1,
+     "phase": 1
+    },
+    {
+     "tick": 1731,
+     "id": "investiture",
+     "damage": 8,
+     "phase": 1
+    },
+    {
+     "tick": 1895,
+     "id": "beam-wall",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2055,
+     "id": "abyssal-surge",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 2186,
+     "id": "light-spear-ascent-3",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2559,
+     "id": "beam-wall",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2701,
+     "id": "sword-cut-2",
+     "damage": 9,
+     "phase": 2
+    },
+    {
+     "tick": 2830,
+     "id": "light-spear-ascent-3",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 2997,
+     "id": "litany-first",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 3033,
+     "id": "litany-second",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 3213,
+     "id": "beam-wall",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 3333,
+     "id": "investiture",
+     "damage": 8,
+     "phase": 2
+    },
+    {
+     "tick": 3462,
+     "id": "light-spear-ascent-3",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 3652,
+     "id": "unmaking-2-1",
+     "damage": 6,
+     "phase": 2
+    },
+    {
+     "tick": 3831,
+     "id": "beam-wall",
+     "damage": 1,
+     "phase": 2
+    },
+    {
+     "tick": 3955,
+     "id": "petition",
+     "damage": 6,
+     "phase": 2
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+# Milestone 5 · build order (proposed 2026-12-22)
+
+**Waiting for the owner's approval.** The scope is [PLAN](../PLAN.md)'s Milestone 5 row, and the finale is [STORY](STORY.md#the-finale)'s. Milestone 4 left the Great Door open, with a passage running down to a sealed gate.
+
+The finale is larger than V1's. V1 has one last fight and two buttons. STORY has Vespera's fight with two outcomes, the Archbishop as a second boss in Ending B, and two endings that play out in the world.
+
+## Steps
+
+Each step ends with verifier checks and waits for the owner's approval before the next, as in Milestone 4. The full verifier runs before every approval.
+
+| # | Step | Builds | Needs FAL | Proof |
+| --- | --- | --- | --- | --- |
+| 5.0 | Vespera's V1 baseline and this plan | [Baseline](../reviews/baselines/vespera-v1.md) | no | A trace that repeats exactly |
+| 5.1 | Balance and one fix before the finale | Roland's missing countersignature (below). Then Focus with the Twin-Spear and the Greatsword, which win too much careless play. Options with measured results; the owner picks after trying them by hand. It comes first because Vespera's and the Archbishop's HP are tuned against these weapons. | no | The careless player over every Keeper, before and after; every boss's zero-Relic proof still holds; all seven pages presented in one run |
+| 5.2 | Vespera's design | `VESPERA.md`: her arena, moves, phases, what she says, the gimmick, and the moment she is freed | no | Owner's approval of the page |
+| 5.3 | Looks: Vespera at arms and the hall beyond the Door | Studies, then locks. She is drawn to 4.11's standard from the start | yes | Candidates and the owner's picks |
+| 5.4 | Beyond the Door | The passage, a rest shrine, a short way back to the fight, and her hall, built and lit; the sealed gate opens | no | Routes at zero Relics, saves, captures, frame time |
+| 5.5 | Vespera's fight | Built from 5.2, with both outcomes: beaten, or freed by the testimony | no | Avoidance and win replays at zero Relics, every tell and punish traced, a practised pace, frame time |
+| 5.6 | Ending A, The Seal of Ash | The Vessel steps into the Ring; the epilogue; the penance summary; what Continue does afterwards | no | A story run from New Game to Ending A; closing and reopening at every beat |
+| 5.7 | The Archbishop's design | `ARCHBISHOP.md`: his entrance, the Sins torn out, his true form, and which Keepers' moves return and how | no | Owner's approval of the page |
+| 5.8 | Looks: the Archbishop and the rain | The usurper, the six-winged seraph, and the scene outside | yes | Candidates and the owner's picks |
+| 5.9 | The Archbishop's fight | Fought as the stripped Husk | no | As 5.5 |
+| 5.10 | Ending B, Oathbreaker | The Ring shatters; the walk out into the rain with the four; the summary | no | A story run with all seven Confessions; reopening at every beat; it is never offered without them |
+| 5.11 | Final sounds and music | Themes for both fights and both endings, their effects, and a listen through the whole game's levels | yes | Every cue heard in play, levels measured |
+| 5.12 | Loose ends | The prologue's placeholder betrayal panel, now that the seven are designed; stale room hints; the open items in STATUS, each fixed or closed by the owner | maybe | The list, item by item |
+| 5.13 | Offline release | The V2 desktop app and the demo (Narthex and Wrath only) | no | The packaged app started cold with no network; saves kept through a crash; keyboard and controller |
+| last | Review package | The whole game, cold start to both endings, and the demo | no | PLAN's evidence for Milestone 5 |
+
+## What the audit found
+
+- **The desktop build still packages V1.** `package.json` lists the root `index.html` and `src/`. V2 needs its own entry, and must leave out references, reviews and tools.
+- **The desktop save can be lost.** `electron-main.js` overwrites the save file in place, so a crash in mid-write loses it. PORTING already asks for an atomic replacement, and 5.13 builds it.
+- **The demo switch exists, but only guards the save.** Nothing yet stops a demo player at the other six arches.
+- **Roland never says his countersignature.** Its text is written (`ROLAND_COUNTERSIGN`), and the seventh page presented does record it, but `confessions.js` shows only that page's own reply. Ending B rests on this moment, and no test presents all seven pages. Fixed in 5.1, with a test that does.
+- **Vespera's side is ready.** At seven kills she leaves her perch and a scratched note.
+- **The hardware floor is untested.** PLAN names an Intel i5-1135G7 laptop with Iris Xe graphics. Everything so far was measured on an RTX 4070 Ti. Only a run on such a machine can prove it.
+
+## Decisions for the owner
+
+None of these blocks 5.1. Each is needed by the step named.
+
+| Decision | Needed by | Recommendation |
+| --- | --- | --- |
+| The Archbishop's true name. It must not echo Malakor | 5.7 | The owner's to give; names can be proposed with his design |
+| What Continue does after an ending | 5.6 | It returns to just before Vespera's fight, with the ending recorded, so a player can find the missing Confessions and earn Ending B on the same save |
+| Dying to the Archbishop: back to him, or back to Vespera | 5.7 | Back to him. She is freed once, and the save remembers it |
+| A laptop at the hardware floor | 5.13 | Borrow one for a single test run, or state the floor as unproven |
+
+## Cost
+
+A rough figure, **not a request**. Each batch comes with its own itemized estimate at that day's rates and waits for approval. These use the rates last checked on 2026-12-19 and 2026-12-21.
+
+| Batch | Roughly | Subtotal |
+| --- | --- | --- |
+| 5.3 Vespera, her hall and the passage | 9 images at $0.0398 | $0.36 |
+| 5.8 The Archbishop's two forms, the changed hall, the rain | 10 images | $0.40 |
+| 5.11 Four pieces of music, about 5 minutes in all | $0.60 a minute | $3.00 |
+| 5.11 About 30 effects and room beds, two candidates each | $0.002 a second | $0.50 |
+| 5.12 The betrayal panel | 4 images | $0.16 |
+| **Total** | | **about $4.40** |

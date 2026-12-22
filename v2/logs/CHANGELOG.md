@@ -1066,3 +1066,4 @@
 - The owner approved Syrinx's touch-up (2026-12-22).
 - 4.11: Ignis touched up (`ignis-art.js`): a new face, blindfold and heart censers; the same poses, moves and timings. [Review](../docs/reviews/m04-keeper-ignis.md)
 - The owner approved Ignis's touch-up (2026-12-22), closing 4.11 and Milestone 4. Milestone 5 started.
+- 5.0: traced V1 Vespera (`trace-v1-vespera.mjs`, [baseline](../docs/reviews/baselines/vespera-v1.md)) and proposed Milestone 5's build order ([M5-BUILD](../docs/design/M5-BUILD.md)). No game change.
