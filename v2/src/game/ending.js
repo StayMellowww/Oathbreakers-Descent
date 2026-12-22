@@ -105,8 +105,8 @@ export function stepEnding(game, input) {
     const s = SEALING, at = sealingAt(e);
     p.place(at.x, at.feet); p.b.facing = 1;
     if (e.age === s.walk) game.cue("vespera-seal-warn", { x: GATE.x });
-    for (let i = 0; i < 7; i++) if (e.age === s.sins + i * s.gap) game.cue("chains", { x: GATE.x });
-    if (e.age === s.shut) { game.cue("vespera-thrown", { x: GATE.x }); game.camera.landing = Math.max(game.camera.landing, 5); }
+    for (let i = 0; i < 7; i++) if (e.age === s.sins + i * s.gap) game.cue("nehushtar-sin", { x: GATE.x, i });
+    if (e.age === s.shut) { game.cue("gate-shut", { x: GATE.x }); game.camera.landing = Math.max(game.camera.landing, 5); }
     if (e.age >= s.ticks) startEpilogue(game);
     return;
   }
@@ -118,6 +118,8 @@ export function stepEnding(game, input) {
   }
   if (e.stage === "summary" && press && e.age > 30) game.finishEnding();
 }
+// The music under it (5.11): A's from the first step into the seal; B's once they are outside, not while the Ring falls.
+export const endingScene = e => (!e ? null : e.id === "A" ? "ending:A" : e.stage === "ring" ? null : "ending:B");
 // 0 clear to 1 black, over the room behind the words.
 export const endingVeil = e => (e.id === "B" && e.stage !== "summary" ? e.veil : e.stage === "sealing" ? clamp((e.age - SEALING.ticks + 40) / 40) : e.stage === "epilogue" ? 1 - clamp((e.age - PANEL.black / 2) / PANEL.fade) : 0.72);
 export const endingText = e => (e.id === "B" && e.stage !== "summary" ? e.ink : e.stage === "epilogue" ? clamp((e.age - PANEL.black) / PANEL.fade) : 1);

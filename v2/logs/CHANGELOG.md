@@ -1095,3 +1095,4 @@
 - 5.9b: the break with seven hands of light, the six stones, the climb over the void, the summit and the last blow (`nehushtar-heights.js`); proofs in `tools/nehushtar-heights-routes.mjs`; step 5.9c, the finale's visual pass, added to M5-BUILD. [Review](../docs/reviews/m05-archbishop-heights.md)
 - 5.10 built, awaiting the owner: Ending B, Oathbreaker (`ending-road.js`, `outside-art.js`, the Ring's breaking in `door-art.js`, `tools/oath-routes.mjs`), kept at the last cut, with one story run from Vespera to Continue. `?room=outside` for practice. [Review](../docs/reviews/m05-ending-b.md)
 - The owner approved 5.10 (2026-12-22), unpushed. 5.11, sound and music: the priced list started.
+- 5.11 built, awaiting the owner: the finale's sounds and music (35 effects, three beds, two lifting themes, music for both endings; about $4.04 on FAL), a listening page with both takes, and `tools/finale-cue-routes.mjs`. [Review](../docs/reviews/m05-sounds.md)

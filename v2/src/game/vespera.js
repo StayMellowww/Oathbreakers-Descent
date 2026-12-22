@@ -243,6 +243,9 @@ function stepFor(a, p) { a.stride = a.face * clamp((p.x - a.x0) * a.face - 34, 0
 // After an opening nothing of her hurts until the Vessel has had time to step out of her.
 function end(a, p) { a.clear = hitsBox(rect(a.x0 - 20, F - 100, 40, 100), p.b) ? 40 : 0; }
 
+// Which part of her theme plays (5.11): it lifts as she is lifted, and stops once the pages are shown.
+export const vesperaTheme = a => (a.state === "freeing" ? ":hush" : a.phase === 2 && (a.state !== "beat" || a.timer >= V.beat.rise) ? ":lift" : "");
+
 // ---- The testimony -----------------------------------------------------------------------------
 // With all seven pages signed, Up on the gate's step shows them to the chain while it is tight.
 export const canFree = (a, p) => Boolean(a?.alive && a.testimony && onStep(p) && (["tight", "held"].includes(a.state) || (a.state === "kneel" && a.leashed)));

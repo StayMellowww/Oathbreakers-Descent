@@ -63,10 +63,10 @@ export function stepRoad(game, input, press) {
   const e = game.ending, p = game.player, R = RING_FALL;
   if (e.stage === "ring") {
     e.veil = Math.max(1 - clamp((e.age - 8) / 40), clamp((e.age - R.ticks + 40) / 36)); e.ink = clamp((e.age - 30) / 40);
-    if (e.age === R.crack) game.cue("nehushtar-gate", { x: 1056 });
-    if (e.age === R.shatter) { game.cue("nehushtar-floor", { x: 1056 }); game.camera.jolt(6); }
+    if (e.age === R.crack) game.cue("ring-crack", { x: 1056 });
+    if (e.age === R.shatter) { game.cue("ring-break", { x: 1056 }); game.camera.jolt(6); }
     e.dark = Math.max(0, Math.min(7, Math.floor((e.age - R.sins) / R.step) + 1));
-    if (e.age >= R.sins && e.dark < 8 && (e.age - R.sins) % R.step === 0 && e.age < R.sins + 7 * R.step) game.cue("chains", { x: 1056 });
+    if (e.age >= R.sins && e.dark < 8 && (e.age - R.sins) % R.step === 0 && e.age < R.sins + 7 * R.step) game.cue("nehushtar-sin", { x: 1056, i: e.dark - 1 });
     if (press && e.age > 60 && e.age < R.ticks - 40) e.age = R.ticks - 40;
     if (e.age >= R.ticks) startWalk(game);
     return;

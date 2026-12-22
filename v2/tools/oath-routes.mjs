@@ -49,6 +49,10 @@ export function walkOut(g, at = () => {}) {
   return { walked, reading: Math.round((spoken - from) / 4) };
 }
 
+// For the sound check (finale-cue-routes.mjs): the last cut made, up to the Ring; and the hall with her freed.
+export function atRing(listen) { const { g, a } = atLast(story(above)); listen(g); cut(g, a); for (let i = 0; i < 900 && !g.ending; i++) g.step({ move: 0 }); return g; }
+export function freedHall() { const g = story({ vespera: "freed" }).load(); g.travel({ to: "gate-hall", door: 1 }); return g; }
+
 export function oathChecks() {
   // Kept at the last cut, whatever happens after it.
   const s = story(above), { g, a } = atLast(s); assert(!s.disk.load().ending); cut(g, a);

@@ -36,6 +36,9 @@ export function playEnding(g, at = () => {}) {
   assert.equal(g.ending.stage, "summary"); at("summary"); still(g, 32); press(g, "jump");
 }
 
+// For the sound check (finale-cue-routes.mjs): the first tick of the sealing.
+export function atSealing() { const g = story({ vespera: "dead" }).atGate(); return { g, choose: () => chooseSeal(g) }; }
+
 export function endingChecks() {
   // Not before she is dead and her last scene is over; and leaving changes nothing.
   const s = story({ vespera: "dead", pages: [0, 1], presented: [0] }), g = s.atGate(), was = JSON.stringify(s.disk.load());

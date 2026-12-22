@@ -114,8 +114,11 @@ export function stepSky(game) {
     if (sky.shut && s.feet < sky.begins) { s.form = 0; s.shelf.absent = 1; continue; }
     if (s.kind === "still") { if (s.feet > sky.line) s.shelf.absent = 1; continue; }
     const near = nearest(s, player), seen = s.kind === "light" ? player.has("lantern") && near <= LANTERN_RADIUS : near <= s.reach;
+    const was = s.form;
     if (s.kind === "light") s.form = Math.max(0, Math.min(1, s.form + (seen ? 1 : -1) / GATHER));
     else if (seen || s.form > 0) s.form = Math.min(1, s.form + 1 / GATHER);
+    // A stone is heard taking shape, never two at once.
+    if (s.form >= 1 && was < 1 && game.tick - (sky.heard ?? -99) >= 12) { sky.heard = game.tick; game.cue("stone-form", { x: s.x + s.w / 2 }); }
     let there = s.form >= 1 || (s.kind === "light" && s.form > 0 && !s.shelf.absent);
     if (s.kind === "fade") {
       const on = player.b.grounded && !s.shelf.absent && Math.abs(player.feet - s.feet) < 1 && player.x + 4 > s.x && player.x - 4 < s.x + s.w;
@@ -164,7 +167,7 @@ export function skyFall(game) {
 }
 
 // A Relic comes back: its ability, a Ward or two, and its Soul.
-export function returnRelic(game, id) {
+export function returnRelic(game, id, quiet = false) {
   const { player } = game, state = player.state, at = state.gates.indexOf(id);
   if (at < 0 || player.has(id)) return;
   // In the story the gate keeps its record of what was given; the Relic is only home again.
@@ -173,12 +176,12 @@ export function returnRelic(game, id) {
   const cap = caps(state);
   player.hp = cap.hp; player.soul = cap.soul;
   game.returned = { id, name: RELICS.find(r => r.id === id).name, tick: game.tick, x: player.x, feet: player.feet };
-  game.cue("kindle", { x: player.x });
+  if (!quiet) game.cue("relic-home", { x: player.x });
   if (game.story) game.save();
 }
 // His stages are only ever met at full strength.
 export function armFor(game) {
   if (!game.room.sky?.whole) return;
-  for (const r of RELICS) if (!game.player.has(r.id)) returnRelic(game, r.id);
+  for (const r of RELICS) if (!game.player.has(r.id)) returnRelic(game, r.id, true);
   game.returned = null;
 }

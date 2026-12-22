@@ -94,7 +94,7 @@ A rough figure, **not a request**. Each batch comes with its own itemized estima
 
 ## FAL estimate for 5.11 (rates checked 2026-12-22)
 
-**Awaiting the owner's approval.** These ship in the game, like the earlier sounds (`assets/audio/README.md`). ElevenLabs Music v2.5 at $0.60 a minute, ElevenLabs Sound Effects v3 at $0.002 a second. Two candidates of each effect and bed, one take of each piece of music.
+**Approved by the owner (2026-12-22).** These ship in the game, like the earlier sounds (`assets/audio/README.md`). ElevenLabs Music v2.5 at $0.60 a minute, ElevenLabs Sound Effects v3 at $0.002 a second. Two candidates of each effect and bed, one take of each piece of music.
 
 | Subject | Count | Length | Subtotal |
 | --- | --- | --- | --- |

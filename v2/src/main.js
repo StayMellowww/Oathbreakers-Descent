@@ -17,10 +17,12 @@ import { bossFrame } from "./game/malakor.js";
 import { syrinxLifted } from "./game/syrinx.js";
 import { ignisTheme } from "./game/ignis.js";
 import { voragTheme } from "./game/vorag.js";
+import { vesperaTheme } from "./game/vespera.js";
+import { nehushtarTheme } from "./game/nehushtar.js";
 import { KEEPER_NAMES, REMEMBRANCE_NAMES } from "./game/altar.js";
 import { CLAIM_BEATS } from "./game/altar-art.js";
 import { roadWords } from "./game/ending-road.js";
-import { endingText, summary } from "./game/ending.js";
+import { endingScene, endingText, summary } from "./game/ending.js";
 import { FORGING, weaponOf } from "./game/forge.js";
 
 // Prologue panels: generated art, shipped by owner exception (AGENTS.md). Sources in
@@ -669,7 +671,7 @@ function start() {
     const hub = HUB_ROOMS.includes(game.room.id);
     const keeper = game.room.actors?.find(a => a.spec.boss && a.revealed && a.alive);
     audio.setBed(game.room.id in BEDS ? game.room.id : null);
-    audio.setScene(hub ? "hub" : keeper ? `boss:${keeper.kind}${keeper.kind === "syrinx" && syrinxLifted(keeper) ? ":lift" : keeper.kind === "ignis" ? ignisTheme(keeper) : keeper.kind === "vorag" ? voragTheme(keeper) : ""}` : null);
+    audio.setScene(hub ? "hub" : keeper ? `boss:${keeper.kind}${keeper.kind === "syrinx" && syrinxLifted(keeper) ? ":lift" : keeper.kind === "ignis" ? ignisTheme(keeper) : keeper.kind === "vorag" ? voragTheme(keeper) : keeper.kind === "vespera" ? vesperaTheme(keeper) : keeper.kind === "nehushtar" ? nehushtarTheme(keeper) : ""}` : endingScene(game.ending));
     if (inventory) {
       stepInventory(now);
       if (inventory) test.drawing = renderer.draw(game, { profile: false });

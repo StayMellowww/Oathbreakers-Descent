@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Finale sounds, take by take</title>
+<meta name="claude:search" content="A listening page for a gothic action game's final sounds. Plays two takes of each sound effect side by side, the boss themes and the ending music, lets you choose a take for each, and copies the choices as text.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#171126);--ink:light-dark(#1d1530,#f5efe0);--soft:light-dark(#5b5070,#b9aecb);--gold:light-dark(#8a5a00,#f0c860);--line:light-dark(#ded3c0,#3a2f55);--on:light-dark(#ffffff,#171126)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,sans-serif;overflow-x:clip}
+header,main{max-width:960px;margin:auto;padding:28px 16px 0}main{padding-bottom:120px}
+h1,h2{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}h1{font-size:clamp(34px,6vw,52px)}h2{font-size:30px;margin:44px 0 6px}
+p{max-width:66ch;color:var(--soft);margin:10px 0}
+.r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.r b{display:block}.r span{color:var(--soft);font-size:14px}.t{display:flex;gap:8px;flex-wrap:wrap}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}button.on{background:var(--gold);border-color:var(--gold);color:var(--on)}
+button.play::after{content:" ■"}
+.k{display:flex;border:1px solid var(--line);border-radius:6px}.k button{border:0}
+footer{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px}footer div{max-width:928px;margin:auto;display:flex;gap:14px;align-items:center;justify-content:space-between}
+@media(max-width:600px){.r{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><h1>The finale, take by take</h1>
+<p>Play each sound's two takes, A and B, at the loudness they have in the files. Gold marks the take now in the game. I chose by measurement, not by ear, so choose the other wherever it sounds better. Then copy your choices at the bottom and paste them into the chat.</p></header>
+<main id="m"></main>
+<footer><div><span id="n"></span><button id="c">Copy my choices</button></div></footer>
+<script>{
+const music=[["Vespera's theme","music-vespera","The opening plays once, then 30 seconds repeat",1],["Vespera, second phase","music-vespera-lift","From the moment the gate lifts her off her feet",1],["Nehushtar's theme","music-nehushtar","The opening plays once, then 60 seconds repeat",1],["Nehushtar, after the stage breaks","music-nehushtar-lift","From the seven hands until they hold him still. The last cut is made in quiet",1],["Ending A, The Seal of Ash","music-ending-a","Plays once, from the first step into the seal",0],["Ending B, Oathbreaker","music-ending-b","Plays once, from the first step into the rain",0]];
+const sets=[["Vespera",[["vespera-lance","Lance thrown","b"],["vespera-stick","Lance sticks in the wall","b"],["vespera-cut","Sword cut","a"],["vespera-land","Lands from her leap","b"],["vespera-bar","Wing sweep","b"],["vespera-burn","The chain burns","a"],["vespera-tight","Chain snaps tight","a"],["vespera-haul","Dragged back","a"],["vespera-thrown","Thrown down at the gate","a"],["vespera-stagger","Staggered","b"],["vespera-snap","Collar breaks: she is freed","b"],["vespera-defeat","Her death","a"]]],
+["Nehushtar",[["nehushtar-gate","Bends the gate","b"],["nehushtar-wings","Takes her wings","b"],["nehushtar-open","The six wings open","b"],["nehushtar-floor","The floor falls away","a"],["nehushtar-host","Ring of blades","b"],["nehushtar-brand","Falling brand","b"],["nehushtar-wall","Wall of clock hands","a"],["nehushtar-veil","Curtain of fire","a"],["nehushtar-coin","Homing coin","b"],["nehushtar-teeth","Teeth from the floor","a"],["nehushtar-ray","Aimed ray on the climb","a"],["nehushtar-stagger","Staggered","b"],["nehushtar-beat","A new phase","a"],["nehushtar-break","The stage breaks","b"],["nehushtar-hands","Seven hands of light","b"],["nehushtar-void","The void rises","a"],["nehushtar-last","The last cut","a"],["nehushtar-let","The wings let go","a"],["nehushtar-gather","Gathers himself","none","Neither take is in the game: both are too low for small speakers, so the computer-made sound stays"]]],
+["Shared and endings",[["relic-home","A Relic comes home","a"],["stone-form","A platform forms","b"],["armor-heavy","A hit that costs two Wards","b"],["ring-break","The Ring shatters","b"],["gate-shut","The gate shuts for good","a"]]],
+["Background sound",[["bed-beyond","The passage and Vespera's hall","b"],["bed-sky","The parkour and his stages","a"],["bed-rain","The road in the rain","a"]]]];
+const key="finale-sounds-1";let mine={};try{mine=JSON.parse(localStorage.getItem(key))||{}}catch{}
+const all=sets.flatMap(s=>s[1]),$=i=>document.getElementById(i),now=r=>mine[r[0]]??r[2],au=new Audio();let live=null;
+const stop=()=>{au.pause();live?.classList.remove("play");live=null};au.onended=stop;
+$("m").innerHTML=`<h2>Music</h2><p>One take of each. "The join" plays the six seconds either side of the point where a theme repeats.</p>`+music.map(([n,f,d,j])=>`<div class="r"><div><b>${n}</b><span>${d}</span></div><div class="t"><button data-f="${f}">Play</button>${j?`<button data-f="${f}-join">The join</button>`:""}</div></div>`).join("")+
+sets.map(([h,l])=>`<h2>${h}</h2>${h==="Background sound"?"<p>These are quiet on purpose. Turn your volume up to hear them.</p>":""}`+l.map(r=>`<div class="r"><div><b>${r[1]}</b><span>${r[3]??""}</span></div><div class="t"><button data-f="${r[0]}-a">Play A</button><button data-f="${r[0]}-b">Play B</button><div class="k" role="group" aria-label="Take for ${r[1]}">${["a","b"].concat(r[2]==="none"?["none"]:[]).map(t=>`<button data-c="${r[0]}" data-t="${t}">${t==="none"?"Neither":"Use "+t.toUpperCase()}</button>`).join("")}</div></div></div>`).join("")).join("");
+const draw=()=>{for(const b of document.querySelectorAll("[data-c]")){const on=now(all.find(r=>r[0]===b.dataset.c))===b.dataset.t;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)}const k=all.filter(r=>now(r)!==r[2]).length;$("n").textContent=k?`${k} changed from what is in the game`:"No changes yet"};
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.f){const was=live===b;stop();if(was)return;au.src=`a/${b.dataset.f}.mp3`;live=b;b.classList.add("play");au.play().catch(()=>{if(live===b)stop()})}
+ else if(b.dataset.c){mine[b.dataset.c]=b.dataset.t;try{localStorage.setItem(key,JSON.stringify(mine))}catch{}draw()}
+ else if(b.id==="c"){const ch=all.filter(r=>now(r)!==r[2]),t=ch.length?"Finale sounds, change these: "+ch.map(r=>`${r[1]} (${r[0]}) to ${now(r)==="none"?"neither":now(r).toUpperCase()}`).join("; "):"Finale sounds: keep all of the current takes.";navigator.clipboard.writeText(t).then(()=>{b.textContent="Copied"},()=>{$("n").textContent=t})}});
+draw();
+}</script></body></html>

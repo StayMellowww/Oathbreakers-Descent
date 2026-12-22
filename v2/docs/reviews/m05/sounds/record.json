@@ -1,0 +1,1249 @@
+{
+ "generated": "2026-12-22",
+ "approved": "about $4.04",
+ "jobs": [
+  {
+   "name": "music-vespera-a",
+   "used": true,
+   "request_id": "01a29fba-7664-7de0-8f8d-2ced573e380b",
+   "endpoint": "elevenlabs/music/v2.5",
+   "input": {
+    "music_length_ms": 90000,
+    "force_instrumental": true,
+    "prompt": "Gothic boss battle music for a chained angel who does not want to fight: grief and duty. A solo wordless female voice, no lyrics, over driving low strings and solo cello in a minor key, a steady marching pulse at about 96 beats a minute, dry struck iron chain on the downbeat, soft pipe organ underneath. At one minute the music lifts: the full string section and a wordless choir rise, brighter, faster figures, desperate and beautiful. Steady tempo throughout, no drum kit, no guitars, no synths, no fade-out, suitable for looping."
+   }
+  },
+  {
+   "name": "music-nehushtar-a",
+   "used": true,
+   "request_id": "01a29fba-762f-78d3-861c-8fceef4fe23c",
+   "endpoint": "elevenlabs/music/v2.5",
+   "input": {
+    "music_length_ms": 120000,
+    "force_instrumental": true,
+    "prompt": "Final boss music for a false god wearing stolen angel wings: a grand hymn that is slightly wrong. Huge pipe organ, solemn brass and a wordless choir, no lyrics, in a minor key with a cold bright major chord that never settles, tolling cathedral bell, deep timpani, driving low strings at about 112 beats a minute. Majestic, terrible, blinding. At seventy seconds the music lifts: the choir and brass double, the strings race, soaring and urgent, high above the clouds. Steady tempo throughout, no drum kit, no guitars, no synths, no fade-out, suitable for looping."
+   }
+  },
+  {
+   "name": "music-ending-a",
+   "used": true,
+   "request_id": "01a29fba-75eb-7303-86c4-995dc0bd14cf",
+   "endpoint": "elevenlabs/music/v2.5",
+   "input": {
+    "music_length_ms": 45000,
+    "force_instrumental": true,
+    "prompt": "A very quiet, sorrowful ending for a gothic game: two wordless female voices, no lyrics, far away in a vast empty cathedral, answering each other slowly over one held low organ note. No rhythm, no percussion. The voices grow more distant, one stops, then the other, and the last fifteen seconds fade away to silence."
+   }
+  },
+  {
+   "name": "music-ending-b",
+   "used": true,
+   "request_id": "01a29fba-7623-77c3-a3da-b2e093307694",
+   "endpoint": "elevenlabs/music/v2.5",
+   "input": {
+    "music_length_ms": 60000,
+    "force_instrumental": true,
+    "prompt": "A gentle, hopeful ending for a gothic game, as rain gives way to light over a green valley: warm soft strings, a solo viola melody, a small clear handbell, a little harp like raindrops, walking pace at about 72 beats a minute, in a major key that remembers sadness. It opens slowly, grows warmer and wider, and closes on a long peaceful chord. No percussion kit, no vocals, no synths."
+   }
+  },
+  {
+   "name": "relic-home-a",
+   "used": true,
+   "request_id": "01a29fba-7618-7540-b173-85a55312ca68",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A sacred relic flies home and settles into its bearer: a quick rush of air, a warm golden chime and a soft deep bell, magical, short tail"
+   }
+  },
+  {
+   "name": "relic-home-b",
+   "used": false,
+   "request_id": "01a29fba-7615-7052-9866-e5fa61c72ad5",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A sacred relic flies home and settles into its bearer: a quick rush of air, a warm golden chime and a soft deep bell, magical, short tail"
+   }
+  },
+  {
+   "name": "stone-form-a",
+   "used": false,
+   "request_id": "01a29fba-7611-7222-a37c-976c001e5f05",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A stone platform takes shape out of light in the open air: a short airy shimmer, then small stones clicking together into one solid slab, quiet, no boom"
+   }
+  },
+  {
+   "name": "stone-form-b",
+   "used": true,
+   "request_id": "01a29fba-7609-7561-85e8-bbd2a318b3c0",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A stone platform takes shape out of light in the open air: a short airy shimmer, then small stones clicking together into one solid slab, quiet, no boom"
+   }
+  },
+  {
+   "name": "hurt-heavy-a",
+   "used": false,
+   "request_id": "01a29fba-78b2-77d2-84ee-466c0d7837c8",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A crushing blow lands on a small hooded figure: one deep heavy impact with thick glass cracking, sudden, dry, very short tail, no voice"
+   }
+  },
+  {
+   "name": "hurt-heavy-b",
+   "used": true,
+   "request_id": "01a29fba-7b43-7d51-a86a-2ca3f542d32b",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A crushing blow lands on a small hooded figure: one deep heavy impact with thick glass cracking, sudden, dry, very short tail, no voice"
+   }
+  },
+  {
+   "name": "ring-break-a",
+   "used": false,
+   "request_id": "01a29fba-7b45-77a3-891a-99261fe23012",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.6,
+    "text": "A huge ancient ring of carved stone on a cathedral door cracks, then shatters, heavy pieces falling and rolling to rest on a stone floor, vast hall echo"
+   }
+  },
+  {
+   "name": "ring-break-b",
+   "used": true,
+   "request_id": "01a29fba-7b43-7013-aad7-4bb2100d28c8",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.4,
+    "text": "A huge ancient ring of carved stone on a cathedral door cracks, then shatters, heavy pieces falling and rolling to rest on a stone floor, vast hall echo"
+   }
+  },
+  {
+   "name": "gate-shut-a",
+   "used": true,
+   "request_id": "01a29fba-7b4d-7b12-8a95-83f2b5229fcf",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.6,
+    "text": "A colossal iron gate grinds slowly closed deep underground and shuts for the last time, one final low boom, the echo dying away to nothing"
+   }
+  },
+  {
+   "name": "gate-shut-b",
+   "used": false,
+   "request_id": "01a29fba-7b44-73b2-be95-40a90c9eea43",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.4,
+    "text": "A colossal iron gate grinds slowly closed deep underground and shuts for the last time, one final low boom, the echo dying away to nothing"
+   }
+  },
+  {
+   "name": "vespera-lance-a",
+   "used": false,
+   "request_id": "01a29fba-85b9-7850-bf5b-07d6cd40c2a8",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A long steel lance is hurled with great force, one sharp fast whoosh through air with a bright metallic ring, no impact"
+   }
+  },
+  {
+   "name": "vespera-lance-b",
+   "used": true,
+   "request_id": "01a29fba-8605-7d53-b156-ae1ffe2cbd2b",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A long steel lance is hurled with great force, one sharp fast whoosh through air with a bright metallic ring, no impact"
+   }
+  },
+  {
+   "name": "vespera-stick-a",
+   "used": false,
+   "request_id": "01a29fba-85ff-7c11-a770-d3fa31985f11",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A steel lance strikes a stone wall and sticks fast, one hard crack, then the shaft quivering, short"
+   }
+  },
+  {
+   "name": "vespera-stick-b",
+   "used": true,
+   "request_id": "01a29fba-85bc-76a3-8595-aa7826692930",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A steel lance strikes a stone wall and sticks fast, one hard crack, then the shaft quivering, short"
+   }
+  },
+  {
+   "name": "vespera-cut-a",
+   "used": true,
+   "request_id": "01a29fba-85fa-7501-8bdd-7d05c5bca7fc",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "One swift slash of a long shining sword, clean bright steel whoosh with a faint singing edge, dry, no impact"
+   }
+  },
+  {
+   "name": "vespera-cut-b",
+   "used": false,
+   "request_id": "01a29fba-85c3-7cd2-b4a0-4436c18ac7ba",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "One swift slash of a long shining sword, clean bright steel whoosh with a faint singing edge, dry, no impact"
+   }
+  },
+  {
+   "name": "vespera-land-a",
+   "used": false,
+   "request_id": "01a29fba-85c0-71f1-9441-89c710c85b4d",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "An armoured angel drops from the air and lands sword first on a stone floor, heavy impact, steel plate clatter and a rush of feathers"
+   }
+  },
+  {
+   "name": "vespera-land-b",
+   "used": true,
+   "request_id": "01a29fba-85e1-7d60-8a92-118f469cb798",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "An armoured angel drops from the air and lands sword first on a stone floor, heavy impact, steel plate clatter and a rush of feathers"
+   }
+  },
+  {
+   "name": "vespera-bar-a",
+   "used": false,
+   "request_id": "01a29fba-894a-7d23-b73a-47f162783ecd",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "Two huge feathered wings sweep open and beat once with great force, one deep powerful gust of air"
+   }
+  },
+  {
+   "name": "vespera-bar-b",
+   "used": true,
+   "request_id": "01a29fba-895d-7d33-bf45-ff138e2ac336",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "Two huge feathered wings sweep open and beat once with great force, one deep powerful gust of air"
+   }
+  },
+  {
+   "name": "vespera-burn-a",
+   "used": true,
+   "request_id": "01a29fba-894c-7241-8b20-65a1c6147e15",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A line of white holy light runs along a stone floor and bursts upward, one searing flash of sound, crackle and a low thump, short"
+   }
+  },
+  {
+   "name": "vespera-burn-b",
+   "used": false,
+   "request_id": "01a29fba-8950-7f71-9d6e-3ed5e41c0660",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A line of white holy light runs along a stone floor and bursts upward, one searing flash of sound, crackle and a low thump, short"
+   }
+  },
+  {
+   "name": "vespera-tight-a",
+   "used": true,
+   "request_id": "01a29fba-894a-7972-8b3e-18ba8b8ce87e",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A thick heavy iron chain is suddenly pulled tight, links snapping straight with one hard metallic jolt, short"
+   }
+  },
+  {
+   "name": "vespera-tight-b",
+   "used": false,
+   "request_id": "01a29fba-895d-7fc0-b84e-032bef8124e0",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A thick heavy iron chain is suddenly pulled tight, links snapping straight with one hard metallic jolt, short"
+   }
+  },
+  {
+   "name": "vespera-haul-a",
+   "used": true,
+   "request_id": "01a29fba-895d-7530-be03-133404ec6ea2",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A heavy iron chain is reeled in fast, links rattling through an iron ring while an armoured body is dragged across stone"
+   }
+  },
+  {
+   "name": "vespera-haul-b",
+   "used": false,
+   "request_id": "01a29fba-8a1c-7a53-afbf-7b95acd6d39c",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A heavy iron chain is reeled in fast, links rattling through an iron ring while an armoured body is dragged across stone"
+   }
+  },
+  {
+   "name": "vespera-thrown-a",
+   "used": true,
+   "request_id": "01a29fba-970a-78e3-a5b4-33135ee1c848",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "An armoured body is flung on a chain and slams into a stone floor, one heavy crash of steel plate and rattling links, no voice"
+   }
+  },
+  {
+   "name": "vespera-thrown-b",
+   "used": false,
+   "request_id": "01a29fba-96ff-75b3-bed1-2541e11803bc",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "An armoured body is flung on a chain and slams into a stone floor, one heavy crash of steel plate and rattling links, no voice"
+   }
+  },
+  {
+   "name": "vespera-stagger-a",
+   "used": false,
+   "request_id": "01a29fba-970a-7160-a3a6-df2ed07e0653",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "An armoured knight loses their footing and drops to one knee on stone, plate armour clanks, a sword point scrapes the floor, wings rustle, no voice"
+   }
+  },
+  {
+   "name": "vespera-stagger-b",
+   "used": true,
+   "request_id": "01a29fba-972b-76a2-a34d-5fa32ae90e98",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "An armoured knight loses their footing and drops to one knee on stone, plate armour clanks, a sword point scrapes the floor, wings rustle, no voice"
+   }
+  },
+  {
+   "name": "vespera-snap-a",
+   "used": false,
+   "request_id": "01a29fba-9766-7082-9b61-14bd903b62e9",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.6,
+    "text": "A thick iron collar cracks and bursts open, broken chain links scatter and ring across a stone floor, then a soft clear bell tone hangs in the air"
+   }
+  },
+  {
+   "name": "vespera-snap-b",
+   "used": true,
+   "request_id": "01a29fba-972a-71d2-872c-9247e130738e",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.4,
+    "text": "A thick iron collar cracks and bursts open, broken chain links scatter and ring across a stone floor, then a soft clear bell tone hangs in the air"
+   }
+  },
+  {
+   "name": "vespera-defeat-a",
+   "used": true,
+   "request_id": "01a29fba-972b-7a91-90f8-4ae012d7e225",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.6,
+    "text": "Great feathered wings crumble slowly into falling ash, a chain goes slack link by link, and one small golden ring drops onto stone and rings away to silence"
+   }
+  },
+  {
+   "name": "vespera-defeat-b",
+   "used": false,
+   "request_id": "01a29fba-9729-7fe3-89a0-a9eca48c78f2",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.4,
+    "text": "Great feathered wings crumble slowly into falling ash, a chain goes slack link by link, and one small golden ring drops onto stone and rings away to silence"
+   }
+  },
+  {
+   "name": "nehushtar-gather-a",
+   "used": false,
+   "request_id": "01a29fba-9aab-7831-9085-7e1d8dfb52c6",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A towering winged being gathers itself out of light in the open sky: a fast inward rush of air and feathers, ending in a soft deep organ-like hum, short"
+   }
+  },
+  {
+   "name": "nehushtar-gather-b",
+   "used": false,
+   "request_id": "01a29fba-99b0-7222-a414-5ae77497576c",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A towering winged being gathers itself out of light in the open sky: a fast inward rush of air and feathers, ending in a soft deep organ-like hum, short"
+   }
+  },
+  {
+   "name": "nehushtar-ray-a",
+   "used": true,
+   "request_id": "01a29fba-9a1d-7600-aedb-0a5abf544287",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A narrow beam of blinding holy light fires once, a sudden searing hiss with a hard bright attack, dry, short, not electronic"
+   }
+  },
+  {
+   "name": "nehushtar-ray-b",
+   "used": false,
+   "request_id": "01a29fba-99dd-7b20-932f-3e42c29609c6",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A narrow beam of blinding holy light fires once, a sudden searing hiss with a hard bright attack, dry, short, not electronic"
+   }
+  },
+  {
+   "name": "nehushtar-host-a",
+   "used": false,
+   "request_id": "01a29fba-99d3-7670-9a6e-fdd7a0c0068d",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A ring of many thin blades flies outward at once, one quick spreading whoosh of light singing steel, no impact"
+   }
+  },
+  {
+   "name": "nehushtar-host-b",
+   "used": true,
+   "request_id": "01a29fba-9b85-74d1-8189-5f21d65f6028",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A ring of many thin blades flies outward at once, one quick spreading whoosh of light singing steel, no impact"
+   }
+  },
+  {
+   "name": "nehushtar-brand-a",
+   "used": false,
+   "request_id": "01a29fba-9a57-7d93-9fcd-ae8cd22292ae",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A huge burning iron brand falls from the sky and stamps into a stone floor, one heavy thud with a sizzle of hot metal, short"
+   }
+  },
+  {
+   "name": "nehushtar-brand-b",
+   "used": true,
+   "request_id": "01a29fba-9adb-7f70-a0cb-c15ae7bfc51d",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A huge burning iron brand falls from the sky and stamps into a stone floor, one heavy thud with a sizzle of hot metal, short"
+   }
+  },
+  {
+   "name": "nehushtar-wall-a",
+   "used": true,
+   "request_id": "01a29fba-a78e-7760-b88b-706f48ef2ab4",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A row of giant bronze clock hands sweeps past, heavy ticking gears and one long low metal swish, no bell"
+   }
+  },
+  {
+   "name": "nehushtar-wall-b",
+   "used": false,
+   "request_id": "01a29fba-a78d-7991-8e64-865c9cbabacf",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A row of giant bronze clock hands sweeps past, heavy ticking gears and one long low metal swish, no bell"
+   }
+  },
+  {
+   "name": "nehushtar-veil-a",
+   "used": true,
+   "request_id": "01a29fba-a6fb-78c3-8bfa-d39860ae00d9",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A tall curtain of fire sweeps across a stage, one broad rushing roar of flame that passes by, like heavy burning silk"
+   }
+  },
+  {
+   "name": "nehushtar-veil-b",
+   "used": false,
+   "request_id": "01a29fba-a792-7c81-b529-bb5dec648c9f",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A tall curtain of fire sweeps across a stage, one broad rushing roar of flame that passes by, like heavy burning silk"
+   }
+  },
+  {
+   "name": "nehushtar-coin-a",
+   "used": false,
+   "request_id": "01a29fba-a701-7930-aa02-88b5bcde5875",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A great gold coin is flung spinning through the air, one clear ringing flick and a fluttering metallic hum, short"
+   }
+  },
+  {
+   "name": "nehushtar-coin-b",
+   "used": true,
+   "request_id": "01a29fba-a78c-7543-9165-14332070c2f8",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A great gold coin is flung spinning through the air, one clear ringing flick and a fluttering metallic hum, short"
+   }
+  },
+  {
+   "name": "nehushtar-teeth-a",
+   "used": true,
+   "request_id": "01a29fba-a728-7c60-8783-35bb1cd569ed",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "Rows of huge stone teeth burst up out of a stone floor and snap shut, one hard crunching crack, short, dry"
+   }
+  },
+  {
+   "name": "nehushtar-teeth-b",
+   "used": false,
+   "request_id": "01a29fba-a6f7-74d3-a61f-5af5045752ef",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "Rows of huge stone teeth burst up out of a stone floor and snap shut, one hard crunching crack, short, dry"
+   }
+  },
+  {
+   "name": "nehushtar-stagger-a",
+   "used": false,
+   "request_id": "01a29fba-a98c-7e80-9551-fe8f620c8243",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "A giant winged being falters in the air, wings beating out of time, a cracked golden halo rings off key and drops in pitch, no voice"
+   }
+  },
+  {
+   "name": "nehushtar-stagger-b",
+   "used": true,
+   "request_id": "01a29fba-a9be-7fd1-a4d1-ad999b11e617",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "A giant winged being falters in the air, wings beating out of time, a cracked golden halo rings off key and drops in pitch, no voice"
+   }
+  },
+  {
+   "name": "nehushtar-beat-a",
+   "used": true,
+   "request_id": "01a29fba-a9d5-70d3-86c7-e0f96f82e667",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "One vast dark pulse of power: a deep cathedral bell struck once together with a huge beat of wings, low and solemn"
+   }
+  },
+  {
+   "name": "nehushtar-beat-b",
+   "used": false,
+   "request_id": "01a29fba-aa87-7623-b55e-d870f85dd468",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "One vast dark pulse of power: a deep cathedral bell struck once together with a huge beat of wings, low and solemn"
+   }
+  },
+  {
+   "name": "nehushtar-last-a",
+   "used": true,
+   "request_id": "01a29fba-ab0c-7620-aab7-b1f89c3e5677",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.6,
+    "text": "One final decisive sword cut, a clean fast slash and a deep soft impact, then sudden stillness"
+   }
+  },
+  {
+   "name": "nehushtar-last-b",
+   "used": false,
+   "request_id": "01a29fba-aa87-7a53-8d68-102f6f586aa1",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 3,
+    "prompt_influence": 0.4,
+    "text": "One final decisive sword cut, a clean fast slash and a deep soft impact, then sudden stillness"
+   }
+  },
+  {
+   "name": "nehushtar-gate-a",
+   "used": false,
+   "request_id": "01a29fba-aa88-7793-8611-0a68922401b6",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.6,
+    "text": "Giant hands bend the iron bars of a colossal gate apart, slow tortured metal groaning and bolts bursting, in a vast stone hall"
+   }
+  },
+  {
+   "name": "nehushtar-gate-b",
+   "used": true,
+   "request_id": "01a29fba-aae8-78c2-b258-ceec73cc7515",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.4,
+    "text": "Giant hands bend the iron bars of a colossal gate apart, slow tortured metal groaning and bolts bursting, in a vast stone hall"
+   }
+  },
+  {
+   "name": "nehushtar-wings-a",
+   "used": false,
+   "request_id": "01a29fba-b8e1-7530-ae29-fab9b9259206",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.6,
+    "text": "Wings of light are pulled away from an angel: a long rush of feathers and air, a high glassy note stretching and breaking, no voice, sorrowful"
+   }
+  },
+  {
+   "name": "nehushtar-wings-b",
+   "used": true,
+   "request_id": "01a29fba-b850-75e1-9ba3-deec4fadf45a",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.4,
+    "text": "Wings of light are pulled away from an angel: a long rush of feathers and air, a high glassy note stretching and breaking, no voice, sorrowful"
+   }
+  },
+  {
+   "name": "nehushtar-open-a",
+   "used": false,
+   "request_id": "01a29fba-b8d5-71f1-b96a-7da938f4eef8",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.6,
+    "text": "Six enormous wings unfold one pair after another, three great beats of air, with a swelling deep pipe organ chord"
+   }
+  },
+  {
+   "name": "nehushtar-open-b",
+   "used": true,
+   "request_id": "01a29fba-b860-7c53-a863-f8f21d9aa402",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.4,
+    "text": "Six enormous wings unfold one pair after another, three great beats of air, with a swelling deep pipe organ chord"
+   }
+  },
+  {
+   "name": "nehushtar-floor-a",
+   "used": true,
+   "request_id": "01a29fba-b853-7e00-a554-980b169cfde4",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.6,
+    "text": "The stone floor of a great hall gives way all at once, a deep crack, slabs collapsing and falling away into a bottomless void, wind rising"
+   }
+  },
+  {
+   "name": "nehushtar-floor-b",
+   "used": false,
+   "request_id": "01a29fba-b85c-7ed1-8700-d4a01d5fa6e7",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.4,
+    "text": "The stone floor of a great hall gives way all at once, a deep crack, slabs collapsing and falling away into a bottomless void, wind rising"
+   }
+  },
+  {
+   "name": "nehushtar-break-a",
+   "used": false,
+   "request_id": "01a29fba-b8d6-7c60-ace1-b34fc4f588b2",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.6,
+    "text": "A broad stone stage high in the open sky cracks across the middle and breaks apart, huge rumble, big pieces splitting away one after another"
+   }
+  },
+  {
+   "name": "nehushtar-break-b",
+   "used": true,
+   "request_id": "01a29fba-b885-74c2-9931-45f03b3befa6",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.4,
+    "text": "A broad stone stage high in the open sky cracks across the middle and breaks apart, huge rumble, big pieces splitting away one after another"
+   }
+  },
+  {
+   "name": "nehushtar-hands-a",
+   "used": false,
+   "request_id": "01a29fba-baf3-7d82-8c43-421c98921f46",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.6,
+    "text": "Seven spirits of light rise one after another, seven soft rising bell tones joining into one warm chord with a breath of air, solemn and kind"
+   }
+  },
+  {
+   "name": "nehushtar-hands-b",
+   "used": true,
+   "request_id": "01a29fba-bb28-73c3-9620-986892cd909f",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.4,
+    "text": "Seven spirits of light rise one after another, seven soft rising bell tones joining into one warm chord with a breath of air, solemn and kind"
+   }
+  },
+  {
+   "name": "nehushtar-void-a",
+   "used": true,
+   "request_id": "01a29fba-bb23-7991-82bf-87e77cd7ef7d",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.6,
+    "text": "A bottomless black void begins to rise from below, a very deep swelling rumble and a slow cold wind pulling upward"
+   }
+  },
+  {
+   "name": "nehushtar-void-b",
+   "used": false,
+   "request_id": "01a29fba-bb1c-7073-a98d-d7ff449cd783",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.4,
+    "text": "A bottomless black void begins to rise from below, a very deep swelling rumble and a slow cold wind pulling upward"
+   }
+  },
+  {
+   "name": "nehushtar-let-a",
+   "used": true,
+   "request_id": "01a29fba-bbce-79d2-ae68-9636fb47736e",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.6,
+    "text": "Great wings let go and drift apart into thousands of feathers of light, a long gentle release of air, faint high chimes fading into open sky"
+   }
+  },
+  {
+   "name": "nehushtar-let-b",
+   "used": false,
+   "request_id": "01a29fba-bbcf-7e80-bf53-5c50a7452c73",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 5,
+    "prompt_influence": 0.4,
+    "text": "Great wings let go and drift apart into thousands of feathers of light, a long gentle release of air, faint high chimes fading into open sky"
+   }
+  },
+  {
+   "name": "bed-beyond-a",
+   "used": false,
+   "request_id": "01a29fba-c706-70b2-8d6a-45fa64024469",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 30,
+    "loop": true,
+    "prompt_influence": 0.3,
+    "text": "A vast empty stone hall far underground before a sealed iron gate: deep still air, water falling very far below, a heavy chain creaking now and then, a faint low hum behind the gate"
+   }
+  },
+  {
+   "name": "bed-beyond-b",
+   "used": true,
+   "request_id": "01a29fba-c73d-75a3-8bda-3d2e89695bc3",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 30,
+    "loop": true,
+    "prompt_influence": 0.4,
+    "text": "A vast empty stone hall far underground before a sealed iron gate: deep still air, water falling very far below, a heavy chain creaking now and then, a faint low hum behind the gate"
+   }
+  },
+  {
+   "name": "bed-sky-a",
+   "used": true,
+   "request_id": "01a29fba-c717-7a42-a9ef-db7b66cc8385",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 30,
+    "loop": true,
+    "prompt_influence": 0.3,
+    "text": "High open sky above the clouds over a drowned ruined city: steady soft wind, thin waterfalls pouring away into nothing far below, vast and lonely, no birds, no music"
+   }
+  },
+  {
+   "name": "bed-sky-b",
+   "used": false,
+   "request_id": "01a29fba-c712-7960-be19-a0c1699c8903",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 30,
+    "loop": true,
+    "prompt_influence": 0.4,
+    "text": "High open sky above the clouds over a drowned ruined city: steady soft wind, thin waterfalls pouring away into nothing far below, vast and lonely, no birds, no music"
+   }
+  },
+  {
+   "name": "bed-rain-a",
+   "used": true,
+   "request_id": "01a29fba-c766-7502-bc8a-5b402ba2ce0e",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 30,
+    "loop": true,
+    "prompt_influence": 0.3,
+    "text": "Gentle steady rain falling on grass, puddles and an old stone road in a wide green valley, a river far away, calm open air, no thunder, no birds"
+   }
+  },
+  {
+   "name": "bed-rain-b",
+   "used": false,
+   "request_id": "01a29fba-c721-7cc1-bf2c-a86c57a4e72c",
+   "endpoint": "elevenlabs/sound-effects/v3",
+   "input": {
+    "duration_seconds": 30,
+    "loop": true,
+    "prompt_influence": 0.4,
+    "text": "Gentle steady rain falling on grass, puddles and an old stone road in a wide green valley, a river far away, calm open air, no thunder, no birds"
+   }
+  }
+ ],
+ "processing": {
+  "effects": [
+   {
+    "cue": "relic-home",
+    "take": "a",
+    "from": 0.05,
+    "seconds": 1.9,
+    "raised_db": -1.8
+   },
+   {
+    "cue": "stone-form",
+    "take": "b",
+    "from": 0.33,
+    "seconds": 0.9,
+    "raised_db": 10.4
+   },
+   {
+    "cue": "armor-heavy",
+    "take": "b",
+    "from": 0.13,
+    "seconds": 1.2,
+    "raised_db": 3.8
+   },
+   {
+    "cue": "ring-break",
+    "take": "b",
+    "from": 0.42,
+    "seconds": 3.8,
+    "raised_db": 9.5
+   },
+   {
+    "cue": "gate-shut",
+    "take": "a",
+    "from": 0.22,
+    "seconds": 4.2,
+    "raised_db": 7.3
+   },
+   {
+    "cue": "vespera-lance",
+    "take": "b",
+    "from": 0.5,
+    "seconds": 1,
+    "raised_db": 12.7
+   },
+   {
+    "cue": "vespera-stick",
+    "take": "b",
+    "from": 0.06,
+    "seconds": 0.7,
+    "raised_db": 8.4
+   },
+   {
+    "cue": "vespera-cut",
+    "take": "a",
+    "from": 0.32,
+    "seconds": 0.8,
+    "raised_db": -0.7
+   },
+   {
+    "cue": "vespera-land",
+    "take": "b",
+    "from": 0.06,
+    "seconds": 0.62,
+    "raised_db": -0.2
+   },
+   {
+    "cue": "vespera-bar",
+    "take": "b",
+    "from": 1.26,
+    "seconds": 0.5,
+    "raised_db": 9.6
+   },
+   {
+    "cue": "vespera-burn",
+    "take": "a",
+    "from": 0.48,
+    "seconds": 1.3,
+    "raised_db": 17.6
+   },
+   {
+    "cue": "vespera-tight",
+    "take": "a",
+    "from": 1.96,
+    "seconds": 0.5,
+    "raised_db": -3
+   },
+   {
+    "cue": "vespera-haul",
+    "take": "a",
+    "from": 0.42,
+    "seconds": 0.8,
+    "raised_db": 1.9
+   },
+   {
+    "cue": "vespera-thrown",
+    "take": "a",
+    "from": 0,
+    "seconds": 0.95,
+    "raised_db": 2.9
+   },
+   {
+    "cue": "vespera-stagger",
+    "take": "b",
+    "from": 0.66,
+    "seconds": 1,
+    "raised_db": -2.8
+   },
+   {
+    "cue": "vespera-snap",
+    "take": "b",
+    "from": 0.68,
+    "seconds": 2,
+    "raised_db": 15.1
+   },
+   {
+    "cue": "vespera-defeat",
+    "take": "a",
+    "from": 1,
+    "seconds": 2.4,
+    "raised_db": 21.8
+   },
+   {
+    "cue": "nehushtar-ray",
+    "take": "a",
+    "from": 0.5,
+    "seconds": 1,
+    "raised_db": 16.3
+   },
+   {
+    "cue": "nehushtar-host",
+    "take": "b",
+    "from": 1.02,
+    "seconds": 0.9,
+    "raised_db": 7.5
+   },
+   {
+    "cue": "nehushtar-brand",
+    "take": "b",
+    "from": 0.1,
+    "seconds": 1,
+    "raised_db": 7.8
+   },
+   {
+    "cue": "nehushtar-wall",
+    "take": "a",
+    "from": 0.28,
+    "seconds": 1.4,
+    "raised_db": 9.4
+   },
+   {
+    "cue": "nehushtar-veil",
+    "take": "a",
+    "from": 0.38,
+    "seconds": 1.7,
+    "raised_db": 17
+   },
+   {
+    "cue": "nehushtar-coin",
+    "take": "b",
+    "from": 0.02,
+    "seconds": 1.1,
+    "raised_db": 15.4
+   },
+   {
+    "cue": "nehushtar-teeth",
+    "take": "a",
+    "from": 0.52,
+    "seconds": 0.4,
+    "raised_db": 6.7
+   },
+   {
+    "cue": "nehushtar-stagger",
+    "take": "b",
+    "from": 0.88,
+    "seconds": 1.5,
+    "raised_db": 12.7
+   },
+   {
+    "cue": "nehushtar-beat",
+    "take": "a",
+    "from": 0,
+    "seconds": 2.3,
+    "raised_db": 2.5
+   },
+   {
+    "cue": "nehushtar-last",
+    "take": "a",
+    "from": 0,
+    "seconds": 0.85,
+    "raised_db": 4.3
+   },
+   {
+    "cue": "nehushtar-gate",
+    "take": "b",
+    "from": 0.25,
+    "seconds": 3.8,
+    "raised_db": 10.8
+   },
+   {
+    "cue": "nehushtar-wings",
+    "take": "b",
+    "from": 1.2,
+    "seconds": 2.6,
+    "raised_db": 25.3
+   },
+   {
+    "cue": "nehushtar-open",
+    "take": "b",
+    "from": 0.8,
+    "seconds": 3.2,
+    "raised_db": 9.2
+   },
+   {
+    "cue": "nehushtar-floor",
+    "take": "a",
+    "from": 0.4,
+    "seconds": 3,
+    "raised_db": 10.8
+   },
+   {
+    "cue": "nehushtar-break",
+    "take": "b",
+    "from": 0,
+    "seconds": 3.3,
+    "raised_db": -1.4
+   },
+   {
+    "cue": "nehushtar-hands",
+    "take": "b",
+    "from": 0.7,
+    "seconds": 1.9,
+    "raised_db": 8.9
+   },
+   {
+    "cue": "nehushtar-void",
+    "take": "a",
+    "from": 0.86,
+    "seconds": 3.2,
+    "raised_db": 6.6
+   },
+   {
+    "cue": "nehushtar-let",
+    "take": "a",
+    "from": 0.64,
+    "seconds": 4.1,
+    "raised_db": 24.2
+   }
+  ],
+  "beds": [
+   {
+    "n": "bed-beyond",
+    "t": "a",
+    "k": 1,
+    "up": -5.7
+   },
+   {
+    "n": "bed-beyond",
+    "t": "b",
+    "k": 1,
+    "up": 5.4
+   },
+   {
+    "n": "bed-sky",
+    "t": "a",
+    "k": 1,
+    "up": 2.2
+   },
+   {
+    "n": "bed-sky",
+    "t": "b",
+    "k": 1,
+    "up": 4.3
+   },
+   {
+    "n": "bed-rain",
+    "t": "a",
+    "k": 1,
+    "up": 11.4
+   },
+   {
+    "n": "bed-rain",
+    "t": "b",
+    "k": 1,
+    "up": 6.5
+   }
+  ],
+  "music": [
+   {
+    "out": "music-vespera",
+    "loop": [
+     21.8,
+     51.8
+    ],
+    "decoded": 51.8,
+    "up": -1.3
+   },
+   {
+    "out": "music-vespera-lift",
+    "loop": [
+     2.5,
+     22.5
+    ],
+    "decoded": 22.5,
+    "up": -3.8
+   },
+   {
+    "out": "music-nehushtar",
+    "loop": [
+     5.6,
+     65.6
+    ],
+    "decoded": 65.6,
+    "up": -6.8
+   },
+   {
+    "out": "music-nehushtar-lift",
+    "loop": [
+     4,
+     29.7
+    ],
+    "decoded": 29.7,
+    "up": -7.9
+   },
+   {
+    "o": "music-ending-a",
+    "len": 37.2,
+    "up": -2.4
+   },
+   {
+    "o": "music-ending-b",
+    "len": 60,
+    "up": -4.2
+   }
+  ]
+ }
+}

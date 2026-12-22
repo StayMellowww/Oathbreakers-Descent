@@ -47,7 +47,7 @@ export function thinkHeights(a, game) {
   switch (a.state) {
     case "rise":
       // The six stones take shape; he is below, and comes back up.
-      if (a.timer === 1) { game.room.sealed = true; sky.shut = true; }
+      if (a.timer === 1) { game.room.sealed = true; sky.shut = true; a.revealed ||= game.tick; }
       if (a.timer === H.say) a.say = SAY[4];
       if (a.timer >= H.rise) { a.say = null; [a.x0, a.y0] = perch(a, game); go(a, "gather"); game.cue("nehushtar-gather", { x: a.x0 }); }
       return true;

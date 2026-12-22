@@ -234,6 +234,8 @@ export function nehushtarThink(a, game) {
     if (h.spend && got) h.spend.spent = true;
   }
 }
+// Which part of his theme plays (5.11): it lifts as the seven take hold of him, and stops when they hold him still.
+export const nehushtarTheme = a => (["held", "let"].includes(a.state) ? ":hush" : a.phase >= 4 && (a.state !== "broken" || a.timer >= 60) ? ":lift" : "");
 export const NEHUSHTAR_FRAME = { name: "Nehushtar", title: "Who Sat in the Throne", line: null };
 export function nehushtarInit(a) {
   const up = a.spawn.feet > 1000;   // on the six stones: the fight from its fourth phase

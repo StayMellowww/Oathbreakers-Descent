@@ -30,7 +30,15 @@ export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "lan
   // 4.10f: the Osseous Maw, Vorag and the Lamprey Greatsword (see RECORDED; every tell and his small water sounds stay procedural).
   "vorag-bite", "vorag-lash", "vorag-retch", "vorag-breach", "vorag-fall", "vorag-draught", "vorag-swallow", "vorag-stagger",
   "vorag-tide", "vorag-defeat", "vorag-seal", "crawler-snap", "leech-lunge", "cistern-drain", "greatsword", "lamprey-drink",
-  "bed-maw", "music-vorag", "music-vorag-lift"];
+  "bed-maw", "music-vorag", "music-vorag-lift",
+  // 5.11: the finale (see RECORDED; every tell, and his gathering, stay procedural).
+  "relic-home", "stone-form", "armor-heavy", "ring-break", "gate-shut",
+  "vespera-lance", "vespera-stick", "vespera-cut", "vespera-land", "vespera-bar", "vespera-burn", "vespera-tight", "vespera-haul",
+  "vespera-thrown", "vespera-stagger", "vespera-snap", "vespera-defeat",
+  "nehushtar-ray", "nehushtar-host", "nehushtar-brand", "nehushtar-wall", "nehushtar-veil", "nehushtar-coin", "nehushtar-teeth", "nehushtar-stagger", "nehushtar-beat",
+  "nehushtar-last", "nehushtar-gate", "nehushtar-wings", "nehushtar-open", "nehushtar-floor", "nehushtar-break", "nehushtar-hands", "nehushtar-void", "nehushtar-let",
+  "bed-beyond", "bed-sky", "bed-rain", "music-vespera", "music-vespera-lift", "music-nehushtar", "music-nehushtar-lift",
+  "music-ending-a", "music-ending-b"];
 // Each hub room's ambience bed and its level (the walks are recorded hotter: open wind and falls).
 export const BEDS = {
   ring: { name: "bed-narthex", level: 0.9 },
@@ -40,9 +48,13 @@ export const BEDS = {
   undercroft: { name: "bed-undercroft", level: 0.9 },
   // The Great Door hall (4.2) shares the Undercroft's deep water and stone, a little quieter.
   "door-hall": { name: "bed-undercroft", level: 0.75 },
-  // Beyond the Door (5.4) it runs on, thinner, until 5.11 gives these rooms their own.
-  "door-passage": { name: "bed-undercroft", level: 0.65 },
-  "gate-hall": { name: "bed-undercroft", level: 0.5 },
+  // Beyond the Door (5.11): deep still air, water falling far below, a hum behind the gate.
+  "door-passage": { name: "bed-beyond", level: 0.8 },
+  "gate-hall": { name: "bed-beyond", level: 0.6 },
+  // The Ascent and his stages (5.11): wind over the clouds, thin falls pouring into nothing.
+  ascent: { name: "bed-sky", level: 0.85 },
+  "last-stage": { name: "bed-sky", level: 0.6 },
+  "last-climb": { name: "bed-sky", level: 0.6 },
   // The Wrath wing (3.9): the furnace's roar where the fires are, the quarry's wind and stone between.
   "furnace-walk": { name: "bed-furnace", level: 0.75 },
   "slag-stairs": { name: "bed-quarry", level: 0.75 },
@@ -79,8 +91,8 @@ export const BEDS = {
   "silvered-corridor": { name: "bed-gardens", level: 0.75 },
   "behind-the-glass": { name: "bed-gardens", level: 0.75 },
   "shattered-hall": { name: "bed-gardens", level: 0.6 },
-  // Outside, in the rain (5.10): far falling water and open air, until its own bed is recorded (5.11).
-  outside: { name: "bed-gardens", level: 1.0 },
+  // Outside, in the rain (5.10, its own bed since 5.11).
+  outside: { name: "bed-rain", level: 1.0 },
   // The Ruby Sanctum (4.9f): hundreds of candles guttering, dripping wax, far falling water, a low hum in the stone.
   "votive-aisle": { name: "bed-sanctum", level: 0.75 },
   "candle-tiers": { name: "bed-sanctum", level: 0.75 },
@@ -120,6 +132,16 @@ export const MUSIC_BOSS = {
   // His lifts as the tide comes in, and stops for the Great Draught (4.10f). `still` takes the room's bed with
   // it, so that nothing is heard but the one long breath.
   vorag: { name: "music-vorag", level: 0.55, fadeIn: 1.5, fadeOut: 4, hush: 0.5, still: true, lift: { name: "music-vorag-lift", level: 0.55, cross: 0.4 } },
+  // The finale's two (5.11). Each part opens once and then repeats only what `loop` holds, in seconds. Hers lifts as the
+  // gate lifts her off her feet, and stops when the pages are shown; his lifts as the seven take hold of him, and stops
+  // when they hold him still, so the last cut is made in quiet.
+  vespera: { name: "music-vespera", level: 0.55, loop: [21.8, 51.8], fadeIn: 1.5, fadeOut: 4, hush: 1.2, lift: { name: "music-vespera-lift", level: 0.55, loop: [2.5, 22.5], cross: 0.4 } },
+  nehushtar: { name: "music-nehushtar", level: 0.55, loop: [5.6, 65.6], fadeIn: 0.6, fadeOut: 4, hush: 1.5, lift: { name: "music-nehushtar-lift", level: 0.55, loop: [4, 29.7], cross: 0.4 } },
+};
+// The endings' music plays through once (5.11): A's from the first step into the seal, B's from the first step outside.
+export const MUSIC_ENDING = {
+  A: { name: "music-ending-a", level: 0.6, fadeIn: 0.1, fadeOut: 3 },
+  B: { name: "music-ending-b", level: 0.6, fadeIn: 1.5, fadeOut: 3 },
 };
 // Cues with a recorded file (3.9): [level, rate jitter], the jitter on cues that repeat in a fight.
 // Until the file is decoded, or if it fails to load, the cue's FOLEY voice plays instead.
@@ -157,6 +179,17 @@ export const RECORDED = {
   "vorag-fall": [0.85, 0.03], "vorag-draught": [0.8, 0], "vorag-swallow": [0.75, 0], "vorag-stagger": [0.7, 0.03],
   "vorag-tide": [0.85, 0], "vorag-defeat": [0.8, 0], "vorag-seal": [0.8, 0], "crawler-snap": [1.0, 0.05], "leech-lunge": [0.55, 0.06],
   "cistern-drain": [0.7, 0], "greatsword": [0.65, 0.06], "lamprey-drink": [0.65, 0.02],
+  // The finale (5.11). Stones form all the way up the Ascent, so theirs is quiet. Her lances and cuts, and his rings,
+  // brands and walls, repeat most and jitter. The stick, the coin and the teeth are short clicks, played near full level.
+  "relic-home": [0.65, 0], "stone-form": [0.4, 0.07], "armor-heavy": [0.95, 0.03], "ring-break": [0.85, 0], "gate-shut": [0.85, 0],
+  "vespera-lance": [0.75, 0.05], "vespera-stick": [0.9, 0.05], "vespera-cut": [0.7, 0.05], "vespera-land": [0.8, 0.03],
+  "vespera-bar": [0.85, 0.04], "vespera-burn": [0.75, 0.03], "vespera-tight": [0.75, 0.02], "vespera-haul": [0.7, 0.04],
+  "vespera-thrown": [0.9, 0.03], "vespera-stagger": [0.65, 0.03], "vespera-snap": [0.85, 0], "vespera-defeat": [0.95, 0],
+  "nehushtar-ray": [0.7, 0.03], "nehushtar-host": [0.6, 0.05], "nehushtar-brand": [0.65, 0.06], "nehushtar-wall": [0.65, 0.04],
+  "nehushtar-veil": [0.75, 0.03], "nehushtar-coin": [0.8, 0.04], "nehushtar-teeth": [0.95, 0.04], "nehushtar-stagger": [0.75, 0.03],
+  "nehushtar-beat": [0.8, 0], "nehushtar-last": [0.95, 0], "nehushtar-gate": [0.8, 0], "nehushtar-wings": [0.85, 0],
+  "nehushtar-open": [0.8, 0], "nehushtar-floor": [0.95, 0], "nehushtar-break": [0.85, 0], "nehushtar-hands": [0.75, 0],
+  "nehushtar-void": [0.75, 0], "nehushtar-let": [0.8, 0],
 };
 export const HYMN_LEVEL = 0.45;   // her held note, looped from its tell until the strike, the silence or her fall
 export const HUB_LAYER_LEVEL = 0.3;
@@ -254,6 +287,12 @@ export const FOLEY = {
   // as it stands for the Lash, three dry heaves for the Retch, bubbles for the Rising, and a drain for the Draught.
   "thud": (a) => { a.tone(92, .12, 0, .1, "sine", a.combat); a.hiss(500, 140, .1, .08); },
   // 5.9a: two Wards gone at once, and Nehushtar: a choir with nobody in it, one voice too low, and paper-dry wings.
+  // 5.11: a Relic comes home, a stone takes shape, the Ring goes, the gate shuts for good.
+  "relic-home": a => { a.hiss(700, 3200, .1, .3); for (const [i, hz] of [392, 587, 784].entries()) a.tone(hz, .08, .12 + i * .07, 1.3, "sine", a.combat); },
+  "stone-form": a => { a.hiss(3000, 1200, .05, .2); for (const t of [.06, .12, .17]) a.tone(520 - t * 900, .03, t, .05, "triangle", a.combat); },
+  "ring-crack": a => { a.tone(70, .2, 0, .4, "sine", a.combat); a.hiss(3400, 500, .2, .14); for (const t of [.1, .26, .34, .6]) a.tone(260 - t * 160, .05, t, .06, "square", a.combat); },
+  "ring-break": a => { a.tone(44, .28, 0, 1.4, "sine", a.combat); a.hiss(2600, 120, .3, 1.2); for (let i = 0; i < 8; i++) a.tone(150 + (i * 43 % 90), .06, .15 + i * .17, .09, "square", a.combat); },
+  "gate-shut": a => { a.tone(46, .3, 0, 2, "sine", a.combat); a.hiss(1200, 90, .26, .9); a.tone(92, .12, .02, 1.1, "triangle", a.combat); },
   "armor-heavy": (a) => { a.tone(74, .3, 0, .4, "sine", a.combat); a.hiss(5200, 200, .3, .26); a.tone(311, .12, .01, .3, "square", a.combat); a.tone(466, .08, .05, .34, "square", a.combat); },
   "nehushtar-gather": (a) => { a.hiss(900, 3600, .11, .3); a.tone(587, .05, .04, .5, "sine", a.combat); a.tone(294, .05, .04, .6, "sine", a.combat); },
   "nehushtar-fold": (a) => { a.hiss(3600, 600, .12, .24); a.glide(294, 147, .04, 0, .26, "sine"); },
@@ -487,11 +526,13 @@ export class CathedralAudio {
   }
 
   // A music track on the music bus, faded in over fade seconds.
+  // loop is true for a file that repeats whole, or [from, to] in seconds for one with an opening.
   startTrack(name, level, loop, fade) {
     const now = this.context.currentTime;
     const source = this.context.createBufferSource();
     source.buffer = this.samples[name];
-    source.loop = loop;
+    source.loop = Boolean(loop);
+    if (Array.isArray(loop)) [source.loopStart, source.loopEnd] = loop;
     const gain = this.context.createGain();
     gain.gain.setValueAtTime(0, now);
     gain.gain.linearRampToValueAtTime(level, now + fade);
@@ -511,7 +552,7 @@ export class CathedralAudio {
 
   // Called every frame with "title" (prologue and title screen), "hub" (a hub room), "boss:<id>"
   // (a Keeper's fight, from his reveal to his fall; "boss:<id>:lift" once its theme lifts,
-  // "boss:<id>:hush" while the fight holds it silent) or null.
+  // "boss:<id>:hush" while the fight holds it silent), "ending:A" or "ending:B" (once through), or null.
   setScene(scene) {
     if (this.scene !== scene) { this.stopHymn(); this.nextSpireNote = 0; }
     this.scene = scene;
@@ -525,6 +566,9 @@ export class CathedralAudio {
     }
     if (scene === "title" && !this.music && this.samples[MUSIC_TITLE.name]) this.music = this.startTrack(MUSIC_TITLE.name, MUSIC_TITLE.level, true, 3);
     if (scene !== "title" && this.music) { this.stopTrack(this.music, 3); this.music = null; }
+    const ending = scene?.startsWith("ending:") ? MUSIC_ENDING[scene.slice(7)] : null;
+    if (this.endTrack && this.endTrack.name !== ending?.name) { this.stopTrack(this.endTrack, this.endTrack.fadeOut); this.endTrack = null; }
+    if (ending && !this.endTrack && this.samples[ending.name]) this.endTrack = { ...this.startTrack(ending.name, ending.level, false, ending.fadeIn), fadeOut: ending.fadeOut };
     const [, id, part] = scene?.startsWith("boss:") ? scene.split(":") : [];
     const boss = id ? MUSIC_BOSS[id] : null, lift = part === "lift" && boss?.lift, silent = part === "hush" && boss;
     // A Keeper's stillness can take the room's bed too; it comes back when the stillness ends, however it ends.
@@ -535,10 +579,10 @@ export class CathedralAudio {
     if (lift && this.samples[lift.name]) {
       if (this.bossTrack?.name !== lift.name) {
         if (this.bossTrack) this.stopTrack(this.bossTrack, lift.cross * 2);
-        this.bossTrack = { ...this.startTrack(lift.name, lift.level, true, lift.cross), fadeOut: boss.fadeOut };
+        this.bossTrack = { ...this.startTrack(lift.name, lift.level, lift.loop ?? true, lift.cross), fadeOut: boss.fadeOut };
       }
     } else if (this.bossTrack && this.bossTrack.name !== boss?.name) { this.stopTrack(this.bossTrack, this.bossTrack.fadeOut); this.bossTrack = null; }
-    if (boss && !silent && !this.bossTrack && this.samples[boss.name]) this.bossTrack = { ...this.startTrack(boss.name, boss.level, true, boss.fadeIn), fadeOut: boss.fadeOut };
+    if (boss && !silent && !this.bossTrack && this.samples[boss.name]) this.bossTrack = { ...this.startTrack(boss.name, boss.level, boss.loop ?? true, boss.fadeIn), fadeOut: boss.fadeOut };
     if (scene !== "hub") {
       // The schedule is kept, so stepping out of the hub and back does not bring a layer in sooner.
       if (this.layer) { this.stopTrack(this.layer, 3); this.layer = null; }
