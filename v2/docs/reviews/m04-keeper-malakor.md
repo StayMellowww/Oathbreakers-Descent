@@ -2,7 +2,7 @@
 
 ## The Executioner, in the game
 
-**Waiting for the owner's approval.** The owner's mix: the Executioner (A), the Headsman's red hood (C), opening into the Furnace (B) in phase two. [Every pose in his hall](m04/keepers/malakor/final/poses.png) · [the claim](m04/keepers/malakor/final/claim.png)
+**Approved by the owner (2026-12-22).** The owner's mix: the Executioner (A), the Headsman's red hood (C), opening into the Furnace (B) in phase two. [Every pose in his hall](m04/keepers/malakor/final/poses.png) · [the claim](m04/keepers/malakor/final/claim.png)
 
 Film strips, a frame every four ticks: [reveal](m04/keepers/malakor/final/strip-reveal.png) · [turn](m04/keepers/malakor/final/strip-turn.png) · [Chain-Sweep](m04/keepers/malakor/final/strip-sweep.png) · [in phase two](m04/keepers/malakor/final/strip-sweep-two.png) · [Anvil Slam](m04/keepers/malakor/final/strip-slam.png) · [in phase two](m04/keepers/malakor/final/strip-slam-two.png) · [Brand Leap](m04/keepers/malakor/final/strip-leap-two.png) · [Brand Charge](m04/keepers/malakor/final/strip-charge.png) · [Back-Hack](m04/keepers/malakor/final/strip-hack.png) · [in phase two](m04/keepers/malakor/final/strip-hack-two.png) · [stagger](m04/keepers/malakor/final/strip-kneel.png) · [the burst](m04/keepers/malakor/final/strip-roar.png) · [fall](m04/keepers/malakor/final/strip-fall.png) · [in phase two](m04/keepers/malakor/final/strip-fall-two.png)
 
