@@ -1,0 +1,2921 @@
+{
+ "browser": "Chrome/159.0.8154.113",
+ "os": "win32 10.0.26300",
+ "gpu": {
+  "devices": [
+   {
+    "vendorId": 4318,
+    "deviceId": 10114,
+    "subSysId": 2292453443,
+    "revision": 161,
+    "vendorString": "",
+    "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+    "driverVendor": "NVIDIA",
+    "driverVersion": "32.0.16.2147"
+   },
+   {
+    "vendorId": 4318,
+    "deviceId": 10114,
+    "subSysId": 2292453443,
+    "revision": 161,
+    "vendorString": "",
+    "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+    "driverVendor": "NVIDIA",
+    "driverVersion": "32.0.16.2147"
+   },
+   {
+    "vendorId": 4318,
+    "deviceId": 10114,
+    "subSysId": 2292453443,
+    "revision": 161,
+    "vendorString": "",
+    "deviceString": "NVIDIA GeForce RTX 4070 Ti",
+    "driverVendor": "NVIDIA",
+    "driverVersion": "32.0.16.2147"
+   },
+   {
+    "vendorId": 5140,
+    "deviceId": 140,
+    "subSysId": 0,
+    "revision": 0,
+    "vendorString": "",
+    "deviceString": "Microsoft Basic Render Driver",
+    "driverVendor": "Microsoft",
+    "driverVersion": "10.0.26100.10248"
+   }
+  ],
+  "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 4070 Ti (0x00002782) Direct3D11 vs_5_0 ps_5_0, D3D11-32.0.16.2147)",
+  "requestedSoftware": false
+ },
+ "status": {
+  "consoleErrors": [],
+  "glErrors": [],
+  "warnings": [],
+  "network": {
+   "local": [
+    "/v2/",
+    "/v2/practice.css",
+    "/v2/src/main.js",
+    "/v2/src/engine/audio.js",
+    "/v2/src/engine/clock.js",
+    "/v2/src/engine/input.js",
+    "/v2/src/engine/renderer.js",
+    "/v2/src/game/practice.js",
+    "/v2/src/game/rooms.js",
+    "/v2/src/game/npc-rig.js",
+    "/v2/src/game/prologue.js",
+    "/v2/src/game/title-art.js",
+    "/v2/src/game/inventory.js",
+    "/v2/src/game/armory.js",
+    "/v2/src/engine/storage.js",
+    "/v2/src/game/progression.js",
+    "/v2/src/game/actors.js",
+    "/v2/src/game/malakor.js",
+    "/v2/src/game/syrinx.js",
+    "/v2/src/game/ignis.js",
+    "/v2/src/game/vorag.js",
+    "/v2/src/game/altar.js",
+    "/v2/src/game/altar-art.js",
+    "/v2/src/game/forge.js",
+    "/v2/src/engine/physics.js",
+    "/v2/src/config.js",
+    "/v2/src/game/greybox-art.js",
+    "/v2/src/engine/camera.js",
+    "/v2/src/game/player.js",
+    "/v2/src/game/npcs.js",
+    "/v2/src/game/cistern.js",
+    "/v2/src/game/hazards.js",
+    "/v2/src/game/confessions.js",
+    "/v2/src/game/weapons.js",
+    "/v2/src/game/lift.js",
+    "/v2/src/game/door.js",
+    "/v2/src/game/vessel-rig.js",
+    "/v2/src/game/narrative.js",
+    "/v2/src/game/aurelia.js",
+    "/v2/src/game/greybox-grids.js",
+    "/v2/src/game/hub-grids.js",
+    "/v2/src/game/door-grids.js",
+    "/v2/src/game/wrath-grids.js",
+    "/v2/src/game/spire-grids.js",
+    "/v2/src/game/vault-grids.js",
+    "/v2/src/game/cloister-grids.js",
+    "/v2/src/game/gardens-grids.js",
+    "/v2/src/game/sanctum-grids.js",
+    "/v2/src/game/maw-grids.js",
+    "/v2/src/game/spire-actors.js",
+    "/v2/src/game/vault-actors.js",
+    "/v2/src/game/cloister-actors.js",
+    "/v2/src/game/gardens-actors.js",
+    "/v2/src/game/sanctum-actors.js",
+    "/v2/src/game/maw-actors.js",
+    "/v2/src/game/obediah.js",
+    "/v2/src/game/midas.js",
+    "/v2/src/game/materials.js",
+    "/v2/src/game/ring-art.js",
+    "/v2/src/game/pride-art.js",
+    "/v2/src/game/greed-art.js",
+    "/v2/src/game/sloth-art.js",
+    "/v2/src/game/envy-art.js",
+    "/v2/src/game/syrinx-art.js",
+    "/v2/src/game/lust-art.js",
+    "/v2/src/game/ignis-art.js",
+    "/v2/src/game/gluttony-art.js",
+    "/v2/src/game/vorag-art.js",
+    "/v2/src/game/hub-art.js",
+    "/v2/src/game/quarry-art.js",
+    "/v2/src/game/levels/arenas.js",
+    "/v2/src/game/hub-backdrop.js",
+    "/v2/src/game/hub-detail.js",
+    "/v2/src/game/hub-dressing.js",
+    "/v2/src/game/vorag-sculpt.js",
+    "/v2/src/game/forge-art.js",
+    "/v2/src/game/lift-art.js",
+    "/v2/src/game/door-art.js",
+    "/v2/src/game/spire-art.js",
+    "/v2/src/game/vault-art.js",
+    "/v2/src/game/cloister-art.js",
+    "/v2/src/game/gardens-art.js",
+    "/v2/src/game/sanctum-art.js",
+    "/v2/src/game/maw-art.js",
+    "/v2/src/game/malakor-art.js",
+    "/v2/src/game/spire-actors-art.js",
+    "/v2/src/game/vault-actors-art.js",
+    "/v2/src/game/cloister-actors-art.js",
+    "/v2/src/game/sanctum-actors-art.js",
+    "/v2/src/game/maw-actors-art.js",
+    "/v2/src/game/gardens-actors-art.js",
+    "/v2/src/game/aurelia-art.js",
+    "/v2/src/game/midas-art.js",
+    "/v2/src/game/obediah-art.js",
+    "/v2/src/game/confession-art.js",
+    "/v2/src/game/aurelia-fx.js",
+    "/v2/assets/prologue/aftermath.webp",
+    "/v2/assets/prologue/reliquary.webp",
+    "/v2/assets/prologue/miracle.webp",
+    "/v2/assets/prologue/victory.webp",
+    "/v2/assets/prologue/betrayal.webp",
+    "/v2/assets/prologue/wings.webp",
+    "/v2/assets/prologue/vessel.webp",
+    "/v2/assets/prologue/descent.webp",
+    "/v2/",
+    "/v2/tools/verification.js",
+    "/v2/assets/audio/swing-1.ogg",
+    "/v2/assets/audio/swing-2.ogg",
+    "/v2/assets/audio/anvil-1.ogg",
+    "/v2/assets/audio/anvil-2.ogg",
+    "/v2/assets/audio/door.ogg",
+    "/v2/assets/audio/land-heavy.ogg",
+    "/v2/assets/audio/quill-1.ogg",
+    "/v2/assets/audio/quill-2.ogg",
+    "/v2/assets/audio/bed-narthex.ogg",
+    "/v2/assets/audio/bed-walk.ogg",
+    "/v2/assets/audio/bed-choir.ogg",
+    "/v2/assets/audio/bed-undercroft.ogg",
+    "/v2/assets/audio/bed-quarry.ogg",
+    "/v2/assets/audio/bed-furnace.ogg",
+    "/v2/assets/audio/malakor-slam.ogg",
+    "/v2/assets/audio/malakor-sweep.ogg",
+    "/v2/assets/audio/malakor-charge.ogg",
+    "/v2/assets/audio/malakor-wall.ogg",
+    "/v2/assets/audio/malakor-roar.ogg",
+    "/v2/assets/audio/malakor-hack.ogg",
+    "/v2/assets/audio/malakor-stagger.ogg",
+    "/v2/assets/audio/warden-tell.ogg",
+    "/v2/assets/audio/warden-sweep.ogg",
+    "/v2/assets/audio/impale.ogg",
+    "/v2/assets/audio/chains.ogg",
+    "/v2/assets/audio/lock-break.ogg",
+    "/v2/assets/audio/boss-seal.ogg",
+    "/v2/assets/audio/anvil-break.ogg",
+    "/v2/assets/audio/claim.ogg",
+    "/v2/assets/audio/saint.ogg",
+    "/v2/assets/audio/kindle.ogg",
+    "/v2/assets/audio/aurelia-wing-strike.ogg",
+    "/v2/assets/audio/aurelia-dive-strike.ogg",
+    "/v2/assets/audio/aurelia-reply-strike.ogg",
+    "/v2/assets/audio/aurelia-descent-strike.ogg",
+    "/v2/assets/audio/aurelia-phase.ogg",
+    "/v2/assets/audio/aurelia-stagger.ogg",
+    "/v2/assets/audio/aurelia-defeat.ogg",
+    "/v2/assets/audio/aurelia-seal.ogg",
+    "/v2/assets/audio/aurelia-hymn.ogg",
+    "/v2/assets/audio/sentinel-sweep.ogg",
+    "/v2/assets/audio/moth-ring.ogg",
+    "/v2/assets/audio/bed-spire.ogg",
+    "/v2/assets/audio/midas-slam.ogg",
+    "/v2/assets/audio/midas-weigh.ogg",
+    "/v2/assets/audio/midas-stamp.ogg",
+    "/v2/assets/audio/midas-collect.ogg",
+    "/v2/assets/audio/midas-dividend.ogg",
+    "/v2/assets/audio/midas-burst.ogg",
+    "/v2/assets/audio/midas-stagger.ogg",
+    "/v2/assets/audio/midas-defeat.ogg",
+    "/v2/assets/audio/midas-coin.ogg",
+    "/v2/assets/audio/midas-seal.ogg",
+    "/v2/assets/audio/bailiff-slam.ogg",
+    "/v2/assets/audio/shield.ogg",
+    "/v2/assets/audio/scarab-roll.ogg",
+    "/v2/assets/audio/bed-vault.ogg",
+    "/v2/assets/audio/obediah-sweep.ogg",
+    "/v2/assets/audio/obediah-weight.ogg",
+    "/v2/assets/audio/obediah-weight-land.ogg",
+    "/v2/assets/audio/obediah-hand.ogg",
+    "/v2/assets/audio/obediah-stopped.ogg",
+    "/v2/assets/audio/obediah-lower.ogg",
+    "/v2/assets/audio/obediah-stagger.ogg",
+    "/v2/assets/audio/obediah-sleep.ogg",
+    "/v2/assets/audio/obediah-wake.ogg",
+    "/v2/assets/audio/obediah-defeat.ogg",
+    "/v2/assets/audio/obediah-seal.ogg",
+    "/v2/assets/audio/custodian-swing.ogg",
+    "/v2/assets/audio/custodian-land.ogg",
+    "/v2/assets/audio/bed-cloister.ogg",
+    "/v2/assets/audio/syrinx-thrust.ogg",
+    "/v2/assets/audio/syrinx-land.ogg",
+    "/v2/assets/audio/syrinx-blades.ogg",
+    "/v2/assets/audio/syrinx-split.ogg",
+    "/v2/assets/audio/syrinx-break.ogg",
+    "/v2/assets/audio/syrinx-glass.ogg",
+    "/v2/assets/audio/syrinx-stagger.ogg",
+    "/v2/assets/audio/syrinx-burst.ogg",
+    "/v2/assets/audio/syrinx-defeat.ogg",
+    "/v2/assets/audio/syrinx-seal.ogg",
+    "/v2/assets/audio/sentry-thrust.ogg",
+    "/v2/assets/audio/mirror-moth-sweep.ogg",
+    "/v2/assets/audio/bed-gardens.ogg",
+    "/v2/assets/audio/ignis-swing.ogg",
+    "/v2/assets/audio/ignis-light.ogg",
+    "/v2/assets/audio/ignis-hands.ogg",
+    "/v2/assets/audio/ignis-cry.ogg",
+    "/v2/assets/audio/ignis-bell.ogg",
+    "/v2/assets/audio/ignis-hush.ogg",
+    "/v2/assets/audio/ignis-stagger.ogg",
+    "/v2/assets/audio/ignis-open.ogg",
+    "/v2/assets/audio/ignis-defeat.ogg",
+    "/v2/assets/audio/ignis-seal.ogg",
+    "/v2/assets/audio/penitent-slam.ogg",
+    "/v2/assets/audio/censer-swing.ogg",
+    "/v2/assets/audio/bed-sanctum.ogg",
+    "/v2/assets/audio/vorag-bite.ogg",
+    "/v2/assets/audio/vorag-lash.ogg",
+    "/v2/assets/audio/vorag-retch.ogg",
+    "/v2/assets/audio/vorag-breach.ogg",
+    "/v2/assets/audio/vorag-fall.ogg",
+    "/v2/assets/audio/vorag-draught.ogg",
+    "/v2/assets/audio/vorag-swallow.ogg",
+    "/v2/assets/audio/vorag-stagger.ogg",
+    "/v2/assets/audio/vorag-tide.ogg",
+    "/v2/assets/audio/vorag-defeat.ogg",
+    "/v2/assets/audio/vorag-seal.ogg",
+    "/v2/assets/audio/crawler-snap.ogg",
+    "/v2/assets/audio/leech-lunge.ogg",
+    "/v2/assets/audio/cistern-drain.ogg",
+    "/v2/assets/audio/greatsword.ogg",
+    "/v2/assets/audio/lamprey-drink.ogg",
+    "/v2/assets/audio/bed-maw.ogg",
+    "/v2/assets/audio/music-title.ogg",
+    "/v2/assets/audio/music-hub-organ.ogg",
+    "/v2/assets/audio/music-hub-choir.ogg",
+    "/v2/assets/audio/music-malakor.ogg",
+    "/v2/assets/audio/music-aurelia.ogg",
+    "/v2/assets/audio/music-midas.ogg",
+    "/v2/assets/audio/music-obediah.ogg",
+    "/v2/assets/audio/music-syrinx.ogg",
+    "/v2/assets/audio/music-syrinx-lift.ogg",
+    "/v2/assets/audio/music-ignis.ogg",
+    "/v2/assets/audio/music-ignis-lift.ogg",
+    "/v2/assets/audio/music-vorag.ogg",
+    "/v2/assets/audio/music-vorag-lift.ogg"
+   ],
+   "external": [],
+   "failed": []
+  }
+ },
+ "captures": [
+  {
+   "scene": "maw-arch",
+   "file": "maw-arch-1x.png",
+   "label": "Undercroft: Gluttony's arch on the water bridge, the door into the Osseous Maw",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-walk-east",
+   "file": "maw-walk-east-1x.png",
+   "label": "Rib Walk: the arch door and the stair down to the floor",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-walk",
+   "file": "maw-walk-1x.png",
+   "label": "Rib Walk: under the great ribs, the breach behind",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-walk-west",
+   "file": "maw-walk-west-1x.png",
+   "label": "Rib Walk: the linen dock and the cartway's gate",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-crawler-walk",
+   "file": "maw-crawler-walk-1x.png",
+   "label": "Rib Walk: the Rib Crawler on its beat",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-crawler-open",
+   "file": "maw-crawler-open-1x.png",
+   "label": "Rib Walk: the cage springing open",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-crawler-tell",
+   "file": "maw-crawler-tell-1x.png",
+   "label": "Rib Walk: the cage open over the Vessel, its plate the upper lip",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-crawler-snap",
+   "file": "maw-crawler-snap-1x.png",
+   "label": "Rib Walk: the bite, thrown on its teeth",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-crawler-rung",
+   "file": "maw-crawler-rung-1x.png",
+   "label": "Rib Walk: a blow turned by its shut ribs",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-crawler-stuck",
+   "file": "maw-crawler-stuck-1x.png",
+   "label": "Rib Walk: its teeth in the floor, back legs in the air",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-crawler-rise",
+   "file": "maw-crawler-rise-1x.png",
+   "label": "Rib Walk: pulling free",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-leech-under",
+   "file": "maw-leech-under-1x.png",
+   "label": "The channel: the Leech, a ringed hump in the water",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-leech-stir",
+   "file": "maw-leech-stir-1x.png",
+   "label": "The channel: it stirs",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-leech-rise",
+   "file": "maw-leech-rise-1x.png",
+   "label": "The channel: the column coming up through the hump",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-leech-tell",
+   "file": "maw-leech-tell-1x.png",
+   "label": "The channel: it stands, its head drawn back",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-leech-turned",
+   "file": "maw-leech-turned-1x.png",
+   "label": "The channel: a blow slides off its standing hide",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-leech-fall",
+   "file": "maw-leech-fall-1x.png",
+   "label": "The channel: over and down",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-leech-lunge",
+   "file": "maw-leech-lunge-1x.png",
+   "label": "The channel: the lunge along the floor",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-leech-spent",
+   "file": "maw-leech-spent-1x.png",
+   "label": "The channel: it lies stretched out",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-leech-sink",
+   "file": "maw-leech-sink-1x.png",
+   "label": "The channel: drawing back under",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-head",
+   "file": "maw-head-1x.png",
+   "label": "Cistern Steps: the way in and the corbelled slab",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-head-bridge",
+   "file": "maw-head-bridge-1x.png",
+   "label": "Cistern Steps: the broken bridge over the open shaft",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-head-floor",
+   "file": "maw-head-floor-1x.png",
+   "label": "Cistern Steps: fallen to the shaft's floor, the ledges back up",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-foot",
+   "file": "maw-foot-1x.png",
+   "label": "Cistern Steps, foot: the landing and the stair into the water",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-foot-ledges",
+   "file": "maw-foot-ledges-1x.png",
+   "label": "Cistern Steps, foot: over the water on the second ledge",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-foot-lever",
+   "file": "maw-foot-lever-1x.png",
+   "label": "Cistern Steps, foot: at the lever, the cistern full",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-foot-pull",
+   "file": "maw-foot-pull-1x.png",
+   "label": "Cistern Steps, foot: the lever over, the sluice drawing, the water falling",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-foot-dry",
+   "file": "maw-foot-dry-1x.png",
+   "label": "Cistern Steps, foot: dry, the stair bare from the bed to the landing",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-foot-channel",
+   "file": "maw-foot-channel-1x.png",
+   "label": "Cistern Steps, foot: in the channel under the east floor",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-channel",
+   "file": "maw-channel-1x.png",
+   "label": "The Low Channel: the sump and the tallied wall",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-channel-end",
+   "file": "maw-channel-end-1x.png",
+   "label": "The Low Channel: its dry end",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-table",
+   "file": "maw-table-1x.png",
+   "label": "The Offering Table: on the table, under the chutes",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-table-breach",
+   "file": "maw-table-breach-1x.png",
+   "label": "The Offering Table: the breach and its fall",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-table-jaw",
+   "file": "maw-table-jaw-1x.png",
+   "label": "The Offering Table: under the jaw, before the trial's door",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-vault",
+   "file": "maw-vault-1x.png",
+   "label": "The Gullet-Vault: the ribs closing over the pool",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-vault-pool",
+   "file": "maw-vault-pool-1x.png",
+   "label": "The Gullet-Vault: wading the pool",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-vault-ledge",
+   "file": "maw-vault-ledge-1x.png",
+   "label": "The Gullet-Vault: on the east ledge",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-cartway",
+   "file": "maw-cartway-1x.png",
+   "label": "Candle Tiers: the linen cartway's gate on the high bracket",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-cartway-barred",
+   "file": "maw-cartway-barred-1x.png",
+   "label": "Candle Tiers: the cartway barred from the Maw's side",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-arch-barred",
+   "file": "maw-arch-barred-1x.png",
+   "label": "Undercroft: Gluttony's arch barred",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-dormant",
+   "file": "vorag-dormant-1x.png",
+   "label": "The Gullet-Vault before: only the pool",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-circle",
+   "file": "vorag-circle-1x.png",
+   "label": "The reveal: his wake goes once about the pool",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-reveal",
+   "file": "vorag-reveal-1x.png",
+   "label": "The reveal: he comes up slowly, his mouth shut",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-under",
+   "file": "vorag-under-1x.png",
+   "label": "Under the water: the lid tips and the wake",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-bite-tell",
+   "file": "vorag-bite-tell-1x.png",
+   "label": "Long Bite tell: the jaw opening, the place marked",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-bite-fly",
+   "file": "vorag-bite-fly-1x.png",
+   "label": "Long Bite: thrown out over the bank",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-bite",
+   "file": "vorag-bite-1x.png",
+   "label": "Long Bite: the jaw shuts",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-stranded-near",
+   "file": "vorag-stranded-near-1x.png",
+   "label": "Baited at the water's edge: a short stranding",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-stranded",
+   "file": "vorag-stranded-1x.png",
+   "label": "Baited far back: a long stranding",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-lash-tell",
+   "file": "vorag-lash-tell-1x.png",
+   "label": "Tail Lash tell: the tail standing out of the water",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-lash",
+   "file": "vorag-lash-1x.png",
+   "label": "Tail Lash: along the whole bank",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-lashed",
+   "file": "vorag-lashed-1x.png",
+   "label": "Tail Lash punish: the tail lies on the stone",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-lash-pool",
+   "file": "vorag-lash-pool-1x.png",
+   "label": "Tail Lash along the pool",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-retch-tell",
+   "file": "vorag-retch-tell-1x.png",
+   "label": "The Retch tell: the third heave, the marks",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-retch",
+   "file": "vorag-retch-1x.png",
+   "label": "The Retch: old bones in the air",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-land",
+   "file": "vorag-land-1x.png",
+   "label": "The Retch: they land",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-retch-ledge",
+   "file": "vorag-retch-ledge-1x.png",
+   "label": "The Retch at a Vessel on the ledge",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-kneel",
+   "file": "vorag-kneel-1x.png",
+   "label": "Staggered",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-tide",
+   "file": "vorag-tide-1x.png",
+   "label": "Half HP: he beats the bed of the pool",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-tide-in",
+   "file": "vorag-tide-in-1x.png",
+   "label": "The tide over both banks",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-ring",
+   "file": "vorag-ring-1x.png",
+   "label": "The Rising tell: the ring",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-breach",
+   "file": "vorag-breach-1x.png",
+   "label": "The Rising: up through the water",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-fallen",
+   "file": "vorag-fallen-1x.png",
+   "label": "The Rising punish: fallen across the bank",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-draught-tell",
+   "file": "vorag-draught-tell-1x.png",
+   "label": "Great Draught tell: his arms on the lip, his mouth opening",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-draught",
+   "file": "vorag-draught-1x.png",
+   "label": "Great Draught: the hall runs to him",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-gulp",
+   "file": "vorag-gulp-1x.png",
+   "label": "Swallowed",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-spit",
+   "file": "vorag-spit-1x.png",
+   "label": "Thrown up on the bank",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-dry",
+   "file": "vorag-dry-1x.png",
+   "label": "The hall dry: he lies swollen in the empty pool",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-dry-bite",
+   "file": "vorag-dry-bite-1x.png",
+   "label": "The hall dry: a short Bite",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-spill",
+   "file": "vorag-spill-1x.png",
+   "label": "He brings it all up again",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-fall",
+   "file": "vorag-fall-1x.png",
+   "label": "Fallen: he hauls himself half out",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "vorag-defeated",
+   "file": "vorag-defeated-1x.png",
+   "label": "At rest",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-altar-barred",
+   "file": "gluttony-altar-barred-1x.png",
+   "label": "Undercroft: Gluttony's arch barred and chained, its altar cold",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-altar-menu",
+   "file": "gluttony-altar-menu-1x.png",
+   "label": "Gluttony's altar: the choice",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-altar-rite",
+   "file": "gluttony-altar-rite-1x.png",
+   "label": "Gluttony's ritual: the Relic driven home",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-altar-paid",
+   "file": "gluttony-altar-paid-1x.png",
+   "label": "Undercroft: the Censer on the spike, Gluttony's arch open",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-claim-lie",
+   "file": "gluttony-claim-lie-1x.png",
+   "label": "Vorag fallen on the bank, his last line shown",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-claim-gulp",
+   "file": "gluttony-claim-gulp-1x.png",
+   "label": "The claim: the first gulp going up him",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-claim-run",
+   "file": "gluttony-claim-run-1x.png",
+   "label": "The claim: what he swallowed running out of him",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-claim-token",
+   "file": "gluttony-claim-token-1x.png",
+   "label": "The claim: the Supper Token out between his teeth",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-claim-over",
+   "file": "gluttony-claim-over-1x.png",
+   "label": "The claim: the token hanging over the floor",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-claim-late",
+   "file": "gluttony-claim-late-1x.png",
+   "label": "The claim's end: his mouth shut, gone grey",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-claim-far",
+   "file": "gluttony-claim-far-1x.png",
+   "label": "The claim across the water, to the other bank",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-claim-ledge",
+   "file": "gluttony-claim-ledge-1x.png",
+   "label": "The claim up to a Vessel on the west ledge",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-claim-pool",
+   "file": "gluttony-claim-pool-1x.png",
+   "label": "The claim where he fell in the pool",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-spent",
+   "file": "gluttony-spent-1x.png",
+   "label": "The Gullet-Vault after: Vorag spent",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-lock-snap",
+   "file": "gluttony-lock-snap-1x.png",
+   "label": "At the Great Door: Vorag's lock snaps",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-forge-confirm",
+   "file": "gluttony-forge-confirm-1x.png",
+   "label": "The forge's confirmation: the Lamprey Greatsword",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-forge-lay",
+   "file": "gluttony-forge-lay-1x.png",
+   "label": "The forging: the token carried to the anvil",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-forge-blow",
+   "file": "gluttony-forge-blow-1x.png",
+   "label": "The forging: the second blow on the token",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-forge-rise",
+   "file": "gluttony-forge-rise-1x.png",
+   "label": "The forging: the Greatsword rising to the Vessel",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-saint-shut",
+   "file": "gluttony-saint-shut-1x.png",
+   "label": "The Low Channel: the carved saint at the dry end",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-saint-at",
+   "file": "gluttony-saint-at-1x.png",
+   "label": "At the channel's saint: the Up cue",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-saint-draw",
+   "file": "gluttony-saint-draw-1x.png",
+   "label": "Brann's Count drawn out of the wall",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-saint-read",
+   "file": "gluttony-saint-read-1x.png",
+   "label": "Brann's Count, read",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-roland",
+   "file": "gluttony-roland-1x.png",
+   "label": "Sir Roland reads Brann's Count",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "gluttony-card-token",
+   "file": "gluttony-card-token-1x.png",
+   "label": "The inventory: the Supper Token",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-drag",
+   "file": "lamprey-drag-1x.png",
+   "label": "The Greatsword dragged up from behind",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-raise",
+   "file": "lamprey-raise-1x.png",
+   "label": "The Greatsword hauled over",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-over",
+   "file": "lamprey-over-1x.png",
+   "label": "The Greatsword coming down",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-mid",
+   "file": "lamprey-mid-1x.png",
+   "label": "The Greatsword half way",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-land",
+   "file": "lamprey-land-1x.png",
+   "label": "The Greatsword on the floor",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-rest",
+   "file": "lamprey-rest-1x.png",
+   "label": "The Greatsword resting where it fell",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-heave",
+   "file": "lamprey-heave-1x.png",
+   "label": "The Greatsword heaved back",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-left",
+   "file": "lamprey-left-1x.png",
+   "label": "The Greatsword swung left",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-up",
+   "file": "lamprey-up-1x.png",
+   "label": "The Greatsword swung upward",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-air",
+   "file": "lamprey-air-1x.png",
+   "label": "The Greatsword in the air",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-aim",
+   "file": "lamprey-aim-1x.png",
+   "label": "The Greatsword levelled for its bite",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-drink",
+   "file": "lamprey-drink-1x.png",
+   "label": "What the bite drank running back",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-whole",
+   "file": "lamprey-whole-1x.png",
+   "label": "A Ward made whole",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-full",
+   "file": "lamprey-full-1x.png",
+   "label": "The Greatsword four blows after it drank: its groove part filled",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-up-wind",
+   "file": "lamprey-up-wind-1x.png",
+   "label": "The Greatsword drawn down behind for an upward blow",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-bite-air",
+   "file": "lamprey-bite-air-1x.png",
+   "label": "The bite, falling",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-card",
+   "file": "lamprey-card-1x.png",
+   "label": "The Armory: the Lamprey Greatsword",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-ready",
+   "file": "lamprey-ready-1x.png",
+   "label": "The ninth blow: a ring closes on the hand",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-bite",
+   "file": "lamprey-bite-1x.png",
+   "label": "The Greatsword's bite: its mouth run out",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-bite-shut",
+   "file": "lamprey-bite-shut-1x.png",
+   "label": "The bite shut",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-bite-back",
+   "file": "lamprey-bite-back-1x.png",
+   "label": "The mouth drawn back in",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "lamprey-bite-left",
+   "file": "lamprey-bite-left-1x.png",
+   "label": "The bite to the left",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "open-blaze",
+   "file": "open-blaze-1x.png",
+   "label": "All seven locks broken: the medallions blaze",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "open-split",
+   "file": "open-split-1x.png",
+   "label": "The Ring cracks and splits at the seam, light behind it",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "open-swing",
+   "file": "open-swing-1x.png",
+   "label": "The leaves swing in, a half of the Ring on each",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "open-done",
+   "file": "open-done-1x.png",
+   "label": "The Great Door open: the passage and the sealed gate beyond",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "open-read",
+   "file": "open-read-1x.png",
+   "label": "Up at the open Door: its account",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "open-six",
+   "file": "open-six-1x.png",
+   "label": "Six locks broken: the Door stays shut",
+   "width": 640,
+   "height": 360
+  },
+  {
+   "scene": "maw-arch",
+   "file": "maw-arch-2x.png",
+   "label": "Undercroft: Gluttony's arch on the water bridge, the door into the Osseous Maw",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-walk-east",
+   "file": "maw-walk-east-2x.png",
+   "label": "Rib Walk: the arch door and the stair down to the floor",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-walk",
+   "file": "maw-walk-2x.png",
+   "label": "Rib Walk: under the great ribs, the breach behind",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-walk-west",
+   "file": "maw-walk-west-2x.png",
+   "label": "Rib Walk: the linen dock and the cartway's gate",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-crawler-walk",
+   "file": "maw-crawler-walk-2x.png",
+   "label": "Rib Walk: the Rib Crawler on its beat",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-crawler-open",
+   "file": "maw-crawler-open-2x.png",
+   "label": "Rib Walk: the cage springing open",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-crawler-tell",
+   "file": "maw-crawler-tell-2x.png",
+   "label": "Rib Walk: the cage open over the Vessel, its plate the upper lip",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-crawler-snap",
+   "file": "maw-crawler-snap-2x.png",
+   "label": "Rib Walk: the bite, thrown on its teeth",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-crawler-rung",
+   "file": "maw-crawler-rung-2x.png",
+   "label": "Rib Walk: a blow turned by its shut ribs",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-crawler-stuck",
+   "file": "maw-crawler-stuck-2x.png",
+   "label": "Rib Walk: its teeth in the floor, back legs in the air",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-crawler-rise",
+   "file": "maw-crawler-rise-2x.png",
+   "label": "Rib Walk: pulling free",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-leech-under",
+   "file": "maw-leech-under-2x.png",
+   "label": "The channel: the Leech, a ringed hump in the water",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-leech-stir",
+   "file": "maw-leech-stir-2x.png",
+   "label": "The channel: it stirs",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-leech-rise",
+   "file": "maw-leech-rise-2x.png",
+   "label": "The channel: the column coming up through the hump",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-leech-tell",
+   "file": "maw-leech-tell-2x.png",
+   "label": "The channel: it stands, its head drawn back",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-leech-turned",
+   "file": "maw-leech-turned-2x.png",
+   "label": "The channel: a blow slides off its standing hide",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-leech-fall",
+   "file": "maw-leech-fall-2x.png",
+   "label": "The channel: over and down",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-leech-lunge",
+   "file": "maw-leech-lunge-2x.png",
+   "label": "The channel: the lunge along the floor",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-leech-spent",
+   "file": "maw-leech-spent-2x.png",
+   "label": "The channel: it lies stretched out",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-leech-sink",
+   "file": "maw-leech-sink-2x.png",
+   "label": "The channel: drawing back under",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-head",
+   "file": "maw-head-2x.png",
+   "label": "Cistern Steps: the way in and the corbelled slab",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-head-bridge",
+   "file": "maw-head-bridge-2x.png",
+   "label": "Cistern Steps: the broken bridge over the open shaft",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-head-floor",
+   "file": "maw-head-floor-2x.png",
+   "label": "Cistern Steps: fallen to the shaft's floor, the ledges back up",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-foot",
+   "file": "maw-foot-2x.png",
+   "label": "Cistern Steps, foot: the landing and the stair into the water",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-foot-ledges",
+   "file": "maw-foot-ledges-2x.png",
+   "label": "Cistern Steps, foot: over the water on the second ledge",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-foot-lever",
+   "file": "maw-foot-lever-2x.png",
+   "label": "Cistern Steps, foot: at the lever, the cistern full",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-foot-pull",
+   "file": "maw-foot-pull-2x.png",
+   "label": "Cistern Steps, foot: the lever over, the sluice drawing, the water falling",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-foot-dry",
+   "file": "maw-foot-dry-2x.png",
+   "label": "Cistern Steps, foot: dry, the stair bare from the bed to the landing",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-foot-channel",
+   "file": "maw-foot-channel-2x.png",
+   "label": "Cistern Steps, foot: in the channel under the east floor",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-channel",
+   "file": "maw-channel-2x.png",
+   "label": "The Low Channel: the sump and the tallied wall",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-channel-end",
+   "file": "maw-channel-end-2x.png",
+   "label": "The Low Channel: its dry end",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-table",
+   "file": "maw-table-2x.png",
+   "label": "The Offering Table: on the table, under the chutes",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-table-breach",
+   "file": "maw-table-breach-2x.png",
+   "label": "The Offering Table: the breach and its fall",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-table-jaw",
+   "file": "maw-table-jaw-2x.png",
+   "label": "The Offering Table: under the jaw, before the trial's door",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-vault",
+   "file": "maw-vault-2x.png",
+   "label": "The Gullet-Vault: the ribs closing over the pool",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-vault-pool",
+   "file": "maw-vault-pool-2x.png",
+   "label": "The Gullet-Vault: wading the pool",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-vault-ledge",
+   "file": "maw-vault-ledge-2x.png",
+   "label": "The Gullet-Vault: on the east ledge",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-cartway",
+   "file": "maw-cartway-2x.png",
+   "label": "Candle Tiers: the linen cartway's gate on the high bracket",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-cartway-barred",
+   "file": "maw-cartway-barred-2x.png",
+   "label": "Candle Tiers: the cartway barred from the Maw's side",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-arch-barred",
+   "file": "maw-arch-barred-2x.png",
+   "label": "Undercroft: Gluttony's arch barred",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-dormant",
+   "file": "vorag-dormant-2x.png",
+   "label": "The Gullet-Vault before: only the pool",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-circle",
+   "file": "vorag-circle-2x.png",
+   "label": "The reveal: his wake goes once about the pool",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-reveal",
+   "file": "vorag-reveal-2x.png",
+   "label": "The reveal: he comes up slowly, his mouth shut",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-under",
+   "file": "vorag-under-2x.png",
+   "label": "Under the water: the lid tips and the wake",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-bite-tell",
+   "file": "vorag-bite-tell-2x.png",
+   "label": "Long Bite tell: the jaw opening, the place marked",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-bite-fly",
+   "file": "vorag-bite-fly-2x.png",
+   "label": "Long Bite: thrown out over the bank",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-bite",
+   "file": "vorag-bite-2x.png",
+   "label": "Long Bite: the jaw shuts",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-stranded-near",
+   "file": "vorag-stranded-near-2x.png",
+   "label": "Baited at the water's edge: a short stranding",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-stranded",
+   "file": "vorag-stranded-2x.png",
+   "label": "Baited far back: a long stranding",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-lash-tell",
+   "file": "vorag-lash-tell-2x.png",
+   "label": "Tail Lash tell: the tail standing out of the water",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-lash",
+   "file": "vorag-lash-2x.png",
+   "label": "Tail Lash: along the whole bank",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-lashed",
+   "file": "vorag-lashed-2x.png",
+   "label": "Tail Lash punish: the tail lies on the stone",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-lash-pool",
+   "file": "vorag-lash-pool-2x.png",
+   "label": "Tail Lash along the pool",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-retch-tell",
+   "file": "vorag-retch-tell-2x.png",
+   "label": "The Retch tell: the third heave, the marks",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-retch",
+   "file": "vorag-retch-2x.png",
+   "label": "The Retch: old bones in the air",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-land",
+   "file": "vorag-land-2x.png",
+   "label": "The Retch: they land",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-retch-ledge",
+   "file": "vorag-retch-ledge-2x.png",
+   "label": "The Retch at a Vessel on the ledge",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-kneel",
+   "file": "vorag-kneel-2x.png",
+   "label": "Staggered",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-tide",
+   "file": "vorag-tide-2x.png",
+   "label": "Half HP: he beats the bed of the pool",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-tide-in",
+   "file": "vorag-tide-in-2x.png",
+   "label": "The tide over both banks",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-ring",
+   "file": "vorag-ring-2x.png",
+   "label": "The Rising tell: the ring",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-breach",
+   "file": "vorag-breach-2x.png",
+   "label": "The Rising: up through the water",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-fallen",
+   "file": "vorag-fallen-2x.png",
+   "label": "The Rising punish: fallen across the bank",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-draught-tell",
+   "file": "vorag-draught-tell-2x.png",
+   "label": "Great Draught tell: his arms on the lip, his mouth opening",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-draught",
+   "file": "vorag-draught-2x.png",
+   "label": "Great Draught: the hall runs to him",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-gulp",
+   "file": "vorag-gulp-2x.png",
+   "label": "Swallowed",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-spit",
+   "file": "vorag-spit-2x.png",
+   "label": "Thrown up on the bank",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-dry",
+   "file": "vorag-dry-2x.png",
+   "label": "The hall dry: he lies swollen in the empty pool",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-dry-bite",
+   "file": "vorag-dry-bite-2x.png",
+   "label": "The hall dry: a short Bite",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-spill",
+   "file": "vorag-spill-2x.png",
+   "label": "He brings it all up again",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-fall",
+   "file": "vorag-fall-2x.png",
+   "label": "Fallen: he hauls himself half out",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "vorag-defeated",
+   "file": "vorag-defeated-2x.png",
+   "label": "At rest",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-altar-barred",
+   "file": "gluttony-altar-barred-2x.png",
+   "label": "Undercroft: Gluttony's arch barred and chained, its altar cold",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-altar-menu",
+   "file": "gluttony-altar-menu-2x.png",
+   "label": "Gluttony's altar: the choice",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-altar-rite",
+   "file": "gluttony-altar-rite-2x.png",
+   "label": "Gluttony's ritual: the Relic driven home",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-altar-paid",
+   "file": "gluttony-altar-paid-2x.png",
+   "label": "Undercroft: the Censer on the spike, Gluttony's arch open",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-claim-lie",
+   "file": "gluttony-claim-lie-2x.png",
+   "label": "Vorag fallen on the bank, his last line shown",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-claim-gulp",
+   "file": "gluttony-claim-gulp-2x.png",
+   "label": "The claim: the first gulp going up him",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-claim-run",
+   "file": "gluttony-claim-run-2x.png",
+   "label": "The claim: what he swallowed running out of him",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-claim-token",
+   "file": "gluttony-claim-token-2x.png",
+   "label": "The claim: the Supper Token out between his teeth",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-claim-over",
+   "file": "gluttony-claim-over-2x.png",
+   "label": "The claim: the token hanging over the floor",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-claim-late",
+   "file": "gluttony-claim-late-2x.png",
+   "label": "The claim's end: his mouth shut, gone grey",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-claim-far",
+   "file": "gluttony-claim-far-2x.png",
+   "label": "The claim across the water, to the other bank",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-claim-ledge",
+   "file": "gluttony-claim-ledge-2x.png",
+   "label": "The claim up to a Vessel on the west ledge",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-claim-pool",
+   "file": "gluttony-claim-pool-2x.png",
+   "label": "The claim where he fell in the pool",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-spent",
+   "file": "gluttony-spent-2x.png",
+   "label": "The Gullet-Vault after: Vorag spent",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-lock-snap",
+   "file": "gluttony-lock-snap-2x.png",
+   "label": "At the Great Door: Vorag's lock snaps",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-forge-confirm",
+   "file": "gluttony-forge-confirm-2x.png",
+   "label": "The forge's confirmation: the Lamprey Greatsword",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-forge-lay",
+   "file": "gluttony-forge-lay-2x.png",
+   "label": "The forging: the token carried to the anvil",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-forge-blow",
+   "file": "gluttony-forge-blow-2x.png",
+   "label": "The forging: the second blow on the token",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-forge-rise",
+   "file": "gluttony-forge-rise-2x.png",
+   "label": "The forging: the Greatsword rising to the Vessel",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-saint-shut",
+   "file": "gluttony-saint-shut-2x.png",
+   "label": "The Low Channel: the carved saint at the dry end",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-saint-at",
+   "file": "gluttony-saint-at-2x.png",
+   "label": "At the channel's saint: the Up cue",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-saint-draw",
+   "file": "gluttony-saint-draw-2x.png",
+   "label": "Brann's Count drawn out of the wall",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-saint-read",
+   "file": "gluttony-saint-read-2x.png",
+   "label": "Brann's Count, read",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-roland",
+   "file": "gluttony-roland-2x.png",
+   "label": "Sir Roland reads Brann's Count",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "gluttony-card-token",
+   "file": "gluttony-card-token-2x.png",
+   "label": "The inventory: the Supper Token",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-drag",
+   "file": "lamprey-drag-2x.png",
+   "label": "The Greatsword dragged up from behind",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-raise",
+   "file": "lamprey-raise-2x.png",
+   "label": "The Greatsword hauled over",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-over",
+   "file": "lamprey-over-2x.png",
+   "label": "The Greatsword coming down",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-mid",
+   "file": "lamprey-mid-2x.png",
+   "label": "The Greatsword half way",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-land",
+   "file": "lamprey-land-2x.png",
+   "label": "The Greatsword on the floor",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-rest",
+   "file": "lamprey-rest-2x.png",
+   "label": "The Greatsword resting where it fell",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-heave",
+   "file": "lamprey-heave-2x.png",
+   "label": "The Greatsword heaved back",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-left",
+   "file": "lamprey-left-2x.png",
+   "label": "The Greatsword swung left",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-up",
+   "file": "lamprey-up-2x.png",
+   "label": "The Greatsword swung upward",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-air",
+   "file": "lamprey-air-2x.png",
+   "label": "The Greatsword in the air",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-aim",
+   "file": "lamprey-aim-2x.png",
+   "label": "The Greatsword levelled for its bite",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-drink",
+   "file": "lamprey-drink-2x.png",
+   "label": "What the bite drank running back",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-whole",
+   "file": "lamprey-whole-2x.png",
+   "label": "A Ward made whole",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-full",
+   "file": "lamprey-full-2x.png",
+   "label": "The Greatsword four blows after it drank: its groove part filled",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-up-wind",
+   "file": "lamprey-up-wind-2x.png",
+   "label": "The Greatsword drawn down behind for an upward blow",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-bite-air",
+   "file": "lamprey-bite-air-2x.png",
+   "label": "The bite, falling",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-card",
+   "file": "lamprey-card-2x.png",
+   "label": "The Armory: the Lamprey Greatsword",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-ready",
+   "file": "lamprey-ready-2x.png",
+   "label": "The ninth blow: a ring closes on the hand",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-bite",
+   "file": "lamprey-bite-2x.png",
+   "label": "The Greatsword's bite: its mouth run out",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-bite-shut",
+   "file": "lamprey-bite-shut-2x.png",
+   "label": "The bite shut",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-bite-back",
+   "file": "lamprey-bite-back-2x.png",
+   "label": "The mouth drawn back in",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "lamprey-bite-left",
+   "file": "lamprey-bite-left-2x.png",
+   "label": "The bite to the left",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "open-blaze",
+   "file": "open-blaze-2x.png",
+   "label": "All seven locks broken: the medallions blaze",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "open-split",
+   "file": "open-split-2x.png",
+   "label": "The Ring cracks and splits at the seam, light behind it",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "open-swing",
+   "file": "open-swing-2x.png",
+   "label": "The leaves swing in, a half of the Ring on each",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "open-done",
+   "file": "open-done-2x.png",
+   "label": "The Great Door open: the passage and the sealed gate beyond",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "open-read",
+   "file": "open-read-2x.png",
+   "label": "Up at the open Door: its account",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "open-six",
+   "file": "open-six-2x.png",
+   "label": "Six locks broken: the Door stays shut",
+   "width": 1280,
+   "height": 720
+  },
+  {
+   "scene": "maw-arch",
+   "file": "maw-arch-960x540-dpr2.png",
+   "label": "Undercroft: Gluttony's arch on the water bridge, the door into the Osseous Maw",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-walk-east",
+   "file": "maw-walk-east-960x540-dpr2.png",
+   "label": "Rib Walk: the arch door and the stair down to the floor",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-walk",
+   "file": "maw-walk-960x540-dpr2.png",
+   "label": "Rib Walk: under the great ribs, the breach behind",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-walk-west",
+   "file": "maw-walk-west-960x540-dpr2.png",
+   "label": "Rib Walk: the linen dock and the cartway's gate",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-crawler-walk",
+   "file": "maw-crawler-walk-960x540-dpr2.png",
+   "label": "Rib Walk: the Rib Crawler on its beat",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-crawler-open",
+   "file": "maw-crawler-open-960x540-dpr2.png",
+   "label": "Rib Walk: the cage springing open",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-crawler-tell",
+   "file": "maw-crawler-tell-960x540-dpr2.png",
+   "label": "Rib Walk: the cage open over the Vessel, its plate the upper lip",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-crawler-snap",
+   "file": "maw-crawler-snap-960x540-dpr2.png",
+   "label": "Rib Walk: the bite, thrown on its teeth",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-crawler-rung",
+   "file": "maw-crawler-rung-960x540-dpr2.png",
+   "label": "Rib Walk: a blow turned by its shut ribs",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-crawler-stuck",
+   "file": "maw-crawler-stuck-960x540-dpr2.png",
+   "label": "Rib Walk: its teeth in the floor, back legs in the air",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-crawler-rise",
+   "file": "maw-crawler-rise-960x540-dpr2.png",
+   "label": "Rib Walk: pulling free",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-leech-under",
+   "file": "maw-leech-under-960x540-dpr2.png",
+   "label": "The channel: the Leech, a ringed hump in the water",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-leech-stir",
+   "file": "maw-leech-stir-960x540-dpr2.png",
+   "label": "The channel: it stirs",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-leech-rise",
+   "file": "maw-leech-rise-960x540-dpr2.png",
+   "label": "The channel: the column coming up through the hump",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-leech-tell",
+   "file": "maw-leech-tell-960x540-dpr2.png",
+   "label": "The channel: it stands, its head drawn back",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-leech-turned",
+   "file": "maw-leech-turned-960x540-dpr2.png",
+   "label": "The channel: a blow slides off its standing hide",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-leech-fall",
+   "file": "maw-leech-fall-960x540-dpr2.png",
+   "label": "The channel: over and down",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-leech-lunge",
+   "file": "maw-leech-lunge-960x540-dpr2.png",
+   "label": "The channel: the lunge along the floor",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-leech-spent",
+   "file": "maw-leech-spent-960x540-dpr2.png",
+   "label": "The channel: it lies stretched out",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-leech-sink",
+   "file": "maw-leech-sink-960x540-dpr2.png",
+   "label": "The channel: drawing back under",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-head",
+   "file": "maw-head-960x540-dpr2.png",
+   "label": "Cistern Steps: the way in and the corbelled slab",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-head-bridge",
+   "file": "maw-head-bridge-960x540-dpr2.png",
+   "label": "Cistern Steps: the broken bridge over the open shaft",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-head-floor",
+   "file": "maw-head-floor-960x540-dpr2.png",
+   "label": "Cistern Steps: fallen to the shaft's floor, the ledges back up",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-foot",
+   "file": "maw-foot-960x540-dpr2.png",
+   "label": "Cistern Steps, foot: the landing and the stair into the water",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-foot-ledges",
+   "file": "maw-foot-ledges-960x540-dpr2.png",
+   "label": "Cistern Steps, foot: over the water on the second ledge",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-foot-lever",
+   "file": "maw-foot-lever-960x540-dpr2.png",
+   "label": "Cistern Steps, foot: at the lever, the cistern full",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-foot-pull",
+   "file": "maw-foot-pull-960x540-dpr2.png",
+   "label": "Cistern Steps, foot: the lever over, the sluice drawing, the water falling",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-foot-dry",
+   "file": "maw-foot-dry-960x540-dpr2.png",
+   "label": "Cistern Steps, foot: dry, the stair bare from the bed to the landing",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-foot-channel",
+   "file": "maw-foot-channel-960x540-dpr2.png",
+   "label": "Cistern Steps, foot: in the channel under the east floor",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-channel",
+   "file": "maw-channel-960x540-dpr2.png",
+   "label": "The Low Channel: the sump and the tallied wall",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-channel-end",
+   "file": "maw-channel-end-960x540-dpr2.png",
+   "label": "The Low Channel: its dry end",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-table",
+   "file": "maw-table-960x540-dpr2.png",
+   "label": "The Offering Table: on the table, under the chutes",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-table-breach",
+   "file": "maw-table-breach-960x540-dpr2.png",
+   "label": "The Offering Table: the breach and its fall",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-table-jaw",
+   "file": "maw-table-jaw-960x540-dpr2.png",
+   "label": "The Offering Table: under the jaw, before the trial's door",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-vault",
+   "file": "maw-vault-960x540-dpr2.png",
+   "label": "The Gullet-Vault: the ribs closing over the pool",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-vault-pool",
+   "file": "maw-vault-pool-960x540-dpr2.png",
+   "label": "The Gullet-Vault: wading the pool",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-vault-ledge",
+   "file": "maw-vault-ledge-960x540-dpr2.png",
+   "label": "The Gullet-Vault: on the east ledge",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-cartway",
+   "file": "maw-cartway-960x540-dpr2.png",
+   "label": "Candle Tiers: the linen cartway's gate on the high bracket",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-cartway-barred",
+   "file": "maw-cartway-barred-960x540-dpr2.png",
+   "label": "Candle Tiers: the cartway barred from the Maw's side",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "maw-arch-barred",
+   "file": "maw-arch-barred-960x540-dpr2.png",
+   "label": "Undercroft: Gluttony's arch barred",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-dormant",
+   "file": "vorag-dormant-960x540-dpr2.png",
+   "label": "The Gullet-Vault before: only the pool",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-circle",
+   "file": "vorag-circle-960x540-dpr2.png",
+   "label": "The reveal: his wake goes once about the pool",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-reveal",
+   "file": "vorag-reveal-960x540-dpr2.png",
+   "label": "The reveal: he comes up slowly, his mouth shut",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-under",
+   "file": "vorag-under-960x540-dpr2.png",
+   "label": "Under the water: the lid tips and the wake",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-bite-tell",
+   "file": "vorag-bite-tell-960x540-dpr2.png",
+   "label": "Long Bite tell: the jaw opening, the place marked",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-bite-fly",
+   "file": "vorag-bite-fly-960x540-dpr2.png",
+   "label": "Long Bite: thrown out over the bank",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-bite",
+   "file": "vorag-bite-960x540-dpr2.png",
+   "label": "Long Bite: the jaw shuts",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-stranded-near",
+   "file": "vorag-stranded-near-960x540-dpr2.png",
+   "label": "Baited at the water's edge: a short stranding",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-stranded",
+   "file": "vorag-stranded-960x540-dpr2.png",
+   "label": "Baited far back: a long stranding",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-lash-tell",
+   "file": "vorag-lash-tell-960x540-dpr2.png",
+   "label": "Tail Lash tell: the tail standing out of the water",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-lash",
+   "file": "vorag-lash-960x540-dpr2.png",
+   "label": "Tail Lash: along the whole bank",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-lashed",
+   "file": "vorag-lashed-960x540-dpr2.png",
+   "label": "Tail Lash punish: the tail lies on the stone",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-lash-pool",
+   "file": "vorag-lash-pool-960x540-dpr2.png",
+   "label": "Tail Lash along the pool",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-retch-tell",
+   "file": "vorag-retch-tell-960x540-dpr2.png",
+   "label": "The Retch tell: the third heave, the marks",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-retch",
+   "file": "vorag-retch-960x540-dpr2.png",
+   "label": "The Retch: old bones in the air",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-land",
+   "file": "vorag-land-960x540-dpr2.png",
+   "label": "The Retch: they land",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-retch-ledge",
+   "file": "vorag-retch-ledge-960x540-dpr2.png",
+   "label": "The Retch at a Vessel on the ledge",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-kneel",
+   "file": "vorag-kneel-960x540-dpr2.png",
+   "label": "Staggered",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-tide",
+   "file": "vorag-tide-960x540-dpr2.png",
+   "label": "Half HP: he beats the bed of the pool",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-tide-in",
+   "file": "vorag-tide-in-960x540-dpr2.png",
+   "label": "The tide over both banks",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-ring",
+   "file": "vorag-ring-960x540-dpr2.png",
+   "label": "The Rising tell: the ring",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-breach",
+   "file": "vorag-breach-960x540-dpr2.png",
+   "label": "The Rising: up through the water",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-fallen",
+   "file": "vorag-fallen-960x540-dpr2.png",
+   "label": "The Rising punish: fallen across the bank",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-draught-tell",
+   "file": "vorag-draught-tell-960x540-dpr2.png",
+   "label": "Great Draught tell: his arms on the lip, his mouth opening",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-draught",
+   "file": "vorag-draught-960x540-dpr2.png",
+   "label": "Great Draught: the hall runs to him",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-gulp",
+   "file": "vorag-gulp-960x540-dpr2.png",
+   "label": "Swallowed",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-spit",
+   "file": "vorag-spit-960x540-dpr2.png",
+   "label": "Thrown up on the bank",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-dry",
+   "file": "vorag-dry-960x540-dpr2.png",
+   "label": "The hall dry: he lies swollen in the empty pool",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-dry-bite",
+   "file": "vorag-dry-bite-960x540-dpr2.png",
+   "label": "The hall dry: a short Bite",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-spill",
+   "file": "vorag-spill-960x540-dpr2.png",
+   "label": "He brings it all up again",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-fall",
+   "file": "vorag-fall-960x540-dpr2.png",
+   "label": "Fallen: he hauls himself half out",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "vorag-defeated",
+   "file": "vorag-defeated-960x540-dpr2.png",
+   "label": "At rest",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-altar-barred",
+   "file": "gluttony-altar-barred-960x540-dpr2.png",
+   "label": "Undercroft: Gluttony's arch barred and chained, its altar cold",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-altar-menu",
+   "file": "gluttony-altar-menu-960x540-dpr2.png",
+   "label": "Gluttony's altar: the choice",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-altar-rite",
+   "file": "gluttony-altar-rite-960x540-dpr2.png",
+   "label": "Gluttony's ritual: the Relic driven home",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-altar-paid",
+   "file": "gluttony-altar-paid-960x540-dpr2.png",
+   "label": "Undercroft: the Censer on the spike, Gluttony's arch open",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-claim-lie",
+   "file": "gluttony-claim-lie-960x540-dpr2.png",
+   "label": "Vorag fallen on the bank, his last line shown",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-claim-gulp",
+   "file": "gluttony-claim-gulp-960x540-dpr2.png",
+   "label": "The claim: the first gulp going up him",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-claim-run",
+   "file": "gluttony-claim-run-960x540-dpr2.png",
+   "label": "The claim: what he swallowed running out of him",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-claim-token",
+   "file": "gluttony-claim-token-960x540-dpr2.png",
+   "label": "The claim: the Supper Token out between his teeth",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-claim-over",
+   "file": "gluttony-claim-over-960x540-dpr2.png",
+   "label": "The claim: the token hanging over the floor",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-claim-late",
+   "file": "gluttony-claim-late-960x540-dpr2.png",
+   "label": "The claim's end: his mouth shut, gone grey",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-claim-far",
+   "file": "gluttony-claim-far-960x540-dpr2.png",
+   "label": "The claim across the water, to the other bank",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-claim-ledge",
+   "file": "gluttony-claim-ledge-960x540-dpr2.png",
+   "label": "The claim up to a Vessel on the west ledge",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-claim-pool",
+   "file": "gluttony-claim-pool-960x540-dpr2.png",
+   "label": "The claim where he fell in the pool",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-spent",
+   "file": "gluttony-spent-960x540-dpr2.png",
+   "label": "The Gullet-Vault after: Vorag spent",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-lock-snap",
+   "file": "gluttony-lock-snap-960x540-dpr2.png",
+   "label": "At the Great Door: Vorag's lock snaps",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-forge-confirm",
+   "file": "gluttony-forge-confirm-960x540-dpr2.png",
+   "label": "The forge's confirmation: the Lamprey Greatsword",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-forge-lay",
+   "file": "gluttony-forge-lay-960x540-dpr2.png",
+   "label": "The forging: the token carried to the anvil",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-forge-blow",
+   "file": "gluttony-forge-blow-960x540-dpr2.png",
+   "label": "The forging: the second blow on the token",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-forge-rise",
+   "file": "gluttony-forge-rise-960x540-dpr2.png",
+   "label": "The forging: the Greatsword rising to the Vessel",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-saint-shut",
+   "file": "gluttony-saint-shut-960x540-dpr2.png",
+   "label": "The Low Channel: the carved saint at the dry end",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-saint-at",
+   "file": "gluttony-saint-at-960x540-dpr2.png",
+   "label": "At the channel's saint: the Up cue",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-saint-draw",
+   "file": "gluttony-saint-draw-960x540-dpr2.png",
+   "label": "Brann's Count drawn out of the wall",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-saint-read",
+   "file": "gluttony-saint-read-960x540-dpr2.png",
+   "label": "Brann's Count, read",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-roland",
+   "file": "gluttony-roland-960x540-dpr2.png",
+   "label": "Sir Roland reads Brann's Count",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "gluttony-card-token",
+   "file": "gluttony-card-token-960x540-dpr2.png",
+   "label": "The inventory: the Supper Token",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-drag",
+   "file": "lamprey-drag-960x540-dpr2.png",
+   "label": "The Greatsword dragged up from behind",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-raise",
+   "file": "lamprey-raise-960x540-dpr2.png",
+   "label": "The Greatsword hauled over",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-over",
+   "file": "lamprey-over-960x540-dpr2.png",
+   "label": "The Greatsword coming down",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-mid",
+   "file": "lamprey-mid-960x540-dpr2.png",
+   "label": "The Greatsword half way",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-land",
+   "file": "lamprey-land-960x540-dpr2.png",
+   "label": "The Greatsword on the floor",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-rest",
+   "file": "lamprey-rest-960x540-dpr2.png",
+   "label": "The Greatsword resting where it fell",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-heave",
+   "file": "lamprey-heave-960x540-dpr2.png",
+   "label": "The Greatsword heaved back",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-left",
+   "file": "lamprey-left-960x540-dpr2.png",
+   "label": "The Greatsword swung left",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-up",
+   "file": "lamprey-up-960x540-dpr2.png",
+   "label": "The Greatsword swung upward",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-air",
+   "file": "lamprey-air-960x540-dpr2.png",
+   "label": "The Greatsword in the air",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-aim",
+   "file": "lamprey-aim-960x540-dpr2.png",
+   "label": "The Greatsword levelled for its bite",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-drink",
+   "file": "lamprey-drink-960x540-dpr2.png",
+   "label": "What the bite drank running back",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-whole",
+   "file": "lamprey-whole-960x540-dpr2.png",
+   "label": "A Ward made whole",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-full",
+   "file": "lamprey-full-960x540-dpr2.png",
+   "label": "The Greatsword four blows after it drank: its groove part filled",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-up-wind",
+   "file": "lamprey-up-wind-960x540-dpr2.png",
+   "label": "The Greatsword drawn down behind for an upward blow",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-bite-air",
+   "file": "lamprey-bite-air-960x540-dpr2.png",
+   "label": "The bite, falling",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-card",
+   "file": "lamprey-card-960x540-dpr2.png",
+   "label": "The Armory: the Lamprey Greatsword",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-ready",
+   "file": "lamprey-ready-960x540-dpr2.png",
+   "label": "The ninth blow: a ring closes on the hand",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-bite",
+   "file": "lamprey-bite-960x540-dpr2.png",
+   "label": "The Greatsword's bite: its mouth run out",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-bite-shut",
+   "file": "lamprey-bite-shut-960x540-dpr2.png",
+   "label": "The bite shut",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-bite-back",
+   "file": "lamprey-bite-back-960x540-dpr2.png",
+   "label": "The mouth drawn back in",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "lamprey-bite-left",
+   "file": "lamprey-bite-left-960x540-dpr2.png",
+   "label": "The bite to the left",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "open-blaze",
+   "file": "open-blaze-960x540-dpr2.png",
+   "label": "All seven locks broken: the medallions blaze",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "open-split",
+   "file": "open-split-960x540-dpr2.png",
+   "label": "The Ring cracks and splits at the seam, light behind it",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "open-swing",
+   "file": "open-swing-960x540-dpr2.png",
+   "label": "The leaves swing in, a half of the Ring on each",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "open-done",
+   "file": "open-done-960x540-dpr2.png",
+   "label": "The Great Door open: the passage and the sealed gate beyond",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "open-read",
+   "file": "open-read-960x540-dpr2.png",
+   "label": "Up at the open Door: its account",
+   "width": 960,
+   "height": 540
+  },
+  {
+   "scene": "open-six",
+   "file": "open-six-960x540-dpr2.png",
+   "label": "Six locks broken: the Door stays shut",
+   "width": 960,
+   "height": 540
+  }
+ ]
+}

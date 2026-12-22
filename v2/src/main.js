@@ -138,6 +138,11 @@ function start() {
   let bossShown = "";
   // The claim banner: the Keeper's Remembrance named as it rises to the Vessel (3.7).
   let claimShown = "";
+  // The first use of the banner's lettering costs the browser one 50-85 ms frame, which would fall in the middle
+  // of a claim. So it is laid out once as the page loads, too faint to see.
+  claimHead.textContent = "Remembrance claimed"; claimName.textContent = "Remembrance · Forged";
+  claimBox.style.opacity = "0.01"; claimBox.hidden = false;
+  setTimeout(() => { if (!claimShown) claimBox.hidden = true; }, 400);
   // The same banner names what the forge made as it rises to the Vessel (3.8).
   function renderClaim() {
     const c = game.claim, f = game.forging;

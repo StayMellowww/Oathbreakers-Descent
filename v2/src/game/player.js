@@ -14,6 +14,9 @@ const POGO_SIDE_GRACE = scaleLegacy(6);
 const STRIDE_PER_PIXEL = .27 / scaleLegacy(1);
 const STEP_CUTOFF = scaleLegacy(.01);
 
+// How long a parry goes on turning blockable blows from the side it faced (Milestone 4.10, wing review).
+export const PARRY_TICKS = 18;
+
 export class Player {
   constructor(state, cue = () => {}, report = () => {}) {
     this.state = state;
@@ -89,8 +92,12 @@ export class Player {
   hurt(amount,from,blockable=true) {
     if(amount<=0)return false;
     const a=this.action;
+    // The rest of a blow already turned: it stays on the Vessel for up to 16 ticks, and none of them may hurt.
+    // Unbroken contact is one blow even as it passes through (Malakor's wave); after a gap, only the side faced is safe.
+    const t=this.turned;
+    if(blockable&&t&&this.tick<t.until&&(this.tick-t.at<=1||(Math.sign(from-this.x)||t.face)===t.face)){t.at=this.tick;return false;}
     if(blockable&&a?.kind==="guard"&&a.age>=4&&a.age<=10&&!a.caught&&Math.sign(from-this.x)===a.face){
-      a.caught=true;this.soul=Math.min(caps(this.state).soul,this.soul+4);
+      a.caught=true;this.turned={face:a.face,at:this.tick,until:this.tick+PARRY_TICKS};this.soul=Math.min(caps(this.state).soul,this.soul+4);
       this.impact=Math.max(this.impact,10);this.impactX=Math.sign(from-this.x);this.impactY=0;
       this.hitStopMs=Math.max(this.hitStopMs,85);this.cue("parry");return "parry";
     }

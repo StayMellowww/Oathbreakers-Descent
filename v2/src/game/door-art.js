@@ -6,9 +6,9 @@
 // locks are the game's dark iron padlocks, never gold. Everything shown comes from the save (door.js).
 import { RELICS } from "./armory.js";
 import { GREAT_DOOR, OPENING, doorState, medallionPosition, openingPhase } from "./door.js";
-import { LOCK, RELIC_GLOW, RING, lockPosition, ringBand, ringLocks, socketPosition } from "./ring-art.js";
+import { LOCK, RELIC_GLOW, RING, lockPosition, ringBand, ringIron, ringLocks, socketPosition } from "./ring-art.js";
 import { arch, archSpans, banner, chain, hash, IRON, STONE } from "./materials.js";
-import { candleCluster } from "./hub-detail.js";
+import { cacheOrdered, candleCluster } from "./hub-detail.js";
 
 const WOOD = [0.17, 0.10, 0.11], WOOD_DARK = [0.09, 0.055, 0.07], WOOD_LIGHT = [0.25, 0.15, 0.16];
 const WALL = [0.12, 0.115, 0.20], WALL_DARK = [0.075, 0.07, 0.13], WALL_LIGHT = [0.19, 0.18, 0.30];
@@ -455,7 +455,10 @@ export function paintGreatDoor(rect, game, tick) {
   const ph = doorState(game).open ? { blaze: 1, split: 1, swing: 1 } : game.opening ? openingPhase(game.opening.age) : null;
   const k = ph ? 1 - (1 - OPENING.leaf) * ph.swing : 1, apart = ph ? Math.round(ph.split * 4) : 0;
   if (ph && ph.swing > 0) passage(rect, ph.swing);
-  leaves(k < 1 ? onLeaves(rect, k) : rect);
+  // Shut or standing open, the leaves and the Ring's iron never change: drawn once, then replayed. Only the opening redraws them.
+  const still = !ph ? "shut" : ph.swing === 1 && ph.split === 1 ? "open" : null;
+  const kept = (part, build) => (still ? cacheOrdered(rect, `door:${part}:${still}`, build) : build(rect));
+  kept("leaves", rect => leaves(k < 1 ? onLeaves(rect, k) : rect));
   // Each turned leaf's free edge, lit: the thickness of the plank door catching the hall's light.
   if (k < 1) for (const s of [-1, 1]) {
     const { x: dx, feet: df, half, height } = GREAT_DOOR, hinge = dx + s * half, fx = Math.round(hinge + (dx - hinge) * k);
@@ -477,7 +480,8 @@ export function paintGreatDoor(rect, game, tick) {
   if (breaking && breaking.age >= LOCK.shake + FALL) fallen.add(breaking.wing);
   lockChains(rect, fallen, tick, breaking);
   const onRing = ph ? onLeaves(rect, k, apart, 0.1) : rect;
-  ringBand(onRing, sockets, tick, ring, false);
+  kept("ring", rect => ringIron(ph ? onLeaves(rect, k, apart, 0.1) : rect, ring));
+  ringBand(onRing, sockets, tick, ring, false, false);
   // Split, each half of the band gets a lit inner rim and a dark outer edge, so it reads as an iron arc
   // on its turned leaf (not a dark band lost on dark wood).
   if (ph && ph.split > 0) {

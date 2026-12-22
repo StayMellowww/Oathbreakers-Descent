@@ -11,6 +11,7 @@ import { newCampaign } from "../src/engine/storage.js";
 import { CLAIM } from "../src/game/altar.js";
 import { RELICS } from "../src/game/armory.js";
 import { drawAurelia } from "../src/game/aurelia-art.js";
+const partOf = item => item.at.claim === null ? item.at.room : `${item.at.room}, the claim`;
 function statistics(values) {
   if (values.length === 0) return null;
   const sorted = [...values].sort((a, b) => a - b);
@@ -729,6 +730,11 @@ export function installVerification({ game, renderer, clock, audio, test }) {
             // Where each of them fell, so a hitch can be traced.
             slow: intervals.flatMap((ms, i) => ms >= 25 ? [{ ms, cpuMs: frames[i].cpuMs, before: capture[i].cpuMs, ...frames[i].at }] : []),
             cpuMs: statistics(frames.map(item => item.cpuMs)),
+            // A claim ends at the Great Door, so its run is mostly another room's: each room, and the claim itself, on its own.
+            parts: Object.fromEntries([...new Set(frames.map(partOf))].map(part => {
+              const items = frames.filter(item => partOf(item) === part), ids = new Set(items.map(item => item.drawing.frame));
+              return [part, { frames: items.length, cpuMs: statistics(items.map(item => item.cpuMs)), gpuMs: statistics(timed.filter(item => ids.has(item.frame)).map(item => item.gpuMs)) }];
+            })),
             simulationMs: statistics(frames.map(item => item.simulationMs)),
             gpuMs: statistics(timed.map(item => item.gpuMs)),
             gpuTimingAvailable: renderer.gpuTimingAvailable, gpuSampleCount: timed.length,

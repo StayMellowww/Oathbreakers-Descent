@@ -35,7 +35,7 @@ export function waterFor(camX) {
   if (waterList.length > 4 && !waterFor.warned) { waterFor.warned = true; console.warn(`${waterList.length} water regions; the renderer keeps 4`); }
   return waterList.map(([a, b, l, k]) => [a - camX, b - camX, l, k]).filter(w => w[1] > 0 && w[0] < 640);
 }
-const BUCKET = 64, caches = new WeakMap(), shared = new Map();
+const BUCKET = 64, caches = new WeakMap(), shared = new Map(), ordered = new Map();
 function record(build) {
   const buckets = new Map(), wide = [], items = [];
   let last = null, lastKey = "";
@@ -55,7 +55,7 @@ function record(build) {
     if (Math.floor((x + w - 1) / BUCKET) !== b) wide.push([x, y, w, h, c, m]);
     else (buckets.get(b) ?? buckets.set(b, []).get(b)).push([x, y, w, h, c, m]);
   }
-  return { buckets, wide };
+  return { buckets, wide, items };
 }
 function replay(rect, store, { buckets, wide }, scale = 1) {
   const x0 = viewX0 * scale, x1 = viewX1 + viewX0 * (scale - 1);
@@ -75,6 +75,14 @@ function cached(rect, room, key, build, scale = 1) {
 export const cacheLayer = (rect, room, key, build, scale = 1) => cached(rect, room, key, build, scale);
 export const viewLeft = (scale = 1) => viewX0 * scale;
 export const cacheShared = (rect, key, build) => cachedShared(rect, key, build);
+// As cacheShared, but replayed strictly in the order it was drawn, for work that paints over itself.
+export function cacheOrdered(rect, key, build) {
+  if (!ordered.has(key)) {
+    const { items } = record(build);
+    ordered.set(key, items);
+  }
+  for (const q of ordered.get(key)) if (q[0] < viewX1 && q[0] + q[2] > viewX0) rect(q[0], q[1], q[2], q[3], q[4], q[5]);
+}
 function cachedShared(rect, key, build) {
   if (!shared.has(key)) shared.set(key, record(build));
   replay(rect, shared, shared.get(key));

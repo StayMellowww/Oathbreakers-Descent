@@ -261,20 +261,9 @@ function ironFence(rect, x0, x1, feet) {
   }
 }
 
-// The Ring's iron band and its seven sockets, centred on `at`; `stand` adds the crossing's legs and plinth.
-export function ringBand(rect, filled, tick, at = RING, stand = at === RING) {
-  const { outer, inner } = RING, { x, y } = at;
-  const mid = (outer + inner) / 2, half = (outer - inner) / 2;
-  const m = { z: 0.22, o: 1 };
-  // Stand: two splayed legs and a plinth on the deck.
-  if (stand) {
-    for (const side of [-1, 1]) {
-      for (let j = 0; j < 30; j++) rect(x + side * (14 + j * 0.45) - 1, y + 28 + j, 3, 1, IRON.base, m);
-    }
-    rect(x - 16, 274, 32, 6, STONE.base, m);
-    rect(x - 16, 274, 32, 1, STONE.lip, { ...m, ny: -0.85 });
-  }
-  // Iron band with radial normals: outer half faces out, inner half faces in.
+// The iron band alone, with radial normals: outer half faces out, inner half faces in.
+export function ringIron(rect, { x, y }) {
+  const { outer, inner } = RING, mid = (outer + inner) / 2, half = (outer - inner) / 2, m = { z: 0.22, o: 1 };
   for (let dy = -outer; dy <= outer; dy++) {
     let run = null;
     const flush = () => { if (run) rect(run.x, y + dy, run.w, 1, run.c, run.m); run = null; };
@@ -293,6 +282,21 @@ export function ringBand(rect, filled, tick, at = RING, stand = at === RING) {
     }
     flush();
   }
+}
+
+// The Ring's iron band and its seven sockets, centred on `at`; `stand` adds the crossing's legs and plinth.
+export function ringBand(rect, filled, tick, at = RING, stand = at === RING, iron = true) {
+  const { x, y } = at;
+  const m = { z: 0.22, o: 1 };
+  // Stand: two splayed legs and a plinth on the deck.
+  if (stand) {
+    for (const side of [-1, 1]) {
+      for (let j = 0; j < 30; j++) rect(x + side * (14 + j * 0.45) - 1, y + 28 + j, 3, 1, IRON.base, m);
+    }
+    rect(x - 16, 274, 32, 6, STONE.base, m);
+    rect(x - 16, 274, 32, 1, STONE.lip, { ...m, ny: -0.85 });
+  }
+  if (iron) ringIron(rect, at);
   // Seven sockets: an iron collar each, glowing with the Relic sacrificed into it.
   RELICS.forEach((relic, i) => {
     const s = socketPosition(i, at);
