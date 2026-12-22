@@ -34,7 +34,7 @@ Roland's `ROLAND_COUNTERSIGN` was written but never shown. He now says it after 
 
 ## The verifier
 
-Its sections now run in worker threads, and each practised clear is its own job (`seeded.mjs`). `--serial` runs them in order; `--times` prints the slowest. New: Focus's wait, and careless play with each of the eight weapons.
+Its sections now run in worker threads, and each practised clear is its own job (`seeded.mjs`). `--serial` runs them in order; `--times` prints the slowest. On the same code, run side by side, the two ways gave byte-identical results and logs (2026-12-22): about 25 minutes in order, about 5 in parallel. New: Focus's wait, and careless play with each of the eight weapons.
 
 ## Limits
 
