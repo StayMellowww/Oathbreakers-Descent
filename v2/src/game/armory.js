@@ -21,7 +21,7 @@ export const ECHO_FRAME = 22;
 
 export function shadowThrust(x,y,face,power,up=false){
   return {kind:"echo",id:6,x,y,face,power,angle:up?-Math.PI/2:face<0?Math.PI:0,
-    age:0,life:ECHO_FRAME+6,factor:.35,hits:new Set()};
+    age:0,life:ECHO_FRAME+6,factor:WEAPONS[6].echo,hits:new Set()};
 }
 
 export const WEAPONS = [
@@ -31,7 +31,7 @@ export const WEAPONS = [
   { name: "Lamprey Greatsword", frames:[10,6,18], technique:[10,1,18], shape:"greatsword", range:px(28), angles:[-100,65], power:1.60, soul:9, pogo:1.20, hitStopMs:85, cue:"greatsword", effect:"Ichor-leech bite" },
   { name: "Sanctuary Bell-Staff", frames:[6,5,12], technique:[8,1,15], shape:"staff", range:px(26), angles:[-15,15], power:0.95, soul:7, pogo:1.05, hitStopMs:45, cue:"bell", effect:"Lingering ground chime" },
   { name: "Aureate Chakram", frames:[5,5,10], technique:[6,1,12], shape:"disc", range:px(17), angles:[-80,70], power:0.85, soul:6, pogo:1.25, hitStopMs:45, cue:"blade", effect:"Returning chakram and aerial pogo-kick" },
-  { name: "Mirage Twin-Spear", frames:[5,4,11], technique:[7,1,14], shape:"spear", range:px(30), angles:[0,0], power:0.80, soul:6, pogo:1.10, hitStopMs:45, cue:"blade", effect:"Delayed shadow thrust" },
+  { name: "Mirage Twin-Spear", frames:[5,4,11], technique:[7,1,14], shape:"spear", range:px(30), angles:[0,0], power:0.80, soul:6, pogo:1.10, echo:0.35, hitStopMs:45, cue:"blade", effect:"Delayed shadow thrust" },
   { name: "Cinder-Thorn Scythe", frames:[8,7,14], technique:[8,1,16], shape:"hook", range:px(30), angles:[-110,70], power:1.25, soul:7, pogo:1.15, hitStopMs:85, cue:"whip", effect:"Lingering fire ring", inner:px(6) },
 ];
 
@@ -164,7 +164,7 @@ export function moveTechnique(e, body, map) {
   let collision = null;
   if(e.kind==="echo"){
     if(e.age<ECHO_FRAME||e.age>=ECHO_FRAME+3)return null;
-    const length = px(30);
+    const length = WEAPONS[6].range;
     return capsule(e.x,e.y,e.x+length*Math.cos(e.angle),e.y+length*Math.sin(e.angle),px(3));
   }
   if (e.kind === "fireRing") {

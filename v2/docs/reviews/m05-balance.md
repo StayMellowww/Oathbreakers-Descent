@@ -38,6 +38,8 @@ Its sections now run in worker threads, and each practised clear is its own job 
 
 ## Limits
 
+- **Corrected by [5.4b](m05-weapons.md):** this player strikes from 30 px with every weapon, which flatters the long ones and starves the short.
+
 - The careless player is a script. No careful player has been measured with the wait.
 - The Twin-Spear still beats Midas-Vane in 20 careless fights of 20, Malakor in 19 and Obediah in 14.
 - Nothing on screen shows that Focus is waiting.

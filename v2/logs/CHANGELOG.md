@@ -1080,3 +1080,4 @@
 - The owner approved 5.4 and the finale in two fights (2026-12-22). [STORY](../docs/design/STORY.md) gains the empty places, and [M5-BUILD](../docs/design/M5-BUILD.md) the new order. 5.4c started.
 - 5.4c built, awaiting the owner: the Ascent, his stage, the six platforms and the climb in grey (`ascent.js`, `ascent-art.js`, `tools/ascent-routes.mjs`); the camera follows vertically in rooms taller than a screen; Relics return in practice; practice rooms refused in saves. [Review](../docs/reviews/m05-finale-in-grey.md)
 - The owner approved 5.4c for the time being, unplayed (2026-12-22). 5.4b, the weapon review, started.
+- 5.4b measured: `tools/weapon-review.mjs` compares all eight weapons at their own reach and at full strength, correcting 5.1. Trial links for the Twin-Spear and Chain-Whip; normal play unchanged. [Review](../docs/reviews/m05-weapons.md)
