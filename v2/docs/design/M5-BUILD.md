@@ -91,3 +91,22 @@ A rough figure, **not a request**. Each batch comes with its own itemized estima
 | 5.11 About 30 effects and room beds, two candidates each | $0.002 a second | $0.50 |
 | 5.12 The betrayal panel | 4 images | $0.16 |
 | **Total** | | **about $4.40** |
+
+## FAL estimate for 5.11 (rates checked 2026-12-22)
+
+**Awaiting the owner's approval.** These ship in the game, like the earlier sounds (`assets/audio/README.md`). ElevenLabs Music v2.5 at $0.60 a minute, ElevenLabs Sound Effects v3 at $0.002 a second. Two candidates of each effect and bed, one take of each piece of music.
+
+| Subject | Count | Length | Subtotal |
+| --- | --- | --- | --- |
+| Vespera's theme: grief and duty, a solo voice over strings, lifting for her second phase; looping | 1 | 90 s | $0.90 |
+| Nehushtar's theme: a false hymn, organ, brass and choir, lifting when the stage breaks; looping | 1 | 120 s | $1.20 |
+| Ending A: two voices far away, then quiet | 1 | 45 s | $0.45 |
+| Ending B: rain giving way, warm strings and a small bell; from the road on | 1 | 60 s | $0.60 |
+| Vespera: the lance thrown, the lance sticking, the cuts, her landing, the wings barring, the ground burning, the chain tight, the haul, a throw, the stagger (3 s each); the collar breaking, her death (5 s each) | 12 x 2 | 80 s | $0.16 |
+| Nehushtar: gathering, a ray, the blades, a brand, a clock-hand wall, the curtain, the coin, the teeth, the stagger, a phase's end, the last cut (3 s each); the gate bent, the wings torn off, six wings opening, the floor going, the stage breaking, the seven hands, the void rising, his going (5 s each) | 19 x 2 | 146 s | $0.29 |
+| A Relic coming home, a stone taking shape, a blow of two Wards (3 s each) | 3 x 2 | 18 s | $0.04 |
+| The Ring breaking, the gate shutting for good (5 s each) | 2 x 2 | 20 s | $0.04 |
+| Room beds: the passage and Vespera's hall; the sky over the void; the rain outside (30 s each) | 3 x 2 | 180 s | $0.36 |
+| **Total** | 4 pieces, 78 candidates | | **about $4.04** |
+
+The first figure for this step was $3.50. The pieces come to 5 min 15 s, not 5 minutes, and the finale grew by the tearing-out, the six stones and the climb. Every tell stays procedural, for exact timing. Any remake is a new request.

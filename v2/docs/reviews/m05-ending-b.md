@@ -1,6 +1,6 @@
 # 5.10: Ending B, Oathbreaker
 
-**Awaiting the owner's approval.** Built from [the story](../design/STORY.md) and the locked picture `refs/locked/outside-rain.png`. Nothing was bought.
+**Approved by the owner (2026-12-22), unpushed at their request.** Built from [the story](../design/STORY.md) and the locked picture `refs/locked/outside-rain.png`. Nothing was bought.
 
 ![Every scene](m05/ending-b/sheet.png)
 
