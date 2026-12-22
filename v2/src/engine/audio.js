@@ -26,7 +26,11 @@ export const SAMPLES = ["swing-1", "swing-2", "anvil-1", "anvil-2", "door", "lan
   // 4.9f: the Ruby Sanctum and Ignis (see RECORDED; every tell, her call and her weeping stay procedural).
   "ignis-swing", "ignis-light", "ignis-hands", "ignis-cry", "ignis-bell", "ignis-hush", "ignis-stagger", "ignis-open",
   "ignis-defeat", "ignis-seal", "penitent-slam", "censer-swing",
-  "bed-sanctum", "music-ignis", "music-ignis-lift"];
+  "bed-sanctum", "music-ignis", "music-ignis-lift",
+  // 4.10f: the Osseous Maw, Vorag and the Lamprey Greatsword (see RECORDED; every tell and his small water sounds stay procedural).
+  "vorag-bite", "vorag-lash", "vorag-retch", "vorag-breach", "vorag-fall", "vorag-draught", "vorag-swallow", "vorag-stagger",
+  "vorag-tide", "vorag-defeat", "vorag-seal", "crawler-snap", "leech-lunge", "cistern-drain", "greatsword", "lamprey-drink",
+  "bed-maw", "music-vorag", "music-vorag-lift"];
 // Each hub room's ambience bed and its level (the walks are recorded hotter: open wind and falls).
 export const BEDS = {
   ring: { name: "bed-narthex", level: 0.9 },
@@ -79,7 +83,15 @@ export const BEDS = {
   "votive-niche": { name: "bed-sanctum", level: 0.75 },
   "pyre-altar": { name: "bed-sanctum", level: 0.75 },
   "heart-forge": { name: "bed-sanctum", level: 0.6 },
+  // The Osseous Maw (4.10f): slow water in stone channels, far drips, hollow wind through the great ribs.
+  "rib-walk": { name: "bed-maw", level: 0.75 },
+  "cistern-steps": { name: "bed-maw", level: 0.75 },
+  "cistern-steps-foot": { name: "bed-maw", level: 0.75 },
+  "low-channel": { name: "bed-maw", level: 0.75 },
+  "offering-table": { name: "bed-maw", level: 0.75 },
+  "gullet-vault": { name: "bed-maw", level: 0.6 },
 };
+export const AMBIENCE = 0.7;      // the beds' bus
 export const BED_FADE = 1.2;      // seconds to crossfade between rooms' beds
 export const ANVIL_REACH = 520;   // px: beyond this Cassian's anvil is not heard
 // Music (owner, 2026-12-06; ElevenLabs Music v2.5): the title theme loops over the prologue and
@@ -100,6 +112,9 @@ export const MUSIC_BOSS = {
   // Hers lifts as the great heart opens, and stops for each Hush (4.9f): `hush` is the seconds it takes
   // to fall silent, inside the Hush's tell. After it the lift begins again from its first beat.
   ignis: { name: "music-ignis", level: 0.55, fadeIn: 1.5, fadeOut: 4, hush: 0.5, lift: { name: "music-ignis-lift", level: 0.55, cross: 0.4 } },
+  // His lifts as the tide comes in, and stops for the Great Draught (4.10f). `still` takes the room's bed with
+  // it, so that nothing is heard but the one long breath.
+  vorag: { name: "music-vorag", level: 0.55, fadeIn: 1.5, fadeOut: 4, hush: 0.5, still: true, lift: { name: "music-vorag-lift", level: 0.55, cross: 0.4 } },
 };
 // Cues with a recorded file (3.9): [level, rate jitter], the jitter on cues that repeat in a fight.
 // Until the file is decoded, or if it fails to load, the cue's FOLEY voice plays instead.
@@ -131,6 +146,12 @@ export const RECORDED = {
   "ignis-swing": [0.75, 0.05], "ignis-light": [0.7, 0.04], "ignis-hands": [0.8, 0.04], "ignis-cry": [0.65, 0.02],
   "ignis-bell": [0.65, 0.01], "ignis-hush": [0.6, 0], "ignis-stagger": [0.7, 0.03], "ignis-open": [0.85, 0],
   "ignis-defeat": [0.75, 0], "ignis-seal": [0.8, 0], "penitent-slam": [0.65, 0.06], "censer-swing": [0.55, 0.06],
+  // Vorag (4.10f). The Bite, the Lash and the Retch repeat most, so they jitter. The Crawler's clack is one
+  // short click, quieter by measure than its peers, and plays at full level. The Greatsword swings in every fight.
+  "vorag-bite": [0.85, 0.04], "vorag-lash": [0.75, 0.05], "vorag-retch": [0.65, 0.04], "vorag-breach": [0.8, 0.03],
+  "vorag-fall": [0.85, 0.03], "vorag-draught": [0.8, 0], "vorag-swallow": [0.75, 0], "vorag-stagger": [0.7, 0.03],
+  "vorag-tide": [0.85, 0], "vorag-defeat": [0.8, 0], "vorag-seal": [0.8, 0], "crawler-snap": [1.0, 0.05], "leech-lunge": [0.55, 0.06],
+  "cistern-drain": [0.7, 0], "greatsword": [0.65, 0.06], "lamprey-drink": [0.65, 0.02],
 };
 export const HYMN_LEVEL = 0.45;   // her held note, looped from its tell until the strike, the silence or her fall
 export const HUB_LAYER_LEVEL = 0.3;
@@ -218,6 +239,12 @@ export const FOLEY = {
   "leech-lunge": (a) => { a.hiss(900, 2600, .14, .26); a.glide(210, 80, .08, 0, .24, "triangle"); },
   "leech-spent": (a) => { a.hiss(1500, 250, .11, .16); a.glide(110, 50, .1, 0, .18, "sine"); },
   "leech-sink": (a) => { a.hiss(900, 250, .05, .24); a.glide(240, 90, .04, .04, .2, "sine"); },
+  // 4.10f: the cistern running out through its sluice, the Lamprey Greatsword's slow swing, the ninth blow
+  // filling its groove (a low wet pull closing on one clear note), and the draught that gives back a Ward.
+  "cistern-drain": (a) => { a.hiss(500, 1400, .14, .6, .3); a.hiss(1400, 260, .16, 2.4, .8); a.glide(62, 44, .08, .3, 2.6, "sine"); },
+  "greatsword": (a) => { a.hiss(420, 1700, .18, .3, .1); a.glide(150, 62, .08, .1, .3, "triangle"); },
+  "groove-full": (a) => { a.glide(98, 196, .06, 0, .2, "triangle"); a.tone(392, .06, .16, .5, "sine", a.combat); a.tone(588, .03, .17, .4, "sine", a.combat); },
+  "lamprey-drink": (a) => { a.glide(210, 70, .1, 0, .2, "sine"); a.tone(330, .05, .14, .7, "sine", a.combat); a.tone(495, .03, .18, .6, "sine", a.combat); },
   // 4.10d: Vorag. Water, stone and a very large throat: a long breath drawn in for the Bite, his tail dripping
   // as it stands for the Lash, three dry heaves for the Retch, bubbles for the Rising, and a drain for the Draught.
   "thud": (a) => { a.tone(92, .12, 0, .1, "sine", a.combat); a.hiss(500, 140, .1, .08); },
@@ -433,6 +460,9 @@ export class CathedralAudio {
     if (scene !== "title" && this.music) { this.stopTrack(this.music, 3); this.music = null; }
     const [, id, part] = scene?.startsWith("boss:") ? scene.split(":") : [];
     const boss = id ? MUSIC_BOSS[id] : null, lift = part === "lift" && boss?.lift, silent = part === "hush" && boss;
+    // A Keeper's stillness can take the room's bed too; it comes back when the stillness ends, however it ends.
+    const still = Boolean(silent && boss.still);
+    if (still !== Boolean(this.stilled)) { this.stilled = still; this.ambience?.gain.setTargetAtTime(still ? 0 : AMBIENCE, now, still ? boss.hush / 4 : 0.3); }
     if (silent && this.bossTrack) { this.stopTrack(this.bossTrack, boss.hush); this.bossTrack = null; }
     // The lift takes over at once, the first part fading beneath it; undecoded, the first part plays on.
     if (lift && this.samples[lift.name]) {
@@ -558,7 +588,7 @@ export class CathedralAudio {
       this.combat.gain.value = 0.8;
       this.combat.connect(master);
       this.ambience = context.createGain();
-      this.ambience.gain.value = 0.7;
+      this.ambience.gain.value = AMBIENCE;
       this.ambience.connect(master);
       this.musicBus = context.createGain();
       this.musicBus.gain.value = 0.8;

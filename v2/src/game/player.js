@@ -122,7 +122,7 @@ export class Player {
       else this.pushX=-a.face*scaleLegacy(1.5);
     }
     a.paid=true;this.soul=Math.min(c.soul,this.soul+w.soul);
-    if(a.id===3&&!grooveFull(this)&&++this.fed===FULL_GROOVE)this.fedAt=this.tick;
+    if(a.id===3&&!grooveFull(this)&&++this.fed===FULL_GROOVE){this.fedAt=this.tick;this.cue("groove-full");}
     if(this.has("crown")&&!this.tithe)this.tithe=this.tick+12;
     if(this.has("censer")&&this.tick>=this.burstUntil){
       this.combo=this.tick-this.chainAt<=120?this.combo+1:1;this.chainAt=this.tick;
@@ -268,7 +268,7 @@ export class Player {
     if(a?.kind==="focus"&&a.age===54&&this.has("chalice"))this.hp=Math.min(c.hp,this.hp+1);
     if(a&&a===this.action&&a.age>=a.length)this.action=null;
     if(this.tick===this.tithe){if(this.has("crown"))this.soul=Math.min(c.soul,this.soul+3);this.tithe=0;}
-    if(this.tick===this.leech)this.hp=Math.min(c.hp,this.hp+1);
+    if(this.tick===this.leech){this.hp=Math.min(c.hp,this.hp+1);this.cue("lamprey-drink");}
     for(const e of this.effects){
       // The bite is held in the hand: it goes where the Vessel goes, and ends if they let go of it.
       if(e.held){e.x=this.x+e.held;e.y=this.centerY;if(this.action?.kind!=="technique")e.done=true;}

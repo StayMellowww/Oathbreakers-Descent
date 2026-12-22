@@ -284,7 +284,7 @@ The owner approved the Ruby Sanctum and chose the Osseous Maw (wing 2, Vorag, Gl
 - **4.10c teachers and the two regular enemies:** the Rib Crawler, a low bone patrol on Rib Walk; the Cistern Leech, an ambusher in a lower side channel of Cistern Steps. Built ([review](../reviews/m04-maw-teachers.md)).
 - **4.10d Vorag:** the V1 baseline first (`src/game/bosses/vorag.js`), then his own design. BOSSES gives only the hook: a beast who submerges in the tide and has to be baited out, and who must not repeat Malakor's charge. The design is the owner's to approve before it is built.
 - **4.10e the altar, the Confession and the forge offering:** the Chalice of Gluttony is the wing's paired Relic, though the altar takes any. His Remembrance forges the Lamprey Greatsword. Built ([review](../reviews/m04-maw-rewards.md)).
-- **4.10f cues and music.**
+- **4.10f cues and music.** Built ([review](../reviews/m04-maw-cues.md)).
 - **The wing review,** with a story run through all seven Keepers. It is the first that can see the seventh lock break and the Great Door open after real victories. It also takes up the Greatsword with Focus, which wins too much careless play, and the claims' CPU time ([4.10e review](../reviews/m04-maw-rewards.md)).
 - **4.11 the Keepers' second look** (below), after the wing review and before Milestone 5.
 

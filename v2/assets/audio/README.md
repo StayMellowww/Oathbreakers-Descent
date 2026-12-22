@@ -203,3 +203,31 @@ Picks were made by measurement, as before: the cleaner, steeper onset for blows,
 | `music-ignis-lift.ogg` | her theme from the tick the great heart opens | music-ignis-a | (the same take) | 90 s, instrumental | 60 to 81 s of the take: a 20 s loop with a 1 s seam, −18 LUFS, stereo 96 kb/s |
 
 Effects are processed as in 3.9. The take keeps a strict four-second bar, so both loops are cut on its bars. At one minute it grows brighter more than louder: the high band rises by 15 to 25 dB and the whole by about 2 dB. The music stops for each Hush, in code.
+
+## Milestone 4.10f: the Osseous Maw and Vorag
+
+Generated on 2026-12-21 after the owner approved the batch ("Approved"). One theme on **ElevenLabs Music v2.5** (90 s, $0.90). Two candidates of each effect and the bed came from **ElevenLabs Sound Effects v3**: 16 effects at 110 s and one bed at 60 s, so 170 s for about $0.34. The batch comes to about $1.24 at the listed rates, as estimated. The chosen originals are in [`refs/locked/audio/`](../../refs/locked/audio/) (`maw-*.mp3`, `music-vorag-a.mp3`).
+
+| File | Cue | Source | Prompt (abridged) | Settings | Processing |
+| --- | --- | --- | --- | --- | --- |
+| `vorag-bite.ogg` | `vorag-bite` (the Long Bite) | bite-a | A gigantic beast's jaws of worn stone teeth slam shut on a wet stone floor, one huge deep crunching impact, short, dry tail | 3 s, influence 0.6 | from 0.24 s, 0.9 s |
+| `vorag-lash.ogg` | `vorag-lash` (the Tail Lash, both blows) | lash-a | A massive wet tail whips low across a stone floor, one heavy fast whoosh with a slap of spraying water | 3 s, influence 0.6 | from 0.26 s, 0.75 s; raised 25 dB, −17 LUFS |
+| `vorag-retch.ogg` | `vorag-retch` | retch-a | A huge old beast heaves once from deep in its throat and throws up a load of water and dry bones | 3 s, influence 0.6 | from 0.28 s, 1.1 s; raised 21 dB |
+| `vorag-breach.ogg` | `vorag-breach` (the Rising) | breach-a | A whale-sized beast bursts straight up out of shallow water, one sudden explosive rush of water and a deep boom | 3 s, influence 0.6 | from 0 s, 0.95 s |
+| `vorag-fall.ogg` | `vorag-fall` (down on the bank) | fall-b | An enormous heavy beast carrying stone slabs crashes down onto a flooded stone floor, one deep ground-shaking thud and a splash | 3 s, influence 0.4 | from 0.08 s, 1.0 s |
+| `vorag-draught.ogg` | `vorag-draught` (the Great Draught) | draught-b | One long immense inward breath of a giant beast drinking a flooded hall dry, roaring suction of water and air | 3 s, influence 0.4 | from 0.3 s, 1.5 s; raised 25 dB |
+| `vorag-swallow.ogg` | `vorag-swallow` | swallow-a | A gigantic throat swallows something whole, one deep wet gulp, close and hollow | 3 s, influence 0.6 | from 1.36 s, 0.6 s; raised 18 dB |
+| `vorag-stagger.ogg` | `vorag-stagger` | stagger-b | A huge weary beast groans and slumps onto wet stone, stone slabs on its back grinding, a dull heavy thud | 3 s, influence 0.4 | from 0.72 s, 1.3 s; raised 19 dB |
+| `vorag-tide.ogg` | `vorag-tide` (the tide comes in) | tide-a | The stone bed of a pool breaks open with a deep crack and a great flood of water wells up and spreads across a stone hall | 5 s, influence 0.6 | from 0.17 s, 2.2 s |
+| `vorag-defeat.ogg` | `vorag-defeat` | defeat-a | An enormous old beast lays its head down on wet stone, one last long tired sigh, water trickling away into silence | 5 s, influence 0.6 | from 0.25 s, 4.5 s; raised 25 dB, −19 LUFS |
+| `vorag-seal.ogg` | `vorag-seal` (the Gullet-Vault) | seal-a | A massive slab of stone and bone grinds down and slams shut in a flooded stone vault, deep boom, water dripping after | 4 s, influence 0.6 | from 0.02 s, 1.8 s |
+| `crawler-snap.ogg` | `crawler-snap` (Rib Crawler) | snap-a | A cage of dry ribs claps shut on a stone floor, one hard hollow bone clack, short | 3 s, influence 0.6 | from 1.88 s, 0.45 s; its click is too short to reach −16, so −23.5 LUFS, at full level |
+| `leech-lunge.ogg` | `leech-lunge` (Cistern Leech) | leech-b | A large leech lunges fast along the surface of shallow water, one quick wet rush and a slap | 3 s, influence 0.4 | from 0.2 s, 0.8 s |
+| `cistern-drain.ogg` | `cistern-drain` (the lever pulled) | drain-b | A heavy rusted iron lever is thrown with a clank, a stone sluice opens, and a cistern of water rushes and gurgles away | 5 s, influence 0.4 | from 0.2 s, 3.9 s; −18 LUFS |
+| `greatsword.ogg` | `greatsword` (the Lamprey Greatsword's swing) | great-b | A huge heavy two-handed greatsword swung once, one slow deep whoosh of air, dry, no impact | 3 s, influence 0.4 | from 0.74 s, 0.75 s |
+| `lamprey-drink.ogg` | `lamprey-drink` (its bite gives back a Ward) | drink-b | A lamprey mouth latches on and drinks once, a short wet draw followed by a soft warm healing chime | 3 s, influence 0.4 | from 1.45 s, 1.1 s; raised 25 dB, −19 LUFS |
+| `bed-maw.ogg` | all six Maw rooms | bed-a | A vast flooded ossuary at night: slow water moving in stone channels, far echoing drips, low hollow wind through giant ribs | 30 s, loop, influence 0.3 | 1 s equal-power seam (29 s loop), −35 LUFS like the other beds; raised 5 dB |
+| `music-vorag.ogg` | Vorag's theme, from his reveal | music-vorag-a | Dark gothic boss battle music for an ancient, enormous, sorrowful beast: low bowed double basses and contrabassoon, a deep skin drum and dry bone clacks at about 66 beats a minute, a far low male choir on open vowels; at one minute the music rises like a flood | 90 s, instrumental | 9.94 to 56.25 s of the take: a 44.3 s loop with a 2 s equal-power seam, −20.5 LUFS, stereo 96 kb/s |
+| `music-vorag-lift.ogg` | his theme from the tick the tide comes in | music-vorag-a | (the same take) | 90 s, instrumental | 63.66 to 79.43 s of the take: a 14.8 s loop with a 1 s seam, −18 LUFS, stereo 96 kb/s |
+
+Effects are processed as in 3.9, to −16 LUFS where the table names no other level. The take keeps a strict 3.69-second bar, so both loops are cut to whole bars (twelve and four). The music and the room's bed stop for each Great Draught, in code (`MUSIC_BOSS.vorag.still`).

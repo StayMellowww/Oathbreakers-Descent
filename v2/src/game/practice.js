@@ -457,6 +457,7 @@ export class Practice {
     this.lock = LEVER.lock;
     this.lastPull = { tick: this.tick, id: lever.id };
     this.cue("lift-stop");
+    this.cue("cistern-drain");
     this.save();
   }
 

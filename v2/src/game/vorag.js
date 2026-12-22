@@ -303,6 +303,10 @@ export function voragThink(a, game) {
 // Thrown at a Vessel out of his reach altogether, he was not tempted so hard, and works free sooner.
 export const strandOf = a => quick(a, Math.min(a.over ? V.over : Infinity, B.base + a.reach * B.per));
 export const lashedFor = a => wading(a, quick(a, V.lash.punish));
+// His theme's part (4.10f): it lifts on the beat that lets the tide in, and is silent, with the hall, from the
+// moment he opens his mouth for the Great Draught until he has drunk his fill, spat the Vessel out, or gone down.
+const BREATH = new Set(["draughtTell", "draught", "gulp"]);
+export const voragTheme = a => (BREATH.has(a.state) ? ":hush" : voragLifted(a) ? ":lift" : "");
 // He has drunk his own hiding place.
 function fill(a, game) { a.level = -1; a.dryUntil = game.tick + V.draught.dry; a.wx = a.cx; go(a, "swell"); game.cue("vorag-full", { x: a.cx }); }
 function hold(a, p, x, feet) {
