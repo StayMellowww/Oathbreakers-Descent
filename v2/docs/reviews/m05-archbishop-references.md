@@ -1,6 +1,6 @@
 # Milestone 5.8 · Nehushtar, the sky and the rain, reference studies
 
-**Awaiting the owner's picks.** The owner approved the batch on 2026-12-22 (17 images, about $0.44). Round 1 is 13 of them, about $0.28; his four poses wait for the pick. References only; none of this ships.
+**Picked by the owner (2026-12-22): look C with D's wingspan and A's black seams; Night C, Dawn C and Outside C.** The owner approved the batch on 2026-12-22 (17 images, about $0.44). Round 1 is 13 of them, about $0.28; his four poses wait for the pick. References only; none of this ships.
 
 Sheets: [his looks](m05/archbishop/refs/sheet-looks.png), [the scenes](m05/archbishop/refs/sheet-scenes.png). Prompts, request ids and hashes: [round 1](m05/archbishop/refs/round-1/record.json). No retries.
 
