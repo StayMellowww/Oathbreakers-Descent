@@ -1054,3 +1054,4 @@
 - 4.11: Obediah redrawn as the Long Case in every pose (`obediah-sculpt.js`, `obediah-art.js`), on a shared sculpting kit (`keeper-clay.js`); a check of every drawn tick (`obediahDrawn`) and a film-strip tool (`obediah-strips.mjs`). Moves and timings unchanged. [Review](../docs/reviews/m04-keeper-obediah.md)
 - The owner approved Obediah's new look (2026-12-21).
 - 4.11: drew four looks for Midas-Vane as options, in scratch copies. No game change. [Options](../docs/reviews/m04-keeper-midas.md)
+- The owner picked look D, the Treasurer, for Midas-Vane, with the arms to be fixed: they seemed to come out of his chest (2026-12-21).

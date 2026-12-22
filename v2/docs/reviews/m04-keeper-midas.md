@@ -2,7 +2,7 @@
 
 The second Keeper of 4.11, after [Obediah](m04-keeper-obediah.md). Four looks are drawn in code and captured in the real Hoard Chamber, each in the same four poses: writing, the Ledger Slam's tell, the Weighing's tell, and staggered. The first row is the present game.
 
-**Awaiting the owner's pick. The game itself is unchanged.** No FAL was spent.
+**The owner picked D, the Treasurer (2026-12-21), with one fault to fix: in all four looks an arm seems to come out of his chest.** The near shoulder was set at the front of the body, not at its side. No FAL was spent.
 
 [Compare](m04/keepers/midas/looks/compare.png) · [A](m04/keepers/midas/looks/look-a.png) · [B](m04/keepers/midas/looks/look-b.png) · [C](m04/keepers/midas/looks/look-c.png) · [D](m04/keepers/midas/looks/look-d.png)
 
