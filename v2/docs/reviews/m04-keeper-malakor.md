@@ -2,7 +2,7 @@
 
 The third Keeper of 4.11, after [Midas-Vane](m04-keeper-midas.md). Four looks are drawn in code and captured in the real Cinder-Anvil hall, each in the same four poses: standing, the Chain-Sweep's tell, the Anvil Slam's tell, and staggered. The first row is the present game.
 
-**Waiting for the owner's pick.** No FAL was spent, and the game has not changed.
+**The owner picked a mix (2026-12-22): A, the Executioner, with C's red hood, opening into B's furnace in phase two.** No FAL was spent, and the game has not changed.
 
 [Compare](m04/keepers/malakor/looks/compare.png) · [A](m04/keepers/malakor/looks/look-a.png) · [B](m04/keepers/malakor/looks/look-b.png) · [C](m04/keepers/malakor/looks/look-c.png) · [D](m04/keepers/malakor/looks/look-d.png)
 
