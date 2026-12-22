@@ -1073,3 +1073,4 @@
 - The owner approved Vespera's design (2026-12-22). Changed: she dies if she is beaten and not freed ([VESPERA](../docs/design/VESPERA.md), [STORY](../docs/design/STORY.md)).
 - 5.3: ten reference images made for Vespera, her hall and the passage ([references](../docs/reviews/m05-vespera-references.md)). Her last line rewritten at the owner's request ([VESPERA](../docs/design/VESPERA.md)).
 - 5.3: Hall C and Passage C locked (owner). Vespera is now bright white and gold with blonde hair and a black iron collar (owner); four new looks made ([references](../docs/reviews/m05-vespera-references.md)).
+- 5.3: Vespera's look (E with F's halo and wing tips, owner) and her four poses locked ([references](../docs/reviews/m05-vespera-references.md)). $0.56 in all.

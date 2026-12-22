@@ -1,0 +1,64 @@
+{
+  "batch": "Milestone 5.3 Vespera, round 3 (poses)",
+  "date": "2026-12-22",
+  "approved": "owner, 2026-12-22 (look E with F's halo, wing tips and separate weapons; $0.16 more)",
+  "status": "Four jobs completed, 4 images, no retries.",
+  "inputs": {
+    "body": "round-2/vespera-e.png",
+    "halo, wing tips, weapons": "round-2/vespera-f.png"
+  },
+  "settings": {
+    "num_images": 1,
+    "aspect_ratio": "16:9",
+    "output_format": "png"
+  },
+  "prompts": {
+    "lance": "Draw the same character as in the first image, Vespera, one single large figure in strict side view facing left, in a new pose: about to throw her lance. Take her body, face, blonde hair, white and gold armour and gown, heavy black iron collar with a cold glowing seam and thick iron chain from the first image. Take the shattered golden halo with loose floating shards and the gold wing tips from the second image. Pose: weight on her back foot, the golden lance held level in her rear hand and drawn far back past her shoulder, its point toward the left, her free front arm stretched out pointing left at her target, wings half raised behind her for balance, her sword sheathed at her hip. The chain from the back of her collar runs taut to the right along the ground, wrapped in bright pale light. Her face is sorrowful and unwilling. The silhouette must read at a glance: drawn-back lance, pointing arm. Plain dark indigo background, flat ground line, same gothic pixel-art game sprite style, dark ink outline, fully clothed, no other figures, no blood, no text, no labels.",
+    "sword": "Draw the same character as in the first image, Vespera, one single large figure in strict side view facing left, in a new pose: the salute before her sword attack. Take her body, face, blonde hair, white and gold armour and gown, heavy black iron collar with a cold glowing seam and thick iron chain from the first image. Take the shattered golden halo with loose floating shards and the gold wing tips from the second image. Pose: one foot stepped forward to the left, the long straight sword held upright in both hands high in front of her face, blade pointing straight up well above her head, elbows raised, wings folded tight behind her back, no lance. The chain from the back of her collar runs down to the ground and away to the right, wrapped in bright pale light. Her head is slightly bowed, eyes closed in sorrow. The silhouette must read at a glance: one tall vertical blade. Plain dark indigo background, flat ground line, same gothic pixel-art game sprite style, dark ink outline, fully clothed, no other figures, no blood, no text, no labels.",
+    "wings": "Draw the same character as in the first image, Vespera, one single large figure in strict side view facing left, in a new pose: barring the way with her wings. Take her body, face, blonde hair, white and gold armour and gown, heavy black iron collar with a cold glowing seam and thick iron chain from the first image. Take the shattered golden halo with loose floating shards and the gold wing tips from the second image. Pose: she crouches slightly with knees bent, both great white wings swung forward and down in front of her to the left like a closed gate, the gold wing tips touching the ground, her face visible above the bend of the wings, head bowed, sword low at her side behind the wings, no lance. The chain from the back of her collar runs to the right along the ground, wrapped in bright pale light. Sorrowful and unwilling. The silhouette must read at a glance: a low wide wall of feathers with the tips on the floor. Plain dark indigo background, flat ground line, same gothic pixel-art game sprite style, dark ink outline, fully clothed, no other figures, no blood, no text, no labels.",
+    "hauled": "Draw the same character as in the first image, Vespera, shown TWICE side by side at the same scale on one flat ground line, both in strict side view. Take her body, face, blonde hair, white and gold armour and gown, heavy black iron collar with a cold glowing seam and thick iron chain from the first image. Take the shattered golden halo with loose floating shards and the gold wing tips from the second image. Left figure: she has been pulled off her feet and is sliding on her back along the floor toward the right, lying low and flat, head to the right, gown and wings trailing out to the left, one hand gripping the collar, the chain stretched in a tight straight bright line from the collar to the right edge. Right figure: she is down on one knee facing left, head bowed, both hands resting on the grip of her sword planted point down in the stone, wings drooping to the ground, the chain slack behind her. Tired and sorrowful, dignified, no wounds. The chain is wrapped in bright pale light. Plain dark indigo background, same gothic pixel-art game sprite style, dark ink outline, fully clothed, no other figures, no blood, no text, no labels."
+  },
+  "outputs": [
+    {
+      "file": "pose-lance.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29e5b-d891-72c2-b7f1-b430fec05b7a",
+      "sha256": "8f867745a5574d21d07b62576d9b09e0c0d6c4e1a4a7ee6a5175976a0f8bef13",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "pose-sword.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29e5b-d87c-7b73-b2a8-378deed147ae",
+      "sha256": "c7c1fd0cbcd2225796150e774ccf68cc685b5c1c3d0b4b0156efeb10a2e9790b",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "pose-wings.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29e5b-d87b-7ea0-ae67-9a81bcbb7829",
+      "sha256": "7dcb5bbc0fff4ce312e29ef484997e8e98d7ccd71c795254dff3a20c8f7a1f6a",
+      "size": [
+        1344,
+        768
+      ]
+    },
+    {
+      "file": "pose-hauled.png",
+      "endpoint": "fal-ai/nano-banana/edit",
+      "request_id": "01a29e5b-d875-7823-9ff9-23354d6da2c7",
+      "sha256": "4f089c8aae4eea0e21aeb925916cb92ed07f068525e463d7ccfa0798b14b05f5",
+      "size": [
+        1344,
+        768
+      ]
+    }
+  ],
+  "cost_usd": "about 0.16 at the listed rate"
+}

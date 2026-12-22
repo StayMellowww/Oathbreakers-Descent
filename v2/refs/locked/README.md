@@ -171,6 +171,15 @@ Picked by an independent critic for 4.10a from [round 1](../../docs/reviews/m04/
 
 [`audio/`](audio/) holds the mp3 originals of the shipped sounds: the chosen ElevenLabs Sound Effects v3 takes, and all five ElevenLabs Music v2.5 pieces, two of them unused title candidates. [`assets/audio/`](../../assets/audio/README.md) lists each prompt, setting and processing step. Unlike the images above, these ship after trimming, normalising and loop crossfading (owner exception: effects 2026-12-05, music 2026-12-06).
 
+## Vespera lock notes (owner's picks, 2026-12-22)
+
+Nano Banana Edit. Prompts and hashes: [round 2](../../docs/reviews/m05/vespera/refs/round-2/record.json), [round 3](../../docs/reviews/m05/vespera/refs/round-3/record.json).
+
+- **Vespera (`vespera-turn.png`, look E):** body, face, blonde hair, white and gold plate and gown, the black iron collar with a cold light in its seam, the heavy chain. Sword and lance are two weapons, not one.
+- **Halo and wing tips (`vespera-halo.png`, look F):** the shattered golden halo with loose shards, gold tips on white wings, sword and lance apart. Nothing else from it.
+- **Poses (`vespera-pose-lance.png`, `-sword`, `-wings`, `-hauled`, guides only):** the lance picture is the throw, not the tell; the hauled figure must lie on her back with her head to the gate; the kneel must be a real kneel. Corrections in the [review](../../docs/reviews/m05-vespera-references.md#her-poses-round-3).
+- **The chain is always one chain,** iron wrapped in pale light, brighter than in any picture.
+
 ## Vespera's hall lock notes (owner's picks, 2026-12-22)
 
 Both are FLUX.2 Flash Edit from `door-open.png`. Prompts, seeds and hashes: [round 1 record](../../docs/reviews/m05/vespera/refs/round-1/record.json).
