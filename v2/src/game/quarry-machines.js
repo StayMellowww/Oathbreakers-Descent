@@ -34,7 +34,7 @@ export function paintMachines(rect, room, tick) {
 
 function slag(rect, p, bottom, tick) {
   const w = p.x1 - p.x0, m = { z: 0.185 };
-  rect(p.x0, p.line - 30, w, 30, [0.07, 0.05, 0.08], { z: 0.4 }); // the trench's back wall
+  rect(p.x0, p.line - 14, w, 14, [0.07, 0.05, 0.08], { z: 0.4 }); // the trench's back wall
   rect(p.x0, p.line, w, bottom - p.line, [0.30, 0.09, 0.03], { ...m, e: 0.35 });
   rect(p.x0, p.line, w, 7, [0.62, 0.22, 0.05], { ...m, e: 0.8 });
   rect(p.x0, p.line, w, 2, HOT, { ...m, e: 1.1 });

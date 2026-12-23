@@ -179,7 +179,7 @@ const layouts = {
       { kind: "hoist", id: "hoist", x: 172, w: 36, from: 228, to: 112 },
       { kind: "cart", id: "cart", y: 232, w: 56, from: 496, to: 696 },
     ],
-    pools: [{ x0: 488, x1: 760, line: 328, slag: true }],
+    pools: [{ x0: 488, x1: 760, line: 270, slag: true }],
     ladders: [{ x: 476, top: 112, feet: 200, landing: { x: -1, w: 0 } }],
   },
   "slag-stairs": {
@@ -206,14 +206,14 @@ const layouts = {
     climbs: [{ name: "Slag block, east face", x: 288, side: -1, from: 312, to: 216 }],
     // The slag by the door, clear of the landing from the pit above: a short cart under two drips. A hoist goes home.
     hazards: [
-      { kind: "drip", id: "drip-west", x: 490, tip: 130, feet: 336, phase: 30 },
-      { kind: "drip", id: "drip-east", x: 536, tip: 150, feet: 336, phase: 105 },
+      { kind: "drip", id: "drip-west", x: 490, tip: 130, feet: 322, phase: 30 },
+      { kind: "drip", id: "drip-east", x: 536, tip: 150, feet: 322, phase: 105 },
     ],
     decks: [
       { kind: "hoist", id: "hoist", x: 338, w: 36, from: 304, to: 88 },
       { kind: "cart", id: "cart", y: 296, w: 48, from: 446, to: 530, speed: 1 },
     ],
-    pools: [{ x0: 440, x1: 584, line: 336, slag: true }],
+    pools: [{ x0: 440, x1: 584, line: 322, slag: true }],
   },
   "assayers-loft": {
     name: "The Assayer's Loft", grid: assayersLoftGrid, art: "quarry", wing: 0, below: "slag-stairs",
@@ -240,7 +240,7 @@ const layouts = {
     ],
     hazards: [{ kind: "hammer", id: "hammer", x: 620, top: 138, feet: 256 }],
     decks: [{ kind: "cart", id: "cart", y: 248, w: 48, from: 408, to: 488 }],
-    pools: [{ x0: 400, x1: 544, line: 336, slag: true }],
+    pools: [{ x0: 400, x1: 544, line: 270, slag: true }],
   },
   "cinder-anvil": {
     name: "Cinder-Anvil", grid: cinderAnvilGrid, art: "quarry", wing: 0,
