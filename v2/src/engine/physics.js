@@ -183,6 +183,12 @@ export class TileMap {
     const bounds = this.query(b.x + Math.min(dx, 0) - epsilon, b.y + Math.min(dy, 0) - epsilon,
       b.w + Math.abs(dx) + 2 * epsilon, b.h + Math.abs(dy) + 2 * epsilon);
     let travel = delta;
+    // A shelf with sides (`deep`) is passed from below as any shelf is, but stops a body that comes at its end.
+    if (horizontal) for (const shelf of this.shelves) {
+      if (!shelf.deep || shelf.absent || !contactOverlap(b.y, b.y + b.h, shelf.y, shelf.y + shelf.deep)) continue;
+      if (dx > 0 && shelf.x >= b.x + b.w - epsilon) travel = Math.min(travel, Math.max(0, shelf.x - b.x - b.w));
+      if (dx < 0 && shelf.x + shelf.w <= b.x + epsilon) travel = Math.max(travel, Math.min(0, shelf.x + shelf.w - b.x));
+    }
     for (const tile of bounds) {
       if (horizontal && contactOverlap(b.y, b.y + b.h, tile.y, tile.y + tile.h)) {
         if (dx > 0 && tile.x >= b.x + b.w - epsilon) travel = Math.min(travel, Math.max(0, tile.x - b.x - b.w));
@@ -221,11 +227,15 @@ export class TileMap {
     return { grounded, ceiling };
   }
 
-  // A solid tile flush against the body's side (1 = right, -1 = left). Shelves never count, and the
+  // A solid tile flush against the body's side (1 = right, -1 = left). Of the shelves only the end of a deep one counts, and the
   // contact must cover the body's middle so a corner or a lip at the feet does not hold it.
   wallAt(b, side) {
     const probe = rect(side > 0 ? b.x + b.w : b.x - 1, b.y + 3, 1, b.h - 6);
     for (const tile of this.query(probe.x, probe.y, probe.w, probe.h)) if (hitsBox(tile, probe)) return true;
+    for (const s of this.shelves) if (s.deep && !s.absent && probe.y < s.y + s.deep && probe.y + probe.h > s.y) {
+      const gap = side > 0 ? s.x - b.x - b.w : b.x - s.x - s.w;
+      if (gap > -CONTACT_EPSILON && gap < 1) return true;
+    }
     return false;
   }
 

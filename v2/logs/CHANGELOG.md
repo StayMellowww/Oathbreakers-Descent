@@ -1117,3 +1117,9 @@
 - Fixed the hub's approved backdrop flaws; the Choir's high slab moved 32 px east ([review](../docs/reviews/m05-visual-pass.md)). Full verifier exit 0. The finale's platforms and floors are still plain.
 - The owner approved the painted skies and asked for better attacks. Redrew all seven, the ray, the breaking and the seven hands in `nehushtar-fx.js`; added `tools/nehushtar-drawn.mjs`, which checks that what hurts is drawn, and fixed two moments where it was not ([review](../docs/reviews/m05-visual-pass.md#his-attacks-second-pass)).
 - After the owner's first play of the finale: Nehushtar's attacks have three paces, slow to fast; his body is wider; on the six stones he hangs right over a platform; the stone right of the middle one is in easy reach; health 2,000 to 1,840 ([review](../docs/reviews/m05-archbishop-heights.md#after-the-owners-playtest-2026-12-22)).
+
+## 2026-12-22 · The owner's further playtest notes
+
+- Coins break on the stage and platforms; sky platforms are 16 px thick with sides that can be clung to (`physics.js`, shelves with `deep`).
+- Added the wings of the second jump (`flap-art.js`) and a line for each Relic that comes home.
+- Lengthened the Ring's breaking; repainted Ending B's valley (`valley-art.js`); gave the four companions walks (`npc-rig.js`).

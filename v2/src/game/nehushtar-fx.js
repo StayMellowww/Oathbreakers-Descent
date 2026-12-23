@@ -287,6 +287,11 @@ const ART = {
   },
   tithe(rect, s, a, tick) {
     const wait = s.t < s.v.tell, old = s.t > s.v.tell + s.life - 40;
+    for (const q of s.spilt) { // broken on the stone: its two halves and the small change
+      const t = s.t - q.t, u = t / 20;
+      for (let j = 0; j < 11; j++) { const g = -Math.PI * (0.1 + 0.8 * hash(j, q.x | 0, 87)), v = 1 + hash(j, q.x | 0, 88) * 1.6; if (hash(j, q.x | 0, 89) > u * 1.1 - 0.1) stamp(rect, BIT((t >> 2) + j & 1), q.x + Math.cos(g) * v * t, q.y + Math.sin(g) * v * t + 0.07 * t * t, [GOLD], 0.1432); }
+      if (t < 7) star(rect, q.x, q.y, 9 - t, GOLD);
+    }
     for (const [i, c] of s.coins.entries()) {
       const k = wait ? clamp(s.t / s.v.tell) : 1, spin = [0, 1, 2, 3, 2, 1][((tick >> 2) + i * 2) % 6], back = ((tick >> 2) + i * 2) % 6 > 3, dull = old && tick % 6 < 3; // near its end it flickers dull, but never out of sight while it hurts
       if (wait) { // struck out of small change that comes to him

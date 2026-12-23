@@ -205,11 +205,13 @@ export class Player {
     const before=this.feet, dash=a?.kind==="dash";
     const movement=this.tick<this.slowUntil ? .65 : 1;
     const drive=dash?{vx:a.age<=DASH_FREEZE?0:a.face*perTick(MOVE.dashSpeed)}:a?.kind==="focus"&&!this.b.grounded?{vx:0}:null;
+    const hadWings=this.b.usedWings;
     stepBody(this.b,room.map,{move:dash||a?.kind==="focus"?0:input.move*movement*(this.has("crown")?1.12:1),
       jump:!dash&&input.jump,released:input.release,down:input.down,doubleJump:this.has("wings"),drive});
     if(dash&&a.age>=a.length)this.b.vx=a.face*perTick(MOVE.dashExit);
     // Wall cling faces away from the wall and refreshes the dash; a wall kick faces the way it flies.
     if(this.b.sliding){this.b.facing=-this.b.sliding;this.dashUsed=false;}
+    if(this.b.usedWings&&!hadWings){this.flapAt=this.tick;this.cue("flap");}
     if(this.b.kicked){this.b.facing=-this.b.kicked;this.cue("wall");}
     if(this.pushX||this.pushY){
       room.map.move(this.b,this.pushX,this.pushY);

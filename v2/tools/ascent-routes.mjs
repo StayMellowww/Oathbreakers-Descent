@@ -3,7 +3,7 @@
 // makes the Ascent a thing done once, and the rule that no save stands there yet.
 import assert from "node:assert/strict";
 import { RELICS } from "../src/game/armory.js";
-import { ASCENT_ROOMS, BEAT, beatAt, returnRelic } from "../src/game/ascent.js";
+import { ASCENT_ROOMS, BEAT, BLADE, THICK, beatAt, returnRelic } from "../src/game/ascent.js";
 import { Practice } from "../src/game/practice.js";
 import { SKY_ROOMS, buildRoom } from "../src/game/rooms.js";
 import { newCampaign, validate } from "../src/engine/storage.js";
@@ -42,7 +42,7 @@ function hop(g, to, h, limit = 110) {
 // Wait until a beat ledge will be there on arrival and for a while after.
 function ready(g, from, to, flight = 45) {
   for (let i = 0; i < 400; i++) {
-    const sky = g.room.sky, late = s => s?.kind !== "beat" ? true : (beatAt(sky, s) + flight) % BEAT.period < 50;
+    const sky = g.room.sky, late = s => { if (s?.kind !== "beat") return true; const t = (beatAt(sky, s) + flight) % BEAT.period; return t > 16 && t < 50; }; // with the side gone it may arrive sooner
     if (late(to)) return;
     g.step({ move: 0 });
   }
@@ -54,20 +54,21 @@ function solve(id, from, to, relics) {
   if (cache.has(key)) return cache.get(key);
   const right = to.x + to.w / 2 > from.x + from.w / 2, dir = right ? 1 : -1, wings = relics.includes("wings");
   const edge = right ? Math.min(from.x + from.w - 2, to.x - 6) : Math.max(from.x + 2, to.x + to.w + 6), run = right ? Math.max(from.x + 6, edge - 40) : Math.min(from.x + from.w - 6, edge + 40);
-  const attempt = h => {
+  const attempt = (h, bare = false) => {
     const g = new Practice(() => {}, id);
     for (const r of relics) returnRelic(g, r);
     g.room.sky.curtains.length = 0; g.room.actors.length = 0;
     if (g.room.sky.stones.includes(to)) throw new Error("live stone passed");
     const live = s => g.room.sky.stones.find(q => q.x === s.x && q.feet === s.feet);
-    for (const s of [from, to]) if (live(s)) { live(s).form = 1; live(s).kind = "still"; live(s).shelf.absent = 0; }
+    for (const s of [from, to]) if (live(s)) { live(s).form = 1; live(s).kind = "still"; live(s).shelf.absent = 0; if (bare) live(s).shelf.deep = 0; }
     g.player.place(run, from.feet); g.safe = { x: run, feet: from.feet }; g.camera.reset(g.room, g.player);
     still(g, 24);
     return hop(g, to, h);
   };
   for (const dash of [undefined, 14, 20, 26, 32, 38]) for (const again of wings ? [undefined, 18, 22, 26, 12, 30] : [undefined]) {
     const h = { dir, take: edge, again, dash }, ticks = attempt(h);
-    if (ticks && attempt({ ...h, take: edge - dir * 3 })) { const way = { ...h, run, ticks }; cache.set(key, way); return way; }
+    // A beating stone may not be there yet as the Vessel passes its side.
+    if (ticks && attempt({ ...h, take: edge - dir * 3 }) && (to.kind !== "beat" || attempt(h, true))) { const way = { ...h, run, ticks }; cache.set(key, way); return way; }
   }
   return null;
 }
@@ -99,6 +100,7 @@ export function ascentRoute(g = new Practice(() => {}, "ascent")) {
   // Off the third fading stone and through the second curtain in the air.
   walk(g, 1476); { const hp = g.player.hp; g.step({ move: -1, jump: true }); for (let t = 1; t < 90 && !g.player.b.grounded; t++) g.step({ move: g.player.x > 1370 ? -1 : 0, jump: t === 20, command: t === 24 ? "dash" : undefined }); assert(g.player.hp === hp && g.player.feet === 520, `Through the second curtain in the air: ${g.player.x},${g.player.feet}`); }
   at = S[17]; take("aegis", 1336);
+  while (g.room.sky.age % BLADE.every !== 20) still(g, 1); // let the blade go by first
   to(firm(1040, 520, 216));
   // The passage: turn a blade aside, then on through.
   let turned = false;
@@ -145,9 +147,18 @@ export function climbRoute() {
 
 export function ascentChecks() {
   assert.deepEqual(SKY_ROOMS, Object.keys(ASCENT_ROOMS));
-  // Every hop of the Wings' stretch needs them.
+  // The Wings' stretch needs them; its second stone can also be caught by its side, with a dash, now that stones have sides.
   const S = buildRoom("ascent").sky.stones.map(plain);
-  for (const [a, b] of [[7, 8], [8, 9], [9, 10], [10, 11]]) assert.equal(solve("ascent", S[a], S[b], ["lantern"]), null, `Stone ${b} cannot be reached without the second jump`);
+  for (const [a, b] of [[7, 8], [9, 10], [10, 11]]) assert.equal(solve("ascent", S[a], S[b], ["lantern"]), null, `Stone ${b} cannot be reached without the second jump`);
+  // A stone's side holds the Vessel and throws it off; from under it the Vessel still rises through (the owner's playtest).
+  for (const [room, i] of [["ascent", 1], ["last-climb", 3], ["last-climb", 4]]) for (const side of [-1, 1]) {
+    const g = new Practice(() => {}, room), s = g.room.sky.stones[i], p = g.player; g.room.actors.length = 0; returnRelic(g, "wings"); for (const q of g.room.sky.stones) if (q === s) { q.form = 1; q.kind = "still"; q.shelf.absent = 0; }
+    p.place(side > 0 ? s.x - 6 : s.x + s.w + 6, s.feet + 4); p.b.grounded = false; let held = 0; for (let k = 0; k < 14; k++) { g.step({ move: side }); if (p.b.sliding) held++; } assert(held >= 8, `${room} ${i}: held for ${held}`);
+    g.step({ move: side, jump: true }); assert(p.b.kicked === side && !p.b.usedWings, "Kicked off"); let on = false; for (let k = 0; k < 90 && !on; k++) { g.step({ move: side }); on = p.b.grounded; } assert(on && p.feet === s.feet, `${room} ${i}: and up onto it, ${p.feet}`);
+    p.place(s.x + s.w / 2, s.feet + 30); p.b.grounded = false; p.b.vy = -4.5; for (let k = 0; k < 60; k++) g.step({ move: 0 }); assert(p.feet === s.feet, `${room} ${i}: up through it`);
+  }
+  // The second jump beats the wings once, and only it does.
+  { const g = new Practice(() => {}, "ascent"); returnRelic(g, "wings"); still(g, 20); const p = g.player; g.step({ move: 0, jump: true }); still(g, 12); assert(!p.flapAt); g.step({ move: 0, jump: true }); const at = p.flapAt; assert(at > 0); still(g, 10); assert(p.flapAt === at); }
   // A fall: one Ward, back to the last firm footing; never the last Ward on the Ascent, but it can kill on his stage.
   const g = new Practice(() => {}, "ascent");
   still(g, 20); for (let k = 0; k < 4; k++) { for (let i = 0; i < 200 && !(g.lastDrown?.tick > g.tick - 2); i++) g.step({ move: 1 }); assert(g.player.b.x > 40 && g.player.feet <= 1080, "Back on the stone"); still(g, 90); walk(g, 120); }

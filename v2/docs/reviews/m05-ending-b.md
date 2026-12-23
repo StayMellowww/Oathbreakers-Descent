@@ -31,3 +31,11 @@ With the local server running:
 ## Not done
 - Nobody has played it by hand, and no independent critic has seen it.
 - Sound: borrowed effects, and the Gardens' falling water stands in for rain until 5.11. No music yet.
+
+## After the owner's playtest (2026-12-22)
+
+- **Time to read.** The Ring's breaking lasts 18 seconds, not 8, and a press cannot pass it for the first 7.
+- **The valley is repainted** against the locked picture (`src/game/valley-art.js`): ridge behind ridge in haze, a torn break in the cloud with soft light, a river from the far end of the valley, a broken aqueduct footed in both hillsides, and two villages. The old houses had a fixed height and hung above the hill. Every house, pier and tree now asks the hill where its ground is.
+- **The companions walk.** They used to rise and fall by one pixel. Each now plants and swings their feet by the ground covered, with their own stride, arms, robes and cape, and starts and stops smoothly. Cassian carries his hammer over his shoulder.
+
+**Checked:** the full verifier passes. On the RTX 4070 Ti, 300 frames of the road had none of 25 ms or longer; CPU 95th percentile 1.9 ms, GPU 3.5 ms. The walks have been seen as still frames, not judged in motion.

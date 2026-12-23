@@ -6,6 +6,7 @@
 // Fairness, by rule: only the Tithe and the Table may still be alive when a new tell begins, never both; the Table never
 // joins the Hours or the curtain, and the Tithe never joins the curtain. `a.x0` is his middle. Ticks at 60 Hz, V2 px.
 import { hitsBox, rect } from "../engine/physics.js";
+import { THICK } from "./ascent.js";
 import { H, HEIGHTS, bandsFor, stoneFor, thinkHeights } from "./nehushtar-heights.js";
 
 export const STAGE = { left: 136, right: 504, floor: 264 };
@@ -49,6 +50,11 @@ export function go(a, state) { a.was = a.state; a.state = state; a.timer = 0; }
 // A small dice of his own, kept on him, so that the same play always meets the same fight.
 export function roll(a, n) { a.seed = (Math.imul(a.seed, 1103515245) + 12345) >>> 0; return (a.seed >>> 8) % n; }
 function settle(a) { Object.assign(a.b, { x: a.x0 - N.w / 2, y: a.y0 - N.h, w: N.w, h: N.h, vx: 0, vy: 0 }); }
+
+const strikesStone = (c, a, game) => {
+  const r = N.tithe.r - 2, on = (x, y, w, h) => c.x > x - r && c.x < x + w + r && c.y > y - r && c.y < y + h + r;
+  return high(a) ? game.room.sky.stones.some(s => !s.shelf.absent && on(s.x, s.feet, s.w, THICK)) : on(L, F, R - L, 40);
+};
 
 // ---- The seven attacks ---------------------------------------------------------------------------
 // Each spell: `make` its state, `step` it a tick (true when it is over), `hits` what of it hurts now.
@@ -97,17 +103,18 @@ const SPELLS = {
     hits: (s, a) => s.sheets.filter(w => w.x !== null && w.x > areaOf(a).left - 32 && w.x < areaOf(a).right + 32).map(w => ({ shape: rect(w.x - N.veil.w / 2, areaOf(a).top, N.veil.w, areaOf(a).floor - areaOf(a).top), x: w.x + s.from * 12 })),
   },
   tithe: {
-    make: a => { const n = a.phase >= 6 ? 1 : N.tithe.coins[form(a)]; return { life: a.phase >= 6 ? H.coin.life : N.tithe.life, coins: Array.from({ length: n }, (_, i) => ({ x: a.x0 + (i - (n - 1) / 2) * 44, y: a.y0 - 92 + (i % 2) * 14, g: Math.PI / 2 })) }; },
+    make: a => { const n = a.phase >= 6 ? 1 : N.tithe.coins[form(a)]; return { life: a.phase >= 6 ? H.coin.life : N.tithe.life, coins: Array.from({ length: n }, (_, i) => ({ x: a.x0 + (i - (n - 1) / 2) * 44, y: a.y0 - 92 + (i % 2) * 14, g: Math.PI / 2 })), spilt: [] }; },
     step: (s, a, game) => {
       const { player: p } = game;
       if (s.t === s.v.tell) game.cue("nehushtar-coin", { x: a.x0 });
       if (s.t >= s.v.tell) for (const c of s.coins) {
         const turn = ((Math.atan2(p.centerY - c.y, p.x - c.x) - c.g + Math.PI * 3) % TAU) - Math.PI;
         c.g += clamp(turn, -N.tithe.turn, N.tithe.turn); c.x += Math.cos(c.g) * s.v.speed; c.y += Math.sin(c.g) * s.v.speed;
-        if (!high(a) && c.y > F - N.tithe.r && c.x > L && c.x < R) c.y = F - N.tithe.r;   // it rolls along the stone
+        if (strikesStone(c, a, game)) { c.spent = true; s.spilt.push({ x: c.x, y: c.y, t: s.t }); game.cue("nehushtar-coin", { x: c.x }); }   // it breaks on any stone (the owner's playtest)
       }
       s.coins = s.coins.filter(c => !c.spent && c.y < areaOf(a).floor + 90);
-      return !s.coins.length || s.t >= s.v.tell + s.life;
+      s.spilt = s.spilt.filter(q => s.t - q.t < 20);
+      return (!s.coins.length && !s.spilt.length) || s.t >= s.v.tell + s.life;
     },
     hits: s => (s.t >= s.v.tell ? s.coins.map(c => ({ shape: { kind: "circle", x: c.x, y: c.y, r: N.tithe.r - 1 }, x: c.x, spend: c })) : []),
   },

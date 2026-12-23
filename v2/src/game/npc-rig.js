@@ -92,6 +92,23 @@ function grid() {
 const ease = u => u < 0 ? 0 : u > 1 ? 1 : u * u * (3 - 2 * u);
 const mix = (a, b, u) => a + (b - a) * u;
 
+// ---- Walking (Ending B; the owner's playtest) ----
+// `n.step` is the ground covered and `n.gait` how much of the walk is on them, so that they start and stop smoothly. A
+// foot is planted while the ground goes by under it, then lifted and swung on; the body dips as the weight comes down.
+// Each has their own stride: Cassian short and rolling, Maelis quick small steps, Roland long, Vespera slow and level.
+const STRIDE = { cassian: 13, maelis: 9, vespera: 15, roland: 15 };
+function walkOf(npc) {
+  const k = npc.gait ?? 0; if (k <= 0) return null;
+  const len = STRIDE[npc.id], at = ((npc.step ?? 0) / (len * 2)) % 1;
+  const foot = half => { const u = (at + half) % 1; return u < 0.5 ? [len * (0.5 - u * 2) * 0.5 * k, 0] : [len * (-0.5 + ease((u - 0.5) * 2)) * 0.5 * k, -Math.sin((u - 0.5) * 2 * Math.PI) * 2.4 * k]; };
+  return { k, at, near: foot(0), far: foot(0.5), dip: (0.5 + 0.5 * Math.cos(at * 4 * Math.PI)) * 0.9 * k, swing: Math.sin(at * 2 * Math.PI) * k, trail: k };
+}
+// A leg from the hip to its foot, the knee bending forward as it lifts; and the boot.
+function stepLeg(g, hipX, hipY, foot, key, boot, w = 2) {
+  const [fx, fy] = foot, kx = (hipX + fx) / 2 + (fy < -0.3 ? 1.6 : 0.5), ky = (hipY + fy) / 2 - 0.6;
+  g.s([hipX, hipY], [kx, ky], key, w); g.s([kx, ky], [fx, fy - 1.4], key, w); g.p([[fx - 1.6, fy - 2], [fx + 1, fy - 2], [fx + 2.8, fy - 0.8], [fx + 2.8, fy], [fx - 1.6, fy]], boot);
+}
+
 // ---- Figures ----
 
 // Cassian's hammer cycle (100 ticks): rest, raise, slam, hold, return. Returns the arm angle and
@@ -122,13 +139,15 @@ function hammer(tick, working) {
 // Proportions follow the Vessel's: a head about half the body's height, a short squat body, and
 // a few large value shapes (a pale face or beard against dark cloth) that survive the warm light.
 
-function cassian(g, { tick, working }) {
-  const breathe = Math.sin(tick / 40) * 0.4;
+function cassian(g, { tick, working, walk, free }) {
+  const breathe = Math.sin(tick / 40) * 0.4 + (walk ? walk.dip : 0), roll = walk ? walk.swing * 0.7 : 0;
+  if (walk) { stepLeg(g, -0.6, -5, [walk.far[0] - 0.6, walk.far[1]], "cb", "cb", 3); stepLeg(g, 0.6, -5, [walk.near[0] + 0.6, walk.near[1]], "cb", "cb", 3); } else {
   g.p([[-4, -5], [-1.2, -5], [-1, 0], [-4.4, 0]], "cb");
-  g.p([[1.2, -5], [4, -5], [4.4, 0], [1, 0]], "cb");
-  g.e([0, -8.4 + breathe * 0.5], 6.8, 5.6, "cr");                     // broad robe
-  g.p([[0.4, -12 + breathe], [5.6, -11], [6.4, -3.4], [0.6, -3]], "ca"); // leather apron
-  const head = [1.2, -16.4 + breathe];
+  g.p([[1.2, -5], [4, -5], [4.4, 0], [1, 0]], "cb"); }
+  if (free) { g.s([4, -11 + breathe], [-6, -19.5 + breathe], "wd"); for (const q of [0, 1, 2]) g.s([-8.6 + q * 0.8, -17.6 + breathe - q * 0.9], [-5 + q * 0.8, -21.4 + breathe - q * 0.9 + 0.6], "ir"); } // his hammer, over the shoulder
+  g.e([roll * 0.4, -8.4 + breathe * 0.5 - (walk ? walk.k * 0.9 : 0)], 6.8, 5.6 - (walk ? walk.k * 0.4 : 0), "cr");                     // broad robe
+  g.p([[0.4, -12 + breathe], [5.6, -11], [6.4 + roll, -3.4], [0.6 + roll, -3]], "ca"); // leather apron
+  const head = [1.2 + roll * 0.5, -16.4 + breathe];
   g.e([head[0] - 3.4, head[1] + 1.4], 3.4, 3, "cr");                // hood, thrown back
   g.e(head, 4.4, 4.2, "cs");                                         // bald crown
   // A great white beard from the cheeks to the chest.
@@ -137,26 +156,27 @@ function cassian(g, { tick, working }) {
   for (const dx of [0.6, 1.6, 2.6, 3.4]) g.o(head[0] + dx, head[1] - 1.6, "cw");
   g.o(head[0] + 2.2, head[1] - 0.6, "ey"); g.o(head[0] + 3.2, head[1] - 0.6, "ey");
   // Hammer arm from the front shoulder.
-  const { a, strike, impact } = hammer(tick, working);
+  const { a, strike, impact } = free ? { a: 0.15 + (walk ? walk.swing * 0.08 : 0), strike: false } : hammer(tick, working);
   const S = [3, -11.6 + breathe];
   const hand = [S[0] + Math.cos(a) * 5, S[1] + Math.sin(a) * 5];
   g.s(S, hand, "cr", 2);
   const h = a + 0.6, end = [hand[0] + Math.cos(h) * 6.5, hand[1] + Math.sin(h) * 6.5];
-  g.s(hand, end, "wd");
+  if (!free) g.s(hand, end, "wd");
   const px = -Math.sin(h), py = Math.cos(h);
-  for (const k of [-1, 0, 1]) g.s([end[0] - px * 2 + Math.cos(h) * k, end[1] - py * 2 + Math.sin(h) * k], [end[0] + px * 2 + Math.cos(h) * k, end[1] + py * 2 + Math.sin(h) * k], "ir");
+  if (!free) for (const k of [-1, 0, 1]) g.s([end[0] - px * 2 + Math.cos(h) * k, end[1] - py * 2 + Math.sin(h) * k], [end[0] + px * 2 + Math.cos(h) * k, end[1] + py * 2 + Math.sin(h) * k], "ir");
   g.d(hand[0], hand[1], "cs"); g.d(hand[0] + 0.6, hand[1] + 0.4, "cs");
   return { strike, impact, end };
 }
 
-function maelis(g, { tick, near }) {
-  const breathe = Math.sin(tick / 46) * 0.35;
+function maelis(g, { tick, near, walk }) {
+  const breathe = Math.sin(tick / 46) * 0.35 + (walk ? walk.dip * 0.6 : 0), sw = walk ? walk.swing : 0, lag = walk ? walk.trail : 0;
   // She tilts her head to listen; when the Vessel is near she leans toward it.
   const tilt = near ? 0.8 : Math.sin(tick / 110) * 0.6;
-  g.p([[-3.4, -10 + breathe], [3.4, -10 + breathe], [5.6, 0], [-6, 0]], "mr");         // habit
+  if (walk) for (const f of [walk.far, walk.near]) g.p([[f[0] - 1, f[1] - 2.4], [f[0] + 2, f[1] - 2.4], [f[0] + 3.4, f[1] - 0.8], [f[0] + 3.4, f[1]], [f[0] - 1, f[1]]], "mq"); // shoes, under the hem
+  g.p([[-3.4, -10 + breathe], [3.4, -10 + breathe], [5.2 + sw * 0.9, walk ? -1.2 : 0], [0.4 + sw * 1.4, walk ? -0.6 : 0], [-6 - lag * 1.2 + sw * 0.8, walk ? -0.8 - lag * 0.4 : 0]], "mr");         // habit
   const head = [0.8 + tilt * 0.5, -13.4 + breathe];
   // Black veil falling behind to the hem, then the white wimple framing the face.
-  g.p([[head[0] - 4.6, head[1] - 2], [head[0] - 1, head[1] - 5.6], [head[0] + 3.4, head[1] - 4.4], [head[0] + 4.8, head[1] - 1], [head[0] - 2, head[1] + 3], [head[0] - 4.4, head[1] + 9], [head[0] - 6.6, head[1] + 13]], "mv");
+  g.p([[head[0] - 4.6, head[1] - 2], [head[0] - 1, head[1] - 5.6], [head[0] + 3.4, head[1] - 4.4], [head[0] + 4.8, head[1] - 1], [head[0] - 2, head[1] + 3], [head[0] - 4.4 - lag * 0.8, head[1] + 9], [head[0] - 6.6 - lag * 2 + sw * 0.7, head[1] + 13 - lag * 1.4]], "mv");
   g.e(head, 4.2, 4.3, "mw");
   g.oe([head[0] + 1.2, head[1] + 0.6], 2.3, 2.6, "ms");
   // The cloth over her eyes: a dark band two rows deep, knotted behind with pale tails that fall
@@ -164,28 +184,33 @@ function maelis(g, { tick, near }) {
   for (let x = head[0] - 1.2; x <= head[0] + 4; x++) { g.o(x, head[1] - 0.8, "mc"); g.o(x, head[1] + 0.2, "mc"); }
   g.p([[head[0] - 0.6, head[1] - 4.4], [head[0] + 3.6, head[1] - 3], [head[0] + 4.6, head[1] - 0.6], [head[0] + 2.4, head[1] - 2.6], [head[0] - 1.2, head[1] - 3.4]], "mv"); // veil brim
   // White collar, then the hands folded over a rosary.
-  for (const [tx, ty] of [[-4, -0.6], [-5, 0.4], [-5, 1.4], [-6, 2.4], [-4.6, 1.2], [-5, 2.6]]) g.d(head[0] + tx, head[1] + ty, "mt");
+  for (const [tx, ty] of [[-4, -0.6], [-5, 0.4], [-5, 1.4], [-6, 2.4], [-4.6, 1.2], [-5, 2.6]]) g.d(head[0] + tx - (ty > 0.6 ? lag : 0), head[1] + ty - (ty > 1.3 ? lag * (1 + sw * 0.5) : 0), "mt");
   g.p([[-1.6, -9.6 + breathe], [3.2, -9.6 + breathe], [2.6, -7.6 + breathe], [-1, -7.6 + breathe]], "mw");
   g.d(3.4, -6 + breathe, "ms"); g.d(4.4, -6 + breathe, "ms");
-  for (const [bx, by] of [[4.4, -5], [4.6, -4], [4.2, -3]]) g.d(bx, by + breathe, "bead");
+  for (const [bx, by] of [[4.4, -5], [4.6, -4], [4.2, -3]]) g.d(bx - sw * (by + 6) * 0.35, by + breathe, "bead");
 }
 
 // `bare`: on the road (5.10), her wings gone and the collar off.
-function vespera(g, { tick, loss, bare = false }) {
-  const sway = Math.sin(tick / 70);
+function vespera(g, { tick, loss, bare = false, walk }) {
+  const sway = Math.sin(tick / 70), sw = walk ? walk.swing : 0, lag = walk ? walk.trail : 0, dip = walk ? walk.dip * 0.5 : 0;
   const droop = sway * 0.8;
   // Back wing: a long fold drooping to her heels, its lower edge scalloped into feathers.
   const wing = [[-1, -21], [-4.6, -25 + droop * 0.3], [-9, -24 + droop * 0.5], [-11.6, -17 + droop], [-12, -9 + droop], [-11, -3], [-9.6, -5.4 + droop], [-8.4, -2.6], [-7, -6], [-5.6, -4], [-4.4, -9], [-2.6, -14]];
   if (!bare) g.p(wing, "vf"); else for (const y of [-19, -17]) g.s([-2.4, y], [-4.6, y - 1.4], "vf"); // what is left of them
   if (!bare) for (const [a, b] of [[[-3.6, -20], [-10.6, -8 + droop]], [[-6, -23], [-11.4, -15 + droop]]]) g.s(a, b, "vl");
   if (!bare) for (const [x, y] of [[-12, -9 + droop], [-11.6, -7 + droop], [-11, -3], [-10.6, -4], [-8.4, -3], [-7.8, -4], [-5.6, -4], [-5.2, -5.4]]) g.o(x, y, "vg"); // gold feather tips
-  g.p([[-2.6, -19], [2.6, -19], [4.4, -6], [5.6, 0], [-6, 0], [-4, -6]], "vr");         // gown
-  for (let x = -6; x <= 5; x++) { g.o(x, -1, "vg"); if ((x + 7) % 3) g.o(x, -2, "vg"); } // the gold hem
+  if (walk) for (const f of [walk.far, walk.near]) { g.p([[f[0] - 1.4, f[1] - 2.2], [f[0] + 1.2, f[1] - 2.2], [f[0] + 3, f[1] - 0.8], [f[0] + 3, f[1]], [f[0] - 1.4, f[1]]], "vs"); } // bare feet, under the hem
+  if (walk) { // the gown follows her knees and trails behind
+    const hem = [[5 + Math.max(0, walk.near[0], walk.far[0]) * 0.5, -1], [1.6 + sw * 1.2, -1.8], [-2 + sw, -0.8], [-6.4 - lag * 2.4 + sw * 0.8, -0.6 - lag * 0.6]];
+    g.p([[-2.6, -19 + dip], [2.6, -19 + dip], [4 + sw * 0.5, -6], ...hem, [-4 - lag * 0.6, -6]], "vr"); g.s([1.4, -12], [2.4 + sw * 1.6, -3], "vl"); g.s([-1, -10], [-2.4 - lag + sw * 1.2, -2.6], "vl");
+    for (let i = 0; i < hem.length - 1; i++) for (let q = 0; q < 8; q++) { const u = q / 8; g.o(mix(hem[i][0], hem[i + 1][0], u), mix(hem[i][1], hem[i + 1][1], u) - 0.6, "vg"); }
+  } else g.p([[-2.6, -19], [2.6, -19], [4.4, -6], [5.6, 0], [-6, 0], [-4, -6]], "vr");         // gown
+  if (!walk) for (let x = -6; x <= 5; x++) { g.o(x, -1, "vg"); if ((x + 7) % 3) g.o(x, -2, "vg"); } // the gold hem
   const shake = loss >= 5 ? (Math.floor(tick / 3) % 2 ? 0.4 : -0.4) : 0;
-  g.s([1.4, -17.6], [3, -10.6 + shake * 0.5], "vr", 2);
-  g.d(3.2 + shake, -10, "vs");
+  const ax = walk ? 2.4 - sw * 2.6 : 3; g.s([1.4, -17.6 + dip], [ax, -10.6 + shake * 0.5], "vr", 2);
+  g.d(ax + 0.2 + shake, -10, "vs");
   // Bowed head: blonde hair falling down the back, a pale face turned down.
-  const head = [1.4, -22.4];
+  const head = [1.4 + lag * 0.4, -22.4 + dip];
   g.p([[head[0] - 3.6, head[1] - 1.4], [head[0] - 1, head[1] - 4.2], [head[0] + 2.6, head[1] - 3.4], [head[0] + 3.4, head[1] - 0.8], [head[0] + 0.4, head[1] - 1.6], [head[0] - 2, head[1] + 4], [head[0] - 3.2, head[1] + 10], [head[0] - 5, head[1] + 3]], "vh");
   g.e([head[0] + 0.8, head[1] + 0.6], 2.8, 3, "vs");
   g.p([[head[0] - 1.6, head[1] - 2.4], [head[0] + 3.6, head[1] - 2.2], [head[0] + 1.6, head[1] - 0.6], [head[0] - 1, head[1] + 1.4]], "vh"); // fringe
@@ -201,19 +226,20 @@ function vespera(g, { tick, loss, bare = false }) {
   }
 }
 
-function roland(g, { tick, working }) {
-  const breathe = Math.sin(tick / 44) * 0.3;
+function roland(g, { tick, working, walk }) {
+  const breathe = Math.sin(tick / 44) * 0.3 + (walk ? walk.dip : 0), sw = walk ? walk.swing : 0, lag = walk ? walk.trail : 0;
+  if (walk) { stepLeg(g, -0.8, -5.4, walk.far, "ri", "ri"); stepLeg(g, 0.8, -5.4, walk.near, "ri", "ri"); } else {
   g.p([[-3.4, -5], [-1, -5], [-0.8, 0], [-3.8, 0]], "ri");
-  g.p([[1, -5], [3.4, -5], [3.8, 0], [0.8, 0]], "ri");
-  g.p([[-1, -14 + breathe], [-5, -12.6], [-6.6, -1.6], [-2, -2.6]], "rC");             // cape
+  g.p([[1, -5], [3.4, -5], [3.8, 0], [0.8, 0]], "ri"); }
+  g.p([[-1, -14 + breathe], [-5, -12.6 + breathe], [-6.6 - lag * 2.6 + sw * 0.8, -1.6 - lag * 1.6], [-4 - lag * 1.6 + sw * 1.2, -2.8 - lag * 0.6], [-2 - lag * 0.8, -2.6]], "rC");             // cape
   g.e([0, -9 + breathe * 0.5], 5, 4.8, "rg");                                         // gilt cuirass
-  g.p([[0.6, -11 + breathe], [3.8, -11 + breathe], [4.2, -3.2], [0.6, -3.2]], "rc");   // tabard
+  g.p([[0.6, -11 + breathe], [3.8, -11 + breathe], [4.2 + sw * 0.8, -3.2], [0.6 + sw * 0.8, -3.2]], "rc");   // tabard
   g.o(2.2, -8, "rg"); g.o(2.2, -7, "rg");
   for (let x = -4; x <= 4; x++) g.o(x, -5, "rb");
   g.e([-0.8, -12.2 + breathe], 3.4, 2.2, "rg");                                       // pauldron
   const head = [0.8, -17 + breathe];
   // Tall red crest trailing back from the helm.
-  g.p([[head[0] - 0.4, head[1] - 3.4], [head[0] - 2.4, head[1] - 7], [head[0] - 6, head[1] - 6.4], [head[0] - 8, head[1] - 3], [head[0] - 4, head[1] - 4]], "rc");
+  g.p([[head[0] - 0.4, head[1] - 3.4], [head[0] - 2.4, head[1] - 7], [head[0] - 6 - lag * 0.6, head[1] - 6.4 + sw * 0.4], [head[0] - 8 - lag, head[1] - 3 - lag + sw * 0.8], [head[0] - 4, head[1] - 4]], "rc");
   g.e(head, 4.2, 4.2, "ri");
   // T-shaped visor slit with one warm glint.
   for (let x = head[0] + 0.4; x <= head[0] + 4.2; x++) g.o(x, head[1] - 0.4, "rv");
@@ -226,6 +252,10 @@ function roland(g, { tick, working }) {
     const elbow = [5.4, -8.4], hand = [8.4 + scratch, -13];
     g.s(S, elbow, "rg"); g.s(elbow, hand, "rg");
     g.s([hand[0] + 0.4, hand[1] - 0.6], [hand[0] + 1.8, hand[1] - 3.6], "quill");
+  } else if (walk) {
+    // Walking: the arm swings against the step, the sword rides at his hip.
+    g.s([-0.6, -6 + walk.dip], [-5 - sw * 0.6, -1.2 + walk.dip], "ri"); g.d(0, -6.6 + walk.dip, "rg");
+    const hand = [2.4 - sw * 2.8, -6.4 + Math.abs(sw) * -0.5]; g.s(S, [2.9 - sw * 1.1, -8.6 + breathe], "rg"); g.s([2.9 - sw * 1.1, -8.6 + breathe], hand, "rg"); g.d(hand[0], hand[1], "ri");
   } else {
     // Facing the Vessel: the hand rests on the sword hilt at his hip.
     g.s(S, [3, -6.6], "rg");
@@ -286,7 +316,7 @@ export function drawNpc(rect, npc, { tick, player, talking = false, loss = 0, z 
   const near = place.near || talking;
   const working = !near;
   const g = grid();
-  const info = DRAW[npc.id]?.(g, { tick, near, working, loss, bare: npc.bare, toward: place.face }) ?? {};
+  const info = DRAW[npc.id]?.(g, { tick, near, working, loss, bare: npc.bare, toward: place.face, walk: walkOf(npc), free: npc.free }) ?? {};
   const shade = sculpt(g.cells, g.body, g.at, g.layer);
   for (const [i, tone] of shade) g.cells[i] = [g.cells[i], tone];
   outline(g.cells, g.body);

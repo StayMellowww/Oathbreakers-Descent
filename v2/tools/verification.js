@@ -169,6 +169,15 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       collectErrors();
       return;
     }
+    if (name.startsWith("flap:")) {
+      // flap:<room>:<x>:<feet>:<age>[:home] the second jump's wings, or the Wings' return, at that age.
+      const [, id, x, feet, age, home] = name.split(":"); game.shrine = null; game.kindled = new Set(); game.enter(id); if (game.room.actors) game.room.actors.length = 0;
+      returnRelic(game, "wings"); game.returned = null; for (const s of game.room.sky?.stones ?? []) if (Math.abs(s.x - Number(x)) < 200) { s.form = 1; s.shelf.absent = 0; }
+      player.place(Number(x), Number(feet)); game.safe = { x: Number(x), feet: Number(feet) }; for (let i = 0; i < 20; i++) game.step({ move: 0 });
+      if (home) game.returned = { id: "wings", name: "Wings of Pride", tick: game.tick, x: player.x, feet: player.feet }; else { game.step({ move: 1, jump: true }); for (let i = 0; i < 14; i++) game.step({ move: 1 }); game.step({ move: 1, jump: true }); }
+      for (let i = 0; i < Number(age); i++) game.step({ move: home ? 0 : 1 });
+      camera.reset(game.room, player); test.drawing = renderer.draw(game); collectErrors(); return;
+    }
     if (name.startsWith("sky:")) {
       // The finale in grey (5.4c): sky:<room>:<x>:<feet>:<Relics returned>[:t<ticks>][:climb], the stones near it formed.
       const [, id, x, feet, relics, ...flags] = name.split(":"), ticks = Number(flags.find(f => /^t\d+$/.test(f))?.slice(1) ?? 50);

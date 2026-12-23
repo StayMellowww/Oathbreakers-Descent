@@ -44,3 +44,12 @@ The parkour up to his stage is solid. Three things were wrong, and each is chang
 - **Too hard to cut.** Both of the owner's remedies: a wider body, and he hangs right over a platform.
 
 **Checked:** all 429 pairs of attack and place on the stage and 216 on the stones are escaped without a Ward lost, at their new speeds. A practised player takes 119.5 seconds for the first half and 176.6 for the second (139.8-199.1), about five minutes in all.
+
+## The owner's further notes (2026-12-22)
+
+- **Coins** went through the stage and the platforms. They now break on either and spill their change.
+- **Platforms** are 16 px thick, and their ends can be clung to and kicked off. They are still jumped up through from below. This holds in the parkour, on the six platforms and on the climb.
+- **The second jump** now shows: a pair of black wings beats once behind the Vessel, with a sound, everywhere in the game. When the Wings of Pride come home in the parkour, larger wings open and beat twice.
+- **Every Relic that comes home** in the parkour now says what it does, for about four seconds. My addition.
+
+**Checked with these in:** the full verifier passes (41 sections). A practised player takes 116.2 seconds for the first half and 174.3 for the second. New checks: a coin breaks on stone, a platform's side holds the Vessel and can be kicked off and climbed, and the second jump opens the wings once. The scripted parkour now jumps to a beating stone only once it is there.

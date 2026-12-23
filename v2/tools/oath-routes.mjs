@@ -66,8 +66,8 @@ export function oathChecks() {
   back.travel({ to: "gate-hall", door: 1 }); still(back, 20); assert(vesperaOf(back)?.state === "dormant", "Vespera is at the gate again");
   // A disk that refuses at the last cut: the ending plays all the same, and is kept once it can be.
   { const f = story(above), t = atLast(f); f.store.fail = true; cut(t.g, t.a); assert(!f.disk.load().ending); walkOut(t.g, name => { if (name === "summary") f.store.fail = false; }); assert(f.disk.load().ending?.seen && f.disk.load().vespera === null, "Kept at the end instead"); }
-  // Pressed through, the Ring is short; the road cannot be pressed past, only walked, and walked back.
-  { const p = new Practice(() => {}, "outside"); assert(p.ending?.stage === "ring"); let n = 0; while (p.ending.stage === "ring") { p.step({ move: 0, jump: n % 10 === 0 }); n++; } assert(n < 130, `The Ring pressed through in ${n}`); for (let i = 0; i < 300; i++) p.step({ move: 0, jump: i % 9 === 0, command: "attack" }); assert(p.ending.stage === "walk" && p.player.x === ROAD.from && p.player.b.grounded); still(p, 100, { move: 1 }); const x = p.player.x; still(p, 60, { move: -1 }); assert(p.player.x < x - 40); still(p, 600, { move: -1 }); assert(p.player.x > 118); }
+  // The Ring's words cannot be cut short by a blow still being struck, but once they have been read they can; the road cannot be pressed past, only walked, and walked back.
+  { const p = new Practice(() => {}, "outside"); assert(p.ending?.stage === "ring"); let n = 0; while (p.ending.stage === "ring") { p.step({ move: 0, jump: n % 10 === 0 }); n++; } assert(n > RING_FALL.read && n < RING_FALL.read + 60, `The Ring pressed through in ${n}`); for (let i = 0; i < 300; i++) p.step({ move: 0, jump: i % 9 === 0, command: "attack" }); assert(p.ending.stage === "walk" && p.player.x === ROAD.from && p.player.b.grounded); still(p, 100, { move: 1 }); const x = p.player.x; still(p, 60, { move: -1 }); assert(p.player.x < x - 40); still(p, 600, { move: -1 }); assert(p.player.x > 118); }
   // Practice is saved nowhere, and starts over.
   { const p = new Practice(() => {}, "outside"); walkOut(p); assert(p.ending?.stage === "ring" && !p.ended); }
   // Never without her freed: the road and the sky are no place to wake.
@@ -79,7 +79,7 @@ export function oathChecks() {
   // Drawn, every fifth tick, through the game's own painter.
   const d = new Practice(() => {}, "outside"); let rects = 0, most = 0; const seen = { dark: new Set() };
   const batch = { layer() {}, rect(x, y, w, h, c, m) { rects++; assert([x, y, w, h, ...c, m?.z ?? 0, m?.e ?? 0].every(Number.isFinite) && w >= 0 && h >= 0, `A bad rectangle: ${[x, y, w, h, c]}`); } };
-  for (let i = 0; i < 2600 && d.ending.stage !== "summary"; i++) {
+  for (let i = 0; i < 3400 && d.ending.stage !== "summary"; i++) {
     d.step({ move: 1, jump: d.ending.stage === "leave" && d.ending.age > 160 });
     assert([endingVeil(d.ending), endingText(d.ending)].every(v => v >= 0 && v <= 1)); assert.equal(vesselHidden(d), d.ending.stage === "ring");
     if (d.ending.stage === "ring") { const st = doorState(d); seen.dark.add(st.lit.size); assert(!st.sockets.size && st.open); }

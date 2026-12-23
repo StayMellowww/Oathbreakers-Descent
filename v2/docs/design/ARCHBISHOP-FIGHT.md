@@ -77,6 +77,8 @@ The owner found the parkour solid, his attacks too fast from the start, one plat
 - **On the six stones** he appears right over one of them, never the middle one, at random among the three nearest the Vessel. He is cut from the stone under him, without a jump. He avoids a stone with teeth.
 - **The stone right of the middle one** is 8 px lower and 12 px nearer; the one after it is 8 px nearer.
 - **Health: 1,840,** ending phases at 1,470, 1,060, 785 and 260, so that slower attacks do not make a longer fight.
+- **Coins break** on his stage and on any platform that is there.
+- **Every platform in the sky is 16 px thick**, with sides to cling to and kick off. It can still be jumped up through from below.
 
 ## The six phases
 

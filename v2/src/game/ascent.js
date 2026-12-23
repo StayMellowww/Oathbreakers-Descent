@@ -19,6 +19,7 @@ import { hitsBox, rect } from "../engine/physics.js";
 export const GATHER = 18, FADE = { stand: 90, gone: 110, warn: 36 }, BEAT = { period: 160, there: 100, warn: 24 };
 const VOID_DROP = 130;                       // how far below the last footing the void lies
 export const RISE = { speed: 0.6, under: 40 }; // the climb: px a tick, and how close it comes under the footing
+export const THICK = 16;                      // a stone's side: enough to cling to and kick off, still passed from below
 export const BLADE = { every: 130, speed: 2.6, w: 14, h: 6 };
 
 const stone = (x, feet, w, kind = "gather", more = {}) => ({ x, feet, w, kind, ...more });
@@ -86,7 +87,7 @@ export function makeSky(spec, map) {
   const live = stones.map((s, i) => {
     // Near enough to have taken shape before it is needed: the gap from the stone before it, and a little.
     const from = stones[i - 1], gap = from ? Math.max(0, s.x - from.x - from.w, from.x - s.x - s.w) : 0;
-    const shelf = { ...rect(s.x, s.feet, s.w, 6), stone: true, absent: s.kind === "still" ? 0 : 1 };
+    const shelf = { ...rect(s.x, s.feet, s.w, 6), deep: THICK, stone: true, absent: s.kind === "still" ? 0 : 1 };
     map.shelves.push(shelf);
     return { ...s, reach: Math.max(130, gap + 60), shelf, form: s.kind === "still" ? 1 : 0, stood: 0, gone: 0 };
   });

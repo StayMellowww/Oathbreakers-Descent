@@ -26,7 +26,7 @@ import { vesperaTheme } from "./game/vespera.js";
 import { nehushtarTheme } from "./game/nehushtar.js";
 import { KEEPER_NAMES, REMEMBRANCE_NAMES } from "./game/altar.js";
 import { CLAIM_BEATS } from "./game/altar-art.js";
-import { roadWords } from "./game/ending-road.js";
+import { RING_FALL, roadWords } from "./game/ending-road.js";
 import { endingScene, endingText, summary } from "./game/ending.js";
 import { FORGING, weaponOf } from "./game/forge.js";
 
@@ -185,8 +185,8 @@ function start() {
   setTimeout(() => { if (!claimShown) claimBox.hidden = true; }, 400);
   // The same banner names what the forge made as it rises to the Vessel (3.8).
   function renderClaim() {
-    const c = game.claim, f = game.forging;
-    const banner = c && c.age >= CLAIM_BEATS.link[0]
+    const c = game.claim, f = game.forging, r = game.returned, back = r && !game.fade && game.room.sky ? game.tick - r.tick : 999;
+    const banner = back < 230 ? { head: `${r.name} returned`, name: RETURNS[r.id].replace(/^./, l => l.toUpperCase()), fade: Math.max(0, Math.min(back / 20, (230 - back) / 20)) } : c && c.age >= CLAIM_BEATS.link[0]
       ? { head: "Remembrance claimed", name: `${KEEPER_NAMES[c.wing]}'s Remembrance · ${REMEMBRANCE_NAMES[c.wing]}`, fade: (c.age - CLAIM_BEATS.link[0]) / 30 }
       : f && f.age >= FORGING.rise
         ? f.choice === "weapon"
@@ -233,7 +233,7 @@ function start() {
   function renderEnding() {
     const e = game.ending, on = Boolean(e) && e.stage !== "sealing";
     if (on) { placeDialogue(); endingWords.style.setProperty("--fade", (reduced.matches ? 1 : endingText(e)).toFixed(3)); }
-    const key = on ? `${e.stage}:${e.index}:${e.met ?? 0}:${Boolean(roadWords(e))}:${input.device}` : "";
+    const key = on ? `${e.stage}:${e.index}:${e.met ?? 0}:${Boolean(roadWords(e))}:${input.device}:${e.stage === "ring" && e.age > RING_FALL.read}` : "";
     if (key === endingShown) return;
     endingShown = key; endingBox.hidden = !on;
     if (!on) return;
@@ -245,6 +245,7 @@ function start() {
       for (const [name, value] of s.rows) list.append(make("dt", name), make("dd", value));
       penance.replaceChildren(make("h2", s.title), list, make("h3", "Relics given, wing by wing"), make("p", s.relics.join(", ")), make("h3", "Weapons forged"), make("p", s.weapons.join(", ") || "None"), make("p", s.note, "note"));
     }
+    endingHint.hidden = e.stage === "ring" && e.age <= RING_FALL.read;
     endingHint.textContent = e.stage === "walk" ? (input.device === "keyboard" ? "D or → to walk" : "Move right to walk") : `${input.device === "keyboard" ? "Space or J" : "A"} ${read ? "to continue" : "to return to the title"}`;
   }
 

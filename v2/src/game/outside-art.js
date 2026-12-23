@@ -2,6 +2,7 @@
 // its lit door, a flat road seen side-on, and a wide valley going back in haze: green hills, two villages, a broken
 // aqueduct with water still falling from it, a river. The light opens as the Vessel nears the road's end, and the rain thins.
 import { archSpans, hash } from "./materials.js";
+import { LINES, aqueduct, hillside, river, sky, smoke, spills, villages } from "./valley-art.js";
 import { heroLight } from "./armory.js";
 import { ROAD } from "./ending-road.js";
 import { drawNpc } from "./npc-rig.js";
@@ -55,33 +56,11 @@ function hills(put, x0, x1, line, bottom, body, mist, z, seed, { trees = 0, step
 }
 const wave = (base, amp, len, seed) => x => base - amp * (0.5 + 0.5 * Math.sin(x / len + seed)) - amp * 0.35 * Math.sin(x / (len * 0.37) + seed * 2.1) - 3 * Math.sin(x / 17 + seed);
 
-function house(put, x, y, w, h, z, mist, seed) {
-  const wall = mix([0.66, 0.62, 0.62], MIST, mist), shade = mix([0.46, 0.43, 0.47], MIST, mist), roof = mix([0.47, 0.26, 0.27], MIST, mist), ridge = mix([0.62, 0.38, 0.36], MIST, mist);
-  put(x, y - h, w, h, wall, z); put(x + w * 0.7, y - h, w * 0.3, h, shade, z);
-  for (let j = 0; j < h * 0.8; j++) { const k = j / (h * 0.8); put(x - 2 + (w * 0.5) * (1 - k) * 0.6, y - h - h * 0.8 + j, (w + 4) - w * 0.6 * (1 - k), 1, j < 1 ? ridge : roof, z); }
-  put(x + 2 + hash(seed, 1) * w * 0.4, y - h * 0.65, 2, 2, [1.0, 0.80, 0.46], z, 0.35); put(x + w * 0.72, y - h * 0.6, 2, 2, [1.0, 0.80, 0.46], z, 0.35);
-  put(x + w * 0.6, y - h * 1.9, 3, h * 0.5, shade, z);
-}
-// The old aqueduct across the valley, broken in two places, grown over.
-function aqueduct(put, x0, x1, deck, z) {
-  const body = mix([0.33, 0.33, 0.42], MIST, 0.36), dark = mix([0.20, 0.20, 0.29], MIST, 0.34), lit = mix([0.56, 0.55, 0.62], MIST, 0.35), ivy = [mix([0.24, 0.37, 0.24], MIST, 0.24), mix([0.38, 0.52, 0.32], MIST, 0.24)];
-  const bay = 44, gone = new Set([3, 8]);
-  for (let k = 0, x = x0; x < x1; x += bay, k++) {
-    const broken = gone.has(k), foot = deck + 62 + Math.round(hash(k, 31) * 6);
-    if (!broken) {
-      put(x, deck, bay, 9, body, z); put(x, deck, bay, 2, lit, z); put(x, deck + 9, bay, 1, dark, z);
-      const spans = archSpans(bay - 9, 26); spans.forEach((s, j) => { const a = s ? s[0] : (bay - 9) / 2, b = s ? s[1] : (bay - 9) / 2; put(x + 9, deck + 10 + j, a, 1, body, z); put(x + 9 + b, deck + 10 + j, bay - 9 - b, 1, dark, z); });
-    } else for (let j = 0; j < 14; j++) { const a = Math.round((14 - j) * 0.8 * hash(k, j >> 1, 33)) + 3; put(x + 9, deck + 2 + j, a, 1, body, z); put(x + bay - a, deck + 4 + j, a, 1, body, z); }
-    put(x, deck + (broken ? 2 : 0), 9, foot - deck, body, z); put(x + 6, deck + 10, 3, foot - deck - 10, dark, z); put(x - 1, deck + 10, 11, 2, lit, z); put(x - 2, foot - 5, 13, 5, body, z);
-    for (let i = 0; i < 7; i++) { const vx = x + hash(k, i, 35) * bay, n = 4 + hash(k, i, 36) * (broken ? 26 : 17); if (broken && vx > x + 10 && vx < x + bay - 10) continue; put(vx - 2, deck - 2, 6, 3, ivy[1], z); for (let j = 0; j < n; j += 2) put(vx + Math.round(Math.sin(j / 3 + i)), deck + j, 2, 2, ivy[(j >> 1) % 2], z); }
-  }
-}
-
 // ---- The road's own ground ---------------------------------------------------------------------
 function tree(put, x, feet, h, seed, z = 0.4) {
   for (let j = 0; j < h; j++) { const u = j / h, w = 6 - u * 3 + (u < 0.1 ? 4 * (0.1 - u) * 10 : 0), cx = x + Math.sin(u * 3.4 + seed) * 5; put(cx - w / 2, feet - j, w, 1, BARK[0], z); put(cx - w / 2, feet - j, 1, 1, BARK[1], z); }
-  const tips = [[-21, -h + 10, 13], [25, -h + 12, 12], [13, -h - 4, 15], [-9, -h - 8, 16], [3, -h + 8, 15], [6, -h - 17, 11]];
-  for (const [dx, dy] of tips.slice(0, 3)) for (let k = 0; k < 24; k++) { const u = k / 24; put(x + dx * u + Math.sin(2.1 + seed) * 5 * (1 - u), feet - h * 0.55 + (dy + h * 0.55) * u, 3 - u * 2, 2, BARK[0], z); }
+  const tips = [[-22, -h + 24, 8], [22, -h + 27, 8], [-15, -h + 7, 10], [16, -h + 4, 11], [-3, -h - 9, 12], [9, -h - 15, 8], [2, -h + 14, 8], [-27, -h + 38, 5], [28, -h + 42, 5]];
+  for (const [dx, dy] of tips) for (let k = 0; k < 24; k++) { const u = k / 24; put(x + dx * u + Math.sin(2.1 + seed) * 5 * (1 - u), feet - h * 0.3 + (dy + h * 0.3) * u - Math.sin(u * Math.PI) * h * 0.06, 3 - u * 2, 2, BARK[0], z); }
   // Each clump of leaves: ragged rows, dark below, then broken light on its upper left.
   for (const [i, [dx, dy, r]] of tips.entries()) {
     const cx = x + dx, cy = feet + dy;
@@ -150,49 +129,23 @@ export function paintOutside({ batch, rect: world, game, paintPlayer }) {
   const at = f => (x, y, w, h, c, z, e = 0) => rect(x + Math.round(camX * (1 - f)), y, w, h, c, { z, e: e + far(z) });
   // The sky, paler and warmer as the light opens.
   const low = mix(SKY[1], [0.92, 0.86, 0.78], open * 0.5), high = mix(SKY[0], [0.60, 0.58, 0.68], open * 0.6);
-  for (let i = 0; i < 26; i++) rect(camX, i * 10, 640, 10, mix(high, low, (i / 25) ** 0.8), { z: 0.9, e: far(0.9) });
-  // The break in the cloud, over the far end of the valley, and the light through it.
-  const sun = at(0.04), sx = 486, sy = 70, big = 0.75 + 0.55 * open;
-  for (let i = 0; i < 6; i++) { // beams, one strip each, fading as they go down
-    const slope = -1.15 + i * 0.34, w = 9 + (i * 7) % 11, k0 = (0.24 + 0.36 * open) * (0.6 + 0.4 * hash(i, 60));
-    for (let y = sy; y < 196; y += 2) { const u = (y - sy) / 126, k = Math.round(k0 * (1 - u) * 14) / 14; if (k > 0.02) sun(Math.round(sx - 40 + i * 16 + slope * (y - sy)), y, Math.round(w * (1 + u)), 2, mix(mix(high, low, (y / 250) ** 0.8), GOLD, k), 0.89); }
-  }
-  for (const [W, H, k] of [[118, 25, 0.3], [88, 18, 0.55], [56, 12, 0.8], [30, 7, 1]]) for (let j = -H; j <= H; j += 2) {
-    const v = j / H, a = W * big * Math.sqrt(Math.max(0, 1 - v * v)) * (0.72 + hash(Math.round(j / 2), W, 61) * 0.4), lean = j * 1.6 + (hash(Math.round(j / 2), W, 59) - 0.5) * 22;
-    sun(Math.round(sx - a + lean), Math.round(sy + j * big), Math.round(a * 2), 3, mix(low, GOLD, k * (0.5 + 0.5 * open)), 0.88);
-  }
-  for (let i = 0; i < 26; i++) { // cloud, in long torn shelves
-    const w = 60 + hash(i, 62) * 150, y = 8 + hash(i, 63) * 112, near = 1 - clamp(Math.abs(y - sy) / 60), f = 0.03 + hash(i, 64) * 0.03, x = ((hash(i, 65) * 900 + tick * (0.02 + hash(i, 66) * 0.03) - camX * f) % 900 + 900) % 900 - 160, sunny = clamp(1 - Math.abs(x + w / 2 - sx) / 190) * near, c = mix(mix(high, low, y / 200), [0.42, 0.41, 0.54], 0.34 * (1 - open * 0.5));
-    if (sunny > 0.86) continue;
-    for (let j = 0; j < 4; j++) { const s = (3 - j) * (6 + hash(i, j, 67) * 12); rect(Math.round(camX + x + s), Math.round(y + j * 3), Math.max(4, Math.round(w - s * 1.5)), 3, j === 0 && sunny > 0.1 ? mix(c, GOLD, sunny) : c, { z: 0.87, e: far(0.87) }); }
-  }
-  layer(rect, "far", 0.07, camX, put => { hills(put, -10, 780, wave(168, 42, 74, 1.2), 262, [0.60, 0.61, 0.70], 0.7, 0.8, 71); });
-  layer(rect, "mid", 0.14, camX, put => { hills(put, -10, 880, x => Math.min(wave(186, 58, 92, 4.4)(x), 230) + 34 * Math.exp(-(((x - 560) / 90) ** 2)), 268, [0.47, 0.55, 0.56], 0.7, 0.75, 72, { trees: 26 }); });
-  // The valley floor and its river, winding away to the light.
-  layer(rect, "floor", 0.22, camX, put => { hills(put, -10, 1010, wave(214, 12, 130, 2.0), 290, [0.41, 0.53, 0.43], 0.45, 0.7, 73, { trees: 30 }); });
-  const river = at(0.22);
-  for (let y = 216; y < 286; y += 2) {
-    const u = (y - 206) / 80, cx = 560 + Math.sin(u * 6.2 + 0.6) * (14 + 40 * u) - 40 * u, w = 4 + 84 * u * u + 14 * u;
-    river(Math.round(cx - w / 2), y, Math.round(w), 2, mix(WATER, GOLD, 0.3 * open * (1 - u)), 0.68, 0.05); river(Math.round(cx - w / 2), y, 2, 2, [0.50, 0.56, 0.58], 0.68);
-    for (let k = 0; k < 1 + u * 3; k++) { const g = (hash(y, k, 74) * w + tick * (0.05 + 0.1 * u)) % w; river(Math.round(cx - w / 2 + g), y, 3 + Math.round(u * 6), 1, [0.92, 0.93, 0.95], 0.67, 0.1); }
-  }
-  const deck = 196;
-  layer(rect, "aqueduct", 0.3, camX, put => aqueduct(put, 300, 916, deck, 0.62));
-  const spill = at(0.3); // water still runs in it, and falls where it is broken
-  for (const [x, w] of [[300 + 3 * 44 + 11, 7], [300 + 8 * 44 + 10, 9]]) {
-    for (let y = deck + 4; y < 262; y += 3) { const u = (y - deck) / 66, d = Math.round(Math.sin((y - tick * 2.4) / 9) * 1.2); spill(x + d - Math.round(u * 2), y, Math.round(w + u * 5), 3, hash(Math.floor((y - tick * 2.4) / 3), x) > 0.5 ? [0.88, 0.90, 0.95] : WATER, 0.61, 0.08); }
-    for (let i = 0; i < 9; i++) { const u = ((tick + i * 7) % 50) / 50; spill(Math.round(x - 10 + hash(i, x) * 28), Math.round(262 - u * 12), 6, 2, mix([0.88, 0.90, 0.95], MIST, u), 0.6); }
-  }
-  // The near slopes, with the two villages and their smoke.
-  layer(rect, "near", 0.42, camX, put => {
-    hills(put, -10, 1330, x => 274 - 38 * Math.exp(-(((x - 520) / 110) ** 2)) - 44 * Math.exp(-(((x - 1010) / 130) ** 2)) - 34 * Math.exp(-(((x - 150) / 150) ** 2)) - 3 * Math.sin(x / 21), 300, [0.31, 0.44, 0.31], 0.4, 0.55, 75, { trees: 34 });
-    for (const [x, y, w, h] of [[474, 238, 18, 11], [500, 234, 24, 14], [532, 236, 17, 11], [553, 241, 20, 10], [960, 236, 20, 12], [986, 232, 17, 15], [1008, 231, 26, 14], [1042, 235, 18, 11], [1064, 240, 22, 10]]) house(put, x, y, w, h, 0.53, 0.16, x);
-    put(990, 196, 7, 34, [0.55, 0.52, 0.56], 0.53); for (let j = 0; j < 13; j++) put(993.5 - j * 0.45, 183 + j, j * 0.9 + 1, 1, [0.44, 0.27, 0.30], 0.53);
-  });
-  const smoke = at(0.42);
-  for (const x of [514, 1024, 1076]) for (let i = 0; i < 12; i++) { const u = ((tick * 0.35 + i * 13) % 156) / 156; if (u < 0.75) smoke(Math.round(x + u * u * 34 + Math.sin(u * 9 + x) * 2), Math.round(214 - u * 44), 2 + Math.round(u * 5), 4, mix([0.72, 0.72, 0.77], [0.60, 0.62, 0.67], u), 0.52); }
+  rect(camX, 0, 640, 262, low, { z: 0.9, e: far(0.9) });
+  layer(rect, `sky${Math.round(open * 8)}`, 0.04, camX, put => sky(put, Math.round(open * 8) / 8));
+  // Ridge behind ridge, each paler than the one before it, down to the river.
+  layer(rect, "far", 0.07, camX, put => hillside(put, LINES.far, -20, 760, 232, [0.60, 0.60, 0.70], { mist: 0.85, from: 0.42, z: 0.8, seed: 71, lit: 0.10 }));
+  layer(rect, "high", 0.11, camX, put => hillside(put, LINES.high, -20, 826, 240, [0.47, 0.52, 0.59], { mist: 0.85, from: 0.24, z: 0.78, seed: 72, lit: 0.16, wood: 260 }));
+  layer(rect, "mid", 0.16, camX, put => hillside(put, LINES.mid, -20, 910, 256, [0.38, 0.47, 0.46], { mist: 0.8, from: 0.12, z: 0.75, seed: 73, lit: 0.2, wood: 420 }));
+  layer(rect, "floor", 0.22, camX, put => hillside(put, LINES.floor, -20, 1010, 291, [0.38, 0.50, 0.40], { mist: 0.25, from: 0.42, z: 0.7, seed: 74, lit: 0.2, wood: 150 }));
+  river(at(0.22), camX, tick, open);
+  layer(rect, "slope", 0.3, camX, put => { hillside(put, LINES.slope, -20, 1140, 292, [0.33, 0.46, 0.35], { mist: 0.5, from: 0.12, z: 0.64, seed: 75, lit: 0.22, wood: 420 }); aqueduct(put, 0.62); });
+  spills(at(0.3), tick);
+  layer(rect, "near", 0.42, camX, put => { hillside(put, LINES.near, -20, 1330, 300, [0.27, 0.40, 0.27], { mist: 0.42, from: 0, z: 0.55, seed: 76, lit: 0.24, wood: 240 }); villages(put, 0.53); });
+  smoke(at(0.42), tick);
   // A low bank of mist between the valley and the road.
-  for (let i = 0; i < 16; i++) { const x = ((i * 74 + tick * 0.12 - camX * 0.55) % 900 + 900) % 900 - 130, y = 262 + (i % 4) * 5; rect(Math.round(camX + x), y, 150, 3, mix([0.42, 0.49, 0.48], MIST, 0.45), { z: 0.5, e: far(0.5) }); }
+  for (let i = 0; i < 22; i++) { // in soft heaps, wide below and narrow above
+    const w = 70 + hash(i, 97) * 110, x = ((hash(i, 98) * 960 + tick * (0.05 + hash(i, 99) * 0.07) - camX * 0.5) % 960 + 960) % 960 - 180, y = 262 + hash(i, 96) * 20, k = 0.18 + hash(i, 95) * 0.2;
+    for (let j = 0; j < 4; j++) rect(Math.round(camX + x + w * (3 - j) * 0.13), Math.round(y + j * 2), Math.round(w * (1 - (3 - j) * 0.26)), 2, mix([0.33, 0.45, 0.35], MIST, k + j * 0.05), { z: 0.5, e: far(0.5) });
+  }
   layer(rect, "bank", 0.78, camX, put => { hills(put, -10, 1900, x => 278 - 6 * Math.sin(x / 60) - 3 * Math.sin(x / 19), 296, GRASS[1], 0, 0.45, 76, { trees: 18 }); });
   layer(rect, "road", 1, camX, put => {
     ruin(put, 604, 2, 81); ruin(put, 1318, 1, 83); tree(put, 336, F, 62, 1.3); tree(put, 1020, F, 74, 2.7); tree(put, 1536, F, 58, 4.1); tree(put, 2060, F, 78, 5.6);
@@ -203,7 +156,7 @@ export function paintOutside({ batch, rect: world, game, paintPlayer }) {
   for (const [i, x] of STONES.entries()) { const f = 0.7 + 0.3 * hash(i, tick >> 3); rect(x - 1, F - 4, 3, 4, [0.86, 0.82, 0.76], { z: 0.25, e: 0.2 }); rect(x, F - 7, 1, 3, [1.0, 0.72, 0.34], { z: 0.25, e: 0.9 * f }); }
 
   batch.layer(0.15, 0);
-  for (const n of [...room.npcs ?? []]) drawNpc(rect, { ...n, feet: n.feet - (n.going && Math.floor(n.step / 6) % 2 ? 1 : 0) }, { tick, player });
+  for (const n of room.npcs ?? []) drawNpc(rect, n, { tick, player });
   paintPlayer();
   // Rain, in two depths, thinning toward the light, and its splashes on the road.
   const wet = 1 - 0.72 * open;

@@ -861,6 +861,9 @@ export class CathedralAudio {
       this.tone(124,.04,0,.13,"triangle",this.combat);
     } else if (cue === "jump") {
       this.hiss(340,720,.07,.075);
+    } else if (cue === "flap") {   // the black wings, beaten once
+      this.hiss(300,1100,.09,.06);
+      this.hiss(900,140,.13,.16);
     } else if (cue === "door") {
       this.hiss(260,90,.09,.32);
       this.tone(73.4,.05,0,.4,"sine",this.combat);

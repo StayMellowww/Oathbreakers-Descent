@@ -6,6 +6,7 @@ import { vesselHidden } from "./ending-art.js";
 import { VESSEL_PALETTE, VesselRig, drawVessel, drawVesselEffects, vesselFittings } from "./vessel-rig.js";
 import { chakram } from "./greed-art.js";
 import { groundChime } from "./sloth-art.js";
+import { drawFlap } from "./flap-art.js";
 import { drawClaim } from "./altar-art.js";
 import { shadowEcho } from "./envy-art.js";
 import { grooveFull } from "./armory.js";
@@ -292,6 +293,7 @@ export function paintGreybox(batch, game, width, height) {
     // Riding the lift, the Vessel is drawn with the cage (lift.js); its body stays on the cage floor.
     const ease = (player.b.grounded ? room.map.smoothGround(player.x, player.feet) - player.feet : 0) + (game.rideOffset ?? 0);
     if (player.swallowed) return;   // inside Vorag (4.10d)
+    drawFlap(rect, player, player.feet + ease, player.action?.face ?? player.b.facing, game.returned, game.tick);
     paintVessel(ease ? (l, t, w, h, c, m) => rect(l, t + ease, w, h, c, m) : rect, player, game.tick, rect, ease);
   };
   // Lit rooms have their own art module and return a lighting record; the grey box stays unlit.

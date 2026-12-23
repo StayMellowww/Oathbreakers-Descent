@@ -4,7 +4,9 @@
 import { caps } from "./progression.js";
 
 export const ROAD = { width: 2240, feet: 288, from: 196, end: 1990, pace: 0.54, gap: 27, reach: 34 };
-export const RING_FALL = { crack: 80, shatter: 150, sins: 220, step: 22, ticks: 470 };
+// The Ring's words stay for fifteen seconds; from `read`, once the Sins are out, a press goes on. A cut still being struck
+// when the fight ends must not skip them (the owner's playtest).
+export const RING_FALL = { crack: 80, shatter: 150, sins: 220, step: 22, ticks: 1080, read: 420 };
 const COLS = ROAD.width / 8, WALL = "#".repeat(15);
 export const ROAD_GRID = `\n${Array.from({ length: 45 }, (_, r) => (r >= ROAD.feet / 8 ? "#".repeat(COLS) : r === ROAD.feet / 8 - 1 ? WALL + "." .repeat(9) + "S" + ".".repeat(COLS - 25) : WALL + ".".repeat(COLS - 15))).join("\n")}\n`;
 
@@ -56,7 +58,7 @@ function follow(game) {
     n.going = false;
     if (i >= met) { n.look = p.x >= n.x ? 1 : -1; continue; }
     const to = p.x - ROAD.gap * (met - i), d = to - n.x;
-    if (d > (n.wait ? 8 : 0.5)) { const v = Math.min(1.45, d, 0.5 + d * 0.06); n.x += v; n.step += v; n.look = 1; n.going = true; n.wait = false; } else { n.wait = true; n.look = p.x >= n.x ? 1 : -1; }
+    if (d > (n.wait ? 8 : 0.5)) { const v = Math.min(1.45, d, 0.5 + d * 0.06); n.x += v; n.step += v; n.look = 1; n.going = true; n.wait = false; n.gait = Math.min(1, (n.gait ?? 0) + 0.12); } else { n.gait = Math.max(0, (n.gait ?? 0) - 0.1); n.wait = true; n.look = p.x >= n.x ? 1 : -1; }
   }
 }
 export function stepRoad(game, input, press) {
@@ -67,7 +69,7 @@ export function stepRoad(game, input, press) {
     if (e.age === R.shatter) { game.cue("ring-break", { x: 1056 }); game.camera.jolt(6); }
     e.dark = Math.max(0, Math.min(7, Math.floor((e.age - R.sins) / R.step) + 1));
     if (e.age >= R.sins && e.dark < 8 && (e.age - R.sins) % R.step === 0 && e.age < R.sins + 7 * R.step) game.cue("nehushtar-sin", { x: 1056, i: e.dark - 1 });
-    if (press && e.age > 60 && e.age < R.ticks - 40) e.age = R.ticks - 40;
+    if (press && e.age > R.read && e.age < R.ticks - 40) e.age = R.ticks - 40;
     if (e.age >= R.ticks) startWalk(game);
     return;
   }
