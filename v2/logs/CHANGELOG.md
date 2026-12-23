@@ -1150,3 +1150,4 @@
 
 - Added scales, gold lifts, swinging bells and clockwork steps, and re-laid eight rooms and added three enemies ([notes](../docs/design/WINGS-REBUILD.md)). Route tests use every machine with no Relics and no Ward lost.
 - At the owner's request, thorns under or round the machines and the bypassing climbs removed, so the machines are the way through; two shrines moved past their crossings.
+- The owner approved the three wings, the thorns and the moved shrines for now (2026-12-23), and will play all four wings later; painting and sounds wait for that.
