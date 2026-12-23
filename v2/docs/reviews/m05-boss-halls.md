@@ -1,6 +1,6 @@
 # The Keepers' halls, a last visual pass (2026-12-23)
 
-**First three awaiting the owner's approval.** After the wings' machines were painted, most Keepers' halls looked plainer than the rooms before them: blank dark walls, flat floors and dim centrepieces. The owner asked for the Vault, Cloister and Spire first. All of it is drawn in code (`src/game/hall-art.js`), from the locked references; no FAL cost.
+**The first three are approved (2026-12-23).** After the wings' machines were painted, most Keepers' halls looked plainer than the rooms before them: blank dark walls, flat floors and dim centrepieces. The owner asked for the Vault, Cloister and Spire first. All of it is drawn in code (`src/game/hall-art.js`), from the locked references; no FAL cost.
 
 | Hall | What changed | Before and after |
 | --- | --- | --- |
