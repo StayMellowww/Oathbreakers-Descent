@@ -12,6 +12,7 @@
 //   Hoard Descent       the shaft down through spilled coin and broken strongboxes (two rooms)
 //   Hoard Chamber       the vault at the bottom: the hanging treasury scale, strongbox doors,
 //                       coin along the walls, the cracked vault leaking gold light
+import { greatBalance, hoardFloor, hoardWall } from "./hall-art.js";
 import { hash } from "./materials.js";
 import { REST_TICKS } from "./practice.js";
 
@@ -420,22 +421,15 @@ export const VAULT_ROOMS = {
       [130, 200, 120, 1.0, [0.86, 0.80, 0.84]], [510, 200, 120, 1.0, [0.86, 0.80, 0.84]]]),
     paint({ rect, room, tick, kit }) {
       // The vault: two broken windows onto the depths, strongbox doors in the back wall, the cracked
-      // vault leaking narrow gold light, the great scale hung from chains at the middle.
+      // vault leaking narrow gold light, the great scale hung from its crown at the middle (hall-art.js).
       kit.pierced(rect, 32, 608, 16, 312, [{ x: 80, y: 120, w: 100, h: 160 }, { x: 460, y: 120, w: 100, h: 160 }], NEAR, { z: 0.42 });
+      hoardWall(rect, tick);
       for (const x of [238, 360]) vaultDoor(rect, x, 312, 44, 48);
       ivy(rect, 80, 180, 120, 40, 61); ivy(rect, 460, 560, 120, 40, 62);
-      for (const [x, s] of [[212, 1], [428, 2], [300, 3]]) goldCrack(rect, x, 36, s === 3 ? 96 : 312, tick, s);
+      for (const [x, s] of [[212, 1], [428, 2], [300, 3]]) goldCrack(rect, x, 36, s === 3 ? 80 : 312, tick, s);
       vaultSolids(rect, room, this.lips, this.seed, kit);
-      for (const x of [300, 340]) kit.chain(rect, x, 16, 90);
-      const bm = { z: 0.3 };
-      rect(316, 88, 8, 10, BRASS.base, { ...bm, e: 0.08 });
-      for (let i = -70; i <= 70; i++) rect(320 + i, 96, 1, 3, i % 14 ? BRASS.base : BRASS.light, { ...bm, e: 0.06 });
-      for (const s of [-1, 1]) {
-        const px = 320 + s * 68;
-        for (const dx of [-8, 8]) for (let y = 99; y < 140; y += 3) rect(px + Math.round(dx * (y - 99) / 41), y, 1, 2, IRON, bm);
-        rect(px - 13, 140, 27, 3, BRASS.base, { ...bm, e: 0.08 }); rect(px - 10, 143, 21, 3, BRASS.dark, bm);
-        if (s > 0) coinHeap(rect, px - 10, px + 10, 140, 6, 41, 0.299);
-      }
+      hoardFloor(rect);
+      greatBalance(rect, tick);
       coinHeap(rect, 150, 236, 312, 24, 43); coinHeap(rect, 404, 492, 312, 24, 44);
       coinHeap(rect, 70, 154, 312, 36, 47, 0.19); coinHeap(rect, 486, 570, 312, 36, 48, 0.19);    // over the mounds
       coinHeap(rect, 40, 90, 248, 5, 45); coinHeap(rect, 550, 600, 248, 5, 46);

@@ -14,6 +14,7 @@
 //   Keeper's Workshop      Obediah's drafting room: benches, a loft, gears and drawings
 //   Dormitory              the great cracked clock on the back wall and the pendulum hung from the
 //                          vault, cots along both walls
+import { clockHands, dormitoryFloor, dormitoryWall } from "./hall-art.js";
 import { hash } from "./materials.js";
 import { REST_TICKS } from "./practice.js";
 
@@ -483,12 +484,11 @@ export const CLOISTER_ROOMS = {
       // Its minute hand is Obediah's clock: it steps one mark a beat, so it creeps round faster as
       // the clock tightens and slower as blows slow it; it stops when he falls.
       const keeper = room.actors?.find(x => x.kind === "obediah");
-      clockFace(rect, 320, 110, 76, 0.41, [-2.3, keeper ? -Math.PI / 2 + keeper.beats * Math.PI / 30 : -0.75], 5, 97);
-      for (const [x, y, r, k] of [[300, 120, 18, 1], [338, 98, 13, -1.4], [326, 140, 10, 1.8], [292, 92, 9, -2]]) gear(rect, x, y, r, turn(tick, k), 0.409);
-      for (const x of [140, 500]) { column(rect, x, 30, 312, 16); ivy(rect, x - 8, x + 8, 34, 170, x + 5, 0.405); }
-      // Arched cells on each side wall, cots set in them.
-      for (const x of [56, 168, 456, 560]) { rect(x - 20, 252, 40, 60, NEAR_DARK, { z: 0.415 }); rect(x - 22, 248, 44, 4, S.lipShade, { z: 0.414 }); }
+      dormitoryWall(rect, tick, gear);
+      clockHands(rect, -2.3, keeper ? -Math.PI / 2 + keeper.beats * Math.PI / 30 : -0.75);
+      for (const x of [140, 500]) ivy(rect, x - 8, x + 8, 74, 120, x + 5, 0.405);
       cloisterSolids(rect, room, this.lips, this.seed, kit);
+      dormitoryFloor(rect);
       for (const [x, f] of [[40, 1], [112, -1], [474, 1], [546, -1]]) cot(rect, x, 312, 54, false, f);
       // The ledges' corbels, a book and a box left on them.
       for (const x of [40, 80, 552, 592]) rect(x, 240, 6, 8, S.lipShade, { z: 0.21 });

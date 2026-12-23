@@ -12,6 +12,7 @@
 //   Choir Archive     the book presses and the reading gallery between its end walls
 //   Gilded Spire      the open belfry: three arches onto the sky, the great bell on its straps
 import { aureliaTremor } from "./aurelia-fx.js";
+import { belfryFloor, bellFrame, belfryWall } from "./hall-art.js";
 import { hash } from "./materials.js";
 import { REST_TICKS } from "./practice.js";
 
@@ -400,6 +401,7 @@ export const SPIRE_ROOMS = {
       const lower = [{ x: 80, y: 176, w: 100, h: 136 }, { x: 270, y: 168, w: 100, h: 144 }, { x: 460, y: 176, w: 100, h: 136 }];
       const upper = [{ x: 80, y: 40, w: 100, h: 100 }, { x: 282, y: 40, w: 76, h: 100 }, { x: 460, y: 40, w: 100, h: 100 }];
       kit.pierced(rect, 32, 608, 16, 312, [...lower, ...upper], NEAR, { z: 0.42 });
+      belfryWall(rect);
       // The string course between the storeys: the upper storey's floor line.
       const sm = { z: 0.415, o: 1 };
       // Wall-toned, above the galleries' row and stopping short of them, so it never reads as a ledge.
@@ -409,11 +411,13 @@ export const SPIRE_ROOMS = {
       // Stone that Aurelia sounds shakes where it stands: the roof beam here, the galleries below.
       const keeper = room.actors?.find(a => a.kind === "aurelia"), tremor = aureliaTremor(keeper, tick);
       giltBeam(rect, 32, 608, 14 + (tremor.find(q => q.roof)?.dy ?? 0), 12, 0.32);
+      const roof = tremor.find(q => q.roof)?.dy ?? 0, swing = Math.sin(tick * 0.012) * 0.4 + (tremor.some(q => q.roof || q.bell) ? Math.sin(tick * 0.12) * 1.2 : 0);
+      bellFrame(rect, swing, roof);
       // The headstock and straps.
       const bm = { z: 0.31 };
       for (const sx of [306, 331]) { rect(sx, 26, 3, 14, TIMBER.light, bm); rect(sx, 30, 3, 1, GILT.base, { ...bm, e: 0.15 }); rect(sx, 36, 3, 1, GILT.base, { ...bm, e: 0.15 }); }
       rect(298, 38, 44, 6, TIMBER.base, bm); rect(298, 38, 44, 1, TIMBER.light, bm); rect(298, 43, 44, 1, GILT.dark, bm);
-      bronzeBell(rect, 320, 44, 64, 0.31, Math.sin(tick * 0.012) * 0.4 + (tremor.some(q => q.roof || q.bell) ? Math.sin(tick * 0.12) * 1.2 : 0));
+      bronzeBell(rect, 320, 44, 64, 0.31, swing);
       // Every gallery is corbelled out of the belfry's side walls.
       const shaken = tremor.filter(q => q.side);
       const stone = !shaken.length ? rect : (x, y, w, h, c, m) => {
@@ -421,6 +425,7 @@ export const SPIRE_ROOMS = {
         return q ? rect(x + q.dx, y + q.dy, w, h, c, m) : rect(x, y, w, h, c, m);
       };
       spireSolids(stone, room, this.lips, this.seed, kit, [[24, 32, 0, 312], [608, 616, 0, 312]]);
+      belfryFloor(rect);
       // The way out, cut through the west wall: a dark passage lit violet from the choir.
       const m = { z: 0.185, o: 1 };
       for (let y = 268; y < 312; y++) {
