@@ -1153,3 +1153,4 @@
 - The owner approved the three wings, the thorns and the moved shrines for now (2026-12-23), and will play all four wings later; painting and sounds wait for that.
 - Painted the four wings' machines, slag and thorns, gave them their own sounds, and added eight frame-time scenes ([notes](../docs/design/WINGS-REBUILD.md)). Fixed the drop-hammer playing Cassian's anvil. Tidied STATUS.
 - Repainted the Hoard Chamber, the Dormitory and the belfry behind their Keepers ([review](../docs/reviews/m05-boss-halls.md)).
+- Repainted the Heart-Forge, the Shattered Hall, the Gullet-Vault and Vespera's hall, gave Malakor's pit the wing's slag, and carved the Undercroft's blank wall ([review](../docs/reviews/m05-boss-halls.md)).

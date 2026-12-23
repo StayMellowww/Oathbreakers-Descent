@@ -10,7 +10,7 @@
 //   Assayer's Loft    the timber assay house on the quarry wall: scales and a bell
 //   Offering Floor    a crypt hall; the quiet antechamber with earlier Vessels chained by the door
 //   Cinder-Anvil      the crucible: a cracked bridge over the molten pit, chain-winch walls, the anvil
-import { machineLights, paintHammer, paintMachines } from "./quarry-machines.js";
+import { machineLights, paintHammer, paintMachines, slag } from "./quarry-machines.js";
 import { canFree } from "./vespera.js";
 import { drawEnding, endingLights } from "./ending-art.js";
 import { heroLight } from "./armory.js";
@@ -380,21 +380,15 @@ function anvilAltar(rect, cx, top) {
   rect(cx + 9, top + 2, 2, 2, IRON.dark, m);
 }
 
-// The molten pit under the bridge: banded lava, slow bright currents, a dark bed line.
-// Seen through a dark gap under the deck, past the bridge's piers; the glow deepens with depth.
+// The molten pit under the bridge: the wing's own slag (quarry-machines.js), its embers kept under the deck, with the
+// bridge's piers standing in it.
 function moltenPit(rect, x0, x1, top, bottom, tick) {
-  const bands = [[0.07, 0.03, 0.03, 0.05], [0.16, 0.05, 0.02, 0.2], [0.30, 0.10, 0.03, 0.4], [0.46, 0.16, 0.04, 0.65], [0.56, 0.20, 0.05, 0.85]];
-  const bh = Math.ceil((bottom - top) / bands.length);
-  bands.forEach(([r, g, b, e], i) => rect(x0, top + i * bh, x1 - x0, bh, [r, g, b], { z: 0.19, e }));
+  // Bright at its skin only: his name and health are written over the depths.
+  slag((x, y, w, h, c, m) => { const k = y > top + 9 ? 0.42 : 1; rect(x, y, w, h, c.map(v => v * k), { ...m, e: (m.e ?? 0) * k }); }, { x0, x1, line: top + 6, roofed: true }, bottom, tick);
   for (const px of [96, 228, 412, 544]) {
-    rect(px, top - 2, 16, bottom - top + 2, QUARRY.dark, { z: 0.192, o: 1 });
-    rect(px, top - 2, 1, bottom - top + 2, QUARRY.lipShade, { z: 0.192, o: 1, nx: -0.6 });
-    rect(px + 2, bottom - 8, 12, 8, [0.40, 0.14, 0.04], { z: 0.191, e: 0.5 });
-  }
-  for (let k = 0; k < 18; k++) {
-    const y = top + Math.floor(bh * 2.5) + Math.floor(hash(k, 1) * (bottom - top - bh * 2.5 - 1));
-    const x = x0 + ((hash(k, 2) * (x1 - x0) + tick * (0.05 + hash(k, 3) * 0.08) * (k % 2 ? 1 : -1)) % (x1 - x0) + (x1 - x0)) % (x1 - x0);
-    rect(Math.round(x), y, 3 + Math.floor(hash(k, 4) * 8), 1, [1.0, 0.62, 0.26], { z: 0.19, e: 0.9 });
+    rect(px, top - 2, 16, bottom - top + 2, QUARRY.dark, { z: 0.184, o: 1 });
+    rect(px, top - 2, 1, bottom - top + 2, QUARRY.lipShade, { z: 0.184, o: 1, nx: -0.6 });
+    rect(px + 1, top + 5, 14, 3, [0.62, 0.22, 0.06], { z: 0.183, e: 0.7 }); rect(px + 2, top + 8, 12, bottom - top - 8, [0.30, 0.10, 0.04], { z: 0.183, e: 0.35 });
   }
 }
 

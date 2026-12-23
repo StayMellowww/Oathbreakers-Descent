@@ -7,6 +7,7 @@
 //   Votive Niche    the watchman's cell in the rock under the tiers
 //   Pyre Altar      the altar under its wax, the row of confessional stalls, the trough, the forge's gate
 //   Heart-Forge     the iron heart-censer on its chains, the broken round window, dark wall behind the fight
+import { forgeFloor, forgeStone, forgeVotives } from "./hall-art.js";
 import { hushed } from "./ignis.js";
 import { archSpans, hash } from "./materials.js";
 import { cacheLayer } from "./hub-detail.js";
@@ -702,10 +703,13 @@ export const SANCTUM_ROOMS = {
         for (const l of FORGE_LEDGES) drawLedge(rect, l);
         for (const [x, y] of [[116, 60], [386, 70]]) censer(rect, kit, x, 14, y);
       });
+      forgeStone(rect);
       const keeper = room.actors?.find(a => a.kind === "ignis") ?? null;
+      forgeVotives(rect, tick, keeper ? 1 - Math.max(hushed(keeper), waiting(keeper)) : 1);
       heartCenser(rect, room, tick, keeper);
       if (!keeper || hushed(keeper) < 0.5) flames(rect, all(FORGE_LEDGES), tick, game.camera.x, 0.387);
       solids(rect, room, this.lips, this.seed, kit);
+      forgeFloor(rect);
       cacheLayer(rect, room, "sanctum-front", rect => { for (const [a, b, y, n, s] of [[52, 84, 312, 24, 141], [336, 372, 312, 30, 143], [556, 604, 312, 26, 145]]) waxRun(rect, a, b, y, n, s); });
     },
   },

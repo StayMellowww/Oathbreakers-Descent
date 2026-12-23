@@ -12,6 +12,7 @@
 //   Shattered Hall     the great round mirror, broken off-centre onto the spires
 // Every true standing mirror shows a dim reflection of the Vessel as it passes. The false one does
 // not: that, its whole glass and the creeper growing out from behind its frame are its cues.
+import { shatteredFloor, shatteredStone } from "./hall-art.js";
 import { archSpans, hash } from "./materials.js";
 import { cacheLayer } from "./hub-detail.js";
 import { drawSyrinxInGlass } from "./syrinx-art.js";
@@ -705,9 +706,10 @@ export const GARDENS_ROOMS = {
         bough(rect, 604, 268, 3.7, 110, 21, 0.404, 6); bough(rect, 600, 60, 2.7, 84, 23, 0.404, 5); bough(rect, 36, 210, -1.1, 70, 25, 0.404, 5);
         creeper(rect, 34, 130, 18, 60, 27, 0.403); creeper(rect, 520, 606, 18, 110, 29, 0.403);
         // The fallen glass, banked on the east side, dim and flat against the wall.
-        for (const [x, w, h, l, s] of [[494, 17, 38, 20, 1], [532, 15, 30, 11, 2], [174, 14, 26, 12, 4], [470, 7, 9, 4, 5], [526, 8, 7, -3, 6], [558, 6, 10, 3, 7], [452, 5, 6, 2, 8], [164, 6, 8, -3, 9]]) shard(shade, x, 312, w, h, l, s, 0.40);
+        for (const [x, w, h, l, s] of [[494, 17, 38, 20, 1], [532, 15, 30, 11, 2], [174, 14, 26, 12, 4], [470, 7, 9, 4, 5], [526, 8, 7, -3, 6], [558, 6, 10, 3, 7], [588, 13, 46, 9, 10], [116, 9, 30, -8, 11], [452, 5, 6, 2, 8], [164, 6, 8, -3, 9]]) shard(shade, x, 312, w, h, l, s, 0.40);
         flowerBed(rect, 500, 532, 312, 95, 0.39); flowerBed(rect, 590, 606, 312, 96, 0.39); flowerBed(rect, 34, 80, 312, 97, 0.39); flowerBed(rect, 160, 196, 312, 99, 0.39);
       });
+      shatteredStone(rect, dark ? 0.5 : 1);
       // Syrinx (4.8d): seen first in the glass; and a crack of the great mirror lights for each reflection standing.
       if (syrinx) drawSyrinxInGlass(rect, syrinx, tick);
       if (syrinx?.alive && !burst) syrinx.reflections.forEach((q, i) => {
@@ -717,6 +719,7 @@ export const GARDENS_ROOMS = {
       // The glass gone, the frame itself keeps the count: an arc of its rim for each one standing.
       if (syrinx?.alive && burst) syrinx.reflections.forEach((q, i) => { const n = 46 * Math.min(1, (tick - q.born) / 30); for (let k = 0; k < n; k++) { const b = [2.2, 0.35, 4.2][i % 3] + k * 0.0125; rect(Math.round(312 + Math.cos(b) * 106), Math.round(144 + Math.sin(b) * 106), 2, 2, [0.80, 0.86, 1.0], { z: 0.4, e: 0.6 }); } });
       gardensSolids(rect, room, this.lips, this.seed, kit, [[32, 104, 260], [552, 608, 260]]);
+      shatteredFloor(rect);
       cacheLayer(rect, room, "gardens-front", rect => {
         flowerBed(rect, 36, 60, 232, 101); flowerBed(rect, 574, 604, 232, 103);
         for (const [x, w] of [[214, 5], [262, 3], [408, 6], [430, 4], [470, 5]]) { rect(x, 310, w, 2, GLASS[2], { z: 0.27 }); rect(x, 310, w, 1, SILVER.base, { z: 0.27, e: 0.04 }); } // splinters on the floor

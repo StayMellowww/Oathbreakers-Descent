@@ -7,6 +7,7 @@
 //   Low Channel     the drain the cistern emptied into, tallied by its counter
 //   Offering Table  the great cracked table under its chutes, the breach, the jaw to walk under
 //   Gullet-Vault    ribs closing from a broken spine over a plain dark pool
+import { gulletFloor, gulletStone } from "./hall-art.js";
 import { archSpans, hash } from "./materials.js";
 import { addWater, cacheLayer } from "./hub-detail.js";
 import { chevron } from "./hub-art.js";
@@ -636,6 +637,7 @@ export const MAW_ROOMS = {
         // One spout high on the west wall, over its grate.
         for (const x of [125]) { rect(x - 9, 146, 20, 5, S.lip, { z: 0.405 }); rect(x - 7, 151, 16, 8, S.base, { z: 0.405 }); rect(x - 4, 152, 10, 6, EMPTY, { z: 0.4045 }); }
       });
+      gulletStone(rect);
       wallFall(rect, 122, 158, 312, 6, tick, 122, true);
       // The spine along the vault, broken over the pool's east end, its ribs closing on the light: more of
       // them, and longer, to the west.
@@ -649,6 +651,7 @@ export const MAW_ROOMS = {
       });
       for (const [x, y] of VAULT_LAMPS) lamp(rect, x, y, tick);
       solids(rect, room, this.lips, this.seed, kit, { climb: true });
+      gulletFloor(rect);
       layer(rect, room, "maw-front", rect => {
         grate(rect, 112, 312, 26);
         for (const [a, b, y, n, s] of [[140, 200, 315, 18, 141], [452, 512, 315, 20, 143]]) tallow(rect, a, b, y, n, s);

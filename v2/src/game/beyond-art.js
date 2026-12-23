@@ -3,6 +3,7 @@
 // city, roots grown in, candle warmth at the west and violet from the gate at the east. Painted by quarry-art.js.
 //   The Passage Below       the landing, the stair on solid masonry, Vespera's scratched words, the rest shrine
 //   Before the Sealed Gate  the arena: a flat floor, the broken vault with its chains, the barred gate and its seal
+import { gateHallStone } from "./hall-art.js";
 import { archSpans, hash } from "./materials.js";
 import { chevron } from "./hub-art.js";
 import { GATE, endingReady } from "./ending.js";
@@ -188,6 +189,7 @@ export const BEYOND_ART = {
         swag(rect, 60, 40, 158, 34, 26, 0.386); swag(rect, 492, 36, 600, 44, 22, 0.386);
         flowers(rect, 176, 200, 312, 71, 0.41); flowers(rect, 462, 486, 312, 73, 0.41);
       });
+      gateHallStone(rect);
       room.failing = endingReady(game) || game.ending?.stage === "sealing" && game.ending.age < 360;
       room.held = vesselHidden(game);
       sealedGate(rect, room, tick);

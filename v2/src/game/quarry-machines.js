@@ -106,7 +106,7 @@ function hoist(rect, d, x, y) {
 }
 
 // Open slag: a white-hot skin that heaves, plates of cooling crust drifting on it, and a glow that sinks into the pit.
-function slag(rect, p, bottom, tick) {
+export function slag(rect, p, bottom, tick) {
   const w = p.x1 - p.x0, m = { z: 0.185 }, t = tick / 60;
   rect(p.x0, p.line - 14, w, 14, [0.07, 0.05, 0.08], { z: 0.4 }); // the trench's back wall
   rect(p.x0, p.line - 5, w, 5, [0.34, 0.12, 0.06], { z: 0.39, e: 0.35 });
@@ -133,7 +133,7 @@ function slag(rect, p, bottom, tick) {
     if (a < 34) { const r = 1 + Math.floor(a / 9); rect(x - r, p.line - r + 1, r * 2 + 1, r, HOT, { ...m, e: 1.0 }); rect(x - r + 1, p.line - r + 1, r, 1, WHITE, { ...m, e: 1.2 }); }
     else if (a < 48) for (const s of [-1, 1]) rect(x + s * (a - 31), p.line - 5 + Math.round(((a - 40) / 4) ** 2), 1, 2, WHITE, { ...m, e: 1.3 });
   }
-  for (let k = 0; k < w / 22; k++) {
+  if (!p.roofed) for (let k = 0; k < w / 22; k++) {
     const a = (tick + hash(k, 7) * 150) % 150, x = p.x0 + hash(k, 8) * w + Math.sin(a / 14 + k) * 4;
     rect(Math.round(x), Math.round(p.line - a * (0.25 + hash(k, 5) * 0.3)), 1, 1, HOT, { z: 0.25, e: 1.2 * (1 - a / 150) });
   }

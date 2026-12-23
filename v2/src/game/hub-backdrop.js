@@ -1159,6 +1159,16 @@ const RECIPES = {
         const { t } = L;
         cliff(L.L, -1, [[0, 150], [70, 160], [128, 156], [180, 168], [232, 176]], t, 141, { rootLen: 40 });
         cliff(L.L, 1, [[0, 352], [60, 344], [116, 354], [176, 342], [236, 334]], t, 142, { rootLen: 40 });
+        // High in the east wall over the bridge, a chapel front cut in the rock: a great blind arch with its rose, two
+        // tiers of lancets beside it, a few still lit, and a ledge under each tier.
+        for (const [pad, c] of [[8, t.rim], [7, t.body], [2, t.rim], [0, t.deep]]) lancet(L.L, 374 - pad, 24 - pad, 58 + pad * 2, 84 + pad, c, t.m);
+        for (let q = -17; q <= 17; q++) { const w = Math.round(Math.sqrt(17 * 17 - q * q)), v = Math.abs(q) < 12 ? Math.round(Math.sqrt(12 * 12 - q * q)) : 0; L.L(403 - w, 62 + q, w * 2, 1, t.rim, t.m); if (v) L.L(403 - v, 62 + q, v * 2, 1, t.glow, { z: t.z, e: 0.1 }); }
+        for (let k = 0; k < 8; k++) for (let q = 3; q < 14; q++) L.L(Math.round(403 + Math.cos(k * Math.PI / 4) * q), Math.round(62 + Math.sin(k * Math.PI / 4) * q), 1, 1, t.deep, t.m);
+        for (const x of [386, 400, 414]) lancet(L.L, x, 84, 9, 24, t.body, t.m);
+        for (const [x0, n] of [[448, 8]]) for (const y of [38, 76]) {
+          for (let k = 0; k < n; k++) { const on = hash(x0 + k, y) > 0.62; lancet(L.L, x0 + k * 15, y - 1, 11, 28, t.rim, t.m); lancet(L.L, x0 + k * 15 + 1, y, 9, 27, on ? t.glow : t.deep, on ? { z: t.z, e: 0.1 } : t.m); }
+          L.L(x0 - 4, y + 28, n * 15 + 4, 3, t.body, t.m); L.L(x0 - 4, y + 28, n * 15 + 4, 1, t.rim, t.m); frostMoss(L.L, x0 - 4, x0 + n * 15, y + 31, t, 170 + y);
+        }
         // Crypt fronts carved into the rift walls: arcaded balconies with a dark doorway.
         for (const [x, y, n, s] of [[40, 128, 3, 1], [420, 116, 4, 2], [560, 176, 3, 3]]) {
           L.L(x - 4, y, n * 22 + 6, 4, t.body, t.m);

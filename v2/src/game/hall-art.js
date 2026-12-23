@@ -315,3 +315,149 @@ export function bellFrame(rect, swing, dy = 0) {
   rect(wx - 2, wy - 2, 5, 5, B.trim, { ...m, z: 0.312, e: 0.25 });
   for (let y = wy; y < 196; y += 2) rect(wx + r + 1 + (y % 6 === 0 ? 1 : 0) + Math.round(Math.sin(y * 0.03) * swing), y, 1, 2, [0.52, 0.44, 0.34], { z: 0.3135, e: 0.06 }); // its rope
 }
+
+// ---- The Heart-Forge -----------------------------------------------------------------------------
+
+const F = { wall: [0.20, 0.175, 0.33], pale: [0.40, 0.35, 0.55], deep: [0.085, 0.07, 0.15], lip: [0.66, 0.58, 0.72], trim: [0.48, 0.13, 0.19], gilt: true };
+const CAP = (rect, x, y, half, tone, z) => { for (const [dy, d, c] of [[0, 4, tone.pale], [3, 2, tone.wall], [6, 1, tone.trim]]) rect(x - half - d, y + dy, (half + d) * 2, dy === 6 ? 2 : 3, c, { z, e: 0.14 }); };
+
+// A stub's height on the votive shelf: they stand in heaps, tallest at each heap's middle, with bare stone between.
+const votive = x => { const u = ((x - 112) % 64) / 64, heap = Math.sin(u * Math.PI) - 0.35 - 0.25 * hash(Math.floor((x - 112) / 64), 86); return heap <= 0 || hash(x, 81) < 0.12 ? 0 : 2 + Math.round(heap * 14 * (0.45 + 0.55 * hash(x, 82))); };
+
+export function forgeStone(rect) {
+  cacheOrdered(rect, "hall:forge", rect => {
+    const { x: cx, y: cy, r } = { x: 214, y: 112, r: 82 };
+    for (const x of [322, 510]) CAP(rect, x, 84, 8, F, 0.4065);
+    for (const [a, b] of [[322, 214], [322, 416], [510, 416], [510, 580]]) rib(rect, a, 82, b, 19, F);
+    rib(rect, 32, 92, 214, 19, F);
+    for (const x of [214, 416, 580]) boss(rect, x, 23, 5, F);
+    moulding(rect, { x: 556, y: 46, w: 40, h: 104 }, F);
+    // What is left of the rose: garnet and violet glass clinging between the spokes, out by the rim.
+    const glassy = [[0.62, 0.10, 0.18], [0.40, 0.16, 0.50], [0.78, 0.30, 0.20], [0.30, 0.20, 0.52]];
+    for (let y = -r + 1; y < r; y++) for (let x = -r; x < r; x++) {
+      const d = Math.hypot(x, y); if (d > r - 1 || d < 40) continue;
+      const a = Math.atan2(y, x); if (a > -0.15 && a < 1.4) continue;
+      const cell = Math.floor((a + Math.PI) / (Math.PI / 12)), keep = r - 6 - hash(cell, 71) * 26 - 4 * Math.abs(Math.sin(a * 17));
+      if (d < keep) continue;
+      const seam = Math.abs(((a + Math.PI) % (Math.PI / 12)) - Math.PI / 24) * d > Math.PI / 24 * d - 1 || Math.abs(d - 66) < 0.7;
+      rect(cx + x, cy + y, 1, 1, seam ? LEAD : glassy[(cell * 3 + (d > 66 ? 1 : 0)) % 4], { z: 0.4145, e: seam ? 0 : 0.34 });
+    }
+    // The votive shelf under the string course: hundreds of stubs, drowned in their own wax.
+    for (let x = 112; x < 500; x += 3) {
+      if ((x > 314 && x < 331) || !votive(x)) continue;
+      const h = votive(x);
+      rect(x, 227 - h, 2, h, [0.58, 0.52, 0.55], { z: 0.4108, e: 0.07 }); rect(x, 227 - h, 1, h, [0.64, 0.58, 0.61], { z: 0.4107, e: 0.07 });
+      if (hash(x, 83) > 0.74) { const n = 3 + Math.floor(hash(x, 84) * 10); rect(x, 227, 2, n, [0.44, 0.40, 0.48], { z: 0.4102, e: 0.05 }); rect(x, 227 + n, 1, 2, [0.40, 0.36, 0.45], { z: 0.4102 }); }
+    }
+  });
+}
+// The few stubs still burning; `k` is how much of the hall's light is left (none in the Hush).
+export function forgeVotives(rect, tick, k) {
+  if (k <= 0.05) return;
+  for (let x = 112; x < 500; x += 3) {
+    if ((x > 314 && x < 331) || !votive(x) || hash(x, 85) > 0.34) continue;
+    const h = votive(x), f = k * (0.75 + 0.25 * hash(x, tick >> 3));
+    rect(x, 227 - h - 3, 1, 3, [1.0, 0.62, 0.28], { z: 0.4106, e: 0.9 * f });
+  }
+}
+export const forgeFloor = rect => cacheOrdered(rect, "hall:forge-floor", rect => flags(rect, F, 7));
+
+// ---- The Shattered Hall --------------------------------------------------------------------------
+
+const G = { wall: [0.165, 0.17, 0.295], pale: [0.36, 0.38, 0.54], deep: [0.075, 0.08, 0.15], lip: [0.62, 0.66, 0.80], trim: [0.52, 0.56, 0.70], gilt: true };
+
+// A mourner in stone: hooded, hands folded, the robe falling in long pleats to a small plinth.
+function mourner(rect, x, feet, h, tone, z, wings = false) {
+  const head = Math.round(h * 0.17);
+  if (wings) for (const s of [-1, 1]) for (let j = 0; j < h * 0.62; j++) { const t = j / (h * 0.62), w = Math.round((4 + 7 * Math.sin(Math.min(1, t * 1.5) * Math.PI * 0.6)) * (1 - t * 0.55)), at = x + s * 5 + (s < 0 ? -w : 0); rect(at, feet - h + 7 + j, w, 1, j % 4 === 3 ? tone.deep : mix(tone.wall, tone.pale, 0.4 - t * 0.3), { z: z + 0.0002 }); }
+  for (let j = 0; j < h; j++) {
+    const y = feet - h + j, t = j / h;
+    const half = j < head ? Math.round(1 + 3 * Math.sqrt(Math.sin(Math.min(1, (j + 1) / head) * Math.PI * 0.6))) : Math.round(4 + 3 * Math.min(1, (j - head) / 6) + 3.5 * Math.max(0, t - 0.45));
+    for (let k = -half; k <= half; k++) { const lit = (half - k) / (2 * half), fold = j > head + 4 && (k + 40 + Math.round(t * 2)) % 4 === 0; rect(x + k, y, 1, 1, fold ? tone.deep : mix(tone.wall, tone.lip, 0.15 + 0.6 * lit * (1 - t * 0.5)), { z, e: 0.08 }); }
+    if (j > 3 && j < head) rect(x - 2, y, 4, 1, tone.deep, { z: z - 0.0001 });
+  }
+  const hy = feet - h + head + 9; rect(x - 4, hy, 8, 2, mix(tone.wall, tone.pale, 0.9), { z: z - 0.0001, e: 0.05 }); rect(x - 1, hy - 3, 2, 3, tone.pale, { z: z - 0.0001, e: 0.05 });
+  rect(x - 11, feet, 22, 3, tone.pale, { z, e: 0.05 }); rect(x - 9, feet + 3, 18, 4, tone.wall, { z }); rect(x - 6, feet + 7, 12, 3, tone.deep, { z });
+}
+// A shallow niche with its figure.
+function niche(rect, x, feet, w, h, tone, wings) {
+  archSpans(w, h).forEach((s, j) => s && rect(x - w / 2 + s[0], feet - h + j, s[1] - s[0], 1, tone.deep, { z: 0.417 }));
+  moulding(rect, { x: x - w / 2, y: feet - h, w, h }, tone, 0.4165);
+  mourner(rect, x, feet, Math.round(h * 0.76), tone, 0.4155, wings);
+}
+export function shatteredStone(rect, dim = 1) {
+  cacheOrdered(rect, `hall:shattered:${dim}`, lit => {
+    const rect = dim === 1 ? lit : (x, y, w, h, c, m) => lit(x, y, w, h, c.map(v => v * dim), { ...m, e: 0 });
+    for (const o of [{ x: 62, y: 52, w: 44, h: 128 }, { x: 516, y: 84, w: 36, h: 96 }]) moulding(rect, o, G, 0.4145);
+    for (const x of [146, 482]) CAP(rect, x, 76, 9, G, 0.4085);
+    for (const [a, b] of [[146, 84], [482, 548]]) { rib(rect, a, 74, b, 19, G); boss(rect, b, 23, 5, G); }
+    rib(rect, 32, 86, 84, 19, G); rib(rect, 608, 86, 548, 19, G);
+    for (const x of [172, 453]) niche(rect, x, 262, 30, 66, G, false);
+    // The frame's carving: leaves laid round its outer edge, larger at the quarters, a crest at its head.
+    const S0 = [0.44, 0.47, 0.60], S1 = [0.80, 0.83, 0.95], S2 = [0.17, 0.19, 0.30];
+    for (let i = 0; i < 48; i++) {
+      const a = i * Math.PI / 24 - Math.PI / 2, big = i % 6 === 0, len = big ? 17 : 8, wide = big ? 6 : 3, lean = big ? 0 : (i % 2 ? 0.5 : -0.5), base = 116;
+      for (let k = 0; k < len; k += 0.7) {
+        const half = wide * Math.sin((k / len) ** 0.7 * Math.PI) + 0.5, d = a + lean * k / base;
+        for (let q = -half; q <= half; q += 0.7) {
+          const px = 312 + Math.cos(d) * (base + k) - Math.sin(d) * q, py = 144 + Math.sin(d) * (base + k) + Math.cos(d) * q;
+          if (py < TOP + 1) continue;
+          const n = Math.abs(q) < 0.6 ? S2 : -Math.sin(d) * 0.5 + (q * Math.sin(d) < 0 ? 0.3 : -0.1) > 0.15 ? S1 : S0;
+          rect(Math.round(px), Math.round(py), 1, 1, n, { z: 0.4062, e: 0.12 });
+        }
+      }
+    }
+  });
+}
+export const shatteredFloor = rect => cacheOrdered(rect, "hall:shattered-floor", rect => flags(rect, G, 131));
+
+// ---- The Gullet-Vault ----------------------------------------------------------------------------
+
+const M = { wall: [0.19, 0.175, 0.32], pale: [0.37, 0.345, 0.51], deep: [0.08, 0.07, 0.14], lip: [0.62, 0.58, 0.70], trim: [0.60, 0.55, 0.54] };
+const OLD_BONE = [[0.52, 0.49, 0.52], [0.36, 0.33, 0.41], [0.055, 0.045, 0.085]];
+function skull(rect, x, y, seed, k, z) {
+  const c = OLD_BONE.map((v, i) => i < 2 ? v.map(q => q * k) : v), m = { z, e: 0.04 * k };
+  rect(x + 1, y, 5, 1, c[0], m); rect(x, y + 1, 7, 4, c[0], m); rect(x + 5, y + 1, 2, 4, c[1], m); rect(x + 1, y + 5, 5, 2, c[1], m);
+  const t = hash(seed, 3) > 0.5 ? 0 : 1; rect(x + t, y + 2, 2, 2, c[2], { z: z - 0.0001 }); rect(x + 3 + t, y + 2, 2, 2, c[2], { z: z - 0.0001 }); rect(x + 2 + t, y + 4, 1, 1, c[2], { z: z - 0.0001 });
+  for (const q of [2, 4]) rect(x + q, y + 6, 1, 1, c[2], { z: z - 0.0001 });
+}
+export function gulletStone(rect) {
+  cacheOrdered(rect, "hall:gullet", rect => {
+    moulding(rect, { x: 296, y: 34, w: 156, h: 278 }, M, 0.4135);
+    // The ossuary: burial shelves cut in the side walls, skulls set in rows, long bones stacked end-on.
+    for (const [x0, cols, y0, rows] of [[44, 9, 52, 6], [478, 8, 52, 7]]) {
+      const w = cols * 14 + 4, h = rows * 17 + 3;
+      rect(x0 - 2, y0 - 6, w + 4, 4, M.pale, { z: 0.4158, e: 0.05 }); rect(x0 - 2, y0 - 2, w + 4, 2, M.deep, { z: 0.4158 });
+      for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+        const x = x0 + c * 14, y = y0 + r * 17, v = hash(x0, r, c), k = 0.92 - 0.4 * r / rows;
+        if (v < 0.07) continue; // a shelf still walled up
+        rect(x, y, 13, 14, OLD_BONE[2], { z: 0.416 }); rect(x, y + 14, 14, 2, M.pale, { z: 0.4158, e: 0.03 }); rect(x + 13, y, 1, 14, M.wall, { z: 0.4158 });
+        if (v < 0.30) continue; // robbed
+        if (v < 0.68) { skull(rect, x + 2, y + 7, r * 31 + c, k, 0.4155); if (hash(r, c, 5) > 0.6) skull(rect, x + 5, y + 1, c, k * 0.6, 0.4157); }
+        else for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const bx = x + 1 + i * 4, by = y + 2 + j * 4; rect(bx, by, 3, 3, OLD_BONE[1].map(q => q * k), { z: 0.4155 }); rect(bx, by, 2, 1, OLD_BONE[0].map(q => q * k), { z: 0.4154, e: 0.03 }); rect(bx + 1, by + 1, 1, 1, OLD_BONE[2], { z: 0.4153 }); }
+      }
+      rect(x0 - 2, y0 + h - 3, w + 4, 3, M.wall, { z: 0.4157 }); rect(x0 - 2, y0 + h - 3, w + 4, 1, M.pale, { z: 0.4156, e: 0.05 });
+    }
+    // Along the string course, a frieze of skulls, dim: the fight stands before it.
+    for (const [a, b] of [[34, 282], [464, 604]]) for (let x = a; x < b; x += 9) if (hash(x, 91) > 0.12) skull(rect, x, 229, x, 0.62, 0.4106);
+  });
+}
+export const gulletFloor = rect => cacheOrdered(rect, "hall:gullet-floor", rect => { flags((x, y, w, h, c, m) => { for (const [a, b] of [[32, 208], [432, 608]]) { const l = Math.max(a, x), r = Math.min(b, x + w); if (r > l) rect(l, y, r - l, h, c, m); } }, M, 223); });
+
+// ---- Before the Sealed Gate ----------------------------------------------------------------------
+
+const D = { wall: [0.21, 0.195, 0.36], pale: [0.42, 0.395, 0.60], deep: [0.08, 0.07, 0.16], lip: [0.74, 0.68, 0.74], trim: [0.60, 0.46, 0.22], gilt: true };
+export function gateHallStone(rect) {
+  cacheOrdered(rect, "hall:gate", rect => {
+    // Two angels in the blind arches by the way in, and gilding left on the capitals.
+    for (const [x, y, w, h] of [[66, 130, 44, 120], [118, 154, 34, 96]]) moulding(rect, { x, y, w, h }, D, 0.4075);
+    mourner(rect, 88, 236, 62, D, 0.4065, true); mourner(rect, 135, 238, 50, D, 0.4065, true);
+    for (const x of [158, 257, 406, 492]) { rect(x - 9, 100, 18, 2, D.trim, { z: 0.4055, e: 0.22 }); for (let k = -7; k <= 6; k += 4) rect(x + k, 95, 2, 4, D.trim, { z: 0.4055, e: 0.16 }); }
+    // Torn white hangings with the Church's gold hem, on their rods beside the broken lights.
+    for (const [x, y, len, s] of [[251, 112, 88, 5], [400, 112, 104, 9], [152, 112, 70, 13]]) {
+      rect(x - 2, y - 2, 16, 2, D.trim, { z: 0.397, e: 0.24 });
+      for (let k = 0; k < 12; k++) { const n = Math.round(len * (0.62 + 0.38 * hash(s, k >> 1))), c = k % 4 < 2 ? [0.74, 0.72, 0.84] : [0.52, 0.50, 0.66]; rect(x + k, y, 1, n, c, { z: 0.3975, e: 0.12 }); if (n > len * 0.86) rect(x + k, y + n - 5, 1, 2, D.trim, { z: 0.3974, e: 0.2 }); }
+      rect(x + 5, y + 14, 2, 16, D.trim, { z: 0.3973, e: 0.2 }); rect(x + 2, y + 19, 8, 2, D.trim, { z: 0.3973, e: 0.2 });
+    }
+  });
+}
