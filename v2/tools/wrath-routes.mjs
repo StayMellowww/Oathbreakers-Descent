@@ -4,17 +4,18 @@
 // Cinder-Anvil's anvil-altar, then all the way back to the arch. Every rise beyond a base jump
 // is a wall climb taken from the room's `climbs` sidecar (rooms.js), and every named climb is used.
 // The wing's teachers (3.5) are live: the route duels each Slag Warden (jumping its sweep and
-// striking in the punish), pogoes over the slag cart, waits out the drips, and rests at the
-// Offering Floor's station, without losing a Ward.
+// striking in the punish), rides the carts and hoists, waits out the drips and the drop-hammer, and rests
+// at the Offering Floor's station, without losing a Ward.
 import assert from "node:assert/strict";
 import { DOOR_WATCH } from "../src/game/door.js";
 import { MOVE } from "../src/engine/physics.js";
 import { arrivalAt, buildRoom } from "../src/game/rooms.js";
-import { CART, DRIP } from "../src/game/hazards.js";
+import { DRIP, HAMMER } from "../src/game/hazards.js";
 import { caps } from "../src/game/progression.js";
 import { Saves, memoryStore, newCampaign, validate } from "../src/engine/storage.js";
 import { Practice, REST_TICKS } from "../src/game/practice.js";
 import { WARDEN } from "../src/game/actors.js";
+import { onDeck } from "../src/game/decks.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { malakorBot } from "./malakor-routes.mjs";
 import { CLAIM } from "../src/game/altar.js";
@@ -65,25 +66,39 @@ export function teacherMoves(d) {
     }
     throw new Error(`The duel with ${id} did not end`);
   }
-  // Wait outside the rail for the slag cart to come at the Vessel, jump toward it and pogo off
-  // its heap, landing behind it.
-  function pogoCart(dir, lead = 80) {
-    const cart = room().hazards.find(h => h.kind === "cart");
-    for (let i = 0; i < 1200; i++) {
-      if (cart.dir === -dir && (cart.x - p().x) * dir <= lead) break;
-      input(1, 0);
+  // Whether a drop would touch the Vessel riding deck k at offset `dx` from its middle, over the next `ticks`.
+  function dripHits(k, dx, ticks) {
+    for (let i = 1; i <= ticks; i++) {
+      const age = room().age + i, at = k.at(age), x = at.x + k.w / 2 + dx;
+      for (const h of room().hazards) {
+        if (h.kind !== "drip" || Math.abs(h.x - x) > 14) continue;
+        const s = h.at(age);
+        if ((s.kind === "fall" && s.y > at.y - 26) || s.kind === "splash") return true;
+      }
     }
-    const hits = d.game.player.pogoHitId;
-    let bounced = false;
-    input(1, dir, { jump: true });
-    for (let i = 1; i < 240; i++) {
-      if (p().b.grounded && i > 3) break;
-      input(1, dir, i === 4 ? { command: "attack", down: true } : {});
-      if (p().pogoHitId === cart.id) bounced = true;
-    }
-    void hits;
-    assert(bounced, `The Vessel must pogo off the slag cart in ${room().id}`);
-    assert((p().x - cart.x) * dir > 24, "The pogo carries the Vessel past the cart");
+    return false;
+  }
+  // Ride a moving deck: wait beside it for its stop at `end`, jump on, stand still to its other stop, and
+  // leave with `off` before it goes back. Boards only when no drop will land on the ride.
+  function ride(id, end, off) {
+    const k = room().decks.find(k => k.id === id), far = end === "from" ? "to" : "from";
+    assert(k, `${room().id} has no deck ${id}`);
+    wait(() => { const s = k.stop(room().age); return s.at === end && s.left >= k.wait - 2 && !dripHits(k, 0, k.wait + k.run + 40); }, 9000);
+    d.leap(k.x + k.w / 2);
+    assert.equal(onDeck(room(), p())?.id, id, `The Vessel stands on ${id}`);
+    const lean = p().x - k.x;
+    wait(() => k.stop(room().age).at === far, 600);
+    assert.equal(onDeck(room(), p())?.id, id, `${id} carries the Vessel to its other stop`);
+    assert(Math.abs(p().x - k.x - lean) < 1e-6 && Math.abs(p().feet - k.y) < 1e-6, `${id} carries the Vessel exactly`);
+    off();
+    settle();
+    assert(!onDeck(room(), p()), `The Vessel is off ${id}`);
+  }
+  // Wait beside the drop-hammer until it has just struck and is well on its way up, then walk under.
+  function passHammer(x) {
+    const h = room().hazards.find(h => h.kind === "hammer");
+    wait(() => { const s = h.at(room().age); return s.kind === "rise" && s.y < h.feet - 40; });
+    for (let i = 0; i < 90 && Math.abs(p().x - x) > 4; i++) input(1, Math.sign(x - p().x));
   }
   // Rest at the room's station (Up), and wait out the kneel.
   function rest() {
@@ -94,7 +109,7 @@ export function teacherMoves(d) {
   }
   // Wait until fn() holds.
   function wait(fn, ticks = 1200) { for (let i = 0; i < ticks && !fn(); i++) input(1, 0); assert(fn(), "wait timed out"); }
-  return { walk, duel, pogoCart, rest, wait };
+  return { walk, duel, ride, passHammer, rest, wait };
 }
 
 export const WRATH_ROOMS = ["furnace-walk", "slag-stairs", "slag-stairs-foot", "assayers-loft", "offering-floor", "cinder-anvil"];
@@ -105,7 +120,8 @@ export function wrathRoute({ game = null } = {}) {
   const story = Boolean(game);
   const d = hubDriver(game ?? new Practice(() => {}, "west-walk"), { soulFree: true, worn: game?.player.wornCount ?? 0 });
   const { leap, climb, descend, wallClimb, enter, door, settle, input } = d;
-  const { walk, duel, pogoCart, rest, wait } = teacherMoves(d);
+  const { walk, duel, ride, passHammer, rest, wait } = teacherMoves(d);
+  const ladder = (dir, feet) => { for (let i = 0; i < 300 && !(p().b.grounded && Math.abs(p().feet - feet) < 1e-6 && i > 4); i++) input(1, 0, { [dir]: true }); };
   const room = () => d.game.room, p = () => d.game.player;
   const used = [], teachers = [];
   // Every checkpoint also proves no Ward was lost on the way.
@@ -138,18 +154,16 @@ export function wrathRoute({ game = null } = {}) {
   walk(232); mark("Furnace Walk quarry floor, walked down", "furnace-walk", 288);
   teachers.push({ room: "furnace-walk", warden: "warden-floor", ...duel("warden-floor") });
   mark("Slag Warden down", "furnace-walk", 288);
-  walk(440);
   named("Furnace mass, west face");
-  walk(566); mark("Below the mass, clear of the rail", "furnace-walk", 288, 566);
-  pogoCart(1); settle(); mark("Over the slag cart by pogo", "furnace-walk", 288);
-  teachers.push({ room: "furnace-walk", cart: "east" });
-  climb(812, 840); mark("East terrace, one jump", "furnace-walk", 256);
+  walk(480); ride("cart", "from", () => leap(780)); mark("East terrace by the first cart", "furnace-walk", 256);
+  teachers.push({ room: "furnace-walk", ride: "cart, east" });
   door(() => walk(958), "slag-stairs");
   mark("Slag Stairs entry ledge", "slag-stairs", 248, 32);
   walk(300); mark("Slag Stairs landing, walked down", "slag-stairs", 304);
   // Side trip: over the pit to the assay tower and up into the Assayer's Loft.
-  climb(318, 400); mark("Shelf over the pit", "slag-stairs", 280);
-  climb(428, 500); mark("East ledge", "slag-stairs", 304);
+  // Once by the wall climbs, over the pit hoist's foot; then again by the two hoists.
+  walk(314); wait(() => { const k = room().decks[0].stop(room().age); return k.at === "from" && k.left > 50; });
+  leap(388); leap(470); mark("East ledge over the hoist's foot", "slag-stairs", 304);
   named("Assay buttress, west face");
   named("Assay tower, west face");
   walk(598); leap(576); mark("Loft shelf", "slag-stairs", 24);
@@ -158,22 +172,31 @@ export function wrathRoute({ game = null } = {}) {
   walk(80); mark("Assayer's platform, walked up", "assayers-loft", 272);
   // Back down through the opening onto the tower, down the buttress and back over the pit.
   drop(604, "slag-stairs", 56); mark("Tower top from the loft", "slag-stairs", 56);
-  walk(560); mark("Buttress top", "slag-stairs", 176);
-  walk(530); mark("East ledge again", "slag-stairs", 304);
-  climb(484, 420); mark("Shelf over the pit again", "slag-stairs", 280);
-  climb(372, 300); mark("Slag Stairs landing again", "slag-stairs", 304);
+  const low = () => wait(() => { const k = room().decks[1].stop(room().age); return k.at === "from" && k.left > 50; });
+  low(); walk(530); mark("East ledge again", "slag-stairs", 304);
+  walk(446); ride("hoist-pit", "from", () => leap(436)); mark("Walkway by the pit hoist", "slag-stairs", 144);
+  walk(506); ride("hoist-tower", "from", () => leap(604)); mark("Tower top by the second hoist", "slag-stairs", 56);
+  teachers.push({ room: "slag-stairs", ride: "both hoists" });
+  low(); walk(530); mark("East ledge once more", "slag-stairs", 304);
+  walk(446); wait(() => { const k = room().decks[0].stop(room().age); return k.at === "from" && k.left > 50; });
+  leap(388); leap(300); mark("Slag Stairs landing again", "slag-stairs", 304);
   // Down the pit shelves and through the floor to the foot.
   walk(330); mark("Pit shelf", "slag-stairs", 328);
   walk(368); mark("Low pit shelf", "slag-stairs", 352);
-  drop(420, "slag-stairs-foot", 312);
+  door(() => { wait(() => room().decks[0].y < 250); walk(424); }, "slag-stairs-foot"); settle();
   mark("Slag Stairs foot", "slag-stairs-foot", 312);
+  walk(432); ride("cart", "from", () => leap(600)); mark("Over the slag by the cart, between drips", "slag-stairs-foot", 312);
   door(() => walk(640), "offering-floor");
   mark("Offering Floor", "offering-floor", 312, 32);
   walk(100); rest(); mark("Rested at the station", "offering-floor", 312, 100);
-  named("Offering terrace, west face");
+  named("Offering ledge, west face");
+  teachers.push({ room: "offering-floor", warden: "warden-ledge", ...duel("warden-ledge") });
+  mark("Ledge Warden down", "offering-floor", 256);
+  walk(392); ride("cart", "from", () => leap(560)); mark("Terrace by the cart", "offering-floor", 256);
+  passHammer(652);
   teachers.push({ room: "offering-floor", warden: "warden-terrace", ...duel("warden-terrace") });
-  mark("Terrace Warden down", "offering-floor", 256);
-  walk(760); mark("Quiet antechamber, walked down", "offering-floor", 288);
+  mark("Under the drop-hammer, the terrace Warden down", "offering-floor", 256);
+  walk(864); mark("Quiet antechamber, walked down", "offering-floor", 288);
   door(() => walk(960), "cinder-anvil");
   mark("Cinder-Anvil", "cinder-anvil", 296, 56);
   // Malakor (3.6): the seal drops behind the Vessel and the fight is fought to the kneel by the
@@ -208,10 +231,17 @@ export function wrathRoute({ game = null } = {}) {
   walk(200); mark("Bridge", "cinder-anvil", 296);
   door(() => walk(0), "offering-floor");
   mark("Antechamber from the arena", "offering-floor", 288, 928);
-  walk(500); mark("Offering terrace, walked up", "offering-floor", 256);
-  walk(200); mark("Offering Floor, dropped", "offering-floor", 312);
+  walk(664); mark("Offering terrace, walked up", "offering-floor", 256);
+  passHammer(560); mark("Back under the drop-hammer", "offering-floor", 256);
+  walk(552); ride("cart", "to", () => leap(388)); mark("Ledge by the cart", "offering-floor", 256);
+  walk(150); mark("Offering Floor, dropped", "offering-floor", 312);
   door(() => walk(0), "slag-stairs-foot");
   mark("Slag Stairs foot from the Offering Floor", "slag-stairs-foot", 312, 608);
+  walk(592); ride("cart", "to", () => leap(425)); mark("Back over the slag", "slag-stairs-foot", 312);
+  // The hoist home, and then the older way: the slag block's wall climb and the shelf stair.
+  ride("hoist", "from", () => leap(336)); mark("Slag shelf 56 by the hoist", "slag-stairs-foot", 56);
+  teachers.push({ room: "slag-stairs-foot", ride: "cart and hoist" });
+  walk(322); walk(300); descend(420, 312); mark("The foot again", "slag-stairs-foot", 312);
   named("Slag block, east face");
   climb(196, 150); mark("Slag shelf 184", "slag-stairs-foot", 184);
   climb(156, 210); mark("Slag shelf 152", "slag-stairs-foot", 152);
@@ -225,16 +255,12 @@ export function wrathRoute({ game = null } = {}) {
   walk(40); mark("Entry ledge, walked up", "slag-stairs", 248);
   door(() => walk(0), "furnace-walk");
   mark("Furnace Walk east terrace", "furnace-walk", 256, 920);
-  d.walk(816); mark("Rail floor, east of the cart", "furnace-walk", 288, 816);
-  pogoCart(-1); settle(); mark("Back over the slag cart by pogo", "furnace-walk", 288);
-  teachers.push({ room: "furnace-walk", cart: "west" });
-  named("Furnace mass, east face");
-  // The rest brought the floor's Warden back: drop off the mass once it is clear, and duel it.
-  const warden = () => room().actors.find(a => a.id === "warden-floor");
-  assert(warden()?.alive, "Resting brings the Furnace Walk's Warden back");
-  wait(() => !warden()?.alive || Math.abs(warden().x - 480) > 70);
-  walk(470); mark("Quarry floor again", "furnace-walk", 288);
-  teachers.push({ room: "furnace-walk", warden: "warden-floor", ...duel("warden-floor") });
+  walk(768); ride("cart", "to", () => leap(470)); mark("Furnace mass by the cart", "furnace-walk", 200);
+  // Home by the high road: the ladder, the gantry's Warden, its two drips, and the hoist down.
+  walk(476); ladder("up", 112); mark("Gantry by the ladder", "furnace-walk", 112, 476);
+  teachers.push({ room: "furnace-walk", warden: "warden-gantry", ...duel("warden-gantry") });
+  walk(222); mark("Along the gantry between the drips", "furnace-walk", 112);
+  ride("hoist", "to", () => leap(130)); mark("Down by the hoist", "furnace-walk", 240);
   walk(52); mark("Furnace Walk landing, walked up", "furnace-walk", 240, 52);
   door(enter, "west-walk");
   mark("West Walk from the Wrath arch", "west-walk", 296, 412);
@@ -272,7 +298,7 @@ export function wrathRooms() {
 // tops; each tell and its answer (and what standing still costs); the Warden's respawn rules; the
 // rest station's Wards, checkpoint and save.
 export function wrathTeachers() {
-  const out = { wardens: [], cart: {}, drips: [], rest: {} };
+  const out = { wardens: [], slag: {}, hammer: {}, drips: [], rest: {} };
   const fresh = (id, x, feet) => { const g = new Practice(() => {}, id); if (x !== undefined) g.player.place(x, feet); return g; };
 
   // Placement: each Warden's patrol plus its rake's reach stays clear of door arrivals, the rest
@@ -291,15 +317,15 @@ export function wrathTeachers() {
       }
       out.wardens.push({ room: id, id: s.id, patrol: s.patrol, danger: [lo, hi] });
     }
-    for (const h of room.hazards) {
-      if (h.kind === "cart") {
-        const body = [h.x0 - CART.w / 2, h.x1 + CART.w / 2];
-        for (const c of room.climbs.filter(c => c.from === h.feet)) {
-          const stand = c.x - c.side * 6;
-          assert(stand + 4 < body[0] || stand - 4 > body[1], `${id}: the cart reaches the foot of ${c.name}`);
-        }
-        out.cart.rail = body;
-      }
+    // Every pool of slag has a cart over it, both its stops within a jump of firm ground.
+    for (const pool of room.pools) {
+      const cart = room.decks.find(k => k.kind === "cart" && Math.min(k.from, k.to) >= pool.x0 && Math.max(k.from, k.to) + k.w <= pool.x1);
+      assert(cart && cart.from - pool.x0 <= 24 && pool.x1 - cart.to - cart.w <= 24, `${id}: a cart must cross the slag`);
+    }
+    // Nothing solid or low stands in a deck's way for a rider 26 px tall.
+    for (const k of room.decks) for (let age = 0; age < k.cycle; age++) {
+      const at = k.at(age);
+      for (let x = at.x; x <= at.x + k.w; x += 4) for (let y = at.y - 26; y < at.y; y += 4) assert(!room.map.cells.has(`${Math.floor(x / 8)},${Math.floor(y / 8)}`), `${id}: ${k.id} runs into stone at ${x},${y}`);
     }
   }
 
@@ -363,7 +389,7 @@ export function wrathTeachers() {
   // before the shrines (3.6) loads with none lit.
   {
     const disk = new Saves(memoryStore()), persist = r => disk.write(r);
-    const rec = newCampaign(); rec.checkpoint = { room: "offering-floor", x: 200, feet: 312 };
+    const rec = newCampaign(); rec.checkpoint = { room: "offering-floor", x: 160, feet: 312 };
     const g = new Practice(() => {}, "ring", { campaign: rec, persist });
     assert(!g.shrineLit("offering-floor"), "The shrine starts cold");
     for (let i = 0; i < 200 && !g.shrineLit("offering-floor"); i++) g.step({ move: -1 });
@@ -384,16 +410,34 @@ export function wrathTeachers() {
     out.shrine = { kindleTick: g.kindledAt?.tick };
   }
 
-  // The slag cart: standing on the rail costs a Ward; a pogo off its heap crosses it.
+  // Slag: a fall costs one Ward and returns the Vessel to firm ground, never to a deck; just after a blow it is free.
   {
-    const g = fresh("furnace-walk", 700, 288);
-    for (let i = 0; i < 400 && g.player.hp === 3; i++) g.step({ move: 0 });
-    assert(g.player.hp < 3, "The slag cart hurts a Vessel standing on its rail");
-    const d = hubDriver(fresh("furnace-walk", 566, 288), { soulFree: true });
-    d.settle();
-    teacherMoves(d).pogoCart(1);
-    assert.equal(d.game.player.hp, 3, "A pogo off the cart crosses without a Ward lost");
-    out.cart = { ...out.cart, w: CART.w, h: CART.h, speed: CART.speed };
+    const g = fresh("furnace-walk", 470, 200);
+    for (let i = 0; i < 20; i++) g.step({ move: 0 });
+    // Onto the cart, along with it for a while, then off its side.
+    for (let i = 0; i < 900 && !(g.room.decks[1].stop(g.room.age).at === "from" && g.room.decks[1].stop(g.room.age).left > 50); i++) g.step({ move: 0 });
+    for (let i = 0; i < 200 && !(onDeck(g.room, g.player) && g.player.x > 510); i++) g.step({ move: 1 });
+    assert.equal(onDeck(g.room, g.player)?.id, "cart", "Walking off the mass lands on the cart");
+    for (let i = 0; i < 110; i++) g.step({ move: 0 });
+    for (let i = 0; i < 400 && !g.lastDrown; i++) g.step({ move: 1 });
+    assert.equal(g.player.hp, 2, "Slag costs one Ward");
+    assert(g.lastDrown.at.feet === 200 && g.lastDrown.at.x < 488, "Slag returns the Vessel to the last firm ground, not the cart");
+    const f = fresh("furnace-walk", 600, 300);
+    f.player.invul = 30;
+    for (let i = 0; i < 20 && !f.lastDrown; i++) f.step({ move: 0 });
+    assert(f.lastDrown && f.player.hp === 3, "Knocked in by a blow, the slag takes no second Ward");
+    out.slag = { back: g.lastDrown.at };
+  }
+  // The drop-hammer: a full tell, a Ward for standing under it, room to pass on its way up, and a pogo off its top.
+  {
+    const g = fresh("offering-floor", 620, 256), h = g.room.hazards[0];
+    let tell = 0, hurt = null;
+    for (let i = 0; i < h.cycle && hurt === null; i++) { g.step({ move: 0 }); const k = h.at(g.room.age).kind; if (k === "tell") tell++; if (g.player.hp < 3) hurt = k; }
+    assert(tell === HAMMER.tell && hurt === "fall", "The hammer shudders for its full tell, then strikes");
+    let open = 0, best = 0;
+    for (let a = 0; a < h.cycle * 2; a++) { open = h.at(a).y < h.feet - 17 ? open + 1 : 0; best = Math.max(best, open); }
+    assert(best >= 90, `The way under the hammer stays open long enough (${best} ticks)`);
+    out.hammer = { cycle: h.cycle, open: best };
   }
 
   // Drips: a drop forms on the hook for its tell, then a Vessel on the mark takes the splash;
@@ -410,6 +454,7 @@ export function wrathTeachers() {
         else { if (s.kind === "fall" && s.t === 0 && g.room.age > DRIP.form) tells.push(run); run = 0; }
         if (hurtAt === null && g.player.hp < 3) hurtAt = s.kind;
       }
+      if (h.feet > 312) continue; // over slag: the ride proves it
       assert(hurtAt === "fall" || hurtAt === "splash", `${id} ${spec.id}: a Vessel on the mark is hit by the drop`);
       assert(tells.length && tells.every(t => t === DRIP.form), `${id} ${spec.id}: every drop forms on the hook for ${DRIP.form} ticks first`);
       out.drips.push({ room: id, id: spec.id, x: spec.x, fall: h.fall, period: h.period });

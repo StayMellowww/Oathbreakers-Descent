@@ -8,6 +8,7 @@ const AXES = ["x", "y"];
 function* holders(game) {
   yield game.camera;
   yield game.player.b;
+  yield* game.room.decks ?? [];
   for (const a of [...(game.room.actors ?? []), ...(game.room.hazards ?? [])]) {
     yield a;
     if (a.b) yield a.b;

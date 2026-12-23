@@ -290,7 +290,7 @@ export function supportShelves(rect, room, chainFn, walls = []) {
   // A chain hangs from the vault, or from the underside of a shelf above it; it never crosses a
   // walkable lip it does not hold.
   const ceilingAbove = (x, y) => {
-    const over = room.map.shelves.filter(o => o.y < y && x >= o.x && x < o.x + o.w).map(o => o.y + 10);
+    const over = room.map.shelves.filter(o => !o.deck && o.y < y && x >= o.x && x < o.x + o.w).map(o => o.y + 10);
     for (let r = Math.floor(y / 8) - 1; r >= 0; r--) if (solid(Math.floor(x / 8), r)) return Math.max((r + 1) * 8, ...over);
     return Math.max(0, ...over);
   };
@@ -300,7 +300,7 @@ export function supportShelves(rect, room, chainFn, walls = []) {
   const deepIn = x => walls.some(([x0, x1]) => x > x0 && x < x1 && Math.min(x - x0, x1 - x) > 0 && (x0 < 100 ? x1 - x : x - x0) > 40);
   const roof = ROOFS[room.id], hallTop = x => (roof && (x < roof.open[0] || x > roof.open[1]) ? roof.depth + 2 : 0);
   const m = { z: 0.2, o: 1 };
-  for (const [i, s] of runs(room.map.shelves.filter(s => !s.timber)).entries()) {
+  for (const [i, s] of runs(room.map.shelves.filter(s => !s.timber && !s.deck)).entries()) {
     const row = s.y / 8, left = solid(s.x / 8 - 1, row), right = solid((s.x + s.w) / 8, row);
     const hung = juts(s) && !left && !right && !deepIn(s.x + 3) && !deepIn(s.x + s.w - 4);
     for (let cx = s.x + 10; cx < s.x + s.w - 6; cx += 20) {

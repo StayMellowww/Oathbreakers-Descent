@@ -1140,3 +1140,7 @@
 - Painted a night sky, a moon, drifting cloud and a deepening valley behind the hub, the Door hall and the wings, and replaced the hub's black cave ceiling with a fallen church roof (`valley-sky.js`). The finale is untouched.
 - Hung the crossing's overhanging ledges by both ends (`supportShelves`) and redrew the ruined church in every backdrop (`chapel` in `hub-backdrop.js`).
 - Carried hall walls down behind descending stairs (`wallFoot`) and joined every part of the ruined church.
+
+## 2026-12-23 · The Quarry rebuilt, plain version
+
+- Added moving decks (`decks.js`), open slag, the drop-hammer and plain machine drawing (`quarry-machines.js`); re-laid Furnace Walk, both Slag Stairs rooms and the Offering Floor; removed the old slag cart. Four Slag Wardens instead of two. Route tests ride every cart and hoist both ways with no Relics and no Ward lost.

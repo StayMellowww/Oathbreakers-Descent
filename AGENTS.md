@@ -28,7 +28,7 @@ A gothic pixel-art metroidvania in the genre of Hollow Knight, benchmarked again
 
 ## Anti-softlock rule
 
-Every required route, hub return and boss gate must be traversable with all seven Relics sacrificed, zero starting Soul and the Oathblade: base jump (43 px; jump-only rises are at most 32 px, 40 px only where a room says so), the wall jump (a base move, never a Relic: any solid face can be climbed, about 45 px per kick), sword-pogo off anchors and hazards (32 px bounce), and switches. Since 2026-12-04 the owner wants big tier gaps from the anchor kept and crossed by wall jumps rather than filled with step shelves; name each required wall climb in the room's sidecar comment. Every required drop has a way back up. Prove it with the room verifier, which drives the real controller.
+Every required route, hub return and boss gate must be traversable with all seven Relics sacrificed, zero starting Soul and the Oathblade: base jump (43 px; jump-only rises are at most 32 px, 40 px only where a room says so), the wall jump (a base move, never a Relic: any solid face can be climbed, about 45 px per kick), sword-pogo off anchors and hazards (32 px bounce), and switches. Since 2026-12-04 the owner wants big tier gaps from the anchor kept and crossed by wall jumps rather than filled with step shelves; name each required wall climb in the room's sidecar comment. A moving deck (a cart, hoist or the like) may be on a required route only if it runs by itself, always comes back, and missing it costs at most one Ward (owner, 2026-12-23). Every required drop has a way back up. Prove it with the room verifier, which drives the real controller.
 
 ## Look
 

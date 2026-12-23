@@ -1,6 +1,7 @@
 import { ASCENT_ROOMS, makeSky } from "./ascent.js";
 import { CONFIG } from "../config.js";
 import { rect, TileMap } from "../engine/physics.js";
+import { makeDecks } from "./decks.js";
 import { makeHazards } from "./hazards.js";
 import { settleFlood } from "./cistern.js";
 import { A as AURELIA } from "./aurelia.js";
@@ -161,14 +162,25 @@ const layouts = {
       2: { to: "slag-stairs", door: 1, mode: "walk", face: 1 },
     },
     climbs: [
-      { name: "Furnace mass, west face", x: 496, side: 1, from: 288, to: 200 },
-      { name: "Furnace mass, east face", x: 560, side: -1, from: 288, to: 200 },
+      { name: "Furnace mass, west face", x: 424, side: 1, from: 288, to: 200 },
     ],
-    // The first Slag Warden patrols the quarry floor below the landing (WORLD); the slag cart
-    // shuttles along the rail between the furnace mass and the east terrace, its bumpers clear
-    // of the mass's east face and the terrace jump.
-    actors: [{ id: "warden-floor", kind: "warden", x: 360, feet: 288, face: -1, patrol: [250, 450] }],
-    hazards: [{ kind: "cart", id: "cart", x0: 608, x1: 780, feet: 288, x: 700, dir: -1 }],
+    // Two roads (docs/design/QUARRY-REBUILD.md). Low: the first Slag Warden and the wall climb. High: the hoist by the
+    // landing, a gantry with two drips and a second Warden, and a ladder. Both end on the furnace mass, where the
+    // first ore cart crosses open slag to the east terrace.
+    actors: [
+      { id: "warden-floor", kind: "warden", x: 370, feet: 288, face: -1, patrol: [270, 380] },
+      { id: "warden-gantry", kind: "warden", x: 350, feet: 112, face: -1, patrol: [322, 368] },
+    ],
+    hazards: [
+      { kind: "drip", id: "drip-west", x: 260, tip: 48, feet: 112, phase: 0 },
+      { kind: "drip", id: "drip-east", x: 296, tip: 48, feet: 112, phase: 75 },
+    ],
+    decks: [
+      { kind: "hoist", id: "hoist", x: 172, w: 36, from: 228, to: 112 },
+      { kind: "cart", id: "cart", y: 232, w: 56, from: 496, to: 696 },
+    ],
+    pools: [{ x0: 488, x1: 760, line: 328, slag: true }],
+    ladders: [{ x: 476, top: 112, feet: 200, landing: { x: -1, w: 0 } }],
   },
   "slag-stairs": {
     name: "Slag Stairs", grid: slagStairsHeadGrid, art: "quarry", wing: 0, below: "slag-stairs-foot", above: "assayers-loft",
@@ -182,16 +194,26 @@ const layouts = {
       { kind: "drip", id: "drip-west", x: 236, tip: 168, feet: 304, phase: 0 },
       { kind: "drip", id: "drip-east", x: 284, tip: 148, feet: 304, phase: 75 },
     ],
+    // One hoist climbs out of the pit to a walkway, a second goes on up to the assay tower.
+    decks: [
+      { kind: "hoist", id: "hoist-pit", x: 368, w: 40, from: 304, to: 144 },
+      { kind: "hoist", id: "hoist-tower", x: 550, w: 36, from: 168, to: 64, phase: 90 },
+    ],
   },
   "slag-stairs-foot": {
     name: "Slag Stairs, Foot", grid: slagStairsFootGrid, art: "quarry", wing: 0, above: "slag-stairs",
     doors: { 2: { to: "offering-floor", door: 1, mode: "walk", face: 1 } },
     climbs: [{ name: "Slag block, east face", x: 288, side: -1, from: 312, to: 216 }],
-    // Drips on the way to the door, clear of the landing from the pit above.
+    // The slag by the door, clear of the landing from the pit above: a short cart under two drips. A hoist goes home.
     hazards: [
-      { kind: "drip", id: "drip-west", x: 488, tip: 150, feet: 312, phase: 30 },
-      { kind: "drip", id: "drip-east", x: 548, tip: 120, feet: 312, phase: 105 },
+      { kind: "drip", id: "drip-west", x: 490, tip: 130, feet: 336, phase: 30 },
+      { kind: "drip", id: "drip-east", x: 536, tip: 150, feet: 336, phase: 105 },
     ],
+    decks: [
+      { kind: "hoist", id: "hoist", x: 338, w: 36, from: 304, to: 88 },
+      { kind: "cart", id: "cart", y: 296, w: 48, from: 446, to: 530, speed: 1 },
+    ],
+    pools: [{ x0: 440, x1: 584, line: 336, slag: true }],
   },
   "assayers-loft": {
     name: "The Assayer's Loft", grid: assayersLoftGrid, art: "quarry", wing: 0, below: "slag-stairs",
@@ -208,10 +230,17 @@ const layouts = {
       1: { to: "slag-stairs-foot", door: 2, mode: "walk", face: -1 },
       2: { to: "cinder-anvil", door: 1, mode: "walk", face: 1 },
     },
-    climbs: [{ name: "Offering terrace, west face", x: 320, side: 1, from: 312, to: 256 }],
-    // The rest station by the west door; a Warden on the runback's terrace, clear of the climb's top.
+    climbs: [{ name: "Offering ledge, west face", x: 176, side: 1, from: 312, to: 256 }],
+    // The rest station by the west door; a Warden on the ledge, clear of the climb's top; a cart over slag; the
+    // drop-hammer, whose slam is Malakor's in small; a second Warden; then the quiet before his door.
     rest: { x: 100, feet: 312 },
-    actors: [{ id: "warden-terrace", kind: "warden", x: 500, feet: 256, face: -1, patrol: [450, 560] }],
+    actors: [
+      { id: "warden-ledge", kind: "warden", x: 330, feet: 256, face: -1, patrol: [286, 350] },
+      { id: "warden-terrace", kind: "warden", x: 750, feet: 256, face: -1, patrol: [716, 766] },
+    ],
+    hazards: [{ kind: "hammer", id: "hammer", x: 620, top: 138, feet: 256 }],
+    decks: [{ kind: "cart", id: "cart", y: 248, w: 48, from: 408, to: 488 }],
+    pools: [{ x0: 400, x1: 544, line: 336, slag: true }],
   },
   "cinder-anvil": {
     name: "Cinder-Anvil", grid: cinderAnvilGrid, art: "quarry", wing: 0,
@@ -662,7 +691,7 @@ export function buildRoom(id) {
     actorSpecs: (layout.actors ?? []).map(spec => ({ ...spec })),
     // Timing hazards (hazards.js), rebuilt with the room, and the rest station { x, feet }.
     hazards: makeHazards(layout.hazards), age: 0, rest: layout.rest ?? null,
-    // Deep water the Vessel drowns in: { x0, x1, line } (world px, line = the surface).
+    // Deep water the Vessel drowns in, or open slag (slag: true): { x0, x1, line } (world px, line = the surface).
     pools: layout.pools ?? [],
     // Ladders { x, top, feet } (player.js), each under a timber landing drawn with it (ladder-art.js).
     ladders: layout.ladders ?? [],
@@ -704,6 +733,9 @@ export function buildRoom(id) {
       }
     }
   }
+  // Moving decks (decks.js): carts and hoists, each with its one-way ledge among the room's shelves.
+  room.decks = makeDecks(layout.decks);
+  map.shelves.push(...room.decks.map(d => d.shelf));
   if (room.flood) settleFlood(room);
   room.sky = makeSky(layout.sky, map);
   return room;

@@ -15,6 +15,7 @@ import { commitEnding, endingVeil, startEpilogue, startSealing, stepEnding } fro
 import { canFree, vesperaFree } from "./vespera.js";
 import { startTearing, stepTearing, tearingReady, tearingVeil } from "./tearing.js";
 import { carry } from "./nehushtar-heights.js";
+import { stepDecks } from "./decks.js";
 import { armFor, firmUnder, skyFall, stepSky } from "./ascent.js";
 import { FORGED_LINE, FORGING, forgeTopic } from "./forge.js";
 import { SAINT, emptyNiche, pageConversation, pageTitle, presentTopics, saintAt } from "./confessions.js";
@@ -29,11 +30,11 @@ import { DOOR_WATCH, OPENING, doorConversation, doorInView, greatDoorAt } from "
 // Narthex is safe ground, so arriving in it is a checkpoint. So is the Great Door hall (4.2).
 export const CHECKPOINT_ROOMS = new Set(["ring", "west-walk", "east-walk", "choir-gallery", "undercroft", "door-hall"]);
 
-// Solid ground or a shelf directly under (x, feet).
+// Solid ground or a shelf directly under (x, feet). A moving deck never counts.
 function footing(room, x, feet) {
   const y = feet + 1;
   for (const t of room.map.query(x, y, 1, 1)) if (x >= t.x && x < t.x + t.w && y >= t.y && y < t.y + t.h) return true;
-  return room.map.shelves.some(s => x >= s.x && x < s.x + s.w && Math.abs(s.y - feet) < 1);
+  return room.map.shelves.some(s => !s.deck && x >= s.x && x < s.x + s.w && Math.abs(s.y - feet) < 1);
 }
 const DROWN_LOCK = 18;
 // Resting at a rest station: the Vessel kneels this long, still, while the shrine flares.
@@ -627,12 +628,13 @@ export class Practice {
   }
 
   // Sinking into deep water costs one mask and returns the Vessel to the last place it stood,
-  // briefly invulnerable. The splash is remembered for the art (rings on the surface).
+  // briefly invulnerable. Open slag is the same, but free just after a blow, so a hit that knocks the Vessel in
+  // never costs two. The splash is remembered for the art (rings on the surface).
   drown(pool) {
     const player = this.player;
     this.splash = { x: player.x, line: pool.line, tick: this.tick };
-    player.hp = Math.max(pool.gentle ? 1 : 0, player.hp - (pool.free ? 0 : 1));
-    this.cue("splash");
+    player.hp = Math.max(pool.gentle ? 1 : 0, player.hp - (pool.free || (pool.slag && player.invul > 0) ? 0 : 1));
+    if (pool.slag) this.cue("slag-burn"); else this.cue("splash");
     if (player.hp <= 0) return;
     const facing = player.b.facing;
     player.place(this.safe.x, this.safe.feet);
@@ -768,6 +770,7 @@ export class Practice {
       }
     }
     stepSky(this);
+    stepDecks(this);
     player.step(input, room, [target, ...room.actors.filter(a => a.alive), ...(room.hazards ?? []).filter(h => h.pogoAnchors)]);
     stepTarget(target, player);
     this.stepActors();

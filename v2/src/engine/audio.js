@@ -469,6 +469,10 @@ export const FOLEY = {
   "midas-burst": (a) => { a.tone(70, .14, 0, .4, "sine", a.combat); a.hiss(4200, 900, .18, .6); for (let i = 0; i < 10; i++) a.tone(2200 + (i * 311) % 1800, .025, .04 + i * .03, .06, "sine", a.combat); },
   "midas-stagger": (a) => { a.glide(170, 80, .07, 0, .6, "triangle"); a.hiss(900, 200, .14, .3); },
   "cart-bump": (a) => { a.tone(70, .08, 0, .25, "triangle", a.combat); a.hiss(800, 200, .12, .2); a.tone(210, .03, .01, .15, "sine", a.combat); },
+  "hoist-stop": (a) => { a.tone(120, .05, 0, .16, "triangle", a.combat); for (const t of [0, .05, .11]) a.hiss(2600, 1400, .04, .04, t); },
+  "hammer-tell": (a) => { for (const t of [0, .12, .24, .36]) a.tone(180, .03, t, .05, "triangle", a.combat); a.hiss(1800, 900, .05, .5); },
+  "hammer": (a) => { a.tone(48, .2, 0, .5, "sine", a.combat); a.tone(140, .08, 0, .2, "triangle", a.combat); a.hiss(900, 120, .22, .4); },
+  "slag-burn": (a) => { a.hiss(5200, 700, .2, .6); a.tone(70, .08, 0, .35, "sine", a.combat); },
   "drip": (a, d) => {
     const near = 1 - Math.min(1, (d.distance ?? 0) / 420);
     if (near > 0) a.glide(1400, 700, .03 * near, 0, .09, "sine");

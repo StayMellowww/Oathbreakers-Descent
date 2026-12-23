@@ -10,6 +10,7 @@
 //   Assayer's Loft    the timber assay house on the quarry wall: scales and a bell
 //   Offering Floor    a crypt hall; the quiet antechamber with earlier Vessels chained by the door
 //   Cinder-Anvil      the crucible: a cracked bridge over the molten pit, chain-winch walls, the anvil
+import { paintHammer, paintMachines } from "./quarry-machines.js";
 import { canFree } from "./vespera.js";
 import { drawEnding, endingLights } from "./ending-art.js";
 import { heroLight } from "./armory.js";
@@ -169,7 +170,7 @@ function quarrySolids(rect, room, lips, seed, skip = [], seams = []) {
 
 function shelfRuns(room) {
   const out = [];
-  for (const s of [...room.map.shelves].sort((a, b) => a.y - b.y || a.x - b.x)) {
+  for (const s of room.map.shelves.filter(s => !s.deck).sort((a, b) => a.y - b.y || a.x - b.x)) {
     const last = out[out.length - 1];
     if (last && last.y === s.y && last.x + last.w === s.x) last.w += s.w;
     else out.push({ x: s.x, y: s.y, w: s.w });
@@ -232,19 +233,6 @@ function grate(rect, x, feet, tick, w = 32) {
   for (let gx = x; gx <= x + w; gx += 4) rect(gx, feet + 6, 1, 10, IRON.dark, { z: 0.185, o: 1 });
   rect(x, feet + 6, w, 1, IRON.base, { z: 0.185, o: 1 });
   rect(x, feet + 15, w, 1, IRON.base, { z: 0.185, o: 1 });
-}
-
-// The slag cart's rail along a floor (feet), side-on: one iron rail on timber sleepers, with
-// a buffer stop at each end. The cart itself is an actor (Milestone 3.5).
-function rail(rect, x0, x1, feet) {
-  const m = { z: 0.19, o: 1 };
-  for (let x = x0; x < x1; x += 10) rect(x, feet - 2, 6, 2, TIMBER.dark, m);
-  rect(x0, feet - 4, x1 - x0, 2, IRON.base, m);
-  rect(x0, feet - 4, x1 - x0, 1, STRAP.light, { ...m, ny: -0.8 });
-  for (const [x, d] of [[x0, -1], [x1, 1]]) {
-    rect(x - (d > 0 ? 0 : 6), feet - 12, 6, 12, TIMBER.base, m);
-    rect(x - (d > 0 ? 0 : 6), feet - 12, 6, 2, IRON.base, m);
-  }
 }
 
 // A chain from the vault ending in a hook that drips slag: the drips' glow and a mark below.
@@ -543,7 +531,7 @@ const ROOMS = {
     sky: [0.36, 0.30, 0.46], seed: 41, light: LIGHT,
     lanterns: [{ x: 230, top: 28, at: 150 }, { x: 452, top: 28, at: 138 }, { x: 760, top: 28, at: 156 }],
     furnaces: [[118, 240, 40], [882, 256, 40]],
-    kilns: [[528, 280]],
+    kilns: [[456, 284]],
     foreground: true,
     paint({ rect, room, tick }) {
       const near = { z: 0.42 };
@@ -554,19 +542,19 @@ const ROOMS = {
       for (const bx of [204, 744]) { rect(bx, 34, 12, 266, QUARRY.base, { z: 0.41 }); rect(bx, 34, 2, 266, QUARRY.lipShade, { z: 0.41, nx: -0.6 }); rect(bx + 10, 34, 2, 266, QUARRY.dark, { z: 0.41, nx: 0.6 }); }
       girder(rect, 8, 952, 16, 14);
       girder(rect, 216, 744, 42, 8, 0.34);
-      for (const x of [300, 420, 600, 700]) truss(rect, x, 30, 288, 0.33);
+      for (const x of [300, 400]) truss(rect, x, 30, 288, 0.33);
+      for (const x of [560, 680]) truss(rect, x, 30, 340, 0.33);
       for (const [x, f, w] of this.furnaces) furnace(rect, x - w / 2, f, tick, w);
-      quarrySolids(rect, room, this.lips, this.seed, [], [[280, 460]]);
+      quarrySolids(rect, room, this.lips, this.seed, [], [[280, 400]]);
       for (const [x, y] of this.kilns) kiln(rect, x, y, tick);
-      for (const x of [296, 420]) grate(rect, x, 288, tick, 28);
-      rail(rect, 588, 800, 288);
-      dripChain(rect, 560, 30, 120, tick, null, false);
+      for (const x of [244, 350]) grate(rect, x, 288, tick, 28);
+      dripChain(rect, 540, 30, 110, tick, null, false);
       chain(rect, 700, 30, 100);
     },
   },
   "slag-stairs": {
     sky: [0.34, 0.28, 0.44], seed: 43, light: LIGHT, dripTop: 32,
-    lanterns: [{ x: 96, top: 26, at: 178 }, { x: 360, top: 26, at: 120 }],
+    lanterns: [{ x: 96, top: 26, at: 178 }, { x: 334, top: 26, at: 120 }],
     furnaces: [],
     paint({ rect, room, tick }) {
       beam(rect, 8, 632, 22, 10);
@@ -574,8 +562,7 @@ const ROOMS = {
       rect(560, 64, 64, 112, [0.07, 0.05, 0.05], { z: 0.36 });
       for (let x = 562; x < 622; x += 10) rect(x, 64, 2, 112, TIMBER.base, { z: 0.35 });
       for (let y = 72; y < 176; y += 22) rect(560, y, 64, 2, TIMBER.base, { z: 0.35 });
-      quarrySolids(rect, room, this.lips, this.seed, [], [[480, 520]]);
-      dripChain(rect, 440, 32, 210, tick, null, false);
+      quarrySolids(rect, room, this.lips, this.seed, [], [[450, 520]]);
     },
   },
   "slag-stairs-foot": {
@@ -587,8 +574,8 @@ const ROOMS = {
       pierced(rect, 480, 632, 120, 312, [{ x: 520, y: 150, w: 40, h: 110, mullion: true }], NEAR_DARK, { z: 0.42 });
       for (const [x, f, w] of this.furnaces) furnace(rect, x - w / 2, f, tick, w);
       beam(rect, 8, 632, 16, 8);
-      quarrySolids(rect, room, this.lips, this.seed, [], [[40, 110], [360, 420], [580, 630]]);
-      for (const x of [60, 380, 600]) grate(rect, x, 312, tick, 24);
+      quarrySolids(rect, room, this.lips, this.seed, [], [[40, 110], [380, 430], [590, 630]]);
+      for (const x of [60, 390, 596]) grate(rect, x, 312, tick, 24);
     },
   },
   "assayers-loft": {
@@ -648,17 +635,17 @@ const ROOMS = {
       for (const bx of [300, 560, 760]) { rect(bx, 20, 14, 292, QUARRY.base, { z: 0.41 }); rect(bx, 20, 2, 292, QUARRY.lipShade, { z: 0.41, nx: -0.6 }); rect(bx + 12, 20, 2, 292, QUARRY.dark, { z: 0.41, nx: 0.6 }); }
       beam(rect, 8, 952, 20, 10, 0.38);
       // The antechamber's back wall: plain coursed stone, no openings: the breath before.
-      masonry(rect, { x: 680, y: 30, w: 272, h: 258 }, { z: 0.405, o: 0, seed: 5, tone: { ...QUARRY, base: [0.14, 0.13, 0.22] }, course: 12, lip: false });
+      masonry(rect, { x: 800, y: 30, w: 152, h: 258 }, { z: 0.405, o: 0, seed: 5, tone: { ...QUARRY, base: [0.14, 0.13, 0.22] }, course: 12, lip: false });
       // The arena door is the room's east door: drawn here instead of the hub door arch.
       arenaDoor(rect, 920, 288, tick);
       shrine(rect, 100, 312, tick, room.shrineState);
       quarrySolids(rect, room, this.lips, this.seed);
       // Earlier Vessels, chained by the arena door. They went down; none came back.
-      for (const [x, s] of [[712, 1], [736, 2], [766, 3], [826, 4], [852, 5], [876, 6]]) fallenVessel(rect, x, 288, s, 262 - (s % 3) * 5);
+      for (const [x, s] of [[844, 1], [866, 3], [888, 6]]) fallenVessel(rect, x, 288, s, 262 - (s % 3) * 5);
       // One guttering candle among them, so they read in the dark.
-      rect(796, 280, 2, 8, WAXEN, { z: 0.23 });
-      rect(796, 278, 2, 2, [1.0, 0.62, 0.26], { z: 0.23, e: 1.2 });
-      for (const x of [700, 820]) { rect(x - 3, 246, 6, 6, IRON.base, { z: 0.4 }); rect(x - 2, 247, 4, 4, IRON.dark, { z: 0.4 }); }
+      rect(876, 280, 2, 8, WAXEN, { z: 0.23 });
+      rect(876, 278, 2, 2, [1.0, 0.62, 0.26], { z: 0.23, e: 1.2 });
+      for (const x of [844, 888]) { rect(x - 3, 246, 6, 6, IRON.base, { z: 0.4 }); rect(x - 2, 247, 4, 4, IRON.dark, { z: 0.4 }); }
     },
   },
   "cinder-anvil": {
@@ -709,9 +696,10 @@ export function paintQuarry({ batch, rect, game, lips, paintPlayer }) {
   faceMoss(rect, room);
   rubble(rect, room);
   spec.over?.call(ctx, { rect, room, tick, kit: KIT, game }); // what lies over the grid's own detail: deep water
+  paintMachines(rect, room, tick);
   for (const h of room.hazards ?? []) {
     if (h.kind === "drip") slagDrip(rect, h, room.age, spec.dripTop ?? 24);
-    else if (h.kind === "cart") slagCart(rect, h, tick);
+    else if (h.kind === "hammer") paintHammer(rect, h, room.age, tick);
   }
   if (room.rest && !game.resting && restAt(room, player)) chevron(rect, { x: room.rest.x, mode: "enter" }, room.rest.feet - 96, tick, true);
   for (const a of room.actors ?? []) if (a.kind === "malakor") drawMalakorEffects(rect, a, tick);
@@ -783,7 +771,7 @@ export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.cam
   for (const [i, [x, y]] of (spec.kilns ?? []).entries()) world.push({ x, y: y - 12, radius: 90, color: FORGE, intensity: 1.6 * flicker(i + 20), shadow: false });
   if (room.id === "offering-floor") {
     world.push({ x: 920, y: 240, radius: 120, color: EMBER, intensity: 1.2, shadow: false });
-    world.push({ x: 796, y: 276, radius: 70, color: WARM, intensity: 1.1, shadow: false });
+    world.push({ x: 876, y: 276, radius: 70, color: WARM, intensity: 1.1, shadow: false });
     // The shrine: a faint cold glow until its candle is lit, then a steady warm light that flares
     // as the flame passes along the stand and again when the Vessel rests.
     const rest = game.resting ? 1 - game.resting.age / REST_TICKS : 0, lit = room.shrineState?.lit;
@@ -796,13 +784,14 @@ export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.cam
     if (a.spec.boss) world.push(...claimLights(game));
     if (a.kind === "warden" && a.alive && a.state === "tell") world.push({ x: a.x - a.face * 12, y: a.feet - 42, radius: 50, color: [1.0, 0.86, 0.66], intensity: 1.6 * (a.timer / 30), shadow: false });
   }
+  for (const p of room.pools ?? []) if (p.slag) for (let x = p.x0 + 40; x < p.x1; x += 90) world.push({ x, y: p.line, radius: 130, color: FORGE, intensity: 1.3 * flicker(x), shadow: false });
   for (const h of room.hazards ?? []) {
-    if (h.kind === "cart") world.push({ x: h.x, y: h.feet - 38, radius: 70, color: FORGE, intensity: 1.0, shadow: false });
+    if (h.kind === "hammer") world.push({ x: h.x, y: h.y - 4, radius: 90, color: FORGE, intensity: 1.2, shadow: false });
     if (h.kind !== "drip") continue;
     const d = h.at(room.age);
     if (d.kind === "form" && d.grow > 0.3) world.push({ x: h.x, y: h.tip + 3, radius: 40, color: FORGE, intensity: 0.9 * d.grow, shadow: false });
     if (d.kind === "fall") world.push({ x: h.x, y: d.y, radius: 40, color: FORGE, intensity: 1.0, shadow: false });
-    if (d.kind === "splash") world.push({ x: h.x, y: h.feet - 4, radius: 60, color: FORGE, intensity: 1.6 * (1 - d.t / 10), shadow: false });
+    if (d.kind === "splash") world.push({ x: h.x, y: (d.y ?? h.feet) - 4, radius: 60, color: FORGE, intensity: 1.6 * (1 - d.t / 10), shadow: false });
   }
   world.push(...saintLights(game));
   world.push(...spireActorLights(room), ...vaultActorLights(room), ...cloisterActorLights(room), ...gardensActorLights(room), ...sanctumActorLights(room), ...mawActorLights(room));
@@ -1082,42 +1071,10 @@ function brokenAnvil(rect, cx, floor, age) {
   rect(cx - 2, floor - 12, 3, 3, [1, 0.8, 0.5], { z: 0.2, e: glow });
 }
 
-// The slag cart: a riveted iron tub on two wheels, heaped with slag glowing through its crust.
-// 40 px wide, 36 px from rail to the heap's crown, which is the pogo anchor.
-function slagCart(rect, cart, tick) {
-  const x = Math.round(cart.x), F = cart.feet, m = { z: 0.2 };
-  for (const wx of [x - 12, x + 12]) {
-    rect(wx - 3, F - 7, 6, 6, W_DARK, m); rect(wx - 2, F - 8, 4, 8, W_DARK, m);
-    const a = cart.x / 3 + (wx > x ? 1 : 0);
-    rect(Math.round(wx + Math.cos(a) * 2), Math.round(F - 4 + Math.sin(a) * 2), 1, 1, RIVET, m);
-    rect(wx, F - 4, 1, 1, STRAP.light, m);
-  }
-  rect(x - 16, F - 9, 32, 2, W_DARK, m);
-  rect(x - 18, F - 23, 36, 14, W_IRON, m);
-  rect(x - 18, F - 23, 1, 14, W_LIT, { ...m, nx: -0.6 });
-  rect(x + 17, F - 23, 1, 14, W_DARK, m);
-  for (const bx of [x - 12, x, x + 12]) {
-    rect(bx - 1, F - 23, 3, 14, STRAP.base, m);
-    rect(bx, F - 21, 1, 1, RIVET, { ...m, e: 0.1 }); rect(bx, F - 13, 1, 1, RIVET, { ...m, e: 0.1 });
-  }
-  rect(x - 20, F - 26, 40, 3, W_IRON, m);
-  rect(x - 20, F - 26, 40, 1, STRAP.light, { ...m, ny: -0.8 });
-  // The heap: crust with lit cracks, crowned at 36 px.
-  const rows = [36, 32, 28, 22, 14, 8];
-  rows.forEach((w, i) => rect(x - w / 2, F - 27 - i * 2, w, 2, SLAG.crust, m));
-  for (let i = 0; i < 9; i++) {
-    const cx = x - 14 + Math.floor(hash(i, 7) * 28), cy = F - 28 - Math.floor(hash(i, 3) * 7);
-    if (Math.abs(cx - x) > 16 - (F - 28 - cy) * 2) continue;
-    const flick = 0.7 + 0.3 * hash(i, Math.floor(tick / 5));
-    rect(cx, cy, 2, 1, i % 3 ? SLAG.glow : SLAG.hot, { ...m, e: 0.9 * flick });
-  }
-  rect(x - 3, F - 36, 6, 1, SLAG.glow, { ...m, e: 0.5 });
-}
-
 // A drip chain from the vault (top) to its hook (tip): molten iron forms on the hook, falls
 // and splashes on the glowing mark below, which flares as the drop forms.
 function slagDrip(rect, d, age, top) {
-  const m = { z: 0.21 }, s = d.at(age), x = d.x, F = d.feet;
+  const m = { z: 0.21 }, s = d.at(age), x = d.x, F = s.y && s.kind === "splash" ? s.y : d.feet; // a deck can catch it
   chain(rect, x, top, d.tip);
   rect(x - 1, d.tip, 3, 2, IRON.base, m);
   if (s.kind === "form") {
