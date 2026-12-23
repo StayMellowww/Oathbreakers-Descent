@@ -10,21 +10,34 @@ import { H, HEIGHTS, bandsFor, stoneFor, thinkHeights } from "./nehushtar-height
 
 export const STAGE = { left: 136, right: 504, floor: 264 };
 export const N = {
-  hp: 2000, floors: [1630, 1220, 945], w: 36, h: 96, up: 40, tall: 140,
+  hp: 1840, floors: [1470, 1060, 785], w: 64, h: 96, up: 40, tall: 140,
   fold: 14, gone: 10, gather: 22, places: [180, 250, 320, 390, 460], berth: 56, stay: 104,
   wake: 20, reveal: [150, 70], beat: 120, stagger: { hits: 10, window: 180, still: 80 }, broken: 240,
-  halo: { rays: 8, tell: 30, burn: 10, r: 4, bursts: [3, 4] },
-  host: { blades: 10, ring: 44, tell: 34, speed: 3, half: 4, again: 26, later: 46 },
-  brands: { gap: 64, tell: 32, fall: 9, w: 14, tall: 44, every: 38, rows: [3, 5], rain: 44 },
-  hours: { tell: 36, speed: 2.5, w: 8, every: 60, floorGap: 32, gap: [44, 100], edge: 28 },
-  veil: { tell: 40, speed: 2, w: 10, behind: 80, edge: 28 },
-  tithe: { tell: 28, speed: 1.2, turn: 0.03, life: 240, r: 6, coins: [2, 3] },
+  halo: { rays: 8, r: 4, bursts: [2, 4, 3] },
+  host: { ring: 44, half: 4, later: 46 },
+  brands: { gap: 64, w: 14, tall: 44, rows: [2, 4], rain: 44 },
+  hours: { w: 8, walls: [2, 3, 3], floorGap: 32, gap: [44, 100], edge: 28 },
+  veil: { w: 10, edge: 28 },
+  tithe: { turn: 0.03, life: 240, r: 6, coins: [2, 3, 2] },
+  // He begins slowly and gathers speed (the owner's playtest, 2026-12-22): every attack has three paces, and a spell
+  // carries its own as `v`. See paceOf.
+  pace: {
+    halo: [{ tell: 46, every: 56 }, { tell: 38, every: 48 }, { tell: 30, every: 40 }],
+    host: [{ blades: 8, tell: 48, speed: 2, again: 40 }, { blades: 10, tell: 41, speed: 2.5, again: 32 }, { blades: 10, tell: 34, speed: 3, again: 26 }],
+    brands: [{ tell: 46, fall: 26, every: 70 }, { tell: 40, fall: 18, every: 54 }, { tell: 34, fall: 12, every: 44 }],
+    hours: [{ tell: 48, speed: 1.8, every: 84, high: 180 }, { tell: 42, speed: 2.1, every: 72, high: 156 }, { tell: 36, speed: 2.5, every: 60, high: 132 }],
+    veil: [{ tell: 52, speed: 1.6, behind: 100 }, { tell: 46, speed: 1.8, behind: 90 }, { tell: 40, speed: 2, behind: 80 }],
+    tithe: [{ tell: 40, speed: 0.9 }, { tell: 34, speed: 1.05 }, { tell: 28, speed: 1.2 }],
+  },
   table: { tell: 120, life: 300, tall: 10, ends: 72 },
 };
 const { left: L, right: R, floor: F } = STAGE, MID = (L + R) / 2, TAU = Math.PI * 2;
 const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
 // The stronger forms belong to the second phase; on small stones he uses the first ones.
-const late = a => (a.phase === 2 ? 1 : 0), high = a => a.phase >= 4 && a.state !== "broken";
+const late = a => (a.phase === 2 ? 1 : 0), form = a => (a.phase === 1 ? 0 : a.phase === 2 ? 1 : 2), high = a => a.phase >= 4 && a.state !== "broken";
+// Slowest in the Throne, quicker once the Table is laid, quickest in the Sentence. On the six stones, where the footing is
+// small, he goes back a pace until he is hurt.
+export const paceOf = a => (a.phase === 1 ? 0 : a.phase === 2 || (a.phase === 4 && a.hp > H.hurt) ? 1 : 2);
 export const areaOf = a => (high(a) ? HEIGHTS : { left: L, right: R, top: 0, floor: F });
 export const haloAt = a => ({ x: a.x0, y: (a.y0 ?? F - N.up) - 118 });
 export const heartAt = (x0, y0 = F - N.up) => ({ x: x0, y: y0 - 70 });
@@ -41,62 +54,62 @@ function settle(a) { Object.assign(a.b, { x: a.x0 - N.w / 2, y: a.y0 - N.h, w: N
 // Each spell: `make` its state, `step` it a tick (true when it is over), `hits` what of it hurts now.
 const SPELLS = {
   halo: {
-    make: a => ({ ...haloAt(a), bursts: N.halo.bursts[late(a)], turn: roll(a, 45) / 360 * TAU }),
-    step: s => s.t >= s.bursts * 40,
-    hits: s => (s.t % 40 >= N.halo.tell ? rays(s, Math.floor(s.t / 40)).map(shape => ({ shape, x: s.x })) : []),
+    make: a => ({ ...haloAt(a), bursts: N.halo.bursts[form(a)], turn: roll(a, 45) / 360 * TAU }),
+    step: s => s.t >= s.bursts * s.v.every,
+    hits: s => (s.t % s.v.every >= s.v.tell ? rays(s, Math.floor(s.t / s.v.every)).map(shape => ({ shape, x: s.x })) : []),
   },
   host: {
-    make: (a, game) => {
+    make: (a, game, v) => {
       if (late(a)) a.next = place(a, game);
-      const on = (x0, at, half) => ({ ...heartAt(x0, a.y0), at, blades: Array.from({ length: N.host.blades }, (_, i) => ({ g: (i + half) / N.host.blades * TAU, d: N.host.ring })) });
-      return { rings: [on(a.x0, 0, 0), late(a) ? on(a.next, N.host.later, 0.5) : on(a.x0, N.host.again, 0.5)] };
+      const on = (x0, at, half) => ({ ...heartAt(x0, a.y0), at, blades: Array.from({ length: v.blades }, (_, i) => ({ g: (i + half) / v.blades * TAU, d: N.host.ring })) });
+      return { rings: [on(a.x0, 0, 0), late(a) ? on(a.next, N.host.later, 0.5) : on(a.x0, v.again, 0.5)] };
     },
     step: (s, a, game) => {
       for (const r of s.rings) {
-        if (s.t === r.at + N.host.tell) game.cue("nehushtar-host", { x: r.x });
-        if (s.t > r.at + N.host.tell) for (const b of r.blades) b.d += N.host.speed;
+        if (s.t === r.at + s.v.tell) game.cue("nehushtar-host", { x: r.x });
+        if (s.t > r.at + s.v.tell) for (const b of r.blades) b.d += s.v.speed;
         r.blades = r.blades.filter(b => !b.spent && b.d < 420);
       }
       return s.rings.every(r => !r.blades.length);
     },
-    hits: s => s.rings.flatMap(r => (s.t > r.at + N.host.tell ? r.blades.map(b => { const p = bladeAt(r, b); return { shape: rect(p.x - N.host.half, p.y - N.host.half, N.host.half * 2, N.host.half * 2), x: r.x, turn: true, spend: b }; }) : [])),
+    hits: s => s.rings.flatMap(r => (s.t > r.at + s.v.tell ? r.blades.map(b => { const p = bladeAt(r, b); return { shape: rect(p.x - N.host.half, p.y - N.host.half, N.host.half * 2, N.host.half * 2), x: r.x, turn: true, spend: b }; }) : [])),
   },
   brands: {
-    make: a => ({ rows: N.brands.rows[late(a)], shift: roll(a, 2), every: N.brands.every }),
-    step: (s, a, game) => { const k = (s.t - N.brands.tell - N.brands.fall) / s.every; if (Number.isInteger(k) && k >= 0 && k < s.rows) game.cue("nehushtar-brand", { x: MID }); return s.t >= (s.rows - 1) * s.every + N.brands.tell + 22; },
+    make: (a, game, v) => ({ rows: N.brands.rows[late(a)], shift: roll(a, 2), every: v.every }),
+    step: (s, a, game) => { const k = (s.t - s.v.tell - s.v.fall) / s.every; if (Number.isInteger(k) && k >= 0 && k < s.rows) game.cue("nehushtar-brand", { x: MID }); return s.t >= (s.rows - 1) * s.every + s.v.tell + s.v.fall + 13; },
     hits: s => brandsAt(s).filter(b => b.falling).map(b => ({ shape: rect(b.x - N.brands.w / 2, b.y - N.brands.tall, N.brands.w, N.brands.tall), x: b.x })),
   },
   hours: {
     // From the far side of the Vessel; from phase 2 the two sides take turns.
-    make: (a, game) => { const from = game.player.x < MID ? 1 : -1; if (high(a)) return { walls: bandsFor(game.player.feet).map((band, i) => ({ i, from, gap: H.bands[band], at: N.hours.tell + i * H.every, x: null })) }; return { walls: [0, 1, 2].map(i => ({ i, from: late(a) && i % 2 ? -from : from, low: i % 2 === 0, at: N.hours.tell + i * N.hours.every, x: null })) }; },
+    make: (a, game, v) => { const from = game.player.x < MID ? 1 : -1; if (high(a)) return { walls: bandsFor(game.player.feet).map((band, i) => ({ i, from, gap: H.bands[band], at: v.tell + i * v.high, x: null })) }; return { walls: [0, 1, 2].slice(0, N.hours.walls[form(a)]).map(i => ({ i, from: late(a) && i % 2 ? -from : from, low: i % 2 === 0, at: v.tell + i * v.every, x: null })) }; },
     step: (s, a, game) => {
-      for (const w of s.walls) if (s.t >= w.at) { if (w.x === null) { const A = areaOf(a); w.x = w.from < 0 ? A.left - N.hours.edge : A.right + N.hours.edge; game.cue("nehushtar-wall", { x: w.x }); } else w.x -= w.from * N.hours.speed; }
+      for (const w of s.walls) if (s.t >= w.at) { if (w.x === null) { const A = areaOf(a); w.x = w.from < 0 ? A.left - N.hours.edge : A.right + N.hours.edge; game.cue("nehushtar-wall", { x: w.x }); } else w.x -= w.from * s.v.speed; }
       return s.walls.every(w => w.x !== null && (w.x < areaOf(a).left - 40 || w.x > areaOf(a).right + 40));
     },
     hits: (s, a) => s.walls.filter(w => w.x !== null && w.x > areaOf(a).left - 32 && w.x < areaOf(a).right + 32).flatMap(w => wallParts(w).map(shape => ({ shape, x: w.x + w.from * 12 }))),
   },
   veil: {
-    make: (a, game) => { const from = game.player.x < MID ? 1 : -1; return { from, sheets: Array.from({ length: 1 + late(a) }, (_, i) => ({ at: N.veil.tell + i * N.veil.behind, x: null })) }; },
+    make: (a, game, v) => { const from = game.player.x < MID ? 1 : -1; return { from, sheets: Array.from({ length: 1 + late(a) }, (_, i) => ({ at: v.tell + i * v.behind, x: null })) }; },
     step: (s, a, game) => {
-      for (const w of s.sheets) if (s.t >= w.at) { if (w.x === null) { const A = areaOf(a); w.x = s.from < 0 ? A.left - N.veil.edge : A.right + N.veil.edge; game.cue("nehushtar-veil", { x: w.x }); } else w.x -= s.from * N.veil.speed; }
+      for (const w of s.sheets) if (s.t >= w.at) { if (w.x === null) { const A = areaOf(a); w.x = s.from < 0 ? A.left - N.veil.edge : A.right + N.veil.edge; game.cue("nehushtar-veil", { x: w.x }); } else w.x -= s.from * s.v.speed; }
       return s.sheets.every(w => w.x !== null && (w.x < areaOf(a).left - 40 || w.x > areaOf(a).right + 40));
     },
     hits: (s, a) => s.sheets.filter(w => w.x !== null && w.x > areaOf(a).left - 32 && w.x < areaOf(a).right + 32).map(w => ({ shape: rect(w.x - N.veil.w / 2, areaOf(a).top, N.veil.w, areaOf(a).floor - areaOf(a).top), x: w.x + s.from * 12 })),
   },
   tithe: {
-    make: a => { const n = a.phase >= 6 ? 1 : N.tithe.coins[late(a)]; return { life: a.phase >= 6 ? H.coin.life : N.tithe.life, coins: Array.from({ length: n }, (_, i) => ({ x: a.x0 + (i - (n - 1) / 2) * 44, y: a.y0 - 92 + (i % 2) * 14, g: Math.PI / 2 })) }; },
+    make: a => { const n = a.phase >= 6 ? 1 : N.tithe.coins[form(a)]; return { life: a.phase >= 6 ? H.coin.life : N.tithe.life, coins: Array.from({ length: n }, (_, i) => ({ x: a.x0 + (i - (n - 1) / 2) * 44, y: a.y0 - 92 + (i % 2) * 14, g: Math.PI / 2 })) }; },
     step: (s, a, game) => {
       const { player: p } = game;
-      if (s.t === N.tithe.tell) game.cue("nehushtar-coin", { x: a.x0 });
-      if (s.t >= N.tithe.tell) for (const c of s.coins) {
+      if (s.t === s.v.tell) game.cue("nehushtar-coin", { x: a.x0 });
+      if (s.t >= s.v.tell) for (const c of s.coins) {
         const turn = ((Math.atan2(p.centerY - c.y, p.x - c.x) - c.g + Math.PI * 3) % TAU) - Math.PI;
-        c.g += clamp(turn, -N.tithe.turn, N.tithe.turn); c.x += Math.cos(c.g) * N.tithe.speed; c.y += Math.sin(c.g) * N.tithe.speed;
+        c.g += clamp(turn, -N.tithe.turn, N.tithe.turn); c.x += Math.cos(c.g) * s.v.speed; c.y += Math.sin(c.g) * s.v.speed;
         if (!high(a) && c.y > F - N.tithe.r && c.x > L && c.x < R) c.y = F - N.tithe.r;   // it rolls along the stone
       }
       s.coins = s.coins.filter(c => !c.spent && c.y < areaOf(a).floor + 90);
-      return !s.coins.length || s.t >= N.tithe.tell + s.life;
+      return !s.coins.length || s.t >= s.v.tell + s.life;
     },
-    hits: s => (s.t >= N.tithe.tell ? s.coins.map(c => ({ shape: { kind: "circle", x: c.x, y: c.y, r: N.tithe.r - 1 }, x: c.x, spend: c })) : []),
+    hits: s => (s.t >= s.v.tell ? s.coins.map(c => ({ shape: { kind: "circle", x: c.x, y: c.y, r: N.tithe.r - 1 }, x: c.x, spend: c })) : []),
   },
   table: {
     // The half the Vessel stands on. In phase 3, both ends, and it stays.
@@ -114,7 +127,7 @@ const SPELLS = {
   },
 };
 export const rayOf = s => ({ kind: "capsule", x: s.x + Math.cos(s.g) * 18, y: s.y + Math.sin(s.g) * 18, ex: s.x + Math.cos(s.g) * 700, ey: s.y + Math.sin(s.g) * 700, r: H.climb.ray.r });
-export const spell = (kind, a, game) => ({ kind, t: 0, ...SPELLS[kind].make(a, game) });
+export const spell = (kind, a, game) => { const v = N.pace[kind]?.[paceOf(a)]; return { kind, t: 0, v, ...SPELLS[kind].make(a, game, v) }; };
 export const ATTACKS = Object.keys(SPELLS).filter(k => k !== "ray");
 export function rays(s, burst) {
   return Array.from({ length: N.halo.rays }, (_, k) => { const g = s.turn + (k + burst / 2) / N.halo.rays * TAU; return { kind: "capsule", x: s.x + Math.cos(g) * 18, y: s.y + Math.sin(g) * 18, ex: s.x + Math.cos(g) * 700, ey: s.y + Math.sin(g) * 700, r: N.halo.r }; });
@@ -122,11 +135,11 @@ export function rays(s, burst) {
 export const bladeAt = (r, b) => ({ x: r.x + Math.cos(b.g) * b.d, y: r.y + Math.sin(b.g) * b.d });
 // Every brand that glows, falls or stands this tick: { x, y (its point), t, falling }.
 export function brandsAt(s) {
-  const out = [], B = N.brands, last = B.tell + B.fall + 12;
+  const out = [], B = N.brands, { tell, fall } = s.v, last = tell + fall + 12;
   for (let k = Math.max(0, Math.floor((s.t - last) / s.every)); k < s.rows && k * s.every <= s.t; k++) {
     const t = s.t - k * s.every; if (t > last) continue;
-    const drop = clamp((t - B.tell) / B.fall, 0, 1);
-    for (let x = L + 16 + ((k + s.shift) % 2) * (B.gap / 2); x < R; x += B.gap) out.push({ x, t, y: drop * F, falling: t > B.tell && t <= B.tell + B.fall + 1 });
+    const drop = clamp((t - tell) / fall, 0, 1);
+    for (let x = L + 16 + ((k + s.shift) % 2) * (B.gap / 2); x < R; x += B.gap) out.push({ x, t, y: drop * F, falling: t > tell && t <= tell + fall + 1 });
   }
   return out;
 }
@@ -203,12 +216,12 @@ export function nehushtarThink(a, game) {
       if (a.phase === 3) {
         // The Sentence: he does not move. The ends grow teeth, then the brands fall without stopping.
         if (a.state === "hang") { nehushtarStart(a, "table", game); go(a, "cast"); }
-        else if (a.timer >= N.table.tell && !a.spells.some(s => s.kind === "brands")) { a.moves.push({ move: "brands", tick: game.tick, phase: 3 }); a.spells.push({ kind: "brands", t: 0, rows: Infinity, shift: 0, every: N.brands.rain }); game.cue("nehushtar-brands-tell", { x: a.x0 }); }
+        else if (a.timer >= N.table.tell && !a.spells.some(s => s.kind === "brands")) { a.moves.push({ move: "brands", tick: game.tick, phase: 3 }); a.spells.push({ ...spell("brands", a, game), rows: Infinity, shift: 0, every: N.brands.rain }); game.cue("nehushtar-brands-tell", { x: a.x0 }); }
         break;
       }
       const move = a.state === "hang" && p.hp > 0 ? choose(a) : null;
       if (move) { nehushtarStart(a, move, game); go(a, "cast"); }
-      else if (a.timer >= (a.state === "cast" && a.last === "halo" ? Math.max(N.stay, N.halo.bursts[late(a)] * 40) : N.stay)) { go(a, "fold"); game.cue("nehushtar-fold", { x: a.x0 }); }
+      else if (a.timer >= (a.state === "cast" && a.last === "halo" ? Math.max(N.stay, N.halo.bursts[form(a)] * N.pace.halo[paceOf(a)].every) : N.stay)) { go(a, "fold"); game.cue("nehushtar-fold", { x: a.x0 }); }
       break;
     }
     case "fold": if (a.timer >= N.fold) go(a, "gone"); break;

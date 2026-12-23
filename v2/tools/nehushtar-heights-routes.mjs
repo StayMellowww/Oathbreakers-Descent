@@ -100,7 +100,7 @@ export function heightsSpots(only = ATTACKS) {
   let pairs = 0; const failed = [];
   for (const move of only) if (move !== "brands") for (let on = 0; on < 6; on++) for (const spot of [0.05, 0.5, 0.95]) for (const seed of [7, 91]) {
     const { game, a } = stagedHigh({ on, spot }); a.seed = seed; nehushtarStart(a, move, game); a.state = "cast";
-    const log = play(game, heightsBot(game, { strike: false, dash: move === "veil" }), 420, () => !a.spells.some(s => s.kind === move));
+    const log = play(game, heightsBot(game, { strike: false, dash: move === "veil" }), 640, () => !a.spells.some(s => s.kind === move));
     pairs++; if (log.length) failed.push(`${move}@${on}/${spot}/${seed} ${JSON.stringify(log[0])}`);
   }
   return { pairs, failed };
@@ -137,10 +137,10 @@ export function heightsChecks() {
   const draw = (g, a) => { drawNehushtar(rect, a, g.tick); drawNehushtarEffects(rect, a, g.tick, g.camera.y); drawBreaking(rect, a); };
   // The break: four seconds with nothing to hurt, the hands, his line, and the same fight carried up to the six stones.
   const g = new Practice(() => {}, "last-stage"); let a = nehushtarOf(g); const lines = new Set();
-  Object.assign(a, { phase: 3, state: "cast", timer: 200, revealed: 1, seed: 99, staggers: 2 }); a.hp = 940; a.lastHp = a.seenHp = 950; g.room.sealed = true; g.player.place(200, 264); g.player.hp = 5; g.player.soul = 40;
+  Object.assign(a, { phase: 3, state: "cast", timer: 200, revealed: 1, seed: 99, staggers: 2 }); a.hp = N.floors[2] - 5; a.lastHp = a.seenHp = N.floors[2] + 5; g.room.sealed = true; g.player.place(200, 264); g.player.hp = 5; g.player.soul = 40;
   let quiet = 0; for (let i = 0; i < 400 && g.room.id === "last-stage"; i++) { g.step({ move: 0 }); if (a.state === "broken") { quiet++; assert(!nehushtarHazards(a).length && !a.canTakeHit); if (i % 5 === 0) draw(g, a); } const f = bossFrame(g); if (f?.line) lines.add(f.line); }
   assert(quiet >= 240 && g.room.id === "last-climb" && lines.has("No. You are dead. All of you are dead."), `The break: ${quiet} ${[...lines]}`);
-  a = nehushtarOf(g); assert(a.hp === 945 && a.phase === 4 && a.staggers === 2 && a.seed === 99 && g.player.hp === 5 && g.player.soul === 40 && g.player.b.grounded !== undefined, "Carried up: his health and hers");
+  a = nehushtarOf(g); assert(a.hp === N.floors[2] && a.phase === 4 && a.staggers === 2 && a.seed === 99 && g.player.hp === 5 && g.player.soul === 40 && g.player.b.grounded !== undefined, "Carried up: his health and hers");
   for (let i = 0; i < 60; i++) g.step({ move: 0 }); assert(g.player.b.grounded && g.player.feet === 1352 && g.room.sealed && a.state === "rise", "On the middle stone, and he is still below");
   // The way up is not there while he holds the six.
   const S = g.room.sky.stones; assert(S.filter(s => s.feet < 1170).every(s => s.shelf.absent));
@@ -148,8 +148,11 @@ export function heightsChecks() {
   { const { game, a } = stagedHigh({ on: 3 }), seen = new Set(); let casts = 0; for (let i = 0; i < 9000; i++) { game.player.hp = 8; game.player.invul = 2; const n = a.moves.length; game.step({ move: 0 }); const k = a.spells.map(s => s.kind); k.forEach(x => seen.add(x)); assert(k.length <= 2 && !(k.includes("table") && (k.includes("hours") || k.includes("veil"))) && !(k.includes("tithe") && (k.includes("veil") || k.includes("table"))), `Together: ${k}`); if (a.moves.length > n) casts++; if (["cast", "hang"].includes(a.state)) assert(H.perches.some(q => q[0] === a.x0 && q[1] === a.y0)); if (i % 40 === 0) draw(game, a); } assert(!seen.has("brands") && seen.size === 6 && casts > 25, `Seen ${[...seen]}`); }
   // The teeth take the stone the Vessel is on, never the last footing.
   { const { game, a } = stagedHigh({ on: 0 }); nehushtarStart(a, "table", game); a.state = "cast"; assert.equal(a.spells[0].spans[0][2], 1336); for (let i = 0; i < H.table.tell + 4; i++) { game.player.invul = 2; game.step({ move: 0 }); } assert.equal(game.player.hp, 8); game.player.place(14, 1380); for (let i = 0; i < 60; i++) game.step({ move: 0 }); assert(game.player.feet === 1288 && game.player.hp === 7, `A fall returns the Vessel to a stone without teeth: ${game.player.feet} ${game.player.hp}`); }
-  // Every perch can be cut from two stones.
-  for (const [i, at] of H.perches.entries()) { let from = 0; for (let on = 0; on < 6; on++) for (const spot of [0, 1]) { const { game, a } = stagedHigh({ on, spot, perch: i }), dx = at[0] - game.player.x; if (Math.abs(dx) > 60) continue; a.state = "stagger"; const hp = a.hp; for (let k = 0; k < 40; k++) { a.timer = 0; game.player.b.facing = Math.sign(dx); game.step({ move: 0, command: k % 20 ? undefined : "attack" }); } if (a.hp < hp) from++; } assert(from >= 2, `Perch ${i} is reached from ${from}`); }
+  // Wherever he appears he is cut from the stone under him, standing or jumping, from its middle or either edge; and the
+  // middle stone is left for resting.
+  for (const [i, at] of H.perches.entries()) { const on = S.findIndex(s => at[0] > s.x && at[0] < s.x + s.w && s.feet - at[1] === 28); assert(on >= 0 && on !== 2, `Perch ${i} is over a stone`); for (const spot of [0, 0.5, 1]) for (const jump of [false, true]) { const { game, a } = stagedHigh({ on, spot, perch: i }), hp = a.hp; a.state = "stagger"; for (let k = 0; k < 40; k++) { a.timer = 0; game.step({ move: 0, jump: jump && k === 0, up: !jump, command: k === (jump ? 8 : 2) ? "attack" : undefined }); } assert(a.hp < hp, `Perch ${i} is cut from ${spot}${jump ? " jumping" : ""}`); } }
+  // The six are joined by jumps with room for error: the second jump may come early or late, from the last third of the stone.
+  for (const [from, to] of [[2, 1], [2, 4], [1, 3], [4, 3], [4, 5], [0, 1]]) { let good = 0, all = 0; for (const edge of [0.7, 0.8, 0.95]) for (const second of [16, 20, 24]) { const { game, a } = stagedHigh({ on: from }), p = S[from], q = S[to], dir = Math.sign(q.x - p.x); game.player.place(p.x + p.w * (dir > 0 ? edge : 1 - edge), p.feet); game.player.b.grounded = true; all++; for (let k = 0; k < 100; k++) { a.spells = []; a.timer = 0; a.state = "hang"; game.step({ move: q.x + q.w / 2 - game.player.x > 6 ? 1 : q.x + q.w / 2 - game.player.x < -6 ? -1 : 0, jump: k === 0 || k === second }); if (k > 3 && game.player.b.grounded) break; } if (Math.abs(game.player.feet - q.feet) < 2) good++; } assert(good >= all - 1, `Stone ${from} to ${to}: ${good} of ${all}`); }
   // Phase 4's end, whatever the blow: the way opens, he sinks out of reach, the void waits and then comes.
   { const { game, a } = stagedHigh({ on: 2 }); a.hp = -40; game.step({ move: 0 }); assert(a.hp === H.last && a.phase === 5 && a.alive && !a.canTakeHit, "A great blow ends the phase and no more"); let begun = 0; for (let i = 0; i < 420; i++) { game.player.hp = 8; game.player.invul = 2; game.step({ move: 0 }); if (game.room.sky.begun) begun ||= i; if (i % 8 === 0) draw(game, a); } assert(begun >= H.climb.wait && !game.room.sky.shut, `The void came at ${begun}`); }
   // One ray at a time, still for half a second before it burns, and never the void's own teeth.

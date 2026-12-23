@@ -60,6 +60,24 @@ His stage is 368 px across. The Vessel runs 2.1 px a tick, so it crosses in unde
 - The Table never joins the Hours or the curtain. The Tithe never joins the curtain.
 - A new attack's tell never begins while the last one can still hit where it wants the Vessel to stand.
 
+## Changed after the owner's playtest (2026-12-22)
+
+The owner found the parkour solid, his attacks too fast from the start, one platform out of reach, and him too hard to cut on the six stones. Where this differs from the tables here, this holds.
+
+| Attack | Phase 1 | Phase 2, and phase 4 until 500 health | Phase 3, and the rest of phase 4 |
+| --- | --- | --- | --- |
+| Halo | 2 bursts, 46 tell, 56 apart | 4 bursts (3 on the stones), 38, 48 | 3 bursts, 30, 40 |
+| Host | 8 blades at 2 px, 48 tell | 10 at 2.5, 41 | 10 at 3, 34 |
+| Brands | 2 rows, 46 tell, falling for 26 ticks | 4 rows, 40, 18 | Endless, 34, 12 |
+| Hours | 2 walls at 1.8 px | 3 at 2.1 | 3 at 2.5 |
+| Veil | 1 curtain at 1.6 px | 2 (1 on the stones) at 1.8 | 1 at 2 |
+| Tithe | 2 coins at 0.9 px | 3 (2 on the stones) at 1.05 | 2 at 1.2 |
+
+- **His body** is 64 px wide to a blade, not 36. His touch still does no harm.
+- **On the six stones** he appears right over one of them, never the middle one, at random among the three nearest the Vessel. He is cut from the stone under him, without a jump. He avoids a stone with teeth.
+- **The stone right of the middle one** is 8 px lower and 12 px nearer; the one after it is 8 px nearer.
+- **Health: 1,840,** ending phases at 1,470, 1,060, 785 and 260, so that slower attacks do not make a longer fight.
+
 ## The six phases
 
 | Phase | Health | What changes |

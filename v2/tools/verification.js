@@ -344,7 +344,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       // standing still, kept whole, and plays it that long.
       const [, move, ticks, vx, ...flags] = name.split(":"), phase = flags.includes("p3") ? 3 : flags.includes("p2") ? 2 : 1;
       game.shrine = null; game.enter("last-stage");
-      const a = game.room.actors.find(m => m.kind === "nehushtar"), hp = phase === 1 ? 1900 : NEHUSHTAR.floors[phase - 2] - 40, hold = () => { player.hp = 8; player.invul = 2; player.b.vx = 0; player.place(Number(vx), 264); };
+      const a = game.room.actors.find(m => m.kind === "nehushtar"), hp = phase === 1 ? NEHUSHTAR.hp - 100 : NEHUSHTAR.floors[phase - 2] - 40, hold = () => { player.hp = 8; player.invul = 2; player.b.vx = 0; player.place(Number(vx), 264); };
       hold(); game.metNehushtar = true; game.room.sealed = true;
       if (move !== "reveal") Object.assign(a, { phase, opener: 3, seed: 7, revealed: -1000, state: "hang", timer: 0, hp, lastHp: hp, seenHp: hp, x0: phase === 3 ? 320 : Number(flags.find(f => /^x\d+$/.test(f))?.slice(1) ?? 320) });
       if (["fold", "gather", "stagger"].includes(move)) { a.state = move; a.staggered = true; }

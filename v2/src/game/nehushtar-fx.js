@@ -211,15 +211,15 @@ function gum(rect, x0, x1, floor, k, tick, wet) {
 
 const ART = {
   halo(rect, s, a, tick) {
-    const n = Math.floor(s.t / 40), t = s.t % 40, tell = N.halo.tell; if (n >= s.bursts) return;
+    const n = Math.floor(s.t / s.v.every), t = s.t % s.v.every, tell = s.v.tell; if (n >= s.bursts) return;
     if (n > 0 && t < 9) for (const [i, r] of rays(s, n - 1).entries()) { const X = landing(r, a); along(X === null ? r : { ...r, ex: X, ey: F }, 3, (x, y, d, k, flat) => { if (hash(d >> 2, i, 81) > t / 9) slice(rect, x, y + t * 0.4, flat, 1.6 * (1 - t / 9), 3, HOLY[t < 4 ? 3 : 2], 0.1437, 0); }); } // what is left of the last ones, falling as dust
-    if (t < tell) { charge(rect, s.x, s.y, t / tell, tick, t > 22); if (t > 2) for (const r of rays(s, n)) warning(rect, r, a, t / 14, t > 22, tick); return; }
+    if (t < tell) { charge(rect, s.x, s.y, t / tell, tick, t > tell - 8); if (t > 2) for (const r of rays(s, n)) warning(rect, r, a, t / 14, t > tell - 8, tick); return; }
     for (const [i, r] of rays(s, n).entries()) blaze(rect, r, a, tick, t - tell, i * 11 + n);
     broken(rect, s.x, s.y, 24, WHITE, 0.6, s.t / 14); broken(rect, s.x, s.y, 27 + (t - tell), HOLY[4], 0.2, -s.t / 9);
   },
   host(rect, s, a, tick) {
     for (const r of s.rings) {
-      const t = s.t - r.at; if (t < 0) continue; const tell = N.host.tell;
+      const t = s.t - r.at; if (t < 0) continue; const tell = s.v.tell;
       if (t < tell) star(rect, r.x, r.y, Math.round(3 + 7 * clamp(t / tell)), STEEL, 0.1439);
       for (const [i, b] of r.blades.entries()) {
         const show = clamp(t / 9 - i * 0.09), hot = t > tell - 10, p = bladeAt(r, b), c = Math.cos(b.g), v = Math.sin(b.g), step = ((Math.round(b.g / TAU * 40) % 40) + 40) % 40; if (show <= 0) continue;
@@ -231,11 +231,11 @@ const ART = {
     }
   },
   brands(rect, s, a, tick) {
-    const B = N.brands;
+    const B = { ...N.brands, ...s.v };
     for (const b of brandsAt(s)) {
       const x = Math.round(b.x), half = B.w / 2, seed = x;
       if (b.t <= B.tell) { // the stone takes the mark first, and the iron shows overhead
-        const k = b.t / B.tell, near = b.t > 20, w = Math.round(half * ease(clamp(k * 1.6)));
+        const k = b.t / B.tell, near = b.t > B.tell - 12, w = Math.round(half * ease(clamp(k * 1.6)));
         rect(x - half - 3, F, half * 2 + 6, 3, HEAT[1], { z: 0.1445 }); rect(x - w, F, w * 2, 2, HEAT[near ? 4 : 3], { z: 0.1444, e: 0.1 }); rect(x - Math.round(w * 0.6), F, Math.round(w * 1.2), 1, near ? WHITE : HEAT[4], { z: 0.1443, e: 0.4 });
         for (const q of [-1, 1]) { rect(x + q * (half + 1) - 1, F - 3 - Math.round(k * 5), 2, 3 + Math.round(k * 5), HEAT[near ? 5 : 3], { z: 0.1443, e: near ? 0.5 : 0.1 }); for (let y = F - 16; y > 0; y -= 14) rect(x + q * half, y + (tick >> 1) % 14, 1, near ? 7 : 4, HEAT[near ? 4 : 2], { z: 0.146, e: near ? 0.2 : 0 }); }
         for (let i = 0; i < 5; i++) { const u = ((b.t + i * 9) % 30) / 30; rect(Math.round(x + (hash(i, seed, 83) - 0.5) * 16), Math.round(F - 4 - u * 44), 1, 2, HEAT[u < 0.5 ? 5 : 4], { z: 0.1442, e: 0.3 }); }
@@ -259,7 +259,7 @@ const ART = {
     }
   },
   hours(rect, s, a, tick) {
-    const { left: A, right: Z, top, floor } = areaOf(a), H = N.hours;
+    const { left: A, right: Z, top, floor } = areaOf(a), H = { ...N.hours, ...s.v };
     for (const w of s.walls) {
       const t = s.t - w.at, [g0, g1] = w.gap ? w.gap : w.low ? [floor - H.floorGap, floor] : [floor - H.gap[1], floor - H.gap[0]];
       if (t < 0) { // the way through, marked where the hands will come from
@@ -280,15 +280,15 @@ const ART = {
     const { left: A, right: Z, top, floor } = areaOf(a), stage = floor === F;
     for (const [i, w] of s.sheets.entries()) {
       const t = s.t - w.at;
-      if (t < 0) { if (t < -N.veil.tell) continue; const k = (t + N.veil.tell) / N.veil.tell, x = s.from < 0 ? A - 18 : Z + 18; sheet(rect, x, top, stage ? F + 60 : floor, s.from, tick, 0.18 + 0.6 * ease(k), i * 20); if (k > 0.7 && tick % 6 < 3) rect(x - s.from * 6 - 1, top, 2, (stage ? F + 60 : floor) - top, WHITE, { z: 0.1428, e: 0.5 }); continue; }
+      if (t < 0) { if (t < -s.v.tell) continue; const k = (t + s.v.tell) / s.v.tell, x = s.from < 0 ? A - 18 : Z + 18; sheet(rect, x, top, stage ? F + 60 : floor, s.from, tick, 0.18 + 0.6 * ease(k), i * 20); if (k > 0.7 && tick % 6 < 3) rect(x - s.from * 6 - 1, top, 2, (stage ? F + 60 : floor) - top, WHITE, { z: 0.1428, e: 0.5 }); continue; }
       if (w.x === null) continue; sheet(rect, w.x, top, floor, s.from, tick, 1, i * 20);
       if (stage && w.x > L && w.x < R) { for (const q of [-1, 0, 1, 2]) flame(rect, w.x + s.from * q * 8, F, 10, 14 + q * 3 + (q === 0 ? 6 : 0), tick, i + q + 3, ROSE, 0.1433); sparks(rect, w.x, F - 2, ROSE, (tick % 13) / 13, { n: 8, wide: 24, high: 24, seed: tick / 13 | 0 }); }
     }
   },
   tithe(rect, s, a, tick) {
-    const wait = s.t < N.tithe.tell, old = s.t > N.tithe.tell + s.life - 40;
+    const wait = s.t < s.v.tell, old = s.t > s.v.tell + s.life - 40;
     for (const [i, c] of s.coins.entries()) {
-      const k = wait ? clamp(s.t / N.tithe.tell) : 1, spin = [0, 1, 2, 3, 2, 1][((tick >> 2) + i * 2) % 6], back = ((tick >> 2) + i * 2) % 6 > 3, dull = old && tick % 6 < 3; // near its end it flickers dull, but never out of sight while it hurts
+      const k = wait ? clamp(s.t / s.v.tell) : 1, spin = [0, 1, 2, 3, 2, 1][((tick >> 2) + i * 2) % 6], back = ((tick >> 2) + i * 2) % 6 > 3, dull = old && tick % 6 < 3; // near its end it flickers dull, but never out of sight while it hurts
       if (wait) { // struck out of small change that comes to him
         for (let j = 0; j < 9; j++) { const g = j / 9 * TAU + tick / 9, d = 26 * (1 - ease(k)) + 2; stamp(rect, BIT((tick >> 2) + j & 1), c.x + Math.cos(g) * d, c.y + Math.sin(g) * d * 0.8, [GOLD], 0.1432); }
         if (k > 0.55) stamp(rect, COIN(spin), c.x, c.y, [GOLD], 0.143, { flip: back }); if (k > 0.8) star(rect, c.x, c.y, Math.round((1 - k) * 40) + 2, GOLD); continue;

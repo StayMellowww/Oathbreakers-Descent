@@ -34,3 +34,13 @@ With the local server running:
 - **No Ending B:** after the last cut the picture fades and the Vessel wakes at the shrine beside his stage (5.10). The win is not saved.
 - Nobody has played it by hand, and no independent critic has seen it.
 - Placeholder sounds, no music (5.11). Not measured on the minimum-spec laptop.
+
+## After the owner's playtest (2026-12-22)
+
+The parkour up to his stage is solid. Three things were wrong, and each is changed ([the numbers](../design/ARCHBISHOP-FIGHT.md#changed-after-the-owners-playtest-2026-12-22)):
+
+- **A platform out of reach.** The stone right of the middle one asked for 72 px of a double jump that gives 73, so only the last few pixels of the edge would do. The scripted player jumps perfectly and never complained. It is now 64 px up and nearer: 36 of 48 starting places and timings land, where 18 did. A new check asks that every jump between the six allows for a human's timing.
+- **Too fast from the start.** Every attack had one speed for the whole fight. Each now has three, slowest in the first phase, and fewer rays, rows, blades and walls to begin with. The brands, which crossed the screen in 9 ticks, take 26, then 18, then 12.
+- **Too hard to cut.** Both of the owner's remedies: a wider body, and he hangs right over a platform.
+
+**Checked:** all 429 pairs of attack and place on the stage and 216 on the stones are escaped without a Ward lost, at their new speeds. A practised player takes 119.5 seconds for the first half and 176.6 for the second (139.8-199.1), about five minutes in all.

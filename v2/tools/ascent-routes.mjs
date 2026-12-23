@@ -128,7 +128,7 @@ export function climbRoute() {
   let at = by(288, 1352); const hp = g.player.hp;
   const to = s => { go(g, "last-climb", at, s, ALL); at = s; };
   // The six, each reachable and left again, with the frame held still.
-  for (const [x, f] of [[168, 1288], [48, 1336], [168, 1288], [296, 1224], [424, 1280], [544, 1232], [424, 1280], [296, 1224]]) to(by(x, f));
+  for (const [x, f] of [[168, 1288], [48, 1336], [168, 1288], [296, 1224], [412, 1288], [536, 1232], [412, 1288], [296, 1224]]) to(by(x, f));
   assert.deepEqual([...ys], [1080], "The frame holds still over the six platforms");
   const began = g.tick;
   for (const s of S.slice(6, 21)) to(s);

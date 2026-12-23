@@ -6,11 +6,12 @@ import { FADE_LINES as SAY, N, go, nehushtarStart, roll, spell } from "./nehusht
 // What his walls and curtains cross: from one side of the frame to the other, and down to the void.
 export const HEIGHTS = { left: 36, right: 612, top: 1060, floor: 1408 };
 export const H = {
-  rise: 150, say: 40, sink: 70, last: 260,
-  // Beside the six stones, in the gaps: each in reach of the stones at both its sides.
-  perches: [[136, 1340], [260, 1350], [392, 1350], [516, 1290]],
+  rise: 150, say: 40, sink: 70, last: 260, hurt: 500,
+  // Right over five of the six stones, his hem just clear of the Vessel's head, to be cut from below (the owner's
+  // playtest). Never the middle one: another stone is over it, and it is the place to rest.
+  perches: [[76, 1308], [200, 1260], [324, 1196], [444, 1260], [564, 1204]],
   // The Hours: three heights, each with two stones to stand on.
-  bands: [[1306, 1362], [1250, 1298], [1194, 1242]], every: 132,
+  bands: [[1306, 1362], [1250, 1298], [1194, 1242]],
   table: { tell: 90, life: 260 },
   climb: { wait: 240, ray: { aim: 45, hold: 30, burn: 10, rest: 45, r: 4 }, pace: 1.1, under: 54 },
   dawn: 110, summit: 276, two: [[252, 300], [388, 300]], stay: 140, coin: { every: 140, life: 80 },
@@ -26,8 +27,9 @@ export function stoneFor(game) {
 }
 
 export function perch(a, game) {
-  const p = game.player, all = a.phase >= 6 ? H.two : H.perches, can = all.filter(q => q[0] !== a.x0).sort((q, r) => Math.abs(q[0] - p.x) - Math.abs(r[0] - p.x));
-  return can[roll(a, Math.min(2, can.length))];
+  const p = game.player, all = a.phase >= 6 ? H.two : H.perches, teeth = a.spells.find(s => s.kind === "table")?.spans ?? [];
+  const can = all.filter(q => q[0] !== a.x0 && !teeth.some(([x0, x1]) => q[0] > x0 && q[0] < x1)).sort((q, r) => Math.abs(q[0] - p.x) - Math.abs(r[0] - p.x));
+  return can[roll(a, Math.min(a.phase >= 6 ? 2 : 3, can.length))];
 }
 // Carried up from the broken stage: his health, his dice and what he has done.
 export function carry(a, was) { for (const k of ["hp", "lastHp", "seenHp", "seed", "told", "moves", "last", "staggers", "revealed", "maxHp"]) a[k] = was[k]; }

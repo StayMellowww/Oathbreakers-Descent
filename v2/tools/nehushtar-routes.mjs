@@ -100,7 +100,7 @@ export function nehushtarSpots(phase, only = ATTACKS) {
     if ((move === "table" && phase === 1) || phase > 2) continue;
     for (const x of [150, 185, 220, 262, 300, 320, 345, 380, 420, 455, 490]) for (const seed of [7, 91, 1234]) {
       const { game, a } = staged({ phase, x }); a.seed = seed; nehushtarStart(a, move, game); a.state = "cast";
-      const bot = nehushtarBot(game, { strike: false, dash: move === "veil" }), log = play(game, bot, 420, () => !a.spells.some(s => s.kind === move));
+      const bot = nehushtarBot(game, { strike: false, dash: move === "veil" }), log = play(game, bot, 560, () => !a.spells.some(s => s.kind === move));
       pairs++; if (log.length) failed.push(`${move}@${x}/${seed} ${JSON.stringify(log[0])}`);
     }
   }
@@ -168,7 +168,7 @@ export function nehushtarChecks() {
   }
   // The rays leave most of the floor safe, wherever he hangs and however they are turned.
   for (const x0 of N.places) for (let d = 0; d < 45; d += 3) for (const burst of [0, 1]) {
-    const s = { ...haloAt({ x0 }), t: burst * 40 + N.halo.tell, turn: d * Math.PI / 180, bursts: 3, kind: "halo" }; let safe = 0, n = 0;
+    const s = { ...haloAt({ x0 }), v: N.pace.halo[2], t: burst * 40 + 30, turn: d * Math.PI / 180, bursts: 3, kind: "halo" }; let safe = 0, n = 0;
     for (let x = L + 4; x < R - 4; x += 4) { n++; if (!nehushtarHazards({ spells: [s] }).some(h => hitsBox(h.shape, rect(x - 4, F - 16, 8, 16)))) safe++; }
     assert(safe / n >= 0.65, `Rays from ${x0} turned ${d} leave ${(safe / n * 100).toFixed(0)}% of the floor`);
   }
@@ -176,7 +176,7 @@ export function nehushtarChecks() {
   const one = (move, opts = {}, each = () => ({ move: 0 })) => { const { game, a } = staged(opts); nehushtarStart(a, move, game); a.state = "cast"; const hp = game.player.hp; let first = 0; for (let i = 0; i < 400 && a.spells.length; i++) { const was = game.player.hp; game.step(each(game, a, i)); if (!first && game.player.hp < was) { first = was - game.player.hp; break; } } return { first, game, a, hp }; };
   for (const [move, x] of [["veil", 320], ["tithe", 320]]) assert.equal(one(move, { x }).first, 2, `${move} takes two Wards`);
   { const { first, game } = one("table", { phase: 2, x: 200 }); assert.equal(first, 1, "The teeth take one"); assert(!(game.player.heavyAt >= 0)); }
-  { const r = one("veil", { x: 250 }, (g, a) => { const w = a.spells[0]?.sheets[0]?.x, near = w !== null && Math.abs(w - g.player.x) < 26; return near ? { move: Math.sign(w - g.player.x), command: "dash" } : { move: 0 }; }); assert.equal(r.first, 0, "The Veil's dash passes the curtain"); }
+  { const r = one("veil", { x: 250 }, (g, a) => { const w = a.spells.find(s => s.kind === "veil")?.sheets[0]?.x ?? null, near = w !== null && Math.abs(w - g.player.x) < 26; return near ? { move: Math.sign(w - g.player.x), command: "dash" } : { move: 0 }; }); assert.equal(r.first, 0, "The Veil's dash passes the curtain"); }
   { let turned = 0; for (const x of [200, 250, 420]) { const { game, a } = staged({ x, x0: 320 }); nehushtarStart(a, "host", game); a.state = "cast"; for (let i = 0; i < 160; i++) { const b = nehushtarHazards(a).find(h => h.kind === "host" && Math.abs(h.shape.x + 4 - game.player.x) < 26 && Math.abs(h.shape.y - game.player.centerY) < 22); game.player.b.facing = Math.sign(320 - game.player.x); game.step({ move: 0, command: b ? "guard" : undefined }); if (game.player.action?.caught) turned++; } } assert(turned > 0, "The Aegis turns a blade"); }
   // Nothing of him hurts to touch, and he is out of reach only when he is not there.
   { const { game, a } = staged({ x: 320, x0: 320 }); a.opener = 0; a.state = "stagger"; game.player.place(320, F - 60); const hp = game.player.hp; for (let i = 0; i < 20; i++) game.step({ move: 0, jump: i === 0 }); assert(game.player.hp === hp && a.canTakeHit, "His touch does no harm"); }
