@@ -53,3 +53,8 @@ The parkour up to his stage is solid. Three things were wrong, and each is chang
 - **Every Relic that comes home** in the parkour now says what it does, for about four seconds. My addition.
 
 **Checked with these in:** the full verifier passes (41 sections). A practised player takes 116.2 seconds for the first half and 174.3 for the second. New checks: a coin breaks on stone, a platform's side holds the Vessel and can be kicked off and climbed, and the second jump opens the wings once. The scripted parkour now jumps to a beating stone only once it is there.
+
+### The wings again, and the parkour's spacing (2026-12-22)
+
+- **The second jump's wings** are redrawn from the owner's reference: a black angel's wings, full and layered, with a pale edge. They open over the Vessel's head, beat down once and close at its sides, in 16 ticks (0.27 s). The Wings of Pride coming home use the same wings, larger, with two beats in 1.2 s.
+- **Spacing with thicker platforms.** Each of the parkour's 26 hops was tried from up to 49 take-offs and timings, with thin platforms and thick. None is harder for the thickness. Three hops that climb steeply across a short gap brushed the side of the next platform in 38 to 42 of 49 tries; four platforms moved 8-12 px and one was widened so that those gaps are 40-44 px, not 24-32, and it is 27 to 31. The rest are where the owner played them.

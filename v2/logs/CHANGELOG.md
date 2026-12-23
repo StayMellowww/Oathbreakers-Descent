@@ -1123,3 +1123,4 @@
 - Coins break on the stage and platforms; sky platforms are 16 px thick with sides that can be clung to (`physics.js`, shelves with `deep`).
 - Added the wings of the second jump (`flap-art.js`) and a line for each Relic that comes home.
 - Lengthened the Ring's breaking; repainted Ending B's valley (`valley-art.js`); gave the four companions walks (`npc-rig.js`).
+- Redrew the second jump's wings from the owner's reference (`flap-art.js`), and spaced out three tight climbs of the parkour for its thicker platforms (`ascent.js`).

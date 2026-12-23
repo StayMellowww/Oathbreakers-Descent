@@ -45,9 +45,9 @@ export const ASCENT_ROOMS = {
       stones: [
         stone(216, 1064, 56), stone(320, 1048, 56), stone(424, 1048, 72),
         stone(552, 1032, 40, "light"), stone(632, 1008, 40, "light"), stone(560, 976, 40, "light"), stone(648, 944, 40, "light"), stone(744, 936, 72),
-        stone(900, 880, 48), stone(1060, 836, 48), stone(980, 772, 48), stone(1124, 712, 48), stone(1300, 700, 96),
-        stone(1444, 700, 140), stone(1640, 664, 48, "fade"), stone(1560, 604, 48, "fade"), stone(1456, 548, 48, "fade"), stone(1296, 520, 80),
-        stone(720, 448, 56, "beat", { phase: 0 }), stone(600, 396, 56, "beat", { phase: 80 }), stone(712, 340, 56, "beat", { phase: 0 }), stone(840, 288, 56, "beat", { phase: 80 }), stone(968, 232, 56, "beat", { phase: 0 }),
+        stone(900, 880, 48), stone(1060, 836, 48), stone(968, 772, 48), stone(1112, 712, 48), stone(1288, 700, 108),
+        stone(1444, 700, 140), stone(1640, 664, 48, "fade"), stone(1548, 604, 48, "fade"), stone(1456, 548, 48, "fade"), stone(1296, 520, 80),
+        stone(704, 448, 56, "beat", { phase: 0 }), stone(592, 396, 56, "beat", { phase: 80 }), stone(712, 340, 56, "beat", { phase: 0 }), stone(840, 288, 56, "beat", { phase: 80 }), stone(968, 232, 56, "beat", { phase: 0 }),
       ],
       relics: [["lantern", 460, 1048], ["wings", 780, 936], ["veil", 1330, 700], ["aegis", 1336, 520], ["censer", 960, 504], ["chalice", 900, 504], ["crown", 840, 504]],
       curtains: [{ x: 1512, y0: 596, y1: 760 }, { x: 1412, y0: 380, y1: 620 }],
