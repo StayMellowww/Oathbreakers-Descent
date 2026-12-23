@@ -276,13 +276,13 @@ export const SPIRE_ROOMS = {
       const near = { z: 0.42 };
       // The arcade: three great arches onto the cloud sea, the middle one framing the far spire.
       const openings = [{ x: 140, y: 50, w: 120, h: 190 }, { x: 400, y: 34, w: 140, h: 210 }, { x: 680, y: 50, w: 120, h: 190 }];
-      kit.pierced(rect, 8, 952, 16, 300, openings, NEAR, near);
+      kit.pierced(rect, 8, 952, 16, 320, openings, NEAR, near);
       for (const x of [328, 620]) blindArch(rect, kit, x, 60, 44, 180);
       giltBeam(rect, 8, 952, 12, 8, 0.4);
       for (const x of [104, 296, 584, 836]) banner(rect, x, 40, 16, 70, x, 20);
       spireSolids(rect, room, this.lips, this.seed, kit);
       balustrade(rect, 410, 586, 256);
-      balustrade(rect, 650, 900, 256);
+      balustrade(rect, 646, 678, 256); balustrade(rect, 842, 900, 256);
     },
   },
   "bell-shaft": {

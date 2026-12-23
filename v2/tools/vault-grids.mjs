@@ -25,19 +25,21 @@ const out = {};
   const r = shell(120);
   r.fill(1, 36, 118, 44);                                           // counting floor (288)
   r.fill(96, 26, 118, 35);                                          // auditors' dais (208), face x 768
+  r.fill(21, 32, 24, 35).fill(25, 28, 30, 35).fill(31, 32, 34, 35); // the tally stack (256, 224, 256), a jump a step
+  r.fill(35, 25, 69, 25);                                           // clerks' gallery (200), x 280-560
   r.mark(6, 35, "1").mark(12, 35, "S").mark(104, 25, "3").mark(117, 25, "2");
   out.countingHallGrid = r.text();
 }
 // Balance Bridge (120×45): the west abutment (208) with the rest station and the Ledger Room's
-// door; the bridge deck (208) over the chasm, broken under the great balance where it must be
-// jumped (40 px); the east abutment and the way on. A fall through the break lands on the chasm
+// door; the bridge deck (208) over the chasm, broken for 200 px where the great balance's two pans are
+// the way across; the east abutment and the way on. A fall through the break lands on the chasm
 // floor (344) between the two break piers, and either pier's face is climbed out by wall jumps.
 {
   const r = shell(120);
   r.fill(1, 26, 29, 44).fill(90, 26, 118, 44);                      // abutments (208), faces x 240 and 720
-  r.fill(30, 26, 57, 27).fill(63, 26, 89, 27);                      // the deck (208), broken at x 464-503
+  r.fill(30, 26, 47, 27).fill(73, 26, 89, 27);                      // the deck (208), broken at x 384-583
   r.fill(30, 43, 89, 44);                                           // the chasm floor (344)
-  r.fill(55, 28, 57, 42).fill(63, 28, 65, 42);                      // the break piers, faces x 464 and 504
+  r.fill(45, 28, 47, 42).fill(73, 28, 75, 42);                      // the break piers, faces x 384 and 584
   r.mark(1, 25, "1").mark(20, 25, "3").mark(118, 25, "2").mark(8, 25, "S");
   out.balanceBridgeGrid = r.text();
 }
@@ -59,6 +61,7 @@ const out = {};
   r.fill(24, 33, 45, 44);                                           // coin slope (264)
   r.fill(70, 34, 78, 44);                                           // east sill (272)
   r.shelf(48, 53, 36).shelf(60, 66, 40).shelf(50, 55, 44);          // 288, 320, 352
+  r.shelf(52, 68, 26);                                              // the assessors' walk (208), to the sill
   r.mark(1, 25, "1").mark(10, 25, "S");
   out.hoardDescentGrid = r.text();
 }

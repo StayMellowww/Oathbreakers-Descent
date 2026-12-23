@@ -341,8 +341,6 @@ export const CLOISTER_ROOMS = {
       // Chains and counterweights running up through the opening, hung clear of the brackets.
       counterweight(rect, kit, 320, 0, 180 + Math.round(6 * Math.sin(tick * 0.004)), 14, 30);
       kit.chain(rect, 312, 0, 312, { z: 0.31 }); kit.chain(rect, 328, 0, 120, { z: 0.31 });
-      // The great counterweights over the weights' landing, each hung on its own chain.
-      for (const [x, y, h] of [[530, 120, 44], [574, 96, 52], [612, 150, 40]]) counterweight(rect, kit, x, 16, y + Math.round(3 * Math.sin(tick * 0.003 + x)), 24, h);
       cloisterSolids(rect, room, this.lips, this.seed, kit);
       // The ledge's doorway onto the court, a lamp niche, and the counterweight wall's iron hoop.
       balustrade(rect, 8, 90, 208, 14, 0.3);
@@ -388,6 +386,7 @@ export const CLOISTER_ROOMS = {
       // Tall tracery windows over the cots, one broken through onto the haze.
       const wins = [[360, 80], [700, 80]];
       kit.pierced(rect, 8, 952, 16, 256, wins.map(([x, w]) => ({ x, y: 40, w, h: 170 })), NEAR, { z: 0.42 });
+      rect(240, 256, 200, 72, NEAR, { z: 0.42 }); rect(240, 256, 200, 2, NEAR_DARK, { z: 0.415 }); ivy(rect, 250, 430, 258, 22, 9);
       for (const [x, w] of wins) {
         for (const dx of [w / 3, (2 * w) / 3]) rect(x + dx - 1, 60, 3, 150, NEAR, { z: 0.415 });
         rect(x, 120, w, 3, NEAR, { z: 0.415 });
@@ -406,7 +405,8 @@ export const CLOISTER_ROOMS = {
       cloisterSolids(rect, room, this.lips, this.seed, kit);
       kit.shrine(rect, 120, 256, tick, room.shrineState);
       // The cots: sleepers under dusty sheets, all along the gallery floor.
-      for (const [x, s, f] of [[180, true, 1], [250, true, -1], [330, false, 1], [400, true, 1], [700, true, -1], [880, true, 1]]) cot(rect, x, 256, 54, s, f);
+      for (const [x, s, f] of [[180, true, 1], [700, true, -1], [880, true, 1]]) cot(rect, x, 256, 54, s, f);
+      cot(rect, 262, 328, 54, false, 1); cot(rect, 362, 328, 54, true, -1);
       balustrade(rect, 440, 500, 256, 16, 0.31);
       // The long-case clock on the dais, stopped, with a hanging bell beside it.
       const cm = { z: 0.3 };

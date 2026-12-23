@@ -306,10 +306,11 @@ export const VAULT_ROOMS = {
       rect(8, 16, 944, 6, BRASS.dark, { z: 0.31 }); rect(8, 21, 944, 1, BRASS.base, { z: 0.31, e: 0.05 });
       chandelier(rect, kit, 240, 22, 140, tick); chandelier(rect, kit, 660, 22, 140, tick);
       vaultSolids(rect, room, this.lips, this.seed, kit);
-      for (const [x, w, s] of [[160, 72, 1], [300, 64, 2], [520, 72, 3], [640, 64, 4]]) desk(rect, x, 288, w, s);
+      for (const x of [290, 380, 470, 552]) kit.chain(rect, x, 22, 200); // the clerks' gallery hangs from the ceiling beam
+      for (const [x, w, s] of [[300, 64, 2], [440, 64, 1], [520, 72, 3]]) desk(rect, x, 288, w, s);
       for (const x of [96, 368, 512, 720]) chainedLedger(rect, x, 288);
-      coinHeap(rect, 236, 298, 288, 14, 5); coinHeap(rect, 596, 640, 288, 12, 6); coinHeap(rect, 400, 470, 288, 18, 7);
-      for (const [x, n] of [[146, 9], [152, 5], [290, 7], [504, 11], [712, 6]]) for (let j = 0; j < n; j++) rect(x, 287 - j * 2, 5, 2, j % 2 ? COIN.base : COIN.light, { z: 0.29, e: j % 2 ? 0 : 0.1 });
+      coinHeap(rect, 206, 242, 224, 6, 5); coinHeap(rect, 596, 640, 288, 12, 6); coinHeap(rect, 400, 470, 288, 18, 7);
+      for (const [x, n] of [[146, 9], [152, 5], [294, 7], [504, 11], [712, 6]]) for (let j = 0; j < n; j++) rect(x, 287 - j * 2, 5, 2, j % 2 ? COIN.base : COIN.light, { z: 0.29, e: j % 2 ? 0 : 0.1 });
       // The dais: a brass rail along its lip, the auditors' strongboxes, the flue's hatch.
       for (let x = 780; x < 952; x += 10) rect(x, 192, 2, 16, BRASS.dark, { z: 0.31 });
       rect(776, 190, 176, 2, BRASS.base, { z: 0.31, e: 0.06 });
@@ -330,26 +331,13 @@ export const VAULT_ROOMS = {
       ivy(rect, 260, 410, 40, 50, 43); ivy(rect, 560, 710, 40, 50, 44);
       // Under each span, an arched spandrel from abutment to break pier: the deck stands on stone,
       // and the arches open onto the depths below.
-      kit.pierced(rect, 240, 440, 224, 344, [{ x: 258, y: 246, w: 164, h: 98 }], VAULT_STONE.base, { z: 0.205 });
-      kit.pierced(rect, 528, 720, 224, 344, [{ x: 546, y: 246, w: 156, h: 98 }], VAULT_STONE.base, { z: 0.205 });
-      for (const [a, b] of [[240, 440], [528, 720]]) { rect(a, 224, b - a, 2, VAULT_STONE.dark, { z: 0.204 }); ivy(rect, a + 20, b - 20, 226, 24, a); }
-      // The great balance: its post stands on the chasm floor in the deck's break, the beam high
-      // above the deck, the pans hanging on chains well clear of it.
-      const bm = { z: 0.3 }, tilt = 0.06 * Math.sin(tick * 0.01);
-      rect(479, 80, 10, 264, BRASS.dark, bm); rect(479, 80, 2, 264, BRASS.base, { ...bm, e: 0.06 });
-      rect(472, 336, 24, 8, BRASS.base, bm);
-      rect(476, 70, 16, 12, BRASS.base, { ...bm, e: 0.08 });
-      for (let i = -128; i <= 128; i++) rect(484 + i, 78 + Math.round(i * tilt), 1, 3, i % 16 ? BRASS.base : BRASS.light, { ...bm, e: 0.06 });
-      for (const s of [-1, 1]) {
-        const px = 484 + s * 124, py = 81 + Math.round(s * 124 * tilt);
-        for (const dx of [-10, 10]) for (let y = py; y < py + 64; y += 3) rect(px + Math.round(dx * (y - py) / 64), y, 1, 2, IRON, bm);
-        rect(px - 16, py + 64, 33, 3, BRASS.base, { ...bm, e: 0.08 });
-        rect(px - 13, py + 67, 27, 3, BRASS.dark, bm);
-        if (s < 0) coinHeap(rect, px - 12, px + 12, py + 64, 5, 9, 0.299);
-      }
+      kit.pierced(rect, 240, 360, 224, 344, [{ x: 254, y: 246, w: 92, h: 98 }], VAULT_STONE.base, { z: 0.205 });
+      kit.pierced(rect, 608, 720, 224, 344, [{ x: 620, y: 246, w: 88, h: 98 }], VAULT_STONE.base, { z: 0.205 });
+      for (const [a, b] of [[240, 360], [608, 720]]) { rect(a, 224, b - a, 2, VAULT_STONE.dark, { z: 0.204 }); ivy(rect, a + 20, b - 20, 226, 24, a); }
+      // The great balance itself is a moving deck (decks.js, quarry-machines.js).
       vaultSolids(rect, room, this.lips, this.seed, kit);
       // The deck's brass handrail, sagging between posts, broken at the gap.
-      for (const [a, b] of [[240, 464], [504, 720]]) {
+      for (const [a, b] of [[240, 384], [584, 720]]) {
         for (let x = a + 4; x < b; x += 28) rect(x, 192, 2, 16, BRASS.dark, { z: 0.31 });
         for (let x = a; x < b; x++) rect(x, 192 + Math.round(2 * Math.sin(((x - a) % 28) / 28 * Math.PI)), 1, 1, BRASS.base, { z: 0.31, e: 0.05 });
       }

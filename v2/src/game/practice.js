@@ -771,7 +771,7 @@ export class Practice {
     }
     stepSky(this);
     stepDecks(this);
-    player.step(input, room, [target, ...room.actors.filter(a => a.alive), ...(room.hazards ?? []).filter(h => h.pogoAnchors)]);
+    player.step(input, room, [target, ...room.actors.filter(a => a.alive), ...(room.hazards ?? []).filter(h => h.pogoAnchors), ...(room.decks ?? []).filter(d => d.pogoAnchors)]);
     stepTarget(target, player);
     this.stepActors();
     if (tearingReady(this)) { startTearing(this); return 0; }

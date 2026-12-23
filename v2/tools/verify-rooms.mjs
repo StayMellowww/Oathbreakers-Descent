@@ -18,7 +18,7 @@ import { POSES, VESSEL_PALETTE, VesselRig, drawVessel, vesselFittings, vesselPos
 import { paintGreybox } from "../src/game/greybox-art.js";
 import { hubRooms, hubRoute, wallJumpProfile } from "./hub-routes.mjs";
 import { WRATH_ROOMS, wrathRooms, wrathRoute, wrathTeachers } from "./wrath-routes.mjs";
-import { SPIRE_ROOMS, spireEnemies, spireRooms, spireRoute } from "./spire-routes.mjs";
+import { SPIRE_ROOMS, spireEnemies, spireRooms, spireRoute, spireMachines } from "./spire-routes.mjs";
 import { malakorChecks } from "./malakor-routes.mjs";
 import { aureliaChecks } from "./aurelia-routes.mjs";
 import { altarChecks } from "./altar-routes.mjs";
@@ -45,8 +45,8 @@ import { gardensRespawn } from "./gardens-campaign.mjs";
 import { sanctumRespawn } from "./sanctum-campaign.mjs";
 import { parryChecks } from "./parry-routes.mjs";
 import { mawCampaign, mawRespawn } from "./maw-campaign.mjs";
-import { VAULT_ROOMS, vaultEnemies, vaultLatch, vaultRooms, vaultRoute } from "./vault-routes.mjs";
-import { CLOISTER_ROOMS, cloisterEnemies, cloisterLatch, cloisterRooms, cloisterRoute } from "./cloister-routes.mjs";
+import { VAULT_ROOMS, vaultEnemies, vaultLatch, vaultMachines, vaultRooms, vaultRoute } from "./vault-routes.mjs";
+import { CLOISTER_ROOMS, cloisterEnemies, cloisterLatch, cloisterMachines, cloisterRooms, cloisterRoute } from "./cloister-routes.mjs";
 import { midasChecks, midasPace } from "./midas-routes.mjs";
 import { obediahChecks, obediahPace } from "./obediah-routes.mjs";
 import { syrinxChecks, syrinxPace } from "./syrinx-routes.mjs";
@@ -1090,7 +1090,7 @@ const sections = {
   ascent: () => ascentRoute(), climb: () => climbRoute(), ascentChecks: () => ascentChecks(),
   beyond: () => beyondRoute(), beyondChecks: () => beyondChecks(), beyondArt: () => hubArt(BEYOND_ROOMS),
   spireRooms: () => spireRooms(), spire: () => spireRoute(), spireEnemies: () => spireEnemies(), spireArt: () => hubArt(SPIRE_ROOMS),
-  vaultRooms: () => vaultRooms(), vault: () => vaultRoute(), vaultLatch: () => vaultLatch(), vaultArt: () => hubArt(VAULT_ROOMS), vaultEnemies: () => vaultEnemies(), midas: () => midasChecks(), greed: () => greedChecks(),
+  vaultRooms: () => vaultRooms(), vault: () => vaultRoute(), vaultLatch: () => vaultLatch(), vaultArt: () => hubArt(VAULT_ROOMS), vaultEnemies: () => vaultEnemies(), vaultMachines: () => vaultMachines(), spireMachines: () => spireMachines(), cloisterMachines: () => cloisterMachines(), midas: () => midasChecks(), greed: () => greedChecks(),
   mawRooms: () => mawRooms(), maw: () => mawRoute(), mawCistern: () => mawCistern(), mawLatch: () => mawLatch(), mawEnemies: () => mawEnemies(), mawArt: () => hubArt(MAW_ROOMS),
   sanctumRooms: () => sanctumRooms(), sanctum: () => sanctumRoute(), sanctumEnemies: () => sanctumEnemies(), sanctumArt: () => hubArt(SANCTUM_ROOMS), cloisterRooms: () => cloisterRooms(), cloister: () => cloisterRoute(), cloisterLatch: () => cloisterLatch(), cloisterArt: () => hubArt(CLOISTER_ROOMS), gardensRooms: () => gardensRooms(), gardens: () => gardensRoute(), gardensLatch: () => gardensLatch(), gardensMirrors: () => gardensMirrors(), gardensEnemies: () => gardensEnemies(), gardensArt: () => hubArt(GARDENS_ROOMS), cloisterEnemies: () => cloisterEnemies(), obediah: () => obediahChecks(), syrinx: () => syrinxChecks(), ignis: () => ignisChecks(), ending: () => endingChecks(), vespera: () => vesperaChecks(), vesperaFights: () => vesperaFights(), vesperaSpots1: () => vesperaSpotChecks(1), vesperaSpots2: () => vesperaSpotChecks(2), vesperaPace: () => vesperaPaceChecks(), vorag: () => voragChecks(), voragFights: () => voragFights(), voragPace: () => voragPaceChecks(), sloth: () => slothChecks(), envy: () => envyChecks(), lust: () => lustChecks(), gluttony: () => gluttonyChecks(), gluttonyRun: () => gluttonyRun(), greatswordCareless: () => greatswordCareless(),
   pride: () => prideChecks(),

@@ -12,6 +12,7 @@ import { Practice } from "../src/game/practice.js";
 import { CLAIM, gateBarred } from "../src/game/altar.js";
 import { DOOR_WATCH } from "../src/game/door.js";
 import { Saves, memoryStore, newCampaign, validate } from "../src/engine/storage.js";
+import { machineMoves } from "./machine-moves.mjs";
 import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
 import { BAILIFF, SCARAB } from "../src/game/vault-actors.js";
@@ -100,7 +101,8 @@ export function vaultRoute({ game = null } = {}) {
   door(enter, "counting-hall");
   mark("Counting Hall, the arch door", "counting-hall", 288, 52);
   const foes = vaultMoves(d), duels = {};
-  walk(400); duels.bailiff = foes.bailiff("bailiff-floor"); mark("The Brass Bailiff felled", "counting-hall", 288);
+  walk(160); leap(184); leap(224); descend(400, 288); mark("Over the tally stack", "counting-hall", 288);
+  duels.bailiff = foes.bailiff("bailiff-floor"); mark("The Brass Bailiff felled", "counting-hall", 288);
   walk(500); mark("The counting floor", "counting-hall", 288);
   named("Auditors' dais, west face");
   walk(836); mark("The flue's hatch on the dais", "counting-hall", 208, 836);
@@ -119,15 +121,16 @@ export function vaultRoute({ game = null } = {}) {
   walk(480); descend(560, 288); walk(100); mark("Back down to the door", "ledger-room", 288, 100);
   input(20); door(enter, "balance-bridge");
   mark("Out of the Ledger Room", "balance-bridge", 208, 164);
-  walk(440); climb(454, 514); mark("Across the deck's break", "balance-bridge", 208);
+  walk(372); machineMoves(d).scale("balance", 1, 598); mark("Over the break on the great balance's pans", "balance-bridge", 208);
   // Down into the chasm on the far side and out up the east abutment, then back across.
-  walk(600); mark("The east span", "balance-bridge", 208);
+  walk(640); mark("The east span", "balance-bridge", 208);
   descend(484, 344); mark("Down through the break to the chasm floor", "balance-bridge", 344);
   named("Chasm, east break pier");
   walk(600);
   door(() => walk(958), "hoard-descent");
   mark("Hoard Descent, the west ledge", "hoard-descent", 208, 32);
-  walk(180); descend(300, 264); mark("Down onto the coin slope", "hoard-descent", 264);
+  walk(184); machineMoves(d).scale("scale", 1, 430); mark("Over the slope on the scale to the assessors' walk", "hoard-descent", 208);
+  walk(404); mark("Off the walk to the shaft's top shelf", "hoard-descent", 288);
   descend(530, 320);
   assert.equal(room().id, "hoard-descent-foot", "Down the shaft into the foot");
   mark("Hoard Descent, the foot", "hoard-descent-foot", 320);
@@ -184,14 +187,18 @@ export function vaultRoute({ game = null } = {}) {
   named("West ledge, east face");
   door(() => walk(0), "balance-bridge");
   mark("Balance Bridge from the descent", "balance-bridge", 208, 928);
-  walk(520); descend(484, 344); mark("Into the chasm from the east span", "balance-bridge", 344);
+  walk(598); machineMoves(d).scale("balance", -1, 372); mark("Back over the great balance", "balance-bridge", 208);
+  descend(484, 344); mark("Into the chasm from the west span", "balance-bridge", 344);
   named("Chasm, west break pier");
   door(() => walk(0), "counting-hall");
   mark("Counting Hall from the bridge", "counting-hall", 208, 928);
   // Rested since, the Bailiff walks its beat again: felled a second time on the way out.
-  walk(700); descend(600, 288);
+  // The high road home: the scale, the clerks' gallery and its Scarab, then down to the floor.
+  walk(786); machineMoves(d).scale("scale", -1, 546); mark("Over the scale to the clerks' gallery", "counting-hall", 200);
+  duels.scarabGallery = foes.scarab("scarab-gallery", [320, 548]); mark("The gallery's Scarab felled", "counting-hall", 200);
+  descend(262, 224); descend(320, 288);
   duels.bailiffAgain = foes.bailiff("bailiff-floor"); mark("The Bailiff felled again", "counting-hall", 288);
-  walk(52); mark("Off the dais to the arch door", "counting-hall", 288, 52);
+  climb(288, 264); leap(224); descend(52, 288); mark("Off the dais to the arch door", "counting-hall", 288, 52);
   door(enter, "east-walk");
   mark("East Walk from Greed's arch", "east-walk", 152, 924);
   input(10);
@@ -205,6 +212,35 @@ export function vaultRoute({ game = null } = {}) {
 // Doors lead to doors that lead back; stacked neighbours leave matching openings in their shared
 // edge, and the rest of each edge is sealed. The flue's two hatches name the same passage, one of
 // them its latch side.
+// The Vault's scales and gold lifts (docs/design/WINGS-REBUILD.md), each used both ways with no Relics and no Ward lost;
+// a pan sinks under whoever stands on it, comes level again when left, and a lift comes back down by itself.
+export function vaultMachines() {
+  const run = (id, x, feet) => { const d = hubDriver(new Practice(() => {}, id), { soulFree: true }); d.game.room.actors.forEach(a => { if (a.kind === "scarab") { a.hp = 0; a.alive = false; } }); d.game.player.place(x, feet); d.settle(); return { d, m: machineMoves(d), p: () => d.game.player }; };
+  const at = (r, feet, what) => { assert.equal(r.p().feet, feet, `${what}: at ${r.p().x},${r.p().feet}`); assert.equal(r.p().hp, 3, `${what} cost a Ward`); };
+  const out = [];
+  for (const [id, scale, west, east] of [["counting-hall", "scale", [548, 200], [790, 208]], ["balance-bridge", "balance", [372, 208], [598, 208]], ["hoard-descent", "scale", [184, 208], [430, 208]]]) {
+    for (const [from, to, dir] of [[west, east, 1], [east, west, -1]]) {
+      const r = run(id, ...from);
+      r.m.scale(scale, dir, to[0]); at(r, to[1], `${id}, the scale ${dir > 0 ? "eastward" : "westward"}`);
+      for (let i = 0; i < 260; i++) r.d.input(1, 0);
+      const [a, b] = ["west", "east"].map(e => r.m.deck(`${scale}-${e}`));
+      assert(a.y === a.level && b.y === b.level, `${id}: the scale comes level once left`);
+      out.push(`${id} ${dir}`);
+    }
+    // Lingering: the pan sinks to its limit and no further, the other rises as far, and neither meets stone.
+    const r = run(id, ...west), k = r.m.deck(`${scale}-west`), o = r.m.deck(`${scale}-east`);
+    r.d.leap(k.x + k.w / 2);
+    for (let i = 0; i < 300; i++) r.d.input(1, 0);
+    assert.equal(k.y - k.level, k.beam.range); assert.equal(o.level - o.y, k.beam.range); at(r, k.y, `${id}: riding the pan down`);
+    for (const n of [k, o]) for (let y = n.level - k.beam.range - 8; y <= n.level + k.beam.range + 8; y += 4) assert(![...r.d.game.room.map.query(n.x, y, n.w, 4)].some(t => t.x < n.x + n.w && t.x + t.w > n.x && t.y < y + 4 && t.y + t.h > y), `${n.id} meets stone at ${y}`);
+  }
+  // The counting hall's high road from the floor: up the tally stack to the clerks' gallery.
+  { const r = run("counting-hall", 150, 288); r.d.leap(184); at(r, 256, "The stack's step"); r.d.leap(224); at(r, 224, "The stack's top"); r.d.leap(300); at(r, 200, "The clerks' gallery"); }
+  { const r = run("hoard-descent-foot", 330, 320); r.m.lift("lift-west", 334, 460); at(r, 32, "The hoard's top by the west lift"); }
+  { const r = run("hoard-descent-foot", 610, 320); r.m.lift("lift-east", 602, 476); at(r, 32, "The hoard's top by the east lift"); }
+  return out;
+}
+
 export function vaultRooms() {
   const rows = VAULT_ROOMS.map(id => {
     const room = buildRoom(id);

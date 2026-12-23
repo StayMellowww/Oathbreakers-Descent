@@ -1145,3 +1145,7 @@
 
 - Added moving decks (`decks.js`), open slag, the drop-hammer and plain machine drawing (`quarry-machines.js`); re-laid Furnace Walk, both Slag Stairs rooms and the Offering Floor; removed the old slag cart. Four Slag Wardens instead of two. Route tests ride every cart and hoist both ways with no Relics and no Ward lost.
 - Raised the slag in all three pits to just under their lips, at the owner's request.
+
+## 2026-12-23 · The Vault, Spire and Cloister rebuilt, plain version
+
+- Added scales, gold lifts, swinging bells and clockwork steps, and re-laid eight rooms and added three enemies ([notes](../docs/design/WINGS-REBUILD.md)). Route tests use every machine with no Relics and no Ward lost.

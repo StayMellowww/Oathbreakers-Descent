@@ -9,7 +9,9 @@ import assert from "node:assert/strict";
 import { buildRoom } from "../src/game/rooms.js";
 import { Practice } from "../src/game/practice.js";
 import { hubDriver } from "./hub-routes.mjs";
+import { WEAPONS } from "../src/game/armory.js";
 import { teacherMoves } from "./wrath-routes.mjs";
+import { machineMoves } from "./machine-moves.mjs";
 import { MOTH, SENTINEL, sentinelBox } from "../src/game/spire-actors.js";
 import { arrivalAt } from "../src/game/rooms.js";
 import { CLAIM } from "../src/game/altar.js";
@@ -31,6 +33,7 @@ export function spireMoves(d) {
   // Jump the lunge as the tell ends, then strike while it is bent.
   function sentinel(id) {
     const out = { jumps: 0, start: d.game.tick };
+    let idle = 0;                                      // waited out at the end of its beat: step in and draw it
     for (let i = 0; i < 4000; i++) {
       const a = find(id);
       if (!a?.alive) { settle(); return { ...out, ticks: d.game.tick - out.start }; }
@@ -40,7 +43,9 @@ export function spireMoves(d) {
       if (a.state === "tell") { input(1, gap < 46 ? -dir : 0); continue; }
       if (a.state === "lunge") { input(1, 0); continue; }
       if (a.state === "recover" && a.timer < SENTINEL.recover - 14) { close(a, 22, 32); continue; }
-      input(1, gap > 62 ? dir : gap < 52 ? -dir : 0);
+      idle = a.state === "patrol" ? idle + 1 : 0;
+      const [near, far] = idle > 240 ? [38, 44] : [52, 62];
+      input(1, gap > far ? dir : gap < near ? -dir : 0);
     }
     throw new Error(`The duel with ${id} did not end`);
   }
@@ -81,6 +86,8 @@ export function spireEnemies() {
     const reach = SENTINEL.w / 2 + SENTINEL.step * (SENTINEL.steps + 1) + SENTINEL.reach, lo = s.patrol[0] - reach, hi = s.patrol[1] + reach;
     const clear = [...room.doors.map(x => ["door " + x.id, arrivalAt(room, x.id).x]), ["shrine", room.rest.x], ["ladder", 348], ["archive drop", 640]];
     for (const [what, x] of clear) assert(x + 4 < lo || x - 4 > hi, `The Sentinel's reach (${lo}–${hi}) covers the ${what} at ${x}`);
+    { const e = buildRoom("pilgrim-landing").actorSpecs.find(a => a.kind === "sentinel"), blade = reach;
+      assert(e.patrol[0] - blade > 60 && e.patrol[1] + blade < 360, "The pilgrim floor's Sentinel keeps off the arch door and the steps"); }
     assert(SENTINEL.sense <= reach + 4, "The Sentinel never swings at a Vessel its blade cannot reach");
     const g = run("choir-landing", 432, 272).game, a = g.room.actors[0], log = trace(g, a, 90);
     assert(log.at.lunge - log.at.tell === SENTINEL.tell, "The Sentinel's whole tell comes before its lunge");
@@ -160,6 +167,23 @@ export function spireEnemies() {
   return out;
 }
 
+// A down-slash bounces off a bell, on its crown or its flank, with every weapon and at any point of its swing; an
+// ordinary cut or a cast beside one does nothing to it.
+export function spireMachines() {
+  let bounced = 0;
+  for (const w of WEAPONS.keys()) for (const wait of [0, 40, 80, 120, 160, 200]) for (const [dx, dy] of [[0, -14], [21, 16]]) {
+    const g = new Practice(() => {}, "pilgrim-landing"), p = g.player, k = g.room.decks[0];
+    p.place(670, 256); p.state.slots = [w, w ? 0 : 1]; p.state.active = 0;
+    for (let i = 0; i < wait; i++) g.step({ move: 0 });
+    p.place(k.x + k.w / 2 + dx, k.y + dy); p.b.grounded = false; p.b.vy = 1; p.action = null;
+    let up = false; g.step({ move: 0, down: true, command: "attack" });
+    for (let i = 0; i < 14 && !up; i++) { g.step({ move: 0, down: true }); up = p.b.vy < -1; }
+    assert(up, `Weapon ${w} gives no bounce off a bell at ${dx},${dy}, ${wait} ticks in`); bounced++;
+    p.place(k.x - 10, 320); for (let i = 0; i < 60; i++) g.step({ move: 0, command: i === 5 ? "attack" : undefined, up: true });
+  }
+  return { bounced };
+}
+
 // `game`: a story run standing at Pride's paid arch (pride-routes.mjs); it stops when the claim has
 // brought it to the Great Door and Aurelia's lock is broken.
 export function spireRoute({ game = null } = {}) {
@@ -167,6 +191,7 @@ export function spireRoute({ game = null } = {}) {
   const d = hubDriver(game ?? new Practice(() => {}, "choir-gallery"), { soulFree: true, worn: game?.player.wornCount ?? 0 });
   const { leap, climb, wallClimb, enter, door, settle, input } = d;
   const { walk, rest } = teacherMoves(d), foes = spireMoves(d), duels = {};
+  const machines = machineMoves(d), { descend } = d;
   const room = () => d.game.room, p = () => d.game.player;
   const used = [];
   const wards = p().hp;
@@ -195,9 +220,12 @@ export function spireRoute({ game = null } = {}) {
   walk(164); mark("Pride's arch", "choir-gallery", 160, 164);
   door(enter, "pilgrim-landing");
   mark("Pilgrim Landing, the arch door", "pilgrim-landing", 288, 52);
+  duels.sentinelFloor = foes.sentinel("sentinel-floor"); mark("The pilgrim floor's Sentinel felled", "pilgrim-landing", 288);
   walk(440); mark("The landing, walked up the pilgrim steps", "pilgrim-landing", 256);
   named("Pilgrims' buttress, west face");
-  walk(700); mark("The landing east of the buttress", "pilgrim-landing", 256);
+  walk(670); mark("The landing east of the buttress", "pilgrim-landing", 256);
+  machines.bells(["bell-west", "bell-east"], 850); mark("Over the fallen span on the bells", "pilgrim-landing", 256);
+  descend(760, 320); named("The fallen span, west face"); descend(760, 320); named("The fallen span, east face");
   door(() => walk(958), "bell-shaft");
   mark("Bell Shaft floor", "bell-shaft", 312, 32);
   named("Bell wall, west face");
@@ -233,6 +261,7 @@ export function spireRoute({ game = null } = {}) {
   leap(280); mark("Archive opening bracket, up through the ceiling", "choir-archive", 352);
   leap(340); mark("Archive floor", "choir-archive", 320);
   walk(496); mark("The reading gallery, walked up", "choir-archive", 272, 496);
+  duels.mothArchive = foes.moth("moth-archive", [468, 524]); mark("The archive's Moth felled", "choir-archive", 272); walk(496);
   walk(620); mark("Archive floor east, walked down", "choir-archive", 320, 620);
   drop(680, "choir-landing", 272);
   mark("Choir Landing from the archive", "choir-landing", 272);
@@ -272,11 +301,18 @@ export function spireRoute({ game = null } = {}) {
   walk(470); mark("Off the pier to the head floor", "bell-shaft-head", 320);
   drop(312, "bell-shaft", 312);
   mark("Down the shaft to the foot", "bell-shaft", 312);
+  // The bell ladder, a second way up the shaft, and back down to the floor.
+  walk(540); leap(572); mark("The ringers' low step", "bell-shaft", 280); leap(602); mark("The ringers' step", "bell-shaft", 256);
+  machines.bells(["bell-1", "bell-2", "bell-3", "bell-4"], 384); mark("Up the bell ladder to the brackets", "bell-shaft", 104);
+  leap(376); mark("Bracket 72 from the bells", "bell-shaft", 72);
+  descend(320, 312);
   named("Bell wall, east face");
   door(() => walk(0), "pilgrim-landing");
   mark("Pilgrim Landing from the Bell Shaft", "pilgrim-landing", 256, 920);
+  walk(848); machines.bells(["bell-east", "bell-west"], 668); mark("Back over the fallen span", "pilgrim-landing", 256);
   named("Pilgrims' buttress, east face");
   walk(560); mark("The landing west of the buttress", "pilgrim-landing", 256);
+  walk(348); duels.sentinelAgain = foes.sentinel("sentinel-floor"); mark("Its Sentinel, up again after the rest, felled", "pilgrim-landing", 288);
   walk(52); mark("Pilgrim floor, walked down", "pilgrim-landing", 288, 52);
   door(enter, "choir-gallery");
   mark("Choir Gallery from Pride's arch", "choir-gallery", 160, 164);

@@ -26,6 +26,7 @@ const out = {};
   r.fill(1, 36, 44, 44);                                            // pilgrim floor (288)
   r.fill(45, 35, 46, 44).fill(47, 34, 48, 44).fill(49, 33, 50, 44); // risers 280, 272, 264
   r.fill(51, 32, 118, 44);                                          // the landing (256)
+  r.fill(85, 32, 104, 39, ".");                                    // the fallen span: a pit (320), x 680-840
   r.fill(74, 22, 79, 31);                                           // pilgrims' buttress (176), faces x 592 and 640
   r.mark(6, 35, "1").mark(10, 35, "S").mark(117, 31, "2");
   r.mark(77, 21, "3");                                              // the rope walk's gate (4.7b), to the Cloister
@@ -41,6 +42,8 @@ const out = {};
   r.fill(20, 17, 27, 38);                                           // bell wall (136), face x 160
   // Brackets on the shaft's inner piers (x 232-240 west, 400-408 east), zigzagging up.
   r.shelf(30, 36, 13).shelf(43, 49, 9).shelf(30, 36, 5).shelf(43, 49, 3); // 104, 72, 40, 24
+  r.shelf(43, 49, 13);                                              // the bell ladder's way on to the brackets (104)
+  r.fill(70, 35, 73, 38).fill(74, 32, 78, 38);                      // the ringers' steps (280, 256)
   r.mark(1, 38, "1").mark(8, 38, "S");
   out.bellShaftGrid = r.text();
 }

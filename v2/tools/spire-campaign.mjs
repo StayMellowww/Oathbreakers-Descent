@@ -100,7 +100,7 @@ export function spireRespawn() {
       go(home[kind]);
       const a = foe(kind);
       assert(a, `The ${kind} waits in ${home[kind]}`);
-      a.hp = 0; g.step({ move: 0 });
+      g.room.actors.forEach(o => { if (o.kind === kind) o.hp = 0; }); g.step({ move: 0 });
       assert(!a.alive && g.cleared.has(`${home[kind]}:${a.id}`), `A felled ${kind} is cleared for this life`);
     }
     go("choir-landing"); go("bell-shaft-head");

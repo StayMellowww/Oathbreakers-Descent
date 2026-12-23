@@ -264,6 +264,16 @@ const layouts = {
     climbs: [
       { name: "Pilgrims' buttress, west face", x: 592, side: 1, from: 256, to: 176 },
       { name: "Pilgrims' buttress, east face", x: 640, side: -1, from: 256, to: 176 },
+      { name: "The fallen span, west face", x: 680, side: -1, from: 320, to: 256 },
+      { name: "The fallen span, east face", x: 840, side: 1, from: 320, to: 256 },
+    ],
+    // A Choir Sentinel on the pilgrim floor, clear of the arch door and the steps' foot. No new enemy stands
+    // between a shrine and its Keeper: a retry must stay short.
+    actors: [{ id: "sentinel-floor", kind: "sentinel", x: 220, feet: 288, face: -1, patrol: [170, 260] }],
+    // Two great bells swing over the fallen span: the way across it.
+    decks: [
+      { kind: "bell", id: "bell-west", x: 730, y: 252, w: 36, swing: 18 },
+      { kind: "bell", id: "bell-east", x: 790, y: 252, w: 36, swing: 18, phase: 110 },
     ],
   },
   "bell-shaft": {
@@ -272,6 +282,13 @@ const layouts = {
     climbs: [
       { name: "Bell wall, west face", x: 160, side: 1, from: 312, to: 136 },
       { name: "Bell wall, east face", x: 224, side: -1, from: 312, to: 136 },
+    ],
+    // The bell ladder: four bells, swinging toward and away from each other, up to the brackets.
+    decks: [
+      { kind: "bell", id: "bell-1", x: 548, y: 224, w: 36, swing: 14 },
+      { kind: "bell", id: "bell-2", x: 470, y: 192, w: 36, swing: 14, phase: 110 },
+      { kind: "bell", id: "bell-3", x: 548, y: 160, w: 36, swing: 14 },
+      { kind: "bell", id: "bell-4", x: 470, y: 128, w: 36, swing: 14, phase: 110 },
     ],
   },
   "bell-shaft-head": {
@@ -298,6 +315,8 @@ const layouts = {
     // A carved saint in the archive's west corner, across the opening from the way on; Ansel's
     // Hymnal is hidden behind its face (4.5e).
     saints: [{ page: 1, x: 200, feet: 320 }],
+    // A Bell Moth over the reading gallery, clear of both openings.
+    actors: [{ id: "moth-archive", kind: "moth", x: 496, feet: 170, face: -1, patrol: [400, 600] }],
   },
   "spire-trial": {
     name: "The Gilded Spire", grid: spireTrialGrid, art: "spire", wing: 1,
@@ -326,7 +345,10 @@ const layouts = {
     },
     climbs: [{ name: "Auditors' dais, west face", x: 768, side: 1, from: 288, to: 208 }],
     // The Brass Bailiff walks the counting floor, its reach clear of the arch door and the dais climb.
-    actors: [{ id: "bailiff-floor", kind: "bailiff", x: 560, feet: 288, face: -1, patrol: [480, 660] }],
+    actors: [{ id: "bailiff-floor", kind: "bailiff", x: 560, feet: 288, face: -1, patrol: [480, 660] },
+      // The high road: over the tally stack, along the clerks' gallery past a Scarab, and across a scale to the dais.
+      { id: "scarab-gallery", kind: "scarab", x: 470, feet: 200, face: -1, patrol: [390, 480] }],
+    decks: [{ kind: "scale", id: "scale", y: 216, range: 48, w: 56, west: 592, east: 688, beam: 96, post: 288 }],
   },
   "balance-bridge": {
     name: "Balance Bridge", grid: balanceBridgeGrid, art: "vault", wing: 4,
@@ -336,10 +358,12 @@ const layouts = {
       3: { to: "ledger-room", door: 1, mode: "enter", face: 1 },
     },
     climbs: [
-      { name: "Chasm, west break pier", x: 464, side: -1, from: 344, to: 208 },
-      { name: "Chasm, east break pier", x: 504, side: 1, from: 344, to: 208 },
+      { name: "Chasm, west break pier", x: 384, side: -1, from: 344, to: 208 },
+      { name: "Chasm, east break pier", x: 584, side: 1, from: 344, to: 208 },
     ],
     rest: { x: 100, feet: 208 },
+    // The great balance: its two pans are the way over the break, and sink under whoever lingers.
+    decks: [{ kind: "scale", id: "balance", y: 208, range: 80, w: 56, west: 408, east: 504, beam: 78, post: 344 }],
   },
   "ledger-room": {
     name: "The Ledger Room", grid: ledgerRoomGrid, art: "vault", wing: 4,
@@ -353,6 +377,8 @@ const layouts = {
     name: "Hoard Descent", grid: hoardDescentGrid, art: "vault", wing: 4, below: "hoard-descent-foot",
     doors: { 1: { to: "balance-bridge", door: 2, mode: "walk", face: -1 } },
     climbs: [{ name: "West ledge, east face", x: 192, side: -1, from: 264, to: 208 }],
+    // A scale over the coin slope to the assessors' walk, which comes down on the shaft's far side, past the hoard.
+    decks: [{ kind: "scale", id: "scale", y: 208, range: 40, w: 48, west: 224, east: 320, beam: 88, post: 264 }],
   },
   "hoard-descent-foot": {
     name: "Hoard Descent, Foot", grid: hoardDescentFootGrid, art: "vault", wing: 4, above: "hoard-descent",
@@ -361,6 +387,11 @@ const layouts = {
       { name: "Side landing, east face", x: 232, side: -1, from: 320, to: 264 },
       { name: "Strongbox stack, west face", x: 432, side: 1, from: 320, to: 32 },
       { name: "Strongbox stack, east face", x: 504, side: -1, from: 320, to: 32 },
+    ],
+    // A gold lift on each side of the hoard, for those who will not climb it.
+    decks: [
+      { kind: "lift", id: "lift-west", x: 372, y: 312, w: 36, top: 40, sack: { x: 356, y: 298 } },
+      { kind: "lift", id: "lift-east", x: 526, y: 312, w: 36, top: 40, sack: { x: 580, y: 298 } },
     ],
     // The Coin Scarab skitters on the side landing; its roll stops at the landing's edge.
     actors: [{ id: "scarab-landing", kind: "scarab", x: 100, feet: 264, face: 1, patrol: [40, 200] }],
@@ -385,6 +416,11 @@ const layouts = {
     // The Clockwork Custodian (4.7c) walks the court floor east of the sundial; its weight never
     // reaches the plinth's step, the climb or the door.
     actors: [{ id: "custodian-court", kind: "custodian", x: 560, feet: 288, face: -1, patrol: [452, 652] }],
+    // Clockwork steps over the Custodian's head: they meet in the middle, and rewind.
+    decks: [
+      { kind: "clock", id: "step-west", x: 352, y: 232, tx: 520, w: 40, beats: 4 },
+      { kind: "clock", id: "step-east", x: 712, y: 232, tx: 592, w: 40, beats: 4 },
+    ],
   },
   "counterweight-stair": {
     name: "Counterweight Stair", grid: counterweightStairGrid, art: "cloister", wing: 3, above: "counterweight-stair-head",
@@ -393,6 +429,11 @@ const layouts = {
       { name: "West ledge, east face", x: 96, side: -1, from: 312, to: 208 },
       { name: "Counterweight wall, west face", x: 160, side: 1, from: 312, to: 136 },
       { name: "Counterweight wall, east face", x: 224, side: -1, from: 312, to: 136 },
+    ],
+    // The clockwork way up from the weights' landing: one step climbs, the next goes over to the brackets.
+    decks: [
+      { kind: "clock", id: "step-up", x: 584, y: 248, ty: 128, w: 40, beats: 4 },
+      { kind: "clock", id: "step-over", x: 536, y: 128, tx: 412, w: 40, beats: 4, phase: 100 },
     ],
   },
   "counterweight-stair-head": {
@@ -416,6 +457,12 @@ const layouts = {
     climbs: [
       { name: "Clock dais, west face", x: 512, side: 1, from: 256, to: 208 },
       { name: "Clock dais, east face", x: 640, side: -1, from: 256, to: 208 },
+      { name: "The fallen floor, west face", x: 240, side: -1, from: 328, to: 256 },
+      { name: "The fallen floor, east face", x: 440, side: 1, from: 328, to: 256 },
+    ],
+    decks: [
+      { kind: "clock", id: "step-west", x: 248, y: 256, tx: 296, w: 40, beats: 2 },
+      { kind: "clock", id: "step-east", x: 392, y: 256, tx: 352, w: 40, beats: 2 },
     ],
     rest: { x: 120, feet: 256 },
   },

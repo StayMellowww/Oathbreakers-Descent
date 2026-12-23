@@ -41,6 +41,7 @@ const out = {};
   r.fill(1, 39, 78, 44);                                            // shaft floor (312)
   r.fill(1, 26, 11, 38);                                            // west ledge (208), face x 96
   r.fill(20, 17, 27, 38);                                           // counterweight wall (136), face x 160
+  r.shelf(43, 49, 13);                                              // the clockwork steps' way on (104)
   r.shelf(30, 36, 13).shelf(43, 49, 9).shelf(30, 36, 5).shelf(43, 49, 3); // 104, 72, 40, 24
   for (let i = 0; i < 6; i++) r.fill(56 + i * 2, 38 - i, 57 + i * 2, 38);  // the flight: risers 304 .. 264
   r.fill(68, 32, 78, 38);                                           // the weights' landing (256)
@@ -67,6 +68,7 @@ const out = {};
 {
   const r = shell(120);
   r.fill(1, 32, 118, 44);                                           // gallery floor (256)
+  r.fill(30, 32, 54, 40, ".");                                     // the fallen floor (328), x 240-440
   r.fill(64, 26, 79, 31);                                           // the clock's dais (208), faces x 512 and 640
   r.mark(1, 31, "1").mark(8, 31, "S").mark(100, 31, "3").mark(118, 31, "2");
   out.sleepingGalleryGrid = r.text();
