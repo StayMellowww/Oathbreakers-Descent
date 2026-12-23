@@ -1134,3 +1134,4 @@
 
 - Painted the finale's floors, shrine, arches, blade launcher and walkers; generated four betrayal pictures; built three candidate Relic pages behind `?relics`.
 - The great window is the Relic page (`greatWindow` in `ui-art.js`); removed the other candidates and `?relics`. Remade the betrayal panel.
+- The betrayal panel is C2: the seven uncorrupted, as silhouettes, with Aurelia the angel and Vorag the guardian beast.

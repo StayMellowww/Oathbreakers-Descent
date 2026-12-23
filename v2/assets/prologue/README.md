@@ -8,7 +8,7 @@ Art that ships in the game, by owner exception (2026-12-05; AGENTS.md: "the titl
 | 2 | reliquary.webp | Owner mockup grid, top right (crop 832×466 at 839,1) | The retreat to the Church, the last stronghold. |
 | 3 | miracle.webp | Generated, `round-5/miracle-r7-3.png` (seam-fixed edit of `miracle-r6-3.png`) | The miracle: mankind and the angels on the left, only demons on the right. It replaced the owner's battle mockup, which had humans on the demons' side. |
 | 4 | victory.webp | Owner mockup grid, bottom left (crop at 1,473) | Victory, the people worshipping. |
-| 5 | betrayal.webp | Generated, `docs/reviews/m05/betrayal/betrayal-c2.png`, retouched by hand | The seven Keepers in their final designs, seen from behind, advancing on the Archbishop. The hoods of Midas-Vane and Syrinx were closed and their fronts painted over. |
+| 5 | betrayal.webp | Generated, `docs/reviews/m05/betrayal/shadows-c2.png` (the owner's pick, 2026-12-22) | The seven heroes before their fall, as silhouettes in the doorway, their shadows over the cornered Archbishop: five people, the angel Aurelia and the guardian beast Vorag. |
 | 6 | wings.webp | Generated, `round-4/wings-nb-2.png` | Seven sealed doors and the chained followers. |
 | 7 | vessel.webp | Generated, `round-5/vessel-nb-2.png` (floor repaired from `round-4/vessel-nb-1.png`) | Cassian's workshop with his notes; the Vessel in black. |
 | 8 | descent.webp | Generated, `round-5/descent-nb-1.png` (a sharper redraw of the owner's bottom-right mockup) | Full screen behind the closing charge and the title: the Vessel begins the descent. Cropped on 2026-12-06 from 1344 × 768 to 1234 × 694 (x 110, y 37) so the beam of light runs down the centre line (owner). |
