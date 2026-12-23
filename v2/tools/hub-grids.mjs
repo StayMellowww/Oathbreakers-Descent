@@ -12,7 +12,7 @@ function room(cols = 120, rows = 45) {
 }
 const out = {};
 // West Walk: Ring door on the east terrace; stair down to the forge hall; balcony of the
-// confessional on the west tower, its pier face climbed by wall jumps; one floating slab.
+// confessional on the west tower, reached by a ladder (or wall jumps up its pier); one floating slab.
 {
   const r = room();
   r.fill(0, 0, 119, 0).fill(0, 0, 0, 44).fill(119, 0, 119, 44).fill(0, 37, 119, 44);
@@ -21,6 +21,7 @@ const out = {};
   // One-tile risers, so the stair is walked up (MOVE.stepUp) rather than jumped.
   r.fill(101, 29, 103, 29).fill(97, 31, 99, 31).fill(93, 33, 95, 33).fill(89, 35, 91, 35).fill(87, 36, 91, 36);
   r.fill(1, 19, 36, 22).fill(33, 23, 36, 36); // balcony (152) and its pier, face x 296
+  r.shelf(37, 40, 19);                    // the timber landing off the balcony, over the ladder (rooms.js)
   r.shelf(41, 47, 33);                    // floating slab (264)
   r.mark(116, 27, "1").mark(110, 27, "S");
   r.mark(51, 36, "2");                    // the Wrath arch (enter door) on the hall floor

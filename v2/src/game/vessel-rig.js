@@ -56,6 +56,8 @@ export const POSES = Object.fromEntries(Object.entries({
   focusAir: { lean: 0.1, squash: 0.94, tip: [-4.5, -4], hem: [[1, -1.5], [0, -1], [-1.5, -1.5]], flare: 1, legs: "tuck", ground: false },
   // Wall cling: the back to the wall, braced legs, the cape pushed up by the slide.
   cling: { lean: -0.2, squash: 0.94, tip: [-4, -5], hem: [[0.5, -1.5], [0, -1.5], [-0.5, -2]], flare: 1, legs: "brace", ground: false },
+  // On a ladder, seen from behind: hand over hand, the hood point hanging down the back (2026-12-22).
+  climb: { back: true, tip: [-1.2, 4.4], hem: [[-0.9, -0.6], [-0.5, 0.4], [0.9, -0.6]], legs: "climb", ground: false },
   stagger: { lean: -0.45, squash: 0.9, tip: [-3.5, -4], hem: [[1.5, -1], [1, 0], [1.5, 0]], legs: "brace" },
 }).map(([id, pose]) => [id, { ...REST, ...pose }]));
 
@@ -68,6 +70,9 @@ const HEM = [[4.8, -2.4], [0.5, -2.9], [-5.2, -2.6]];
 const BONE = 2.4;               // thigh and shin
 export const RUN_CYCLE = 20;    // px of travel per full stride (two steps)
 
+// How far a hand or boot has dropped behind the climbing body, 0 to 1: steadily while it holds, then quickly back up.
+const reach = (phase, offset) => { const u = ((phase / (2 * Math.PI) + offset) % 1 + 1) % 1; return u < 0.6 ? u / 0.6 : 0.5 + 0.5 * Math.cos((u - 0.6) / 0.4 * Math.PI); };
+
 // Feet for a leg mode, body space. Running feet plant and sweep back, then lift forward.
 function feet(mode, phase) {
   if (mode === "run") return [0, 0.5].map(offset => {
@@ -76,6 +81,8 @@ function feet(mode, phase) {
     const s = (u - 0.5) * 2;
     return [-3 + 6 * s, -2 * Math.sin(Math.PI * s)];
   });
+  // Up a ladder: each boot stays on its rung while the body goes up past it, then steps to the next.
+  if (mode === "climb") return [0.5, 0].map((offset, i) => [i ? 2 : -2, -5 + reach(phase, offset) * 5]);
   return {
     stand: [[-1.5, 0], [1.5, 0]], brace: [[-2.5, 0], [2, 0]], lunge: [[-3.5, 0], [3, 0]],
     crouch: [[-2.5, 0], [2.5, 0]], tuck: [[-1, -2.5], [1.5, -2]], split: [[-2.5, -1], [2.5, -1.5]],
@@ -208,7 +215,7 @@ function raster(s, fit) {
     return [(HIP[0] + rx * cos - ry * sin) * wide, (HIP[1] + rx * sin + ry * cos + s.drop) * sq];
   };
   const lower = ([x, y]) => [x * wide, y * sq];
-  const C = upper([HOOD[0], HOOD[1] - s.bob * 0.5]);
+  const C = upper([s.p.back ? 0 : HOOD[0], HOOD[1] - s.bob * 0.5]);
   const hip = lower([HIP[0], HIP[1] + s.drop]);
 
   // 1. Halo: a floating spiked ring behind the head. Stripped of every Relic, it dims and breaks.
@@ -253,16 +260,23 @@ function raster(s, fit) {
   // 4. Hood: a round cowl with its point trailing behind.
   const cowl = part("h", hood);
   ellipse(C, HOOD_R * wide, HOOD_R * sq, cowl);
+  // From behind, the point falls down the middle of the back, swaying to the side of the lower hand.
+  if (s.p.back) {
+    const sway = Math.sin(s.phase) * 1.2, end = [C[0] + s.tip[0] + 1.2 + sway, C[1] + s.tip[1] + 3.2];
+    polygon([[C[0] - 2.6, C[1] + 2.4], [C[0] + 2.6, C[1] + 2.4], end], cowl); cowl(Math.floor(end[0]), Math.floor(end[1]));
+  }
   const base1 = upper([HOOD[0] - 0.4, HOOD[1] - 4.1]), base2 = upper([HOOD[0] - 3.9, HOOD[1] - 0.2]);
   const tip = upper([HOOD[0] + s.tip[0], HOOD[1] + s.tip[1]]);
-  polygon([base1, [(base1[0] + tip[0]) / 2 - 0.2, (base1[1] + tip[1]) / 2 - 1.1], tip, [(base2[0] + tip[0]) / 2 + 0.9, (base2[1] + tip[1]) / 2 + 0.6], base2], cowl);
-  cowl(Math.floor(tip[0]), Math.floor(tip[1]));
+  if (!s.p.back) polygon([base1, [(base1[0] + tip[0]) / 2 - 0.2, (base1[1] + tip[1]) / 2 - 1.1], tip, [(base2[0] + tip[0]) / 2 + 0.9, (base2[1] + tip[1]) / 2 + 0.6], base2], cowl);
+  if (!s.p.back) cowl(Math.floor(tip[0]), Math.floor(tip[1]));
 
   // 5. Void and eye. The void opens where the Vessel looks; looking back it slides to the rear edge.
+  // From behind there is no face to see.
   const voidC = [C[0] + 1.7 * s.look * wide, C[1] + 1.1 * sq];
-  ellipse(voidC, 2.3 * wide, 2.5 * sq, (x, y) => { if (hood.has(at(x, y))) set(x, y, "v"); });
+  if (!s.p.back) ellipse(voidC, 2.3 * wide, 2.5 * sq, (x, y) => { if (hood.has(at(x, y))) set(x, y, "v"); });
   const ex = Math.round(voidC[0] + 0.6 * s.look - 1), ey = Math.round(voidC[1] - 1.3);
-  if (s.pose.blink) { set(ex, ey + 1, "x"); set(ex + 1, ey + 1, "x"); }
+  if (s.p.back) { /* no eye */ }
+  else if (s.pose.blink) { set(ex, ey + 1, "x"); set(ex + 1, ey + 1, "x"); }
   else for (const [dx, dy] of [[0, 0], [1, 0], [0, 1], [1, 1]]) set(ex + dx, ey + dy, "E");
 
   // 6. Sleeve: a short dark stroke from the front shoulder when an arm is out.
@@ -272,6 +286,12 @@ function raster(s, fit) {
       const i = at(x, y);
       if (i >= 0 && grid[i] !== "v" && grid[i] !== "E") part("b")(x, y);
     });
+  }
+
+  // Both arms on the ladder, over the cape and the hood's edge, a pale hand on each rail.
+  if (s.p.back) for (const [side, offset] of [[-1, 0], [1, 0.5]]) {
+    const shoulder = upper([side * 2.6, NECK[1] + 1.8]), hand = [side * 5, -17 + reach(s.phase, offset) * 6.5], elbow = [side * 5.4, (shoulder[1] + hand[1]) / 2 + 1.5];
+    segment(shoulder, elbow, part("N")); segment(elbow, hand, part("N")); part("H")(Math.floor(hand[0]), Math.floor(hand[1]));
   }
 
   // 7. Sculpt: the brow catches the key light; lower and trailing edges fall into shade.
@@ -289,6 +309,9 @@ function raster(s, fit) {
     }
   }
   for (const [i, key] of shade) grid[i] = key;
+
+  // From behind, a seam of shade down each side of the hanging point lifts it off the cape.
+  if (s.p.back) for (const side of [-1, 1]) segment([C[0] + side * 2.8, C[1] + 2.6], [C[0] + s.tip[0] + 1.2 + Math.sin(s.phase) * 1.2 + side * 0.6, C[1] + s.tip[1] + 3.4], (x, y) => { const i = at(x, y); if (body.has(i)) grid[i] = "b"; });
 
   // 8. Outline: empty cells (or halo cells) touching the body turn black, above the floor line.
   const ring = [];
@@ -685,6 +708,7 @@ const STRIDE_PER_PX = 0.2025;
 export function vesselPose(player, tick) {
   const b = player.b, a = player.action;
   const make = (id, extra = {}) => ({ id, ...extra });
+  if (player.ladder) return make("climb", { phase: (player.ladder.feet - player.feet) / 12 * 2 * Math.PI });
   if (a?.kind === "slash") {
     const [wind, active, recover] = WEAPONS[a.id]?.frames ?? [4, 5, 9];
     const heavy = WEAPONS[a.id]?.shape === "greatsword" ? { fx: a.age - wind <= active + 16 ? { kind: "greatsword", frame: a.age - wind, up: a.up, ground: b.grounded, fed: player.fed } : null } : null;

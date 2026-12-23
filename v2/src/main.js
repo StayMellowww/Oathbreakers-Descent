@@ -2,7 +2,8 @@ import { STEP_MS } from "./engine/physics.js";
 import { FOCUS } from "./game/player.js";
 import { Smoother } from "./engine/smooth.js";
 import { drawHud } from "./game/hud.js";
-import { PAUSE_LABELS, Pause } from "./game/pause.js";
+import { PAUSE_LABELS, Pause, VOLUME_IDS } from "./game/pause.js";
+import { ACTIONS, LOUD, Settings, VOLUMES } from "./engine/settings.js";
 import { BEDS, CathedralAudio, HUB_ROOMS } from "./engine/audio.js";
 import { GameClock } from "./engine/clock.js";
 import { Input } from "./engine/input.js";
@@ -14,7 +15,7 @@ import { figurePlace } from "./game/npc-rig.js";
 import { PROLOGUE, Prologue, TITLE_OPTIONS } from "./game/prologue.js";
 import { menuRow, titleHtml, TITLE_H, TITLE_W } from "./game/title-art.js";
 import { BOARD, EQUIP_CHOICES, Inventory, PLACES, TABS, board, owned, stats } from "./game/inventory.js";
-import { BONE, ORNAMENT, SIN, asUrl, greatWindow, icon, pane, sigil, soulGlass, wards } from "./game/ui-art.js";
+import { BONE, ORNAMENT, SIN, asUrl, greatWindow, icon, pane, sigil, soulGlass, wards, cardEmblem } from "./game/ui-art.js";
 import { WEAPONS } from "./game/armory.js";
 import { Saves, startFromTitle } from "./engine/storage.js";
 import { caps } from "./game/progression.js";
@@ -89,13 +90,10 @@ const verify = query.has("verify");
 // The desktop app (5.13): the game alone, with sound from the start. ?app shows the same page in a browser.
 const desktop = globalThis.__OATH_DESKTOP__ ?? null, app = Boolean(desktop) || query.has("app");
 if (app) document.documentElement.classList.add("app");
-const keyboardHelp = controls.textContent;
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-const gameplayKeys = new Set([
-  "KeyA", "KeyD", "KeyW", "KeyS", "ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown",
-  "Space", "KeyJ", "KeyK", "KeyQ", "KeyU", "KeyC", "KeyM", "KeyL", "ShiftLeft", "ShiftRight",
-  "KeyV", "KeyR", "KeyG", "KeyI",
-]);
+// What a key does in a menu: these always, and beside them whatever moves, jumps and strikes in play.
+const MENU_KEYS = { Escape: "cancel", Enter: "confirm", Space: "confirm", ArrowLeft: "left", ArrowRight: "right", ArrowUp: "up", ArrowDown: "down" };
+const MENU_ACTIONS = { left: "left", right: "right", up: "up", down: "down", jump: "confirm", attack: "confirm" };
 // The prologue plays before the title screen, once per browser (localStorage); ?prologue always
 // plays it. Later visits open on the title screen. ?room= and verify mode skip both.
 // Continue needs a readable save (engine/storage.js); New Game and Continue start the story.
@@ -106,10 +104,10 @@ const titleOnly = showPrologue && !query.has("prologue") && Boolean(safeGet(seen
 function safeGet(key) { try { return localStorage.getItem(key); } catch { return null; } }
 const startRoom = ROOM_IDS.includes(query.get("room")) ? query.get("room") : "chamber";
 
-const RETURNS = {
-  lantern: "its light shows stones that are not there without it", wings: "Jump again in the air", veil: "Dash through a curtain of light",
-  aegis: "U or LB as a blade reaches you turns it back", censer: "every third blow bursts", chalice: "Focus (L) mends one Ward more", crown: "blows give back more Soul",
-};
+const RETURNS = key => ({
+  lantern: "its light shows stones you cannot see without it", wings: "jump again in the air", veil: "dash through a curtain of light",
+  aegis: `press ${key("guard")} as a blade reaches you to turn it back`, censer: "every third hit bursts into embers", chalice: `Focus (hold ${key("focus")}) mends one more Ward`, crown: "your strikes give more Soul",
+});
 let shownReturn = null;
 const ROOM_LABELS = {
   chamber: "Practice Chamber · Descent to the right",
@@ -117,15 +115,15 @@ const ROOM_LABELS = {
   "shaft-floor": "Shaft Floor · Climb the west stair back to the pit",
   // The wings' rooms show their own names (5.12).
   ring: "Narthex Crossing · Doors west and east · Up at the stairs: Choir Gallery above, Undercroft below",
-  "west-walk": "West Walk · Cassian's forge · Maelis on the balcony: wall-jump the pier · Wrath's arch to the west · East: the crossing",
+  "west-walk": "West Walk · Cassian's forge · Maelis on the balcony, up the ladder · Wrath's arch to the west · East: the crossing",
   "east-walk": "East Walk · Lust's arch on the bridge · Greed's arch atop the statue tier · West: the crossing",
   "choir-gallery": "Choir Gallery · Vespera's perch on the bridge: wall-jump a pier · Pride, Envy · Roland's desk · Up at a stair: down to the crossing",
   undercroft: "Undercroft · Gluttony's arch on the bridge: the Osseous Maw · Sloth on the quay · Up at the lift's cage: down to the Great Door · Up at the stair: up to the crossing",
   "door-hall": "The Great Door · Up at the Door to read it, or go through once it is open · Up at the lift's cage: back to the Undercroft",
   "door-passage": "The Passage Below · Up at the door: back to the Great Door · Up at the shrine to rest · Up at the scratched wall to read · East: the sealed gate",
-  ascent: "The Ascent (grey) · Touch each light to take its Relic back · Second Jump in the air: Wings · Dash through violet curtains: Veil · Up at the shrine, then Up at the door",
-  "last-stage": "The Archbishop's stage (grey) · Nehushtar · Cut him while he casts; Up with Attack strikes upward · Dash through the curtain of fire · Both sides are open",
-  "last-climb": "The six stones (grey) · Nehushtar, from his fourth phase · Cut him from the stones beside him · Clock-hand walls: stand at the lit height · When the way opens, climb",
+  ascent: "The Ascent · Touch each light to take its Relic back · Second Jump in the air: Wings · Dash through violet curtains: Veil · Up at the shrine, then Up at the door",
+  "last-stage": "The Archbishop's Stage · Dantalion · Cut him while he casts; Up with Attack strikes upward · Dash through the curtain of fire · Both sides are open",
+  "last-climb": "The Climb · Dantalion, from his fourth phase · Cut him from the stones beside him · Clock-hand walls: stand at the lit height · When the way opens, climb",
   ending: "The Seal of Ash",
   "ending-b": "Oathbreaker",
   tearing: "Before the Sealed Gate",
@@ -139,10 +137,16 @@ if (verify) document.documentElement.classList.add("capture");
 function start() {
   const renderer = new Renderer(canvas);
   const audio = new CathedralAudio();
-  const input = new Input();
+  const settings = new Settings();
+  audio.setVolumes(settings.volume);
+  const input = new Input(undefined, settings);
+  const keyed = () => input.device === "keyboard";
+  // How an action's key or button reads on screen just now.
+  const keyFor = id => keyed() ? settings.name(id) : input.glyph(ACTIONS.find(a => a.id === id).pad ?? 3);
   const clock = new GameClock();
   const smoother = new Smoother();
-  let pause = null, pauseShown = "", pausePress = {}, hudShown = "", frameAt = null;
+  let bossSins = null;
+  let pause = null, pauseSays = "", pauseShown = "", pausePress = {}, hudShown = "", frameAt = null;
   // Practice only (5.1): ?weapon=0-7 puts that weapon in hand.
   const weapon = query.has("room") && WEAPONS[Number(query.get("weapon"))] ? Number(query.get("weapon")) : 0;
   // Practice only (5.5): ?signed=1 carries all seven pages, signed, so that Vespera can be freed.
@@ -193,7 +197,7 @@ function start() {
   // The same banner names what the forge made as it rises to the Vessel (3.8).
   function renderClaim() {
     const c = game.claim, f = game.forging, r = game.returned, back = r && !game.fade && game.room.sky ? game.tick - r.tick : 999;
-    const banner = back < 230 ? { head: `${r.name} returned`, name: RETURNS[r.id].replace(/^./, l => l.toUpperCase()), fade: Math.max(0, Math.min(back / 20, (230 - back) / 20)) } : c && c.age >= CLAIM_BEATS.link[0]
+    const banner = back < 230 ? { head: `${r.name} returned`, name: RETURNS(keyFor)[r.id].replace(/^./, l => l.toUpperCase()), fade: Math.max(0, Math.min(back / 20, (230 - back) / 20)) } : c && c.age >= CLAIM_BEATS.link[0]
       ? { head: "Remembrance claimed", name: `${KEEPER_NAMES[c.wing]}'s Remembrance · ${REMEMBRANCE_NAMES[c.wing]}`, fade: (c.age - CLAIM_BEATS.link[0]) / 30 }
       : f && f.age >= FORGING.rise
         ? f.choice === "weapon"
@@ -221,11 +225,14 @@ function start() {
     bossLine.hidden = !f?.line;
     if (!f) return;
     document.querySelector("#boss-name span").textContent = f.name;
+    document.querySelector("#boss-over").textContent = f.over ?? "";
+    if (f.mode === "card") { const sins = f.grand ? [0, 1, 2, 3, 4, 5, 6] : f.wing === null ? [] : [f.wing]; if (bossSins !== String(sins)) document.querySelector("#boss-emblem").innerHTML = cardEmblem(sins); bossSins = String(sins); }
     document.querySelector("#boss-name small").textContent = f.title;
     bossBar.setAttribute("aria-label", `${f.name}'s health`);
     bossBox.classList.toggle("card", f.mode === "card");
     bossBox.classList.toggle("speaking", Boolean(f.line) && f.mode === "bar"); // his words stand where his name was (5.9b)
-    bossBox.classList.toggle("high", Boolean(f.high)); // over him, not across him (5.9a)
+    bossBox.classList.toggle("grand", Boolean(f.grand)); // under the stage and across the frame; his words go above him
+    bossLine.classList.toggle("above", Boolean(f.grand) && f.mode === "card");
     bossBox.classList.toggle("overheated", f.overheated);
     bossFill.style.width = `${f.fill * 100}%`;
     bossLoss.style.width = `${f.fill * 100}%`;
@@ -253,7 +260,7 @@ function start() {
       penance.replaceChildren(make("h2", s.title), list, make("h3", "Relics given, wing by wing"), make("p", s.relics.join(", ")), make("h3", "Weapons forged"), make("p", s.weapons.join(", ") || "None"), make("p", s.note, "note"));
     }
     endingHint.hidden = e.stage === "ring" && e.age <= RING_FALL.read;
-    endingHint.textContent = e.stage === "walk" ? (input.device === "keyboard" ? "D or → to walk" : "Move right to walk") : `${input.device === "keyboard" ? "Space or J" : "A"} ${read ? "to continue" : "to return to the title"}`;
+    endingHint.textContent = e.stage === "walk" ? (keyed() ? `${settings.both("right")} to walk` : "Move right to walk") : `${keyed() ? "Space" : input.glyph(0)} ${read ? "to continue" : "to return to the title"}`;
   }
 
   test.ending = renderEnding;
@@ -303,8 +310,8 @@ function start() {
       const [a,, x,,, dash] = input.glyphs;
       const keyboard = input.device === "keyboard";
       talkHint.textContent = talk.menu
-        ? (keyboard ? "↑/↓ choose · Space, J or Enter speak · Shift or Esc leave" : `Up/Down choose · ${a} speak · ${dash} leave`)
-        : (keyboard ? "Space, J, Enter or click continue · Shift or Esc leave" : `${a} or ${x} continue · ${dash} leave`);
+        ? (keyboard ? `↑/↓ choose · Space or Enter speak · ${keyFor("dash")} or Esc leave` : `Up/Down choose · ${a} speak · ${dash} leave`)
+        : (keyboard ? `Space, Enter or click continue · ${keyFor("dash")} or Esc leave` : `${a} or ${x} continue · ${dash} leave`);
     }
   }
 
@@ -317,12 +324,13 @@ function start() {
     // A Relic returned on the Ascent says so (5.4c).
     if ((game.returned ?? null) !== shownReturn) {
       shownReturn = game.returned ?? null;
-      if (shownReturn) roomLabel.textContent = `${shownReturn.name} returned · ${RETURNS[shownReturn.id]}`;
+      if (shownReturn) roomLabel.textContent = `${shownReturn.name} returned · ${RETURNS(keyFor)[shownReturn.id]}`;
     }
     if (input.device !== shownDevice) {
       shownDevice = input.device;
       const [jump,, attack,,, dash] = input.glyphs;
-      controls.textContent = shownDevice === "keyboard" ? keyboardHelp
+      controls.textContent = shownDevice === "keyboard"
+        ? `Move ${settings.both("left")} and ${settings.both("right")} · Jump ${keyFor("jump")} · Attack ${keyFor("attack")} · Pogo ${keyFor("down")} + ${keyFor("attack")} in air · Wall jump: ${keyFor("jump")} against a wall · Doors, ladders and talk ${settings.both("up")} · Dash ${keyFor("dash")} · Inventory ${keyFor("inventory")} · Menu Esc · Sound ${keyFor("sound")}`
         : `Move stick or D-pad · Jump ${jump} (also off walls) · Attack ${attack} · Pogo down + ${attack} · Stairs up · Dash ${dash} · Inventory ${input.glyphs[7]}`;
     }
     if (game.player.hp !== shownHealth) {
@@ -369,7 +377,7 @@ function start() {
   canvas.addEventListener("pointerdown", unlockAudio);
   prologueBox.addEventListener("click", () => { unlockAudio(); if (prologue && !prologue.title) prologue.press = true; canvas.focus({ preventScroll: true }); });
   titleButtons.forEach((button, i) => {
-    button.addEventListener("click", event => { event.stopPropagation(); unlockAudio(); if (prologue?.title) prologue.pick = i; canvas.focus({ preventScroll: true }); });
+    button.addEventListener("click", event => { event.stopPropagation(); unlockAudio(); if (prologue?.title && !pause) prologue.pick = i; canvas.focus({ preventScroll: true }); });
     button.addEventListener("pointerenter", () => { if (prologue?.title && !button.disabled) prologue.choice = i; });
   });
   pauseBox.addEventListener("click", event => { const row = event.target.closest("[data-pick]"); if (row && pause) pausePress.pick = Number(row.dataset.pick); });
@@ -385,25 +393,33 @@ function start() {
       else if (inventory.tabId === "armory") inventoryPress.confirm = true;
     }
   });
+  // A volume's panes take a click or a drag across them.
+  for (const type of ["pointerdown", "pointerover"]) pauseBox.addEventListener(type, event => {
+    const glass = event.target.closest("[data-to]");
+    if (!glass || !pause || (type === "pointerover" && event.buttons !== 1)) return;
+    const to = Number(glass.dataset.to), row = glass.closest("[data-pick]");
+    Object.assign(pausePress, { pick: Number(row.dataset.pick), to: type === "pointerdown" && to === 1 && settings.volume[pause.options[Number(row.dataset.pick)]] === 1 ? 0 : to });
+  });
+  const menuPress = code => MENU_KEYS[code] ?? MENU_ACTIONS[settings.action(code)];
   addEventListener("keydown", event => {
     if (inventory) {
-      // The arrows (or WASD) choose; Q/E turn the page; I or Esc closes.
-      const press = { KeyI: "close", Escape: "close", KeyQ: "prev", KeyE: "next", ArrowLeft: "left", KeyA: "left",
-        ArrowRight: "right", KeyD: "right", ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down",
-        Enter: "confirm", Space: "confirm", KeyJ: "confirm" }[event.code];
-      if (press || gameplayKeys.has(event.code)) event.preventDefault();
+      // The arrows or the keys that move choose; Q/E turn the page; its own key or Esc closes.
+      const press = event.code === "Escape" || settings.action(event.code) === "inventory" ? "close" : menuPress(event.code) ?? { KeyQ: "prev", KeyE: "next" }[event.code];
+      if (press || settings.key(event.code)) event.preventDefault();
       // A held ↑/↓ repeats; tabs and closing take one press each.
       if (press && !(event.repeat && press !== "up" && press !== "down")) inventoryPress[press] = true;
-      // In the Armory's slot choice, I closes the choice rather than the inventory.
-      if (event.code === "KeyV" && !event.repeat) toggleSound();
+      // In the Armory's slot choice, closing closes the choice rather than the inventory.
+      if (settings.action(event.code) === "sound" && !event.repeat) toggleSound();
       input.device = "keyboard";
       return;
     }
     if (pause) {
-      const press = { Escape: "cancel", ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down", Enter: "confirm", Space: "confirm", KeyJ: "confirm" }[event.code];
-      if (press || gameplayKeys.has(event.code)) event.preventDefault();
-      if (press && !event.repeat) pausePress[press] = true;
-      if (event.code === "KeyV" && !event.repeat) toggleSound();
+      const press = menuPress(event.code);
+      event.preventDefault();
+      if (pause.binding && !pause.pad) { if (!event.repeat) takeKey(event.code); return; }
+      const slide = (press === "left" || press === "right") && VOLUME_IDS.includes(pause.options[pause.choice]);
+      if (press && (!event.repeat || slide)) pausePress[press] = true;
+      if (settings.action(event.code) === "sound" && !press && !event.repeat) toggleSound();
       input.device = "keyboard";
       return;
     }
@@ -412,7 +428,7 @@ function start() {
       openPause();
       return;
     }
-    if (!prologue && !game.talk && event.code === "KeyI" && !event.repeat) {
+    if (!prologue && !game.talk && settings.action(event.code) === "inventory" && !event.repeat) {
       event.preventDefault();
       openInventory();
       return;
@@ -430,19 +446,20 @@ function start() {
       else game.talk.pick = Number(event.code.slice(5)) - 1;
       return;
     }
-    if (!gameplayKeys.has(event.code) || event.target instanceof HTMLButtonElement) return;
+    if (event.target instanceof HTMLButtonElement && !prologue) return;
+    input.menu = Boolean(prologue || game.talk || (game.ending && game.ending.stage !== "walk"));
+    const set = settings.key(event.code);
+    if (!set && !(input.menu && MENU_KEYS[event.code])) {
+      // For practice only: the views of the renderer, and starting the room again.
+      if (app || event.repeat || (event.code !== "KeyG" && event.code !== "KeyR")) return;
+      event.preventDefault();
+      if (event.code === "KeyG") game.view = VIEWS[(VIEWS.indexOf(game.view ?? "final") + 1) % VIEWS.length];
+      else reset();
+      return;
+    }
     event.preventDefault();
-    if (event.code === "KeyV") {
+    if (settings.action(event.code) === "sound") {
       if (!event.repeat) toggleSound();
-      return;
-    }
-    if (app && (event.code === "KeyG" || event.code === "KeyR")) return; // for practice only
-    if (event.code === "KeyG") {
-      if (!event.repeat) game.view = VIEWS[(VIEWS.indexOf(game.view ?? "final") + 1) % VIEWS.length];
-      return;
-    }
-    if (event.code === "KeyR") {
-      if (!event.repeat) reset();
       return;
     }
     unlockAudio();
@@ -488,7 +505,7 @@ function start() {
     // The art stays put when the title fades in over it.
     prologueBox.style.setProperty("--art-fade", prologue.title ? "1" : prologue.alpha.toFixed(3));
     if (prologue.title) {
-      const [choose, select] = input.device === "keyboard" ? ["↑ ↓", "Space"] : ["D-pad", "A"];
+      const [choose, select] = input.device === "keyboard" ? ["↑ ↓", "Space"] : ["D-pad", input.glyph(0)];
       const words = prologue.confirmNew ? `${select} again to start over · the saved game will be lost` : `${choose} choose · ${select} select`;
       if (titleHint.textContent !== words) { titleHint.textContent = words; titleHint.classList.toggle("asked", Boolean(prologue.confirmNew)); }
     }
@@ -499,7 +516,7 @@ function start() {
     const hintKey = `${input.device}:${prologue.confirmSkip}:${prologue.title}:${prologue.confirmNew}`;
     if (hintKey !== prologueShown.device) {
       prologueShown.device = hintKey;
-      const keys = input.device === "keyboard" ? ["Space or J", "Esc", "↑/↓"] : ["A", "B", "D-pad"];
+      const keys = keyed() ? ["Space", "Esc", "↑/↓"] : [input.glyph(0), input.glyph(1), "D-pad"];
       prologueHint.textContent = prologue.confirmNew ? `Press ${keys[0]} again to start over · the saved game will be lost`
         : prologue.title ? `${keys[2]} to choose · ${keys[0]} to select`
         : prologue.confirmSkip ? `Press ${keys[1]} again to skip · ${keys[0]} to continue` : `${keys[0]} to continue · ${keys[1]} to skip`;
@@ -540,10 +557,10 @@ function start() {
   }
 
   // The pause menu (5.13).
-  function openPause() {
-    if (pause || inventory || prologue || game.ending) return;
-    pause = new Pause({ story: Boolean(game.story), desktop: Boolean(desktop) });
-    pauseShown = ""; pausePress = {};
+  function openPause(page = "pause") {
+    if (pause || inventory || game.ending || (prologue && page !== "settings")) return;
+    pause = new Pause({ story: Boolean(game.story), desktop: Boolean(desktop), page });
+    pauseShown = ""; pausePress = {}; pauseSays = "";
     input.clear();
     pauseBox.hidden = false;
   }
@@ -562,45 +579,88 @@ function start() {
     else document.documentElement.requestFullscreen?.().catch(() => {});
   }
 
+  const actionName = id => ACTIONS.find(a => a.id === id).name.replace(/,.*| \(.*/, "");
+  // The key pressed for an action being set. Another action's key changes places with it, and that is said.
+  function takeKey(code) {
+    const id = pause.binding, was = settings.name(id);
+    if (code === "Escape") { pause.binding = null; pauseSays = ""; return; }
+    const done = settings.bind(id, code);
+    pauseSays = !done ? "That key can't be used. Press another, or Esc to cancel." : done.taken ? `${actionName(done.taken)} is now on ${settings.name(done.taken)}.` : "";
+    if (done) { pause.binding = null; shownDevice = null; shownTalk.device = null; if (was !== settings.name(id)) audio.play("swap"); }
+  }
+  function takeButton(button) {
+    const done = button === 9 ? {} : settings.bindPad(pause.binding, button);
+    pauseSays = !done ? "That button can't be used. Press another, or Menu to cancel." : done.taken ? `${actionName(done.taken)} is now on ${keyFor(done.taken)}.` : "";
+    if (done) { pause.binding = null; shownDevice = null; shownTalk.device = null; }
+  }
+
   function stepPause(now) {
-    for (const event of input.poll(now)) {
-      const press = { 9: "cancel", 1: "cancel", 0: "confirm", up: "up", down: "down" }[event];
+    const waiting = pause.binding, events = input.poll(now);
+    pause.pad = !keyed();
+    if (waiting) { if (input.raw !== null) { if (pause.pad) takeButton(input.raw); else pause.binding = null; } }
+    else for (const event of events) {
+      const press = { 9: "cancel", 1: "cancel", 0: "confirm", up: "up", down: "down", left: "left", right: "right" }[event];
       if (press) pausePress[press] = true;
     }
+    if (Object.keys(pausePress).length && !waiting) pauseSays = "";
     const chosen = pause.step(pausePress);
     pausePress = {};
     if (chosen === "resume") return closePause();
-    if (chosen === "sound") toggleSound();
+    if (chosen?.volume) setVolume(chosen);
+    if (chosen === "defaults") { settings.restoreControls(); settings.save(); shownDevice = null; pauseSays = "Controls restored to their defaults."; }
     if (chosen === "screen") toggleScreen();
     if (chosen === "title") { closePause(); return toTitle(); }
     if (chosen === "quit") return desktop.quit();
     renderPause();
   }
 
+  // A change is heard at once: the sound comes on if it was off, and the effects answer with one of their own.
+  function setVolume({ volume: id, by, to }) {
+    const moved = by ? settings.turn(id, by) : settings.set(id, to);
+    if (!audio.context) unlockAudio();
+    else if (audio.muted) { audio.setMuted(false); updateSound(); }
+    if (!moved) return;
+    audio.setVolumes(settings.volume);
+    if (id === "effects" || id === "master") audio.play("anvil");
+  }
+
   function renderPause() {
     placeDialogue();
-    const on = Boolean(audio.context) && !audio.muted, key = `${pause.choice}:${pause.asked}:${on}:${input.device}`;
-    if (key === pauseShown) return;
-    pauseShown = key;
-    pauseOptions.replaceChildren(...pause.options.map((id, i) => {
-      const li = document.createElement("li"), name = document.createElement("span");
-      li.append(name);
-      name.textContent = id === "sound" ? `Sound: ${on ? "on" : "off"}` : PAUSE_LABELS[id];
+    const { page, options } = pause, silent = !audio.context || audio.muted;
+    const shown = JSON.stringify([page, pause.choice, pause.asked, pause.binding, pauseSays, silent, input.device, settings.volume, settings.keys, settings.pad, Boolean(document.fullscreenElement)]);
+    if (shown === pauseShown) return;
+    pauseShown = shown;
+    pauseBox.dataset.page = page;
+    document.querySelector("#pause-title").textContent = { pause: "Paused", settings: "Settings", controls: "Controls" }[page];
+    document.querySelector("#pause-title").classList.toggle("reader-only", page === "pause");
+    const make = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+    const n = pause.actions.length;
+    pauseOptions.replaceChildren(...options.map((id, i) => {
+      const li = make("li"), loud = VOLUMES.find(([v]) => v === id), set = page === "controls" && i < n;
+      li.append(make("span", loud ? loud[1] : set ? ACTIONS.find(a => a.id === id).name : PAUSE_LABELS[id]));
+      if (loud) {
+        const glass = make("div", null, "panes"), v = settings.volume[id];
+        glass.setAttribute("role", "slider"); glass.setAttribute("aria-label", loud[1]); glass.setAttribute("aria-valuemin", "0"); glass.setAttribute("aria-valuemax", String(LOUD)); glass.setAttribute("aria-valuenow", String(v));
+        for (let k = 1; k <= LOUD; k++) { const one = make("i", null, k <= v ? "lit" : ""); one.dataset.to = k; glass.append(one); }
+        li.append(glass, make("b", v ? String(v) : "Off"));
+        li.classList.add("volume");
+      }
+      if (set) {
+        li.append(make("kbd", pause.binding === id ? (pause.pad ? "Press a button" : "Press a key") : keyed() ? settings.both(id) : keyFor(id)));
+        li.classList.add("set"); li.classList.toggle("waiting", pause.binding === id);
+        li.style.gridColumn = i < pause.half ? 1 : 2; li.style.gridRow = (i < pause.half ? i : i - pause.half) + 1;
+      } else if (page === "controls") { li.style.gridColumn = i - n + 1; li.style.gridRow = pause.half + 1; li.classList.add("foot"); }
       li.dataset.pick = i;
       li.classList.toggle("selected", i === pause.choice);
       return li;
     }));
-    pauseNote.textContent = pause.asked ? `Choose it again to leave.${game.story ? " You will wake where the game last saved." : ""}` : "";
-    const [a, b, x, y, lb, rb, rt, view] = input.glyphs;
-    const rows = input.device === "keyboard"
-      ? [["Move", "A/D or ←/→"], ["Jump", "Space, also off walls"], ["Attack", "J, with ↑ or ↓ to aim"], ["Technique", "K"], ["Dash", "Shift"], ["Focus", "Hold L to mend a Ward"], ["Guard", "U, with the Aegis"], ["Swap weapon", "Q"], ["Talk, enter", "↑ or W"], ["Inventory", "I"]]
-      : [["Move", "Stick or D-pad"], ["Jump", `${a}, also off walls`], ["Attack", `${x}, with Up or Down to aim`], ["Technique", `Tap ${y}`], ["Dash", rb], ["Focus", `Hold ${y} to mend a Ward`], ["Guard", `${rt}, with the Aegis`], ["Swap weapon", lb], ["Talk, enter", "Up"], ["Inventory", view]];
-    pauseKeys.replaceChildren(...rows.flatMap(([name, how]) => {
-      const dt = document.createElement("dt"), dd = document.createElement("dd");
-      dt.textContent = name; dd.textContent = how;
-      const pair = document.createElement("div"); pair.append(dt, dd);
-      return [pair];
-    }));
+    pauseNote.textContent = pause.asked === "defaults" ? "Choose it again to reset all controls." : pause.asked ? `Choose it again to leave.${game.story ? " You will wake where the game last saved." : ""}`
+      : pauseSays || (pause.binding ? `Press ${pause.pad ? "Menu" : "Esc"} to cancel.` : page === "settings" && silent ? `Sound is off. ${keyed() ? `Press ${keyFor("sound")} or change` : "Change"} a volume to turn it on.` : page === "controls" ? "Arrow keys, Space, Enter and Esc always work in menus." : "");
+    if (page === "controls" && pause.pad && !pauseSays && !pause.asked && !pause.binding) pauseNote.textContent = `Tap ${keyFor("technique")} for Technique, or hold it for Focus.`;
+    pauseKeys.hidden = page !== "pause";
+    const rows = [["Move", keyed() ? `${settings.name("left")}/${settings.name("right")} or ←/→` : "Stick or D-pad"], ["Jump", `${keyFor("jump")}, also off walls`], ["Attack", `${keyFor("attack")}, with ${keyed() ? `${settings.name("up")} or ${settings.name("down")}` : "Up or Down"} to aim`], ["Technique", keyed() ? keyFor("technique") : `Tap ${keyFor("technique")}`], ["Dash", keyFor("dash")],
+      ["Focus", `Hold ${keyFor("focus")} to mend a Ward`], ["Guard", `${keyFor("guard")}, with the Aegis`], ["Swap weapon", keyFor("swap")], ["Talk, enter, climb", keyed() ? settings.both("up") : "Up"], ["Inventory", keyFor("inventory")]];
+    pauseKeys.replaceChildren(...rows.map(([name, how]) => { const pair = make("div"); pair.append(make("dt", name), make("dd", how)); return pair; }));
   }
 
   // Wards and Soul in the frame's corner (5.13); away while someone speaks, in the endings and in captures.
@@ -756,7 +816,16 @@ function start() {
     if (!verify && frameAt !== null) smoother.measure(now - frameAt);
     frameAt = now;
     renderHud();
-    if (prologue) { audio.setScene("title"); stepPrologue(now); lastNow = now; return; }
+    if (prologue) {
+      audio.setScene("title");
+      if (pause) stepPause(now);
+      else {
+        stepPrologue(now);
+        if (prologue?.settings) { prologue.settings = false; openPause("settings"); }
+      }
+      lastNow = now;
+      return;
+    }
     // Each room with a bed plays it; the hub has its occasional music, and a Keeper his theme from
     // his reveal until he falls.
     const hub = HUB_ROOMS.includes(game.room.id);

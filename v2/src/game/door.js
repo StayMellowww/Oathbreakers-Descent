@@ -71,16 +71,17 @@ export function greatDoorAt(room, player) {
 const list = names => names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
 
 // Up at the shut Door (open, Up goes through it: rooms.js): what it is and how far the Vessel has come, said plainly.
+const NUMBER = ["None", "One", "Two", "Three", "Four", "Five", "Six", "All"];
 export function doorConversation(game) {
   const { sockets, locks, lit } = doorState(game);
   const broken = locks.size, held = RELICS.filter(r => sockets.has(r.id)).length;
   const pages = ["The Great Door. The Reliquary Ring is set across the seam of its two leaves, and seven locks on the Ring chain them shut, one for each Keeper."];
   if (!broken) pages.push("None of the locks is broken yet. A lock breaks when its Keeper dies.");
-  else if (broken < 7) pages.push(`${broken} of the seven locks ${broken === 1 ? "is" : "are"} broken: ${list([...locks].sort().map(w => `${KEEPER_NAMES[w]}'s`))}. ${7 - broken} still hold.`);
+  else if (broken < 7) pages.push(`${NUMBER[broken]} of the seven locks ${broken === 1 ? "is" : "are"} broken: ${list([...locks].sort().map(w => `${KEEPER_NAMES[w]}'s`))}. ${NUMBER[7 - broken]} still ${broken === 6 ? "holds" : "hold"}.`);
   else pages.push("All seven locks are broken.");
   pages.push(lit.size
     ? `Over the door, the medallion${lit.size === 1 ? "" : "s"} of ${list([...lit].sort().map(w => SIN_NAMES[w]))} burn${lit.size === 1 ? "s" : ""}. The others are dark.`
     : "Over the door, seven medallions are dark, one for each Sin.");
-  pages.push(held ? `${held} of the Ring's seven sockets ${held === 1 ? "holds" : "hold"} a Relic.` : "The Ring's seven sockets are empty.");
+  pages.push(held ? `${NUMBER[held]} of the Ring's seven sockets ${held === 1 ? "holds" : "hold"} a Relic.` : "The Ring's seven sockets are empty.");
   return { name: "The Great Door", title: "Seven locks", silent: true, pages, topics: [] };
 }

@@ -110,14 +110,14 @@ export function beyondChecks() {
       assert.equal(line.includes("has not signed"), signed < found, line);
       assert.equal(/hidden/.test(line), found < 7, line);
       assert(line.includes("Choir Gallery"), "It says where Roland is");
-      if (found > signed && signed) assert(line.includes(`not signed ${found - signed} of them`), line);
+      if (found > signed && signed) assert(line.includes(`not signed ${["none", "one", "two", "three", "four", "five", "six"][found - signed]} of them`), line);
     }
     records++;
   }
   // Read in play, the words speak from this campaign, and the gate says it is shut.
   const reader = story("door-hall", 956, 240, { pages: [0, 1, 2], presented: [0] }).g;
   const read = (room, door, x) => { reader.travel({ to: room, door }); still(reader, 20); reader.player.place(x, reader.player.feet === 176 ? 296 : reader.player.feet); still(reader, 3); still(reader, 1, { up: true }); still(reader, 1); assert(reader.talk, `Up reads at ${x} in ${room}`); return [reader.talk.page, ...reader.talk.queue].join(" "); };
-  assert(read("door-passage", 1, 600).includes("Roland has not signed 2 of them"), "The words count this campaign's pages");
+  assert(read("door-passage", 1, 600).includes("Roland has not signed two of them"), "The words count this campaign's pages");
   reader.talk.closed = true; still(reader, 2); reader.campaign.vespera = "dead"; // nobody guards it now (5.5)
   assert(read("gate-hall", 1, GATE.x).includes("breathing"), "The gate can be read");
   return { runback, records };

@@ -153,7 +153,7 @@ export class Saves {
   // Write a validated copy of the record, keeping the one it replaces as the previous copy.
   // A revision mismatch means another tab saved in between: refuse rather than overwrite.
   write(record) {
-    if (!this.store) return { ok: false, reason: "no storage" };
+    if (!this.store) return { ok: false, reason: "Saving is blocked in this browser." };
     const next = validate(structuredClone({ ...record, recovered: undefined }));
     delete next.recovered;
     let current = null;

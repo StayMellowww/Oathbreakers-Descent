@@ -1135,3 +1135,5 @@
 - Painted the finale's floors, shrine, arches, blade launcher and walkers; generated four betrayal pictures; built three candidate Relic pages behind `?relics`.
 - The great window is the Relic page (`greatWindow` in `ui-art.js`); removed the other candidates and `?relics`. Remade the betrayal panel.
 - The betrayal panel is C2: the seven uncorrupted, as silhouettes, with Aurelia the angel and Vorag the guardian beast.
+- Settings (`settings.js`): four volumes and rebinding of keys and pad buttons, from the pause menu and the title; hints follow the bindings. Ladders (`player.js`, `ladder-art.js`) with a `climb` pose, the first at Maelis's balcony. Boss name cards redrawn; the Archbishop is Dantalion on screen. Guard's pad label corrected from RT to LT.
+- Read every line of player text for grammar and clarity; rewrote menu notes, Relic and weapon descriptions, counts and slips; British spelling throughout. Took the last line off Dantalion's card.

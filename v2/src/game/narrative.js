@@ -130,13 +130,13 @@ export const ASK = {
   vespera: [
     ["Who are you?", "Vespera. I fought in the war against the Abyss, long before they stitched you. Now I keep this perch. That is all I will tell the Church's Vessel.", v => !opened(v)],
     ["Who are you?", "An archangel of that war. Divine law binds me to the Office of the Church, whoever holds it. I cannot disobey it. That is my collar, and it is why I spoke so little to you.", opened],
-    ["The Great Door", "Seven locks hold the Great Door at the foot of the lift, and the Keepers are the locks. Each one you kill breaks one. The Church tells that to everyone."],
+    ["The Great Door", "Seven locks hold the Great Door at the foot of the lift, and the Keepers are the locks. Each one you kill breaks one. The Church tells everyone that."],
     ["The Archbishop", "I will not speak of His Eminence to his own sworn Vessel. Whatever I tell you, I tell him. Come back when you are less his.", v => !opened(v)],
     ["The Archbishop", "He is no man. A demon of the Abyss took his throne during the war and wore the Church like a robe. Seven heroes found him out and tore his seven Sins from him. He sealed them away, and himself with them.", opened],
     ["My collar", "If anyone proved he never truly held the Office, the law would have nothing left to hold me by. It would take a witness the Church cannot dismiss. One of its own.", v => opened(v) && (v.k >= 4 || v.p >= 4)],
   ],
   cassian: [
-    ["Who are you?", "Brother Cassian, smith. I made your body on His Eminence's standing edict. You're not the first I made. Mind you're the first to come back up."],
+    ["Who are you?", "Brother Cassian, smith. I made your body on His Eminence's standing edict. You're not the first I made. Mind, you're the first to come back up."],
     ["The Relics", "Seven Relics, each tuned like a fork to one Keeper's seal. Impale one at its arch and the seal rings open. It takes Church plate off you, mind, and you'll be weaker for it."],
     ["The Keepers", "Seven traitors, sealed in the wings with what they did. That's what the edict says, and I don't argue with edicts. I make what they ask for.", v => v.k < 4],
     ["The Keepers", "I called them traitors because the edict did. You've been down there four times now. You tell me what they are.", v => v.k >= 4],

@@ -321,7 +321,7 @@ export function malakorInit(a) {
 // The line he speaks, kneeling (shown under the frame after the kneel lands).
 export const MALAKOR_LAST_LINE = "So the Church finally sent someone to finish the job I started.";
 
-export const CARD_TICKS = 150, LINE_DELAY = 70;
+export const CARD_TICKS = 150, SHORT_CARD = 100, LINE_DELAY = 70;   // the short one when the last fight is begun again
 // What the boss frame shows this tick (main.js draws it in the DOM): nothing before the turn, the
 // name card for 150 ticks from the glare, the bar while he fights, and his line once he kneels.
 export function bossFrame(game) {
@@ -329,11 +329,11 @@ export function bossFrame(game) {
   const a = game.room.actors?.find(x => x.spec.frame);
   if (!a) return null;
   if (a.spent || game.ending || (a.kind === "vespera" && a.state === "defeated" && (game.talk || a.timer > 900))) return null;
-  const { name, title } = a.spec.frame, line = a.spec.frame.line;
+  const { name, title, over = null, grand = false } = a.spec.frame, line = a.spec.frame.line;
   // Vespera (5.5) speaks while she fights, before her name is shown, and once she is freed.
   if (a.state === "freed") return a.timer > 540 ? null : { mode: "line", name, title, fill: 0, overheated: false, line: a.freeLine };
   if (a.state === "freeing" || (!a.revealed && a.say)) return { mode: "line", name, title, fill: 0, overheated: false, line: a.say };
   if (a.state === "defeated") return game.tick - a.defeatedAt >= LINE_DELAY ? { mode: "line", name, title, fill: 0, overheated: false, line } : { mode: "bar", name, title, fill: 0, overheated: true };
   if (!a.revealed || a.state === "let") return null;
-  return { name, title, high: a.kind === "nehushtar", ...(a.say ? { line: a.say } : {}), mode: game.tick - a.revealed < CARD_TICKS ? "card" : "bar", fill: Math.max(0, a.hp / a.maxHp), overheated: a.phase >= 2 };
+  return { name, title, over, grand, wing: a.spec.wing ?? game.room.wing ?? null, ...(a.say ? { line: a.say } : {}), mode: game.tick - a.revealed < (a.long ? SHORT_CARD : CARD_TICKS) ? "card" : "bar", fill: Math.max(0, a.hp / a.maxHp), overheated: a.phase >= 2 };
 }

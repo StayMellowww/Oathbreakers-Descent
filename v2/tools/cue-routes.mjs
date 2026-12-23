@@ -15,7 +15,7 @@ import { Practice } from "../src/game/practice.js";
 import { malakorBot } from "./malakor-routes.mjs";
 
 // Cues audio.js voices outside FOLEY (the Milestone 1-2 voices and the recorded effects).
-const EARLIER = ["blade", "anvil", "quill", "door", "land", "bell", "altar", "whip", "clang", "armor", "fell", "parry", "focus", "step", "swap", "kick", "jump", "flap", "wall", "splash", "organ"];
+const EARLIER = ["blade", "anvil", "quill", "door", "land", "bell", "altar", "whip", "clang", "armor", "fell", "parry", "focus", "step", "swap", "kick", "jump", "flap", "rung", "wall", "splash", "organ"];
 
 function emitted() {
   const dir = new URL("../src/game/", import.meta.url), names = new Set();

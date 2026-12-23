@@ -252,6 +252,7 @@ async function capture() {
     // Narthex hub rooms: the third field is the staged room, x and feet (see verification.js).
     ["west-forge", "West Walk: Cassian's forge station and the floating slab", "hub:west-walk:560:296"],
     ["west-balcony", "West Walk: Maelis's confessional balcony and the lancet tower", "hub:west-walk:120:152"],
+    ["west-ladder", "West Walk: the Vessel on Maelis's ladder", "hub:west-walk:318:296:climb:t44"], ["west-ladder-2", "Half a rung higher", "hub:west-walk:318:296:climb:t49"], ["west-landing", "Her landing", "hub:west-walk:318:152"],
     ["west-terrace", "West Walk: the stair terrace by the Ring door", "hub:west-walk:900:224"],
     ["east-door", "East Walk: the Ring door on the entry terrace", "hub:east-walk:60:224"],
     ["east-bridge", "East Walk: the water bridge and Lust's arch", "hub:east-walk:380:288"],

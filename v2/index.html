@@ -42,6 +42,7 @@
           <div id="title-options">
             <button type="button" data-option="new">New Game</button>
             <button type="button" data-option="continue" disabled>Continue</button>
+            <button type="button" data-option="settings">Settings</button>
           </div>
           <p id="title-hint" aria-live="polite"></p>
         </div>
@@ -60,6 +61,8 @@
         <p id="inventory-hint"></p>
       </div>
       <div id="boss" aria-live="polite" hidden>
+        <div id="boss-emblem" class="ornament"></div>
+        <p id="boss-over"></p>
         <p id="boss-name"><span>Malakor</span> <small>The Iron Executioner</small></p>
         <div id="boss-bar" role="progressbar" aria-label="Malakor's health" aria-valuemin="0" aria-valuemax="100"><i id="boss-loss"></i><i id="boss-fill"></i></div>
       </div>
@@ -75,7 +78,7 @@
     <footer>
       <p id="room" aria-live="polite"></p>
       <p id="masks"></p>
-      <p id="controls">Move A/D or ←/→ · Jump Space · Attack J · Pogo ↓ + J in air · Wall jump: Space against a wall · Stairs and talk ↑/W · Dash Shift · Inventory I · Menu Esc · Sound V</p>
+      <p id="controls"></p>
     </footer>
   </main>
   <script type="module" src="./src/main.js"></script>

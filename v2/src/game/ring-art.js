@@ -235,7 +235,7 @@ export function solids(rect, room, lips) {
     rect(lip.x, lip.y, lip.w, 2, STONE.lip, { z: 0.2, o: 1, ny: -0.85 });
     rect(lip.x, lip.y + 2, lip.w, 1, STONE.lipShade, { z: 0.2, o: 1, ny: -0.4 });
   }
-  for (const [i, shelf] of room.map.shelves.entries()) slab(rect, shelf, { seed: i });
+  for (const [i, shelf] of room.map.shelves.entries()) if (!shelf.timber) slab(rect, shelf, { seed: i });
 }
 
 // A low wrought-iron fence on the deck behind the Ring (owner request): rails, spear-tipped bars

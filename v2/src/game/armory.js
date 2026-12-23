@@ -1,4 +1,4 @@
-import { WINGS_RISE, capsule, circle, rect, scaleLegacy as px, sector } from "../engine/physics.js";
+import { capsule, circle, rect, scaleLegacy as px, sector } from "../engine/physics.js";
 
 // Dash: three freeze ticks, then twelve ticks at the dash speed (docs/reference/emberwick.md).
 export const DASH_FREEZE = 3;
@@ -36,13 +36,13 @@ export const WEAPONS = [
 ];
 
 export const RELICS = [
-  { id:"censer", name:"Censer of Wrath", loss:"Third-hit ember burst" },
-  { id:"wings", name:"Wings of Pride", loss:`${Math.round(WINGS_RISE)} px second jump` },
-  { id:"chalice", name:"Chalice of Gluttony", loss:"+1 Ward Focus echo" },
-  { id:"aegis", name:"Aegis of Sloth", loss:"Timed frontal guard" },
-  { id:"crown", name:"Gilded Crown of Greed", loss:"Delayed +3 Soul tithe" },
-  { id:"veil", name:"Veil of Envy", loss:"Shadow dash and its invulnerable window" },
-  { id:"lantern", name:"Lantern of Lust", loss:`~${Math.round(LANTERN_RADIUS)} px personal light` },
+  { id:"censer", name:"Censer of Wrath", loss:"a burst of embers on every third hit" },
+  { id:"wings", name:"Wings of Pride", loss:"a second jump in the air" },
+  { id:"chalice", name:"Chalice of Gluttony", loss:"one more Ward from every Focus" },
+  { id:"aegis", name:"Aegis of Sloth", loss:"a timed guard against blows from the front" },
+  { id:"crown", name:"Gilded Crown of Greed", loss:"3 more Soul a moment after you strike" },
+  { id:"veil", name:"Veil of Envy", loss:"a shadow dash that nothing can hurt" },
+  { id:"lantern", name:"Lantern of Lust", loss:"a light around you in the dark" },
 ];
 
 const radians = deg => deg * Math.PI / 180;

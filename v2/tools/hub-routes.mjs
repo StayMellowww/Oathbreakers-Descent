@@ -115,6 +115,15 @@ export function hubRoute() {
   mark("West Walk arrival", "west-walk", 224, 912);
   descend(600, 296); walk(600);
   mark("Cassian's forge station", "west-walk", 296, 600);
+  // Maelis's ladder: up it, off the top, down it again from the landing, and off it with a jump halfway.
+  const ladder = (dir, feet) => { for (let i = 0; i < 260 && !(d.game.player.b.grounded && Math.abs(d.game.player.feet - feet) < 1e-6 && i > 4); i++) input(1, 0, { [dir]: true }); };
+  walk(318); ladder("up", 152); mark("Maelis's landing by the ladder", "west-walk", 152, 318);
+  ladder("down", 296); mark("The hall floor by the ladder", "west-walk", 296, 318);
+  for (let i = 0; i < 50; i++) input(1, 0, { up: true });
+  assert(d.game.player.ladder, "Halfway up, the Vessel is on the ladder");
+  const high = d.game.player.feet; input(30, 0); assert.equal(d.game.player.feet, high, "It holds still when nothing is pressed");
+  input(1, 1, { jump: true }); assert(!d.game.player.ladder && d.game.player.b.vy < 0 && d.game.player.b.vx > 0, "Jump springs off it");
+  for (let i = 0; i < 200 && !d.game.player.b.grounded; i++) input(1, 0);
   walk(300);
   wallClimb(-1, 152);
   mark("Pier top by wall jumps", "west-walk", 152);

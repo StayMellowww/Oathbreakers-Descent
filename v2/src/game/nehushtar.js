@@ -255,7 +255,9 @@ export function nehushtarThink(a, game) {
 }
 // Which part of his theme plays (5.11): it lifts as the seven take hold of him, and stops when they hold him still.
 export const nehushtarTheme = a => (["held", "let"].includes(a.state) ? ":hush" : a.phase >= 4 && (a.state !== "broken" || a.timer >= 60) ? ":lift" : "");
-export const NEHUSHTAR_FRAME = { name: "Nehushtar", title: "Who Sat in the Throne", line: null };
+// He is called Dantalion (owner, 2026-12-22): the duke of many faces, who knows every thought and can wear any likeness.
+// "Nehushtar" was his working name and stays in the code, the files and the sounds.
+export const NEHUSHTAR_FRAME = { name: "Dantalion", over: "The Duke of Many Faces", title: "", line: null, grand: true };
 export function nehushtarInit(a) {
   const up = a.spawn.feet > 1000;   // on the six stones: the fight from its fourth phase
   Object.assign(a, { state: up ? "rise" : "dormant", timer: 0, x0: MID, y0: F - N.up, phase: up ? 4 : 1, opener: 0, last: null, told: [], moves: [], spells: [], next: null, seed: 1, cuts: [], seenHp: a.hp, coinAt: -999, staggered: false, staggers: 0, say: null, long: 0, revealed: up ? -1000 : 0 });

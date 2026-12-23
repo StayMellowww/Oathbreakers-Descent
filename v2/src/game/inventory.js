@@ -9,7 +9,7 @@ import { caps, lostRelics } from "./progression.js";
 
 export const TABS = [
   { id: "relics", label: "Relics" },
-  { id: "armory", label: "Armory" },
+  { id: "armory", label: "Armoury" },
   { id: "records", label: "Records" },
 ];
 
@@ -24,7 +24,7 @@ const RELIC_LORE = [
   "A small tooth rattles among the coals. The censer was already old when the tooth was new.",
   "Each feather bears the initials of the novice who combed it. The last row was finished in a child's hand.",
   "The inner lip is marked in spoonfuls. Someone blew on each measure before bringing it to the mouth.",
-  "Under the velvet grip the armorer found a shopping list. Eggs, lye, something sweet for the invalid upstairs.",
+  "Under the velvet grip the armourer found a shopping list. Eggs, lye, something sweet for the invalid upstairs.",
   "Seven rents were raised to pay for the gilding. The gold leaf left over would scarcely cover a thumbnail.",
   "At her fitting the bride asked for a mirror. Six women held their breath while the seventh looked.",
   "A curl of hair lies under the wick. Whenever it caught, an old woman three streets away would wake.",
@@ -32,14 +32,14 @@ const RELIC_LORE = [
 
 const ARCHETYPES = ["Oathblade", "Chain-Whip", "Dual Blades", "Greatsword", "Bell-Staff", "Chakram", "Twin-Spear", "Scythe"];
 const WEAPON_TEXT = [
-  ["Balanced slash, 6 Soul on primary contact. Technique fires a seal splinter.", "The blade was measured from a sleeping child's elbow to its fingertip. For many winters the sword was longer than the arm."],
+  ["Balanced slash, 6 Soul. Technique fires a seal splinter.", "The blade was measured from a sleeping child's elbow to its fingertip. For many winters the sword was longer than the arm."],
   ["Long jointed sweep, 5 Soul. Technique lashes the chain out and draws it back.", "Five links are smooth from handling. The butcher counted them whenever somebody asked him to begin."],
-  ["Paired cuts, 4 Soul once per primary. Technique throws two angled feathers.", "Aurelia trimmed the quills herself. An uneven pair had once made a choirboy fly in circles till dusk."],
+  ["Paired cuts, 4 Soul for the pair. Technique throws two angled feathers.", "Aurelia trimmed the quills herself. An uneven pair had once made a choirboy fly in circles till dusk."],
   ["Heavy cleave, 9 Soul. Blows that land fill the groove along the blade; being struck spills it. At 9 the mouth lights, and the Technique's bite restores 1 Ward.", "Along the fuller run the little grooves of milk teeth. The beast below never chewed. It only swallowed, and kept count."],
   ["Narrow thrust, 7 Soul. Technique sends a wave along a continuous floor.", "The bell was dug from a plague field. Its clapper is wrapped in the hem of a dress to let the burial parties sleep."],
   ["Close circular sweep, 6 Soul. Technique throws the chakram, which strikes going out and coming back.", "A widow worked a file through the coin's soft center. She posted the shavings to the mint in lieu of tax."],
-  ["Pierce forward for 6 Soul. A shadow repeats the thrust 0.35 seconds later from its original position.", "Syrinx kept the shadow of her first spear when the shaft was broken. In damp weather it still smells of ash wood."],
-  ["Hooked sweep, 7 Soul. Technique lights a ring of fire on nearby floor that burns three times.", "The blade comes away warm from the grindstone. Ignis used to wrap it in a towel and leave it at the foot of a sickbed."],
+  ["Pierce forward for 6 Soul. A shadow repeats the thrust from the same spot 0.35 seconds later.", "Syrinx kept the shadow of her first spear when the shaft was broken. In damp weather it still smells of ash wood."],
+  ["Hooked sweep, 7 Soul. Technique lights a ring of fire on the floor nearby that burns three times.", "The blade comes away warm from the grindstone. Ignis used to wrap it in a towel and leave it at the foot of a sickbed."],
 ];
 
 const REMEMBRANCES = [
@@ -59,8 +59,8 @@ const speed = w => 60 / (w.frames[0] + w.frames[1] + w.frames[2]);
 const best = f => Math.max(...WEAPONS.map(f));
 function measures(w) {
   return [
-    { label: "Reach", value: w.range / best(x => x.range), text: `${Math.round(w.range)} px` },
-    { label: "Speed", value: speed(w) / best(speed), text: `${speed(w).toFixed(1)} strikes/s` },
+    { label: "Reach", value: w.range / best(x => x.range), text: String(Math.round(w.range)) },
+    { label: "Speed", value: speed(w) / best(speed), text: `${speed(w).toFixed(1)} a second` },
     { label: "Pogo lift", value: w.pogo / best(x => x.pogo), text: `×${w.pogo.toFixed(2)}` },
     { label: "Soul gain", value: w.soul / best(x => x.soul), text: `${w.soul} Soul` },
   ];
@@ -105,8 +105,8 @@ export function entries(tab, state, campaign) {
     return {
       id: relic.id, icon: `relic-${relic.id}`, title: relic.name, kind: "Sacred Relic",
       status: given ? `Impaled · ${gate.sin} arch` : stripped ? "Stripped (practice)" : "Worn",
-      effect: given ? `Lost: ${relic.loss}.`
-        : `Grants: ${relic.loss}. Impaled at an arch's altar, it rings that Keeper's seal open and the gift is lost.`,
+      effect: given ? `You gave up ${relic.loss}.`
+        : `Grants ${relic.loss}. Impale it at an arch's altar and that Keeper's seal rings open, but the gift is lost.`,
       note: stripped ? "The practice build takes it off the Vessel to train the routes without it. In the story it is still unspent." : null,
       lore: RELIC_LORE[i],
     };
@@ -129,8 +129,8 @@ export function entries(tab, state, campaign) {
     })),
     ...campaign.kills.map(i => ({
       id: `R${i + 1}`, icon: "remembrance", title: REMEMBRANCES[i][0], kind: `${KEEPERS[i].name}'s Remembrance`,
-      status: state.spent?.[i] === "weapon" ? "Forged" : state.spent?.[i] === "ember" ? "Consumed" : "Unspent",
-      effect: `Cassian can forge it into the ${WEAPONS[i + 1].name}, or it can be consumed for +2 maximum Soul.`, lore: REMEMBRANCES[i][1],
+      status: state.spent?.[i] === "weapon" ? "Forged" : state.spent?.[i] === "ember" ? "Burned" : "Unspent",
+      effect: `Cassian can forge it into the ${WEAPONS[i + 1].name}, or burn it for 2 more maximum Soul.`, lore: REMEMBRANCES[i][1],
     })),
   ];
 }

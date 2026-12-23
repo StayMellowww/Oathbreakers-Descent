@@ -278,7 +278,7 @@ export function supportShelves(rect, room, chainFn, walls = []) {
   };
   const backed = (x, y) => walls.some(([x0, x1, bottom]) => x >= x0 - 12 && x <= x1 + 12 && y < bottom);
   const m = { z: 0.2, o: 1 };
-  for (const [i, s] of runs(room.map.shelves).entries()) {
+  for (const [i, s] of runs(room.map.shelves.filter(s => !s.timber)).entries()) {
     const row = s.y / 8, left = solid(s.x / 8 - 1, row), right = solid((s.x + s.w) / 8, row);
     for (let cx = s.x + 10; cx < s.x + s.w - 6; cx += 20) {
       if (!backed(cx, s.y)) continue;

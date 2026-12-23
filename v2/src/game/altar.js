@@ -30,7 +30,7 @@ export const REMEMBRANCE_NAMES = ["The Fifth Link", "The Low Note", "Supper Toke
 // What each Relic gives, in plain words for the altar's confirmation (armory.js keeps the
 // measured figures for the inventory).
 const GIFT = {
-  censer: "the ember burst on every third hit", wings: "the second jump", chalice: "the Ward that Focus gives back",
+  censer: "the ember burst on every third hit", wings: "the second jump", chalice: "the second Ward that each Focus mends",
   aegis: "the timed guard in front of you", crown: "the extra Soul each strike brings", veil: "the shadow dash", lantern: "the light you carry",
 };
 

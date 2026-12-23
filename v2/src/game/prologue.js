@@ -11,9 +11,9 @@ export const PROLOGUE = [
   { art: "aftermath", text: "For an age, Heaven and Hell made war upon the world. Mankind's armies fell, and the fields burned as ever more demons climbed from the Abyss to meet them." },
   { art: "reliquary", text: "The survivors fled across the last bridge to the Grand Reliquary, mankind's final stronghold, and the Church stood between them and the dark. At its head stood His Eminence, the Archbishop." },
   { art: "miracle", text: "Then came the miracle. Light broke from the heavens above the Reliquary, and under the Archbishop's banners mankind marched out again, the angels beside them. The demons were driven back into the Abyss." },
-  { art: "victory", text: "The war was won. As the last fires burned down, the people knelt before the Reliquary and called him their saviour, and its bells rang for a year." },
+  { art: "victory", text: "The war was won. As the last fires burned down, the people knelt before the Reliquary and called him their saviour, and the bells rang for a year." },
   { art: "betrayal", text: "Then seven of his champions turned traitor. Ten years ago, corrupted by the very Sins they had sworn to fight, they struck at His Eminence in his own sanctum and sealed him behind the Great Door." },
-  { art: "wings", text: "The seven hid themselves in seven wings below, behind seven doors, each sealed with their own sin: Wrath, Pride, Gluttony, Sloth, Greed, Envy and Lust. Their followers were put in chains, as traitors must be." },
+  { art: "wings", text: "The seven hid themselves in seven wings below, behind seven doors, each sealed with its own Sin: Wrath, Pride, Gluttony, Sloth, Greed, Envy and Lust. Their followers were put in chains, as traitors must be." },
   { art: "vessel", text: "While the seven live, the Door stays shut. So Brother Cassian, the Church's smith, was commanded to build a servant that could walk where no mortal could: a saint of black linen and salt, strung on his frame among his notes. A Vessel." },
   // The closing charge sits centred over the Vessel starting down into the Abyss, where the game
   // begins (the owner's final-card mockup).
@@ -23,7 +23,7 @@ export const PROLOGUE = [
 export const FADE_MS = 900;      // each panel fades in over this long
 export const FINAL_MS = 1600;    // the closing charge fades in slower
 export const TITLE_MS = 1200;    // the title and its menu fade in over the clean descent art
-export const TITLE_OPTIONS = ["new", "continue"];
+export const TITLE_OPTIONS = ["new", "continue", "settings"];
 
 // After the closing charge the prologue becomes the title screen: the descent art without its
 // shade, the game's title, and New Game / Continue. Skipping the prologue lands here too.
@@ -32,7 +32,7 @@ export const TITLE_OPTIONS = ["new", "continue"];
 export class Prologue {
   constructor(panels = PROLOGUE, { title = false, canContinue = false } = {}) {
     Object.assign(this, { panels, index: 0, age: 0, done: false, instant: false, press: false, skip: false, confirmSkip: false,
-      title: false, choice: 0, pick: null, result: null, canContinue, confirmNew: false });
+      title: false, choice: 0, pick: null, result: null, canContinue, confirmNew: false, settings: false });
     if (title) this.toTitle();
   }
 
@@ -78,6 +78,7 @@ export class Prologue {
     if (!confirm) return;
     if (this.alpha < 1) { this.age = this.fade; return; }
     const option = TITLE_OPTIONS[this.choice];
+    if (option === "settings") { this.settings = true; this.confirmNew = false; return; }   // main.js opens them and clears this
     if (option === "continue" && !this.canContinue) return;
     if (option === "new" && this.canContinue && !this.confirmNew) { this.confirmNew = true; return; }
     this.result = option;

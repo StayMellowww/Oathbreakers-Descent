@@ -210,7 +210,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       player.b.facing = 1;
       // Each stage starts with the shrines cold: a shrine lit by an earlier stage would carry over.
       if (!game.story) { game.kindled = new Set(); game.kindledAt = null; game.shrine = null; }
-      for (let i = 0; i < ticks; i++) game.step({ move: 0 });
+      for (let i = 0; i < ticks; i++) game.step({ move: 0, up: flags.includes("climb") });
       // foe-<state>-<timer>: run on, the Vessel still and kept whole, to that tick of the room's enemy.
       const foe = flags.find(f => f.startsWith("foe-"))?.split("-");
       if (foe) {

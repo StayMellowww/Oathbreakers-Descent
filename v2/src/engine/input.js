@@ -1,36 +1,48 @@
 const keys={KeyJ:"attack",KeyK:"technique",KeyQ:"swap",KeyU:"guard",ShiftLeft:"dash",ShiftRight:"dash",KeyC:"art",KeyM:"miracle"};
-const labels={
-  xbox:["A","B","X","Y","LB","RB","RT","View"],
-  ps:["Cross","Circle","Square","Triangle","L1","R1","R2","Share"],
-  switch:["B","A","Y","X","L","R","ZR","−"],
+const MENU_KEYS=new Set(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","Space"]);
+// Every button's name, by its place on a standard pad.
+const buttons={
+  xbox:["A","B","X","Y","LB","RB","LT","RT","View","Menu","LS","RS"],
+  ps:["Cross","Circle","Square","Triangle","L1","R1","L2","R2","Share","Options","L3","R3"],
+  switch:["B","A","Y","X","L","R","ZL","ZR","−","+","LS","RS"],
 };
 const family=id=>/057e|nintendo|switch|joy-con/i.test(id)?"switch":
   /054c|dualsense|dualshock|playstation|wireless controller/i.test(id)?"ps":"xbox";
 export class Input {
-  constructor(read=()=>navigator.getGamepads?.()??[]){
-    this.read=read;this.device="keyboard";this.pads=new Map();this.selected=null;
+  // `settings` (settings.js) says what each key and button does; without it they do what they do by default.
+  constructor(read=()=>navigator.getGamepads?.()??[],settings=null){
+    this.read=read;this.settings=settings;this.raw=null;this.menu=false;this.down=new Map();this.device="keyboard";this.pads=new Map();this.selected=null;
     this.held=new Set();this.edges=new Set();this.jumpHeld=false;this.northSince=null;this.focus=false;
     this.padHeld=new Set();this.padEdges=[];
   }
   clear(){
-    this.held.clear();this.edges.clear();this.padHeld.clear();this.padEdges.length=0;this.jumpHeld=false;
+    this.held.clear();this.down.clear();this.edges.clear();this.padHeld.clear();this.padEdges.length=0;this.jumpHeld=false;
     this.northSince=null;this.focus=false;
   }
-  keyboard(code,down,repeat=false){
-    if(!down){this.held.delete(code);return;}
+  keyboard(pressed,down,repeat=false){
+    // In a menu or a talk the arrows and Space always do what they say, whatever they are set to in play.
+    const was=this.down.get(pressed);if(was)this.held.delete(was);
+    if(!down){this.down.delete(pressed);return;}
+    const code=this.settings&&!(this.menu&&MENU_KEYS.has(pressed))?this.settings.key(pressed):pressed;if(!code)return;
+    this.down.set(pressed,code);
     this.device="keyboard";this.padEdges.length=0;this.northSince=null;this.focus=false;
     this.held.add(code);if(!repeat)this.edges.add(code);
   }
-  get glyphs(){return labels[this.device]??labels.xbox;}
+  // The button that does what `button` does by default, by name.
+  glyph(button){return (buttons[this.device]??buttons.xbox)[this.settings?.pad[button]??button];}
+  get glyphs(){return [0,1,2,3,4,5,6,8].map(b=>this.glyph(b));}
   poll(time){
     let pads;try{pads=Array.from(this.read());}catch{pads=[];}
-    const live=new Set(),events=[];
+    const live=new Set(),events=[];this.raw=null;
     for(const pad of pads){
       if(!pad||pad.connected===false||pad.mapping!=="standard")continue;
       live.add(pad.index);
       const now=new Set(),prev=this.pads.get(pad.index)??new Set();
       const pressed=i=>pad.buttons[i]?.pressed||pad.buttons[i]?.value>.5;
-      for(let i=0;i<pad.buttons.length;i++)if(pressed(i))now.add(i);
+      const real=new Set();
+      for(let i=0;i<pad.buttons.length;i++)if(pressed(i)){real.add(i);now.add(this.settings?.button(i)??i);}
+      const fresh=[...real].find(i=>!this.real?.get(pad.index)?.has(i));if(fresh!==undefined)this.raw=fresh;   // as pressed, for rebinding
+      (this.real??=new Map()).set(pad.index,real);
       let [x=0,y=0]=pad.axes;
       const mag=Math.hypot(x,y);
       if(mag<=.22){x=0;y=0;}

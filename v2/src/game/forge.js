@@ -56,7 +56,7 @@ function offer(game, talk, wing) {
 function confirm(game, talk, wing, choice) {
   const name = named(wing), weapon = weaponOf(wing).name, soul = caps(game.story).soul;
   talk.queue = [choice === "weapon"
-    ? `Forge the ${weapon} from ${name}? The Remembrance is spent for good. ${pair(wing) ? "The blades are" : "The weapon is"} yours to equip from the Armory.`
+    ? `Forge the ${weapon} from ${name}? The Remembrance is spent for good. ${pair(wing) ? "The blades are" : "The weapon is"} yours to equip from the Armoury.`
     : `Burn ${name} for an Ember? Your maximum Soul rises from ${soul} to ${soul + 2}, for good, and no weapon will ever be forged from it.`];
   talk.topics = [
     ["Keep the Remembrance", t => offer(game, t, wing)],
@@ -72,6 +72,6 @@ function confirm(game, talk, wing, choice) {
 
 // What Cassian says once the forging is done.
 export const FORGED_LINE = {
-  weapon: wing => `There. The ${weaponOf(wing).name}, out of ${named(wing)}. Equip ${pair(wing) ? "them" : "it"} from your Armory, and mind you don't swing ${pair(wing) ? "them" : "it"} at my bellows.`,
+  weapon: wing => `There. The ${weaponOf(wing).name}, out of ${named(wing)}. Equip ${pair(wing) ? "them" : "it"} from your Armoury, and mind you don't swing ${pair(wing) ? "them" : "it"} at my bellows.`,
   ember: wing => `There. ${named(wing).replace(/^t/, "T")} is in you now, burning low. You'll carry a little more Soul for it. ${wing === 0 ? "A waste of good iron, if you ask me." : "A waste of good work, if you ask me."}`,
 };

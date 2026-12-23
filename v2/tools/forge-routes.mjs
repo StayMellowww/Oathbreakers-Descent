@@ -104,7 +104,7 @@ export function forgeChecks() {
     still(g, FORGING.ticks + 2);
     const r = story(disk.load(), disk);
     assert(caps(r.story).soul === before + 2 && !owned(r.player.state, 1), "After a reload the Soul cap has risen by 2 and no weapon was forged");
-    assert.equal(entries("records", r.player.state, r.campaign).find(e => e.icon === "remembrance").status, "Consumed", "The records show the Remembrance consumed");
+    assert.equal(entries("records", r.player.state, r.campaign).find(e => e.icon === "remembrance").status, "Burned", "The records show the Remembrance burned");
     out.ember = { soul: caps(r.story).soul };
   }
 

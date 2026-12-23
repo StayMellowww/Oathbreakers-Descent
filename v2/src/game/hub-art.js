@@ -16,6 +16,7 @@ import { keystoneCrown } from "./greed-art.js";
 import { forgeHammerTick, forgingLights, paintForging } from "./forge-art.js";
 import { arch, archSpans, banner, candle, chain, flora, hangingLantern, hash, IRON, lantern, STONE, spire, swingLantern, WAX, CLOTH } from "./materials.js";
 import { pierced as pierceWall, solids as drawSolids, windowTracery } from "./ring-art.js";
+import { paintLadder } from "./ladder-art.js";
 import { dressSolids, stairRubble, supportShelves, wallRelief } from "./hub-dressing.js";
 import { backdropBands, paintBackdrop } from "./hub-backdrop.js";
 import { cageFront, liftShaft, wellMask } from "./lift-art.js";
@@ -50,6 +51,7 @@ function solids(rect, room, lips) {
   dressSolids(rect, room, lips);
   stairRubble(rect, room);
   supportShelves(rect, room, chain);
+  for (const l of room.ladders) paintLadder(rect, l);
 }
 
 function sky(rect, tone) { rect(0, 0, 640, 360, tone, { z: 1 }); }

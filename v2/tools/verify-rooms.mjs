@@ -509,7 +509,7 @@ function vesselRig() {
   for (const id of Object.keys(POSES)) {
     const pose = { id };
     const lit = colours(pose, full), bare = colours(pose, none);
-    assert(lit.seen.has(VESSEL_PALETTE.E) && lit.seen.has(VESSEL_PALETTE.x), `${id}: eye or halo missing`);
+    assert(lit.seen.has(VESSEL_PALETTE.E) === !POSES[id].back && lit.seen.has(VESSEL_PALETTE.x), `${id}: an eye unless seen from behind, and the halo`);
     assert(!bare.seen.has(VESSEL_PALETTE.x) && bare.seen.has(VESSEL_PALETTE.z), `${id}: stripped halo must replace the full halo`);
     if (POSES[id].ground) assert(lit.bounds.bottom === -1, `${id}: feet must rest on the floor line`);
   }
@@ -688,7 +688,7 @@ function inventoryCheck() {
   assert(owned(later, 1) && !owned(later, 2), "A forged Remembrance owns its weapon");
   assert.equal(entries("armory", later, story)[1].status, "Equipped · Slot II");
   const records = entries("records", later, story);
-  assert.deepEqual(records.map(e => e.status), ["Unpresented", "Presented to Roland", "Forged", "Consumed"]);
+  assert.deepEqual(records.map(e => e.status), ["Unpresented", "Presented to Roland", "Forged", "Burned"]);
   assert(records[0].lore === CONFESSIONS[0].text, "A found Confession can be read in full");
   const now = board("records", later, story);
   assert.deepEqual(now.map(c => c.had ? c.lit ? 2 : 1 : 0), [1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0], "Spent and presented things stay on the page, dark");
@@ -746,6 +746,11 @@ function prologueCheck() {
   assert.equal(TITLE_OPTIONS[p.choice], "continue", "Down moves to Continue");
   p.step({ confirm: true }, 16);
   assert(!p.done, "Continue is unavailable without a save");
+  p.step({ down: true }, 16);
+  assert.equal(TITLE_OPTIONS[p.choice], "settings", "Settings comes last");
+  p.step({ confirm: true }, 16);
+  assert(!p.done && p.settings, "Settings opens over the title without starting anything");
+  p.settings = false;
   p.step({ down: true }, 16);
   assert.equal(TITLE_OPTIONS[p.choice], "new", "The menu wraps");
   p.step({ confirm: true }, 16);

@@ -150,7 +150,7 @@ export function doorChecks() {
     assert.equal(g.talk?.id, "great-door", "Up at the Door reads it");
     const pages = [g.talk.page, ...g.talk.queue].join(" ");
     assert(pages.includes("seven locks on the Ring chain them shut"), "It says what holds the Door");
-    assert(l === 0 ? pages.includes("None of the locks is broken") : pages.includes(`${l} of the seven locks`), `It counts the broken locks (${l})`);
+    assert(l === 0 ? pages.includes("None of the locks is broken") : pages.includes(`${["None", "One", "Two", "Three", "Four", "Five", "Six"][l]} of the seven locks`), `It counts the broken locks (${l})`);
     assert(k ? pages.includes("burn") : pages.includes("seven medallions are dark"), "It says which medallions burn");
     assert(!/["“”]/.test(pages), "No quotation marks");
     g.talk.closed = true; still(g, 2);

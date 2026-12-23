@@ -79,6 +79,12 @@ export const ORNAMENT = {
   // Round what is chosen in the inventory: four cusps of lead.
   frame: `<svg viewBox="0 0 60 60" preserveAspectRatio="none" aria-hidden="true">${[0, 90, 180, 270].map(a => g(`rotate(${a} 30 30)`, p("M2 18V7C2 4 4 2 7 2H18M6 13C6 9 9 6 13 6", NO, "currentColor", 1.8) + p("M2 2L8 8", NO, "currentColor", 1.4))).join("")}</svg>`,
 };
+// Over a boss's name: the mark of his Sin set in lead (all seven for the one who took them back), between two arms of tracery.
+export function cardEmblem(sins) {
+  const step = 21, half = sins.length ? (sins.length - 1) * step / 2 + 14 : 9;
+  const marks = sins.map((s, i) => g(`translate(${(i - (sins.length - 1) / 2) * step} 0)`, p("M0 -12L9.6 0L0 12L-9.6 0Z", INK, BONE, 1.1) + p("M0 -8.6L6.9 0L0 8.6L-6.9 0Z", DIM[s], SIN[s], 0.6) + g("translate(-4.8 -4.8) scale(0.6)", p(SIGIL[s], NO, "#fff", 1.5)))).join("");
+  return `<svg viewBox="-190 -14 380 30" aria-hidden="true">${sins.length ? marks : p("M0 -9L5 0L0 9L-5 0Z", INK, BONE, 1.3) + p("M0 -4L2.2 0L0 4L-2.2 0Z", BONE, NO, 0)}${pair(half, 176 - half)}</svg>`;
+}
 export const asUrl = svg => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 // A pane of the great window: a lancet in its lead, lit in its colour or dark.
 export function pane(colour, lit) {

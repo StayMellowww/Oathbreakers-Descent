@@ -1,4 +1,5 @@
 import { SHAKE_FALL_START } from "./camera.js";
+import { gainOf } from "./settings.js";
 
 // Recorded effects and room beds, generated with ElevenLabs Sound Effects v3 through FAL at the
 // owner's request (2026-12-05) and shipped by owner exception (assets/audio/README.md). Every cue
@@ -513,6 +514,7 @@ export class CathedralAudio {
   constructor() {
     this.voices = new Set();
     this.muted = true;
+    this.levels = { master: 1, music: 1, effects: 1, ambience: 1 };   // the player's own, over the mix (settings.js)
     this.samples = {};
     this.bed = null;        // { key, source, gain }
     this.bedKey = null;     // the bed asked for, even before its file has loaded
@@ -695,15 +697,18 @@ export class CathedralAudio {
       master.gain.value = 0;
       const limiter = context.createDynamicsCompressor();
       master.connect(limiter).connect(context.destination);
+      // Between each bus and the master stands the player's own volume for it, so the mix's fades never touch it.
+      const own = this.own = {};
+      for (const id of ["effects", "ambience", "music"]) { own[id] = context.createGain(); own[id].gain.value = this.levels[id]; own[id].connect(master); }
       this.combat = context.createGain();
       this.combat.gain.value = 0.8;
-      this.combat.connect(master);
+      this.combat.connect(own.effects);
       this.ambience = context.createGain();
       this.ambience.gain.value = AMBIENCE;
-      this.ambience.connect(master);
+      this.ambience.connect(own.ambience);
       this.musicBus = context.createGain();
       this.musicBus.gain.value = 0.8;
-      this.musicBus.connect(master);
+      this.musicBus.connect(own.music);
       this.noise = context.createBuffer(1, Math.ceil(context.sampleRate * 0.6), context.sampleRate);
       let state = 1492;
       const samples = this.noise.getChannelData(0);
@@ -724,7 +729,18 @@ export class CathedralAudio {
   setMuted(muted) {
     if (muted) this.stopHymn();
     this.muted = muted;
-    if (this.master) this.master.gain.setTargetAtTime(muted ? 0 : 0.54, this.context.currentTime, 0.02);
+    this.setLoud();
+  }
+  // Steps out of ten for each kind of sound.
+  setVolumes(volume) {
+    for (const id of Object.keys(this.levels)) this.levels[id] = gainOf(volume[id]);
+    this.setLoud();
+  }
+  setLoud() {
+    if (!this.master) return;
+    const now = this.context.currentTime;
+    this.master.gain.setTargetAtTime(this.muted ? 0 : 0.54 * this.levels.master, now, 0.02);
+    for (const id of Object.keys(this.own)) this.own[id].gain.setTargetAtTime(this.levels[id], now, 0.02);
   }
 
   setPaused(paused) {
@@ -868,6 +884,9 @@ export class CathedralAudio {
       this.hiss(260,90,.09,.32);
       this.tone(73.4,.05,0,.4,"sine",this.combat);
       this.tone(110,.025,.04,.3,"triangle",this.combat,-4);
+    } else if (cue === "rung") {   // a hand and a boot on old wood
+      this.tone(196+(this.rung=((this.rung??0)+1)%3)*17,.034,0,.06,"triangle",this.combat);
+      this.hiss(1500,420,.045,.05);
     } else if (cue === "wall") {
       this.hiss(900,260,.08,.07);
       this.tone(150,.02,0,.05,"triangle",this.combat);

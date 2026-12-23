@@ -1,4 +1,6 @@
 // The offline release (5.13): saves that survive a kill, the demo's limits, the pause menu and the smoothing.
+import { ACTIONS, LOUD, PAD_ACTIONS, SETTINGS_KEY, Settings, gainOf, mayBind } from "../src/engine/settings.js";
+import { Input } from "../src/engine/input.js";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
@@ -43,12 +45,56 @@ const s=new Saves(new SaveFiles(process.argv[1]));let r=s.load()??newCampaign();
 
 function pauseMenu() {
   const p = new Pause({ story: true, desktop: true });
-  assert.deepEqual(p.options, ["resume", "sound", "screen", "title", "quit"]);
+  assert.deepEqual(p.options, ["resume", "settings", "title", "quit"]);
   assert.equal(p.step({ up: true }), null); assert.equal(p.step({ confirm: true }), null, "Quitting asks once more");
   assert.equal(p.step({ cancel: true }), null, "and can be called off"); assert.equal(p.step({ confirm: true }), null);
   assert.equal(p.step({ up: true }), null); assert.equal(p.step({ confirm: true }), null, "The question does not carry over to another row");
   assert.equal(p.step({ confirm: true }), "title"); assert.equal(p.step({ cancel: true }), null); assert.equal(p.step({ cancel: true }), "resume");
-  assert.deepEqual(new Pause().options, ["resume", "sound", "screen"]);
+  assert.deepEqual(new Pause().options, ["resume", "settings"]);
+  // Settings: left and right move a volume, a click sets it, and Back returns the way it came.
+  p.step({ up: true }); assert.equal(p.step({ confirm: true }), null); assert.equal(p.page, "settings");
+  assert.deepEqual(p.step({ left: true }), { volume: "master", by: -1 }); p.step({ down: true }); assert.deepEqual(p.step({ right: true }), { volume: "music", by: 1 });
+  assert.deepEqual(p.step({ pick: 2, to: 4 }), { volume: "effects", to: 4 }); assert.equal(p.step({ pick: 2 }), null);
+  p.step({ pick: 5 }); assert.equal(p.page, "controls");
+  // Every row of Controls is reached with the arrows, and each waits for a key.
+  for (const pad of [false, true]) {
+    p.open("controls"); p.pad = pad;
+    const seen = new Set(), queue = [0];
+    while (queue.length) { const at = queue.pop(); if (seen.has(at)) continue; seen.add(at); for (const go of ["up", "down", "left", "right"]) { p.choice = at; p.step({ [go]: true }); assert(p.options[p.choice], `${go} from ${at}`); queue.push(p.choice); } }
+    assert.equal(seen.size, p.options.length);
+    p.choice = 0; p.step({ confirm: true }); assert.equal(p.binding, p.options[0]); assert.equal(p.step({ cancel: true }), null, "Nothing else moves while it waits"); p.binding = null;
+  }
+  assert.equal(p.step({ cancel: true }), null); assert.equal(p.page, "settings"); p.step({ cancel: true }); assert.equal(p.page, "pause");
+  assert.equal(new Pause({ page: "settings" }).step({ cancel: true }), "resume", "Opened from the title, Back closes it");
+}
+
+// Volumes and keys (2026-12-22): kept, read back, and never able to leave an action without a key.
+function settingsChecks() {
+  const disk = new Map(), store = { getItem: k => disk.get(k) ?? null, setItem: (k, v) => disk.set(k, v) }, open = () => new Settings(store);
+  const s = open(), every = t => ACTIONS.every(a => mayBind(t.keys[a.id][0])) && new Set(ACTIONS.flatMap(a => t.keys[a.id].filter(Boolean))).size === ACTIONS.flatMap(a => t.keys[a.id].filter(Boolean)).length;
+  for (const a of ACTIONS) for (const k of a.keys) assert.equal(s.key(k), k, "By default every key is itself");
+  assert.equal(gainOf(LOUD), 1); assert.equal(gainOf(0), 0); for (let i = 1; i <= LOUD; i++) assert(gainOf(i) > gainOf(i - 1));
+  s.turn("music", -3); s.set("effects", 99); s.set("ambience", -4); assert.deepEqual(open().volume, { master: 10, music: 7, effects: 10, ambience: 0 });
+  assert.equal(s.bind("jump", "KeyJ").taken, "attack"); assert.equal(s.keys.attack[0], "Space"); assert.equal(s.key("KeyJ"), "Space"); assert.equal(s.key("Space"), "KeyJ");
+  assert.equal(s.bind("dash", "ArrowLeft").taken, null); assert.deepEqual(s.keys.left, ["KeyA", null]); assert.equal(s.key("ArrowLeft"), "ShiftLeft"); assert.equal(s.key("ShiftLeft"), null);
+  for (const bad of ["Escape", "F5", "MetaLeft", "", null, "PrintScreen"]) assert.equal(s.bind("jump", bad), null, `${bad} is kept back`);
+  assert.deepEqual(open().keys, s.keys, "Read back as set");
+  // Any order of rebinding at all leaves every action with a key of its own.
+  const pool = [...ACTIONS.flatMap(a => a.keys), "KeyZ", "KeyX", "Digit1", "Numpad4", "ControlLeft", "Tab", "Enter"]; let seed = 5; const next = n => (seed = seed * 48271 % 2147483647) % n;
+  for (let i = 0; i < 4000; i++) { s.bind(ACTIONS[next(ACTIONS.length)].id, pool[next(pool.length)]); s.bindPad(PAD_ACTIONS[next(PAD_ACTIONS.length)].id, next(17)); assert(every(s), `after ${i}`); assert.equal(new Set(Object.values(s.pad)).size, Object.keys(s.pad).length); }
+  assert.deepEqual([open().keys, open().pad], [s.keys, s.pad]);
+  for (const junk of ["{", "null", "7", '{"keys":{"jump":["Escape"]}}', '{"volume":{"music":"loud"},"pad":{"0":4}}', '{"keys":5,"volume":[]}']) { disk.set(SETTINGS_KEY, junk); const t = open(); assert(every(t) && t.volume.music === LOUD && t.pad[0] === 0, `${junk} falls back to the defaults`); }
+  assert.doesNotThrow(() => { const shut = new Settings({ getItem() { throw Error("shut"); }, setItem() { throw Error("full"); } }); shut.bind("jump", "KeyZ"); assert.equal(shut.key("KeyZ"), "Space"); });
+  // Through the input itself: the new key acts in play, the old one does not, and in a menu the arrows and Space still answer.
+  disk.clear(); const t = open(); let pads = []; const input = new Input(() => pads, t);
+  t.bind("jump", "KeyZ"); t.bind("left", "ArrowUp"); input.keyboard("KeyZ", true); assert(input.sample().jump); input.keyboard("KeyZ", false); assert(input.sample().release);
+  input.keyboard("Space", true); assert(!input.sample().jump); input.keyboard("Space", false); input.keyboard("ArrowUp", true); assert.equal(input.sample().move, -1); input.keyboard("ArrowUp", false);
+  input.menu = true; input.keyboard("ArrowUp", true); assert(input.sample().up); input.menu = false; input.keyboard("ArrowUp", false); const still = input.sample(); assert(!still.up && !still.move, "A key let go after a menu closes is let go");
+  // The pad: Attack and Dash change places.
+  const pad = { index: 0, connected: true, mapping: "standard", id: "Xbox", axes: [0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false, value: 0 })) }; pads = [pad];
+  assert.equal(t.bindPad("attack", 5).taken, "dash"); assert.equal(t.bindPad("attack", 9), null, "Menu stays Menu");
+  pad.buttons[5].pressed = true; for (const e of input.poll(0)) input.queuePad(e); assert.equal(input.raw, 5); assert.equal(input.sample().command, "attack"); assert.equal(input.glyph(2), "RB"); assert.equal(input.glyph(5), "X"); assert.equal(input.glyph(6), "LT");
+  return ACTIONS.length;
 }
 
 // Two games on the same input, one drawn smoothly between its steps: the rules must not differ by a bit.
@@ -100,7 +146,8 @@ console.log(JSON.stringify({sealed,rooms:[...seen]}));`;
 
 export async function releaseChecks() {
   pauseMenu();
-  return { smooth: smoothing(), demo: demoChecks(), saved: await killedSaves() };
+  const actions = settingsChecks();
+  return { actions, smooth: smoothing(), demo: demoChecks(), saved: await killedSaves() };
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) console.log(JSON.stringify(await releaseChecks()));

@@ -207,7 +207,7 @@ export function tearingChecks() {
     const again = open(); assert(again.room.id === "door-passage" && again.campaign.vespera === "freed" && !again.campaign.torn, `Closed at ${stop}: at the passage's shrine, Vespera free`); beats++;
   }
   persist(record()); const g = open(); toHall(g); const said = []; while (g.tearing) { g.step({ move: 0 }); const f = g.tearing && bossFrame(g); if (f && said.at(-1) !== f.line) said.push(f.line); }
-  assert.deepEqual(said, ["Seven. You carried them all. Good.", "That is Nehushtar. He never held the Office. He only sat in it.", "So you do remember. Kneel, then."]);
+  assert.deepEqual(said, ["Seven. You carried them all. Good.", "That is Dantalion. He never held the Office. He only sat in it.", "So you do remember. Kneel, then."]);
   assert(g.room.id === "ascent" && g.player.hp === 3 && g.player.wornCount === 0, "The Vessel wakes under the night, still stripped");
   { const b = open(); assert(b.room.id === "ascent" && b.player.x === g.player.x && b.campaign.torn, "Saved there"); }
   // Relics come home one by one, each saved; the gates still remember what was given.

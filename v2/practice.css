@@ -121,7 +121,6 @@ html.capture header, html.capture footer { display: none; }
 #boss.overheated #boss-fill { background: linear-gradient(#ffb15a, #c8401a); }
 /* The card: larger, high in the frame, then it settles into the bar. */
 #boss.card { bottom: calc(var(--pb, 0px) + var(--u, 2px) * 200); }
-#boss.card.high { bottom: calc(var(--pb, 0px) + var(--u, 2px) * 308); }
 #boss.speaking #boss-name { visibility: hidden; }
 #boss.card #boss-name { font-size: 1.9em; }
 #boss.card #boss-name small { display: block; font-size: 0.5em; margin-top: calc(var(--u, 2px) * 2); }
@@ -213,7 +212,8 @@ html.app header, html.app footer { display: none; }
 
 /* The pause menu. */
 #pause, #inventory { position: absolute; inset: 0; z-index: 1; color: var(--bone); background: radial-gradient(ellipse at 50% 45%, rgba(9, 7, 17, 0.8), rgba(4, 3, 8, 0.95) 80%); }
-#pause { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font: max(12px, calc(var(--u, 2px) * 12)) / 1.3 var(--serif); }
+#pause:not([hidden]) ~ #prologue #title-menu { visibility: hidden; }
+#pause { z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font: max(12px, calc(var(--u, 2px) * 12)) / 1.3 var(--serif); }
 #pause .crest { width: calc(var(--u, 2px) * 250); } #pause .foot { width: calc(var(--u, 2px) * 200); }
 #pause ul { list-style: none; margin: calc(var(--u, 2px) * 7) 0 0; padding: 0; }
 #pause li { padding: calc(var(--u, 2px) * 2) 0; cursor: pointer; color: #a49bb8; letter-spacing: 0.03em; }
@@ -224,6 +224,40 @@ html.app header, html.app footer { display: none; }
 #pause-note { min-height: 1.4em; margin: calc(var(--u, 2px) * 2) 0; font-size: 0.72em; font-style: italic; color: #f0b49c; }
 #pause dl { display: grid; grid-template-columns: repeat(5, auto); grid-auto-flow: row; gap: calc(var(--u, 2px) * 5) calc(var(--u, 2px) * 16); margin: calc(var(--u, 2px) * 10) 0 0; font-size: max(11px, calc(var(--u, 2px) * 7)); }
 #pause dl div { display: grid; } #pause dt { color: var(--lead); font-style: italic; } #pause dd { margin: 0; }
+/* The name card (2026-12-22): the boss's Sin in its lead over his name. The last one's goes across the foot of the frame. */
+#boss-over, #boss-emblem { display: none; margin: 0; }
+#boss.card { left: var(--px, 0px); right: var(--px, 0px); width: auto; overflow: hidden; bottom: calc(var(--pb, 0px) + var(--u, 2px) * 214); padding: calc(var(--u, 2px) * 10) 0; background: radial-gradient(ellipse 34% 50% at 50% 50%, rgba(6, 4, 12, 0.82), rgba(6, 4, 12, 0.5) 60%, transparent); animation: card-in 0.5s ease-out; }
+#boss.card #boss-emblem { display: block; width: calc(var(--u, 2px) * 250); margin: 0 auto calc(var(--u, 2px) * 3); }
+#boss.card #boss-name { margin: 0; font-size: calc(var(--u, 2px) * 26); line-height: 1; letter-spacing: 0.06em; color: #fff; }
+#boss.card #boss-name small { font-size: max(12px, calc(var(--u, 2px) * 10.5)); margin-top: calc(var(--u, 2px) * 4); letter-spacing: 0.05em; color: #d6cce6; }
+#boss.card #boss-bar { display: none; }
+#boss.card.grand { bottom: var(--pb, 0px); padding: calc(var(--u, 2px) * 18) 0 calc(var(--u, 2px) * 7); background: linear-gradient(transparent, rgba(5, 3, 10, 0.88) 34%, rgba(5, 3, 10, 0.95)); }
+#boss.card.grand #boss-emblem { width: calc(var(--u, 2px) * 400); margin-bottom: calc(var(--u, 2px) * 2); }
+#boss.card #boss-over:not(:empty) { display: block; font-size: max(12px, calc(var(--u, 2px) * 10.5)); font-style: italic; letter-spacing: 0.12em; color: var(--gold); }
+#boss.card.grand #boss-name span { display: block; font-size: calc(var(--u, 2px) * 46); line-height: 0.98; font-variant: normal; text-transform: uppercase; font-weight: 700; letter-spacing: 0.1em; margin-right: -0.1em; color: transparent; background: linear-gradient(#fff 22%, #eadfca 50%, #b98e4c 84%); background-clip: text; -webkit-background-clip: text; text-shadow: none; filter: drop-shadow(0 calc(var(--u, 2px) * 1.2) 0 #050309); }
+#boss.card.grand #boss-name small:empty { display: none; }
+#boss-line.above { left: calc(var(--px, 0px) + var(--u, 2px) * 160); width: calc(var(--u, 2px) * 320); bottom: calc(var(--pb, 0px) + var(--u, 2px) * 330); }
+@keyframes card-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { #boss.card { animation: none; } }
+
+/* Settings and Controls (2026-12-22). A volume is ten small lancets of glass, lit as far as it is turned up. */
+#pause dl[hidden] { display: none; }
+#pause h2:not(.reader-only) { margin: calc(var(--u, 2px) * 2) 0 0; font-size: 1.35em; font-weight: normal; letter-spacing: 0.05em; color: #fff; }
+#pause:not([data-page="pause"]) .crest { width: calc(var(--u, 2px) * 170); }
+#pause .volume { display: grid; grid-template-columns: calc(var(--u, 2px) * 124) calc(var(--u, 2px) * 130) calc(var(--u, 2px) * 24); align-items: center; column-gap: calc(var(--u, 2px) * 8); }
+#pause .volume span { justify-self: end; } #pause .volume.selected span::after { display: none; }
+#pause .volume b { justify-self: start; font-weight: normal; font-size: 0.8em; color: var(--lead); } #pause .volume.selected b { color: var(--gold); }
+#pause .panes { display: grid; grid-template-columns: repeat(10, 1fr); height: calc(var(--u, 2px) * 14); touch-action: none; }
+#pause .panes i { position: relative; } #pause .panes i::before, #pause .panes i::after { content: ""; position: absolute; inset: 0 12%; clip-path: polygon(50% 0, 82% 16%, 100% 42%, 100% 100%, 0 100%, 0 42%, 18% 16%); background: #4b435f; }
+#pause .panes i::after { inset: calc(var(--u, 2px) * 1) calc(12% + var(--u, 2px) * 1); background: #14101d; }
+#pause .panes .lit::before { background: #0a0811; } #pause .panes .lit::after { background: linear-gradient(115deg, #cdbcf5 30%, #8f76d6 32%); }
+#pause .selected .panes .lit::after { background: linear-gradient(115deg, #fff0c4 30%, #e2b968 32%); }
+#pause[data-page="controls"] ul { display: grid; grid-template-columns: repeat(2, calc(var(--u, 2px) * 226)); column-gap: calc(var(--u, 2px) * 26); margin-top: calc(var(--u, 2px) * 5); font-size: max(11px, calc(var(--u, 2px) * 9.5)); }
+#pause .set { display: grid; grid-template-columns: 1fr auto; align-items: center; text-align: left; padding: calc(var(--u, 2px) * 1.6) 0; background: linear-gradient(90deg, transparent, #3c3450 15%, #3c3450 85%, transparent) bottom / 100% 1px no-repeat; }
+#pause .set.selected span::after { display: none; }
+#pause kbd { box-sizing: border-box; min-width: calc(var(--u, 2px) * 26); padding: 0.05em 0.6em; font: inherit; font-size: 0.92em; text-align: center; color: var(--bone); border: 1px solid #5d5473; border-radius: 0.2em; background: #15111f; }
+#pause .set.selected kbd { border-color: var(--gold); color: #fff; } #pause .set.waiting kbd { color: #17121f; background: var(--gold); border-color: var(--gold); }
+#pause .foot { width: auto; padding-top: calc(var(--u, 2px) * 7); } #pause > .foot { width: calc(var(--u, 2px) * 200); padding: 0; }
 
 /* The inventory: a page of the window on the left, what is chosen on the right. Its board is 320 x 216 logical px. */
 #inventory { font: max(11px, calc(var(--u, 2px) * 7.6)) / 1.35 var(--serif); }

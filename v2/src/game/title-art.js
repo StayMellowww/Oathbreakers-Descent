@@ -9,7 +9,7 @@ export const TAGLINE = "Seven went before";
 export const VERSION = CONFIG.IS_DEMO ? "Demo · the Narthex and Wrath" : "V2 · practice build";
 
 // Menu rows (logical px): centre y of each option, and the clickable band around it.
-export const MENU = { y: 172, step: 22, width: 150, height: 18 };
+export const MENU = { y: 166, step: 19, width: 150, height: 17 };
 export const menuRow = i => ({ x: TITLE_W / 2 - MENU.width / 2, y: MENU.y + i * MENU.step - MENU.height / 2, w: MENU.width, h: MENU.height });
 
 // Everything but the menu's own buttons. The name is laid twice, each half clipped to one side of the break.

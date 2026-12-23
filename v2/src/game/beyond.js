@@ -7,12 +7,13 @@ export const signAt = (room, player) => player.b.grounded
   ? room.signs.find(s => Math.abs(player.feet - s.feet) < 2 && Math.abs(player.x - s.x) <= SIGN_REACH) ?? null : null;
 
 // What the pages in hand mean for Vespera, said before the fight: pages Roland has not signed do not free her.
+const NUMBER = ["None", "One", "Two", "Three", "Four", "Five", "Six", "Seven"], word = n => NUMBER[n].toLowerCase();
 export function testimony(record) {
   const found = record.pages.length, unsigned = found - record.presented.length, missing = PAGES - found;
   if (record.presented.length === PAGES) return "You carry all seven Confessions, and Roland has signed every one.";
-  const lines = [found ? `You carry ${missing ? `${found} of the` : "all"} seven Confessions.` : "You carry none of the seven Confessions."];
-  if (missing) lines.push(`${found ? missing : "All"} ${missing === 1 ? "is" : "are"} still hidden in the Keepers' halls.`);
-  if (found) lines.push(!unsigned ? `Roland has signed ${found === 1 ? "it" : "each one you carry"}.` : `Roland has not signed ${found === 1 ? "it" : unsigned === found ? "any of them" : `${unsigned} of them`}.`);
+  const lines = [found ? `You carry ${missing ? `${word(found)} of the` : "all"} seven Confessions.` : "You carry none of the seven Confessions."];
+  if (missing) lines.push(`${found ? NUMBER[missing] : "All"} ${missing === 1 ? "is" : "are"} still hidden in the Keepers' halls.`);
+  if (found) lines.push(!unsigned ? `Roland has signed ${found === 1 ? "it" : "each one you carry"}.` : `Roland has not signed ${found === 1 ? "it" : unsigned === found ? "any of them" : `${word(unsigned)} of them`}.`);
   lines.push("He is at his desk in the Choir Gallery, back up the lift.".replace("He", found ? "He" : "Roland"));
   return lines.join(" ");
 }

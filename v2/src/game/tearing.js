@@ -8,9 +8,9 @@ export const TEAR = {
   open: 1040, name: 1130, card: 1290, drop: 1450, ticks: 1540, height: 112, at: 442,
 };
 const LINES = [
-  [TEAR.good, TEAR.good + 140, "Nehushtar", "Seven. You carried them all. Good.", true],
-  [TEAR.name, TEAR.name + 150, "Vespera", "That is Nehushtar. He never held the Office. He only sat in it."],
-  [TEAR.card, TEAR.card + 150, "Nehushtar", "So you do remember. Kneel, then."],
+  [TEAR.good, TEAR.good + 140, "Dantalion", "Seven. You carried them all. Good.", true],
+  [TEAR.name, TEAR.name + 150, "Vespera", "That is Dantalion. He never held the Office. He only sat in it."],
+  [TEAR.card, TEAR.card + 150, "Dantalion", "So you do remember. Kneel, then."],
 ];
 const clamp = v => Math.max(0, Math.min(1, v)), ease = t => t * t * (3 - 2 * t);
 export const tearHer = game => game.room.actors?.find(a => a.kind === "vespera");

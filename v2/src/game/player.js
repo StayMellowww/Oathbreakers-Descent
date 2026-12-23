@@ -26,6 +26,10 @@ export const PARRY_TICKS = 18;
 // until it lands, whether or not it was held to the end: let go of and pressed again it would be free flight.
 export const FOCUS = { cost: 18, wait: 90 };
 
+// Climbing: how near the ladder a hand must be, how fast up and down (px a tick), how far apart its rungs are, and how
+// long after letting go it cannot be caught again.
+export const LADDER = { reach: 7, up: 1.2, down: 1.6, rung: 6, wait: 14 };
+
 export class Player {
   constructor(state, cue = () => {}, report = () => {}) {
     this.state = state;
@@ -57,6 +61,8 @@ export class Player {
     this.invul = 0;
     this.hurtAt = -1000;
     this.hung = false;
+    this.ladder = null;      // the ladder being climbed
+    this.ladderReady = 0;
     this.guardUntil = 0;
     this.combo = 0;
     this.chainAt = -200;
@@ -190,6 +196,35 @@ export class Player {
   }
   // `target` is one hittable thing (the practice target) or a list of them (it and the room's
   // actors). Strikes, pogo, techniques and effects test every one.
+  // Up at a ladder, or Down on the landing over it, takes hold. Jump springs off (with Down it only lets go), and so does
+  // anything done with the hands, or a blow.
+  climb(input, ladders) {
+    const b=this.b;
+    if(this.ladder){
+      if(this.action||input.command||input.jump){
+        this.ladder=null;this.ladderReady=this.tick+LADDER.wait;
+        if(input.jump&&!input.down){launch(b,MOVE.jumpSpeed);b.vx=input.move*perTick(MOVE.runMax);input={...input,jump:false};this.cue("jump");}
+        else if(input.jump)input={...input,jump:false};
+      }
+      return input;
+    }
+    if(this.action||input.command||input.jump||this.tick<this.ladderReady)return input;
+    const l=ladders?.find(l=>Math.abs(this.x-l.x)<=LADDER.reach&&(input.up?this.feet>l.top+1&&this.feet<=l.feet+1:input.down&&b.grounded&&Math.abs(this.feet-l.top)<1));
+    if(l){
+      this.ladder=l;Object.assign(b,{vx:0,vy:0,grounded:false,sliding:0,holding:false,canCut:false,buffer:0,coyote:0,usedWings:false,kicked:false,wallLock:0});
+      this.dashUsed=false;this.hung=false;this.pushX=this.pushY=0;this.cue("rung");
+    }
+    return input;
+  }
+  rungs(input) {
+    const b=this.b,l=this.ladder,before=this.feet,go=Number(Boolean(input.down))*LADDER.down-Number(Boolean(input.up))*LADDER.up;
+    b.vx=b.vy=0;b.grounded=false;b.usedWings=false;
+    b.x+=Math.max(-1.5,Math.min(1.5,l.x-this.x));
+    b.y=Math.max(l.top,Math.min(l.feet,before+go))-b.h;
+    if(Math.floor(before/(LADDER.rung*2))!==Math.floor(this.feet/(LADDER.rung*2)))this.cue("rung");
+    if((go<0&&this.feet<=l.top)||(go>0&&this.feet>=l.feet)){b.grounded=true;this.ladder=null;this.ladderReady=this.tick+LADDER.wait;}
+  }
+
   step(input,room,target) {
     const targets=(Array.isArray(target)?target:[target]).filter(Boolean);
     target=targets[0];
@@ -202,14 +237,17 @@ export class Player {
     this.tick++;this.pogoHitId=null;this.impact=Math.max(0,this.impact-1);this.flare=Math.max(0,this.flare-1);this.invul=Math.max(0,this.invul-1);
     if(this.action?.kind==="focus"&&this.action.age<48&&(!input.focus||input.move||input.jump))this.action=null;
     if(!this.action&&input.move)this.b.facing=Math.sign(input.move);
-    this.command(input);
+    input=this.climb(input,room.ladders);
+    if(!this.ladder)this.command(input);
     const a=this.action;if(a)a.age++;
     const previousX=this.b.x,wasGrounded=this.b.grounded;
     const before=this.feet, dash=a?.kind==="dash";
     const movement=this.tick<this.slowUntil ? .65 : 1;
     const drive=dash?{vx:a.age<=DASH_FREEZE?0:a.face*perTick(MOVE.dashSpeed)}:a?.kind==="focus"&&!this.b.grounded?{vx:0}:null;
     const hadWings=this.b.usedWings;
-    stepBody(this.b,room.map,{move:dash||a?.kind==="focus"?0:input.move*movement*(this.has("crown")?1.12:1),
+    const climbing=Boolean(this.ladder);
+    if(climbing)this.rungs(input);
+    else stepBody(this.b,room.map,{move:dash||a?.kind==="focus"?0:input.move*movement*(this.has("crown")?1.12:1),
       jump:!dash&&input.jump,released:input.release,down:input.down,doubleJump:this.has("wings"),drive});
     if(dash&&a.age>=a.length)this.b.vx=a.face*perTick(MOVE.dashExit);
     // Wall cling faces away from the wall and refreshes the dash; a wall kick faces the way it flies.
@@ -221,7 +259,7 @@ export class Player {
       this.pushX=Math.abs(this.pushX)>PUSH_EPSILON?this.pushX*.66:0;
       this.pushY=Math.abs(this.pushY)>PUSH_EPSILON?this.pushY*.66:0;
     }
-    if(this.b.grounded&&!wasGrounded)this.landedAt=this.tick;
+    if(this.b.grounded&&!wasGrounded&&!climbing)this.landedAt=this.tick;
     this.travel=this.b.x-previousX;
     if (this.b.grounded && !dash) this.stride += Math.abs(this.travel) * STRIDE_PER_PIXEL;
     if (!this.b.grounded || this.action || Math.abs(this.travel) > 0.05) this.stillSince = this.tick;

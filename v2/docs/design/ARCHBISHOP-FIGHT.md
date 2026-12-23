@@ -1,6 +1,8 @@
 # The Archbishop's fight · full design (5.7)
 
-**Status:** approved by the owner (2026-12-22): his name is **Nehushtar**, a death starts the fight again from phase 1, and the Ascent's blades take two Wards. The plan it fills in is approved ([ARCHBISHOP](ARCHBISHOP.md)). Every number is a first number, to be tuned in 5.9. A tick is a sixtieth of a second.
+**His name is Dantalion** (the owner, 2026-12-22, in place of Nehushtar, for a demon people know): in the old lists of demons he is a duke with many faces who knows all thoughts and can show anyone's likeness, which is what sat in the throne. Players see only Dantalion; the code, files and sounds keep the old working name, as does the rest of this document. His card: **The Duke of Many Faces, Dantalion**.
+
+**Status:** approved by the owner (2026-12-22): his name was **Nehushtar**, a death starts the fight again from phase 1, and the Ascent's blades take two Wards. The plan it fills in is approved ([ARCHBISHOP](ARCHBISHOP.md)). Every number is a first number, to be tuned in 5.9. A tick is a sixtieth of a second.
 
 ## His name
 

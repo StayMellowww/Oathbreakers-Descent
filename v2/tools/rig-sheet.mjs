@@ -45,6 +45,9 @@ rows.push([
   ...[["side"], ["sideBack"], ["front"], ["back"], ["backFwd"], ["side", true], ["front", true]].map(([look, blink]) => ({ id: "idle", look, blink })),
 ].map(p => ({ ...p, fit: FULL })));
 
+// 6: hand over hand up a ladder, by eighths.
+rows.push([0, 1, 2, 3, 4, 5, 6, 7].map(k => ({ id: "climb", phase: k / 8 * 2 * Math.PI, fit: FULL })));
+
 const width = cell * Math.max(...rows.map(r => r.length)), height = cell * rows.length;
 const px = new Uint8Array(width * height * 3);
 const fill = (x, y, w, h, c) => {

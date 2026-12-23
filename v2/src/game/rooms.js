@@ -58,7 +58,8 @@ const layouts = {
     },
   },
   // West walk: Cassian's forge on the hall floor; Maelis's confessional on the tower balcony,
-  // 144 px up the pier face by wall jumps.
+  // 144 px up. A timber landing hangs off the balcony's edge with a ladder down to the hall floor, which is how she
+  // comes and goes (owner, 2026-12-22); the pier can still be climbed by wall jumps.
   "west-walk": {
     name: "West Walk", grid: westWalkGrid, art: "hub",
     doors: {
@@ -71,6 +72,7 @@ const layouts = {
     npcs: [{ id: "cassian", name: "Cassian", station: "forge", x: 600, feet: 296, face: -1 },
       { id: "maelis", name: "Maelis", station: "confessional", x: 96, feet: 152, face: 1 }],
     arches: [{ id: "wrath", x: 412, feet: 296, wing: 0 }],
+    ladders: [{ x: 318, top: 152, feet: 296, landing: { x: 296, w: 32 } }],
     // The Wrath arch's Relic altar (3.7), on the hall floor east of the arch, clear of the slab.
     altars: [{ wing: 0, x: 466, feet: 296 }],
   },
@@ -662,6 +664,8 @@ export function buildRoom(id) {
     hazards: makeHazards(layout.hazards), age: 0, rest: layout.rest ?? null,
     // Deep water the Vessel drowns in: { x0, x1, line } (world px, line = the surface).
     pools: layout.pools ?? [],
+    // Ladders { x, top, feet } (player.js), each under a timber landing drawn with it (ladder-art.js).
+    ladders: layout.ladders ?? [],
     // Water a lever drains, and the lever (cistern.js).
     flood: layout.flood ? { ...layout.flood, age: null } : null, lever: layout.lever ?? null,
     // Props that detail (crystals, carvings, debris) keeps clear of: [x, radius].
@@ -681,7 +685,7 @@ export function buildRoom(id) {
           map.fill(match.index, row, glyph.length, 1);
           room.drawSolids.push(rect(x, y, cellWidth, size));
           break;
-        case "=": map.shelves.push(rect(x, y, cellWidth, 4)); break;
+        case "=": map.shelves.push(rect(x, y, cellWidth, 4)); if (room.ladders.some(l => l.landing.x === x && l.top === y)) map.shelves.at(-1).timber = true; break;
         case "A": room.anchors.push({ x: center, y, radius: 32 / 3 }); break;
         case "S": room.spawn = { x: center, feet: y + size }; break;
         case "P": room.portals.push({

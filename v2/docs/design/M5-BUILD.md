@@ -45,7 +45,7 @@ None of these blocks 5.1. Each is needed by the step named.
 
 | Decision | Needed by | Recommendation |
 | --- | --- | --- |
-| The Archbishop's true name | 5.7, decided 2026-12-22 | Nehushtar |
+| The Archbishop's true name | 5.7, decided 2026-12-22; changed by the owner the same day | Dantalion (was Nehushtar, still his name in the code) |
 | What Continue does after an ending | 5.6, decided 2026-12-22 | It returns to just before Vespera's fight, with the ending recorded, so a player can find the missing Confessions and earn Ending B on the same save |
 | Dying to the Archbishop: back to him, or back to Vespera | 5.7, decided 2026-12-22 | From phase 1. Back to him. She is freed once, and the save remembers it |
 | A laptop at the hardware floor | 5.13 | Borrow one for a single test run, or state the floor as unproven |
