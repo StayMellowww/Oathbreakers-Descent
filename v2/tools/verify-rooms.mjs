@@ -693,8 +693,10 @@ function inventoryCheck() {
   const now = board("records", later, story);
   assert.deepEqual(now.map(c => c.had ? c.lit ? 2 : 1 : 0), [1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0], "Spent and presented things stay on the page, dark");
   const nav = new Inventory(), counts = { relics: 7, armory: 8, records: 14 }, count = id => counts[id];
-  nav.step({ left: true }, count);
-  assert.equal(nav.selection[0], 6, "Round the window from the top to the last Relic");
+  for (let i = 0; i < 6; i++) nav.step({ right: true }, count);
+  assert(nav.tab === 0 && nav.selection[0] === 6, "Along the window's lights from the first Relic to the last");
+  const back = new Inventory(); back.step({ left: true }, count);
+  assert.equal(TABS[back.tab].id, "records", "Left of the first light the page turns");
   nav.step({ prev: true }, count);
   assert.equal(TABS[nav.tab].id, "records", "Pages wrap");
   nav.step({ down: true }, count); nav.step({ right: true }, count);

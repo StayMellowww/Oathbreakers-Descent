@@ -12,9 +12,7 @@ export const PROLOGUE = [
   { art: "reliquary", text: "The survivors fled across the last bridge to the Grand Reliquary, mankind's final stronghold, and the Church stood between them and the dark. At its head stood His Eminence, the Archbishop." },
   { art: "miracle", text: "Then came the miracle. Light broke from the heavens above the Reliquary, and under the Archbishop's banners mankind marched out again, the angels beside them. The demons were driven back into the Abyss." },
   { art: "victory", text: "The war was won. As the last fires burned down, the people knelt before the Reliquary and called him their saviour, and its bells rang for a year." },
-  // PLACEHOLDER ART: the betrayal panel shows the seven heroes before their designs are final
-  // (pre- or post-corruption, boss forms). Replace it once the Keepers are designed (STATUS.md).
-  { art: "betrayal", placeholder: true, text: "Then seven of his champions turned traitor. Ten years ago, corrupted by the very Sins they had sworn to fight, they struck at His Eminence in his own sanctum and sealed him behind the Great Door." },
+  { art: "betrayal", text: "Then seven of his champions turned traitor. Ten years ago, corrupted by the very Sins they had sworn to fight, they struck at His Eminence in his own sanctum and sealed him behind the Great Door." },
   { art: "wings", text: "The seven hid themselves in seven wings below, behind seven doors, each sealed with their own sin: Wrath, Pride, Gluttony, Sloth, Greed, Envy and Lust. Their followers were put in chains, as traitors must be." },
   { art: "vessel", text: "While the seven live, the Door stays shut. So Brother Cassian, the Church's smith, was commanded to build a servant that could walk where no mortal could: a saint of black linen and salt, strung on his frame among his notes. A Vessel." },
   // The closing charge sits centred over the Vessel starting down into the Abyss, where the game

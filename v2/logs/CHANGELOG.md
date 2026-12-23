@@ -1133,3 +1133,4 @@
 - Redrew Wards, Soul, inventory, pause, title, dialogue, penance and boss bar as one look (`ui-art.js`), with a grid inventory moved through by direction.
 
 - Painted the finale's floors, shrine, arches, blade launcher and walkers; generated four betrayal pictures; built three candidate Relic pages behind `?relics`.
+- The great window is the Relic page (`greatWindow` in `ui-art.js`); removed the other candidates and `?relics`. Remade the betrayal panel.

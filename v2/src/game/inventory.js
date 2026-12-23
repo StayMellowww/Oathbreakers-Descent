@@ -4,6 +4,7 @@
 // (docs/design/STORY.md, dialogue rules); mechanics come from the V2 constants.
 import { RELICS, WEAPONS } from "./armory.js";
 import { CONFESSIONS } from "./narrative.js";
+import { LIGHTS } from "./ui-art.js";
 import { caps, lostRelics } from "./progression.js";
 
 export const TABS = [
@@ -65,11 +66,11 @@ function measures(w) {
   ];
 }
 
-// Where each thing hangs on its page, in the page's own pixels (320 x 216): the Relics in a rose window, the weapons in two
+// Where each thing hangs on its page, in the page's own pixels (320 x 216): the Relics in the seven lights of the great window, the weapons in two
 // rows of four under the two slots, the Remembrances over the Confessions, a column to a wing. The directions follow these.
 export const BOARD = { w: 320, h: 216 };
 export const PLACES = {
-  relics: RELICS.map((_, i) => { const a = (-90 + i * 360 / 7) * Math.PI / 180; return { x: 160 + Math.cos(a) * 118, y: 103 + Math.sin(a) * 74 }; }),
+  relics: LIGHTS,
   armory: WEAPONS.map((_, i) => ({ x: 46 + (i % 4) * 76, y: 112 + (i >> 2) * 66 })),
   records: Array.from({ length: 14 }, (_, i) => ({ x: 25 + (i % 7) * 45, y: i < 7 ? 58 : 164 })),
 };

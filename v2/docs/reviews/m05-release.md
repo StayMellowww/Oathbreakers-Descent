@@ -28,7 +28,7 @@ The app itself, packaged and with no network. Smoothing on a real 120 or 144 Hz 
 The owner asked for an identity, as Hollow Knight's menus have, and an inventory that reads at a glance. It is **lead and stained glass**: what the Vessel has is a lit pane, what is spent or not yet found is dark lead. Everything is drawn in code as SVG (`src/game/ui-art.js`): the crest (a broken halo with the oath's sword), thorned tracery, a mark for each Sin, and 23 pictures for the Relics, weapons, Remembrances and Confessions.
 
 - **Wards and Soul:** a shield of glass for each Ward, which breaks and falls when lost, and the broken halo filling with Soul, thorned at each Focus.
-- **Inventory:** three pages. The seven Relics hang in a rose window; the weapons stand under the two slots; Remembrances and Confessions are a column to a wing, with every empty place shown. The arrows move by direction, and past the edge the page turns; Q/E or LB/RB turn it at once.
+- **Inventory:** three pages. The seven Relics stand in the seven lights of one great window (the owner's choice of three pages, 2026-12-22, over the first rose window), and the glass falls out of a light when its Relic is given up; the weapons stand under the two slots; Remembrances and Confessions are a column to a wing, with every empty place shown. The arrows move by direction, and past the edge the page turns; Q/E or LB/RB turn it at once.
 - **Pause and title:** no boxes. The title's name is broken through. The warning before a new game overwrites a save was never shown on the title; now it is.
 - **Dialogue, the penance summary and the boss's bar** carry the same corners, tracery and thorns.
 

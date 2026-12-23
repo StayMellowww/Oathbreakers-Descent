@@ -2,6 +2,7 @@
 // everything lost or not yet found is the empty lead it sat in. Lines are bone on near black, with pointed arches,
 // cusps and thorns in place of curls; the crest is the broken halo over the sword of the oath. All of it is drawn here as
 // SVG, so that it is sharp at any size and needs no files.
+import { hash } from "./materials.js";
 export const BONE = "#ece6f4", LEAD = "#8a80a0", GOLD = "#e8cf94", SOUL = "#9a78ee", INK = "#0a0811";
 // In wing order (progression.js): Wrath, Pride, Gluttony, Sloth, Greed, Envy, Lust.
 export const SIN = ["#e2643c", "#cfc6f2", "#c23a52", "#7f9cd6", "#e6b84e", "#58b594", "#ee9ab0"];
@@ -84,8 +85,23 @@ export function pane(colour, lit) {
   const d = "M4 69V29C4 15 16 5 30 2C44 5 56 15 56 29V69Z", id = `p${colour.slice(1)}${lit ? 1 : 0}`;
   return `<svg viewBox="0 0 60 72" aria-hidden="true"><defs><radialGradient id="${id}" cx="0.5" cy="0.46" r="0.62"><stop offset="0" stop-color="${colour}" stop-opacity="${lit ? 0.44 : 0.05}"/><stop offset="1" stop-color="${colour}" stop-opacity="${lit ? 0.07 : 0.01}"/></radialGradient></defs>${p(d, "#0b0912", NO, 0, 'fill-opacity="0.82"')}${p(d, `url(#${id})`, lit ? LEAD : "#40394f", 1.6)}${p("M8 66V30C8 18 18 9.6 30 6.6C42 9.6 52 18 52 30V66", NO, lit ? colour : "#2c2638", 0.8, `opacity="${lit ? 0.7 : 1}"`)}${p("M4 30L8 31M56 30L52 31M30 2V6.6M4 58H8M56 58H52", NO, lit ? LEAD : "#40394f", 1.2)}</svg>`;
 }
-// Behind the seven Relics: the rose window they were cut from.
-export const ROSE = `<svg viewBox="-160 -108 320 216" aria-hidden="true" preserveAspectRatio="none"><g opacity="0.55">${e(0, 0, 118, 74, NO, LEAD, 1)}${e(0, 0, 112, 69, NO, LEAD, 0.5)}${e(0, 0, 43, 40, NO, LEAD, 1)}${Array.from({ length: 7 }, (_, i) => { const a = (-90 + i * 360 / 7) * Math.PI / 180, b = a + Math.PI / 7; return p(`M${Math.cos(a) * 43} ${Math.sin(a) * 40}L${Math.cos(a) * 118} ${Math.sin(a) * 74}M${Math.cos(b) * 43} ${Math.sin(b) * 40}Q${Math.cos(b) * 72} ${Math.sin(b) * 60} ${Math.cos(a) * 88} ${Math.sin(a) * 58}M${Math.cos(b) * 43} ${Math.sin(b) * 40}Q${Math.cos(b) * 72} ${Math.sin(b) * 60} ${Math.cos(b + Math.PI / 7) * 88} ${Math.sin(b + Math.PI / 7) * 58}`, NO, LEAD, 0.7); }).join("")}</g></svg>`;
+// The Relic page: the great window, seven lights under one arch, in the order of the wings. A lost Relic's glass has fallen out.
+export const LIGHTS = Array.from({ length: 7 }, (_, i) => ({ x: 28 + i * 44, y: 122 }));
+const DARK = "#463f56", TOP = [74, 50, 32, 20, 32, 50, 74], LOW = 178;
+export function greatWindow(items) {
+  const one = (c, i) => {
+    const { x } = LIGHTS[i], t = TOP[i], w = 18, d = `M${x - w} ${LOW}V${t + 20}C${x - w} ${t + 9} ${x - 9} ${t + 2} ${x} ${t - 4}C${x + 9} ${t + 2} ${x + w} ${t + 9} ${x + w} ${t + 20}V${LOW}Z`, colour = SIN[i];
+    let glass = "";
+    for (let r = 0, y = t - 6; y < LOW; r++, y += 13) for (let k = -2; k < 3; k++) {
+      const cx = x + k * 14 + (r % 2 ? 7 : 0), q = `M${cx} ${y}L${cx + 7} ${y + 13}L${cx} ${y + 26}L${cx - 7} ${y + 13}Z`, far = Math.hypot(cx - x, y + 13 - 122);
+      if (c.lit) glass += p(q, colour, INK, 0.9, `fill-opacity="${(0.24 + hash(r, k + i * 9, 3) * 0.3 - (far < 30 ? 0.2 : 0)).toFixed(2)}"`);
+      else if (hash(r, k + i * 9, 7) > 0.88 && far > 34) glass += p(q, colour, DARK, 0.6, 'fill-opacity="0.16"');
+    }
+    const broken = c.lit ? "" : p(`M${x - 14} ${LOW - 1}L${x - 9} ${LOW - 8}L${x - 6} ${LOW - 1}ZM${x + 3} ${LOW - 1}L${x + 6} ${LOW - 6}L${x + 12} ${LOW - 1}Z`, colour, DARK, 0.6, 'fill-opacity="0.4"');
+    return `<clipPath id="light-${i}"><path d="${d}"/></clipPath>${p(d, "#0a0811", NO, 0)}<g clip-path="url(#light-${i})">${glass}</g>${broken}${p(d, "none", c.lit ? BONE : DARK, 1.7)}<g transform="translate(${x - 6} ${t + 15}) scale(0.75)">${p(SIGIL[i], c.lit ? INK : "none", c.lit ? BONE : "#6d6482", 1.4)}</g>`;
+  };
+  return `<svg viewBox="0 0 320 216" aria-hidden="true">${p(`M4 ${LOW + 4}V72C40 58 116 34 160 3C204 34 280 58 316 72V${LOW + 4}Z`, "#0d0a16", LEAD, 1.6, 'fill-opacity="0.75"')}${p("M8 74C44 60 118 37 160 8.5C202 37 276 60 312 74", "none", LEAD, 0.7)}${p(`M2 ${LOW + 4}H318`, "none", BONE, 2)}${items.map(one).join("")}</svg>`;
+}
 
 // ---- Wards and Soul ----
 // A Ward is a small shield of glass, dark and cracked once it is lost. `was` is how many there were a moment ago: those

@@ -238,25 +238,24 @@ html.app header, html.app footer { display: none; }
 #inventory-body { left: calc(var(--px, 0px) + var(--u, 2px) * 26); top: calc(var(--pt, 0px) + var(--u, 2px) * 62); width: calc(var(--u, 2px) * 588); height: calc(var(--u, 2px) * 254); }
 #inventory-board { position: absolute; left: 0; top: 0; width: calc(var(--u, 2px) * 320); height: calc(var(--u, 2px) * 216); }
 #inventory-back { position: absolute; inset: 0; } #inventory-back > svg { position: absolute; width: 100%; height: 100%; top: -2.3%; }
-#inventory-back .hub { position: absolute; left: 0; right: 0; top: 37.5%; text-align: center; color: var(--lead); } #inventory-back .hub b { display: block; font-size: 3em; line-height: 1; font-weight: normal; color: var(--bone); }
+#inventory-back p { position: absolute; left: 0; right: 0; top: 88%; margin: 0; text-align: center; color: var(--lead); }
 #inventory-back h3 { position: absolute; left: 2%; margin: 0; font-size: 1.1em; font-weight: normal; letter-spacing: 0.03em; } #inventory-back h3 small { color: var(--lead); font-size: 0.8em; font-style: italic; margin-left: 0.4em; }
 #inventory-list { list-style: none; margin: 0; padding: 0; } #inventory-list li, #inventory-slots button { position: absolute; }
 #inventory-list button { position: absolute; box-sizing: border-box; padding: 0; border: 0; background: none; color: #a49bb8; font: inherit; cursor: pointer; width: calc(var(--u, 2px) * var(--w)); height: calc(var(--u, 2px) * var(--w) * 1.2); transform: translate(-50%, -50%); }
 #inventory-list button:focus-visible, #inventory-slots button:focus-visible { outline: none; }
-#inventory[data-page="relics"] { --w: 42; } #inventory[data-page="armory"] { --w: 40; } #inventory[data-page="records"] { --w: 38; }
+#inventory[data-page="relics"] { --w: 35; } #inventory[data-page="armory"] { --w: 40; } #inventory[data-page="records"] { --w: 38; }
 #inventory-list button > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 #inventory-list .thing { position: absolute; left: 14%; right: 14%; top: 17%; } #inventory-list .thing svg, #inventory-list .sigil svg { display: block; width: 100%; }
 #inventory-list .spent .thing { filter: grayscale(1) brightness(0.42); }
 #inventory-list .sigil { position: absolute; width: 24%; left: 38%; bottom: 3%; } #inventory-list .sigil.alone { width: 40%; left: 30%; bottom: 28%; }
-#inventory-list .lit .sigil { opacity: 0.9; } #inventory[data-page="relics"] .sigil { width: 32%; left: 34%; bottom: 7%; }
+#inventory-list .lit .sigil { opacity: 0.9; }
 #inventory-list em { position: absolute; right: -4%; top: 2%; min-width: 1.5em; text-align: center; font-style: normal; font-size: 0.86em; line-height: 1.4; color: #17121f; background: var(--gold); clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%); padding-top: 0.15em; }
 #inventory-list small { position: absolute; left: -40%; right: -40%; top: 100%; font-size: max(11px, 0.8em); line-height: 1.25; }
 #inventory-list .lit small { color: var(--bone); } #inventory-list button.chosen small { color: #fff; }
-/* The Relic page's candidates: the things bare on their page, without a pane each. */
-#inventory-back > svg.flat { top: 0; overflow: visible; }
-#inventory.bare #inventory-list button { height: calc(var(--u, 2px) * var(--w)); } #inventory.bare #inventory-list .thing { inset: 0; }
-#inventory.bare #inventory-list .lit .thing { filter: drop-shadow(0 0 calc(var(--u, 2px) * 3) rgba(214, 196, 255, 0.35)); } #inventory.bare #inventory-list .spent .thing { filter: grayscale(1) brightness(0.5); opacity: 0.5; }
-#inventory-list small i { display: block; color: var(--lead); } #inventory-back h3.use { width: 43.75%; text-align: center; font-size: 1.2em; color: var(--bone); }
+/* The Relic page: one great window, with the Relics bare in its lights. */
+#inventory[data-page="relics"] #inventory-back > svg { top: 0; }
+#inventory[data-page="relics"] #inventory-list button { height: calc(var(--u, 2px) * var(--w)); } #inventory[data-page="relics"] #inventory-list .thing { inset: 0; }
+#inventory[data-page="relics"] #inventory-list .lit .thing { filter: drop-shadow(0 0 calc(var(--u, 2px) * 3) rgba(214, 196, 255, 0.35)); } #inventory[data-page="relics"] #inventory-list .spent .thing { filter: grayscale(1) brightness(0.5); opacity: 0.5; }
 #inventory-mark { position: absolute; color: var(--gold); pointer-events: none; transition: left 0.11s ease-out, top 0.11s ease-out, width 0.11s, height 0.11s; filter: drop-shadow(0 0 calc(var(--u, 2px) * 2.5) rgba(232, 207, 148, 0.7)); }
 #inventory-mark svg { width: 100%; height: 100%; display: block; }
 #inventory-slots button { box-sizing: border-box; width: calc(var(--u, 2px) * 48); height: calc(var(--u, 2px) * 48); transform: translate(-50%, -50%); padding: calc(var(--u, 2px) * 5); border: 1px solid var(--lead); border-radius: 50%; background: radial-gradient(rgba(232, 207, 148, 0.2), rgba(11, 9, 18, 0.85) 70%); color: var(--gold); font: inherit; cursor: pointer; }

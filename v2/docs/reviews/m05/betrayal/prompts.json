@@ -1,5 +1,5 @@
 {
-  "status": "Generated 2026-12-22 once credit was added: four images, about $0.16. Awaiting the owner's pick.",
+  "status": "Generated 2026-12-22: four, about $0.16; the owner chose C, remade once, about $0.04.",
   "endpoint": "fal-ai/nano-banana/edit",
   "rate_usd": 0.0398,
   "inputs": [
@@ -20,12 +20,59 @@
     "a": "01a2a10e-020b-7de1-b728-a3cdf3a1e7a8",
     "b": "01a2a10e-01fb-7253-ad93-75a53d4a1dca",
     "c": "01a2a10e-021d-7700-a82d-854262c5a8d6",
-    "d": "01a2a10e-02b8-7352-88b8-55eb0747d50e"
+    "d": "01a2a10e-02b8-7352-88b8-55eb0747d50e",
+    "c2": "01a2a11a-4bcb-7032-bb53-db3e0a4d6569"
   },
   "seen": {
     "a": "Obediah twice, no Midas-Vane; a black bar along the top.",
     "b": "Aurelia twice, no Obediah; Vorag half hidden.",
     "c": "All seven, once each. They face the viewer, not the altar; some have a thin orange outline.",
     "d": "Obediah twice, no Ignis; set outdoors."
+  },
+  "remake": "C edited: every champion turned to face the Archbishop, natural dark outlines, no orange outline.",
+  "round_3": {
+    "why": "The owner (2026-12-22): the heroes are not yet corrupted here, so show a cornered Archbishop and the looming shadows of seven human heroes.",
+    "status": "Four, about $0.16. The owner liked B and C and asked for two remakes of each.",
+    "inputs": [
+      "assets/prologue/victory.webp (style only)"
+    ],
+    "files": [
+      "shadows-a.png",
+      "shadows-b.png",
+      "shadows-c.png",
+      "shadows-d.png"
+    ],
+    "request_ids": [
+      "01a2a120-1f0e-7c80-bb67-fe7f9d922360",
+      "01a2a120-1ec2-79a0-a2e1-06b713a09d46",
+      "01a2a120-1ecc-7851-9022-cec9a546bd1b",
+      "01a2a120-1ec4-7581-9f72-300b040e85dd"
+    ],
+    "seen": {
+      "a": "Six, standing by the wall as figures.",
+      "b": "Five shadows on the floor; a stray shield beside him.",
+      "c": "Seven, as silhouettes in the doorway, their shadows over him.",
+      "d": "Seven, but three float on the door and some have pale eyes."
+    }
+  },
+  "round_4": {
+    "why": "B and C remade twice each, with the seven as the story has them: five people, one angel (Aurelia) and one guardian beast (Vorag).",
+    "status": "Four, about $0.16. Awaiting the pick.",
+    "inputs": [
+      "shadows-b.png for b2 and b3",
+      "shadows-c.png for c2 and c3"
+    ],
+    "request_ids": {
+      "b2": "01a2a123-f0ab-7442-9339-b1e342deb934",
+      "b3": "01a2a123-f080-7a51-8005-018b1f25419d",
+      "c2": "01a2a123-f162-75f2-bed4-7bf1647471de",
+      "c3": "01a2a123-f07e-70a2-a60e-4ee125e5d586"
+    },
+    "seen": {
+      "b2": "Five shadows, no beast; two heroes standing in view.",
+      "b3": "Six; the angel holds the scales, a man has a tail, the shield is still there.",
+      "c2": "All seven, with angel and beast.",
+      "c3": "Six; the beast looks fiercer."
+    }
   }
 }
