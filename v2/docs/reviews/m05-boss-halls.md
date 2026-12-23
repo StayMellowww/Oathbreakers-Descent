@@ -15,7 +15,7 @@ All three also have dressed stone walls, mouldings round the openings and a pave
 
 ## The rest
 
-**Awaiting the owner's approval.** Same method, no FAL cost, fights unchanged.
+**Approved (2026-12-23).** Same method, no FAL cost, fights unchanged.
 
 | Place | What changed | Before and after |
 | --- | --- | --- |
