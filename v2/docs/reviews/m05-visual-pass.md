@@ -1,6 +1,6 @@
 # 5.9c review: the finale's visual pass, first part
 
-**2026-12-22.** The skies are approved by the owner; they asked for a second, higher-quality pass over his attacks ([below](#his-attacks-second-pass)). The owner asked for the parts that don't depend on their playtest. No jump, platform, hit area or timing in the finale was changed.
+**2026-12-22.** The skies are approved by the owner; they asked for a second, higher-quality pass over his attacks ([below](#his-attacks-second-pass)), then approved that and the older rooms' fixes. The owner asked for the parts that don't depend on their playtest. No jump, platform, hit area or timing in the finale was changed.
 
 ## The skies (`sky-art.js`, new)
 - Drawn in code from the two locked pictures: [night](../../refs/locked/finale-night.png) and [dawn](../../refs/locked/finale-dawn.png). They cover the Ascent, his stage, the six platforms, the climb and the summit.
