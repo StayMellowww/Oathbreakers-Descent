@@ -78,7 +78,7 @@ The owner found the parkour solid, his attacks too fast from the start, one plat
 - **The stone right of the middle one** is 8 px lower and 12 px nearer; the one after it is 8 px nearer.
 - **Health: 1,840,** ending phases at 1,470, 1,060, 785 and 260, so that slower attacks do not make a longer fight.
 - **Coins break** on his stage and on any platform that is there.
-- **Every platform in the sky is 16 px thick**, with sides to cling to and kick off. It can still be jumped up through from below.
+- **The parkour's and the climb's platforms vary** (2026-12-22): narrow pillars 28-48 px deep and wide slabs 12-20 px deep, in turn. The six he fights over stay 16 px. All have sides to cling to and kick off. It can still be jumped up through from below.
 
 ## The six phases
 
@@ -89,7 +89,7 @@ The owner found the parkour solid, his attacks too fast from the start, one plat
 | **3. The Sentence** | 275 | He hangs over the middle and does not move. Teeth at both ends leave 224 px. Brands fall without stopping, a row every 44 ticks. He is there to be cut, between them |
 | **The Break** | | The stage breaks under his own brands. **Seven hands of light take hold of him,** each in its Keeper's colour, and drag him down as they once did. 4 seconds with no attack: time to heal. The six platforms form under the Vessel before it can fall |
 | **4. Six Stones** | 685 | Every attack but the Brands. The Table takes one platform at a time, never the Vessel's only way out. He gathers beside a platform, always in reach of one |
-| **5. The Way Up** | | He cannot be cut. The void rises at 36 px a second. One ray at a time: it follows the Vessel, stops (30 ticks), then burns for 10. Keep climbing |
+| **5. The Way Up** | | He cannot be cut. The void rises at 36 px a second. One beam at a time: a thread follows the Vessel for 45 ticks and stops; over the last 14 of 30 ticks it swells to 22 px across; it burns, fixed, for 14, and thins out harmless over 14. He holds still from the stop to the end. Keep climbing |
 | **6. The Last Two** | 260 | Two platforms, 196 px apart, dawn behind them. He gathers beside one, then the other, 3 seconds each. One coin at a time, a new one every 2 seconds. The last cut must be the weapon's |
 
 **Health: 2,000.** Vespera has 800 and fell to the practised script in 97 seconds, so 2,000 is about four minutes at the same pace, before the climb. Tuned in 5.9.

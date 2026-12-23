@@ -89,8 +89,6 @@ export function crawlerThink(a, game) {
     case "stuck": if (a.timer >= C.stuck) { enter(a, "rise"); game.cue("crawler-free", { x: a.x }); } break;
     case "rise": if (a.timer >= C.rise) { enter(a, "patrol"); a.cool = C.cooldown; } break;
   }
-  // An open cage gives no footing: a pogo onto it falls into the teeth.
-  a.crownAnchor = gaping(a) ? { x: a.x, y: a.feet, radius: -99 } : null;
   const bite = biteBox(a);
   if (bite && hitsBox(bite, player.b)) player.hurt(8, a.x);
 }

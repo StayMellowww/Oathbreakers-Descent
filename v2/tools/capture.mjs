@@ -1006,6 +1006,7 @@ async function capture() {
     ["tear-floor", "The tearing-out: the floor goes", "tearing:1484"],
     ["high-hands", "Seven hands", "nehushtar:broken:150:240:p3"], ["high-down", "Drawn down", "nehushtar:broken:215:240:p3"], ["high-rise", "Six stones", "high:rise:100:2"],
     ["high-halo", "The Halo over the stones", "high:halo:34:1:q0"], ["high-host", "The False Host", "high:host:46:2:q1"], ["high-hours", "The Hours: three heights", "high:hours:120:1:q2"], ["high-veil", "The Veil of Fire", "high:veil:120:3:q1"], ["high-tithe", "The Tithe", "high:tithe:70:4:q3"], ["high-table", "The Table: one stone", "high:table:110:2:q2"],
+    ["high-ray-thread", "The climb: the thread follows", "high:ray:26:12"], ["high-ray-swell", "The climb: the beam swells", "high:ray:71:12"], ["high-ray-far", "The climb: the beam from far below", "high:ray:84:16:far"], ["high-ray-far-tell", "The climb: the thread from far below", "high:ray:58:16:far"], ["high-ray-fade", "The climb: the beam thins", "high:ray:96:12"],
     ["high-ray-tell", "The climb: the ray stops", "high:ray:60:12"], ["high-ray", "The climb: the ray burns", "high:ray:80:12"], ["high-dawn", "The last two", "high:dawn:70:21"], ["high-coin", "One coin", "high:coin:60:21:q1"], ["high-held", "Held by the seven", "high:held:140:21:q0"], ["high-let-1", "The wings let go", "high:let:90:21:q0"], ["high-let-2", "What was left", "high:let:170:21:q0"],
     ["nehu-gather", "Gathering, the halo first", "nehushtar:gather:10:200"],
     ["nehu-reveal", "His name", "nehushtar:reveal:70:212"],

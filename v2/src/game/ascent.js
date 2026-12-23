@@ -22,7 +22,7 @@ export const RISE = { speed: 0.6, under: 40 }; // the climb: px a tick, and how 
 export const THICK = 16;                      // a stone's side: enough to cling to and kick off, still passed from below
 export const BLADE = { every: 130, speed: 2.6, w: 14, h: 6 };
 
-const stone = (x, feet, w, kind = "gather", more = {}) => ({ x, feet, w, kind, ...more });
+const stone = (x, feet, w, h = THICK, kind = "gather", more = {}) => ({ x, feet, w, h, kind, ...more });
 const gridOf = (cols, rows, solids, glyphs) => {
   const g = Array.from({ length: rows }, () => Array(cols).fill("."));
   for (const [x, y, w, h] of solids) for (let r = y / 8; r < (y + h) / 8; r++) for (let c = x / 8; c < (x + w) / 8; c++) g[r][c] = "#";
@@ -42,12 +42,13 @@ export const ASCENT_ROOMS = {
     rest: { x: 1180, feet: 200 },
     sky: {
       gentle: true, // no fall here can kill
+      // Pillars, narrow and deep, and slabs, wide and shallow, in turn (the owner's playtest, 2026-12-22).
       stones: [
-        stone(216, 1064, 56), stone(320, 1048, 56), stone(424, 1048, 72),
-        stone(552, 1032, 40, "light"), stone(632, 1008, 40, "light"), stone(560, 976, 40, "light"), stone(648, 944, 40, "light"), stone(744, 936, 72),
-        stone(900, 880, 48), stone(1060, 836, 48), stone(968, 772, 48), stone(1112, 712, 48), stone(1288, 700, 108),
-        stone(1444, 700, 140), stone(1640, 664, 48, "fade"), stone(1548, 604, 48, "fade"), stone(1456, 548, 48, "fade"), stone(1296, 520, 80),
-        stone(704, 448, 56, "beat", { phase: 0 }), stone(592, 396, 56, "beat", { phase: 80 }), stone(712, 340, 56, "beat", { phase: 0 }), stone(840, 288, 56, "beat", { phase: 80 }), stone(968, 232, 56, "beat", { phase: 0 }),
+        stone(208, 1064, 72, 12), stone(328, 1048, 32, 44), stone(416, 1048, 88, 14),
+        stone(552, 1032, 40, 16, "light"), stone(636, 1008, 28, 40, "light"), stone(548, 976, 60, 12, "light"), stone(648, 944, 36, 28, "light"), stone(740, 936, 80, 14),
+        stone(896, 880, 40, 48), stone(1048, 836, 68, 12), stone(964, 772, 40, 36), stone(1100, 712, 64, 12), stone(1288, 700, 108, 20),
+        stone(1444, 700, 140, 14), stone(1644, 664, 32, 44, "fade"), stone(1540, 604, 64, 12, "fade"), stone(1460, 548, 32, 36, "fade"), stone(1296, 520, 80, 16),
+        stone(688, 448, 68, 12, "beat", { phase: 0 }), stone(604, 396, 32, 44, "beat", { phase: 80 }), stone(696, 340, 80, 12, "beat", { phase: 0 }), stone(848, 288, 34, 44, "beat", { phase: 80 }), stone(956, 232, 76, 12, "beat", { phase: 0 }),
       ],
       relics: [["lantern", 460, 1048], ["wings", 780, 936], ["veil", 1330, 700], ["aegis", 1336, 520], ["censer", 960, 504], ["chalice", 900, 504], ["crown", 840, 504]],
       curtains: [{ x: 1512, y0: 596, y1: 760 }, { x: 1412, y0: 380, y1: 620 }],
@@ -69,9 +70,9 @@ export const ASCENT_ROOMS = {
     sky: {
       whole: true, void: 1408, hold: 1080, begins: 1170, summit: 276,
       stones: [
-        stone(48, 1336, 56, "still"), stone(168, 1288, 64, "still"), stone(288, 1352, 72, "still"), stone(296, 1224, 56, "still"), stone(412, 1288, 64, "still"), stone(536, 1232, 56, "still"),
-        ...[[400, 1164, 56], [264, 1104, 56], [120, 1048, 56], [232, 988, 48], [376, 928, 56], [520, 872, 48], [408, 808, 48], [264, 752, 56], [128, 696, 48], [240, 632, 48], [384, 576, 56], [512, 520, 48], [384, 460, 48], [248, 404, 56], [296, 340, 48]].map(s => stone(...s)),
-        stone(150, 276, 72), stone(418, 276, 72),
+        ...[[48, 1336, 56], [168, 1288, 64], [288, 1352, 72], [296, 1224, 56], [412, 1288, 64], [536, 1232, 56]].map(([x, y, w]) => stone(x, y, w, THICK, "still")),
+        ...[[400, 1164, 72, 12], [276, 1104, 32, 48], [108, 1048, 76, 12], [236, 988, 36, 40], [368, 928, 72, 12], [524, 872, 32, 48], [396, 808, 68, 12], [272, 752, 36, 40], [112, 696, 72, 12], [244, 632, 34, 44], [372, 576, 72, 12], [516, 520, 32, 48], [376, 460, 64, 12], [256, 404, 36, 36], [284, 340, 68, 12]].map(s => stone(...s)),
+        stone(150, 276, 72, 20), stone(418, 276, 72, 20),
       ],
       relics: [], curtains: [], blades: [],
     },
@@ -87,7 +88,7 @@ export function makeSky(spec, map) {
   const live = stones.map((s, i) => {
     // Near enough to have taken shape before it is needed: the gap from the stone before it, and a little.
     const from = stones[i - 1], gap = from ? Math.max(0, s.x - from.x - from.w, from.x - s.x - s.w) : 0;
-    const shelf = { ...rect(s.x, s.feet, s.w, 6), deep: THICK, stone: true, absent: s.kind === "still" ? 0 : 1 };
+    const shelf = { ...rect(s.x, s.feet, s.w, 6), deep: s.h, stone: true, absent: s.kind === "still" ? 0 : 1 };
     map.shelves.push(shelf);
     return { ...s, reach: Math.max(130, gap + 60), shelf, form: s.kind === "still" ? 1 : 0, stood: 0, gone: 0 };
   });

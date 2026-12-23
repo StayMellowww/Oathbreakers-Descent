@@ -1124,3 +1124,10 @@
 - Added the wings of the second jump (`flap-art.js`) and a line for each Relic that comes home.
 - Lengthened the Ring's breaking; repainted Ending B's valley (`valley-art.js`); gave the four companions walks (`npc-rig.js`).
 - Redrew the second jump's wings from the owner's reference (`flap-art.js`), and spaced out three tight climbs of the parkour for its thicker platforms (`ascent.js`).
+
+## 2026-12-22 · The beam, the platforms, the bounce and the menus' look
+
+- Varied the platforms of the parkour and the climb, pillars and slabs in turn, each with its own thickness, painted from their size (`stone-art.js`).
+- Rebuilt the climb's beam: thread, stop, swell, burn at full width, fade. Fixed it vanishing when its source is off the picture.
+- The down-slash bounces off any part of any enemy or Keeper (`player.js`; new check `pogo-routes.mjs`).
+- Redrew Wards, Soul, inventory, pause, title, dialogue, penance and boss bar as one look (`ui-art.js`), with a grid inventory moved through by direction.

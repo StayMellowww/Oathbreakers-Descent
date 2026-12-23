@@ -77,7 +77,7 @@ const star = (rect, x, y, n, ramp, z = 0.1415) => { x = Math.round(x); y = Math.
 // Along a line in slices across it: visit(x, y, d, tall), where `tall` turns a true width into a slice's.
 function along(s, step, visit) {
   const dx = s.ex - s.x, dy = s.ey - s.y, n = Math.hypot(dx, dy), m = Math.max(Math.abs(dx), Math.abs(dy)), flat = Math.abs(dx) > Math.abs(dy);
-  for (let i = 0; i < m; i += step) { const x = s.x + dx * i / m, y = s.y + dy * i / m; if (x < -24 || x > 664 || y < view - 24 || y > view + 384) break; visit(x, y, i * n / m, n / m, flat); }
+  for (let i = 0; i < m; i += step) { const x = s.x + dx * i / m, y = s.y + dy * i / m; if (x < -24 || x > 664 || y < view - 24 || y > view + 384) continue; visit(x, y, i * n / m, n / m, flat); }
 }
 const slice = (rect, x, y, flat, half, step, c, z, e) => { const h = Math.max(1, Math.round(half * 2)); if (flat) rect(Math.round(x), Math.round(y - half), step, h, c, { z, e }); else rect(Math.round(x - half), Math.round(y), h, step, c, { z, e }); };
 // On his stage a ray ends at the stone, where it pools.
@@ -113,6 +113,44 @@ function warning(rect, r, a, k, tight, tick) {
     slice(rect, x, y, flat, bead < 9 ? 1 : 0.5, 3, HOLY[bead < 9 ? 5 : bead < 18 ? 4 : 3], 0.1434, bead < 9 ? 0.5 : 0.08);
   });
   if (X !== null) { rect(Math.round(X - 7), F - 1, 14, 1, HOLY[tight ? 5 : 3], { z: 0.143, e: 0.3 }); rect(Math.round(X - 3), F - 2, 6, 1, HOLY[tight ? 5 : 4], { z: 0.143, e: 0.3 }); }
+}
+// ---- The climb's beam ---------------------------------------------------------------------------
+// The thread: broken and restless while it follows; whole, tight and white once it has stopped.
+function thread(rect, r, t, k, stopped, tick) {
+  along(r, 2, (x, y, d, q, flat) => {
+    if (stopped) { slice(rect, x, y, flat, 1.8 * q, 2, HOLY[2], 0.1436, 0); slice(rect, x, y, flat, 0.9 * q, 2, WHITE, 0.1433, 0.55); return; }
+    const run = ((d - tick * 7) % 64 + 64) % 64; if (run > 46) return;
+    slice(rect, x, y, flat, (run < 12 ? 1.1 : 0.55) * q, 2, HOLY[run < 12 ? 5 : run < 28 ? 4 : 3], 0.1434, run < 12 ? 0.5 : 0.14);
+  });
+  if (stopped) edges(rect, r, UP.climb.ray.r, tick);
+}
+// How wide it will be, marked from the moment it stops.
+function edges(rect, r, half, tick) {
+  along(r, 3, (x, y, d, q, flat) => { if (((d - tick * 2) % 15 + 15) % 15 > 8) return; for (const s of [-1, 1]) { const o = s * half * q; slice(rect, flat ? x : x + o, flat ? y + o : y, flat, 0.5, 3, HOLY[3], 0.1438, 0.1); } });
+}
+// The beam itself, `half` wide to a side. Full, it is as wide as what it hurts: a torn gold skin, a body of light,
+// a white heart, two strands wound about it, and rings of light running out along it.
+function beam(rect, r, half, tick, full, gone = 0) {
+  if (half < 0.6) return;
+  along(r, 2, (x, y, d, q, flat) => {
+    if (gone && hash(d >> 3, 7, 251) < gone * 0.8) return;
+    const tear = (flow(d * 0.10 - tick * 1.1, 31) - 0.4) * Math.min(3, half * 0.35), ring = full * Math.max(0, Math.sin(d * 0.045 - tick * 0.62)) ** 10, round = Math.sqrt(Math.min(1, (d + 1) / (half * 1.6)));
+    const skin = Math.max(0.6, (half + tear + ring * 2) * round), off = (o, w, c, z, e) => slice(rect, flat ? x : x + o * q, flat ? y + o * q : y, flat, w * q, 2, c, z, e);
+    off(0, skin + 1.5, HOLY[1], 0.1435, 0); off(0, skin, HOLY[2], 0.1433, 0.02); off(0, skin * 0.84, HOLY[3], 0.1431, 0.10); off(0, skin * 0.6, HOLY[4], 0.1429, 0.16);
+    off(0, (half * (0.30 + ring * 0.3) + flow(d * 0.06 - tick * 0.8, 33) * half * 0.14) * round, WHITE, 0.1427, 0.7);
+    if (half > 5) for (const s of [0, Math.PI]) { const w = Math.sin(d * 0.07 - tick * 0.34 + s), front = Math.cos(d * 0.07 - tick * 0.34 + s) > 0; off(w * half * 0.92, 0.9, front ? WHITE : HOLY[2], front ? 0.1425 : 0.1430, front ? 0.5 : 0); }
+  });
+  const n = Math.hypot(r.ex - r.x, r.ey - r.y), ux = (r.ex - r.x) / n, uy = (r.ey - r.y) / n;
+  for (let i = 0; i < (half > 3 ? 54 : 18); i++) { // embers thrown off it, and feathers of light
+    const d = (hash(i, 91, 5) * n + tick * (5 + hash(i, 92) * 6)) % n, u = ((tick + i * 7) % 20) / 20, side = (i % 2 ? 1 : -1) * (half + 2 + u * 16), x = r.x + ux * d - uy * side, y = r.y + uy * d + ux * side; if (x < -6 || x > 646 || y < view - 6 || y > view + 366) continue;
+    for (let j = 0; j < 5 - u * 4; j++) rect(Math.round(x - ux * j * 1.5), Math.round(y - uy * j * 1.5), u < 0.3 ? 2 : 1, 1, HOLY[u < 0.3 ? 5 : u < 0.6 ? 4 : 3], { z: 0.1437, e: 0.25 * (1 - u) });
+  }
+}
+// Where it comes from: his broken halo turned toward the Vessel like an eye, opening as it gathers.
+function source(rect, s, k, burning, stopped, tick) {
+  const R = 17 + k * 9 + (burning ? 4 : 0), c = Math.cos(s.g), n = Math.sin(s.g), at = (g, r, squash) => { const u = Math.cos(g) * r * squash, v = Math.sin(g) * r; return [s.x + c * (18 + u) - n * v, s.y + n * (18 + u) + c * v]; };
+  for (const [r, q, m, turn] of [[R, 0.34, 46, tick / 14], [R * 0.66, 0.34, 30, -tick / 9]]) for (let i = 0; i < m; i++) { if (i % 11 > 7) continue; const [x, y] = at(i / m * TAU + turn, r, q); rect(Math.round(x) - 1, Math.round(y) - 1, 2, 2, HOLY[burning || stopped ? 5 : 4], { z: 0.1424, e: burning ? 0.7 : 0.3 }); }
+  for (let i = 0; i < 14; i++) { const u = 1 - ((tick * (1 + k) + i * 9) % 30) / 30, [x, y] = at(i / 14 * TAU + 0.4, R + 4 + u * 26, 0.5); if (k > 0 && !burning) rect(Math.round(x), Math.round(y), 2, 1, HOLY[u > 0.5 ? 3 : 5], { z: 0.1424, e: 0.3 }); } // light drawn in
 }
 // The halo charging: a second ring turning against the first, and drawing in.
 function charge(rect, x, y, k, tick, tight) {
@@ -317,11 +355,14 @@ const ART = {
       if (!rising) for (let x = x0 + 9, i = 0; x < x1; x += 34, i++) { const u = ((tick + i * 23) % 70) / 70, n = Math.round(9 * Math.min(1, u * 2)); if (u < 0.7) rect(x, floor - 9, 1, n, GUM[4], { z: 0.1429, e: 0.05 }); else rect(x, floor - 1 - Math.round((1 - u) * 6), 1, 2, GUM[5], { z: 0.1429, e: 0.1 }); } // spit
     }
   },
-  // The climb's ray: a thin line that follows, then stops and whitens, then burns.
+  // The climb's beam: a thread that follows, stops, swells to its full width, burns there, and thins away.
   ray(rect, s, a, tick) {
-    const k = UP.climb.ray, t = s.t, r = rayOf(s), stop = t > k.aim;
-    if (t < k.aim + k.hold) { if (stop || t % 6 < 4) warning(rect, r, a, 1, stop, tick); charge(rect, s.x, s.y, clamp((t - k.aim) / k.hold), tick, stop); }
-    else if (t < k.aim + k.hold + k.burn) { blaze(rect, r, a, tick, t - k.aim - k.hold, 5); broken(rect, s.x, s.y, 24, WHITE, 0.6, t / 9); }
+    const k = UP.climb.ray, t = s.t, r = rayOf(s), swell = k.aim + k.hold - k.grow, full = k.aim + k.hold, out = full + k.burn;
+    if (t < swell) thread(rect, r, t, k, t > k.aim, tick);
+    else if (t < full) { edges(rect, r, k.r, tick); beam(rect, r, mix(1.2, k.r * 0.8, ((t - swell) / k.grow) ** 1.8), tick, 0); }
+    else if (t < out) beam(rect, r, k.r + (t - full < 3 ? 2.5 : 0), tick, 1);
+    else if (t < out + k.fade) beam(rect, r, k.r * (1 - (t - out) / k.fade) ** 1.5, tick, 0, (t - out) / k.fade);
+    if (t < out + k.fade) source(rect, s, clamp((t - k.aim) / k.hold), t >= full && t < out, t > k.aim, tick);
   },
 };
 // Growing things start from nothing, and nothing is not drawn.

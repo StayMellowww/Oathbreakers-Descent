@@ -33,19 +33,11 @@ html.capture header, html.capture footer { display: none; }
   top: calc(var(--pt, 0px) + var(--u, 2px) * 12);
   padding: calc(var(--u, 2px) * 7) calc(var(--u, 2px) * 10) calc(var(--u, 2px) * 6);
   font: max(11px, calc(var(--u, 2px) * 8.5)) / 1.35 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  color: #dcd6e6; background: rgba(8, 7, 14, 0.9);
-  border: 1px solid #4a4160; outline: 1px solid #0a0812; outline-offset: 2px;
-  box-shadow: 0 0 0 calc(var(--u, 2px) * 1) rgba(0, 0, 0, 0.6), inset 0 0 calc(var(--u, 2px) * 12) rgba(70, 50, 110, 0.25);
+  color: #dcd6e6;
 }
 #dialogue[hidden] { display: none; }
 #dialogue.low { top: auto; bottom: calc(var(--pb, 0px) + var(--u, 2px) * 12); }
 @media (max-width: 720px) { #dialogue { left: calc(var(--px, 0px) + var(--u, 2px) * 16); width: calc(var(--u, 2px) * 608); } }
-#dialogue::before, #dialogue::after {
-  content: ""; position: absolute; top: -1px; width: calc(var(--u, 2px) * 14); height: calc(var(--u, 2px) * 14);
-  border-top: 2px solid #b79a62;
-}
-#dialogue::before { left: -1px; border-left: 2px solid #b79a62; }
-#dialogue::after { right: -1px; border-right: 2px solid #b79a62; }
 #speaker { margin: 0 0 calc(var(--u, 2px) * 3); font-size: 1.05em; font-weight: normal; font-variant: small-caps; letter-spacing: 0.04em; color: #e6cf98; }
 #speaker small { font-size: 0.72em; font-style: italic; font-variant: normal; letter-spacing: 0; color: #8f86a6; }
 #speech { min-height: 2.8em; }
@@ -107,77 +99,8 @@ html.capture header, html.capture footer { display: none; }
 #prologue.final #prologue-art { background-position: center; background-size: cover; border: 0; outline: 0; }
 #prologue.final #prologue-text { position: relative; align-self: center; margin-bottom: auto; max-width: min(38em, 88cqw); margin-top: calc((100cqh - min(100cqw, 100cqh * 16 / 9) * 9 / 16) / 2 + 3cqh); font-size: 1.2em; color: #e6cf98; letter-spacing: 0.02em; text-shadow: 0 0 0.4em #000, 0 0.1em 0.2em #000; }
 #prologue.final #prologue-hint { z-index: 1; }
-/* Title screen (owner, 2026-12-06): pixel lettering and menu drawn on #title-canvas by
-   src/game/title-art.js. The buttons are transparent hit areas over the drawn rows, kept for
-   pointer and assistive use. */
-#title-menu[hidden] { display: none; }
-#title-canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; pointer-events: none; }
-#title-options button {
-  position: absolute; padding: 0; border: 0; border-radius: 0; background: none; color: transparent; font-size: 1px; cursor: pointer;
-}
-#title-options button:disabled { cursor: default; }
-#title-options button:focus-visible { outline: 1px solid #d8b670; outline-offset: 2px; }
 #prologue.title #prologue-hint { display: none; }
 #prologue-hint { position: absolute; right: 1.2em; bottom: 0.9em; font: italic max(10px, 0.6em) system-ui, sans-serif; color: #6b6480; }
-
-/* Inventory (Milestone 2b shell): a framed page over the paused game, in the dialogue box's dress. */
-#inventory {
-  position: absolute; box-sizing: border-box; z-index: 1; display: grid; grid-template-rows: auto auto 1fr auto;
-  left: calc(var(--px, 0px) + var(--u, 2px) * 24); top: calc(var(--pt, 0px) + var(--u, 2px) * 16);
-  width: calc(var(--u, 2px) * 592); height: calc(var(--u, 2px) * 328);
-  padding: calc(var(--u, 2px) * 8) calc(var(--u, 2px) * 12) calc(var(--u, 2px) * 6);
-  font: max(11px, calc(var(--u, 2px) * 8)) / 1.35 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  color: #dcd6e6; background: rgba(8, 7, 14, 0.94); border: 1px solid #3a3150; outline: 1px solid #0a0812; outline-offset: 2px;
-  box-shadow: 0 0 0 100vmax rgba(4, 3, 8, 0.45);
-}
-#inventory[hidden] { display: none; }
-#inventory::before, #inventory::after {
-  content: ""; position: absolute; top: -1px; width: calc(var(--u, 2px) * 16); height: calc(var(--u, 2px) * 16); border-top: 2px solid #b79a62;
-}
-#inventory::before { left: -1px; border-left: 2px solid #b79a62; }
-#inventory::after { right: -1px; border-right: 2px solid #b79a62; }
-#inventory header { display: flex; align-items: baseline; gap: 1.2em; }
-#inventory-title { margin: 0; font-size: 1.25em; font-weight: normal; font-variant: small-caps; letter-spacing: 0.06em; color: #e6cf98; }
-#inventory-stats { display: flex; gap: 1em; margin: 0 0 0 auto; font-size: 0.85em; }
-#inventory-stats dt { color: #8f86a6; font-style: italic; }
-#inventory-stats dd { margin: 0 0.4em 0 0.3em; color: #e8e0f0; }
-#inventory-stats dt, #inventory-stats dd { display: inline; }
-#inventory-close { border: 0; background: none; color: #8f86a6; font: inherit; font-size: 1.2em; line-height: 1; cursor: pointer; padding: 0 0.2em; }
-#inventory-close:hover { color: #e6cf98; }
-#inventory-tabs { display: flex; gap: 0.3em; margin: 0.5em 0 0.4em; border-bottom: 1px solid #2c2638; }
-#inventory-tabs button {
-  border: 0; border-bottom: 2px solid transparent; background: none; padding: 0.2em 0.8em 0.3em; cursor: pointer;
-  font: inherit; font-size: 0.92em; font-variant: small-caps; letter-spacing: 0.04em; color: #7f7896;
-}
-#inventory-tabs button[aria-selected="true"] { color: #e6cf98; border-bottom-color: #b79a62; }
-#inventory-body { display: grid; grid-template-columns: 38% 1fr; gap: 1em; min-height: 0; }
-#inventory-list {
-  list-style: none; margin: 0; padding: 0 0.3em 0 0; overflow-y: auto; min-height: 0;
-  scrollbar-width: thin; scrollbar-color: #4a4160 transparent;
-}
-#inventory-list button {
-  display: flex; width: 100%; align-items: baseline; gap: 0.5em; padding: 0.22em 0.5em;
-  border: 1px solid transparent; background: none; text-align: left; cursor: pointer; font: inherit; color: #c4bcd6;
-}
-#inventory-list button small { margin-left: auto; font-size: 0.78em; font-style: italic; color: #7f7896; white-space: nowrap; }
-#inventory-list button[data-status="spent"] span { color: #7f7896; }
-#inventory-list button.chosen { border-color: #6d5a3a; background: rgba(40, 30, 52, 0.7); color: #f1dfab; }
-#inventory-list button.chosen::before { content: "\2726"; color: #d8b670; margin-right: -0.2em; }
-#inventory-list button:focus-visible { outline: 1px solid #d8b670; }
-#inventory-detail { overflow-y: auto; min-height: 0; padding-right: 0.3em; scrollbar-width: thin; scrollbar-color: #4a4160 transparent; }
-#inventory-detail .item-kind { display: block; font-variant: small-caps; letter-spacing: 0.06em; color: #8f86a6; }
-#inventory-detail h3 { margin: 0.05em 0 0; font-size: 1.15em; font-weight: normal; color: #e6cf98; }
-#inventory-detail .item-status { display: block; font-style: italic; color: #b79a62; }
-#inventory-detail .item-effect { margin: 0.5em 0; color: #e8e0f0; }
-#inventory-detail .item-lore { margin: 0.6em 0 0; padding-left: 0.8em; border-left: 2px solid #3a3150; font-style: italic; color: #a79fbd; }
-#inventory-detail .item-note, #inventory-detail .inventory-empty { color: #8f86a6; font-style: italic; }
-#inventory-detail .item-lore + .item-note { margin-top: 0.9em; font-style: normal; color: #b79a62; }
-.item-measures { display: grid; gap: 0.15em; font-size: 0.85em; }
-.item-measures div { display: grid; grid-template-columns: 5.5em 1fr 7.5em; gap: 0.6em; align-items: center; }
-.item-measures .bar { height: 0.45em; background: #1c1828; }
-.item-measures .bar i { display: block; height: 100%; background: linear-gradient(90deg, #6d5a3a, #d8b670); }
-.item-measures span:last-child { color: #a79fbd; }
-#inventory-hint { margin: 0.3em 0 0; text-align: right; font: italic max(10px, calc(var(--u, 2px) * 6)) system-ui, sans-serif; color: #6b6480; }
 
 /* Boss frame (Milestone 3.6): a name card when the boss turns, then his name over a health bar
    along the bottom of the frame (logical x 120-520), and his last line after the kneel. */
@@ -225,13 +148,6 @@ html.capture header, html.capture footer { display: none; }
 #claim::before { content: ""; position: absolute; inset: -18% -14%; z-index: -1; background: radial-gradient(closest-side, rgb(6 5 12 / 0.78), rgb(6 5 12 / 0.5) 55%, transparent); }
 #claim small { font: max(10px, calc(var(--u, 2px) * 6.5)) "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: 0.14em; color: #b8a7c8; }
 #claim p { margin: calc(var(--u, 2px) * 2) 0 0; font: max(14px, calc(var(--u, 2px) * 12)) / 1.2 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-variant: small-caps; letter-spacing: 0.06em; }
-/* The Armory's slots (3.8): what each holds, and the slot being chosen. */
-#inventory-detail .item-slots { display: grid; grid-template-columns: 1fr 1fr auto; gap: 0.3em; margin: 0.5em 0; }
-#inventory-detail .item-slots button { font: inherit; text-align: left; padding: 0.25em 0.6em; color: #d8cfe6; background: #1c1828; border: 1px solid #3a3150; cursor: pointer; }
-#inventory-detail .item-slots button.chosen { color: #f2deae; border-color: #b79a62; background: #2a2236; }
-#inventory-detail .item-slots button:disabled { color: #6f6886; cursor: default; }
-#inventory-detail .item-slots .item-note { grid-column: 1 / -1; margin: 0; font-size: 0.85em; }
-
 /* An ending (5.6): words over the rooms the Vessel leaves behind, then the penance summary. */
 #epilogue { position: absolute; inset: 0; z-index: 1; overflow: hidden; cursor: pointer; font: max(12px, calc(var(--u, 2px) * 9.5)) / 1.5 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; color: #ece6f2; }
 #epilogue[hidden], #epilogue-text[hidden], #penance[hidden] { display: none; }
@@ -247,7 +163,7 @@ html.capture header, html.capture footer { display: none; }
 #penance {
   position: absolute; box-sizing: border-box; left: calc(var(--px, 0px) + var(--u, 2px) * 120); width: calc(var(--u, 2px) * 400); top: calc(var(--pt, 0px) + var(--u, 2px) * 14);
   max-height: calc(var(--u, 2px) * 326); overflow-y: auto; scrollbar-width: thin; scrollbar-color: #4a4160 transparent;
-  padding: calc(var(--u, 2px) * 12) calc(var(--u, 2px) * 20); background: rgba(8, 7, 14, 0.94); border: 1px solid #3a3150; outline: 1px solid #0a0812; outline-offset: 2px; font-size: max(10px, calc(var(--u, 2px) * 8.5));
+  padding: calc(var(--u, 2px) * 12) calc(var(--u, 2px) * 20); font-size: max(10px, calc(var(--u, 2px) * 8.5));
 }
 #penance h2 { margin: 0; text-align: center; font-size: 1.5em; font-weight: normal; font-variant: small-caps; letter-spacing: 0.05em; color: #e6cf98; }
 #penance h3 { margin: 0.8em 0 0.1em; font-size: 1em; font-weight: normal; font-variant: small-caps; letter-spacing: 0.05em; color: #b79a62; }
@@ -264,23 +180,125 @@ html.capture header, html.capture footer { display: none; }
 /* 5.13. The desktop app shows the game alone, without the practice page around it. */
 html.app main { height: 100dvh; grid-template-rows: 1fr; }
 html.app header, html.app footer { display: none; }
-html.app #inventory header { display: flex; }
-#hud { left: calc(var(--px, 0px) + var(--u, 2px) * 10); top: calc(var(--pt, 0px) + var(--u, 2px) * 10); width: calc(var(--u, 2px) * 92); height: calc(var(--u, 2px) * 24); pointer-events: none; }
-#hud[hidden], #pause[hidden] { display: none; }
-#pause {
-  position: absolute; box-sizing: border-box; z-index: 1; text-align: center;
-  left: calc(var(--px, 0px) + var(--u, 2px) * 140); width: calc(var(--u, 2px) * 360); top: calc(var(--pt, 0px) + var(--u, 2px) * 28);
-  padding: calc(var(--u, 2px) * 10) calc(var(--u, 2px) * 16);
-  font: max(11px, calc(var(--u, 2px) * 9)) / 1.35 "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-  color: #dcd6e6; background: rgba(8, 7, 14, 0.94); border: 1px solid #3a3150; outline: 1px solid #0a0812; outline-offset: 2px;
-  box-shadow: 0 0 0 100vmax rgba(4, 3, 8, 0.45);
-}
-#pause h2 { margin: 0 0 calc(var(--u, 2px) * 5); font-size: 1.35em; font-weight: normal; font-variant: small-caps; letter-spacing: 0.08em; color: #e6cf98; }
-#pause ul { list-style: none; margin: 0; padding: 0; }
-#pause li { padding: calc(var(--u, 2px) * 1.5) 0; color: #a79fbd; cursor: pointer; }
-#pause li.selected { color: #fff3d0; }
-#pause li.selected::before { content: "› "; color: #e6cf98; }
-#pause li.selected::after { content: " ‹"; color: #e6cf98; }
-#pause-note { min-height: 1.4em; margin: calc(var(--u, 2px) * 3) 0; font-size: 0.85em; font-style: italic; color: #e0a890; }
-#pause dl { display: grid; grid-template-columns: auto 1fr auto 1fr; gap: calc(var(--u, 2px) * 2) calc(var(--u, 2px) * 8); margin: 0; padding-top: calc(var(--u, 2px) * 6); border-top: 1px solid #3a3150; font-size: 0.82em; text-align: left; }
-#pause dt { color: #8f86a6; } #pause dd { margin: 0; }
+#inventory header { display: flex; }
+
+/* The menus' look (2026-12-22): lead and stained glass, drawn in src/game/ui-art.js. No boxes: the game darkens, and
+   lines of bone tracery carry the page. Bone is the text, gold what is chosen, and a Sin's own colour lights what is held. */
+#hud, #pause, #inventory, #title-menu, #dialogue, #penance { --bone: #ece6f4; --lead: #8a80a0; --gold: #e8cf94; --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; }
+.ornament svg, #title-art svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* What is said, and the penance: a dark ground with a lancet corner at each end of its head, and tracery at its foot. */
+#dialogue, #penance { background: var(--foot) center calc(100% - var(--u, 2px) * -1) / calc(var(--u, 2px) * 120) auto no-repeat, linear-gradient(rgba(8, 7, 14, 0.94), rgba(8, 7, 14, 0.86)); box-shadow: 0 0 calc(var(--u, 2px) * 9) calc(var(--u, 2px) * 3) rgba(8, 7, 14, 0.75); }
+#dialogue::before, #dialogue::after, #penance::before, #penance::after { content: ""; position: absolute; top: calc(var(--u, 2px) * -3); width: calc(var(--u, 2px) * 34); height: calc(var(--u, 2px) * 34); background: var(--corner) center / contain no-repeat; pointer-events: none; }
+#dialogue::before, #penance::before { left: calc(var(--u, 2px) * -3); }
+#penance { overflow-x: hidden; } #penance::before, #penance::after { top: 0; }
+#dialogue::after, #penance::after { right: calc(var(--u, 2px) * -3); transform: scaleX(-1); }
+#penance::before { left: 0; } #penance::after { right: 0; }
+#dialogue { padding: calc(var(--u, 2px) * 9) calc(var(--u, 2px) * 22) calc(var(--u, 2px) * 11); }
+#speaker, #penance h2 { color: var(--bone); }
+#topics li.selected { color: #fff; }
+#topics li.selected::before { content: ""; height: 0.62em; background: var(--thorn) left center / 0.95em auto no-repeat; }
+
+/* Wards and Soul, over the game's top left corner. */
+#hud { position: absolute; left: calc(var(--px, 0px) + var(--u, 2px) * 7); top: calc(var(--pt, 0px) + var(--u, 2px) * 6); height: calc(var(--u, 2px) * 36); pointer-events: none; filter: drop-shadow(0 0 calc(var(--u, 2px) * 1.5) rgba(5, 4, 10, 0.75)); }
+#hud > div { position: absolute; } #hud svg { display: block; width: 100%; overflow: visible; }
+#hud .soul { width: calc(var(--u, 2px) * 40); left: 0; top: 0; }
+#hud .stem { left: calc(var(--u, 2px) * 32); top: calc(var(--u, 2px) * 23); }
+#hud .wards { left: calc(var(--u, 2px) * 39); top: calc(var(--u, 2px) * 5); }
+#hud .cracked::after { content: ""; position: absolute; inset: 0 -4%; background: #fff; clip-path: polygon(0 40%, 14% 52%, 27% 34%, 41% 58%, 55% 38%, 70% 60%, 84% 40%, 100% 50%, 100% 56%, 84% 49%, 70% 72%, 55% 48%, 41% 70%, 27% 44%, 14% 63%, 0 47%); }
+.ward-break path { transform-box: fill-box; transform-origin: center; animation: ward-break 0.55s ease-in forwards; }
+.ward-break path:nth-child(2) { --dx: 5px; --turn: 70deg; } .ward-break path:nth-child(3) { --dx: -1px; --turn: 25deg; }
+@keyframes ward-break { 0% { transform: none; opacity: 1; } 22% { transform: scale(1.18); opacity: 1; } 100% { transform: translate(var(--dx, -5px), 13px) rotate(var(--turn, -60deg)); opacity: 0; } }
+#hud[hidden], #pause[hidden], #inventory[hidden], #title-menu[hidden] { display: none; }
+
+/* The pause menu. */
+#pause, #inventory { position: absolute; inset: 0; z-index: 1; color: var(--bone); background: radial-gradient(ellipse at 50% 45%, rgba(9, 7, 17, 0.8), rgba(4, 3, 8, 0.95) 80%); }
+#pause { display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font: max(12px, calc(var(--u, 2px) * 12)) / 1.3 var(--serif); }
+#pause .crest { width: calc(var(--u, 2px) * 250); } #pause .foot { width: calc(var(--u, 2px) * 200); }
+#pause ul { list-style: none; margin: calc(var(--u, 2px) * 7) 0 0; padding: 0; }
+#pause li { padding: calc(var(--u, 2px) * 2) 0; cursor: pointer; color: #a49bb8; letter-spacing: 0.03em; }
+#pause li span { position: relative; display: inline-block; padding: 0 calc(var(--u, 2px) * 24); }
+#pause li.selected { color: #fff; text-shadow: 0 0 calc(var(--u, 2px) * 6) rgba(190, 170, 255, 0.65); }
+#pause li.selected span::before, #pause li.selected span::after, #title-options button[aria-current]::before, #title-options button[aria-current]::after { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--u, 2px) * 18); background: var(--thorn) center / contain no-repeat; }
+#pause li.selected span::after, #title-options button[aria-current]::after { left: auto; right: 0; transform: scaleX(-1); }
+#pause-note { min-height: 1.4em; margin: calc(var(--u, 2px) * 2) 0; font-size: 0.72em; font-style: italic; color: #f0b49c; }
+#pause dl { display: grid; grid-template-columns: repeat(5, auto); grid-auto-flow: row; gap: calc(var(--u, 2px) * 5) calc(var(--u, 2px) * 16); margin: calc(var(--u, 2px) * 10) 0 0; font-size: max(11px, calc(var(--u, 2px) * 7)); }
+#pause dl div { display: grid; } #pause dt { color: var(--lead); font-style: italic; } #pause dd { margin: 0; }
+
+/* The inventory: a page of the window on the left, what is chosen on the right. Its board is 320 x 216 logical px. */
+#inventory { font: max(11px, calc(var(--u, 2px) * 7.6)) / 1.35 var(--serif); }
+#inventory > * { position: absolute; }
+#inventory-close { right: calc(var(--px, 0px) + var(--u, 2px) * 14); top: calc(var(--pt, 0px) + var(--u, 2px) * 10); border: 0; background: none; color: var(--lead); font: inherit; font-size: 1.7em; line-height: 1; cursor: pointer; }
+#inventory-close:hover { color: #fff; }
+#inventory-head { left: calc(var(--px, 0px) + var(--u, 2px) * 130); width: calc(var(--u, 2px) * 380); top: calc(var(--pt, 0px) + var(--u, 2px) * 34); }
+#inventory-tabs { left: calc(var(--px, 0px)); width: calc(var(--u, 2px) * 640); top: calc(var(--pt, 0px) + var(--u, 2px) * 13); display: grid; grid-template-columns: repeat(3, calc(var(--u, 2px) * 110)); justify-content: center; align-items: end; }
+#inventory-tabs button { border: 0; background: none; padding: 0; cursor: pointer; font: inherit; font-size: 1.15em; letter-spacing: 0.05em; color: var(--lead); }
+#inventory-tabs button[aria-selected="true"] { font-size: 1.75em; line-height: 1.1; color: #fff; text-shadow: 0 0 calc(var(--u, 2px) * 6) rgba(190, 170, 255, 0.55); }
+#inventory-tabs button:focus-visible { outline: none; }
+#inventory-body { left: calc(var(--px, 0px) + var(--u, 2px) * 26); top: calc(var(--pt, 0px) + var(--u, 2px) * 62); width: calc(var(--u, 2px) * 588); height: calc(var(--u, 2px) * 254); }
+#inventory-board { position: absolute; left: 0; top: 0; width: calc(var(--u, 2px) * 320); height: calc(var(--u, 2px) * 216); }
+#inventory-back { position: absolute; inset: 0; } #inventory-back > svg { position: absolute; width: 100%; height: 100%; top: -2.3%; }
+#inventory-back .hub { position: absolute; left: 0; right: 0; top: 37.5%; text-align: center; color: var(--lead); } #inventory-back .hub b { display: block; font-size: 3em; line-height: 1; font-weight: normal; color: var(--bone); }
+#inventory-back h3 { position: absolute; left: 2%; margin: 0; font-size: 1.1em; font-weight: normal; letter-spacing: 0.03em; } #inventory-back h3 small { color: var(--lead); font-size: 0.8em; font-style: italic; margin-left: 0.4em; }
+#inventory-list { list-style: none; margin: 0; padding: 0; } #inventory-list li, #inventory-slots button { position: absolute; }
+#inventory-list button { position: absolute; box-sizing: border-box; padding: 0; border: 0; background: none; color: #a49bb8; font: inherit; cursor: pointer; width: calc(var(--u, 2px) * var(--w)); height: calc(var(--u, 2px) * var(--w) * 1.2); transform: translate(-50%, -50%); }
+#inventory-list button:focus-visible, #inventory-slots button:focus-visible { outline: none; }
+#inventory[data-page="relics"] { --w: 42; } #inventory[data-page="armory"] { --w: 40; } #inventory[data-page="records"] { --w: 38; }
+#inventory-list button > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+#inventory-list .thing { position: absolute; left: 14%; right: 14%; top: 17%; } #inventory-list .thing svg, #inventory-list .sigil svg { display: block; width: 100%; }
+#inventory-list .spent .thing { filter: grayscale(1) brightness(0.42); }
+#inventory-list .sigil { position: absolute; width: 24%; left: 38%; bottom: 3%; } #inventory-list .sigil.alone { width: 40%; left: 30%; bottom: 28%; }
+#inventory-list .lit .sigil { opacity: 0.9; } #inventory[data-page="relics"] .sigil { width: 32%; left: 34%; bottom: 7%; }
+#inventory-list em { position: absolute; right: -4%; top: 2%; min-width: 1.5em; text-align: center; font-style: normal; font-size: 0.86em; line-height: 1.4; color: #17121f; background: var(--gold); clip-path: polygon(50% 0, 100% 30%, 100% 100%, 0 100%, 0 30%); padding-top: 0.15em; }
+#inventory-list small { position: absolute; left: -40%; right: -40%; top: 100%; font-size: max(11px, 0.8em); line-height: 1.25; }
+#inventory-list .lit small { color: var(--bone); } #inventory-list button.chosen small { color: #fff; }
+#inventory-mark { position: absolute; color: var(--gold); pointer-events: none; transition: left 0.11s ease-out, top 0.11s ease-out, width 0.11s, height 0.11s; filter: drop-shadow(0 0 calc(var(--u, 2px) * 2.5) rgba(232, 207, 148, 0.7)); }
+#inventory-mark svg { width: 100%; height: 100%; display: block; }
+#inventory-slots button { box-sizing: border-box; width: calc(var(--u, 2px) * 48); height: calc(var(--u, 2px) * 48); transform: translate(-50%, -50%); padding: calc(var(--u, 2px) * 5); border: 1px solid var(--lead); border-radius: 50%; background: radial-gradient(rgba(232, 207, 148, 0.2), rgba(11, 9, 18, 0.85) 70%); color: var(--gold); font: inherit; cursor: pointer; }
+#inventory-slots button svg { display: block; width: 100%; } #inventory-slots small { position: absolute; left: -30%; right: -30%; top: 100%; font-size: max(11px, 0.8em); line-height: 1.2; }
+#inventory-slots button.cancel { width: auto; height: auto; padding: 0.1em 0.9em; border-radius: 0; border-color: transparent; background: none; } #inventory-slots .chosen { color: #fff; }
+#inventory-detail { position: absolute; box-sizing: border-box; left: calc(var(--u, 2px) * 348); top: 0; width: calc(var(--u, 2px) * 236); height: 100%; overflow-y: auto; scrollbar-width: none; text-align: center; }
+#inventory-detail::-webkit-scrollbar { display: none; }
+#inventory-detail .picture { position: relative; width: calc(var(--u, 2px) * 60); height: calc(var(--u, 2px) * 72); margin: 0 auto calc(var(--u, 2px) * 3); }
+#inventory-detail .picture svg { position: absolute; inset: 0; width: 100%; height: 100%; } #inventory-detail .picture svg + svg { inset: 17% 10% auto; width: 80%; height: 72%; }
+#inventory-detail .picture.lit { filter: drop-shadow(0 0 calc(var(--u, 2px) * 7) color-mix(in srgb, var(--glass) 45%, transparent)); } #inventory-detail .picture.spent svg + svg { filter: grayscale(1) brightness(0.5); }
+#inventory[data-page="armory"] #inventory-detail .picture { width: calc(var(--u, 2px) * 45); height: calc(var(--u, 2px) * 54); margin-bottom: calc(var(--u, 2px) * 1); }
+@media (max-width: 1100px) { #inventory-detail .picture { width: calc(var(--u, 2px) * 45); height: calc(var(--u, 2px) * 54); } #inventory-detail { line-height: 1.25; } #inventory[data-page="armory"] #inventory-detail .item-kind { display: none; } }
+#inventory-detail .item-kind { display: block; font-style: italic; color: var(--lead); }
+#inventory-detail h3 { margin: 0; font-size: 1.55em; line-height: 1.15; font-weight: normal; color: #fff; }
+#inventory-detail .item-status { display: block; color: var(--gold); }
+#inventory-detail p { margin: calc(var(--u, 2px) * 4) 0 0; text-wrap: pretty; } #inventory-detail .item-note { color: #b9b0ca; font-size: 0.92em; }
+#inventory-detail .item-lore { margin: calc(var(--u, 2px) * 6) 0 0; padding-top: calc(var(--u, 2px) * 5); font-style: italic; color: #a49bb8; background: linear-gradient(90deg, transparent, var(--lead), transparent) center top / 70% 1px no-repeat; text-wrap: pretty; }
+.item-measures { display: grid; gap: 0.1em; margin-top: calc(var(--u, 2px) * 4); font-size: 0.9em; text-align: left; }
+.item-measures div { display: grid; grid-template-columns: 5em 1fr 6.6em; gap: 0.6em; align-items: center; } .item-measures span:first-child, .item-measures span:last-child { color: #b9b0ca; }
+.item-measures .bar { height: 0.42em; background: #231d30; clip-path: polygon(0 50%, 2% 0, 98% 0, 100% 50%, 98% 100%, 2% 100%); } .item-measures .bar i { display: block; height: 100%; background: var(--bone); }
+#inventory-stats { left: calc(var(--px, 0px) + var(--u, 2px) * 26); bottom: calc(var(--pb, 0px) + var(--u, 2px) * 9); display: flex; align-items: center; gap: calc(var(--u, 2px) * 5); }
+#inventory-stats svg { display: block; width: 100%; } #inventory-stats .soul { width: calc(var(--u, 2px) * 38); } #inventory-stats p { margin: 0 0 0 calc(var(--u, 2px) * 8); color: #b9b0ca; }
+#inventory-hint { right: calc(var(--px, 0px) + var(--u, 2px) * 28); bottom: calc(var(--pb, 0px) + var(--u, 2px) * 16); margin: 0; font-size: max(11px, 0.86em); font-style: italic; color: var(--lead); }
+
+/* The title. Everything sits on the 640 x 360 stage: --t is one of its pixels. */
+#title-menu { container-type: size; }
+#title-menu > *, #title-art > * { position: absolute; margin: 0; }
+#title-art { inset: 0; --t: calc(100cqw / 640); font-family: var(--serif); color: var(--bone); background: radial-gradient(ellipse 34% 40% at 50% 27%, rgba(8, 6, 16, 0.62), transparent), radial-gradient(ellipse 22% 15% at 50% 51%, rgba(6, 4, 12, 0.7), transparent); }
+#title-art .crest { width: calc(var(--t) * 200); left: calc(var(--t) * 220); top: calc(var(--t) * 2); filter: drop-shadow(0 0 calc(var(--t) * 5) rgba(200, 180, 255, 0.55)); }
+#title-art .logo { left: 0; right: 0; top: calc(var(--t) * 50); text-align: center; line-height: 1; filter: drop-shadow(0 calc(var(--t) * 1.5) 0 rgba(5, 3, 10, 0.85)) drop-shadow(0 0 calc(var(--t) * 7) rgba(180, 160, 255, 0.4)); }
+#title-art .upper { display: block; font-size: calc(var(--t) * 21); letter-spacing: 0.2em; margin-right: -0.2em; }
+#title-art .main { position: relative; display: block; height: calc(var(--t) * 62); font-size: calc(var(--t) * 64); font-weight: 700; letter-spacing: 0.02em; }
+#title-art .main i { position: absolute; inset: 0; margin-right: -0.02em; font-style: normal; color: transparent; background: linear-gradient(#fff 20%, #e6def2 48%, #a396c4 82%); background-clip: text; -webkit-background-clip: text; clip-path: polygon(0 0, 54% 0, 52.4% 22%, 54.6% 38%, 53.4% 56%, 55.4% 70%, 54% 100%, 0 100%); }
+#title-art .main i + i { clip-path: polygon(54.6% 0, 100% 0, 100% 100%, 54.6% 100%, 56% 70%, 54% 56%, 55.2% 38%, 53% 22%); transform: translate(calc(var(--t) * 1.6), calc(var(--t) * 2.4)) rotate(0.7deg); }
+#title-art .tagline { left: 0; right: 0; top: calc(var(--t) * 138); text-align: center; font-size: calc(var(--t) * 11); font-style: italic; letter-spacing: 0.06em; color: #d3c9e4; text-shadow: 0 0 calc(var(--t) * 3) #000; }
+#title-art .version, #title-hint { bottom: calc(100cqw / 640 * 9); font: max(11px, calc(100cqw / 640 * 7.5)) / 1.2 var(--serif); color: #a49bb8; text-shadow: 0 0 4px #000; } #title-art .version { left: calc(var(--t) * 13); } #title-hint { right: calc(100cqw / 640 * 13); font-style: italic; } #title-hint.asked { color: #f0b49c; font-size: max(12px, calc(100cqw / 640 * 9)); }
+#title-options { inset: 0; }
+#title-options button { --u: calc(100cqw / 640); position: absolute; padding: 0; border: 0; background: none; cursor: pointer; font: calc(100cqw / 640 * 14) / 1 var(--serif); letter-spacing: 0.05em; color: #b7adca; text-shadow: 0 0 calc(100cqw / 640 * 3) #000; }
+#title-options button[aria-current] { color: #fff; text-shadow: 0 0 calc(100cqw / 640 * 6) rgba(200, 180, 255, 0.8), 0 0 3px #000; }
+#title-options button:disabled { color: #6e667e; cursor: default; } #title-options button:focus-visible { outline: none; }
+#title-options button[aria-current]:disabled { color: #9a92aa; }
+
+/* A Keeper's name and life: tapering lead above and below, a thorn at each end. */
+#boss { color: var(--bone, #ece6f4); } #boss-name small { color: #c4b9d6; }
+#boss-bar { height: calc(var(--u, 2px) * 5); border: 0; outline: 0; background: linear-gradient(90deg, transparent, #ece6f4 12%, #ece6f4 88%, transparent) top / 100% 1px no-repeat, linear-gradient(90deg, transparent, #ece6f4 12%, #ece6f4 88%, transparent) bottom / 100% 1px no-repeat, rgba(8, 6, 12, 0.85); padding: 2px 0; }
+#boss-bar i { top: 1px; bottom: 1px; }
+#boss-fill { background: linear-gradient(#f08a58, #c8402a 55%, #8e241c); box-shadow: none; }
+#boss-bar::before, #boss-bar::after { content: ""; position: absolute; z-index: 1; left: calc(var(--u, 2px) * -14); top: calc(var(--u, 2px) * -4); width: calc(var(--u, 2px) * 18); height: calc(var(--u, 2px) * 12); background: var(--thorn) center / contain no-repeat; }
+#boss-bar::after { left: auto; right: calc(var(--u, 2px) * -14); transform: scaleX(-1); }
+@media (prefers-reduced-motion: reduce) { #inventory-mark { transition: none; } .ward-break { display: none; } }

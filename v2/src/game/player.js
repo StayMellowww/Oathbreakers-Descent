@@ -11,6 +11,9 @@ export const BODY_HEIGHT = 16;
 const PUSH_EPSILON = scaleLegacy(.12);
 const POGO_VERTICAL_GRACE = scaleLegacy(1);
 const POGO_SIDE_GRACE = scaleLegacy(6);
+// The down-slash as it is drawn: 10 px either side of the feet, from 4 px over them to 6 under. It bounces off any part
+// of a body it meets, not only its head (the owner's playtest, 2026-12-22).
+const DOWN_SLASH = { half: 10, over: 4, under: 6 };
 const STRIDE_PER_PIXEL = .27 / scaleLegacy(1);
 const STEP_CUTOFF = scaleLegacy(.01);
 
@@ -238,21 +241,29 @@ export class Player {
       const cross = (x, y, halfWidth) => before <= y + POGO_VERTICAL_GRACE &&
         this.feet >= y - POGO_VERTICAL_GRACE && Math.abs(this.x - x) < halfWidth + POGO_SIDE_GRACE;
       const bell=room.anchors.find(p=>cross(p.x,p.y,p.radius ?? scaleLegacy(8)));
-      let wave=null,struck=null,head=null;
+      const slash=rect(this.x-DOWN_SLASH.half,before-DOWN_SLASH.over,DOWN_SLASH.half*2,this.feet-before+DOWN_SLASH.over+DOWN_SLASH.under);
+      let wave=null,tall=null,struck=null,head=null,flank=null;
       for(const t of targets){
         const weapon=t.weaponAnchor;
         wave??=t.pogoAnchors?.find(p=>cross(p.x,p.y,p.radius)) ??
           (weapon&&cross(weapon.x,weapon.y,weapon.radius)?weapon:null);
         const top=t.crownAnchor ?? {x:t.x ?? t.box.x+t.box.w/2,y:t.box.y,radius:t.box.w/2};
         if(!struck&&t.canTakeHit!==false&&t.hp>0&&cross(top.x,top.y,top.radius)){struck=t;head=top;}
+        // Below its head: whatever of it the slash meets, wherever the Vessel has fallen to.
+        const body=!flank&&strikeTarget(slash,t,a.id,true)&&(hitsBox(slash,t.box)?t.box:t.head);
+        if(body&&this.feet>body.y+POGO_VERTICAL_GRACE)flank=t;
+        // Things to spring from that are not bodies may be tall too (`h`).
+        tall??=t.pogoAnchors?.find(p=>p.h&&this.feet>p.y&&this.feet-DOWN_SLASH.over<p.y+p.h&&Math.abs(this.x-p.x)<p.radius+POGO_SIDE_GRACE)??null;
       }
+      const from=bell??wave??head;wave??=tall;
+      const side=!struck&&!bell&&!wave&&Boolean(flank);if(side)struck=flank;
       const landed=Boolean(struck);
       if(bell||wave||landed){
-        this.b.y=(bell?.y??wave?.y??head.y)-this.b.h;launch(this.b,MOVE.pogoSpeed*(bell?1:w.pogo));this.b.canCut=false;this.b.holding=false;
+        if(from)this.b.y=from.y-this.b.h;launch(this.b,MOVE.pogoSpeed*(bell?1:w.pogo));this.b.canCut=false;this.b.holding=false;
         if(wave)this.pogoHitId=wave.id;
         this.dashUsed=false;this.dashReady=this.tick;
         // A helm on guard (the Glass Sentry's, 4.8c) turns a pogo as a shield turns a strike: the bounce, no harm.
-        if(landed&&!bell&&struck.helmed&&!WEAPONS[a.id]?.shieldPierce){struck.ward=10;this.impact=Math.max(this.impact,6);this.cue("shield");}
+        if(landed&&!bell&&(struck.helmed||side&&struck.shielded)&&!WEAPONS[a.id]?.shieldPierce){struck.ward=10;this.impact=Math.max(this.impact,6);this.cue("shield");}
         else if(landed&&!bell)this.melee(struck,a,a.id===2?.9:w.power);
         if(bell)this.cue("bell");else if(wave||landed&&a.id===5)this.cue("kick");
         this.start("recoil",3);

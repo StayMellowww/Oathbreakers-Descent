@@ -1,0 +1,6 @@
+<!doctype html><meta charset="utf-8"><title>UI sheet</title><body style="margin:0;background:#07060c;color:#ece6f4;font:13px Palatino Linotype,serif"><div id="a" style="display:grid;grid-template-columns:repeat(11,104px);gap:6px;padding:10px"></div><div id="b" style="padding:10px;display:flex;flex-wrap:wrap;gap:30px;align-items:center"></div>
+<script type="module">
+import { ICONS, icon, ORNAMENT, asUrl, sigil, SIN } from "../src/game/ui-art.js";
+for (const n of ICONS) { const d = document.createElement("div"); d.innerHTML = `<div style="width:100px;height:100px">${icon(n, n === "confession" ? 5 : 0)}</div>${n}`; a.append(d); }
+b.innerHTML = `<div style="width:600px">${ORNAMENT.crest}</div><div style="width:440px">${ORNAMENT.foot}</div><div style="width:700px">${ORNAMENT.head}</div><div style="width:130px;height:130px;background:${asUrl(ORNAMENT.corner("#ece6f4")).replaceAll('"', "'")}"></div><div style="width:60px">${ORNAMENT.thorn}</div><div style="width:100px;color:#e8cf94">${ORNAMENT.frame}</div>` + SIN.map((_, i) => `<div style="width:44px">${sigil(i)}</div>`).join("");
+</script>

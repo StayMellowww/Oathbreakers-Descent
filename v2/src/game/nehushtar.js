@@ -6,7 +6,6 @@
 // Fairness, by rule: only the Tithe and the Table may still be alive when a new tell begins, never both; the Table never
 // joins the Hours or the curtain, and the Tithe never joins the curtain. `a.x0` is his middle. Ticks at 60 Hz, V2 px.
 import { hitsBox, rect } from "../engine/physics.js";
-import { THICK } from "./ascent.js";
 import { H, HEIGHTS, bandsFor, stoneFor, thinkHeights } from "./nehushtar-heights.js";
 
 export const STAGE = { left: 136, right: 504, floor: 264 };
@@ -53,7 +52,7 @@ function settle(a) { Object.assign(a.b, { x: a.x0 - N.w / 2, y: a.y0 - N.h, w: N
 
 const strikesStone = (c, a, game) => {
   const r = N.tithe.r - 2, on = (x, y, w, h) => c.x > x - r && c.x < x + w + r && c.y > y - r && c.y < y + h + r;
-  return high(a) ? game.room.sky.stones.some(s => !s.shelf.absent && on(s.x, s.feet, s.w, THICK)) : on(L, F, R - L, 40);
+  return high(a) ? game.room.sky.stones.some(s => !s.shelf.absent && on(s.x, s.feet, s.w, s.h)) : on(L, F, R - L, 40);
 };
 
 // ---- The seven attacks ---------------------------------------------------------------------------
@@ -129,7 +128,7 @@ const SPELLS = {
   // The climb: one ray, that follows the Vessel, stops, and burns.
   ray: {
     make: a => ({ ...haloAt(a), g: -Math.PI / 2 }),
-    step: (s, a, game) => { const k = H.climb.ray, p = game.player; if (s.t <= k.aim) { Object.assign(s, haloAt(a)); s.g = Math.atan2(p.centerY - s.y, p.x - s.x); } if (s.t === k.aim + k.hold) game.cue("nehushtar-ray", { x: s.x }); return s.t >= k.aim + k.hold + k.burn + k.rest; },
+    step: (s, a, game) => { const k = H.climb.ray, p = game.player; if (s.t <= k.aim) { Object.assign(s, haloAt(a)); s.g = Math.atan2(p.centerY - s.y, p.x - s.x); } if (s.t === k.aim + k.hold - 6) game.cue("nehushtar-ray", { x: s.x }); return s.t >= k.aim + k.hold + k.burn + k.rest; },
     hits: s => { const k = H.climb.ray, t = s.t - k.aim - k.hold; return t >= 0 && t < k.burn ? [{ shape: rayOf(s), x: s.x }] : []; },
   },
 };

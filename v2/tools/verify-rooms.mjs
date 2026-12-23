@@ -68,7 +68,9 @@ import { doorChecks, liftChecks, oldSaveChecks, openingChecks } from "./door-rou
 import { ASK, CONFESSIONS, FINAL_WARNING, NAMES, ROLAND_CONFESSION_RESPONSES } from "../src/game/narrative.js";
 import { FADE_MS, PROLOGUE, Prologue, TITLE_OPTIONS } from "../src/game/prologue.js";
 import { menuRow, TITLE_W } from "../src/game/title-art.js";
-import { EMPTY, Inventory, KEEPERS, TABS, entries, owned, stats } from "../src/game/inventory.js";
+import { pogoChecks } from "./pogo-routes.mjs";
+import { ICONS, icon, soulGlass, wards } from "../src/game/ui-art.js";
+import { Inventory, KEEPERS, PLACES, TABS, board, entries, owned, stats, toward } from "../src/game/inventory.js";
 import { FIGURES, drawNpc } from "../src/game/npc-rig.js";
 import { conversation, speakerX } from "../src/game/npcs.js";
 import { PREVIOUS_KEY, SAVE_KEY, START_ROOM, Saves, memoryStore, newCampaign, validate } from "../src/engine/storage.js";
@@ -673,7 +675,13 @@ function inventoryCheck() {
   assert(armory.slice(1).every(e => e.status === "Unforged" && e.note), "Only the Oathblade is owned at the start");
   assert(armory.every(e => e.measures.length === 4 && e.measures.every(m => m.value > 0 && m.value <= 1)), "Weapon measures are scaled to the best");
   assert.equal(entries("records", fresh, none).length, 0);
-  assert(EMPTY.records.includes("Confession"), "The empty records tab says where pages come from");
+  // Every page shows all it can hold, found or not, each in its own place and with its own picture.
+  const pages = TABS.map(t => board(t.id, fresh, none));
+  assert.deepEqual(pages.map(p => p.length), [7, 8, 14]);
+  assert(pages.every((p, i) => p.length === PLACES[TABS[i].id].length && p.every(c => c.entry.title && c.entry.status && (c.icon || c.wing !== null))), "Every pane has a name, a state and a picture");
+  assert(pages[0].every(c => c.lit) && pages[1].filter(c => c.lit).length === 1 && !pages[2].some(c => c.lit || c.icon), "What is lit is what the Vessel has");
+  assert.match(pages[2][7].entry.effect, /carved saint/, "An empty Confession says where such pages are");
+  for (const id of ICONS) assert.match(icon(id, 3), /^<svg .*<\/svg>$/, `${id} is drawn`);
   const later = { gates: ["censer"], spent: { 0: "weapon", 1: "ember" }, slots: [0, 1] };
   const story = { gates: ["censer"], pages: [0, 4], presented: [4], kills: [0, 1] };
   assert.match(entries("relics", later, story)[0].status, /Impaled · Wrath arch/);
@@ -682,15 +690,25 @@ function inventoryCheck() {
   const records = entries("records", later, story);
   assert.deepEqual(records.map(e => e.status), ["Unpresented", "Presented to Roland", "Forged", "Consumed"]);
   assert(records[0].lore === CONFESSIONS[0].text, "A found Confession can be read in full");
-  const nav = new Inventory(), counts = { relics: 7, armory: 8, records: 0 }, count = id => counts[id];
-  nav.step({ up: true }, count);
-  assert.equal(nav.selection[0], 6, "Up wraps to the last Relic");
+  const now = board("records", later, story);
+  assert.deepEqual(now.map(c => c.had ? c.lit ? 2 : 1 : 0), [1, 1, 0, 0, 0, 0, 0, 2, 0, 0, 0, 1, 0, 0], "Spent and presented things stay on the page, dark");
+  const nav = new Inventory(), counts = { relics: 7, armory: 8, records: 14 }, count = id => counts[id];
+  nav.step({ left: true }, count);
+  assert.equal(nav.selection[0], 6, "Round the window from the top to the last Relic");
   nav.step({ prev: true }, count);
-  assert.equal(TABS[nav.tab].id, "records", "Tabs wrap");
-  nav.step({ down: true }, count);
-  assert.equal(nav.selection[2], 0, "An empty tab keeps its selection");
-  nav.step({ next: true }, count);
-  assert.equal(nav.selection[0], 6, "Each tab keeps its own selection");
+  assert.equal(TABS[nav.tab].id, "records", "Pages wrap");
+  nav.step({ down: true }, count); nav.step({ right: true }, count);
+  assert.equal(nav.selection[2], 8, "Down to the Confessions and one along");
+  for (let i = 0; i < 6; i++) nav.step({ right: true }, count);
+  assert(TABS[nav.tab].id === "relics" && nav.selection[2] === 13 && nav.selection[0] === 6, "Past the page's edge it turns, and each page keeps its own place");
+  // Every pane can be reached from the first by the directions alone.
+  for (const { id } of TABS) {
+    const seen = new Set([0]), next = [0];
+    while (next.length) { const at = next.pop(); for (const [x, y] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const to = toward(id, at, x, y); if (to !== null && !seen.has(to)) { seen.add(to); next.push(to); } } }
+    assert.equal(seen.size, PLACES[id].length, `Every pane of ${id} can be reached`);
+  }
+  assert.equal((wards({ hp: 3, most: 5, was: 5 }).match(/ward-break/g) ?? []).length, 2, "Two Wards lost, two break");
+  assert(soulGlass({ soul: 0, most: 99, cost: 33 }) !== soulGlass({ soul: 40, most: 99, cost: 33 }), "The glass fills");
   nav.pickTab = 1; nav.pick = 3;
   nav.step({}, count);
   assert(nav.tab === 1 && nav.selection[1] === 3, "Clicks pick a tab and an entry");
@@ -1023,7 +1041,7 @@ function musicCheck() {
 const sections = {
   mawCampaign: () => mawCampaign(), focusWait: () => focusWait(),
   ...Object.fromEntries(WEAPONS.map((_, i) => [`careless${i}`, () => carelessWeapon(i)])),
-  profile: () => profile(), rooms: () => roomHeights(), route: () => traverse(), pogo: () => pogo(),
+  profile: () => profile(), rooms: () => roomHeights(), route: () => traverse(), pogo: () => pogo(), pogoAny: () => pogoChecks(),
   movementWindows: () => coyoteAndBuffer(), corners: () => cornerCorrection(),
   clock: () => clockAndFeedback(), gamepad: () => gamepad(), ring: () => ringCrossing(), vessel: () => vesselRig(),
   wallJump: () => wallJumpProfile(), hubRooms: () => hubRooms(), hub: () => hubRoute(), hubArt: () => hubArt(), npcs: () => conversations(), prologue: () => prologueCheck(), inventory: () => inventoryCheck(),
@@ -1083,11 +1101,13 @@ const clears = Object.fromEntries([
 if (!isMainThread) {
   parentPort.on("message", async ({ name, given }) => {
     for (const [key, value] of Object.entries(given)) played.set(key, value);
-    parentPort.postMessage({ name, value: JSON.stringify(await (clears[name]?.run ?? sections[name])()) ?? "null" });
+    // A section that fails is told of with the rest, once all have run.
+    try { parentPort.postMessage({ name, value: JSON.stringify(await (clears[name]?.run ?? sections[name])()) ?? "null" }); }
+    catch (e) { parentPort.postMessage({ name, value: "null", failed: String(e.stack).slice(0, 700) }); }
   });
   await new Promise(() => {});
 }
-const ran = {}, took = {};
+const ran = {}, took = {}, failures = [];
 if (values.serial) for (const [name, run] of Object.entries(sections)) ran[name] = JSON.parse(JSON.stringify(await run()) ?? "null");
 else {
   // Longest first: the whole-game run, the clears, the whole fights, then the rest.
@@ -1105,7 +1125,8 @@ else {
       }
     };
     for (const w of workers) {
-      w.on("message", ({ name, value }) => {
+      w.on("message", ({ name, value, failed }) => {
+        if (failed) { failures.push(name); console.error(`Section ${name} failed: ${failed}\n`); }
         ran[name] = JSON.parse(value); took[name] = performance.now() - at[name]; idle.push(w);
         if (++finished === total) Promise.all(workers.map(x => x.terminate())).then(done); else deal();
       });
@@ -1116,6 +1137,7 @@ else {
   });
   for (const name of [...Object.keys(sections), ...Object.keys(clears)]) assert(name in ran, `${name} never ran`);
 }
+if (failures.length) { console.error(`${failures.length} failed: ${failures.join(", ")}`); process.exit(1); }
 const sevenBosses = ran.mawCampaign, sixBosses = sevenBosses.sanctum, fiveBosses = sixBosses.gardens, fourBosses = fiveBosses.cloister;
 // The shorter story runs are played inside the seven-boss run, with all their own checks.
 const result = { ...Object.fromEntries(Object.keys(sections).map(name => [name, ran[name]])), vaultCampaign: fourBosses.vault, cloisterCampaign: fourBosses, gardensCampaign: fiveBosses, sanctumCampaign: sixBosses, mawCampaign: sevenBosses };
@@ -1157,6 +1179,7 @@ console.log(`Verified Ending A (5.6): offered only at the gate, only once Vesper
 { const f = result.finaleCues; console.log(`Verified the finale's sounds (5.11): a bed in every room past the Door, both themes opening once and looping, lifting where the fights turn and silent for the pages and the last cut, each ending's music once through; all ${f.recorded} recorded cues heard in play (${f.cues} cues; ${f.stones} stones on the Ascent), and every blow after its tell (fewest ticks: ${Object.entries(f.leads).map(([k, v]) => `${k} ${v}`).join(", ")}).`); }
 { const o = result.oath, r = result.oathRun;
 console.log(`Verified Ending B (5.10): kept at the last cut; closed at any of ${o.beats} beats it opens again on the Ring; a disk that refuses costs nothing once it recovers; the walk is the player's own, ${o.walk} s with ${o.line} s a voice; every part drawn, ${o.most} pieces at most; Continue wakes the Vessel at the shrine as it was before Vespera; and one story run on seven signed Confessions, Vespera freed, the Ascent, both halves of Nehushtar and the road, in ${r.minutes} minutes with no death.`); }
+console.log(`Verified the down-slash bouncing off any part of a body, flank, chest and below, on all ${result.pogoAny.kinds.length} kinds of enemy and Keeper tall enough to be struck under the head`);
 { const n = result.nehushtar, f = result.nehushtarFights, p = result.nehushtarPace, t = result.tearing, spots = ["1a", "1b", "1c", "2a", "2b", "2c"].reduce((s, k) => s + result[`nehushtarSpots${k}`], 0);
 console.log(`Verified Nehushtar (5.9a) at full strength with the Oathblade: ${spots} pairs of an attack and a place answered with no Ward lost, the dash asked only by the curtain; ${f.avoid.seconds} s of phases 1 and 2 outlasted whole; phases 1-3 won with ${f.wins.join(", ")} Wards of 8 left; practised clears ${p.range.join("-")} s, ${p.mean} on average; never the Table with the Hours or the curtain, nor the Tithe with the curtain, in ${n.casts} casts; two Wards a blow, one from the teeth. The tearing-out: ${t.beats} beats closed and opened again, saved at the foot of the Ascent and at each Relic, a death on his stage back at the shrine whole.`); }
 { const p = result.heightsPace, w = result.heightsFights;

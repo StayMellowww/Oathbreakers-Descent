@@ -7,9 +7,9 @@ import { CONFESSIONS } from "./narrative.js";
 import { caps, lostRelics } from "./progression.js";
 
 export const TABS = [
-  { id: "relics", label: "The Seven Relics" },
+  { id: "relics", label: "Relics" },
   { id: "armory", label: "Armory" },
-  { id: "records", label: "Confessions & Remembrances" },
+  { id: "records", label: "Records" },
 ];
 
 // Wing order: relic i opens Keeper i's seal, and Keeper i's Remembrance forges weapon i + 1.
@@ -65,6 +65,36 @@ function measures(w) {
   ];
 }
 
+// Where each thing hangs on its page, in the page's own pixels (320 x 216): the Relics in a rose window, the weapons in two
+// rows of four under the two slots, the Remembrances over the Confessions, a column to a wing. The directions follow these.
+export const BOARD = { w: 320, h: 216 };
+export const PLACES = {
+  relics: RELICS.map((_, i) => { const a = (-90 + i * 360 / 7) * Math.PI / 180; return { x: 160 + Math.cos(a) * 118, y: 103 + Math.sin(a) * 74 }; }),
+  armory: WEAPONS.map((_, i) => ({ x: 46 + (i % 4) * 76, y: 112 + (i >> 2) * 66 })),
+  records: Array.from({ length: 14 }, (_, i) => ({ x: 25 + (i % 7) * 45, y: i < 7 ? 58 : 164 })),
+};
+// The nearest thing in a direction, or null at the page's edge.
+export function toward(tab, from, dx, dy, n = PLACES[tab].length) {
+  const at = PLACES[tab], a = at[from]; let best = null, score = Infinity;
+  for (let j = 0; j < Math.min(n, at.length); j++) {
+    const x = at[j].x - a.x, y = at[j].y - a.y, on = x * dx + y * dy, off = Math.abs(x * dy) + Math.abs(y * dx);
+    if (on > 4 && off < on * 3 && on + off * 1.6 < score) { score = on + off * 1.6; best = j; }
+  }
+  return best;
+}
+
+// A page as it is seen: everything it can hold, in its place, whether or not the Vessel has it. `lit` is what it has.
+export function board(tab, state, campaign) {
+  const found = entries(tab, state, campaign);
+  if (tab === "relics") return found.map((entry, i) => ({ entry, icon: entry.icon, sin: i, wing: entry.status.startsWith("Impaled") ? campaign.gates.indexOf(entry.id) : null, lit: entry.status === "Worn", label: ["Censer", "Wings", "Chalice", "Aegis", "Crown", "Veil", "Lantern"][i] }));
+  if (tab === "armory") return found.map((entry, i) => ({ entry, icon: entry.icon, sin: i - 1, wing: i ? i - 1 : null, lit: owned(state, i), slot: state.slots.indexOf(i), label: ARCHETYPES[i] }));
+  const empty = (i, kind, effect) => ({ id: `${kind}-${i}`, title: "Not yet found", kind, status: `The ${KEEPERS[i].sin} wing`, effect, lore: null, note: null });
+  return [
+    ...KEEPERS.map((k, i) => { const entry = found.find(e => e.id === `R${i + 1}`); return { entry: entry ?? empty(i, "Remembrance", "A Keeper leaves a Remembrance when they fall. Cassian can forge it into a weapon."), icon: entry ? "remembrance" : null, sin: i, wing: i, lit: entry?.status === "Unspent", had: Boolean(entry) }; }),
+    ...KEEPERS.map((k, i) => { const entry = found.find(e => e.id === CONFESSIONS[i].id); return { entry: entry ?? empty(i, "Confession", "One is hidden in each wing, behind a carved saint's face."), icon: entry ? "confession" : null, sin: i, wing: i, lit: entry?.status === "Unpresented", had: Boolean(entry) }; }),
+  ];
+}
+
 // The entries for one tab. state: the Vessel's (gates, spent, slots); campaign: gates, pages,
 // presented, kills. A Relic is given in the story when the campaign says so; the practice build
 // also strips Relics from the Vessel's body (Practice.reset) without giving them, shown as such.
@@ -104,12 +134,6 @@ export function entries(tab, state, campaign) {
   ];
 }
 
-export const EMPTY = {
-  relics: "No Relics.",
-  armory: "No weapons.",
-  records: "Nothing recovered yet. Confessions are hidden behind carved saints' faces, one in each wing; Keepers leave Remembrances when they fall.",
-};
-
 export function stats(player) {
   const c = caps(player.state);
   return [
@@ -123,7 +147,8 @@ export function stats(player) {
 // The slot choice for equipping: Slot I, Slot II, then Cancel.
 export const EQUIP_CHOICES = ["Slot I", "Slot II", "Cancel"];
 
-// The open inventory. Input per step, as fresh presses: { prev, next, up, down, close, confirm }.
+// The open inventory. Input per step, as fresh presses: { prev, next, left, right, up, down, close, confirm }: prev and
+// next turn the page, and so does going past its edge.
 // `armory` (optional) gives the weapon id an Armory row may equip (owned) and applies an equip:
 // { ownedAt(i) -> id | null, slots() -> [a, b], equip(slot, id) -> bool }.
 export class Inventory {
@@ -150,8 +175,12 @@ export class Inventory {
     const n = count(this.tabId);
     let i = Math.min(this.selection[this.tab], Math.max(0, n - 1));
     if (this.pick !== null) { if (this.pick >= 0 && this.pick < n) i = this.pick; this.pick = null; }
-    if (n && input.up) i = (i + n - 1) % n;
-    if (n && input.down) i = (i + 1) % n;
+    const dx = (input.right ? 1 : 0) - (input.left ? 1 : 0), dy = (input.down ? 1 : 0) - (input.up ? 1 : 0);
+    if (dx || dy) {
+      const to = n ? toward(this.tabId, i, dy ? 0 : dx, dy, n) : null;
+      if (to !== null) i = to;
+      else if (dx && !dy) { this.selection[this.tab] = i; this.tab = (this.tab + TABS.length + dx) % TABS.length; return; }
+    }
     this.selection[this.tab] = i;
     if (input.confirm && armory && this.tabId === "armory") {
       const id = armory.ownedAt(i);
@@ -165,8 +194,8 @@ export class Inventory {
     const e = this.equip;
     if (input.close) { this.equip = null; return; }
     if (this.pickSlot !== null) { e.choice = this.pickSlot; this.pickSlot = null; input = { ...input, confirm: true }; }
-    if (input.up) e.choice = (e.choice + EQUIP_CHOICES.length - 1) % EQUIP_CHOICES.length;
-    if (input.down) e.choice = (e.choice + 1) % EQUIP_CHOICES.length;
+    if (input.up || input.left) e.choice = (e.choice + EQUIP_CHOICES.length - 1) % EQUIP_CHOICES.length;
+    if (input.down || input.right) e.choice = (e.choice + 1) % EQUIP_CHOICES.length;
     if (!input.confirm) return;
     this.equip = null;
     if (e.choice === 2 || !armory) return;

@@ -13,7 +13,9 @@ export const H = {
   // The Hours: three heights, each with two stones to stand on.
   bands: [[1306, 1362], [1250, 1298], [1194, 1242]],
   table: { tell: 90, life: 260 },
-  climb: { wait: 240, ray: { aim: 45, hold: 30, burn: 10, rest: 45, r: 4 }, pace: 1.1, under: 54 },
+  // The beam: a thread that follows for `aim`, stops, swells over the last `grow` of `hold`, and only then, at its full
+  // width and locked where it lies, burns; then it thins out, harmless, over `fade` of `rest`.
+  climb: { wait: 240, ray: { aim: 45, hold: 30, grow: 14, burn: 14, fade: 14, rest: 41, r: 11 }, pace: 1.1, under: 54 },
   dawn: 110, summit: 276, two: [[252, 300], [388, 300]], stay: 140, coin: { every: 140, life: 80 },
   held: 40, let: 300,
 };
@@ -65,7 +67,9 @@ export function thinkHeights(a, game) {
     case "follow": {
       const C = H.climb, k = C.ray;
       if (a.timer >= C.wait) sky.begun = true;
-      a.x0 += Math.max(-C.pace, Math.min(C.pace, Math.max(110, Math.min(530, p.x)) - a.x0)); a.y0 = sky.line + C.under; a.face = Math.sign(p.x - a.x0) || a.face;
+      // He holds still under a beam that has stopped, so that it stays his; then he follows again.
+      const s = a.spells[0], fixed = s && s.t >= k.aim && s.t < k.aim + k.hold + k.burn + k.fade, near = (v, most) => Math.max(-most, Math.min(most, v));
+      if (!fixed) { a.x0 += near(Math.max(110, Math.min(530, p.x)) - a.x0, C.pace); a.y0 = a.timer < 3 ? sky.line + C.under : a.y0 + near(sky.line + C.under - a.y0, 2.6); } a.face = Math.sign(p.x - a.x0) || a.face;
       if (a.timer >= 40 && !a.spells.length && p.hp > 0) { a.moves.push({ move: "ray", tick: game.tick, phase: 5 }); a.spells.push(spell("ray", a, game)); game.cue("nehushtar-ray-tell", { x: a.x0 }); }
       if (p.b.grounded && p.feet <= H.summit) { a.phase = 6; a.spells = []; a.cuts = []; a.staggered = true; go(a, "dawn"); game.cue("nehushtar-beat", { x: a.x0 }); }
       return true;

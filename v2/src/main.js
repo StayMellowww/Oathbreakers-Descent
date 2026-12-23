@@ -12,8 +12,9 @@ import { ROOM_IDS } from "./game/rooms.js";
 import { VIEWS } from "./engine/renderer.js";
 import { figurePlace } from "./game/npc-rig.js";
 import { PROLOGUE, Prologue, TITLE_OPTIONS } from "./game/prologue.js";
-import { drawTitle, menuRow, TITLE_H, TITLE_W } from "./game/title-art.js";
-import { EMPTY, EQUIP_CHOICES, Inventory, TABS, entries, owned, stats } from "./game/inventory.js";
+import { menuRow, titleHtml, TITLE_H, TITLE_W } from "./game/title-art.js";
+import { BOARD, EQUIP_CHOICES, Inventory, PLACES, TABS, board, owned, stats } from "./game/inventory.js";
+import { BONE, ORNAMENT, ROSE, SIN, asUrl, icon, pane, sigil, soulGlass, wards } from "./game/ui-art.js";
 import { WEAPONS } from "./game/armory.js";
 import { Saves, startFromTitle } from "./engine/storage.js";
 import { caps } from "./game/progression.js";
@@ -36,7 +37,7 @@ const PROLOGUE_ART = "./assets/prologue/";
 
 const canvas = document.querySelector("#game");
 const error = document.querySelector("#error");
-const hud = document.querySelector("#hud"), hudContext = hud.getContext("2d");
+const hud = document.querySelector("#hud");
 const pauseBox = document.querySelector("#pause"), pauseOptions = document.querySelector("#pause-options"), pauseNote = document.querySelector("#pause-note"), pauseKeys = document.querySelector("#pause-keys");
 const sound = document.querySelector("#sound");
 const roomLabel = document.querySelector("#room");
@@ -59,10 +60,11 @@ const inventoryTabs = document.querySelector("#inventory-tabs");
 const inventoryList = document.querySelector("#inventory-list");
 const inventoryBody = document.querySelector("#inventory-body");
 const inventoryDetail = document.querySelector("#inventory-detail");
+const inventorySlots = document.querySelector("#inventory-slots"), inventoryMark = document.querySelector("#inventory-mark"), inventoryBack = document.querySelector("#inventory-back");
 const inventoryStats = document.querySelector("#inventory-stats");
 const inventoryHint = document.querySelector("#inventory-hint");
 const titleButtons = [...titleMenu.querySelectorAll("button")];
-const titleCanvas = document.querySelector("#title-canvas");
+const titleHint = document.querySelector("#title-hint");
 const bossBox = document.querySelector("#boss");
 const bossBar = document.querySelector("#boss-bar");
 const bossFill = document.querySelector("#boss-fill");
@@ -71,8 +73,13 @@ const bossLine = document.querySelector("#boss-line");
 const claimBox = document.querySelector("#claim");
 const claimName = document.querySelector("#claim-name");
 const claimHead = document.querySelector("#claim small");
-const titleContext = titleCanvas.getContext("2d");
-// The transparent title buttons sit over the rows the title canvas draws.
+// The menus' ornaments (ui-art.js), each in its place, and as pictures for the style sheet.
+document.querySelector("#title-art").innerHTML = titleHtml;
+document.querySelector("#pause-crest").innerHTML = ORNAMENT.crest;
+document.querySelector("#pause-foot").innerHTML = ORNAMENT.foot;
+document.querySelector("#inventory-head").innerHTML = ORNAMENT.head;
+inventoryMark.innerHTML = ORNAMENT.frame;
+for (const [name, svg] of Object.entries({ corner: ORNAMENT.corner(BONE), thorn: ORNAMENT.thorn, foot: ORNAMENT.foot })) document.documentElement.style.setProperty(`--${name}`, asUrl(svg.replace("<svg ", `<svg ${name === "corner" ? "" : `xmlns="http://www.w3.org/2000/svg" style="color:${BONE}" `}`)));
 titleButtons.forEach((button, i) => {
   const r = menuRow(i);
   Object.assign(button.style, { left: `${r.x / TITLE_W * 100}%`, top: `${r.y / TITLE_H * 100}%`, width: `${r.w / TITLE_W * 100}%`, height: `${r.h / TITLE_H * 100}%` });
@@ -157,7 +164,7 @@ function start() {
   let prologue = showPrologue ? new Prologue(PROLOGUE, { title: titleOnly, canContinue: saves.exists }) : null;
   let prologueShown = { index: -1, title: null, device: null, choice: -1 }, lastNow = null, titleHeld = { up: false, down: false };
   // The inventory pauses the game while open. Keys and pad buttons pressed in it gather here.
-  let inventory = null, inventoryLast = { tab: 0, selection: undefined }, inventoryPress = {}, shownInventory = { tab: -1, key: "", selected: -1, device: null };
+  let inventory = null, inventoryLast = { tab: 0, selection: undefined }, inventoryPress = {}, shownInventory = { tab: -1, key: "", selected: null };
   const shownTalk = { talk: null, page: null, shown: -1, menu: null, choice: -1, layout: "", device: null };
 
   // The dialogue box and the inventory follow the presentation rectangle (set on their shared parent);
@@ -371,7 +378,7 @@ function start() {
     const tab = event.target.closest("[data-tab]"), item = event.target.closest("[data-item]");
     if (event.target.closest("#inventory-close")) inventoryPress.close = true;
     else if (tab && inventory) inventory.pickTab = Number(tab.dataset.tab);
-    else if (item && inventory) inventory.pick = Number(item.dataset.item);
+    else if (item && inventory && !inventory.equip) { const i = Number(item.dataset.item); if (i === inventory.selection[inventory.tab]) inventoryPress.confirm = true; else inventory.pick = i; }
     const slot = event.target.closest("[data-slot]");
     if (slot && inventory) {
       if (inventory.equip) inventory.pickSlot = Number(slot.dataset.slot);
@@ -380,9 +387,9 @@ function start() {
   });
   addEventListener("keydown", event => {
     if (inventory) {
-      // Q/E or ←/→ (A/D) change tab; ↑/↓ (W/S) choose; I or Esc closes.
-      const press = { KeyI: "close", Escape: "close", KeyQ: "prev", KeyE: "next", ArrowLeft: "prev", KeyA: "prev",
-        ArrowRight: "next", KeyD: "next", ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down",
+      // The arrows (or WASD) choose; Q/E turn the page; I or Esc closes.
+      const press = { KeyI: "close", Escape: "close", KeyQ: "prev", KeyE: "next", ArrowLeft: "left", KeyA: "left",
+        ArrowRight: "right", KeyD: "right", ArrowUp: "up", KeyW: "up", ArrowDown: "down", KeyS: "down",
         Enter: "confirm", Space: "confirm", KeyJ: "confirm" }[event.code];
       if (press || gameplayKeys.has(event.code)) event.preventDefault();
       // A held ↑/↓ repeats; tabs and closing take one press each.
@@ -481,14 +488,9 @@ function start() {
     // The art stays put when the title fades in over it.
     prologueBox.style.setProperty("--art-fade", prologue.title ? "1" : prologue.alpha.toFixed(3));
     if (prologue.title) {
-      // Redraw the title layer only when something on it changes (choice, device, cursor bob).
-      const keys = input.device === "keyboard" ? ["↑ ↓", "SPACE"] : ["D-PAD", "A"];
-      const tick = Math.floor(now / (1000 / 60)), bob = reduced.matches ? 0 : Math.round(Math.sin(tick / 20));
-      const key = `${prologue.choice}:${prologue.canContinue}:${keys}:${bob}`;
-      if (key !== prologueShown.titleKey) {
-        prologueShown.titleKey = key;
-        drawTitle(titleContext, { choice: prologue.choice, canContinue: prologue.canContinue, keys, tick, reduced: reduced.matches });
-      }
+      const [choose, select] = input.device === "keyboard" ? ["↑ ↓", "Space"] : ["D-pad", "A"];
+      const words = prologue.confirmNew ? `${select} again to start over · the saved game will be lost` : `${choose} choose · ${select} select`;
+      if (titleHint.textContent !== words) { titleHint.textContent = words; titleHint.classList.toggle("asked", Boolean(prologue.confirmNew)); }
     }
     if (prologue.title && prologue.choice !== prologueShown.choice) {
       prologueShown.choice = prologue.choice;
@@ -581,8 +583,9 @@ function start() {
     if (key === pauseShown) return;
     pauseShown = key;
     pauseOptions.replaceChildren(...pause.options.map((id, i) => {
-      const li = document.createElement("li");
-      li.textContent = id === "sound" ? `Sound: ${on ? "on" : "off"}` : PAUSE_LABELS[id];
+      const li = document.createElement("li"), name = document.createElement("span");
+      li.append(name);
+      name.textContent = id === "sound" ? `Sound: ${on ? "on" : "off"}` : PAUSE_LABELS[id];
       li.dataset.pick = i;
       li.classList.toggle("selected", i === pause.choice);
       return li;
@@ -595,13 +598,14 @@ function start() {
     pauseKeys.replaceChildren(...rows.flatMap(([name, how]) => {
       const dt = document.createElement("dt"), dd = document.createElement("dd");
       dt.textContent = name; dd.textContent = how;
-      return [dt, dd];
+      const pair = document.createElement("div"); pair.append(dt, dd);
+      return [pair];
     }));
   }
 
   // Wards and Soul in the frame's corner (5.13); away while someone speaks, in the endings and in captures.
   function renderHud() {
-    const p = game.player, most = caps(p.state), shown = !verify && !prologue && !game.ending && !game.talk && !game.tearing;
+    const p = game.player, most = caps(p.state), shown = !verify && !prologue && !game.ending && !game.talk && !game.tearing && !inventory && !pause;
     const cracked = game.tick - (p.heavyAt ?? -99) < 45;
     const key = shown ? `${p.hp}/${most.hp}/${Math.floor(p.soul)}/${most.soul}/${cracked}` : "";
     if (shown) placeDialogue();
@@ -610,7 +614,7 @@ function start() {
     hud.hidden = !shown;
     if (!shown) return;
     hud.setAttribute("aria-label", `Wards ${p.hp} of ${most.hp}, Soul ${Math.floor(p.soul)} of ${most.soul}`);
-    drawHud(hudContext, { hp: p.hp, most: most.hp, soul: p.soul, soulMost: most.soul, cost: FOCUS.cost, cracked });
+    drawHud(hud, { hp: p.hp, most: most.hp, soul: p.soul, soulMost: most.soul, cost: FOCUS.cost, cracked });
   }
 
   // Draws the game, between two steps on a fast screen.
@@ -620,7 +624,7 @@ function start() {
     if (pause || inventory || prologue || game.ending || game.talk || game.rite || game.claim || game.lockBreak || game.opening || game.forging || game.saintOpen) return;
     inventory = new Inventory(inventoryLast.tab, inventoryLast.selection);
     inventoryPress = {};
-    Object.assign(shownInventory, { tab: -1, key: "", selected: null, device: null });
+    Object.assign(shownInventory, { tab: -1, key: "", selected: null, marked: null, slots: null });
     input.clear();
     inventoryBox.hidden = false;
     renderInventory();
@@ -645,23 +649,24 @@ function start() {
   };
 
   function stepInventory(now) {
-    // Pad: View/Start or B closes, LB/RB or ←/→ change tab, ↑/↓ choose.
+    // Pad: View/Start or B closes, LB/RB turn the page, the D-pad chooses.
     for (const event of input.poll(now)) {
-      const press = { 8: "close", 9: "close", 1: "close", 0: "confirm", 4: "prev", 5: "next", left: "prev", right: "next", up: "up", down: "down" }[event];
+      const press = { 8: "close", 9: "close", 1: "close", 0: "confirm", 4: "prev", 5: "next", left: "left", right: "right", up: "up", down: "down" }[event];
       if (press) inventoryPress[press] = true;
     }
     const press = inventoryPress;
     inventoryPress = {};
     const lists = {};
-    const list = id => lists[id] ??= entries(id, game.player.state, game.campaign);
+    const list = id => lists[id] ??= board(id, game.player.state, game.campaign);
     inventory.step(press, id => list(id).length, armory);
     if (inventory.closed) return closeInventory();
     renderInventory(list(inventory.tabId));
   }
 
-  function renderInventory(items = entries(inventory.tabId, game.player.state, game.campaign)) {
+  function renderInventory(items = board(inventory.tabId, game.player.state, game.campaign)) {
     placeDialogue();
-    const key = items.map(e => `${e.id}:${e.status}`).join("|") + `|${inventory.equip ? `${inventory.equip.id}:${inventory.equip.choice}` : "-"}`;
+    const tab = inventory.tabId, slots = game.player.state.slots, choosing = inventory.equip, el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; };
+    const key = items.map(c => `${c.entry.id}:${c.entry.status}`).join("|"), place = (n, x, y) => Object.assign(n.style, { left: `${x / BOARD.w * 100}%`, top: `${y / BOARD.h * 100}%` });
     if (!inventoryTabs.childElementCount) inventoryTabs.append(...TABS.map((t, i) => {
       const b = document.createElement("button");
       Object.assign(b, { type: "button", textContent: t.label, id: `inventory-tab-${i}` });
@@ -671,91 +676,63 @@ function start() {
       return b;
     }));
     if (inventory.tab !== shownInventory.tab || key !== shownInventory.key) {
-      if (inventory.tab !== shownInventory.tab) inventoryList.scrollTop = 0;
       Object.assign(shownInventory, { tab: inventory.tab, key, selected: null });
-      [...inventoryTabs.children].forEach((b, i) => {
-        b.setAttribute("aria-selected", String(i === inventory.tab));
-        b.tabIndex = i === inventory.tab ? 0 : -1;
-      });
+      inventoryBox.dataset.page = tab;
+      [...inventoryTabs.children].forEach((b, i) => { b.setAttribute("aria-selected", String(i === inventory.tab)); b.tabIndex = i === inventory.tab ? 0 : -1; });
       inventoryBody.setAttribute("aria-labelledby", `inventory-tab-${inventory.tab}`);
-      inventoryList.replaceChildren(...items.map((e, i) => {
-        const li = document.createElement("li"), b = document.createElement("button");
-        b.type = "button";
-        b.dataset.item = i;
-        b.dataset.kind = inventory.tabId;
-        b.dataset.status = /^(Worn|Owned|Equipped|Unpresented|Unspent)/.test(e.status) ? "held" : "spent";
-        const name = document.createElement("span"), status = document.createElement("small");
-        name.textContent = e.title;
-        status.textContent = e.status;
-        b.append(name, status);
-        li.append(b);
+      const count = list => `${list.filter(c => c.had).length} of 7`;
+      inventoryBack.innerHTML = tab === "relics" ? `${ROSE}<div class="hub"><b>${items.filter(c => c.lit).length}</b><span>of 7 worn</span></div>`
+        : tab === "records" ? `<h3 style="top:5%">Remembrances <small>${count(items.slice(0, 7))}</small></h3><h3 style="top:54%">Confessions <small>${count(items.slice(7))}</small></h3>` : "";
+      inventoryList.replaceChildren(...items.map((cell, i) => {
+        const li = document.createElement("li"), colour = SIN[cell.sin] ?? BONE, b = el("button", cell.lit ? "lit" : cell.icon ? "spent" : "empty", pane(colour, cell.lit));
+        Object.assign(b, { type: "button" }); b.dataset.item = i;
+        b.setAttribute("aria-label", `${cell.entry.title}, ${cell.entry.status}`);
+        if (cell.icon) b.append(el("span", "thing", icon(cell.icon, cell.sin)));
+        if (cell.wing !== null) b.append(el("span", cell.icon ? "sigil" : "sigil alone", sigil(cell.wing, cell.lit ? colour : cell.icon ? "#a79fbd" : "#544c66")));
+        if (cell.slot >= 0) { const n = el("em"); n.textContent = cell.slot ? "II" : "I"; b.append(n); }
+        if (cell.label) { const n = el("small"); n.textContent = cell.label; b.append(n); }
+        place(li, PLACES[tab][i].x, PLACES[tab][i].y); li.append(b);
         return li;
       }));
-      inventoryStats.replaceChildren(...stats(game.player).flatMap(({ label, text }) => {
-        const dt = document.createElement("dt"), dd = document.createElement("dd");
-        dt.textContent = label;
-        dd.textContent = text;
-        return [dt, dd];
+      const p = game.player, most = caps(p.state), words = el("p");
+      words.textContent = `Power ${stats(p)[2].text}`;
+      inventoryStats.replaceChildren(el("span", "soul", soulGlass({ soul: p.soul, most: most.soul, cost: FOCUS.cost, id: "page" })), el("span", "wards", wards({ hp: p.hp, most: most.hp })), words);
+      inventoryStats.setAttribute("aria-label", stats(p).map(x => `${x.label} ${x.text}`).join(", ")); inventoryStats.setAttribute("role", "img");
+      inventoryStats.children[1].style.width = `calc(var(--u, 2px) * ${most.hp * 12 + 2})`;
+    }
+    // The two slots over the Armory's weapons: what each holds, and the one being chosen.
+    const slotKey = tab === "armory" ? `${slots.join()}:${choosing?.choice ?? "-"}` : "";
+    if (slotKey !== shownInventory.slots) {
+      shownInventory.slots = slotKey;
+      inventorySlots.replaceChildren(...(tab === "armory" ? EQUIP_CHOICES : []).flatMap((label, i) => {
+        if (i === 2 && !choosing) return [];
+        const b = el("button", i === 2 ? "cancel" : ""), held = WEAPONS[slots[i]];
+        b.type = "button"; b.dataset.slot = i; b.classList.toggle("chosen", choosing?.choice === i);
+        if (i === 2) { b.textContent = label; place(b, 160, 73); return [b]; }
+        b.innerHTML = held ? icon(`weapon-${slots[i]}`) : ""; const n = el("small"); n.textContent = label; b.append(n);
+        b.setAttribute("aria-label", `${label}: ${held?.name ?? "empty"}`); place(b, i ? 206 : 114, 34);
+        return [b];
       }));
     }
-    const selected = items.length ? inventory.selection[inventory.tab] : -1;
-    if (selected !== shownInventory.selected) {
-      shownInventory.selected = selected;
-      [...inventoryList.querySelectorAll("button")].forEach((b, i) => {
-        b.classList.toggle("chosen", i === selected);
-        b.setAttribute("aria-pressed", String(i === selected));
-        if (i !== selected) return;
-        // Keep the chosen row in view without scrolling the page.
-        const top = b.offsetTop - inventoryList.offsetTop, bottom = top + b.offsetHeight;
-        if (top < inventoryList.scrollTop) inventoryList.scrollTop = top;
-        else if (bottom > inventoryList.scrollTop + inventoryList.clientHeight) inventoryList.scrollTop = bottom - inventoryList.clientHeight;
-      });
-      inventoryDetail.replaceChildren(...detail(items[selected], inventory.tabId));
-      shownInventory.equip = null;
-    }
-    // The slot choice (or the slots, with how to equip) under an Armory weapon.
-    const equipKey = inventory.tabId === "armory" && items[selected] ? `${selected}|${game.player.state.slots.join(",")}|${inventory.equip ? inventory.equip.choice : "-"}|${input.device}` : "";
-    if (equipKey !== shownInventory.equip) {
-      shownInventory.equip = equipKey;
-      inventoryDetail.querySelector(".item-slots")?.remove();
-      if (equipKey) inventoryDetail.querySelector(".item-effect").after(slotsPanel(items[selected]));
-    }
-    if (input.device !== shownInventory.device) {
-      shownInventory.device = input.device;
-      inventoryHint.textContent = input.device === "keyboard"
-        ? "Q/E or ←/→ change tab · ↑/↓ choose · I or Esc to return"
-        : `${input.glyphs[4]}/${input.glyphs[5]} change tab · D-pad to choose · ${input.glyphs[1]} to return`;
-    }
+    const selected = inventory.selection[inventory.tab], markKey = `${inventory.tab}:${selected}:${choosing?.choice ?? "-"}:${input.device}`;
+    if (markKey === shownInventory.selected) return;
+    shownInventory.selected = markKey;
+    [...inventoryList.querySelectorAll("button")].forEach((b, i) => { b.classList.toggle("chosen", i === selected); b.setAttribute("aria-pressed", String(i === selected)); });
+    // The mark goes to what is chosen: a pane, or a slot while one is being picked.
+    const target = choosing ? inventorySlots.children[choosing.choice] : inventoryList.children[selected].firstElementChild, a = target.getBoundingClientRect(), o = inventoryMark.parentElement.getBoundingClientRect(), more = a.width * 0.09;
+    inventoryMark.style.transition = shownInventory.marked === inventory.tab ? "" : "none"; shownInventory.marked = inventory.tab; // it glides along a page, never between two
+    Object.assign(inventoryMark.style, { left: `${a.left - o.left - more}px`, top: `${a.top - o.top - more}px`, width: `${a.width + more * 2}px`, height: `${a.height + more * 2}px` });
+    inventoryDetail.replaceChildren(...detail(items[selected]));
+    const keys = input.device === "keyboard", yes = keys ? "Enter" : input.glyphs[0], no = keys ? "Esc" : input.glyphs[1];
+    inventoryHint.textContent = choosing ? `Choose a slot · ${yes} equip · ${no} cancel`
+      : `${keys ? "Arrows" : "D-pad"} choose · ${keys ? "Q / E" : `${input.glyphs[4]} / ${input.glyphs[5]}`} turn the page${tab === "armory" && items[selected].lit ? ` · ${yes} equip` : ""} · ${no} close`;
   }
 
-  // Slot I and Slot II under an Armory weapon: what each holds, and, while choosing, which is chosen.
-  function slotsPanel(e) {
-    const panel = document.createElement("div"), slots = game.player.state.slots, choosing = inventory.equip;
-    panel.className = "item-slots";
-    EQUIP_CHOICES.forEach((label, i) => {
-      if (i === 2 && !choosing) return;
-      const b = document.createElement("button");
-      b.type = "button";
-      b.dataset.slot = i;
-      b.textContent = i === 2 ? label : `${label} · ${WEAPONS[slots[i]]?.name ?? "Empty"}`;
-      b.classList.toggle("chosen", Boolean(choosing) && choosing.choice === i);
-      b.disabled = !choosing && !owned(game.player.state, e.id);
-      panel.append(b);
-    });
-    const hint = document.createElement("p");
-    hint.className = "item-note";
-    const confirm = input.device === "keyboard" ? "Enter" : input.glyphs[0];
-    hint.textContent = !owned(game.player.state, e.id) ? "Not yet forged."
-      : choosing ? `↑/↓ choose a slot · ${confirm} to equip · ${input.device === "keyboard" ? "Esc" : input.glyphs[1]} to cancel`
-        : `${confirm} to equip it to a slot. Swap between the two slots with ${input.device === "keyboard" ? "Q" : input.glyphs[4]} in play.`;
-    panel.append(hint);
-    return panel;
-  }
-
-  function detail(e, tab) {
-    const make = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
-    if (!e) return [make("p", EMPTY[tab], "inventory-empty")];
-    const out = [make("small", e.kind, "item-kind"), make("h3", e.title), make("small", e.status, "item-status"), make("p", e.effect, "item-effect")];
+  // What is chosen, large, with what it does; then what it is remembered for.
+  function detail(cell) {
+    const e = cell.entry, colour = SIN[cell.sin] ?? BONE, make = (tag, text, cls) => { const n = document.createElement(tag); if (text) n.textContent = text; if (cls) n.className = cls; return n; };
+    const picture = make("div", null, `picture ${cell.lit ? "lit" : "spent"}`); picture.innerHTML = pane(colour, cell.lit) + (cell.icon ? icon(cell.icon, cell.sin) : sigil(cell.wing, "#544c66", 0.9)); picture.style.setProperty("--glass", colour);
+    const out = [picture, make("small", e.kind, "item-kind"), make("h3", e.title), make("small", e.status, "item-status"), make("p", e.effect, "item-effect")];
     if (e.measures) {
       const table = make("div", null, "item-measures");
       for (const m of e.measures) {
@@ -767,8 +744,8 @@ function start() {
       }
       out.push(table);
     }
-    out.push(make("blockquote", e.lore, "item-lore"));
     if (e.note) out.push(make("p", e.note, "item-note"));
+    if (e.lore) out.push(make("blockquote", e.lore, "item-lore"));
     return out;
   }
 

@@ -9,7 +9,7 @@
 // figure of three that wears her mask.
 //
 // She is an actor kind (actors.js) with a kinematic body on the Shattered Hall's floor. The
-// reflections are her own (a.reflections), not actors: their heads are pogo anchors, which is why
+// reflections are her own (a.reflections), not actors: their bodies are pogo anchors, which is why
 // only a pogo touches them. Times are ticks at 60 Hz, sizes V2 px.
 import { hitsBox, rect } from "../engine/physics.js";
 import { WEAPONS } from "./armory.js";
@@ -148,7 +148,7 @@ function stepReflections(a, game) {
     if (cut && r.ward <= 0 && hitsBox(cut, rect(r.x - 5, r.feet - 16, 10, 16))) { r.ward = 10; game.cue("syrinx-ring", { x: r.x }); }
   }
   // Their heads, for the Vessel's pogo (player.js). While forming there is nothing to land on yet.
-  a.pogoAnchors = a.reflections.filter(r => r.state !== "form").map(r => ({ id: r.id, x: r.x, y: r.feet - 16, radius: 7 }));
+  a.pogoAnchors = a.reflections.filter(r => r.state !== "form").map(r => ({ id: r.id, x: r.x, y: r.feet - 16, radius: 7, h: 16 }));
 }
 
 // ---- Hazards -----------------------------------------------------------------------------------

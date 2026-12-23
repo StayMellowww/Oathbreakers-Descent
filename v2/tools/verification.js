@@ -340,7 +340,7 @@ export function installVerification({ game, renderer, clock, audio, test }) {
       hold(); const at = (top ? HEIGHTS_H.two : HEIGHTS_H.perches)[perch];
       if (move !== "rise") Object.assign(a, { state: "hang", timer: 0, x0: at[0], y0: at[1], seed: 7, staggered: true });
       if (top) { for (const o of sky.stones.slice(-2)) { o.form = 1; o.shelf.absent = 0; } Object.assign(sky, { shut: false, begun: true, line: HEIGHTS_H.summit + 60 }); a.phase = 6; a.hp = a.lastHp = a.seenHp = 200; if (move === "held" || move === "let") { a.hp = -5; game.step({ move: 0 }); if (move === "let") { for (let i = 0; i < 100; i++) game.step({ move: 0 }); a.hp -= 5; } } else if (move === "dawn") { a.state = "dawn"; a.timer = 0; } }
-      else if (move === "ray") { Object.assign(sky, { shut: false, begun: true, line: s.feet + 70 }); a.phase = 5; a.state = "follow"; a.timer = 39; a.hp = a.lastHp = a.seenHp = 260; a.x0 = 320; for (const o of sky.stones.slice(6)) if (Math.abs(o.feet - s.feet) < 190) o.form = 1; }
+      else if (move === "ray") { Object.assign(sky, { shut: false, begun: true, line: s.feet + (flags.includes("far") ? 430 : 70) }); a.phase = 5; a.state = "follow"; a.timer = 39; a.hp = a.lastHp = a.seenHp = 260; a.x0 = 320; a.y0 = sky.line + 54; for (const o of sky.stones.slice(6)) if (Math.abs(o.feet - s.feet) < 190) o.form = 1; }
       else if (move !== "rise") { hold(); nehushtarStart(a, move, game); a.state = "cast"; }
       for (let i = 0; i < Number(ticks); i++) { hold(); game.step({ move: 0 }); }
       camera.reset(game.room, player);

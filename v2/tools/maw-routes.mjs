@@ -300,8 +300,10 @@ export function mawEnemies() {
     for (const open of [false, true]) { const { g, a } = stage(40); a.cool = 99; if (open) { a.state = "stuck"; a.timer = 2; } g.step({ move: 0 }); g.player.place(a.x - 2, a.box.y - 14); g.player.b.grounded = false; g.player.invul = 40; for (let i = 0; i < 20; i++) g.step({ move: 0, down: true, command: i === 0 ? "attack" : undefined }); assert.equal(a.hp < C.hp, open, open ? "With its teeth stuck a pogo goes in" : "Its shut ribs turn a pogo"); }
     // Its body hurts to touch, until its teeth are in the floor.
     for (const [state, hp, at] of [["patrol", 2, 2], ["stuck", 3, 2], ["rise", 3, 0], ["rise", 2, C.soft]]) { const { g, a } = stage(6); a.state = state; a.timer = at; a.cool = 99; g.player.place(a.x, 296); g.step({ move: 0 }); assert.equal(g.player.hp, hp, `Touching the Crawler in ${state}`); }
-    const loud = { runs: 0, free: 0, early: 0 };
-    for (const kind of ["mash", "hop", "pogo"]) for (const face of [-1, 1]) for (const behind of [false, true]) for (let gap = 8; gap <= 48; gap += 5) { const { g, a } = stage(gap, face); if (behind) a.face = -face; const r = mindless(g, kind, "snap"); loud.runs++; if (r.won && !r.hurt) loud.free++; if (r.won && !r.blows) loud.early++; }
+    // Bouncing on its open cage (the owner's rule, 2026-12-22: any part of any body) carries the Vessel 50 px over the
+    // bite, so that is counted apart: a fair answer, where swinging or hopping blindly must still cost.
+    const loud = { runs: 0, free: 0, early: 0, bounced: 0 };
+    for (const kind of ["mash", "hop", "pogo"]) for (const face of [-1, 1]) for (const behind of [false, true]) for (let gap = 8; gap <= 48; gap += 5) { const { g, a } = stage(gap, face); if (behind) a.face = -face; const r = mindless(g, kind, "snap"); loud.runs++; if (r.won && !r.hurt) { if (kind === "pogo") loud.bounced++; else loud.free++; } if (r.won && !r.blows) loud.early++; }
     // Held just out of the mouth, or at its lip, a blade that never stops does not win free either.
     for (const face of [-1, 1]) for (let hold = 16; hold <= 34; hold += 1) {
       const { g, a } = stage(hold, face); let hurt = 0, n = 0, was = null;

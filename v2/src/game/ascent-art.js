@@ -1,7 +1,8 @@
 // The finale's grey shapes (5.4c): enough to read what each thing does, nothing to judge as art (5.8).
-import { BEAT, FADE, THICK, beatAt } from "./ascent.js";
+import { BEAT, FADE, beatAt } from "./ascent.js";
 import { LANTERN_RADIUS } from "./armory.js";
 import { hash } from "./materials.js";
+import { drawStone } from "./stone-art.js";
 
 const VOID = [0.03, 0.025, 0.06];
 const FACE = { gather: [0.30, 0.29, 0.40], still: [0.30, 0.29, 0.40], light: [0.62, 0.52, 0.30], fade: [0.52, 0.30, 0.36], beat: [0.26, 0.42, 0.52] };
@@ -24,9 +25,7 @@ export function paintStones(rect, game) {
     }
     // About to go: it shakes and thins.
     const left = kind === "fade" && s.stood ? FADE.stand - s.stood : kind === "beat" ? BEAT.there - beatAt(sky, s) : 999, warn = left < (kind === "fade" ? FADE.warn : BEAT.warn);
-    const dx = warn ? (sky.age >> 1) % 2 : 0;
-    rect(x + dx - 1, feet - 1, w + 2, THICK + 2, [0.05, 0.04, 0.09]); rect(x + dx, feet, w, THICK, mix(FACE[kind], [0.05, 0.04, 0.09], warn ? 0.6 : 0.35)); rect(x + dx, feet, w, 7, FACE[kind]); rect(x + dx, feet, w, 2, LIP[kind], { e: 0.25 });
-    for (const ex of [x + dx, x + dx + w - 2]) rect(ex, feet + 2, 2, THICK - 3, mix(FACE[kind], LIP[kind], 0.45)); // its ends, to be held
+    drawStone(rect, s, { shake: warn ? (sky.age >> 1) % 2 : 0, fail: warn ? 1 : 0, tick: sky.age });
   }
   for (const [id, x, feet] of sky.relics) if (!player.has(id)) {
     const y = feet - 20 + Math.round(Math.sin(game.tick / 18 + x) * 2), c = RELIC_TONE[id];
