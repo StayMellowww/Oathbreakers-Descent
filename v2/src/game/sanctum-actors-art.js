@@ -5,44 +5,24 @@
 //                 hand. Its flames lean to a sound.
 //   Censer Moth   about the Vessel's size: a furred dark body, ragged crimson wings edged in cream,
 //                 one iron censer on a chain. No lit eye: the only light is the coal.
+import { canvas, figure, line, ramp } from "./foe-kit.js";
 import { CENSER_MOTH, PENITENT, handAt, penitentSpot, sweepAt } from "./sanctum-actors.js";
 
 const FLASH = [0.95, 0.93, 1.0], INK = [0.07, 0.04, 0.08];
 const ROBE = [0.36, 0.11, 0.18], ROBE_LIT = [0.53, 0.18, 0.25], ROBE_DARK = [0.20, 0.06, 0.12];
 // Cold wax: the candles and lanterns warm it enough, and it must never read as skin.
+const R_ROBE = ramp([0.15, 0.045, 0.10], [0.25, 0.075, 0.14], [0.37, 0.11, 0.18], [0.49, 0.16, 0.23], [0.62, 0.23, 0.28]);
+const R_FACE = ramp([0.34, 0.36, 0.45], [0.49, 0.52, 0.60], [0.64, 0.68, 0.74], [0.80, 0.84, 0.88]);
+const R_FUR = ramp([0.09, 0.07, 0.12], [0.16, 0.12, 0.18], [0.25, 0.19, 0.27], [0.37, 0.29, 0.37], [0.52, 0.42, 0.48]);
 const WAX = [0.54, 0.58, 0.64], WAX_LIT = [0.76, 0.81, 0.86], WAX_DARK = [0.30, 0.31, 0.40], FACE = [0.64, 0.68, 0.74];
 const FLAME = [1.0, 0.72, 0.30], CORE = [1.0, 0.92, 0.66], EMBER = [1.0, 0.50, 0.20];
 const FUR = [0.24, 0.18, 0.25], FUR_LIT = [0.44, 0.35, 0.42], FUR_DARK = [0.13, 0.10, 0.16];
-const WING = [0.50, 0.13, 0.19], WING_LIT = [0.68, 0.22, 0.26], WING_DARK = [0.29, 0.07, 0.14], HEM = [0.84, 0.66, 0.54];
+const WING = [0.50, 0.13, 0.19], WING_LIT = [0.68, 0.22, 0.26], WING_DARK = [0.29, 0.07, 0.14], HEM = [0.84, 0.66, 0.54], WING_GLOW = [0.74, 0.25, 0.27];
 const IRON = [0.34, 0.31, 0.40], IRON_LIT = [0.72, 0.68, 0.80];
 const clamp = t => Math.max(0, Math.min(1, t)), ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
 const hash = n => { const s = Math.sin(n * 127.1) * 43758.5; return s - Math.floor(s); };
 
-// A little canvas in the actor's own frame (x ahead, h up), laid down in runs of one colour.
-export function canvas() {
-  const px = new Map(), key = (x, h) => Math.round(x) + 512 + (Math.round(h) + 256) * 1024;
-  const set = (x, h, col, e = 0.08) => px.set(key(x, h), [col, e]), get = (x, h) => px.get(key(x, h));
-  const flush = (rect, ax, feet, f, z, flash) => {
-    const rows = new Map();
-    for (const [k, v] of px) { const h = Math.floor(k / 1024) - 256, x = k % 1024 - 512; if (!rows.has(h)) rows.set(h, []); rows.get(h).push([x, v]); }
-    for (const [h, row] of rows) {
-      row.sort((p, q) => p[0] - q[0]);
-      for (let i = 0; i < row.length;) {
-        const [x, [col, e]] = row[i];
-        let j = i + 1;
-        while (j < row.length && row[j][0] === x + j - i && row[j][1][0] === col && row[j][1][1] === e) j++;
-        rect(f > 0 ? ax + x : ax - x - (j - i) + 1, feet - h, j - i, 1, flash ? FLASH : col, { z, e });
-        i = j;
-      }
-    }
-  };
-  // Every empty pixel that touches the figure.
-  const outline = () => { const edge = []; for (const k of px.keys()) for (const d of [1, -1, 1024, -1024]) if (!px.has(k + d)) edge.push(k + d); for (const k of edge) px.set(k, [INK, 0]); };
-  // Nothing below this height (a floor, a waterline).
-  const clip = low => { for (const k of px.keys()) if (Math.floor(k / 1024) - 256 < low) px.delete(k); };
-  return { set, get, flush, outline, clip };
-}
-export const line = (p, q, put) => { const n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) * 1.5)); for (let i = 0; i <= n; i++) put(mix(p[0], q[0], i / n), mix(p[1], q[1], i / n), i / n); };
+export { canvas, line };
 
 // ---- Wax Penitent --------------------------------------------------------------------------------
 
@@ -80,22 +60,22 @@ export function drawPenitent(rect, a) {
   const S = PENITENT, st = a.state ?? "patrol", t = a.timer ?? 0, p = penitentPose(a), flash = a.flash > 0 || !a.alive;
   const x0 = Math.round(a.x), F = Math.round(a.feet), f = a.face;
   // The robe: a skirt spread on the floor, the hump, the hood over them.
-  const body = canvas(), [bx, bh] = p.hump, [hx, hh] = p.hood;
+  const body = figure(), [bx, bh] = p.hump, [hx, hh] = p.hood;
   const step = a.b.vx ? Math.sin((a.gait ?? 0) / (S.stride + S.drag) * Math.PI * 2) : 0;
   for (let h = 1; h <= 11; h++) {
     const k = h / 11, back = mix(-13, bx - 7.5, k ** 0.7), fore = mix(8 + step, hx + 3, k);
     for (let x = Math.ceil(back); x <= fore; x++) {
       if (h === 1 && hash(x + 3) < 0.3) continue;                                   // a torn hem
       const fold = Math.sin(x * 1.15 + h * 0.18) + (h < 3 ? -0.4 : 0);
-      body.set(x, h, fold > 0.62 ? ROBE_LIT : fold < -0.35 ? ROBE_DARK : ROBE, fold > 0.62 ? 0.12 : 0.06);
+      const q = R_ROBE[Math.max(0, Math.min(4, (fold > 0.72 ? 3 : fold > 0.2 ? 2 : fold < -0.6 ? 0 : 1) + (x > fore - 3 ? 1 : x < back + 3 ? -1 : 0)))]; body.set(x, h, q[0], q[1]);
     }
   }
   const blob = (cx, ch, rx, ry, shade) => { for (let h = -Math.ceil(ry); h <= ry; h++) for (let x = -Math.ceil(rx); x <= rx; x++) if ((x / rx) ** 2 + (h / ry) ** 2 <= 1) body.set(cx + x, ch + h, ...shade(x / rx, h / ry, x)); };
-  blob(bx, bh, 9.5, 8.5, (u, v, x) => { const fold = Math.sin(x * 0.9 + v * 2); return v < -0.6 || u < -0.8 ? [ROBE_DARK, 0.05] : fold > 0.7 ? [ROBE_LIT, 0.12] : [ROBE, 0.07]; });
-  blob(hx, hh, 7, 7.5, (u, v) => (u < -0.55 ? [ROBE_DARK, 0.05] : v > 0.35 || u > 0.75 ? [ROBE_LIT, 0.14] : [ROBE, 0.08]));
+  body.ell(bx, bh, 9.5, 8.5, R_ROBE, { pat: (u, v, i) => (Math.sin(u * 8.5 + v * 3) < -0.75 ? i - 1 : i) });
+  body.ell(hx, hh, 7, 7.5, R_ROBE, { pat: (u, v, i) => (Math.abs(u + 0.5 + v * 0.25) < 0.09 ? i - 2 : i) });
   // The hood's mouth, and in it the blank wax face: oval, dull, no eyes, a run of wax off the chin.
   blob(hx + 2.5, hh - 1.5, 5, 6, () => [INK, 0]);
-  blob(hx + 3.5, hh - 1, 3.3, 4.6, (u, v) => (u < -0.55 || v < -0.8 ? [WAX, 0.1] : [FACE, 0.2]));
+  body.ell(hx + 3.5, hh - 1, 3.3, 4.6, R_FACE);
   for (let i = 0; i < 3; i++) body.set(hx + 3, hh - 5 - i, i === 2 ? WAX_DARK : FACE, 0.12);
   // Wax caked over every upper edge, running down in drips of their own lengths.
   // Once it has heard, the wax sets: longer, harder runs of it, down over the robe like plate.
@@ -105,7 +85,7 @@ export function drawPenitent(rect, a) {
     for (let h = 34; h > 8 && top === null; h--) if (body.get(x, h)) top = h;
     if (top === null || top < 12 || x > hx + 5) continue;
     const long = 2 + set + Math.floor(hash(x * 1.7 + 2) * (x % 3 === 0 ? 7 : 3));
-    for (let i = 0; i < long; i++) { const under = body.get(x, top - i)?.[0]; if (under && under !== INK && under !== FACE) body.set(x, top - i, i === 0 ? WAX_LIT : i === long - 1 ? WAX_DARK : WAX, i === 0 ? 0.26 : 0.16); }
+    for (let i = 0; i < long; i++) { const under = body.get(x, top - i)?.[0]; if (under && under !== INK && under !== FACE && !R_FACE.some(q => q[0] === under)) body.set(x, top - i, i === 0 ? WAX_LIT : i === long - 1 ? WAX_DARK : WAX, i === 0 ? 0.26 : 0.16); }
   }
   // Three candles on its back, of three heights.
   const flames = [];
@@ -114,6 +94,8 @@ export function drawPenitent(rect, a) {
     for (let h = 0; h < tall; h++) for (let i = 0; i < w; i++) body.set(x + i, base + h, i === w - 1 ? WAX_LIT : h % 4 === 1 && i === 0 ? WAX_DARK : WAX, 0.2);
     flames.push([x + (w >> 1), base + tall]);
   }
+  // The candles' own light, warm along the cloth behind them.
+  body.rim([0.66, 0.30, 0.27], 0.16, (x, h) => x < bx - 1 && h > 3 && h < bh + 5);
   body.outline();
   body.flush(rect, x0, F, f, 0.150, flash);
 
@@ -189,30 +171,30 @@ export function drawCenserMoth(rect, a) {
   if (st === "rise") { const k = ease(clamp(t / 8)); near = mix(3.75, near, k); far = mix(3.45, far, k); }
   const tilt = st === "rise" ? mix(0.62, 0.05, ease(clamp(t / 8))) : st === "swing" ? 0.34 * back : st === "spent" ? mix(0.34, 0.62, limp) : st === "haul" ? -0.28 * up : 0.05;
   const body = canvas(), co = Math.cos(tilt), si = Math.sin(tilt);
-  const wing = (ang, len, wide, rear) => {
-    // The root is at the shoulder; the trailing edge is ragged, every edge hemmed in cream.
-    const ca = Math.cos(ang), sa = Math.sin(ang);
-    for (let h = -28; h <= 30; h++) for (let x = -30; x <= 24; x++) {
-      const dx = x - 1, dh = h - 2, along = dx * ca + dh * sa, across = -dx * sa + dh * ca;
-      if (along < 0 || along > len) continue;
-      const k = along / len, lead = -wide * 0.28 * Math.sin(Math.min(1, k * 1.25) * Math.PI * 0.8), trail = wide * Math.sin(Math.min(1, k * 1.08) * Math.PI * 0.86) * (0.86 + 0.14 * Math.sin(along * 1.5));
-      if (across < lead || across > trail) continue;
-      const rib = Math.abs(across - trail * 0.45) < 0.55 || Math.abs(across - trail * 0.12) < 0.45, hem = across < lead + 1 || along > len - 1.4 || (across > trail - 0.9 && k > 0.45);
-      if (rear) body.set(x, h, hem ? WING_LIT : WING_DARK, 0.05);
-      else body.set(x, h, hem ? HEM : rib ? WING_DARK : across > trail * 0.62 ? WING : WING_LIT, hem ? 0.2 : 0.12);
+  // A wing is a fan of ribs from the shoulder, its hem scalloped between them and edged in cream; torn near the tip.
+  const wing = (ang, len, spread, rear, torn = 0) => {
+    for (let h = -30; h <= 32; h++) for (let x = -32; x <= 28; x++) {
+      const dx = x - 1, dh = h - 2, r = Math.hypot(dx, dh); if (r > len + 1) continue;
+      let d = Math.atan2(dh, dx) - ang; d = Math.atan2(Math.sin(d), Math.cos(d));
+      const w = (d + 0.14) / (spread + 0.14); if (w < 0 || w > 1) continue;
+      const n = w * 4, cell = Math.floor(n), in5 = n - cell, edge = len * (1 - 0.34 * w * w) - 2.2 * (Math.abs(in5 - 0.5) * 2) ** 2 + (torn && cell === 2 ? -2 : 0);
+      if (r > edge) continue;
+      const rib = in5 / 4 * (spread + 0.14) * r < 0.9 && cell > 0 && r > 5, hem = r > edge - 1.3 || (d + 0.14) * r < 0.9, k = r / len;
+      if (rear) body.set(x, h, hem ? WING : rib ? INK : WING_DARK, 0.05);
+      else body.set(x, h, hem ? HEM : rib ? WING_DARK : k > 0.8 ? WING : k < 0.3 || in5 > 0.72 ? WING : WING_GLOW, hem ? 0.24 : 0.17);
     }
   };
-  wing(far, 19, 8, true);
+  wing(far, 21, 0.7, true);
   // The furred body: a round head, a thick ringed abdomen, a ruff; a dark eye, two cream feelers.
   for (let h = -9; h <= 9; h++) for (let x = -13; x <= 13; x++) {
     const u = x * co - h * si, v = h * co + x * si, head = (u - 6) ** 2 + v ** 2 <= 14, ab = ((u + 4) / 8) ** 2 + ((v + 0.8) / 3.9) ** 2 <= 1, ruff = ((u - 1.5) / 3.4) ** 2 + ((v - 0.2) / 4.6) ** 2 <= 1;
     if (!head && !ab && !ruff) continue;
     if (head && Math.abs(u - 8) < 1 && Math.abs(v - 0.4) < 1) { body.set(x, h, INK, 0); continue; }
-    const tuft = hash(x * 3.1 + h * 7.7) > 0.72;
+    const tuft = hash(x * 3.1 + h * 7.7) > 0.72, lie = Math.round((v + 4.4) / 2) - (ab && !head && Math.round(u + 20) % 4 === 0 ? 1 : 0) + (tuft ? 1 : 0), q = R_FUR[Math.max(0, Math.min(4, lie))];
     if (ruff) body.set(x, h, tuft || v > 2 ? HEM : FUR_LIT, 0.14);
-    else body.set(x, h, v > 1.8 || (tuft && v > 0) ? FUR_LIT : v < -2 || (ab && Math.round(u + 20) % 4 === 0) ? FUR_DARK : FUR, v > 1.8 ? 0.18 : 0.08);
+    else body.set(x, h, q[0], q[1]);
   }
-  wing(near, 21, 11, false);
+  wing(near + 0.7, 15, 0.62, false); wing(near - 0.08, 23, 0.82, false, 1);
   for (const s of [0, 1]) for (let i = 0; i < 6; i++) { const u = 7 + s * 2 + i * 0.45, v = 3 + i; body.set(u * co + v * si, v * co - u * si, i % 2 ? HEM : FUR_LIT, 0.2); }
   for (const u of [-3, 0, 3]) for (let i = 0; i < 3; i++) body.set(u + (i >> 1), -4 - i - Math.round(u * si), FUR_DARK, 0.05);
   body.outline();

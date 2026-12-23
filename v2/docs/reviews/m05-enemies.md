@@ -19,6 +19,21 @@ Pictures, before on the left of each pair: [Warden, Bailiff, Scarab](m05/enemies
 - **Verifier:** the full run passes.
 - **Not checked:** movement was judged from stills, not by hand play.
 
-## Next
+## The other six
 
-Choir Sentinel, Mirror Moth and Censer Moth improved; Bell Moth, Wax Penitent and Rib Crawler touched up.
+**Awaiting the owner's approval.** Same method, no FAL cost, rules unchanged.
+
+| Enemy | What changed |
+| --- | --- |
+| Choir Sentinel | Redrawn: a pleated robe, a cuirass with pointed tassets, a mantle cut like feathers, wide sleeves, a tall fluted helm with the T visor; the same halberd |
+| Mirror Moth | Near-black glass panes in bright leading, one band of light sliding through them; a fur ruff, legs, feathered feelers and a dark outline, so it no longer fades into the mirrors behind it |
+| Censer Moth | Wings are fans of ribs with a scalloped cream hem; banded fur |
+| Bell Moth | Touched up: a rounded bell with engraved bands, a fur ruff, an eye on each great wing |
+| Wax Penitent | Touched up: rounder cloth and wax face, a faint warm edge from its candles |
+| Rib Crawler | Touched up: the far ribs show through the cage, spurs on the spine, a browed and cracked skull plate |
+
+Pictures, before on the left of each pair: [Sentinel, Bell Moth, Mirror Moth](m05/enemies/redraw-3.png); [Censer Moth, Penitent, Crawler](m05/enemies/redraw-4.png).
+
+- **Frame time** (RTX 4070 Ti): no frame of 25 ms or longer in the Glass Sentry's and Cistern Leech's scenes; the Spire and Sanctum enemies were not timed.
+- **Not checked:** movement was judged from stills, not by hand play.
+- **Verifier:** the full run passes.

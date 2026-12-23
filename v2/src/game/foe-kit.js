@@ -1,7 +1,34 @@
-// Shaded shapes for the regular enemies (docs/reviews/m05-enemies.md), laid on the little canvas of
-// sanctum-actors-art.js in the actor's own frame (x ahead, h up). Light falls from above and ahead. A ramp is a list of
+// Shaded shapes for the regular enemies (docs/reviews/m05-enemies.md), laid on a little canvas
+// in the actor's own frame (x ahead, h up). Light falls from above and ahead. A ramp is a list of
 // [colour, self-light] from darkest to lightest; every shape picks its step from how it faces the light.
-import { canvas } from "./sanctum-actors-art.js";
+const FLASH = [0.95, 0.93, 1.0], INK = [0.07, 0.04, 0.08];
+const mix = (a, b, t) => a + (b - a) * t;
+
+// A little canvas in the actor's own frame (x ahead, h up), laid down in runs of one colour.
+export function canvas() {
+  const px = new Map(), key = (x, h) => Math.round(x) + 512 + (Math.round(h) + 256) * 1024;
+  const set = (x, h, col, e = 0.08) => px.set(key(x, h), [col, e]), get = (x, h) => px.get(key(x, h));
+  const flush = (rect, ax, feet, f, z, flash) => {
+    const rows = new Map();
+    for (const [k, v] of px) { const h = Math.floor(k / 1024) - 256, x = k % 1024 - 512; if (!rows.has(h)) rows.set(h, []); rows.get(h).push([x, v]); }
+    for (const [h, row] of rows) {
+      row.sort((p, q) => p[0] - q[0]);
+      for (let i = 0; i < row.length;) {
+        const [x, [col, e]] = row[i];
+        let j = i + 1;
+        while (j < row.length && row[j][0] === x + j - i && row[j][1][0] === col && row[j][1][1] === e) j++;
+        rect(f > 0 ? ax + x : ax - x - (j - i) + 1, feet - h, j - i, 1, flash ? FLASH : col, { z, e });
+        i = j;
+      }
+    }
+  };
+  // Every empty pixel that touches the figure.
+  const outline = () => { const edge = []; for (const k of px.keys()) for (const d of [1, -1, 1024, -1024]) if (!px.has(k + d)) edge.push(k + d); for (const k of edge) px.set(k, [INK, 0]); };
+  // Nothing below this height (a floor, a waterline).
+  const clip = low => { for (const k of px.keys()) if (Math.floor(k / 1024) - 256 < low) px.delete(k); };
+  return { set, get, flush, outline, clip };
+}
+export const line = (p, q, put) => { const n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) * 1.5)); for (let i = 0; i <= n; i++) put(mix(p[0], q[0], i / n), mix(p[1], q[1], i / n), i / n); };
 
 const LX = 0.42, LH = 0.72, LZ = 0.55;
 const step = (l, n) => Math.max(0, Math.min(n - 1, Math.floor((l + 0.35) / 1.3 * n)));

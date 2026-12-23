@@ -6,8 +6,9 @@
 //   Cistern Leech  a soot-dark body in thin pale rings. A hump in the water; a column with its head drawn
 //                  back, mouth shut; a long level lunge behind a round, toothed, eyeless mouth.
 import { CRAWLER, LEECH, fallAt, leechLength, leechUp } from "./maw-actors.js";
-import { canvas, line } from "./sanctum-actors-art.js";
+import { canvas, line } from "./foe-kit.js";
 
+const BONE_FAR = [0.30, 0.25, 0.27], BONE_PALE = [1.0, 0.97, 0.84];
 const BONE = [0.84, 0.75, 0.54], BONE_LIT = [1.0, 0.93, 0.70], BONE_DARK = [0.50, 0.42, 0.36], HOLLOW = [0.13, 0.09, 0.17], THROAT = [0.05, 0.03, 0.07];
 const INK = [0.05, 0.03, 0.07];
 const TALLOW = [0.56, 0.44, 0.22], TALLOW_DARK = [0.38, 0.29, 0.18];
@@ -83,6 +84,8 @@ export function drawRibCrawler(rect, a) {
   wall(p.spine, tips, deep ? THROAT : HOLLOW);
   if (deep) wall(p.spine.slice(0, 5), p.jaw.slice(0, 5).map((q, i) => mixAll(q, p.spine[i], i / 7)), THROAT);
   else wall(tips, p.jaw, HOLLOW);
+  // The far side of the cage, dim through the near ribs.
+  p.spine.forEach((s, i) => { const o = [s[0] + 2.6, s[1] - 1], e = [tips[i][0] + 2.6, tips[i][1] + 1], n = [e[1] - o[1], o[0] - e[0]], l = Math.hypot(...n) || 1; line(o, e, (x, h, k) => { const w = Math.sin(k * Math.PI) * p.bow[i] * 0.7; cv.set(x + n[0] / l * w, h + n[1] / l * w, BONE_FAR, 0.06); }); });
   // Legs on the far side are darker.
   p.legs.forEach(([hip, knee, foot], i) => {
     const c = i % 2 ? BONE_DARK : BONE, e = i % 2 ? 0.08 : 0.18;
@@ -98,7 +101,8 @@ export function drawRibCrawler(rect, a) {
   });
   // The spine: knuckles along the back.
   for (let i = 0; i + 1 < p.spine.length; i++) line(p.spine[i], p.spine[i + 1], (x, h) => cv.set(x, h, BONE, 0.18));
-  for (const [x, h] of p.spine) { cv.set(x, h + 1, BONE_LIT, 0.26); cv.set(x + 1, h + 1, BONE, 0.16); }
+  // Each knuckle is capped with a worn spur raked back along the spine.
+  for (const [x, h] of p.spine) { cv.set(x - 1, h + 1, BONE, 0.18); cv.set(x, h + 1, BONE_PALE, 0.32); cv.set(x + 1, h + 1, BONE, 0.16); cv.set(x - 1, h + 2, BONE_LIT, 0.26); cv.set(x - 2, h + 2, BONE_DARK, 0.1); }
   // Old tallow, in rags off the hump.
   for (const [i, len] of [[1, 4], [3, 5]]) { const [x, h] = at(p.spine[i], [p.rib[i][0] * 0.4, p.rib[i][1] * 0.4]); for (let k = 0; k < len; k++) for (let j = 0; j < 2; j++) if (k < len - 1 || j) cv.set(x + j + 1, h - k, j ? TALLOW : TALLOW_DARK, 0.05); }
   // The skull: a long blunt plate, no jaw, one hollow in it.
@@ -108,7 +112,8 @@ export function drawRibCrawler(rect, a) {
     const top = 4.2 - Math.max(0, U - 1) * 0.45, low = -3.4 + Math.max(0, -U - 2) * 0.8;
     if (U < -5.4 || U > 5.6 || V > top || V < low) continue;
     const eye = Math.abs(U - 0.6) < 1.1 && V > -0.6 && V < 1.6, nose = U > 3.6 && V < -0.8 && V > -2.2;
-    cv.set(sx + u, sh + v, eye || nose ? THROAT : V > top - 1.2 ? BONE_LIT : V < low + 1.1 || U < -3.6 ? BONE_DARK : BONE, eye || nose ? 0 : 0.22);
+    const brow = V > 1.5 && V < 2.7 && U > -1.6 && U < 2.6, crack = Math.abs(U + 2.4 - V * 0.35) < 0.5 && V > 0, pit = Math.abs(U - 0.6) < 2 && V > -1.5 && V < 1.7;
+    cv.set(sx + u, sh + v, eye || nose ? THROAT : crack ? BONE_DARK : brow || V > top - 1.2 ? (U > 0 ? BONE_PALE : BONE_LIT) : V < low + 1.1 || U < -3.6 ? BONE_DARK : pit ? BONE_DARK : U > 2 ? BONE_LIT : BONE, eye || nose ? 0 : crack || pit ? 0.12 : 0.24);
   }
   cv.outline();
   // Dead, it lies on its back, legs curled over it.

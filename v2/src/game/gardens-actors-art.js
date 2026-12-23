@@ -14,6 +14,7 @@ const S_PLATE = ramp([0.17, 0.18, 0.29], [0.31, 0.335, 0.49], [0.47, 0.50, 0.67]
 const S_SHADE = ramp([0.11, 0.115, 0.20], [0.19, 0.20, 0.32], [0.29, 0.31, 0.45], [0.42, 0.45, 0.61]);
 const S_JOINT = ramp([0.07, 0.07, 0.13], [0.14, 0.14, 0.24], [0.23, 0.23, 0.36]);
 const JOINT = [0.15, 0.15, 0.25], INK = [0.05, 0.05, 0.09];
+const PANE = [[0.10, 0.105, 0.20], [0.17, 0.185, 0.32], [0.34, 0.38, 0.57]], LEAD = [0.66, 0.69, 0.85];
 const PALE = [0.50, 0.48, 0.54], PALE_LIT = [0.68, 0.66, 0.70], PALE_DARK = [0.30, 0.29, 0.36];
 
 // ---- Glass Sentry --------------------------------------------------------------------------------
@@ -133,6 +134,10 @@ export function drawMirrorMoth(rect, a) {
     const at = (u, v) => {
       // The body: a round head with one dark eye, a slim ringed abdomen, two feelers.
       const hu = u - 6, hv = v - 4;
+      // A ruff of pale fur at the shoulders, three thin legs tucked beneath.
+      if (((u - 2.4) / 3) ** 2 + ((v - 3.6) / 3.6) ** 2 <= 1) return [(Math.round(u * 2) + Math.round(v)) % 3 === 0 ? PALE : v < 3.4 ? [0.86, 0.85, 0.92] : PALE_LIT, 0.2, 0.147];
+      if (!swept && v > 6 && v < 10.5 && [3.5, 1, -1.5].some(q => Math.abs(u - q + (v - 6) * 0.45) < 0.45)) return [PALE_DARK, 0.1, 0.147];
+      if (u > 7 && u < 11 && v < 1 && v > -6 && Math.abs(v + (u - 7) * 1.9 - 0.6) < 0.9) return [PALE_LIT, 0.24, 0.147];
       if (hu * hu + hv * hv <= 7.5) return Math.abs(hu - 1) < 0.8 && Math.abs(hv) < 0.8 ? [INK, 0, 0.147] : [hv < -1 ? PALE_LIT : PALE, 0.12, 0.147];
       if (u > 7 && u < 12 && v < 2 && v > -4 && Math.abs(v - 2 + (u - 7) * 1.2) < 0.7) return [PALE_LIT, 0.2, 0.147];
       if (u <= 4 && u > -9) { const half = 2.6 * Math.sqrt(Math.max(0, 1 - ((u + 1) / 9) ** 2)) + 0.3, bv = v - 5 - (4 - u) * 0.12; if (Math.abs(bv) <= half) return [Math.round(u + 20) % 3 === 0 ? PALE_DARK : bv < -0.8 ? PALE_LIT : PALE, 0.1, 0.148]; }
@@ -144,16 +149,18 @@ export function drawMirrorMoth(rect, a) {
         const rim = half - Math.abs(across) < 1.1 / open || along > w.len - 1.2, z = w.far ? 0.152 : 0.149;
         if (rim) return [w.far ? SILVER : SILVER_LIT, w.far ? 0.1 : 0.22, z];
         // Straight leading, as in a window: one bar along, three across.
-        if (Math.abs(across - half * 0.2) < 0.55 || Math.abs(along + across * 0.5 - w.len * 0.36) < 0.5 || Math.abs(along - across * 0.4 - w.len * 0.66) < 0.5) return [w.far ? SILVER_DARK : SILVER, 0.14, z];
-        const band = Math.floor(along + across + 40) % 11;
-        return [GLASS[w.far ? 0 : band < 2 ? 2 : band < 5 ? 1 : 0], band < 2 && !w.far ? 0.14 : 0.04, z];
+        if (Math.abs(across - half * 0.2) < 0.55 || Math.abs(along + across * 0.5 - w.len * 0.36) < 0.5 || Math.abs(along - across * 0.4 - w.len * 0.66) < 0.5) return [w.far ? SILVER_DARK : LEAD, w.far ? 0.14 : 0.24, z];
+        // Every pane is its own piece of mirror, set at its own angle; one bright band slides through them all.
+        const pane = (across > half * 0.2 ? 1 : 0) + (along + across * 0.5 > w.len * 0.36 ? 2 : 0) + (along - across * 0.4 > w.len * 0.66 ? 4 : 0) + (w.ang * 10 | 0);
+        const band = (((along + across * (pane % 2 ? 1 : -0.7) + pane * 3 + a.age * 0.12) % 13) + 13) % 13;
+        const tone = w.far ? 0 : band < 1.4 ? 3 : band < 3.4 ? 2 : [0, 1, 1, 0, 2, 0, 1, 1][(pane * 5) % 8];
+        return [tone === 3 ? SILVER_LIT : PANE[tone], tone === 3 ? 0.3 : 0.04 + tone * 0.05, z];
       }
       return null;
     };
-    for (let y = -25; y <= 25; y++) for (let x = -25; x <= 25; x++) {
-      const sx = x * f, hit = at(sx * co + y * si, -sx * si + y * co);
-      if (hit) rect(Math.round(cx + x), Math.round(cy + y), 1, 1, c(hit[0]), { z: hit[2], e: hit[1] });
-    }
+    const g = figure();
+    for (let y = -25; y <= 25; y++) for (let x = -25; x <= 25; x++) { const hit = at(x * co + y * si, -x * si + y * co); if (hit) g.set(x, -y, hit[0], hit[1]); }
+    g.outline(); g.flush(rect, Math.round(cx), Math.round(cy), f, 0.149, flash);
     // The way it came, two fading lines behind the sweep.
     if (st === "sweep") for (const back2 of [10, 16, 22, 28]) { const q = a.path[Math.floor(a.at) - back2]; if (q) rect(Math.round(q.x), Math.round(q.y - 3), 2, 1, SILVER_LIT, { z: 0.16, e: 0.5 - back2 * 0.013 }); }
   }

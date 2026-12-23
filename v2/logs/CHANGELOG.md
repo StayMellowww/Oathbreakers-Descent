@@ -1155,3 +1155,4 @@
 - Repainted the Hoard Chamber, the Dormitory and the belfry behind their Keepers ([review](../docs/reviews/m05-boss-halls.md)).
 - Repainted the Heart-Forge, the Shattered Hall, the Gullet-Vault and Vespera's hall, gave Malakor's pit the wing's slag, and carved the Undercroft's blank wall ([review](../docs/reviews/m05-boss-halls.md)).
 - Redrew six regular enemies from their locked references: Slag Warden, Clockwork Custodian, Brass Bailiff, Coin Scarab, Glass Sentry and Cistern Leech; painters only, rules unchanged ([review](../docs/reviews/m05-enemies.md)).
+- Redrew the Choir Sentinel, Mirror Moth and Censer Moth, and touched up the Bell Moth, Wax Penitent and Rib Crawler; painters only ([review](../docs/reviews/m05-enemies.md)).

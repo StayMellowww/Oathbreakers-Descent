@@ -2,6 +2,7 @@
 // spire-bell-moth.png with their notes; Milestone 4.5c). Choir Sentinel: a tall guard in gold plate
 // and a pale robe, a T-shaped visor, a crescent halberd. Bell Moth: a bell for a body, veined pale
 // wings, two cold-gold eyes, the clapper for a sting. Rims glow faintly so both read in a dark hall.
+import { figure, lit, ramp, turn as spin } from "./foe-kit.js";
 import { MOTH, SENTINEL, halberdBox } from "./spire-actors.js";
 
 const FLASH = [0.95, 0.93, 1.0];
@@ -11,34 +12,51 @@ const STEEL = [1.0, 0.94, 0.80], SLIT = [0.94, 0.94, 1.0];
 
 // ---- Choir Sentinel ------------------------------------------------------------------------------
 
-// Rows of a pose, feet up: [height above the feet, back, front, material]. Offsets are from the
-// body's centre, forward positive. g gold, c cloth.
-const span = (h0, h1, f) => Array.from({ length: h0 - h1 + 1 }, (_, i) => { const h = h0 - i, [a, b] = f(h); return [h, Math.round(a), Math.round(b)]; });
-const STAND = [
-  ["c", span(21, 3, h => [-6 - (21 - h) * 0.11, 6 + (21 - h) * 0.09])],            // the robe
-  ["g", span(2, 1, h => [-7, -3])], ["g", span(2, 1, h => [3, 8])],                 // sabatons
-  ["g", span(32, 21, h => [-6 + Math.max(0, 25 - h) * 0.2, 6 - Math.max(0, 25 - h) * 0.2])], // cuirass
-  ["g", span(34, 27, h => [-10 + Math.abs(h - 31) * 0.7, -5])],                     // pauldrons, feathered
-  ["g", span(34, 27, h => [5, 10 - Math.abs(h - 31) * 0.7])],
-  ["g", [[49, 0, 1], [48, 0, 1], [47, -2, 3], [46, -3, 4], [45, -4, 5], [44, -4, 5], ...span(43, 37, () => [-4, 5]), [36, -5, 5], [35, -6, 6]]], // helm
-];
-// Bent over the halberd: robe trailing back, the trunk flat forward, the helm low in front.
-const LOW = [
-  ["c", span(17, 3, h => [-7 - (17 - h) * 0.5, 4 + (17 - h) * 0.3])],
-  ["g", span(2, 1, h => [-15, -10])], ["g", span(2, 1, h => [6, 11])],
-  ["g", span(25, 15, h => [-8 + (25 - h) * 0.2, 6])],
-  ["g", span(27, 19, h => [-9 + Math.abs(h - 24) * 0.6, -2])],
-  ["g", [[30, 8, 10], [29, 6, 11], [28, 5, 12], [27, 4, 12], [26, 4, 13], [25, 3, 13], [24, 3, 13], [23, 3, 13], [22, 4, 12], [21, 4, 11], [20, 5, 9]]],
-];
+const N_GOLD = lit(0.22, ramp([0.27, 0.17, 0.09], [0.45, 0.30, 0.13], [0.65, 0.46, 0.20], [0.83, 0.63, 0.30], [1.0, 0.86, 0.54]));
+const N_CLOTH = lit(0.2, ramp([0.36, 0.28, 0.25], [0.54, 0.43, 0.34], [0.73, 0.60, 0.46], [0.88, 0.76, 0.58], [1.0, 0.94, 0.78]));
 
-// Spent: down on one knee, the helm sunk below the shoulders, the robe pooled round it.
-const KNEEL = [
-  ["c", span(13, 1, h => [-9 - (13 - h) * 0.55, 3 + (13 - h) * 0.35])],
-  ["g", span(8, 1, h => [4 - (h < 3 ? 1 : 0), 8 + (h < 3 ? 2 : 0)])],                // the raised shin
-  ["g", span(23, 12, h => [-9 + (23 - h) * 0.1, 3 + (23 - h) * 0.2])],
-  ["g", span(26, 17, h => [-10 + Math.abs(h - 22) * 0.6, -3])],
-  ["g", [[20, 5, 8], [19, 4, 10], [18, 4, 11], [17, 4, 12], [16, 4, 12], [15, 5, 13], [14, 5, 13], [13, 6, 13], [12, 7, 12], [11, 8, 11]]],
-];
+// The guard's body, facing right: a pleated robe over gilt sabatons, a cuirass and a mantle cut like feathers, and a
+// tall fluted helm with a T of dark in it. Three stances: upright, bent flat over the halberd, and down on one knee.
+function sentinelBody(rect, x, F, f, { stance, lean, bob, sway, vis, flash }) {
+  const g = figure(), up = (dx, h) => [dx + (h > 21 ? lean : 0), h + (h > 3 ? bob : 0)];
+  const pleat = (k, h, px) => { const v = Math.sin(px * 1.25 + h * 0.07 * (k - 0.5)); return (v > 0.6 ? 4 : v > -0.2 ? 3 : v > -0.7 ? 2 : 1) - (k < 0.22 ? 2 : k > 0.9 ? 0 : h < 5 ? 1 : 0); };
+  // Feathers: rows of pointed plates, each row lapping the one below.
+  const quills = (u, v, i) => { const row = Math.floor((v + 2) * 2.6), at = ((u * 3 + (row % 2) * 0.5 + 9) % 1), deep = ((v + 2) * 2.6) % 1; return deep < 0.34 && Math.abs(at - 0.5) > 0.22 ? 0 : deep > 0.75 ? i + 1 : i; };
+  const boot = (fx, h = 0) => g.poly([[fx - 3, h], [fx - 3, h + 3], [fx, h + 3.6], [fx + 5, h + 1], [fx + 5, h]], N_GOLD);
+  const helm = (bx, bh, an) => {
+    const T = (dx, h) => spin([bx + dx, bh + h], [bx, bh], an);
+    g.poly([T(-6, -1), T(6, -1), T(6, 7), T(5, 11), T(1, 15), T(-3, 12.5), T(-5.5, 8)], N_GOLD, k => (k < 0.14 ? 0 : k < 0.3 ? 1 : k < 0.36 ? 3 : k < 0.52 ? 2 : k < 0.6 ? 1 : k < 0.88 ? 4 : 3));
+    const dab = (x0, x1, h0, h1, col, e) => { for (let h = h0; h <= h1; h += 0.5) for (let q = x0; q <= x1; q += 0.5) { const [a, b] = T(q, h); g.dot(a, b, col, e); } };
+    dab(-6, 6, -1, -0.5, GOLD_DARK, 0.1); dab(-1.5, 6, 8, 8, GOLD_LIT, 0.5);                  // the gorget's edge, the brow
+    dab(-1, 6, 5, 7, INK, 0); dab(2, 3, 1, 5, INK, 0); dab(0, 5, 6, 6, SLIT, vis);             // the T, and its one cold line
+    dab(1, 1, 14.5, 16, GOLD_LIT, 0.4);
+  };
+  if (stance === "stand") {
+    boot(-5); boot(4);
+    g.poly([up(-6, 23), up(6, 23), [8 + sway, 4], [9 + sway, 2], [4, 1], [-3, 2], [-9 + sway, 1], [-8 + sway, 5]], N_CLOTH, pleat);
+    // The slack arm: a wide sleeve, a gilt gauntlet.
+    g.limb(up(-7, 30), up(-9, 23), 2.6, 3, N_CLOTH); g.limb(up(-9, 21), up(-8, 17), 2, 1.7, N_GOLD);
+    g.poly([up(-6, 21), up(6, 21), up(7, 30), up(5, 36), up(-5, 36), up(-7, 30)], N_GOLD, (k, h) => (k < 0.14 ? 0 : k < 0.34 ? 1 : Math.abs(k - 0.62) < 0.05 ? 4 : k > 0.82 ? 4 : (h - bob) % 4 < 1 && h < 29 ? 1 : k > 0.5 ? 3 : 2));
+    for (const [dx, d] of [[-6, 5], [-3, 7], [0, 6], [3, 7]]) g.poly([up(dx, 22), up(dx + 3.5, 22), up(dx + 3, 20), [dx + 1.7, 22 - d + bob], up(dx, 20)], N_GOLD, k => (k > 0.6 ? 4 : k < 0.3 ? 1 : 2));   // tassets
+    g.ell(...up(7, 31), 4.6, 4.6, N_GOLD, { pat: quills }); g.ell(...up(-6, 31), 5.6, 5.2, N_GOLD, { pat: quills });
+    helm(...up(1, 36), 0);
+  } else if (stance === "low") {
+    boot(-14); boot(8);
+    g.poly([[-6, 19], [5, 17], [9, 9], [12, 2], [7, 1], [2, 3], [-4, 1], [-15, 2], [-17, 3], [-11, 11]], N_CLOTH, pleat);
+    g.ell(0, 20, 9, 6, N_GOLD, { rot: 0.25, pat: (u, v, i) => (Math.round(u * 9 + 30) % 4 === 0 ? i - 1 : i) });
+    g.ell(-4, 23, 6, 5, N_GOLD, { rot: 0.2, pat: quills });
+    helm(7, 21, -0.5);
+  } else {
+    // Down on one knee, the robe pooled, the helm sunk.
+    g.poly([[-9, 14], [4, 14], [9, 6], [9, 1], [-17, 1], [-15, 5]], N_CLOTH, pleat);
+    g.limb([5, 10], [8, 3], 2.6, 2.2, N_GOLD); boot(8);
+    g.ell(-2, 17, 8, 7, N_GOLD, { rot: 0.15, pat: (u, v, i) => (Math.round(v * 7 + 30) % 4 === 0 ? i - 1 : i) });
+    g.ell(-5, 21, 6, 5, N_GOLD, { rot: 0.2, pat: quills });
+    helm(7, 14, -0.62);
+  }
+  g.rim([1.0, 0.92, 0.74], 0.22, (px, h) => h > 6);
+  g.outline(); g.clip(0); g.flush(rect, x, F, f, 0.15, flash);
+}
 
 export function drawSentinel(rect, a) {
   if (!a.alive && Math.floor(a.dying / 3) % 2) return;
@@ -82,38 +100,14 @@ export function drawSentinel(rect, a) {
   const lean = st === "tell" ? -Math.round(2 * raise) : 0;
   if (!low && st !== "tell") halberd(11, 0 + bob, 11, 54 + bob, [1, 0]);
 
-  for (const [kind, rows] of kneel ? KNEEL : low ? LOW : STAND) {
-    for (const [h, b0, f0] of rows) {
-      const drop = h > 14 ? sunk : 0, off = h > 21 && !low ? lean : 0, b = b0 + off, e = f0 + off, w = e - b + 1, y = h - drop + (h > 3 ? bob : 0);
-      const gold = kind === "g";
-      px(b, y, w, gold ? GOLD : CLOTH, M(gold ? 0.3 : 0.36));
-      if (w > 3) {
-        px(b, y, 1, INK);
-        px(e - 1, y, 1, gold ? GOLD_LIT : CLOTH_LIT, M(gold ? 0.6 : 0.42));        // lit from the front
-        px(e, y, 1, gold ? GOLD : CLOTH_LIT, M(0.16));
-        px(b + 1, y, Math.max(1, Math.round(w * 0.28)), gold ? GOLD_DARK : CLOTH_DARK);
-      }
-      if (!gold && w > 8) for (const fold of [0.45, 0.68]) px(b + Math.round(w * fold), y, 1, CLOTH_DARK);
-      if (gold && w > 9 && h % 3 === 0 && h < 33) px(b + 2, y, w - 4, GOLD_DARK);    // lames
-    }
-  }
-  // The T visor: a dark cross-slit and stem, with one cold line of light in the slit. During the
-  // recovery the light gutters: the guard is spent.
-  const vis = st === "recover" ? 0.2 : 0.9;
-  if (kneel) {
-    for (let i = 0; i < 6; i++) px(7 + i, 16 - Math.round(i * 0.8), 1, INK, m, 3);
-    for (let i = 1; i < 5; i++) px(7 + i, 15 - Math.round(i * 0.8), 1, CLOTH_DARK, M(vis));
-  } else if (low) {
-    for (let i = 0; i < 7; i++) px(7 + i, 26 - (i >> 1) - sunk, 1, INK, m, 3);
-    for (let i = 1; i < 6; i++) px(7 + i, 25 - (i >> 1) - sunk, 1, SLIT, M(vis));
-    px(9, 23 - sunk, 2, INK, m, 3);
-  } else {
-    px(-1 + lean, 42 + bob, 7, INK, m, 3);
-    px(0 + lean, 41 + bob, 5, SLIT, M(vis));
-    px(2 + lean, 39 + bob, 2, INK, m, 4);
-  }
+  // During the recovery the light in the slit gutters: the guard is spent.
+  sentinelBody(rect, x, F, f, { stance: kneel ? "kneel" : low ? "low" : "stand", lean, bob, sway: st === "patrol" ? (a.b.vx ? Math.sin(a.age * 0.11) * 1.4 : Math.sin(a.age * 0.03) * 0.6) : 0, vis: st === "recover" ? 0.2 : 0.9, flash });
   // Sleeves and gauntlets, then the halberd held over the body.
-  const arm = (sx, sh, hx, hh) => { line(sx, sh, hx, hh, CLOTH, m, 3); line(sx, sh, hx, hh, CLOTH_LIT, M(0.12)); px(hx - 1, hh + 1, 4, GOLD, m, 3); px(hx + 1, hh + 1, 1, GOLD_LIT, M(0.25)); };
+  const arm = (sx, sh, hx, hh) => {
+    const g = figure(), el = [(sx + hx) / 2 - 1, (sh + hh) / 2 - 2];
+    g.limb([sx, sh], el, 2.6, 3, N_CLOTH); g.limb(el, [hx, hh], 2.8, 1.8, N_CLOTH); g.ell(el[0], el[1] - 2.5, 1.8, 2.6, N_CLOTH); g.ell(hx, hh, 2.5, 2.4, N_GOLD);
+    g.outline(); g.clip(0); g.flush(rect, x, F, f, 0.1498, flash);
+  };
   if (st === "tell") {
     // Heaved overhead and back, the edge catching the light: the widest shape it makes.
     const tx = 11 - 19 * raise, th = 54 + 8 * raise, bx = 11 + 3 * raise, bh = 36 * raise;
@@ -143,13 +137,8 @@ export function drawSentinel(rect, a) {
 
 // ---- Bell Moth -----------------------------------------------------------------------------------
 
-// The body, mouth down, 15 wide: head, crown, bell, flared lip, mouth. Origin at its centre.
-const BELL = [
-  "....ddddddd....", "...dGGGGGGLd...", "...dGeGGGeLd...", "...dGGGGGGLd...", "....ddddddd....",
-  "....dGGGLLd....", "...dGGGGLLGd...", "...dgGGGLLGd...", "...dgGGGLLGd...", "..dgGGGGLLGGd..",
-  "..dgGGGGLLGGd..", ".dgGGGGGLLGGGd.", "RRRRRRRRRRRRRRR", "dkkkkkkkkkkkkkd", "..ddkkkkkkkdd..",
-];
-const BELL_INK = { d: INK, g: GOLD_DARK, G: GOLD, L: GOLD_LIT, R: GOLD_LIT, k: [0.07, 0.05, 0.07], e: [1.0, 0.90, 0.62] };
+// The body, mouth down: half its width on each row from the crown to the black of the mouth. Origin at its centre.
+const BELL_WIDE = [3, 4, 4.4, 4.2, 3.6, 3.6, 4.2, 4.5, 4.7, 5.0, 5.5, 6.3, 7.4, 6.4, 4.4];
 
 export function drawMoth(rect, a) {
   if (!a.alive && Math.floor(a.dying / 3) % 2) return;
@@ -179,10 +168,12 @@ export function drawMoth(rect, a) {
       const du = u * s - 4, dv = v + 2, ca = Math.cos(ang), sa = -Math.sin(ang);
       const along = du * ca + dv * sa, across = -du * sa + dv * ca;
       if (along < 0 || along > len) continue;
-      const k = along / len, half = fat * Math.sin(Math.PI * Math.min(1, 0.12 + k * 0.8)) ** 0.8;
+      const k = along / len, half = fat * Math.sin(Math.PI * Math.min(1, 0.12 + k * 0.8)) ** 0.8 - 0.7 * Math.abs(Math.sin(along * 0.52));
       if (Math.abs(across) > half) continue;
-      if (Math.abs(across) > half - 1.1 || along > len - 1.2) return [GOLD_DARK, 0.06, 0.16];
-      const vein = Math.abs(across) < 0.6 || (Math.round(along) % 6 === 0 && k > 0.25);
+      if (Math.abs(across) > half - 1.1 || along > len - 1.2) return [across > 0 ? [0.36, 0.24, 0.16] : GOLD_DARK, 0.08, 0.16];
+      const vein = Math.abs(across - along * 0.05) < 0.55 || Math.abs(Math.abs(across) - along * 0.2) < 0.45, spot = len > 20 ? Math.hypot(along - len * 0.68, across * 1.15) : 9;
+      if (spot < 1.2) return [INK, 0, 0.16]; if (spot < 2.7) return [GOLD, 0.16, 0.16];                 // an eye on each great wing
+      if (!vein && (half - Math.abs(across) < 2.2 || along > len - 3)) return [CLOTH_DARK, 0.1, 0.16];
       return [vein ? [0.56, 0.46, 0.36] : across < 0 ? CLOTH_LIT : CLOTH, vein ? 0.06 : 0.16, 0.16];
     }
     return null;
@@ -190,11 +181,15 @@ export function drawMoth(rect, a) {
   each(12, (u, v) => {
     // Feelers, then the clapper below the mouth, then the bell.
     if (v < -7 && v > -12 && Math.abs(Math.abs(u) - 2 - (-7 - v) * 0.7) < 0.6) return [GOLD, 0.15];
-    const r = Math.round(v + 7), q = Math.round(u + 7), ch = BELL[r]?.[q];
-    if (!ch || ch === ".") return null;
-    if (ch === "e") return [GOLD, 0.06, 0.149];
-    const e = ch === "R" ? 0.2 + 0.9 * hot : ch === "L" ? 0.2 : ch === "G" ? 0.06 : 0;
-    return [ch === "R" && hot > 0.5 ? [1.0, 0.92, 0.70] : BELL_INK[ch], e, 0.149];
+    const r = Math.round(v + 7), wide = BELL_WIDE[r]; if (!wide) return null;
+    // A ruff of pale fur where the head meets the bell.
+    if (r >= 3 && r <= 5 && Math.abs(u) < 5.6 - Math.abs(r - 4) && (Math.round(u) + r) % 2 === 0) return [r === 3 ? CLOTH_LIT : CLOTH, 0.16, 0.1488];
+    const k = u / wide; if (Math.abs(u) > wide + 0.9) return null;
+    if (Math.abs(u) > wide) return [INK, 0, 0.149];
+    if (r > 12) return [[0.07, 0.05, 0.07], 0, 0.149];
+    if (r === 12) return [hot > 0.5 ? [1.0, 0.92, 0.70] : GOLD_LIT, 0.2 + 0.9 * hot, 0.149];
+    const i = (k < -0.72 ? 0 : k < -0.35 ? 1 : k < 0.15 ? 2 : k < 0.62 ? 4 : k < 0.85 ? 3 : 1) - (r === 7 || r === 10 ? 1 : 0) - (r === 8 && Math.round(u + 20) % 2 ? 1 : 0), q = N_GOLD[Math.max(0, i)];
+    return [q[0], q[1], 0.149];
   });
   // Two cold-gold eyes, each its own pixel after the turn, so they never merge into one white dot.
   for (const u of [-2, 2]) rect(Math.round(cx + u * co + 5 * si), Math.round(cy + u * si - 5 * co), 1, 1, c([0.98, 0.78, 0.36]), { z: 0.147, e: st === "ring" ? 0.2 : 0.5 });
