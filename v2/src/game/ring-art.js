@@ -10,11 +10,12 @@ import {
 } from "./materials.js";
 import { door, waterArcade, waterShrine } from "./hub-art.js";
 import { backdropBands, paintBackdrop } from "./hub-backdrop.js";
+import { chainsOf, paintRoof, ROOFS } from "./valley-sky.js";
 import {
-  candleCluster, ceilingMasses, cobwebs, cracksAndChips, crystalClumps, faceMoss, foreFoliage, frostCrust,
+  candleCluster, cobwebs, cracksAndChips, crystalClumps, faceMoss, foreFoliage, frostCrust,
   ash, cacheLayer, hangingMoss, motes, rubble, setDetailView, stainedGlass, wallCrack, wallIvy, waterFor,
 } from "./hub-detail.js";
-import { dressSolids, stairRubble, supportShelves, wallRelief } from "./hub-dressing.js";
+import { dressSolids, stairRubble, supportShelves, wallFoot, wallRelief } from "./hub-dressing.js";
 
 const FAR = [0.34, 0.33, 0.52], MID = [0.25, 0.24, 0.40], NEAR = [0.15, 0.14, 0.25], NEAR_DARK = [0.10, 0.095, 0.17];
 const FRAME = [0.035, 0.035, 0.06], WATER = [0.06, 0.07, 0.13];
@@ -152,12 +153,13 @@ const EAST_WALL = [
   { x: 540, y: 28, w: 44, h: 80, mullion: true, transoms: true, glow: [0.62, 0.34, 0.20], glowE: 0.14 },
 ];
 
-function nearLayer(rect) {
+function nearLayer(rect, room) {
   const m = { z: 0.42 };
   pierced(rect, 8, 156, 0, 224, WEST_WALL, NEAR, m);
   wallRelief(rect, 8, 156, 0, 224, WEST_WALL, NEAR, 81);
   stainedGlass(rect, { x: 84, y: 34, w: 40, h: 108, tint: "cool", e: 0.18 });
   rect(150, 0, 6, 224, NEAR_DARK, m);
+  wallFoot(rect, room, 8, 156, 224, NEAR, [150, 6], NEAR_DARK);
   pierced(rect, 470, 632, 0, 224, EAST_WALL, NEAR, m);
   wallRelief(rect, 470, 632, 0, 224, EAST_WALL, NEAR, 82);
   stainedGlass(rect, { x: 540, y: 28, w: 44, h: 80, tint: "rose", e: 0.3 });
@@ -166,6 +168,7 @@ function nearLayer(rect) {
   wallCrack(rect, 40, 160, 50, 11);
   wallCrack(rect, 600, 170, 40, 12);
   rect(470, 0, 6, 224, NEAR_DARK, m);
+  wallFoot(rect, room, 470, 632, 224, NEAR, [470, 6], NEAR_DARK);
   // The Undercroft stair's gatehouse: the deck door (x 164) is cut into its gabled face. It stands
   // against the west terrace block, so wall fills the space behind the deck, and stays clear of
   // the Ring.
@@ -200,11 +203,6 @@ function nearLayer(rect) {
   }
   // Tops of the near walls break into crenellated parapets against the haze.
   for (let x = 8; x < 156; x += 12) rect(x, 0, 6, 4, NEAR_DARK, m);
-  // Upper ceiling vault between the walls, mostly lost in the haze.
-  for (let x = 156; x < 470; x += 2) {
-    const sag = Math.round(10 + 8 * Math.sin((x - 156) / 314 * Math.PI));
-    rect(x, 0, 2, 22 - sag, NEAR_DARK, m);
-  }
 }
 
 // Under the deck: the hub's water arcade, teal under the font, with lantern reflections, waterline
@@ -230,7 +228,8 @@ export function blocks(room) {
 }
 
 export function solids(rect, room, lips) {
-  for (const [i, b] of blocks(room).entries()) masonry(rect, b, { lip: false, seed: i });
+  const roof = ROOFS[room.id]?.depth ?? 0;   // drawn by paintRoof
+  for (const [i, b] of blocks(room).entries()) if (!(b.y + b.h <= roof && b.w > 100)) masonry(rect, b, { lip: false, seed: i });
   for (const lip of lips) {
     rect(lip.x, lip.y, lip.w, 2, STONE.lip, { z: 0.2, o: 1, ny: -0.85 });
     rect(lip.x, lip.y + 2, lip.w, 1, STONE.lipShade, { z: 0.2, o: 1, ny: -0.4 });
@@ -489,10 +488,6 @@ function foreground(rect) {
   for (const [x, top, bottom] of [[230, 296, 338], [404, 296, 330]]) {
     for (let y = top; y < bottom; y += 5) { rect(x - 1, y, 3, 3, FRAME, m); rect(x, y + 3, 1, 2, FRAME, m); }
   }
-  for (let x = 0; x < 640; x += 4) {
-    const h = 3 + Math.floor(hash(x, 21) * 6) + (hash(x, 22) > 0.85 ? 8 : 0);
-    rect(x, 0, 4, h, FRAME, m);
-  }
 }
 
 export function paintRing({ batch, rect, game, lips, paintPlayer }) {
@@ -502,9 +497,10 @@ export function paintRing({ batch, rect, game, lips, paintPlayer }) {
   // The same layered landscape as the hub rooms (hub-backdrop.js); the camera never scrolls here.
   setDetailView(0);
   paintBackdrop(() => rect, room, tick);
-  cacheLayer(rect, room, "ring-near", rect => nearLayer(rect));
+  cacheLayer(rect, room, "ring-near", rect => nearLayer(rect, room));
   underDeck(rect, tick);
   cacheLayer(rect, room, "ring-solids", rect => solids(rect, room, lips));
+  paintRoof(rect, room, chainsOf(room, LANTERNS));
   dressSolids(rect, room, lips);
   cracksAndChips(rect, room);
   hangingMoss(rect, room);
@@ -549,7 +545,6 @@ export function paintRing({ batch, rect, game, lips, paintPlayer }) {
   batch.layer(0.15, 0);
   paintPlayer();
   foreground(rect);
-  ceilingMasses(rect, room, 23, 6, [[270, 350], [530, 592]]);
   foreFoliage(rect, room, 23, false);
   return lighting(game, filled);
 }

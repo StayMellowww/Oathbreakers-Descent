@@ -1137,3 +1137,6 @@
 - The betrayal panel is C2: the seven uncorrupted, as silhouettes, with Aurelia the angel and Vorag the guardian beast.
 - Settings (`settings.js`): four volumes and rebinding of keys and pad buttons, from the pause menu and the title; hints follow the bindings. Ladders (`player.js`, `ladder-art.js`) with a `climb` pose, the first at Maelis's balcony. Boss name cards redrawn; the Archbishop is Dantalion on screen. Guard's pad label corrected from RT to LT.
 - Read every line of player text for grammar and clarity; rewrote menu notes, Relic and weapon descriptions, counts and slips; British spelling throughout. Took the last line off Dantalion's card.
+- Painted a night sky, a moon, drifting cloud and a deepening valley behind the hub, the Door hall and the wings, and replaced the hub's black cave ceiling with a fallen church roof (`valley-sky.js`). The finale is untouched.
+- Hung the crossing's overhanging ledges by both ends (`supportShelves`) and redrew the ruined church in every backdrop (`chapel` in `hub-backdrop.js`).
+- Carried hall walls down behind descending stairs (`wallFoot`) and joined every part of the ruined church.

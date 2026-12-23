@@ -4,6 +4,7 @@
 // scattered debris on floors; and on the big pierced walls, pilasters, blind arcading, niches with
 // saints, damp under the windows and varied bricks. All of it is static and cached per room;
 // doors, NPC stations, trial arches and the lift are kept clear.
+import { ROOFS } from "./valley-sky.js";
 import { archSpans, hash, STONE } from "./materials.js";
 import { blocks } from "./ring-art.js";
 import { cacheLayer, cacheShared } from "./hub-detail.js";
@@ -121,6 +122,7 @@ function drawDress(rect, room, lips) {
     if (!solid(c, r) || solid(c, r + 1) || (c * 8) % 32 !== 16) continue;
     if (!solid(c - 1, r) || !solid(c + 1, r)) continue;
     const x = c * 8 + 4, y = (r + 1) * 8;
+    if (ROOFS[room.id] && y <= ROOFS[room.id].depth) continue; // the roof has its own (valley-sky.js)
     if (room.id === "ring" && y >= 296) continue; // the Ring deck rests flush on its arcade
     rect(x - 4, y, 8, 2, STONE.base, m);
     rect(x - 3, y + 2, 6, 2, STONE.base, m);
@@ -267,28 +269,49 @@ function drawStairs(rect, room) {
 // that meets a solid wall, stepped corbels under any stretch that runs in front of a background
 // wall (`walls`: [x0, x1, bottom] spans), and chains to the vault (or the top of the frame) from
 // each end left in open air.
+// Carry a hall wall that ends at `bottom` on down to whatever floor or stair is under it, so its foot
+// is always hidden behind the stone. `edge` is the dark end trim, [x, w].
+export function wallFoot(rect, room, x0, x1, bottom, color, edge, trim) {
+  const m = { z: 0.42 }, cells = room.map.cells, seam = mul(color, 0.6);
+  for (let c = Math.floor(x0 / 8); c * 8 < x1; c++) {
+    let r = bottom / 8;
+    while (r < room.height / 8 && !cells.has(c + "," + r)) r++;
+    const y = r * 8 + 4, a = Math.max(x0, c * 8), b = Math.min(x1, c * 8 + 8);
+    if (y <= bottom + 4) continue;
+    rect(a, bottom, b - a, y - bottom, color, m);
+    for (let s = bottom + 7; s < y; s += 8) { rect(a, s, b - a, 1, seam, { z: 0.415 }); if ((c + (s >> 3)) % 2) rect(a, s - 7, 1, 7, seam, { z: 0.415 }); }
+    const e0 = Math.max(a, edge[0]), e1 = Math.min(b, edge[0] + edge[1]);
+    if (e1 > e0) rect(e0, bottom, e1 - e0, y - bottom, trim, m);
+  }
+}
+
 export function supportShelves(rect, room, chainFn, walls = []) {
   const cells = room.map.cells, solid = (c, r) => cells.has(c + "," + r);
   // A chain hangs from the vault, or from the underside of a shelf above it; it never crosses a
   // walkable lip it does not hold.
   const ceilingAbove = (x, y) => {
-    const over = room.map.shelves.filter(o => o.y < y && x >= o.x && x < o.x + o.w).map(o => o.y + 16);
+    const over = room.map.shelves.filter(o => o.y < y && x >= o.x && x < o.x + o.w).map(o => o.y + 10);
     for (let r = Math.floor(y / 8) - 1; r >= 0; r--) if (solid(Math.floor(x / 8), r)) return Math.max((r + 1) * 8, ...over);
     return Math.max(0, ...over);
   };
   const backed = (x, y) => walls.some(([x0, x1, bottom]) => x >= x0 - 12 && x <= x1 + 12 && y < bottom);
+  // A slab reaching out past the wall behind it hangs by both ends, unless an end is deep in the wall.
+  const juts = s => walls.length > 0 && !walls.some(([x0, x1]) => s.x >= x0 && s.x + s.w <= x1);
+  const deepIn = x => walls.some(([x0, x1]) => x > x0 && x < x1 && Math.min(x - x0, x1 - x) > 0 && (x0 < 100 ? x1 - x : x - x0) > 40);
+  const roof = ROOFS[room.id], hallTop = x => (roof && (x < roof.open[0] || x > roof.open[1]) ? roof.depth + 2 : 0);
   const m = { z: 0.2, o: 1 };
   for (const [i, s] of runs(room.map.shelves.filter(s => !s.timber)).entries()) {
     const row = s.y / 8, left = solid(s.x / 8 - 1, row), right = solid((s.x + s.w) / 8, row);
+    const hung = juts(s) && !left && !right && !deepIn(s.x + 3) && !deepIn(s.x + s.w - 4);
     for (let cx = s.x + 10; cx < s.x + s.w - 6; cx += 20) {
-      if (!backed(cx, s.y)) continue;
+      if (hung || !backed(cx, s.y)) continue;
       for (let j = 0; j < 4; j++) rect(cx - 6 + j, s.y + 10 + j * 3, 12 - j * 2, 3, j % 2 ? STONE.dark : STONE.base, m);
       rect(cx - 6, s.y + 10, 1, 3, STONE.lipShade, m);
     }
     for (const [wallSide, at] of [[left, -1], [right, 1]]) {
       const ex = at < 0 ? s.x + 3 : s.x + s.w - 4;
       if (wallSide) bracket(rect, at < 0 ? s.x : s.x + s.w, s.y + 10, at, i);
-      else if (!backed(ex, s.y)) chainFn(rect, ex, ceilingAbove(ex, s.y), s.y);
+      else if (!backed(ex, s.y) || (juts(s) && !deepIn(ex))) chainFn(rect, ex, Math.max(hallTop(ex), ceilingAbove(ex, s.y)), s.y);
     }
   }
 }

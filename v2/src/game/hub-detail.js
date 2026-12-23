@@ -92,6 +92,7 @@ function cachedShared(rect, key, build) {
 // lip, then clumped mauve drips tapering from a 2-3 px root to a 1 px tail, most tipped with a
 // frost bead, as on the anchor's ledges. Decks over water and arcades (y >= 296) keep only short
 // drips so the arch openings below stay clear.
+import { ROOFS } from "./valley-sky.js";
 export function hangingMoss(rect, room) {
   cached(rect, room, "moss", rect => drawHangingMoss(rect, room));
 }
@@ -101,6 +102,7 @@ function drawHangingMoss(rect, room) {
   for (let r = 0; r < rows - 1; r++) for (let c = 0; c < cols; c++) {
     if (!solid(c, r) || solid(c, r + 1)) continue;
     const y = (r + 1) * 8, low = y >= 296;
+    if (ROOFS[room.id] && y <= ROOFS[room.id].depth) continue; // the roof has its own growth
     // A low way kept clear of drips: [x0, x1, underside].
     if (room.dripless?.some(([a, b, under]) => y === under && c * 8 >= a && c * 8 < b)) continue;
     // Over water the fringe breaks into clumps with gaps, so it never reads as a uniform comb.
@@ -182,7 +184,7 @@ function draw_cracksAndChips(rect, room) {
   const { solid } = grid(room);
   const m = { z: 0.199, o: 1 };
   for (const [i, t] of room.drawSolids.entries()) {
-    if (t.w < 24) continue;
+    if (t.w < 24 || t.y + t.h <= (ROOFS[room.id]?.depth ?? 0)) continue;
     const n = Math.floor(t.w / 48) + (hash(i, 3) > 0.5 ? 1 : 0);
     for (let k = 0; k < n; k++) {
       let x = t.x + 4 + Math.floor(hash(i, k, 5) * (t.w - 8)), y = t.y + 4 + Math.floor(hash(i, k, 6) * 3);

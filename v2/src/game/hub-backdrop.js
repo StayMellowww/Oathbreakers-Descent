@@ -21,6 +21,7 @@
 // animates. Light comes from the upper left: rims on left edges and tops. Nothing here is walkable.
 import { archSpans, hash } from "./materials.js";
 import { cacheLayer, viewLeft } from "./hub-detail.js";
+import { paintValleySky, ROOFS } from "./valley-sky.js";
 
 const mul = (c, k) => [Math.min(1, c[0] * k), Math.min(1, c[1] * k), Math.min(1, c[2] * k)];
 const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
@@ -568,40 +569,93 @@ function niche(L, cx, base, w, h, t, lantern = false) {
   }
 }
 
-// A ruined chapel on y = base: a wall with buttressed ends, a gable (whole, or broken in steps),
-// lancets (lit amber only at the near depth), a string course, moss on the ledges and a door.
-function chapel(L, x0, w, base, h, t, seed, { broken = false, windows = 2, lit = 0.4, door = true } = {}) {
+// A ruined church on y = base: a bell tower in three stages with set-back buttresses, its spire whole
+// or snapped, and a roofless nave whose traceried windows stand open to whatever is behind them, with
+// the last rafters over it and its far bay fallen in steps. The seed says which end the tower is.
+function chapel(L, x0, w, base, h, t, seed, { lit = 0.4, door = true } = {}) {
   w |= 1;
-  const cx = x0 + (w >> 1), top = base - h;
-  L(x0, top, w, h, t.body, t.m);
-  L(x0, top, 1, h, t.rim, t.m);
-  L(x0 + w - 1, top, 1, h, t.dark, t.m);
-  if (broken) {
-    for (let s = 0, sx = x0; sx < x0 + (w >> 1); s++, sx += 3) {
-      const sh = 4 + s * 3;
-      L(sx, top - sh, 3, sh, t.body, t.m);
-      L(sx, top - sh, 3, 1, t.rim, t.m);
-    }
-  } else {
-    const apex = taper(L, cx, top, w >> 1, 1, t.body, t.m, t.rim);
-    spire(L, cx, apex + 1, 1, 3, t, true);
+  const flip = hash(seed, 1) < 0.5, tw = Math.max(11, Math.round(w * 0.38)) | 1, nave = w - tw;
+  // Everything is placed from the tower's end; edges are lit and shaded by where they fall on screen.
+  const P = (u, y, ww, hh, c, m = t.m) => { if (ww > 0 && hh > 0) L(flip ? x0 + w - u - ww : x0 + u, y, ww, hh, c, m); };
+  const block = (u, y, ww, hh) => { P(u, y, ww, hh, t.body); L(flip ? x0 + w - u - ww : x0 + u, y, 1, hh, t.rim, t.m); L((flip ? x0 + w - u - ww : x0 + u) + ww - 1, y, 1, hh, t.dark, t.m); };
+  const ledge = (u, y, ww) => { P(u, y, ww, 1, t.rim); P(u, y + 1, ww, 1, t.dark); };
+  const ivy = (u, y, n, k) => { for (let q = 0; q < n; q += 2) P(u + (hash(seed, k, q) > 0.6 ? 1 : 0), y + q, 1, 2, t.root); };
+  // How far down from its point a pointed opening of half-width r is cut, at dx from its middle.
+  const drop = (dx, r) => Math.round(r * 1.73 - Math.sqrt(Math.max(0, 4 * r * r - (r + Math.abs(dx)) ** 2)));
+
+  // The nave: eaves at about half the tower's height, walled column by column round its windows.
+  const nh = Math.round(h * 0.52), eaves = base - nh, bays = Math.max(1, Math.round(nave / 15)), bw = nave / bays;
+  const sill = base - Math.round(nh * 0.30), head = eaves + Math.max(4, Math.round(nh * 0.12)), r = Math.max(2, Math.floor((bw - 6) / 2));
+  const crown = u => { // the wall's ragged top, falling away over the last bay
+    const over = u - tw - nave + bw * 0.9;
+    return eaves + (over <= 0 ? 0 : Math.round(Math.floor(over / 3) * nh * 0.14 + hash(seed, Math.floor(over / 3), 11) * 4));
+  };
+  let fell = -1; // the bay whose arch has broken: nothing hangs on past the break
+  for (let u = tw; u < w; u++) {
+    const bay = Math.min(bays - 1, Math.floor((u - tw) / bw)), dx = u - Math.round(tw + (bay + 0.5) * bw), top = crown(u);
+    if (Math.abs(dx) <= r) {
+      const arch = fell === bay ? -1 : head + drop(dx, r);
+      if (arch <= top) fell = bay;
+      if (arch > top) P(u, top, 1, arch - top, t.body);
+      P(u, Math.max(top, sill), 1, base - Math.max(top, sill), t.body);
+      if (arch > top) P(u, arch, 1, 1, t.dark);
+      if (bay < bays - 1 || bays === 1) { // tracery: a mullion, and an eye where the lights part
+        if (dx === 0) P(u, head + r + 1, 1, sill - head - r - 1, t.body);
+        else if (r > 3 && arch > top) { const eye = q => head + r + 1 + Math.round(Math.abs(q - r / 2)), y0 = eye(Math.abs(dx)), y1 = eye(Math.abs(dx) + 1); P(u, Math.min(y0, y1), 1, Math.abs(y0 - y1) + 1, t.body); }
+      }
+    } else P(u, top, 1, base - top, t.body);
+    if (Math.abs(dx) > r || fell !== bay) P(u, top, 1, 1, u % 5 > 1 ? t.rim : t.moss);
   }
-  L(x0 - 1, top, w + 2, 1, t.rim, t.m);
-  frostMoss(L, x0, x0 + w, top, t, seed + 1);
-  const ww = Math.max(5, Math.round(w / (windows * 2 + 1)) | 1), wh = Math.round(h * 0.42);
-  for (let q = 0; q < windows; q++) {
-    const wx = Math.round(x0 + (w * (q + 1)) / (windows + 1) - ww / 2);
-    windowFill(L, wx, top + 8, ww, wh, t, t.near && hash(seed, q, 2) < lit ? "lit" : hash(seed, q, 3) < 0.3 ? "glow" : "deep");
+  ledge(tw, sill, Math.round(nave - bw * 0.35));
+  for (let y = sill + 6; y < base - 2; y += 6) for (let u = tw + 3 + (y % 4) * 2; u < w - 5; u += 11) P(u, y, 5, 1, t.seam);
+  // Buttresses between the bays, stepped twice, each with a small pinnacle.
+  for (let b = 1; b < bays; b++) {
+    const u = Math.round(tw + b * bw) - 1;
+    block(u, eaves - 3, 3, 3 + nh); block(u - 1, eaves + Math.round(nh * 0.42), 5, base - eaves - Math.round(nh * 0.42));
+    P(u - 1, eaves + Math.round(nh * 0.42), 5, 1, t.rim); P(u + 1, eaves - 8, 1, 5, t.body); P(u, eaves - 4, 3, 1, t.rim);
   }
-  const sc = top + 8 + wh + 4;
-  L(x0 - 1, sc, w + 2, 1, t.rim, t.m);
-  L(x0, sc + 1, w, 1, t.dark, t.m);
-  if (door) lancet(L, cx - 4, base - 18, 9, 18, t.deep, t.m);
-  for (const bx of [x0 - 4, x0 + w]) {
-    L(bx, top + 6, 4, h - 6, t.body, t.m);
-    L(bx, top + 6, 4, 1, t.rim, t.m);
-    L(bx, top + 7, 1, h - 7, bx < x0 ? t.rim : t.body, t.m);
+  // What is left of the roof: slates against the tower, then bare rafters under a sagging ridge.
+  const rh = Math.round(nh * 0.42), held = Math.round(bw * 0.7);
+  for (let y = 0; y < rh; y++) {
+    const ww = Math.round(held * (0.55 + 0.45 * y / rh)) + Math.floor(hash(seed, y >> 1, 21) * 4);
+    P(tw, eaves - rh + y, ww, 1, y % 4 === 3 ? t.seam : t.dark); if (y === 0) P(tw, eaves - rh, ww, 1, t.rim);
   }
+  // Every rafter stands on the wall; the ridge runs from the slates to the last one still whole.
+  const span = nave - bw * 0.95, ridge = u => eaves - rh + 1 + Math.round(u * 0.09), posts = [];
+  for (let u = held + 3; u < span; u += 5) posts.push(u);
+  const whole = posts.length > 1 ? posts.at(-2) : -1;
+  for (const u of posts) { const y = u <= whole ? ridge(u) : eaves - Math.round(rh * (0.3 + hash(seed, u, 23) * 0.4)); P(tw + u, y, 1, crown(tw + u) - y + 1, t.dark); }
+  for (let u = Math.round(held * 0.5); u <= whole; u++) P(tw + u, ridge(u), 1, 1, t.body);
+  if (nave > 16) ivy(tw + 1, eaves + 1, Math.round(nh * 0.4), 31);
+
+  // The tower, each stage a little narrower than the one under it.
+  const top = base - h, s1 = base - Math.round(h * 0.40), s2 = base - Math.round(h * 0.68), mid = tw >> 1;
+  block(0, top, tw, h); block(-1, s2, tw + 2, base - s2); block(-3, s1, tw + 6, base - s1);
+  ledge(-4, s1, tw + 8); ledge(-2, s2, tw + 4); ledge(-1, top, tw + 2);
+  for (const u of [0, tw - 3]) { block(u, s2 - Math.round(h * 0.16), 3, Math.round(h * 0.16)); block(u - (u ? -1 : 1), s1 - Math.round(h * 0.14), 3, Math.round(h * 0.14)); }
+  const opening = (u, y, ww, hh, c, m) => archSpans(ww, hh).forEach((s, k) => s && P(u + s[0], y + k, s[1] - s[0], 1, c, m));
+  // The belfry's louvred pair, a tall light in the middle stage (lamplit near to), and the west door.
+  const lw = Math.max(3, Math.floor((tw - 7) / 2)) | 1, lh = Math.round(h * 0.21);
+  if (tw >= 13) for (const u of [mid - lw, mid + 1]) { opening(u, top + 5, lw, lh, t.deep, t.m); for (let y = top + 5 + lw; y < top + 4 + lh; y += 3) P(u, y, lw, 1, t.seam); }
+  else opening(mid - 2, top + 5, 5, lh, t.deep, t.m);
+  const mw = Math.max(3, Math.round(tw * 0.3)) | 1, mh = Math.round(h * 0.17), on = t.near && hash(seed, 0, 2) < lit + 0.25;
+  opening(mid - (mw >> 1), s2 + 6, mw, mh, on ? t.lit : t.deep, on ? { z: t.z, e: 0.35 } : t.m);
+  P(mid, s2 + 6 + mw, 1, mh - mw, t.body); P(mid - (mw >> 1) - 1, s2 + 6 + mh, mw + 2, 1, t.rim);
+  if (door) {
+    const dw = Math.max(7, Math.round(tw * 0.5)) | 1, dh = Math.min(20, Math.round(h * 0.26));
+    opening(mid - (dw >> 1) - 1, base - dh - 2, dw + 2, dh + 2, t.rim, t.m); opening(mid - (dw >> 1), base - dh, dw, dh, t.deep, t.m);
+  }
+  // Pinnacles at the corners, then the spire: whole, or snapped off with its stones showing.
+  for (const u of [-1, tw - 2]) { block(u, top - 5, 3, 5); P(u + 1, top - 9, 1, 4, t.body); }
+  const sh = Math.round(tw * 1.25), stump = hash(seed, 41) < 0.55 ? 0.42 + hash(seed, 42) * 0.2 : 1;
+  for (let y = 0; y < Math.round(sh * stump); y++) {
+    const half = Math.round((mid - 2) * (1 - y / sh)), gap = stump < 1 && y > sh * stump - 5 ? Math.round((y - sh * stump + 5) * half * 0.3) : 0;
+    P(mid - half, top - 1 - y, half * 2 + 1 - gap, 1, y % 5 === 4 ? t.seam : t.body); L((flip ? x0 + w - 1 - mid : x0 + mid) - half + (flip ? gap : 0), top - 1 - y, 1, 1, t.rim, t.m);
+  }
+  if (stump === 1) { P(mid, top - sh - 6, 1, 7, t.body); P(mid - 1, top - sh - 4, 3, 1, t.body); }
+  ivy(1, s2 + 2, Math.round(h * 0.18), 33); ivy(tw - 2, top + 3, Math.round(h * 0.16), 34);
+  // Fallen stones at the foot of the open end.
+  for (let k = 0; k < 6; k++) { const ww = 2 + Math.floor(hash(seed, k, 51) * 4), hh = 1 + Math.floor(hash(seed, k, 52) * 3); P(w - 7 + Math.floor(hash(seed, k, 53) * 13), base - hh, ww, hh, t.body); P(w - 7 + Math.floor(hash(seed, k, 53) * 13), base - hh, ww, 1, t.rim); }
 }
 
 // A tree grown in from the ruins: a visible trunk stepping 1 px at a time, flared roots and two
@@ -881,11 +935,14 @@ function river(L, x0, x1, y, tick, t, seed, dir = 1) {
 // references (refs/owner-concepts/layers-strips-*.webp): each nearer skyline darker, standing
 // against the fog band at the foot of the one behind it.
 const DEPTH = [
-  { f: 0.05, z: 0.93, k: 0.95 },
+  { f: 0.05, z: 0.86, k: 0.80 },
   { f: 0.1, z: 0.82, k: 0.72 },
   { f: 0.22, z: 0.68, k: 0.48 },
   { f: 0.38, z: 0.55, k: 0.3 },
 ];
+// The finale's two halls have no valley behind them, so their far spires stay as pale as they were.
+const FAR = { f: 0.05, z: 0.93, k: 0.95 };
+const FINALE = { "door-passage": FAR, "gate-hall": FAR };
 // Each depth's fog band: billow height, opacity, colour scale, billow width scale, graded depth.
 const BAND = [[16, 0.85, 1.0, 1.0, 26], [18, 0.88, 0.88, 0.9, 30], [20, 0.85, 0.76, 0.8, 30], [14, 0.7, 0.64, 0.7, 24]];
 const FEET = new Map();
@@ -943,8 +1000,8 @@ const RECIPES = {
       },
       L => {
         const { t } = L;
-        cliff(L.L, -1, [[0, 196], [118, 206], [176, 214], [240, 222]], t, 2101, { rootLen: 24 });
-        cliff(L.L, 1, [[0, 436], [110, 428], [168, 420], [232, 412]], t, 2102, { rootLen: 24 });
+        cliff(L.L, -1, [[92, 158], [101, 166], [108, 172], [118, 181], [128, 190], [176, 204], [240, 222]], t, 2101, { rootLen: 24 });
+        cliff(L.L, 1, [[84, 471], [92, 464], [103, 458], [110, 451], [118, 446], [168, 430], [232, 412]], t, 2102, { rootLen: 24 });
         tower(L.L, 238, 300, 21, 340, t, 2106, { tiers: 7, run: 4, glow: 0.3 });
         tower(L.L, 402, 300, 21, 340, t, 2107, { tiers: 7, run: 4, glow: 0.3 });
         drain(L.L, 238, 62, 7, t);
@@ -980,7 +1037,7 @@ const RECIPES = {
       },
       L => {
         const { t } = L;
-        chapel(L.L, 168, 61, 300, 118, t, 62, { windows: 2, lit: 0.5 });
+        chapel(L.L, 168, 61, 300, 118, t, 62, { lit: 0.5 });
         tree(L.L, 264, 300, 110, t, 66);
         rubble(L.L, 150, 300, 300, t, 64);
         roots(L.L, 420, 470, 0, 70, t, 63);
@@ -1019,7 +1076,7 @@ const RECIPES = {
         niche(L.L, 150, 168, 15, 34, t, true);
         drain(L.L, 186, 236, 6, t);
         tree(L.L, 238, 302, 104, t, 96);
-        chapel(L.L, 520, 51, 300, 110, t, 92, { broken: true, windows: 2, lit: 0.5 });
+        chapel(L.L, 520, 51, 300, 110, t, 92, { lit: 0.5 });
         aqueduct(L.L, 600, 800, 206, 360, t, 93, { bay: 40, pier: 8, tiers: 1, channel: false, rail: true, gap: [680, 730], detail: 2 });
         frostMoss(L.L, 600, 680, 199, t, 94);
         frostMoss(L.L, 730, 800, 199, t, 95);
@@ -1126,7 +1183,7 @@ const RECIPES = {
         cliff(L.L, 1, [[0, 700], [80, 688], [140, 696], [196, 680], [250, 672]], t, 162, { rootLen: 56 });
         roots(L.L, 100, 330, 0, 130, t, 163);
         roots(L.L, 430, 640, 0, 110, t, 164);
-        chapel(L.L, 470, 61, 300, 92, t, 165, { broken: true, windows: 2, lit: 0.6 });
+        chapel(L.L, 470, 61, 300, 92, t, 165, { lit: 0.6 });
         riverBed(L.L, 0, 780, 316, t);
       },
     ],
@@ -1199,7 +1256,7 @@ const RECIPES = {
           L.L(x, y, w, 322 - y, t.body, t.m);
           L.L(x, y, w, 1, t.rim, t.m);
         }
-        chapel(L.L, 404, 61, 306, 96, t, 5303, { broken: true, windows: 2, lit: 0.5 });
+        chapel(L.L, 404, 61, 306, 96, t, 5303, { lit: 0.5 });
         tree(L.L, 300, 306, 92, t, 5304);
         rubble(L.L, 250, 400, 306, t, 5305);
         riverBed(L.L, 0, 900, 318, t);
@@ -1241,7 +1298,7 @@ const RECIPES = {
       L => {
         const { t } = L;
         cliff(L.L, -1, [[0, 60], [120, 84], [170, 100], [230, 120]], t, 421, { rootLen: 34 });
-        chapel(L.L, 250, 51, 300, 104, t, 422, { broken: true, windows: 2, lit: 0.4 });
+        chapel(L.L, 250, 51, 300, 104, t, 422, { lit: 0.4 });
         tree(L.L, 344, 302, 100, t, 423);
         rubble(L.L, 230, 380, 300, t, 424);
         quarryFace(L.L, 640, 900, 196, 360, t, 425, { dir: -1, bench: 22, tread: 26 });
@@ -1318,7 +1375,7 @@ const RECIPES = {
         const { t } = L;
         cliff(L.L, -1, [[0, 20], [140, 48], [220, 70]], t, 461, { rootLen: 50 });
         cliff(L.L, 1, [[0, 620], [120, 600], [210, 580]], t, 462, { rootLen: 50 });
-        chapel(L.L, 470, 51, 300, 92, t, 463, { broken: true, windows: 2, lit: 0.5 });
+        chapel(L.L, 470, 51, 300, 92, t, 463, { lit: 0.5 });
         riverBed(L.L, 0, 680, 318, { ...t, water: [0.40, 0.14, 0.05] });
       },
     ],
@@ -1379,7 +1436,7 @@ const RECIPES = {
       },
       L => {
         const { t } = L;
-        chapel(L.L, 160, 61, 300, 110, t, 521, { broken: true, windows: 2, lit: 0.45 });
+        chapel(L.L, 160, 61, 300, 110, t, 521, { lit: 0.45 });
         tree(L.L, 268, 300, 104, t, 522);
         cliff(L.L, 1, [[0, 820], [96, 800], [160, 784]], t, 523, { rootLen: 40 });
         rubble(L.L, 120, 320, 300, t, 524);
@@ -1448,10 +1505,10 @@ Object.assign(RECIPES, {
       L => {
         const { t } = L;
         // Standing just below the arches' sills (y 240), so each shows whole from its foot up.
-        chapel(L.L, 146, 45, 262, 92, t, 4531, { broken: true, windows: 2, lit: 0.35 });
+        chapel(L.L, 146, 45, 262, 92, t, 4531, { lit: 0.35 });
         tree(L.L, 268, 262, 92, t, 4536);
         tree(L.L, 424, 262, 78, t, 4537);
-        chapel(L.L, 590, 51, 262, 88, t, 4532, { broken: true, windows: 2, lit: 0.35 });
+        chapel(L.L, 590, 51, 262, 88, t, 4532, { lit: 0.35 });
         tree(L.L, 520, 262, 96, t, 4533);
         rubble(L.L, 120, 760, 262, t, 4535);
         mist(L.L, 0, 1000, 264);
@@ -1536,7 +1593,7 @@ Object.assign(RECIPES, {
       L => {
         const { t } = L;
         tree(L.L, 132, 200, 84, t, 4622);
-        chapel(L.L, 206, 45, 200, 78, t, 4623, { broken: true, windows: 2, lit: 0.35 });
+        chapel(L.L, 206, 45, 200, 78, t, 4623, { lit: 0.35 });
         tree(L.L, 318, 200, 84, t, 4625);
         tree(L.L, 400, 200, 70, t, 4626);
         tree(L.L, 652, 200, 88, t, 4627);
@@ -1568,9 +1625,9 @@ Object.assign(RECIPES, {
         const { t } = L;
         tree(L.L, 292, 210, 88, t, 4651);
         tree(L.L, 240, 210, 80, t, 4655);
-        chapel(L.L, 376, 41, 210, 80, t, 4653, { broken: true, windows: 2, lit: 0.35 });
+        chapel(L.L, 376, 41, 210, 80, t, 4653, { lit: 0.35 });
         tree(L.L, 416, 210, 84, t, 4656);
-        chapel(L.L, 622, 41, 210, 84, t, 4657, { broken: true, windows: 2, lit: 0.35 });
+        chapel(L.L, 622, 41, 210, 84, t, 4657, { lit: 0.35 });
         tree(L.L, 500, 210, 92, t, 4654);
         rubble(L.L, 200, 620, 210, t, 4652);
         mist(L.L, 0, 1000, 212);
@@ -1602,7 +1659,7 @@ Object.assign(RECIPES, {
       L => {
         const { t } = L;
         tree(L.L, 160, 318, 64, t, 4681);
-        chapel(L.L, 466, 45, 318, 74, t, 4682, { broken: true, windows: 2, lit: 0.35 });
+        chapel(L.L, 466, 45, 318, 74, t, 4682, { lit: 0.35 });
         rubble(L.L, 60, 580, 318, t, 4683);
         mist(L.L, 0, 700, 320);
       },
@@ -1636,7 +1693,7 @@ Object.assign(RECIPES, {
       },
       L => {
         const { t } = L;
-        chapel(L.L, 340, 45, 250, 82, t, 4821, { broken: true, windows: 2, lit: 0.4 });
+        chapel(L.L, 340, 45, 250, 82, t, 4821, { lit: 0.4 });
         tree(L.L, 486, 250, 80, t, 4822);
         roots(L.L, 380, 500, 150, 40, t, 4824);
         rubble(L.L, 300, 560, 250, t, 4823);
@@ -1666,7 +1723,7 @@ Object.assign(RECIPES, {
       L => {
         const { t } = L;
         tree(L.L, 300, 300, 90, t, 4851); tree(L.L, 640, 296, 84, t, 4852);
-        chapel(L.L, 560, 41, 300, 80, t, 4853, { broken: true, windows: 2, lit: 0.35 });
+        chapel(L.L, 560, 41, 300, 80, t, 4853, { lit: 0.35 });
         rubble(L.L, 240, 720, 300, t, 4854);
         mist(L.L, 0, 960, 304);
       },
@@ -1692,7 +1749,7 @@ Object.assign(RECIPES, {
       L => {
         const { t } = L;
         tree(L.L, 470, 290, 70, t, 4881);
-        chapel(L.L, 400, 41, 290, 76, t, 4882, { broken: true, windows: 2, lit: 0.35 });
+        chapel(L.L, 400, 41, 290, 76, t, 4882, { lit: 0.35 });
         mist(L.L, 0, 700, 296);
       },
     ],
@@ -1733,7 +1790,7 @@ Object.assign(RECIPES, {
       },
       L => {
         const { t } = L;
-        chapel(L.L, 250, 45, 280, 90, t, 4931, { broken: true, windows: 2, lit: 0.35 });
+        chapel(L.L, 250, 45, 280, 90, t, 4931, { lit: 0.35 });
         mist(L.L, 0, 700, 276);
       },
       L => {
@@ -1822,7 +1879,7 @@ Object.assign(RECIPES, {
       L => {
         const { t } = L;
         tree(L.L, 150, 290, 84, t, 7121); tree(L.L, 660, 296, 76, t, 7122);
-        chapel(L.L, 390, 45, 290, 80, t, 7123, { broken: true, windows: 2, lit: 0.3 });
+        chapel(L.L, 390, 45, 290, 80, t, 7123, { lit: 0.3 });
         rubble(L.L, 60, 760, 290, t, 7124);
         mist(L.L, 0, 960, 296);
       },
@@ -2145,7 +2202,7 @@ Object.assign(RECIPES, {
       L => {
         const { t } = L;
         bluff(L.L, [[-40, 196], [150, 204], [200, 221], [246, 224], [268, 246], [288, 290]], t, 9021); bluff(L.L, [[334, 262], [346, 206], [366, 187], [400, 186], [424, 170], [470, 168], [500, 154], [600, 150], [700, 160], [980, 150]], t, 9022, { rootLen: 44 });
-        chapel(L.L, 222, 23, 222, 40, t, 9023, { broken: true }); tree(L.L, 384, 186, 60, t, 9024); chapel(L.L, 442, 25, 168, 38, t, 9025, { broken: true }); tree(L.L, 528, 150, 52, t, 9026); chapel(L.L, 566, 27, 150, 44, t, 9027);
+        chapel(L.L, 222, 23, 222, 40, t, 9023); tree(L.L, 384, 186, 60, t, 9024); chapel(L.L, 442, 25, 168, 38, t, 9025); tree(L.L, 528, 150, 52, t, 9026); chapel(L.L, 566, 27, 150, 44, t, 9027);
         mist(L.L, 0, 960, 216); mist(L.L, 0, 960, 252);
       },
       L => { const { t } = L; rubble(L.L, 60, 940, 272, t, 9031); riverBed(L.L, 0, 1000, 272, t); mist(L.L, 0, 960, 300); },
@@ -2266,7 +2323,7 @@ Object.assign(RECIPES, {
         roots(L.L, 280, 414, 122, 40, t, 9223); roots(L.L, 474, 560, 122, 52, t, 9224); tree(L.L, 492, 116, 44, t, 9225);
         mist(L.L, 0, 1100, 238);
       },
-      L => { const { t } = L; bluff(L.L, [[260, 300], [330, 262], [384, 250], [420, 262], [452, 290]], t, 9231); chapel(L.L, 352, 31, 256, 50, t, 9232, { broken: true }); bluff(L.L, [[500, 292], [540, 268], [600, 258], [700, 264], [1000, 280]], t, 9233); weeper(L.L, 556, 266, 62, t, 9234); riverBed(L.L, 0, 1100, 286, t); mist(L.L, 0, 1100, 300); },
+      L => { const { t } = L; bluff(L.L, [[260, 300], [330, 262], [384, 250], [420, 262], [452, 290]], t, 9231); chapel(L.L, 352, 31, 256, 50, t, 9232); bluff(L.L, [[500, 292], [540, 268], [600, 258], [700, 264], [1000, 280]], t, 9233); weeper(L.L, 556, 266, 62, t, 9234); riverBed(L.L, 0, 1100, 286, t); mist(L.L, 0, 1100, 300); },
     ],
     hang: [],
     water: [{ depth: 2, falls: [[397, 124, 280, 12, 262]] }, { depth: 3, river: [0, 1100, 286] }],
@@ -2319,7 +2376,7 @@ Object.assign(RECIPES, {
       L => {
         const { t } = L;
         aqueduct(L.L, 326, 436, 92, 300, t, 9325, { bay: 36, pier: 8, tiers: 1, spouts: [398], ends: [true, true] }); roots(L.L, 332, 430, 96, 34, t, 9326);
-        cliff(L.L, 1, [[54, 620], [70, 600], [96, 586], [124, 574], [168, 566]], t, 9321, { rootLen: 40 }); bluff(L.L, [[380, 180], [440, 172], [486, 186], [520, 204], [544, 240]], t, 9322); chapel(L.L, 452, 27, 178, 46, t, 9323, { broken: true }); tree(L.L, 500, 188, 48, t, 9324);
+        cliff(L.L, 1, [[54, 620], [70, 600], [96, 586], [124, 574], [168, 566]], t, 9321, { rootLen: 40 }); bluff(L.L, [[380, 180], [440, 172], [486, 186], [520, 204], [544, 240]], t, 9322); chapel(L.L, 452, 27, 178, 46, t, 9323); tree(L.L, 500, 188, 48, t, 9324);
         mist(L.L, 0, 960, 212);
       },
       L => { const { t } = L; bluff(L.L, [[300, 236], [420, 226], [520, 232], [640, 222], [900, 232]], t, 9331); mist(L.L, 0, 960, 236); },
@@ -2370,7 +2427,7 @@ Object.assign(RECIPES, {
         aqueduct(L.L, 160, 500, 160, 360, t, 9441, { bay: 44, pier: 9, tiers: 1, rail: true, spouts: [214, 442], gap: [312, 356], ends: [true, true] });
         roots(L.L, 166, 308, 164, 46, t, 9442); roots(L.L, 360, 494, 164, 52, t, 9443); mist(L.L, 0, 700, 240);
       },
-      L => { const { t } = L; bluff(L.L, [[160, 268], [220, 252], [270, 270], [300, 286]], t, 9451); chapel(L.L, 204, 25, 260, 44, t, 9452, { broken: true }); bluff(L.L, [[360, 284], [410, 262], [470, 250], [560, 262]], t, 9453); snag(L.L, 424, 262, 62, t, 9454, -1); riverBed(L.L, 0, 700, 276, t); mist(L.L, 0, 700, 290); },
+      L => { const { t } = L; bluff(L.L, [[160, 268], [220, 252], [270, 270], [300, 286]], t, 9451); chapel(L.L, 204, 25, 260, 44, t, 9452); bluff(L.L, [[360, 284], [410, 262], [470, 250], [560, 262]], t, 9453); snag(L.L, 424, 262, 62, t, 9454, -1); riverBed(L.L, 0, 700, 276, t); mist(L.L, 0, 700, 290); },
     ],
     hang: [], water: [{ depth: 2, falls: [[209, 166, 280, 10, 262], [437, 166, 280, 12, 262]] }, { depth: 3, river: [0, 700, 276] }],
   },
@@ -2384,8 +2441,10 @@ export function paintBackdrop(at, room, tick) {
   const base = recipe.body ?? (room.id === "undercroft" ? [0.22, 0.25, 0.36] : BODY);
   const feet = FEET.get(room.id) ?? [];
   FEET.set(room.id, feet);
+  paintValleySky(at, room, tick);
   recipe.depths.forEach((build, i) => {
-    const d = DEPTH[i];
+    if (i === 0 && ROOFS[room.id]) return; // the hub's halls look on the valley's own walls instead
+    const d = i === 0 && room.id in FINALE ? FINALE[room.id] : DEPTH[i];
     const t = tone(mul(base, d.k), d.z, d.f, { near: i === 3, water: i === 3 && recipe.pool ? recipe.pool : null });
     const L = tagged(at(d.f), i);
     cacheLayer(L, room, `descent${i}`, L => {

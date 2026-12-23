@@ -166,9 +166,12 @@ void main() {
   float f = clamp(pow(depth, 2.2) * fogStrength, 0.0, 1.0);
   colour = mix(colour, fog, f);
   bool skyPixel = depth > 0.95 && s.a < 0.04;
+  // The painted sky (valley-sky.js, tag 0.02) keeps its own colours, and sinks into the fog only toward its foot.
+  bool air = skyPixel && s.a > 0.01;
+  if (air) colour = mix(a.rgb, fog, smoothstep(0.42, 0.80, q.y));
   // Heavy cloud in the open sky, darkest at the top and thinning toward the horizon, posterised
   // into three values so it stays pixel art.
-  if (sky.x > 0.0 && skyPixel) {
+  if (sky.x > 0.0 && skyPixel && !air) {
     vec2 c = vec2(p.x + camX * sky.y + time * 1.2, p.y);
     float n = vnoise(c / vec2(84.0, 30.0)) * 0.6 + vnoise(c / vec2(37.0, 15.0) + 7.1) * 0.28 + vnoise(c / vec2(15.0, 7.0) + 3.7) * 0.12;
     // Mostly the two darker values; the lightest shows only in thin breaks.

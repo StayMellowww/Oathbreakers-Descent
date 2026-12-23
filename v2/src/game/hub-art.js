@@ -17,8 +17,9 @@ import { forgeHammerTick, forgingLights, paintForging } from "./forge-art.js";
 import { arch, archSpans, banner, candle, chain, flora, hangingLantern, hash, IRON, lantern, STONE, spire, swingLantern, WAX, CLOTH } from "./materials.js";
 import { pierced as pierceWall, solids as drawSolids, windowTracery } from "./ring-art.js";
 import { paintLadder } from "./ladder-art.js";
-import { dressSolids, stairRubble, supportShelves, wallRelief } from "./hub-dressing.js";
+import { dressSolids, stairRubble, supportShelves, wallFoot, wallRelief } from "./hub-dressing.js";
 import { backdropBands, paintBackdrop } from "./hub-backdrop.js";
+import { chainsOf, paintRoof, ROOFS } from "./valley-sky.js";
 import { cageFront, liftShaft, wellMask } from "./lift-art.js";
 import { greatDoorLights, paintGreatDoor } from "./door-art.js";
 import {
@@ -506,6 +507,7 @@ function framing(rect, near, room, vault = 0) {
   const W = room.width, m = { z: 0.02 };
   rect(0, 0, 10, 360, FRAME, m);
   rect(W - 10, 0, 10, 360, FRAME, m);
+  if (ROOFS[room.id]) return;
   for (let x = 0; x < W; x += 4) {
     const h = vault + 3 + Math.floor(hash(x, 21) * 6) + (hash(x, 22) > 0.85 ? 8 : 0);
     rect(x, 0, 4, h, FRAME, m);
@@ -609,6 +611,7 @@ const ROOMS = {
       const near = { z: 0.42 };
       pierced(rect, 8, 150, 0, 224, [{ x: 40, y: 40, w: 40, h: 120, mullion: true }], NEAR, near);
       rect(144, 0, 6, 224, NEAR_DARK, near);
+      wallFoot(rect, room, 8, 150, 224, NEAR, [144, 6], NEAR_DARK);
       // The statue mass: tall lit window behind Greed's step, two glowing lancets on its face.
       pierced(rect, 680, 952, 0, 168, [
         { x: 694, y: 40, w: 24, h: 100, mullion: true },
@@ -618,6 +621,7 @@ const ROOMS = {
       stainedGlass(rect, { x: 766, y: 20, w: 48, h: 126, tint: "warm", e: 0.3 });
       stainedGlass(rect, { x: 694, y: 40, w: 24, h: 100, tint: "cool", e: 0.16 });
       rect(680, 0, 6, 168, NEAR_DARK, near);
+      wallFoot(rect, room, 680, 952, 168, NEAR, [680, 6], NEAR_DARK);
       coursing(rect, 720, 762, 0, 168);
       coursing(rect, 818, 860, 0, 168);
       waterArcade(rect, 224, 608, 304, tick, undefined, this.lanterns);
@@ -738,6 +742,7 @@ const ROOMS = {
       // row above, so each rib is one continuous curve with no gaps where it runs shallow.
       const ribHalf = j => Math.round(Math.sqrt(Math.max(0, 28 * 28 - (28 - j) ** 2)) * 0.9);
       for (let x = 16; x < 960; x += 96) {
+        if (x > ROOFS.undercroft.open[0] - 30 && x < ROOFS.undercroft.open[1] + 30) continue; // fallen with the vault
         for (let j = 0; j < 28; j++) {
           const a = ribHalf(j), b = j ? ribHalf(j - 1) : a, lo = Math.min(a, b), step = Math.abs(a - b);
           rect(x - lo - step - 1, 32 + j, step + 3, 1, NEAR_DARK, near);
@@ -857,6 +862,7 @@ export function paintHub({ batch, rect, game, lips, paintPlayer }) {
   const ctx = { lips, lanterns: spec.lanterns };
   const { near } = spec.paint.call(ctx, { rect, at, room, tick, game });
   if (room.lift) liftShaft(rect, room.lift, game.rideOffset ?? 0, tick);
+  paintRoof(rect, room, chainsOf(room, spec.lanterns));
   // Detail derived from the collision grid: cracks, moss, rubble, webs and crystal flora.
   cracksAndChips(rect, room);
   hangingMoss(rect, room);
@@ -904,9 +910,9 @@ export function paintHub({ batch, rect, game, lips, paintPlayer }) {
   }
   ctx.front?.();
   framing(rect, near, room);
-  ceilingMasses(rect, room, spec.seed, room.id === "undercroft" ? 30 : room.id === "choir-gallery" ? 14 : 6, spec.crownSkip);
+  if (!ROOFS[room.id]) ceilingMasses(rect, room, spec.seed, 6, spec.crownSkip);
   // No hanging strands in the Undercroft, or in the Door hall, where they would cross the facade.
-  foreFoliage(near, room, spec.seed, room.id !== "undercroft" && !room.greatDoor);
+  foreFoliage(near, room, spec.seed, !ROOFS[room.id] && !room.greatDoor);
   return hubLighting(game, spec, camX);
 }
 
