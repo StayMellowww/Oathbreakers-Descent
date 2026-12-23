@@ -10,6 +10,7 @@
 //   Assayer's Loft    the timber assay house on the quarry wall: scales and a bell
 //   Offering Floor    a crypt hall; the quiet antechamber with earlier Vessels chained by the door
 //   Cinder-Anvil      the crucible: a cracked bridge over the molten pit, chain-winch walls, the anvil
+import { figure, lit, ramp } from "./foe-kit.js";
 import { machineLights, paintHammer, paintMachines, slag } from "./quarry-machines.js";
 import { canFree } from "./vespera.js";
 import { drawEnding, endingLights } from "./ending-art.js";
@@ -820,45 +821,42 @@ const W_IRON = [0.26, 0.26, 0.40], W_LIT = [0.50, 0.49, 0.68], W_DARK = [0.08, 0
 const W_HOOD = [0.07, 0.07, 0.11], W_HOOD_LIT = [0.22, 0.21, 0.32], W_RIM = [0.74, 0.70, 0.86];
 const W_APRON = [0.42, 0.22, 0.13], W_APRON_DARK = [0.22, 0.11, 0.07], W_SLIT = [1.0, 0.62, 0.26];
 const HOT_WHITE = [1.0, 0.90, 0.72], W_FLASH = [0.78, 0.78, 0.92];
-// The Warden, facing right: a hunched hood with an iron cage over the lit slit, broad riveted
-// pauldrons, an iron coat, a long rust apron and heavy boots; a pale rim light down its back.
-const WARDEN_SPRITE = [
-  "........rrrrr.........",
-  "......rrhhhhhr........",
-  ".....rhhhhhhhhr.......",
-  "....rhhhhhhhhhhr......",
-  "...rhhhhhhhddddd......",
-  "..rhhhhhhhdsbsbsd.....",
-  "..rhhhhhhhdbdbdbd.....",
-  ".rhhhhhhhhhddddd......",
-  ".rhhhhhhhhhhhhh.......",
-  ".rhhIIIIhhhhIIIIIr....",
-  ".rhIivivIhhIivivvIr...",
-  ".rhiiiiiiiiiiiiiiid...",
-  "..rhiiiiiiiiiiiiid....",
-  "..rhiiiiiiiiiiiiid....",
-  "..rhiiiiiiiiiiiid.....",
-  "..rhddddddIIdddd......",
-  "..rhaaaaaaaaaaar......",
-  "..rhaaaaaaAaaaar......",
-  "..rhaaaaaaAaaaar......",
-  "..rhaaaaaaAaaaar......",
-  "..rhaaaaaaAaaaar......",
-  "..rhaaaaaaAaaaar......",
-  "...rhaaaaaAaaaar......",
-  "...rhaaaaaAaaar.......",
-  "...rhAAAAAAAAAr.......",
-  "....hdd....dr.........",
-  "....hdd....dr.........",
-  ".....dd....dr.........",
-  "....ddd....ddd........",
-  "....dddd...dddd.......",
-];
-const WARDEN_INK = {
-  h: [[0.11, 0.11, 0.16]], r: [[0.74, 0.70, 0.88], 0.45], i: [[0.36, 0.36, 0.54]], I: [[0.60, 0.59, 0.80], 0.05],
-  v: [[0.70, 0.66, 0.80], 0.25], d: [[0.06, 0.06, 0.10]], b: [[0.60, 0.59, 0.80], 0.1], s: [[1.0, 0.62, 0.26], 1.0],
-  a: [[0.54, 0.28, 0.15]], A: [[0.28, 0.14, 0.08]],
-};
+const WR_HOOD = lit(0.07, ramp([0.063, 0.057, 0.103], [0.115, 0.109, 0.172], [0.196, 0.178, 0.282], [0.31, 0.287, 0.437], [0.483, 0.448, 0.644]));
+const WR_IRON = lit(0.13, ramp([0.128, 0.128, 0.205], [0.243, 0.243, 0.358], [0.397, 0.397, 0.563], [0.589, 0.576, 0.794], [0.845, 0.819, 1.]));
+const WR_MAIL = lit(0.12, ramp([0.121, 0.115, 0.189], [0.216, 0.209, 0.324], [0.338, 0.324, 0.486], [0.499, 0.486, 0.702]));
+const WR_APRON = lit(0.16, ramp([0.257, 0.128, 0.088], [0.405, 0.209, 0.128], [0.567, 0.304, 0.176], [0.743, 0.419, 0.243]));
+const WR_BOOT = lit(0.1, ramp([0.084, 0.077, 0.126], [0.182, 0.168, 0.252], [0.336, 0.322, 0.448]));
+const EMBER_TRIM = [1.0, 0.56, 0.20];
+
+// The Warden's body, facing right: a torn cloak, iron over mail, a long scorched apron, heavy boots, and a deep hood
+// with a cage of bars over the lit slit. `lean` carries its upper half ahead, `drop` lowers it, `gait` is its stride.
+function wardenBody(rect, x, F, f, { lean, drop, gait, spent, flash, breath }) {
+  const g = figure(), s = Math.sin(gait), up = h => h - drop, at = (dx, h) => [dx + lean * Math.min(1, h / 24), up(h)];
+  // The cloak hangs from the hump, its hem in rags that lag the stride.
+  g.poly([at(-3, 26), at(-9, 22), [-11 - s, 5], [-8 - s, 3], [-7, 6], [-5 - s, 2], [-3, 5], [0, 4], at(2, 20)], WR_HOOD, (k, h, px) => (px + (h >> 2)) % 4 === 0 ? 0 : k < 0.2 ? 2 : 1);
+  for (const [bx, k] of [[-4, 1], [4, -1]]) { // the far boot, then the near one
+    const fx = bx + s * k * 3, lift = Math.max(0, Math.cos(gait) * k) * 1.6;
+    g.limb([bx * 0.7, 9], [fx, 3 + lift], 2.6, 2.4, WR_MAIL); g.poly([[fx - 3, lift], [fx - 3, 3 + lift], [fx + 2, 4 + lift], [fx + 5, 1.6 + lift], [fx + 5, lift]], WR_BOOT); g.dot(fx - 2, 4 + lift, WR_IRON[3][0], 0.12, 4);
+  }
+  g.ell(...at(0, 16), 8.5, 7.5, WR_MAIL, { pat: (u, v, i) => (Math.round(u * 8) + Math.round(v * 7)) % 2 && i > 0 ? i - 1 : i });
+  // The apron: leather, scorched dark at the hem, pleated by the stride; a studded belt with embers caught in it.
+  g.poly([at(-5, 19), at(6, 19), at(8, 13), [8 + s, 5], [5, 3], [2, 5], [-2, 3], [-5, 4], [-7 + s, 6], at(-7, 13)], WR_APRON, (k, h, px) => h < up(7) && (px * 5 + h * 3) % 4 === 0 ? 0 : Math.round(k * 9 + s) % 4 === 0 ? 1 : k > 0.85 ? 3 : k < 0.15 ? 0 : 2);
+  const [wx, wh] = at(0, 13); for (let k = -7; k <= 8; k++) { g.dot(wx + k, wh, WR_HOOD[0][0], 0, 1, 2); if (k % 4 === 0) g.dot(wx + k, wh, k === 0 ? EMBER_TRIM : WR_IRON[4][0], k === 0 ? 0.6 : 0.25); }
+  // Pauldrons: a small far one, a great near one in two lames with rivets.
+  g.ell(...at(8, 19), 3.6, 3.4, WR_IRON);
+  g.ell(...at(-5, 17.5), 5.4, 3.6, WR_IRON); g.ell(...at(-5, 20.5 + breath), 5.6, 4.6, WR_IRON, { pat: (u, v, i) => (v < -0.55 ? 0 : i) });
+  for (const k of [-3, 0, 3]) { const [px, ph] = at(-5 + k, 18.6 + breath); g.dot(px, ph, WR_IRON[4][0], 0.3); }
+  // The hood: a deep cowl drawn to a drooping point behind, open on a black hollow.
+  g.poly([at(-6, 24 + breath), at(-10, 29 + breath), at(-9, 31 + breath), at(-3, 33 + breath), at(4, 33 + breath), at(3, 24)], WR_HOOD, (k, h) => (h > up(31) ? 4 : k < 0.3 ? 2 : 3));
+  g.ell(...at(3, 26 + breath), 8.2, 7.4, WR_HOOD, { pat: (u, v, i) => (Math.abs(u + 0.35 + v * 0.3) < 0.07 ? Math.max(0, i - 2) : i) });
+  g.ell(...at(6.6, 25 + breath), 4.4, 5.6, [[[0.02, 0.018, 0.035], 0]]);
+  const [ex, eh] = at(6, 26.5 + breath);
+  for (let k = -3; k <= 4; k++) if (k !== 0 || !spent) g.dot(ex + k, eh, W_SLIT, spent ? 0.25 : 1.0, 1, k === -2 || k === 2 ? 2 : 1);
+  for (const k of [-3, 0, 3]) { const n = k ? 7 : 9; g.dot(ex + k, eh + (n >> 1), k === 3 ? WR_IRON[4][0] : WR_IRON[3][0], 0.12, 1, n); }
+  g.dot(ex - 3, eh - 3, WR_IRON[2][0], 0.08, 8);
+  g.rim([0.74, 0.70, 0.88], 0.32, (px, h) => h > 7);
+  g.outline(); g.clip(0); g.flush(rect, x, F, f, 0.151, flash);
+}
 
 function line(rect, x0, y0, x1, y1, color, m, gap = 1) {
   const n = Math.max(1, Math.round(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))));
@@ -881,22 +879,8 @@ function drawWarden(rect, actor, tick) {
   const X = dx => x + f * dx;
   const lean = st === "tell" ? -2 : st === "sweep" || st === "retract" ? 1 : st === "recover" ? 4 : 0;
   const bob = st === "patrol" && Math.floor(actor.age / 10) % 2 ? 1 : 0;
-  const top = F - 30 + bob + (st === "recover" ? 7 : 0);
-  // The body from its sprite (facing right, centre column 10); the upper body leans with the beat.
-  WARDEN_SPRITE.forEach((line, r) => {
-    const shift = r <= 15 ? lean : 0, y = F - 30 + r + (r <= 24 ? bob : 0) + (st === "recover" && r <= 15 ? 7 : st === "recover" && r <= 24 ? 2 : 0);
-    for (let col = 0; col < line.length;) {
-      const ch = line[col];
-      let len = 1;
-      while (line[col + len] === ch) len++;
-      if (ch !== ".") {
-        const [color, e] = WARDEN_INK[ch];
-        const dx = col - 10 + shift;
-        rect(f > 0 ? x + dx : x - dx - len, y, len, 1, ch === "s" ? color : c(color), e ? { z: 0.15, e: ch === "s" && (!actor.alive || st === "recover") ? 0.25 : e } : m);
-      }
-      col += len;
-    }
-  });
+  const top = F - 30 + bob + (st === "recover" ? 7 : 0), into = st === "recover" ? Math.min(1, actor.timer / 8) * Math.min(1, (WARDEN.recover - actor.timer) / 8) : 0;
+  wardenBody(rect, x, F, f, { lean, drop: 7 * into + (st === "sweep" ? 2 : 0) + bob * 0.5, gait: actor.b?.vx ? actor.age * 0.16 : st === "sweep" || st === "retract" ? 0.9 : 0, spent: st === "recover" || !actor.alive, flash, breath: Math.round(0.5 + 0.5 * Math.sin(actor.age * 0.07)) * (st === "recover" ? 1 : 0.5) });
   // A short iron-banded haft in the fist, a heavy chain and the flat toothed head on its end.
   // The chain is what makes the reach read: it hangs, it whirls, it pays out along the floor.
   const glow = st === "tell" ? actor.timer / 30 : 0;
@@ -942,14 +926,12 @@ function drawWarden(rect, actor, tick) {
   };
   // The arm: a mailed sleeve from the shoulder to the fist, drawn over the body.
   const arm = (sx, sy, hand, elbow = null) => {
-    // Shoulder to elbow to fist, 3 px of mail with a pale rim on its outer side.
-    const el = elbow ?? { x: Math.round((sx + hand.x) / 2), y: Math.round((sy + hand.y) / 2) };
-    for (const [p, q] of [[{ x: sx, y: sy }, el], [el, hand]]) {
-      for (const o of [-1, 0, 1]) line(rect, p.x + o, p.y, q.x + o, q.y, c(o ? W_IRON : [0.40, 0.40, 0.56]), m);
-      line(rect, p.x - f * 2, p.y, q.x - f * 2, q.y, c(W_RIM), { z: 0.15, e: 0.3 });
-    }
-    rect(el.x - 1, el.y - 1, 3, 3, c(W_LIT), { z: 0.15, e: 0.15 });      // the elbow cop
-    rect(hand.x - 2, hand.y - 1, 4, 4, c(W_IRON), m); rect(hand.x - 2, hand.y - 1, 4, 1, c(W_RIM), { z: 0.15, e: 0.3 }); // the fist
+    // Shoulder to elbow to fist: a mailed sleeve, an elbow cop, a gauntlet with an ember-lit cuff.
+    const el = elbow ?? { x: Math.round((sx + hand.x) / 2), y: Math.round((sy + hand.y) / 2) + 5 };
+    const g = figure(), own = p => [(p.x - x) * f, F - p.y], a = own({ x: sx, y: sy }), b = own(el), h = own(hand);
+    g.limb(a, b, 2.6, 2.2, WR_MAIL); g.limb(b, h, 2.2, 2.0, WR_IRON); g.ell(...b, 2.6, 2.6, WR_IRON); g.ell(...h, 2.7, 2.5, WR_IRON);
+    const cuff = [b[0] + (h[0] - b[0]) * 0.62, b[1] + (h[1] - b[1]) * 0.62]; g.dot(cuff[0], cuff[1] + 1, EMBER_TRIM, 0.4, 1, 2);
+    g.outline(); g.flush(rect, x, F, f, 0.1495, flash);
   };
   const shoulder = { x: X(4 + lean), y: top + 11 };
   const haft = (hand, dx, dy) => {
@@ -1001,7 +983,7 @@ function drawWarden(rect, actor, tick) {
   } else {
     // The patrol: the head hangs on a short chain from the haft and swings with the stride.
     // Held up and forward so the weight hangs clear of the floor and the front leg.
-    const hand = { x: X(9 + lean), y: F - 17 + bob }, end = haft(hand, f * 4, -5);
+    const hand = { x: X(10 + lean), y: F - 14 + bob }, end = haft(hand, f * 4, -7);
     const sway = Math.round(Math.sin(actor.age * 0.12) * 2);
     const h = { x: X(17) + sway, y: F - 10 };
     arm(shoulder.x, shoulder.y + bob, hand);

@@ -7,12 +7,18 @@
 //   Coin Scarab    a black beetle under a shell of banded coin, two dim amber eyes. Its tell is the
 //                  only tall shape it makes: reared on its back legs, the shell split open.
 // Rims catch a little light so both read on the dark vault floors.
+import { figure, ramp, turn } from "./foe-kit.js";
 import { BAILIFF, SCARAB, flailBox } from "./vault-actors.js";
 
 const FLASH = [0.95, 0.93, 1.0];
 const INK = [0.07, 0.06, 0.10], CLOTH = [0.14, 0.12, 0.20], CLOTH_LIT = [0.26, 0.23, 0.34];
 const BRASS = [0.60, 0.46, 0.22], BRASS_LIT = [0.90, 0.74, 0.40], BRASS_DARK = [0.32, 0.23, 0.10];
 const COIN = [0.74, 0.56, 0.24], COIN_LIT = [0.98, 0.84, 0.48], COIN_DARK = [0.40, 0.28, 0.10];
+const V_CLOTH = ramp([0.055, 0.05, 0.09], [0.105, 0.095, 0.16], [0.165, 0.15, 0.24], [0.27, 0.245, 0.37]);
+const V_IRON = ramp([0.12, 0.10, 0.155], [0.20, 0.175, 0.25], [0.30, 0.265, 0.36], [0.40, 0.36, 0.46], [0.56, 0.51, 0.62]);
+const V_BRASS = ramp([0.26, 0.18, 0.08], [0.42, 0.30, 0.13], [0.58, 0.43, 0.20], [0.74, 0.57, 0.28], [0.94, 0.78, 0.44]);
+const V_COIN = ramp([0.27, 0.175, 0.07], [0.42, 0.29, 0.11], [0.58, 0.425, 0.17], [0.72, 0.545, 0.235], [0.88, 0.70, 0.35], [1.0, 0.88, 0.56]);
+const V_SHELL = ramp([0.045, 0.04, 0.07], [0.095, 0.085, 0.14], [0.17, 0.155, 0.235], [0.30, 0.275, 0.38]);
 const IRON = [0.24, 0.23, 0.30], GLINT = [1.0, 0.92, 0.66], EYE = [0.86, 0.52, 0.18];
 
 // Facing-aware pixel runs: dx forward of the centre, h up from the feet.
@@ -40,9 +46,11 @@ export function drawBailiff(rect, a) {
 
   // The flail: a haft from the fist, an iron chain, a spiked ball of fused coin.
   const ball = (bx, bh, lit = 0) => {
-    disc(bx, bh, 4, COIN_DARK, M(0.2)); disc(bx, bh, 3, COIN, M(0.3 + lit));
-    px(bx - 1, bh + 2, 2, COIN_LIT, M(0.5 + lit));
-    for (const [sx, sh] of [[0, 6], [5, 2], [-5, 1], [3, -5], [-4, -4]]) px(bx + sx, bh + sh, 1, BRASS_LIT, M(0.4 + lit));
+    // Coins fused in a ball: lit from above, notched where their edges stand out.
+    const b = figure(), cx = Math.round(bx), ch = Math.round(bh);
+    b.ell(cx, ch, 5, 5, V_COIN, { pat: (u, v, i) => ((Math.round(u * 5) * 3 + Math.round(v * 5) * 5 + 40) % 7 === 0 ? 0 : lit ? [V_COIN[Math.min(5, i + 1)][0], V_COIN[i][1] + lit] : i) });
+    for (const [q, r] of [[0, 6], [6, 1], [-6, 1], [4, -4], [-4, -4], [4, 5], [-4, 5]]) b.dot(cx + q, ch + r, BRASS_LIT, 0.4 + lit);
+    b.outline(); b.clip(0); b.flush(rect, Math.round(a.x), Math.round(a.feet), a.face, 0.1498, flash);
   };
   const chain = (x0, h0, x1, h1) => { const n = Math.ceil(Math.hypot(x1 - x0, h1 - h0) / 3); for (let i = 1; i < n; i++) px(Math.round(x0 + (x1 - x0) * i / n), Math.round(h0 + (h1 - h0) * i / n), 1, IRON, M(0.15), 2); };
   let fist, ballAt;
@@ -63,42 +71,38 @@ export function drawBailiff(rect, a) {
     ballAt = [-9, 5 + walk];
   }
 
-  // Behind the body: the shield swung back while open.
-  const shield = (cx, ch, r, tilt) => {
-    disc(cx, ch, r, BRASS_DARK, M(0.12)); disc(cx, ch, r - 1, BRASS, M(0.25));
-    for (let y = -r + 2; y <= r - 2; y += 2) px(cx - r + 2 + Math.abs(y) / 3, ch + y, 1, BRASS_LIT, M(0.35));
-    disc(cx + tilt, ch, 3, BRASS_LIT, M(0.45)); px(cx + tilt, ch, 1, BRASS_DARK, m);
-    for (let i = 0; i < 6; i++) { const ang = i * Math.PI / 3; px(cx + Math.round(Math.cos(ang) * (r - 3)), ch + Math.round(Math.sin(ang) * (r - 3)), 1, BRASS_DARK, m); }
+  // The great coin: seen a little from the side, so its edge shows and the guard behind it does too. Milled rim, a
+  // worn crown struck in the middle, a ring of old lettering.
+  const g = figure();
+  const shield = (cx, ch, rx, ry, back = false) => {
+    g.ell(cx - (back ? -2 : 2), ch, rx, ry, V_COIN.slice(0, 2), { pat: (u, v) => (Math.round(v * ry * 2) % 2 ? 0 : 1) });   // its edge
+    g.ell(cx, ch, rx, ry, V_COIN, { pat: (u, v, i) => { const d = Math.hypot(u, v); if (back) return d > 0.86 ? 3 : Math.abs(u) < 0.12 || Math.abs(v) < 0.1 ? 0 : 1; if (d > 0.88) return u + v > 0 ? 5 : 3; if (d > 0.78) return 0; if (d > 0.6) return Math.floor((Math.atan2(v, u) + 4) * 7) % 3 ? 2 : 1; return d > 0.53 ? 1 : Math.max(2, i); } });
+    if (back) { g.ell(cx, ch, 2, 2.4, V_IRON); return; }
+    for (const [dx, dh, w] of [[-3, -3, 7], [-3, -2, 7], [-3, 0, 1], [0, 0, 1], [3, 0, 1], [-3, -1, 7], [-3, 1, 1], [0, 1, 1], [3, 1, 1], [0, 2, 1]]) g.dot(cx + dx, ch + dh, COIN_DARK, 0.1, w);
+    g.dot(cx - rx * 0.1, ch + ry * 0.68, GLINT, 0.6, 3);
   };
-  if (open) shield(-12, 18 + bent, 11, -2);
-
-  // Legs and body: ledger-black cloth over a brass-plated trunk.
-  for (const [lx, lift] of [[-5, walk], [2, 1 - walk]]) { px(lx, 10 + lift, 4, CLOTH, m, 9); px(lx - 1, 2 + lift, 6, BRASS_DARK, m, 2); px(lx - 1, 2 + lift, 6, BRASS, M(0.15)); }
-  const trunk = (dx, h, w, rows) => { px(dx, h, w, CLOTH, m, rows); px(dx, h, 1, INK, m, rows); px(dx + w - 1, h, 1, CLOTH_LIT, M(0.1), rows); };
-  trunk(-7 + bent, 28 - bent, 15, 18);
-  for (let h = 26 - bent; h > 12; h -= 4) px(-6 + bent, h, 13, BRASS_DARK, m);                    // brass bands
-  px(-8 + bent, 14, 17, BRASS, M(0.15), 2);                                                      // belt
-  // Pauldrons and the helm: a dull-brass bucket, its visor an unlit coin slot with a brass lip.
-  disc(-6 + bent, 28 - bent, 4, BRASS, M(0.25)); disc(7 + bent, 28 - bent, 4, BRASS, M(0.25));
-  px(6 + bent, 31 - bent, 2, BRASS_LIT, M(0.4));
-  // A rounded bucket, its face plate darker, the slot standing clear above the shield's rim.
-  const hx = -6 + bent * 2, hh = 41 - bent * 2;
-  for (let r = 0; r < 12; r++) {
-    // An iron bucket (only its rim and the slot's lip are brass), rounded at both ends.
-    const inset = r <= 1 ? 2 - r : r >= 9 ? r - 8 : 0, w = 14 - inset * 2;
-    px(hx + inset, hh - r, w, INK, m);
-    if (w > 2) px(hx + inset + 1, hh - r, w - 2, r > 1 && r < 9 ? IRON : CLOTH, M(0.15));
-    if (w > 4) px(hx + inset + w - 2, hh - r, 1, CLOTH_LIT, M(0.25));                             // lit front edge
-  }
-  px(hx + 7, hh - 2, 6, BRASS_DARK, m, 8);                                                       // the face plate
-  px(hx + 6, hh - 3, 8, BRASS_LIT, M(0.35));                                                     // the slot's lip
-  px(hx + 7, hh - 4, 6, INK, m, 2);                                                              // the coin slot, unlit
-  px(hx - 1, hh - 1, 16, BRASS_LIT, M(0.3));                                                     // the rim
-  px(hx + 1, hh - 3, 2, BRASS_DARK, m, 6);
+  if (open) shield(-12 + bent, 19 - bent, 8, 11, true);
+  // Legs: ledger-black hose, brass sabatons. A short, heavy step.
+  for (const [lx, k] of [[5, 1], [-5, 0]]) { const lift = walk === k && a.b.vx ? 1.6 : 0, fx = lx + (open ? Math.sign(lx) * 2 : 0); g.limb([lx * 0.8, 12], [fx, 4 + lift], 3, 2.6, V_CLOTH); g.poly([[fx - 3, lift], [fx - 3, 3 + lift], [fx + 1, 4 + lift], [fx + 5, 1.6 + lift], [fx + 5, lift]], V_BRASS); }
+  // A long black coat, split at the hem, belted in brass, a chain of office across it.
+  const B = (x, h) => [x + bent * Math.min(1, h / 26), h - bent * Math.min(1, h / 26)];
+  g.poly([B(-8, 29), B(8, 29), B(9, 15), [9, 7], [3, 6], [1, 10], [-2, 6], [-9, 7], B(-8, 15)], V_CLOTH, (k, h, x) => (Math.abs(k - 0.55) < 0.05 ? 0 : (x + 20) % 5 === 0 && h < 15 ? 0 : k > 0.82 ? 3 : k < 0.16 ? 1 : 2));
+  g.poly([B(-8.5, 16), B(8.5, 16), B(8.5, 14), B(-8.5, 14)], V_BRASS, k => (k > 0.6 ? 4 : 2)); g.dot(...B(1, 17), COIN_LIT, 0.4, 3, 4);
+  for (let k = -5; k <= 6; k++) g.dot(...B(k, 24 - 3 * Math.sin((k + 5) / 11 * Math.PI)), k % 2 ? BRASS_LIT : BRASS_DARK, 0.2);
+  for (const q of [8, -7]) { g.ell(...B(q, 25), 4.2, 3, V_IRON); g.ell(...B(q, 28), 4.8, 4, V_IRON, { pat: (u, v, i) => (v < -0.5 ? V_BRASS[3] : i) }); }
+  // The helm: a great iron bucket with a dented cheek, a heavy brass brow that overhangs it, and an unlit coin slot.
+  const H = (x, h) => [x + bent * 2, h - bent * 2 + (walk ? -0.5 : 0)];
+  g.poly([H(-6, 28), H(5, 27), H(8, 30), H(8.5, 40), H(-6.5, 40), H(-7, 32)], V_IRON, (k, h) => (k < 0.12 ? 0 : k < 0.3 ? 1 : k > 0.66 && k < 0.84 ? 4 : k > 0.93 ? 2 : (h * 3 + Math.round(k * 14)) % 11 === 0 ? 1 : 2));
+  g.poly([H(-8, 39), H(10, 39), H(9.5, 42), H(-7.5, 42)], V_BRASS, (k, h) => (h >= H(0, 42)[1] - 0.5 ? 4 : k < 0.15 ? 1 : 3)); g.poly([H(-8.5, 36.5), H(-6, 36.5), H(-6, 39), H(-8.5, 39)], V_BRASS);
+  const [sx, sh] = H(1, 36); g.dot(sx - 1, sh + 1, BRASS_LIT, 0.4, 9); g.dot(sx - 1, sh, INK, 0, 9, 3); g.dot(sx - 1, sh - 3, BRASS_DARK, 0.1, 9);
+  for (const k of [0, 3, 6]) g.dot(sx + k, sh - 5, INK, 0, 1, 2);                                   // breaths
+  g.rim([0.52, 0.47, 0.60], 0.18, (x, h) => h > 8 && h < 39);
+  g.outline(); g.clip(0); g.flush(rect, Math.round(a.x), Math.round(a.feet), a.face, 0.1505, flash);
 
   // Arm and flail.
-  line(2 + bent, 27 - bent, fist[0], fist[1], CLOTH, m, 3);
-  px(fist[0] - 1, fist[1] + 1, 4, BRASS_DARK, m, 3);
+  const arm = figure(), sl = [open ? 7 + bent : -6, 26 - bent], eb = [(sl[0] + fist[0]) / 2 + (st === "tell" ? -3 : 2), (sl[1] + fist[1]) / 2 - 2];
+  arm.limb(sl, eb, 2.8, 2.4, V_CLOTH); arm.limb(eb, fist, 2.4, 2, V_CLOTH); arm.ell(...eb, 2.4, 2.4, V_IRON); arm.ell(...fist, 2.7, 2.6, V_BRASS);
+  arm.outline(); arm.flush(rect, Math.round(a.x), Math.round(a.feet), a.face, 0.1502, flash);
   const haft = [fist[0] + Math.sign(ballAt[0] - fist[0]) * 3, fist[1] + Math.sign(ballAt[1] - fist[1]) * 3];
   line(fist[0], fist[1], haft[0], haft[1], BRASS_DARK, m, 2);
   chain(haft[0], haft[1], ballAt[0], ballAt[1]);
@@ -110,8 +114,10 @@ export function drawBailiff(rect, a) {
 
   // In front: the great coin shield on guard. A turned blow rings white across its face.
   if (!open) {
-    shield(9, 21 + walk, 13, 2);
-    if (a.ward > 0) for (let i = -6; i <= 6; i++) px(14 + Math.round(Math.abs(i) * 0.3), 21 + i, 1, GLINT, M(0.4 + a.ward * 0.08));
+    const front = figure(), body = g.ell, spot = g.dot;
+    g.ell = front.ell; g.dot = front.dot; shield(12, 18 + walk, 8.5, 13); g.ell = body; g.dot = spot;
+    front.outline(); front.clip(0); front.flush(rect, Math.round(a.x), Math.round(a.feet), a.face, 0.149, flash);
+    if (a.ward > 0) for (let i = -6; i <= 6; i++) px(19 - Math.round(Math.abs(i) * 0.3), 18 + i, 1, GLINT, { z: 0.1485, e: 0.4 + a.ward * 0.08 });
   }
 }
 
@@ -122,79 +128,58 @@ export function drawScarab(rect, a) {
   const st = a.state ?? "patrol", t = a.timer, flash = a.flash > 0 || !a.alive;
   const { px, line, disc } = pen(rect, a, flash);
   const m = { z: 0.15 }, M = e => ({ z: 0.15, e });
-  // Three legs a side, black, jointed; they scuttle in alternation (fast while rolling).
-  const legs = (hip, sway, up = false) => {
-    for (const [i, lx] of [[0, -7], [1, -1], [2, 5]]) {
-      const k = (Math.floor(a.age / (st === "roll" ? 2 : 5)) + i) % 2;
-      if (up) { line(lx, hip, lx + (k ? 3 : -2), hip + 4, INK, m, 2); line(lx + (k ? 3 : -2), hip + 4, lx + (k ? 2 : -3), hip + 8, INK, m); }
-      else { const fx = lx + sway + (k ? 3 : -2); line(lx, hip, lx + (k ? 1 : -1) + sway, hip + 3, INK, m, 2); line(lx + (k ? 1 : -1) + sway, hip + 3, fx, 0, INK, m); px(fx - 1, 1, 3, CLOTH_LIT, m); }
-    }
+  const g = figure(), rate = st === "roll" ? 2 : 5;
+  const lay = z => { g.outline(); g.clip(0); g.flush(rect, Math.round(a.x), Math.round(a.feet), a.face, z, flash); };
+  // The shell: coins lapped like slates, each row a course of round edges, dark where one tucks under the next.
+  const coins = (rx, ry, slide = 0, hot = 0) => (u, v, i) => {
+    const row = Math.floor((v * ry + 20) / 3), col = u * rx + (row % 2) * 2 + slide + 40, k = ((col % 4) + 4) % 4, low = ((v * ry + 20) % 3) < 1;
+    const s = low ? (k < 1 ? 0 : 1) : k < 0.8 ? i - 1 : i + (((v * ry + 20) % 3) >= 2 ? 1 : 0), q = V_COIN[Math.max(0, Math.min(5, s))];
+    return hot && s >= 4 ? [q[0], q[1] + hot] : q;
   };
-  // The shell: bands of coin, each lit along its upper edge, its crown catching the light.
-  const shell = (cx, ch, w, h, open = 0) => {
-    for (let y = 0; y < h; y++) {
-      const k = y / h, hw = Math.round(w / 2 * Math.sqrt(1 - k * k)), band = y % 3, col = band === 0 ? COIN_DARK : band === 2 ? COIN_LIT : COIN;
-      const mat = M(band === 2 ? 0.42 : 0.25);
-      if (open) {
-        const gap = Math.round(open * (2 + y * 0.6));
-        px(cx - hw - gap, ch + y, hw, col, mat); px(cx + gap + 1, ch + y, hw, col, mat);
-      } else px(cx - hw, ch + y, hw * 2 + 1, col, mat);
-    }
-    px(cx - Math.round(w / 2) - 1, ch, w + 3, COIN_DARK, m);                                        // the rim
-    if (!open) for (const dx of [-4, 1, 6]) px(cx + dx, ch + h - 3, 1, GLINT, M(0.5));                // coin-face glints
+  const leg = (hip, knee, foot) => { g.limb(hip, knee, 1.3, 1, V_SHELL); g.limb(knee, foot, 1, 0.7, V_SHELL); };
+  // The head: a black plate with a short forked horn, feelers, and two dim eyes.
+  const head = (hx, hh, tilt = 0) => {
+    const T = (x, h) => turn([hx + x, hh + h], [hx, hh], tilt);
+    g.ell(hx, hh, 4.2, 3.6, V_SHELL); g.limb(T(3, 0), T(6, 2.5), 1.2, 0.8, V_SHELL); g.limb(T(6, 2.5), T(6.5, 5), 0.8, 0.5, V_SHELL); g.limb(T(3, -2), T(5.5, -2.5), 0.9, 0.5, V_SHELL);
+    g.dot(...T(1, 1), EYE, 0.6); g.dot(...T(3, 1), EYE, 0.6);
   };
-  const head = (hx, hh) => { disc(hx, hh, 4, INK, m); px(hx + 1, hh + 1, 1, EYE, M(0.55)); px(hx + 3, hh + 1, 1, EYE, M(0.55)); px(hx + 4, hh - 1, 2, INK, m); };
-
   if (st === "tell") {
-    // Reared on its back legs, pivoting up over 10 ticks about its hind end: the only tall shape it
-    // makes. The whole beetle turns as one; the shell's two halves part along the middle as wing
-    // cases lifting from the shoulder, each still joined to the body, coin glinting in the gap.
-    const r = Math.min(1, t / 10), tilt = r * 1.05, c = Math.cos(tilt), s = Math.sin(tilt);
-    const at = (u, v) => [Math.round(-9 + (u + 9) * c - v * s), Math.round((u + 9) * s + v * c)];
-    for (const lx of [-9, -6]) { line(lx, 5, lx - 2, 0, INK, m, 2); px(lx - 3, 1, 3, CLOTH_LIT, m); }  // the hind legs it stands on
-    for (let u = -9; u <= 9; u++) for (let v = 3; v <= 7; v++) { const [bx, bh] = at(u, v); px(bx, bh, 1, INK, m); } // the body
-    for (let u = -10; u <= 10; u++) {
-      const top = Math.round(10 * Math.sqrt(1 - (u / 11) ** 2)), part = Math.round(r * 6 * (1 - Math.abs(u) / 11));
-      for (let v = 5; v <= 5 + top; v++) {
-        const band = (v - 5) % 3, split = v > 5 + top - part - 1 && v > 7;          // the parting seam along its crown
-        const [bx, bh] = at(u, v + (split ? part : 0));
-        if (split && v === 5 + top - part) for (let k = 0; k < part; k++) { const [gx, gh] = at(u, v + k); px(gx, gh, 1, INK, m); } // the dark body in the gap
-        px(bx, bh, 1, split && v === 5 + top ? GLINT : band === 0 ? COIN_DARK : band === 2 ? COIN_LIT : COIN, M(split ? 0.8 : band === 2 ? 0.42 : 0.25));
-      }
+    // Rears about its hind feet over ten ticks: the ridged belly to the Vessel, the shell split from the shoulder and
+    // thrown open behind like two lids, hoarded coin bright in the gap. The only tall shape it makes.
+    const r = Math.min(1, t / 10), tilt = r * 1.05, T = (x, h) => turn([x, h], [-8, 4], tilt), shake = t > 16 ? Math.sin(t * 1.1) * 0.03 : 0;
+    leg(T(-7, 5), [-11, 5], [-10, 0]); leg(T(-4, 5), [-4, 5], [-3, 0]);
+    // The far lid, then the near, hinged at the shoulder.
+    for (const [open, R, dim] of [[0.95 * r + shake, V_COIN.slice(0, 4), 1], [0.42 * r - shake, V_COIN, 0]]) {
+      const hinge = T(7, 8), mid = turn(T(-3, 10), hinge, -open);
+      g.ell(...mid, 10.5, 4.6, R, { rot: tilt - open, pat: dim ? (u, v, i) => (Math.round(u * 10.5 + 30) % 3 === 0 ? 0 : v < -0.4 ? 0 : i) : coins(10.5, 4.6, 0, 0.35) });
+      if (!dim) for (let k = 0; k < 7; k++) { const q = turn(T(-10 + k * 2.4, 6.4), hinge, -open * 0.45); if (r > 0.6) g.dot(...q, k % 2 ? COIN_LIT : COIN, 0.5 + 0.02 * t); }
     }
-    const [hx, hh] = at(13, 6); head(hx, hh);
-    for (const [i, u] of [[0, 2], [1, 7]]) { const [ax, ah] = at(u, 3); line(ax, ah, ax + 4 + i * 2, ah - 4 + ((t >> 2) + i) % 2 * 3, INK, m, 2); }
-    if (t > SCARAB.tell - 10) { const g = 2 + ((t >> 1) % 2); px(hx + 3 - g, hh + 6, g * 2 + 1, GLINT, M(1.0)); for (let i = -g; i <= g; i++) px(hx + 3, hh + 6 + i, 1, GLINT, M(1.0)); }
+    g.ell(...T(-1, 6), 9.5, 3.8, V_SHELL, { rot: tilt, pat: (u, v, i) => (v < 0.15 && Math.round(u * 9.5 + 30) % 3 === 0 ? 3 : i) });   // the ridged belly
+    const [hx, hh] = T(11, 6); head(hx, hh, tilt * 0.35);
+    for (const [k, u] of [[0, 1], [1, 5], [2, 8]]) { const p = T(u, 3), w = Math.sin(t * 0.5 + k * 2) * 1.5; leg(p, [p[0] + 4, p[1] + 1 + w * 0.4], [p[0] + 6, p[1] - 3 + w]); }
+    lay(0.15);
+    if (t > SCARAB.tell - 10) { const q = 2 + ((t >> 1) % 2), z = { z: 0.149, e: 1.0 }; px(Math.round(hx) + 4 - q, Math.round(hh) + 7, q * 2 + 1, GLINT, z); for (let i = -q; i <= q; i++) px(Math.round(hx) + 4, Math.round(hh) + 7 + i, 1, GLINT, z); }
   } else if (st === "skid" || st === "right") {
-    // On its back, the shell against the floor, legs pawing the air; it rocks as it slides.
-    const wob = st === "skid" ? Math.round(Math.sin(t * 0.5) * 1.5) : 0, rise = st === "right" ? Math.round(6 * Math.min(1, Math.max(0, t - 1) / (SCARAB.right - 1))) : 0;
-    // Upside down the shell is a bowl: narrow where it rests on the floor, widest under the belly.
-    for (let y = 0; y < 9; y++) {
-      const hw = Math.round(10 * Math.sqrt(1 - ((8 - y) / 9) ** 2)), band = y % 3;
-      px(-hw + wob, 1 + y + rise, hw * 2 + 1, band === 0 ? COIN_DARK : band === 2 ? COIN_LIT : COIN, M(band === 2 ? 0.42 : 0.25));
-    }
-    px(-8 + wob, 10 + rise, 17, INK, m, 3);                                                         // its belly
-    legs(12 + rise, 0, true);
-    head(11 + wob, 4 + rise);
+    // On its back, the shell rocking on the floor like a bowl, its legs pawing the air.
+    const rock = st === "skid" ? Math.sin(t * 0.5) * 0.10 : 0, k = st === "right" ? Math.min(1, Math.max(0, t - 1) / (SCARAB.right - 1)) : 0, up = 5 * k;
+    g.ell(0, 8 + up, 11, 8, V_COIN, { rot: rock + k * 0.5, pat: (u, v, i) => (v > 0.12 ? null : coins(11, 8)(u, v, i + 1)) });
+    g.ell(0, 9.5 + up, 9, 2.8, V_SHELL, { rot: rock, pat: (u, v, i) => (Math.round(u * 9 + 30) % 3 === 0 ? 3 : i) });
+    for (const [i, x] of [[0, -6], [1, -1], [2, 4]]) { const w = Math.sin(a.age * 0.45 + i * 2.1) * 2.5; leg([x, 11 + up], [x + 2 + w * 0.5, 15 + up], [x + 1 + w, 18 + up]); }
+    head(11, 7 + up, -0.6); lay(0.15);
     if (st === "skid" && t < 16) for (let k = 0; k < 3; k++) px(-14 - k * 5, 1 + (k % 2), 2, COIN_LIT, M(0.5));
+  } else if (st === "roll") {
+    // Tucked: head and legs drawn in, a wheel of coin, its courses streaming round it.
+    for (const x of [-6, 0, 5]) g.dot(x, 1, INK, 0, 3, 2);
+    g.ell(-1, 7, 11.5, 7, V_COIN, { pat: (u, v, i) => { const an = Math.atan2(v, u) - a.age * 0.5, d = Math.hypot(u, v); return d > 0.9 ? 1 : Math.floor((an + d * 1.5 + 60) * 2.2) % 3 === 0 ? 0 : (Math.floor(d * 5) % 2 ? i : i + 1); } });
+    g.ell(10, 5, 2.6, 2.8, V_SHELL); g.dot(11, 6, EYE, 0.6); lay(0.15);
+    for (let k = 0; k < 4; k++) { px(-16 - k * 5, 5 + k * 2, 7 - k, COIN_DARK, M(0.3 - k * 0.05)); if (k % 2) px(-18 - k * 5, 3 + k, 1, COIN_LIT, M(0.5)); }
   } else {
-    const roll = st === "roll", bob = !roll && a.b.vx ? Math.floor(a.age / 6) % 2 : 0;
-    if (roll) {
-      // Tucked and low: legs drawn in, the shell 3 px lower, its bands sliding round as it spins.
-      for (const lx of [-6, 0, 5]) px(lx, 2, 3, INK, m, 2);
-      for (let y = 0; y < 9; y++) {
-        const k = y / 9, hw = Math.round(10 * Math.sqrt(1 - k * k)), band = (y + (a.age >> 1)) % 3;
-        px(-2 - hw, 2 + y, hw * 2 + 1, band === 0 ? COIN_DARK : band === 2 ? COIN_LIT : COIN, M(band === 2 ? 0.45 : 0.25));
-      }
-      px(-13, 2, 23, INK, m);
-      head(9, 4);
-    } else {
-      legs(6, 0);
-      shell(-2, 4 + bob, 20, 10);
-      px(-13, 4 + bob, 23, INK, m);                                                                   // a dark line under the shell
-      head(10, 6 + bob);
-    }
-    if (roll) for (let k = 0; k < 4; k++) { px(-16 - k * 5, 5 + k * 2, 7 - k, COIN_DARK, M(0.3 - k * 0.05)); if (k % 2) px(-18 - k * 5, 3 + k, 1, COIN_LIT, M(0.5)); }
+    // The scuttle: legs in two sets of three, the shell riding level, the head bobbing a beat behind.
+    const go = a.b.vx ? 1 : 0, bob = go ? Math.floor(a.age / 6) % 2 : 0;
+    for (const [i, x] of [[0, -8], [1, -1], [2, 6]]) { const w = go ? Math.sin(a.age / rate * Math.PI * 0.5 + i * Math.PI) : 0.3 * (i - 1); leg([x, 5], [x + w * 1.5 + (i - 1) * 2, 5.5 + Math.max(0, w)], [x + w * 3 + (i - 1) * 3, 0.4 + Math.max(0, w) * 1.5]); }
+    head(11, 6 + (go ? 1 - bob : 0) * 0.7);
+    g.ell(-2, 5 + bob, 11.5, 9.5, V_COIN, { pat: (u, v, i) => (v < -0.12 ? null : v < 0 ? V_SHELL[1] : Math.abs(u - 0.62 + v * 0.35) < 0.06 ? 0 : coins(11.5, 9.5)(u, v, i)) });
+    lay(0.15);
   }
 }
 

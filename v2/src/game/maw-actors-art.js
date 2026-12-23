@@ -11,7 +11,8 @@ import { canvas, line } from "./sanctum-actors-art.js";
 const BONE = [0.84, 0.75, 0.54], BONE_LIT = [1.0, 0.93, 0.70], BONE_DARK = [0.50, 0.42, 0.36], HOLLOW = [0.13, 0.09, 0.17], THROAT = [0.05, 0.03, 0.07];
 const INK = [0.05, 0.03, 0.07];
 const TALLOW = [0.56, 0.44, 0.22], TALLOW_DARK = [0.38, 0.29, 0.18];
-const SOOT = [0.17, 0.12, 0.19], SOOT_LIT = [0.58, 0.49, 0.58], SOOT_DARK = [0.10, 0.07, 0.15], RING = [0.96, 0.87, 0.68], RING_DARK = [0.50, 0.44, 0.44];
+const SOOT = [0.19, 0.135, 0.215], SOOT_LIT = [0.58, 0.49, 0.58], SOOT_DARK = [0.10, 0.07, 0.15], RING = [0.96, 0.87, 0.68], RING_DARK = [0.50, 0.44, 0.44];
+const RING_MID = [0.80, 0.71, 0.59], LEECH_WET = [0.80, 0.74, 0.86], BELLY = [0.36, 0.28, 0.33], GUM = [0.34, 0.10, 0.15];
 const WATER = [0.13, 0.13, 0.26], SHEEN = [0.44, 0.46, 0.68], SPLASH = [0.70, 0.72, 0.90];
 const clamp = t => Math.max(0, Math.min(1, t)), ease = t => t * t * (3 - 2 * t), mix = (a, b, t) => a + (b - a) * t;
 const hash = n => { const s = Math.sin(n * 127.1) * 43758.5; return s - Math.floor(s); };
@@ -176,24 +177,26 @@ export function drawCisternLeech(rect, a, tick = a.age) {
   // A soot body, round, thickest at the shoulder, in thin rings along its length.
   let run = 0;
   const along = pts.map((q, i) => (run += i ? Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0));
-  const put = (i, col, r0, r1) => {
-    const [x, h] = pts[i], [ux, uh] = [pts[Math.min(last, i + 1)][0] - pts[Math.max(0, i - 1)][0], pts[Math.min(last, i + 1)][1] - pts[Math.max(0, i - 1)][1]], l = Math.hypot(ux, uh) || 1;
+  const put = (i, col, r0, r1, by = 1) => {
+    const [x, h] = pts[i], [ux, uh] = [pts[Math.min(last, i + by)][0] - pts[Math.max(0, i - by)][0], pts[Math.min(last, i + by)][1] - pts[Math.max(0, i - by)][1]], l = Math.hypot(ux, uh) || 1;
     for (let r = r0; r <= r1; r += 0.5) { const nx = -uh / l * r, nh = ux / l * r; if (h + nh > 0.4) cv.set(x + nx, h + nh, ...col(r, nh)); }
   };
-  const wide = i => 3.9 + (st === "tell" ? 0.9 * Math.sin(clamp((along[i] - run + 14) / 14) * Math.PI) : 0);
-  pts.forEach((_, i) => { const w = wide(i); put(i, (r, nh) => (nh > w * 0.5 || (Math.abs(nh) < 1 && r > w * 0.6) ? [SOOT_LIT, 0.24] : nh < -w * 0.4 ? [SOOT_DARK, 0.05] : [SOOT, 0.12]), -w, w); });
-  for (let d = 7; d < run - 6; d += 9) { const i = along.findIndex(v => v >= d); put(i, (r, nh) => [nh < -1.4 ? RING_DARK : RING, 0.32], -wide(i), wide(i)); }
+  // Bands swell between the rings; wet along the back, pale and creased under the belly; it breathes down its length.
+  const wide = i => 4.5 + 0.55 * Math.sin((along[i] % 6) / 6 * Math.PI) + 0.35 * Math.sin(tick * 0.09 - along[i] * 0.25) + (st === "tell" ? 1.0 * Math.sin(clamp((along[i] - run + 14) / 14) * Math.PI) : 0) - 1.1 * clamp((along[i] - run + 4) / 4);
+  pts.forEach((_, i) => { const w = wide(i), wet = (Math.floor(along[i]) + 2) % 6 < 3; put(i, (r, nh) => { const u = nh / w, v = r / w; return u > 0.62 && wet ? [LEECH_WET, 0.45] : u > 0.35 || (Math.abs(nh) < 1 && v > 0.55) ? [SOOT_LIT, 0.22] : u < -0.55 ? [BELLY, 0.12] : u < -0.2 || v < -0.6 ? [SOOT_DARK, 0.05] : [SOOT, 0.12]; }, -w, w); });
+  for (let d = 5; d < run - 4; d += st === "tell" ? 8 : 7) { const i = along.findIndex(v => v >= d), w = wide(i) + 0.6; put(i, (r, nh) => [nh > w * 0.45 ? RING : nh < -w * 0.4 ? RING_DARK : RING_MID, nh > w * 0.45 ? 0.42 : 0.3], -w, w, 9); }
   const [hx, hh] = pts[last], bite = st === "lunge" || (st === "spent" && t < 10);
   if (bite) {
-    // The mouth in profile: a round lip flared to a flat funnel, a ring of small teeth, black within. No jaw, no eye.
-    const wideNow = st === "spent" ? 5 - t * 0.2 : 5;
-    for (let x = 0; x <= 5; x++) { const r = 3.4 + (wideNow - 3.4) * (x / 5); for (let v = -Math.ceil(r); v <= r; v++) if (Math.abs(v) <= r && hh + v > 0.4) cv.set(hx + x, hh + v, x === 5 ? (Math.abs(v) > r - 1.4 ? RING : THROAT) : v > r - 1.5 ? SOOT_LIT : SOOT, x === 5 && Math.abs(v) > r - 1.4 ? 0.24 : 0.08); }
-    for (const v of [-3, -1, 1, 3]) cv.set(hx + 6, hh + v, RING, 0.3);
+    // The mouth in profile: a round lip flared to a flat funnel, two rings of hooked teeth, wet red-black within. No jaw, no eye.
+    const wideNow = st === "spent" ? 6 - t * 0.25 : 6;
+    for (let x = 0; x <= 5; x++) { const r = 3.4 + (wideNow - 3.4) * (x / 5) ** 0.8; for (let v = -Math.ceil(r); v <= r; v++) if (Math.abs(v) <= r && hh + v > 0.4) { const lip = Math.abs(v) > r - 1.4; cv.set(hx + x, hh + v, x >= 4 ? (lip ? (v > 0 ? LEECH_WET : SOOT_LIT) : x === 4 && Math.abs(v) > r - 3 ? GUM : THROAT) : v > r - 1.5 ? SOOT_LIT : v < -r + 1.5 ? BELLY : SOOT, x >= 4 && lip ? 0.3 : 0.1); } }
+    for (let v = -Math.round(wideNow - 2); v <= wideNow - 2; v += 2) if (hh + v > 0.4) { cv.set(hx + 5, hh + v, RING, 0.35); cv.set(hx + 6, hh + v, RING, 0.42); }
+    for (const v of [-1, 1]) if (hh + v > 0.4) cv.set(hx + 4, hh + v, RING_DARK, 0.2);
   } else {
-    // Shut to a blunt point, puckered.
+    // Shut: the lip gathered to a blunt bud, creased all round.
     const nose = st === "tell" ? [5, -1] : [4, -0.5];
-    line([hx, hh], [hx + nose[0], hh + nose[1]], (x, h, k) => { const r = 3.2 * (1 - k * 0.55); for (let v = -r; v <= r; v += 0.5) if (h + v > 0.4) cv.set(x, h + v, v > r * 0.4 ? SOOT_LIT : SOOT, 0.1); });
-    cv.set(hx + nose[0] + 1, hh + nose[1], RING_DARK, 0.12); cv.set(hx + nose[0], hh + nose[1] + 1, RING_DARK, 0.12); cv.set(hx + nose[0], hh + nose[1] - 1, RING_DARK, 0.12);
+    line([hx, hh], [hx + nose[0], hh + nose[1]], (x, h, k) => { const r = 3.6 * (1 - k * 0.5); for (let v = -r; v <= r; v += 0.5) if (h + v > 0.4) cv.set(x, h + v, v > r * 0.55 ? LEECH_WET : v > 0 ? SOOT_LIT : v < -r * 0.5 ? SOOT_DARK : SOOT, v > r * 0.55 ? 0.35 : 0.1); });
+    for (const [dx, dh] of [[1, 0], [0, 2], [0, -2], [-1, 1], [-1, -1]]) cv.set(hx + nose[0] + dx, hh + nose[1] + dh, dx > 0 ? GUM : RING_DARK, 0.2);
   }
   const shiver = (a.ward ?? 0) > 3 ? (a.ward % 2 ? 1 : -1) : 0;
   cv.outline(); cv.clip(1); cv.flush(rect, x0 + shiver, F, a.face, 0.150, flash); glint(rect, a, 6, 16, RING);
