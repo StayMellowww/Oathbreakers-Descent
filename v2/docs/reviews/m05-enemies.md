@@ -1,6 +1,6 @@
 # The regular enemies, redrawn (2026-12-23)
 
-**The first six await the owner's approval.** The owner asked for the enemies to have the same pass as the bosses. All of it is drawn in code from the locked references (`refs/locked/README.md`), at no FAL cost. `src/game/foe-kit.js` holds the shaded solids, limbs and plates they share.
+**The first six are approved (2026-12-23).** The owner asked for the enemies to have the same pass as the bosses. All of it is drawn in code from the locked references (`refs/locked/README.md`), at no FAL cost. `src/game/foe-kit.js` holds the shaded solids, limbs and plates they share.
 
 | Enemy | What changed |
 | --- | --- |
@@ -19,6 +19,6 @@ Pictures, before on the left of each pair: [Warden, Bailiff, Scarab](m05/enemies
 - **Verifier:** the full run passes.
 - **Not checked:** movement was judged from stills, not by hand play.
 
-## Next, if approved
+## Next
 
 Choir Sentinel, Mirror Moth and Censer Moth improved; Bell Moth, Wax Penitent and Rib Crawler touched up.
