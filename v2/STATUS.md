@@ -2,7 +2,7 @@
 
 Read this first after any context reset, then [AGENTS.md](../AGENTS.md), [PLAN](docs/PLAN.md), the [change log](logs/CHANGELOG.md) and the latest review ([Milestone 3 package](docs/reviews/m03-package.md)).
 
-**Now (2026-12-23): waiting for the owner to play the four rebuilt wings** (Quarry, Vault, Spire, Cloister; [Quarry](docs/design/QUARRY-REBUILD.md), [the other three](docs/design/WINGS-REBUILD.md)). Their layouts, thorns and moved shrines are approved for now. The machines are painted and have their own sounds, made in code, awaiting the owner's word. The owner had the branch pushed on 2026-12-23 (up to `62d9364`); later commits wait for the next push.
+**Now (2026-12-23): waiting for the owner to play the four rebuilt wings** (Quarry, Vault, Spire, Cloister; [Quarry](docs/design/QUARRY-REBUILD.md), [the other three](docs/design/WINGS-REBUILD.md)). Their layouts, thorns and moved shrines are approved for now. The machines are painted and have their own sounds, made in code; the owner approved both and had them pushed (2026-12-23). A look over the hub and the Keepers' halls for possible improvements comes next.
 
 **Next, in order:** fix what the playtest turns up; recorded sounds for the machines if wanted (a priced FAL batch, approved first); then the Windows app and demo (5.13, [review](docs/reviews/m05-release.md)), which the owner is holding, along with the Electron download.
 
