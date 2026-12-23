@@ -1115,3 +1115,4 @@
 - The owner asked for the parts that need no playtest, with packaging after the visual pass.
 - Painted the finale's skies from the locked night and dawn pictures (`sky-art.js`), finished Nehushtar's seven attacks, the stage's breaking and the seven hands. No finale jump, hit area or timing changed.
 - Fixed the hub's approved backdrop flaws; the Choir's high slab moved 32 px east ([review](../docs/reviews/m05-visual-pass.md)). Full verifier exit 0. The finale's platforms and floors are still plain.
+- The owner approved the painted skies and asked for better attacks. Redrew all seven, the ray, the breaking and the seven hands in `nehushtar-fx.js`; added `tools/nehushtar-drawn.mjs`, which checks that what hurts is drawn, and fixed two moments where it was not ([review](../docs/reviews/m05-visual-pass.md#his-attacks-second-pass)).
