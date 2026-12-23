@@ -56,5 +56,11 @@ Full verifier after the redraw: exit 0. Frame time on the RTX 4070 Ti, 400 frame
 - Pictures of twelve moments, and no console errors in the capture runs or in the Ascent and his stage opened live.
 
 ## Left
-- The platforms' and stage floors' stone, edges and undersides stay plain until the owner has played. The platforms only gained a dark outline and a brighter top edge, so they read against the painted sky.
 - No independent critic has seen this, and nobody has played it by hand.
+
+## The floors (after the owner's playtest and approval of the platforms)
+- The Ascent's floors and his stage are painted as lengths of the fallen nave: paving, a blind arcade, ivy, and broken vaulting hanging under them. What hangs is drawing only and cannot be stood on ([picture](m05/visual-pass/sheet-floors.png)).
+- The Aegis's passage is carried by piers behind the Vessel. The blade launcher is a carved face that warms before it fires, and its blades are swords.
+- The two walkers on the last stand were still grey boxes; they are small black shapes with a Sin's fire in them. The shrine, the arches between rooms and the returning Relics are finished too.
+- No shape, hit area or timing changed. Frame time of phase 3 on the RTX 4070 Ti over 300 frames: none of 25 ms or longer, CPU 95th percentile 9.3 ms, GPU 3.6 ms.
+- Full verifier after the floors: 42 sections pass.

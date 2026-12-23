@@ -1,5 +1,5 @@
 {
-  "status": "Not submitted: the FAL balance was empty on 2026-12-22. Approved up to $0.16.",
+  "status": "Generated 2026-12-22 once credit was added: four images, about $0.16. Awaiting the owner's pick.",
   "endpoint": "fal-ai/nano-banana/edit",
   "rate_usd": 0.0398,
   "inputs": [
@@ -15,5 +15,17 @@
     "b": "Paint one wide scene in exactly the pixel-art style of the first image: visible pixel grid, deep indigo, violet and charcoal with warm amber candlelight, muted wine-red banners, side-on 2D game-scene composition. The second image is a line-up of the seven champions; keep each one's costume and shape exactly and show each of the seven once, all seven clearly separate: a hooded black-armoured knight with a glowing orange visor and a great hammer; a winged woman in white and gold with a bell staff; a huge dark lizard beast with a gold bib; a hooded clockmaker in a brown apron with a key staff; a tall dark merchant with a gold spired crown and hanging scales; a slim masked spear-woman in a ragged grey cloak; a blindfolded woman in red with a crown of candles. The Archbishop is a small elderly churchman in white and gold robes and mitre, frightened and human. No demon, no blood, no gore, no text, no letters, no frame, no border. Three champions on the left and four on the right close in on the Archbishop at the centre, one arm lifted to shield himself, before a colossal closed door with light at its seam.",
     "c": "Paint one wide scene in exactly the pixel-art style of the first image: visible pixel grid, deep indigo, violet and charcoal with warm amber candlelight, muted wine-red banners, side-on 2D game-scene composition. The second image is a line-up of the seven champions; keep each one's costume and shape exactly and show each of the seven once, all seven clearly separate: a hooded black-armoured knight with a glowing orange visor and a great hammer; a winged woman in white and gold with a bell staff; a huge dark lizard beast with a gold bib; a hooded clockmaker in a brown apron with a key staff; a tall dark merchant with a gold spired crown and hanging scales; a slim masked spear-woman in a ragged grey cloak; a blindfolded woman in red with a crown of candles. The Archbishop is a small elderly churchman in white and gold robes and mitre, frightened and human. No demon, no blood, no gore, no text, no letters, no frame, no border. The seven, seen from behind as dark shapes in the foreground with bright edges, advance up a long candlelit nave toward the small bright Archbishop at his altar far away.",
     "d": "Paint one wide scene in exactly the pixel-art style of the first image: visible pixel grid, deep indigo, violet and charcoal with warm amber candlelight, muted wine-red banners, side-on 2D game-scene composition. The second image is a line-up of the seven champions; keep each one's costume and shape exactly and show each of the seven once, all seven clearly separate: a hooded black-armoured knight with a glowing orange visor and a great hammer; a winged woman in white and gold with a bell staff; a huge dark lizard beast with a gold bib; a hooded clockmaker in a brown apron with a key staff; a tall dark merchant with a gold spired crown and hanging scales; a slim masked spear-woman in a ragged grey cloak; a blindfolded woman in red with a crown of candles. The Archbishop is a small elderly churchman in white and gold robes and mitre, frightened and human. No demon, no blood, no gore, no text, no letters, no frame, no border. The seven push two colossal door leaves shut from both sides, while the small bright Archbishop reaches out through the narrowing gap of golden light between them."
+  },
+  "request_ids": {
+    "a": "01a2a10e-020b-7de1-b728-a3cdf3a1e7a8",
+    "b": "01a2a10e-01fb-7253-ad93-75a53d4a1dca",
+    "c": "01a2a10e-021d-7700-a82d-854262c5a8d6",
+    "d": "01a2a10e-02b8-7352-88b8-55eb0747d50e"
+  },
+  "seen": {
+    "a": "Obediah twice, no Midas-Vane; a black bar along the top.",
+    "b": "Aurelia twice, no Obediah; Vorag half hidden.",
+    "c": "All seven, once each. They face the viewer, not the altar; some have a thin orange outline.",
+    "d": "Obediah twice, no Ignis; set outdoors."
   }
 }

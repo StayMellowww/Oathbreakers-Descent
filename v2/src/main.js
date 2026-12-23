@@ -14,6 +14,7 @@ import { figurePlace } from "./game/npc-rig.js";
 import { PROLOGUE, Prologue, TITLE_OPTIONS } from "./game/prologue.js";
 import { menuRow, titleHtml, TITLE_H, TITLE_W } from "./game/title-art.js";
 import { BOARD, EQUIP_CHOICES, Inventory, PLACES, TABS, board, owned, stats } from "./game/inventory.js";
+import { RELIC_PAGES } from "./game/relic-pages.js";
 import { BONE, ORNAMENT, ROSE, SIN, asUrl, icon, pane, sigil, soulGlass, wards } from "./game/ui-art.js";
 import { WEAPONS } from "./game/armory.js";
 import { Saves, startFromTitle } from "./engine/storage.js";
@@ -663,7 +664,12 @@ function start() {
     renderInventory(list(inventory.tabId));
   }
 
+  // The Relic page's three candidates (?relics): 1, 2 and 3 change between them, until the owner chooses one.
+  let relicPage = null, relicsLost = Number(query.get("lost") ?? 0); // 4 shows how a page looks with three given up
+  function chooseRelicPage(id) { relicPage = RELIC_PAGES[id] ?? null; if (relicPage) PLACES.relics = relicPage.at; shownInventory.key = ""; shownInventory.tab = shownInventory.marked = -1; }
+  if (query.has("relics")) { chooseRelicPage(query.get("relics") || "a"); addEventListener("keydown", event => { const id = { Digit1: "a", Digit2: "b", Digit3: "c", Digit4: "lost" }[event.code]; if (id === "lost") { relicsLost = relicsLost ? 0 : 3; shownInventory.key = ""; if (inventory?.tabId === "relics") renderInventory(); } else if (id && inventory?.tabId === "relics") { chooseRelicPage(id); renderInventory(); } }); }
   function renderInventory(items = board(inventory.tabId, game.player.state, game.campaign)) {
+    if (relicPage && relicsLost && inventory.tabId === "relics") items = items.map((c, i) => [0, 2, 5].slice(0, relicsLost).includes(i) ? { ...c, lit: false, entry: { ...c.entry, status: "Impaled" } } : c);
     placeDialogue();
     const tab = inventory.tabId, slots = game.player.state.slots, choosing = inventory.equip, el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html) n.innerHTML = html; return n; };
     const key = items.map(c => `${c.entry.id}:${c.entry.status}`).join("|"), place = (n, x, y) => Object.assign(n.style, { left: `${x / BOARD.w * 100}%`, top: `${y / BOARD.h * 100}%` });
@@ -681,16 +687,19 @@ function start() {
       [...inventoryTabs.children].forEach((b, i) => { b.setAttribute("aria-selected", String(i === inventory.tab)); b.tabIndex = i === inventory.tab ? 0 : -1; });
       inventoryBody.setAttribute("aria-labelledby", `inventory-tab-${inventory.tab}`);
       const count = list => `${list.filter(c => c.had).length} of 7`;
-      inventoryBack.innerHTML = tab === "relics" ? `${ROSE}<div class="hub"><b>${items.filter(c => c.lit).length}</b><span>of 7 worn</span></div>`
+      const page = tab === "relics" ? relicPage : null; inventoryBox.classList.toggle("bare", Boolean(page));
+      inventoryBack.innerHTML = page ? page.back(items) : tab === "relics" ? `${ROSE}<div class="hub"><b>${items.filter(c => c.lit).length}</b><span>of 7 worn</span></div>`
         : tab === "records" ? `<h3 style="top:5%">Remembrances <small>${count(items.slice(0, 7))}</small></h3><h3 style="top:54%">Confessions <small>${count(items.slice(7))}</small></h3>` : "";
       inventoryList.replaceChildren(...items.map((cell, i) => {
-        const li = document.createElement("li"), colour = SIN[cell.sin] ?? BONE, b = el("button", cell.lit ? "lit" : cell.icon ? "spent" : "empty", pane(colour, cell.lit));
+        const li = document.createElement("li"), colour = SIN[cell.sin] ?? BONE, b = el("button", cell.lit ? "lit" : cell.icon ? "spent" : "empty", page ? "" : pane(colour, cell.lit));
         Object.assign(b, { type: "button" }); b.dataset.item = i;
         b.setAttribute("aria-label", `${cell.entry.title}, ${cell.entry.status}`);
         if (cell.icon) b.append(el("span", "thing", icon(cell.icon, cell.sin)));
-        if (cell.wing !== null) b.append(el("span", cell.icon ? "sigil" : "sigil alone", sigil(cell.wing, cell.lit ? colour : cell.icon ? "#a79fbd" : "#544c66")));
+        if (cell.wing !== null && !page) b.append(el("span", cell.icon ? "sigil" : "sigil alone", sigil(cell.wing, cell.lit ? colour : cell.icon ? "#a79fbd" : "#544c66")));
         if (cell.slot >= 0) { const n = el("em"); n.textContent = cell.slot ? "II" : "I"; b.append(n); }
-        if (cell.label) { const n = el("small"); n.textContent = cell.label; b.append(n); }
+        if (cell.label && (!page || page.small)) { const n = el("small"); n.textContent = cell.label; if (page?.does) { const d = el("i"); d.textContent = page.does[i]; n.append(d); } b.append(n); }
+        if (page?.at[i].hidden) b.querySelector(".thing").style.opacity = 0; // the page draws it itself
+        if (page) { li.style.zIndex = page.at[i].z; b.style.setProperty("--w", page.at[i].w); }
         place(li, PLACES[tab][i].x, PLACES[tab][i].y); li.append(b);
         return li;
       }));

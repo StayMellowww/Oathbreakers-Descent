@@ -1131,3 +1131,5 @@
 - Rebuilt the climb's beam: thread, stop, swell, burn at full width, fade. Fixed it vanishing when its source is off the picture.
 - The down-slash bounces off any part of any enemy or Keeper (`player.js`; new check `pogo-routes.mjs`).
 - Redrew Wards, Soul, inventory, pause, title, dialogue, penance and boss bar as one look (`ui-art.js`), with a grid inventory moved through by direction.
+
+- Painted the finale's floors, shrine, arches, blade launcher and walkers; generated four betrayal pictures; built three candidate Relic pages behind `?relics`.

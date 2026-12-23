@@ -11,7 +11,7 @@ import { drawClaim } from "./altar-art.js";
 import { shadowEcho } from "./envy-art.js";
 import { grooveFull } from "./armory.js";
 import { drawBreaking, drawNehushtarEffects } from "./nehushtar-art.js";
-import { paintLanternReach, paintSkyFront, paintStones } from "./ascent-art.js";
+import { paintLanternReach, paintSkyFront, paintFloors, paintShade, paintStones } from "./ascent-art.js";
 import { paintOpenSky, skyLighting } from "./sky-art.js";
 import { fireRing, witheredRing } from "./lust-art.js";
 import { lampreyReady, lampreySpill, leechDraught } from "./gluttony-art.js";
@@ -282,7 +282,7 @@ export function paintGreybox(batch, game, width, height) {
   const paintPlayer = () => {
     if (vesselHidden(game)) return;   // sealed in the gate, or not there (5.6)
     // Actors stand in the play layer, behind the Vessel. Kinds with their own art draw it.
-    for (const actor of room.actors ?? []) (actor.spec.draw ?? ACTOR_ART[actor.kind] ?? paintActor)(rect, actor, game.tick);
+    for (const actor of room.actors ?? []) (actor.spec.draw ?? ACTOR_ART[actor.kind] ?? (room.sky ? paintShade : paintActor))(rect, actor, game.tick);
     if ([2, 5, 6].includes(game.claim?.wing)) drawClaim(rect, game);
     for (const ghost of player.ghosts ?? []) {
       const fit = { wings: ghost.worn?.includes("wings"), aegis: ghost.worn?.includes("aegis"), lantern: ghost.worn?.includes("lantern") };
@@ -303,10 +303,10 @@ export function paintGreybox(batch, game, width, height) {
   if (room.art === "quarry" || room.art === "spire" || room.art === "vault" || room.art === "cloister" || room.art === "gardens" || room.art === "sanctum" || room.art === "maw" || room.art === "beyond") return paintQuarry({ batch, rect, game, lips: exposedLips(room), paintPlayer });
   if (room.sky) { paintOpenSky(batch, game); batch.layer(0.2, 0); } else paintDepth(batch, x, y, width, height);
   for (const extent of room.portals ?? []) paintDoor(rect, extent);
-  for (const tile of room.drawSolids) {
+  if (!room.sky) for (const tile of room.drawSolids) {
     rect(tile.x, tile.y, tile.w, tile.h, palette.masonry);
   }
-  for (const lip of exposedLips(room)) rect(lip.x, lip.y, lip.w, 2, palette.edge);
+  if (!room.sky) for (const lip of exposedLips(room)) rect(lip.x, lip.y, lip.w, 2, palette.edge);
   for (const shelf of room.map.shelves) {
     if (shelf.absent || shelf.stone) continue;
     rect(shelf.x, shelf.y, shelf.w, Math.min(shelf.h ?? 5, 5), palette.ledge);
@@ -325,8 +325,7 @@ export function paintGreybox(batch, game, width, height) {
     rect(anchor.x - 1, anchor.y + 8, 2, 3, palette.portal);
   }
   if (room.sky) {
-    if (room.rest) { rect(room.rest.x - 5, room.rest.feet - 22, 10, 22, palette.recess); rect(room.rest.x - 1, room.rest.feet - 18, 2, 10, palette.gold); rect(room.rest.x - 3, room.rest.feet - 15, 6, 2, palette.gold); }
-    if (!room.sealed) for (const d of room.doors) paintDoor(rect, { x: d.x - 12, y: d.feet - 40, w: 24, h: 40 });
+    paintFloors(rect, game);
     paintLanternReach(rect, game);
     paintStones(rect, game);
   }
