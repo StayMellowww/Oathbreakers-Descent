@@ -298,6 +298,7 @@ async function capture() {
     ["vault-ledger", "The Ledger Room: the presses, the clerk's desk and the loft", "hub:ledger-room:200:288"],
     ["vault-descent", "Hoard Descent: the west ledge, the coin slope and the shaft's mouth", "hub:hoard-descent:200:208"],
     ["vault-descent-foot", "Hoard Descent, foot: the side landing and the strongbox stack", "hub:hoard-descent-foot:300:320"],
+    ["vault-gold-lift", "Hoard Descent, foot: the gold lift by the thorned stack", "hub:hoard-descent-foot:392:312:t30"],
     ["vault-chamber", "The Hoard Chamber: the hanging scale and the strongbox doors", "hub:hoard-chamber:250:312"],
     ["vault-flue-loft", "The Assayer's Loft: the flue's hatch, barred from the far side", "hub:assayers-loft:470:320"],
     // Milestone 4.7b: the Clockwork Cloister and the rope walk.
@@ -1164,8 +1165,10 @@ async function capture() {
     }
   }
 
-  const profileScene = ["road", "high", "nehushtar", "tearing", "vespera", "beyond", "beyond-hall", "ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "gluttony-claim", "lust-claim", "envy-claim", "sloth-claim"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
-  const profileStage = { beyond: "hub:door-passage:430:296", "beyond-hall": "hub:gate-hall:320:312", ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
+  const profileScene = ["road", "high", "nehushtar", "tearing", "vespera", "beyond", "beyond-hall", "ring", "hub", "boss", "aurelia", "midas", "midas-collect", "obediah", "obediah-weight", "gardens", "gardens-hall", "gardens-moth", "gardens-sentry", "sanctum", "sanctum-altar", "sanctum-penitent", "sanctum-moth", "maw", "maw-drain", "maw-crawler", "maw-leech", "vorag", "vorag-draught", "ignis", "ignis-open", "syrinx", "syrinx-burst", "gluttony-claim", "lust-claim", "envy-claim", "sloth-claim", "quarry-cart", "quarry-hammer", "vault-scale", "vault-lifts", "spire-bells", "spire-ladder", "cloister-court", "cloister-gallery"].includes(values["profile-scene"]) ? values["profile-scene"] : "shaft";
+  const profileStage = {
+    // The rebuilt wings (verification.js WINGS places them).
+    "quarry-cart": "shaft", "quarry-hammer": "shaft", "vault-scale": "shaft", "vault-lifts": "shaft", "spire-bells": "shaft", "spire-ladder": "shaft", "cloister-court": "shaft", "cloister-gallery": "shaft", beyond: "hub:door-passage:430:296", "beyond-hall": "hub:gate-hall:320:312", ring: "ring-full", hub: "hub:choir-gallery:60:288", boss: "boss:leapPause:4:200:x320:p2:sigil:broken:rain",
     // The Spire's heaviest sequence: phase two, live from early in her Descent across the belfry.
     aurelia: "aurelia:descent:active:12:120:312:p2",
     // The Vault's candidates, both live from the tell with 16 coins on the floor: Dividend in phase two, and a Collection.

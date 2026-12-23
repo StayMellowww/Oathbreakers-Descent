@@ -41,3 +41,4 @@ The wing's idea: **the quarry's machines still run.** You ride its ore carts and
 - The pit is narrower (120 px), so nobody can fall blind from the upper room into the lower room's slag.
 - The second hoist rises over the buttress, beside the tower. The Offering Floor's ledge starts nearer the shrine and its terrace is wider, to keep landings out of the Wardens' swings.
 - The slag was raised to 10-14 px below the lip of each pit (owner, 2026-12-23).
+- The machines were painted and given sounds on 2026-12-23, before the owner's playtest and with their approval ([notes](WINGS-REBUILD.md#paint-sound-and-speed-2026-12-23)).

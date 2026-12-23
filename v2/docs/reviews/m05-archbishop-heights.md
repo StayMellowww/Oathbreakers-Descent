@@ -1,6 +1,6 @@
 # 5.9b: the break, phases 4 to 6, and the last blow
 
-**Awaiting the owner's approval.** Built from [the approved design](../design/ARCHBISHOP-FIGHT.md). The rooms are still grey; the finale's visual pass is its own step, 5.9c.
+**Approved by the owner; played, and changed after their notes (2026-12-22).** Built from [the approved design](../design/ARCHBISHOP-FIGHT.md). The rooms are still grey; the finale's visual pass is its own step, 5.9c.
 
 ## Play it
 With the local server running:

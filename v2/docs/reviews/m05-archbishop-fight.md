@@ -1,6 +1,6 @@
 # 5.9a: the tearing-out, and Nehushtar's first three phases
 
-**Awaiting the owner's approval.** Built from [the approved design](../design/ARCHBISHOP-FIGHT.md) and [the locked looks](m05-archbishop-references.md). He is drawn in full; his stage is still grey, because the owner has not played those rooms yet.
+**Approved by the owner; played, and changed after their notes (2026-12-22).** Built from [the approved design](../design/ARCHBISHOP-FIGHT.md) and [the locked looks](m05-archbishop-references.md). He is drawn in full; his stage is still grey, because the owner has not played those rooms yet.
 
 ## Play it
 With the local server running:

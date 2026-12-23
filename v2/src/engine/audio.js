@@ -468,15 +468,25 @@ export const FOLEY = {
   "midas-dividend": (a) => { a.hiss(5200, 2200, .14, .7); for (let i = 0; i < 8; i++) a.tone(2000 + (i * 397) % 1600, .02, i * .08, .05, "sine", a.combat); },
   "midas-burst": (a) => { a.tone(70, .14, 0, .4, "sine", a.combat); a.hiss(4200, 900, .18, .6); for (let i = 0; i < 10; i++) a.tone(2200 + (i * 311) % 1800, .025, .04 + i * .03, .06, "sine", a.combat); },
   "midas-stagger": (a) => { a.glide(170, 80, .07, 0, .6, "triangle"); a.hiss(900, 200, .14, .3); },
-  "cart-bump": (a) => { a.tone(70, .08, 0, .25, "triangle", a.combat); a.hiss(800, 200, .12, .2); a.tone(210, .03, .01, .15, "sine", a.combat); },
-  "thorns": (a) => { a.hiss(2600, 700, .16, .09); a.tone(330, .08, 0, .12, "sawtooth", a.combat); a.tone(1240, .05, .01, .08, "triangle", a.combat); },
-  "gold-pour": (a) => { for (let i = 0; i < 12; i++) a.tone(1900 + (i * 337) % 1500, .03, i * .035, .06, "sine", a.combat); a.hiss(4200, 2400, .08, .45); },
-  "toll": (a) => { a.tone(196, .1, 0, 1.6, "sine", a.combat); a.tone(392, .05, 0, 1.1, "sine", a.combat); a.tone(523, .03, .01, .7, "sine", a.combat); },
-  "clock-step": (a) => { a.tone(820, .025, 0, .03, "square", a.combat); a.tone(210, .03, .01, .06, "triangle", a.combat); },
-  "clock-rewind": (a) => { for (let i = 0; i < 8; i++) a.tone(620 + i * 40, .02, i * .07, .03, "square", a.combat); },
-  "hoist-stop": (a) => { a.tone(120, .05, 0, .16, "triangle", a.combat); for (const t of [0, .05, .11]) a.hiss(2600, 1400, .04, .04, t); },
-  "hammer-tell": (a) => { for (const t of [0, .12, .24, .36]) a.tone(180, .03, t, .05, "triangle", a.combat); a.hiss(1800, 900, .05, .5); },
-  "hammer": (a) => { a.tone(48, .2, 0, .5, "sine", a.combat); a.tone(140, .08, 0, .2, "triangle", a.combat); a.hiss(900, 120, .22, .4); },
+  "cart-bump": (a) => { a.tone(74, .10, 0, .22, "triangle", a.combat); a.hiss(900, 240, .13, .16); for (const [hz, t] of [[318, .01], [507, .014], [829, .05]]) a.tone(hz, .022, t, .22, "sine", a.combat); a.hiss(2800, 1900, .04, .10, .09); },
+  "thorns": (a) => { a.hiss(3400, 700, .18, .10); a.glide(420, 180, .05, 0, .14, "sawtooth"); a.tone(1240, .04, .01, .16, "triangle", a.combat); a.tone(1873, .02, .012, .12, "sine", a.combat); a.tone(92, .09, 0, .2, "sine", a.combat); },
+  "gold-pour": (a) => { a.hiss(1500, 500, .14, .08); for (let i = 0; i < 14; i++) a.tone(1900 + (i * 337) % 1700, .022 + (i % 3) * .008, .04 + i * .034 + (i % 4) * .007, .07, "sine", a.combat); a.hiss(4600, 2600, .06, .5, .05); },
+  "toll": (a, d = {}) => {
+    // A cast bell's own partials: the hum an octave under the strike, a minor third, a fifth, and the bright octave that dies first.
+    const root = (d.high ? 262 : 196) * (d.note ? 1.189 : 1);
+    [[0.5, .028, 2.6], [1, .048, 1.7], [1.19, .024, 1.3], [1.5, .015, 1.0], [2, .028, .9], [2.74, .012, .5], [4.07, .007, .28]].forEach(([k, l, t], i) => a.tone(root * k, l, i * .002, t, "sine", a.combat, i % 2 ? 3 : -3));
+    a.hiss(3200, 900, .07, .05);
+  },
+  "clock-step": (a, d = {}) => {
+    // A tick that climbs with each beat; the last stride lands on a small bell, so the wait is heard to begin.
+    const hz = 620 * 1.122 ** (d.beat ?? 0);
+    a.hiss(4200, 2200, .12, .03); a.tone(hz, .065, 0, .06, "triangle", a.combat); a.tone(150, .10, .004, .08, "triangle", a.combat); a.hiss(2400, 1500, .03, .03, .11);
+    if (d.last) { a.tone(1244, .035, .12, .6, "sine", a.combat); a.tone(2489, .012, .12, .3, "sine", a.combat); }
+  },
+  "clock-rewind": (a) => { for (let i = 0; i < 11; i++) { const t = i * .055 + i * i * .0012; a.tone(980 - i * 44, .022, t, .03, "triangle", a.combat); } a.hiss(1500, 700, .05, .6); a.tone(120, .06, .64, .12, "triangle", a.combat); },
+  "hoist-stop": (a) => { a.tone(108, .07, 0, .18, "triangle", a.combat); for (const [t, l] of [[0, .06], [.045, .045], [.1, .03], [.17, .018]]) a.hiss(2900, 1500, l, .035, t); a.tone(436, .018, .01, .2, "sine", a.combat); },
+  "hammer-tell": (a) => { for (let i = 0; i < 6; i++) { a.tone(170 + i * 16, .032 + i * .004, i * .085, .05, "triangle", a.combat); a.hiss(2600, 1700, .03, .03, i * .085); } a.glide(70, 130, .05, 0, .55, "sawtooth"); },
+  "drop-hammer": (a) => { a.tone(44, .22, 0, .6, "sine", a.combat); a.tone(88, .10, 0, .3, "triangle", a.combat); a.hiss(1100, 110, .26, .4); for (const [hz, l] of [[233, .05], [371, .035], [598, .02]]) a.tone(hz, l, .006, .7, "sine", a.combat); a.hiss(5200, 2600, .06, .35, .05); },
   "slag-burn": (a) => { a.hiss(5200, 700, .2, .6); a.tone(70, .08, 0, .35, "sine", a.combat); },
   "drip": (a, d) => {
     const near = 1 - Math.min(1, (d.distance ?? 0) / 420);

@@ -1,6 +1,6 @@
 # The Vault, Spire and Cloister rebuilt (2026-12-23)
 
-After the Quarry ([QUARRY-REBUILD](QUARRY-REBUILD.md)), the owner said to go on with the other three plain wings. Each gets one machine of its own, met on the way to its Keeper. The machines are plain for now, to be painted after the owner has played them.
+After the Quarry ([QUARRY-REBUILD](QUARRY-REBUILD.md)), the owner said to go on with the other three plain wings. Each gets one machine of its own, met on the way to its Keeper. The machines are painted (2026-12-23; [Quarry and scales](../reviews/m05/wings/machines-1.png), [bells and clockwork](../reviews/m05/wings/machines-2.png), [gold lifts](../reviews/m05/wings/machines-3.png)): the paint is fixed to each machine, so a changed speed or place costs no art.
 
 **Thorns make the machines matter** (owner, 2026-12-23: "add either more enemies, spikes, or some hazard that makes player utilize the machines/bells/etc"). The machines are now on the required routes, and the climbs that went round them are gone. A fall into thorns costs one Ward and puts the Vessel back on the last firm ground; just after a blow it costs nothing more. The Quarry's slag already does this.
 
@@ -27,3 +27,10 @@ New enemies: a Coin Scarab on the clerks' gallery; a Choir Sentinel on the pilgr
 No new enemy stands between a shrine and its Keeper, so a retry stays short. (The first try put two there; the verifier's retry check caught it.)
 
 Code: `src/game/decks.js` (movement), `src/game/quarry-machines.js` (drawing), `tools/machine-moves.mjs` (how the test player uses them).
+
+## Paint, sound and speed (2026-12-23)
+
+- **What the paint tells the player:** a clockwork step's studs light one a beat, then go out one by one while it waits; the last one dark means it is about to rewind. A scale's needle leans with its beam. A struck sack hangs slack until the lift is ready again. The hammer's face whitens before it falls.
+- **Every walkable top is one pale lip, exactly as wide as the deck.** Movement and hit areas are unchanged.
+- **Sounds, made in code:** each bell rings a cast bell's partials, neighbours a minor third apart; the clockwork's tick climbs with each beat and its last stride rings; carts, hoists, gold, thorns and the hammer have their own. The drop-hammer shared the name `hammer` with Cassian's forge and played his clang; it is now `drop-hammer`.
+- **Frame time** (RTX 4070 Ti, 300 frames in each of eight rooms, `capture.mjs --profile-scene quarry-cart` and the rest of `WINGS` in `tools/verification.js`): no frame of 25 ms or longer; CPU 95th percentile 2.7 ms at most, GPU 6.7 ms. Not measured on a modest laptop.

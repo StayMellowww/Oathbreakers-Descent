@@ -34,7 +34,7 @@ class Hammer {
     const s = this.at(age);
     this.y = s.y;
     if (Math.abs(game.player.x - this.x) > 360) return;
-    if (s.kind === "rest" && s.t === 0) game.cue("hammer", { x: this.x });
+    if (s.kind === "rest" && s.t === 0) game.cue("drop-hammer", { x: this.x });
     if (s.kind === "tell" && s.t === 0) game.cue("hammer-tell", { x: this.x });
   }
   // A pogo off its top this tick does not count as touching it.

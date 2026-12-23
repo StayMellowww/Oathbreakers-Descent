@@ -16,6 +16,14 @@ import { CLAIM } from "../src/game/altar.js";
 import { RELICS } from "../src/game/armory.js";
 import { returnRelic } from "../src/game/ascent.js";
 import { drawAurelia } from "../src/game/aurelia-art.js";
+
+// The rebuilt wings' profile scenes: where each starts, and the floor the Vessel paces.
+export const WINGS = {
+  "quarry-cart": ["hub:furnace-walk:476:200:t120", [420, 484]], "quarry-hammer": ["hub:offering-floor:560:256:t90", [550, 600]],
+  "vault-scale": ["hub:hoard-descent:160:208", [60, 180]], "vault-lifts": ["hub:hoard-descent-foot:350:312:t30", [260, 420]],
+  "spire-bells": ["hub:pilgrim-landing:640:256:t2", [600, 670]], "spire-ladder": ["hub:bell-shaft:456:256:t40", [444, 466]],
+  "cloister-court": ["hub:sundial-court:372:232:t120", [340, 640]], "cloister-gallery": ["hub:sleeping-gallery:200:256:t60", [150, 230]],
+};
 const partOf = item => item.at.claim === null ? item.at.room : `${item.at.room}, the claim`;
 function statistics(values) {
   if (values.length === 0) return null;
@@ -834,9 +842,11 @@ export function installVerification({ game, renderer, clock, audio, test }) {
         : scene === "maw-crawler" ? "hub:rib-walk:540:296" : scene === "maw-leech" ? "hub:cistern-steps-foot:520:320:dry" : scene === "maw" ? "hub:rib-walk:600:296" : scene === "maw-drain" ? "hub:cistern-steps-foot:492:152:pull2"
         // Vorag from a Long Bite, and phase two from the Great Draught on into the dry hall (4.10d).
         : scene === "vespera" ? "vespera:burn:burnTell:20:360:p2" : scene === "vorag" ? "vorag:bite:biteTell:2:106" : scene === "vorag-draught" ? "vorag:draught:draughtTell:2:110:p2"
+        // The rebuilt wings, each with the most machines and thorns in view.
+        : WINGS[scene] ? WINGS[scene][0]
         // A scene missing from this list would measure the empty shaft and look fast.
         : scene === "shaft" ? "shaft" : (() => { throw new Error(`No profile scene ${scene}`); })());
-      const gardens = { gardens: [462, 730], "gardens-hall": [60, 580], "gardens-moth": [590, 636], "gardens-sentry": [470, 620], sanctum: [240, 690], "sanctum-altar": [180, 590], "sanctum-penitent": [450, 640], "sanctum-moth": [488, 536], maw: [330, 800], "maw-drain": [500, 700], "maw-crawler": [500, 650], "maw-leech": [490, 690], vorag: [50, 190], "vorag-draught": [50, 190] }[scene];
+      const gardens = WINGS[scene]?.[1] ?? { gardens: [462, 730], "gardens-hall": [60, 580], "gardens-moth": [590, 636], "gardens-sentry": [470, 620], sanctum: [240, 690], "sanctum-altar": [180, 590], "sanctum-penitent": [450, 640], "sanctum-moth": [488, 536], maw: [330, 800], "maw-drain": [500, 700], "maw-crawler": [500, 650], "maw-leech": [490, 690], vorag: [50, 190], "vorag-draught": [50, 190] }[scene];
       let direction = 1;
       // The ring run walks the bridge deck between the terrace and the stair, past the Ring and font.
       // The hub run crosses the whole Choir Gallery floor, so the camera scrolls end to end.

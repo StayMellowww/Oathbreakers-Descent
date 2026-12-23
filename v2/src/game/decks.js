@@ -161,11 +161,11 @@ export function stepDecks(game) {
       if (dy) b.y = to.y - b.h;
     } else if (dy < 0 && b.vy >= 0 && !player.ladder && player.feet <= was + 0.01 && player.feet > to.y && b.x + b.w > d.x && b.x < d.x + d.w) b.y = to.y - b.h;
     if (d.kind === "bell") {
-      if (player.pogoHitId === d.id || (rider === d && !d.ridden)) game.cue("toll", { x: d.x });
+      if (player.pogoHitId === d.id || (rider === d && !d.ridden)) game.cue("toll", { x: d.x, note: d.phase ? 1 : 0, high: d.crown < 200 });
       d.ridden = rider === d;
     }
     const sound = d.sound?.(age);
-    if (sound && Math.abs(d.x + d.w / 2 - player.x) < HEARD) game.cue(sound === "clock-step" ? "clock-step" : "clock-rewind", { x: d.x });
+    if (sound && Math.abs(d.x + d.w / 2 - player.x) < HEARD) game.cue(sound, { x: d.x, beat: Math.round(d.along(age) * d.beats), last: d.along(age) * d.beats > d.beats - 1 });
     if ((d.kind === "cart" || d.kind === "hoist") && (dx || dy) && d.stop(age).at && Math.abs(d.x + d.w / 2 - player.x) < HEARD) {
       if (d.kind === "cart") game.cue("cart-bump", { x: d.x });
       else game.cue("hoist-stop", { x: d.x });

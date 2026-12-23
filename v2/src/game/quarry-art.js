@@ -10,7 +10,7 @@
 //   Assayer's Loft    the timber assay house on the quarry wall: scales and a bell
 //   Offering Floor    a crypt hall; the quiet antechamber with earlier Vessels chained by the door
 //   Cinder-Anvil      the crucible: a cracked bridge over the molten pit, chain-winch walls, the anvil
-import { paintHammer, paintMachines } from "./quarry-machines.js";
+import { machineLights, paintHammer, paintMachines } from "./quarry-machines.js";
 import { canFree } from "./vespera.js";
 import { drawEnding, endingLights } from "./ending-art.js";
 import { heroLight } from "./armory.js";
@@ -805,6 +805,7 @@ export function quarryLighting(game, spec = SPECS[game.room.id], camX = game.cam
   if (game.tearing) world.push(...tearingLights(game));
   world.push(...endingLights(game));
   if (spec.lights) world.push(...spec.lights(game));
+  world.push(...machineLights(room));
   for (const d of room.doors) if (d.mode === "walk" && !spec.gates?.includes(d.id)) world.push({ x: d.x, y: d.feet - 18, radius: 60, color: [0.62, 0.60, 0.86], intensity: 0.7, shadow: false });
   const lights = world
     .map(l => ({ ...l, x: l.x - camX }))
