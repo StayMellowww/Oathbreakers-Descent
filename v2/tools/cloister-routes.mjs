@@ -14,7 +14,7 @@ import { DOOR_WATCH } from "../src/game/door.js";
 import { Saves, memoryStore, newCampaign } from "../src/engine/storage.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
-import { machineMoves } from "./machine-moves.mjs";
+import { machineMoves, thornChecks } from "./machine-moves.mjs";
 import { spireMoves } from "./spire-routes.mjs";
 import { CUSTODIAN, bellOnFloor, weightBox } from "../src/game/cloister-actors.js";
 import { MOTH } from "../src/game/spire-actors.js";
@@ -104,16 +104,16 @@ export function cloisterRoute({ game = null } = {}) {
   climb(222, 290); mark("The sundial's plinth", "sundial-court", 264, 290);
   walk(400); mark("The court floor east of the sundial", "sundial-court", 288);
   duels.custodian = foes.custodian("custodian-court"); mark("The Clockwork Custodian felled", "sundial-court", 288);
-  named("Cloister wall, west face");
-  // The high road over the court, west and back.
-  walk(772); machines.steps([["step-east", "from"], ["step-west", "to"]], 330); mark("Over the court on the clockwork, westward", "sundial-court", 264);
+  climb(352, 300); mark("Back up on the plinth", "sundial-court", 264); walk(334);
   machines.steps([["step-west", "from"], ["step-east", "to"]], 780); mark("And eastward to the cloister wall", "sundial-court", 208);
   door(() => walk(958), "counterweight-stair");
   mark("Counterweight Stair, the west ledge", "counterweight-stair", 208, 32);
   descend(130, 312); mark("Down to the shaft floor", "counterweight-stair", 312);
   named("Counterweight wall, west face");
-  climb(220, 262); mark("Gear bracket 104", "counterweight-stair", 104);
-  climb(292, 362); mark("Gear bracket 72", "counterweight-stair", 72);
+  walk(300); mark("Over the counterweight wall", "counterweight-stair", 312);
+  walk(600); mark("Up the stone flight to the weights' landing", "counterweight-stair", 256);
+  machines.steps([["step-up", "from"], ["step-over", "from"]], 384); mark("Up the clockwork to the gear brackets", "counterweight-stair", 104);
+  leap(376); mark("Gear bracket 72 from the clockwork", "counterweight-stair", 72);
   climb(348, 278); mark("Gear bracket 40", "counterweight-stair", 40);
   climb(292, 372); mark("Gear bracket 24, under the opening", "counterweight-stair", 24);
   leap(372); mark("Head opening bracket, up through the ceiling", "counterweight-stair-head", 352);
@@ -142,9 +142,8 @@ export function cloisterRoute({ game = null } = {}) {
   }
   door(() => walk(640), "sleeping-gallery");
   mark("The Sleeping Gallery", "sleeping-gallery", 256, 32);
-  walk(120); rest(); mark("Rested at the shrine", "sleeping-gallery", 256, 120);
   walk(232); machines.steps([["step-west", "from"], ["step-east", "to"]], 450); mark("Over the fallen floor on the clockwork", "sleeping-gallery", 256);
-  descend(340, 328); named("The fallen floor, west face"); descend(340, 328); named("The fallen floor, east face");
+  walk(476); rest(); mark("Rested at the shrine past the crossing", "sleeping-gallery", 256, 476);
   named("Clock dais, west face");
   walk(700); mark("Down off the dais, east", "sleeping-gallery", 256);
   named("Clock dais, east face");
@@ -198,15 +197,14 @@ export function cloisterRoute({ game = null } = {}) {
   drop(318, "counterweight-stair", 312);
   mark("Down the shaft to the foot", "counterweight-stair", 312);
   walk(600); mark("Up the stone flight to the weights' landing", "counterweight-stair", 256);
-  machines.steps([["step-up", "from"], ["step-over", "from"]], 384); mark("Up the clockwork to the gear brackets", "counterweight-stair", 104);
-  leap(376); mark("Gear bracket 72 from the clockwork", "counterweight-stair", 72); descend(300, 312);
   walk(300); mark("Down the flight again", "counterweight-stair", 312);
   named("Counterweight wall, east face");
   walk(130); mark("Over the counterweight wall, westward", "counterweight-stair", 312);
   named("West ledge, east face");
   door(() => walk(0), "sundial-court");
   mark("Sundial Court from the stair", "sundial-court", 208, 920);
-  walk(740); mark("Off the cloister wall", "sundial-court", 288);
+  walk(772); machines.steps([["step-east", "from"], ["step-west", "to"]], 330); mark("Back over the court on the clockwork", "sundial-court", 264);
+  walk(400); mark("Down to the court floor", "sundial-court", 288);
   duels.custodianAgain = foes.custodian("custodian-court"); mark("The Custodian, up again after the rest, felled", "sundial-court", 288);
   climb(352, 300); mark("Over the sundial's plinth, westward", "sundial-court", 264);
   walk(52); mark("The arch door", "sundial-court", 288, 52);
@@ -231,7 +229,7 @@ export function cloisterMachines() {
     assert(!woke && d.game.player.hp === 3, `The Custodian troubles a rider ${late} ticks in`);
     out.push(d.game.tick);
   }
-  return { rides: out.length, slowest: Math.max(...out) };
+  return { rides: out.length, slowest: Math.max(...out), thorns: thornChecks(["sundial-court", "sleeping-gallery"]) };
 }
 
 // Doors lead to doors that lead back; stacked neighbours leave matching openings in their shared

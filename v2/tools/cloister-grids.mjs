@@ -42,7 +42,7 @@ const out = {};
   r.fill(1, 26, 11, 38);                                            // west ledge (208), face x 96
   r.fill(20, 17, 27, 38);                                           // counterweight wall (136), face x 160
   r.shelf(43, 49, 13);                                              // the clockwork steps' way on (104)
-  r.shelf(30, 36, 13).shelf(43, 49, 9).shelf(30, 36, 5).shelf(43, 49, 3); // 104, 72, 40, 24
+  r.shelf(43, 49, 9).shelf(30, 36, 5).shelf(43, 49, 3); // 104, 72, 40, 24
   for (let i = 0; i < 6; i++) r.fill(56 + i * 2, 38 - i, 57 + i * 2, 38);  // the flight: risers 304 .. 264
   r.fill(68, 32, 78, 38);                                           // the weights' landing (256)
   r.mark(1, 25, "1").mark(6, 25, "S");

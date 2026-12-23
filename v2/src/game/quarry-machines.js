@@ -10,7 +10,7 @@ function links(rect, x, top, bottom, z = 0.22) {
 
 export function paintMachines(rect, room, tick) {
   const m = { z: 0.18, o: 1 };
-  for (const p of room.pools ?? []) if (p.slag) slag(rect, p, room.height, tick);
+  for (const p of room.pools ?? []) if (p.slag) slag(rect, p, room.height, tick); else if (p.thorns) thorns(rect, p);
   if (room.decks?.length) for (const l of room.ladders) {
     for (const x of [l.x - 7, l.x + 5]) { rect(x, l.top - 8, 2, l.feet - l.top + 8, IRON.base, m); rect(x, l.top - 8, 1, l.feet - l.top + 8, IRON.light, m); }
     for (let y = l.top + 8; y < l.feet - 1; y += 6) rect(l.x - 5, y, 10, 2, IRON.light, m);
@@ -91,6 +91,31 @@ function clockwork(rect, d, x, y, age) {
   const cx = x + d.w / 2, cy = y + 13, a = d.along(age) * Math.PI * 2 * d.beats / 4;
   for (let i = 0; i < 8; i++) rect(Math.round(cx + Math.cos(a + i * Math.PI / 4) * 8) - 1, Math.round(cy + Math.sin(a + i * Math.PI / 4) * 8) - 1, 3, 3, BRASS.light, { z: 0.2, o: 1 });
   for (let k = -7; k <= 7; k++) { const w = Math.round(Math.sqrt(49 - k * k)); rect(cx - w, cy + k, w * 2, 1, BRASS.base, { z: 0.199, o: 1 }); }
+}
+
+// Iron thorns, pale at the point: a bed of them on a floor, or a belt round a wall (`foot`), pointing off it.
+function thorns(rect, p) {
+  const lit = [0.62, 0.58, 0.76], dark = [0.24, 0.21, 0.34], root = [0.46, 0.10, 0.12];
+  const m = { z: 0.18, o: 1, e: 0.28 }, tip = { ...m, e: 0.75 };
+  if (p.foot) {
+    for (let y = p.line - 4; y < p.foot - 6; y += 10) for (let k = 0; k < 9; k++) {
+      const n = Math.round(12 * (1 - Math.abs(k - 4) / 5)), x = p.west ? p.x1 - n : p.x0;
+      rect(x, y + k, n, 1, k < 5 ? lit : dark, m);
+      if (k === 4) rect(p.west ? x - 1 : x + n - 2, y + k, 3, 1, LIP, tip);
+    }
+    rect(p.west ? p.x1 - 2 : p.x0, p.line - 6, 2, p.foot - p.line, root, m);
+    return;
+  }
+  const foot = p.line + 14;
+  for (let x = p.x0 + 5, i = 0; x < p.x1 - 4; x += 9, i++) {
+    const h = 17 + (i * 7) % 6;
+    for (let k = 0; k < h; k++) {
+      const w = Math.max(1, Math.round(8 * k / h)), l = x - (w >> 1);
+      rect(l, foot - h + k, w, 1, k < 4 ? LIP : dark, k < 4 ? tip : m);
+      if (k >= 4) rect(l, foot - h + k, Math.max(1, w >> 1), 1, lit, m);
+    }
+  }
+  rect(p.x0, foot - 3, p.x1 - p.x0, 3, root, m);
 }
 
 function slag(rect, p, bottom, tick) {

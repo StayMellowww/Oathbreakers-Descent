@@ -11,7 +11,7 @@ import { Practice } from "../src/game/practice.js";
 import { hubDriver } from "./hub-routes.mjs";
 import { WEAPONS } from "../src/game/armory.js";
 import { teacherMoves } from "./wrath-routes.mjs";
-import { machineMoves } from "./machine-moves.mjs";
+import { machineMoves, thornChecks } from "./machine-moves.mjs";
 import { MOTH, SENTINEL, sentinelBox } from "../src/game/spire-actors.js";
 import { arrivalAt } from "../src/game/rooms.js";
 import { CLAIM } from "../src/game/altar.js";
@@ -181,7 +181,7 @@ export function spireMachines() {
     assert(up, `Weapon ${w} gives no bounce off a bell at ${dx},${dy}, ${wait} ticks in`); bounced++;
     p.place(k.x - 10, 320); for (let i = 0; i < 60; i++) g.step({ move: 0, command: i === 5 ? "attack" : undefined, up: true });
   }
-  return { bounced };
+  return { bounced, thorns: thornChecks(["pilgrim-landing", "bell-shaft"]) };
 }
 
 // `game`: a story run standing at Pride's paid arch (pride-routes.mjs); it stops when the claim has
@@ -225,12 +225,13 @@ export function spireRoute({ game = null } = {}) {
   named("Pilgrims' buttress, west face");
   walk(670); mark("The landing east of the buttress", "pilgrim-landing", 256);
   machines.bells(["bell-west", "bell-east"], 850); mark("Over the fallen span on the bells", "pilgrim-landing", 256);
-  descend(760, 320); named("The fallen span, west face"); descend(760, 320); named("The fallen span, east face");
   door(() => walk(958), "bell-shaft");
   mark("Bell Shaft floor", "bell-shaft", 312, 32);
   named("Bell wall, west face");
-  climb(220, 262); mark("Bracket 104", "bell-shaft", 104);
-  climb(292, 362); mark("Bracket 72", "bell-shaft", 72);
+  walk(300); mark("Over the bell wall", "bell-shaft", 312);
+  climb(398, 424); mark("The ringers' low step", "bell-shaft", 280); leap(456); mark("The ringers' step", "bell-shaft", 256);
+  machines.bells(["bell-1", "bell-2", "bell-3", "bell-4"], 384); mark("Over the thorns, up the bell ladder", "bell-shaft", 104);
+  leap(376); mark("Bracket 72 from the bells", "bell-shaft", 72);
   climb(348, 278); mark("Bracket 40", "bell-shaft", 40);
   climb(292, 372); mark("Bracket 24, under the opening", "bell-shaft", 24);
   leap(372); mark("Head opening bracket, up through the ceiling", "bell-shaft-head", 352);
@@ -301,11 +302,6 @@ export function spireRoute({ game = null } = {}) {
   walk(470); mark("Off the pier to the head floor", "bell-shaft-head", 320);
   drop(312, "bell-shaft", 312);
   mark("Down the shaft to the foot", "bell-shaft", 312);
-  // The bell ladder, a second way up the shaft, and back down to the floor.
-  walk(540); leap(572); mark("The ringers' low step", "bell-shaft", 280); leap(602); mark("The ringers' step", "bell-shaft", 256);
-  machines.bells(["bell-1", "bell-2", "bell-3", "bell-4"], 384); mark("Up the bell ladder to the brackets", "bell-shaft", 104);
-  leap(376); mark("Bracket 72 from the bells", "bell-shaft", 72);
-  descend(320, 312);
   named("Bell wall, east face");
   door(() => walk(0), "pilgrim-landing");
   mark("Pilgrim Landing from the Bell Shaft", "pilgrim-landing", 256, 920);

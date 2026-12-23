@@ -469,6 +469,7 @@ export const FOLEY = {
   "midas-burst": (a) => { a.tone(70, .14, 0, .4, "sine", a.combat); a.hiss(4200, 900, .18, .6); for (let i = 0; i < 10; i++) a.tone(2200 + (i * 311) % 1800, .025, .04 + i * .03, .06, "sine", a.combat); },
   "midas-stagger": (a) => { a.glide(170, 80, .07, 0, .6, "triangle"); a.hiss(900, 200, .14, .3); },
   "cart-bump": (a) => { a.tone(70, .08, 0, .25, "triangle", a.combat); a.hiss(800, 200, .12, .2); a.tone(210, .03, .01, .15, "sine", a.combat); },
+  "thorns": (a) => { a.hiss(2600, 700, .16, .09); a.tone(330, .08, 0, .12, "sawtooth", a.combat); a.tone(1240, .05, .01, .08, "triangle", a.combat); },
   "gold-pour": (a) => { for (let i = 0; i < 12; i++) a.tone(1900 + (i * 337) % 1500, .03, i * .035, .06, "sine", a.combat); a.hiss(4200, 2400, .08, .45); },
   "toll": (a) => { a.tone(196, .1, 0, 1.6, "sine", a.combat); a.tone(392, .05, 0, 1.1, "sine", a.combat); a.tone(523, .03, .01, .7, "sine", a.combat); },
   "clock-step": (a) => { a.tone(820, .025, 0, .03, "square", a.combat); a.tone(210, .03, .01, .06, "triangle", a.combat); },

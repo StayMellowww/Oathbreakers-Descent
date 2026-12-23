@@ -1149,3 +1149,4 @@
 ## 2026-12-23 · The Vault, Spire and Cloister rebuilt, plain version
 
 - Added scales, gold lifts, swinging bells and clockwork steps, and re-laid eight rooms and added three enemies ([notes](../docs/design/WINGS-REBUILD.md)). Route tests use every machine with no Relics and no Ward lost.
+- At the owner's request, thorns under or round the machines and the bypassing climbs removed, so the machines are the way through; two shrines moved past their crossings.

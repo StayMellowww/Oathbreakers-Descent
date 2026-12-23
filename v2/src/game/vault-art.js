@@ -322,7 +322,7 @@ export const VAULT_ROOMS = {
     lanterns: [{ x: 60, top: 16, at: 120 }], furnaces: [],
     gates: [],
     lights(game) {
-      return glow([[480, 120, 200, 1.3, [0.86, 0.80, 0.84]], [300, 140, 120, 0.8], [660, 140, 120, 0.8], [484, 76, 70, 0.7]]).concat(shrineLight(game, 100, 208));
+      return glow([[480, 120, 200, 1.3, [0.86, 0.80, 0.84]], [300, 140, 120, 0.8], [660, 140, 120, 0.8], [484, 76, 70, 0.7]]).concat(shrineLight(game, 840, 208));
     },
     paint({ rect, room, tick, kit }) {
       // Great broken arches over the chasm onto the treasury's depths.
@@ -341,7 +341,7 @@ export const VAULT_ROOMS = {
         for (let x = a + 4; x < b; x += 28) rect(x, 192, 2, 16, BRASS.dark, { z: 0.31 });
         for (let x = a; x < b; x++) rect(x, 192 + Math.round(2 * Math.sin(((x - a) % 28) / 28 * Math.PI)), 1, 1, BRASS.base, { z: 0.31, e: 0.05 });
       }
-      kit.shrine(rect, 100, 208, tick, room.shrineState);
+      kit.shrine(rect, 840, 208, tick, room.shrineState);
       // The Ledger Room's door: a low timber door in the abutment's wall.
       const dm = { z: 0.24 };
       rect(150, 164, 28, 44, TIMBER.base, dm); rect(150, 164, 28, 2, BRASS.base, { ...dm, e: 0.06 });

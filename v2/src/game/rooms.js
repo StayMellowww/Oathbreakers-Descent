@@ -264,9 +264,8 @@ const layouts = {
     climbs: [
       { name: "Pilgrims' buttress, west face", x: 592, side: 1, from: 256, to: 176 },
       { name: "Pilgrims' buttress, east face", x: 640, side: -1, from: 256, to: 176 },
-      { name: "The fallen span, west face", x: 680, side: -1, from: 320, to: 256 },
-      { name: "The fallen span, east face", x: 840, side: 1, from: 320, to: 256 },
     ],
+    pools: [{ x0: 680, x1: 840, line: 306, thorns: true }],
     // A Choir Sentinel on the pilgrim floor, clear of the arch door and the steps' foot. No new enemy stands
     // between a shrine and its Keeper: a retry must stay short.
     actors: [{ id: "sentinel-floor", kind: "sentinel", x: 220, feet: 288, face: -1, patrol: [170, 260] }],
@@ -285,11 +284,12 @@ const layouts = {
     ],
     // The bell ladder: four bells, swinging toward and away from each other, up to the brackets.
     decks: [
-      { kind: "bell", id: "bell-1", x: 548, y: 224, w: 36, swing: 14 },
-      { kind: "bell", id: "bell-2", x: 470, y: 192, w: 36, swing: 14, phase: 110 },
-      { kind: "bell", id: "bell-3", x: 548, y: 160, w: 36, swing: 14 },
-      { kind: "bell", id: "bell-4", x: 470, y: 128, w: 36, swing: 14, phase: 110 },
+      { kind: "bell", id: "bell-1", x: 512, y: 224, w: 36, swing: 14 },
+      { kind: "bell", id: "bell-2", x: 590, y: 192, w: 36, swing: 14, phase: 110 },
+      { kind: "bell", id: "bell-3", x: 512, y: 160, w: 36, swing: 14 },
+      { kind: "bell", id: "bell-4", x: 440, y: 128, w: 36, swing: 14, phase: 110 },
     ],
+    pools: [{ x0: 472, x1: 632, line: 298, thorns: true }],
   },
   "bell-shaft-head": {
     name: "Bell Shaft, Head", grid: bellShaftHeadGrid, art: "spire", wing: 1, below: "bell-shaft",
@@ -343,7 +343,8 @@ const layouts = {
       // The assay flue's hatch: the latch side. Going through it unbars the Loft's hatch for good.
       3: { to: "assayers-loft", door: 1, mode: "enter", face: -1, latch: "0-4", latchSide: true },
     },
-    climbs: [{ name: "Auditors' dais, west face", x: 768, side: 1, from: 288, to: 208 }],
+    // The dais is walled off with thorns: the scale is the way up.
+    climbs: [], pools: [{ x0: 680, x1: 768, line: 274, thorns: true }],
     // The Brass Bailiff walks the counting floor, its reach clear of the arch door and the dais climb.
     actors: [{ id: "bailiff-floor", kind: "bailiff", x: 560, feet: 288, face: -1, patrol: [480, 660] },
       // The high road: over the tally stack, along the clerks' gallery past a Scarab, and across a scale to the dais.
@@ -357,11 +358,10 @@ const layouts = {
       2: { to: "hoard-descent", door: 1, mode: "walk", face: 1 },
       3: { to: "ledger-room", door: 1, mode: "enter", face: 1 },
     },
-    climbs: [
-      { name: "Chasm, west break pier", x: 384, side: -1, from: 344, to: 208 },
-      { name: "Chasm, east break pier", x: 584, side: 1, from: 344, to: 208 },
-    ],
-    rest: { x: 100, feet: 208 },
+    climbs: [],
+    // The shrine stands past the crossing, so a retry never makes it again.
+    rest: { x: 840, feet: 208 },
+    pools: [{ x0: 384, x1: 584, line: 330, thorns: true }],
     // The great balance: its two pans are the way over the break, and sink under whoever lingers.
     decks: [{ kind: "scale", id: "balance", y: 208, range: 80, w: 56, west: 408, east: 504, beam: 78, post: 344 }],
   },
@@ -376,19 +376,16 @@ const layouts = {
   "hoard-descent": {
     name: "Hoard Descent", grid: hoardDescentGrid, art: "vault", wing: 4, below: "hoard-descent-foot",
     doors: { 1: { to: "balance-bridge", door: 2, mode: "walk", face: -1 } },
-    climbs: [{ name: "West ledge, east face", x: 192, side: -1, from: 264, to: 208 }],
+    climbs: [], pools: [{ x0: 192, x1: 368, line: 250, thorns: true }],
     // A scale over the coin slope to the assessors' walk, which comes down on the shaft's far side, past the hoard.
     decks: [{ kind: "scale", id: "scale", y: 208, range: 40, w: 48, west: 224, east: 320, beam: 88, post: 264 }],
   },
   "hoard-descent-foot": {
     name: "Hoard Descent, Foot", grid: hoardDescentFootGrid, art: "vault", wing: 4, above: "hoard-descent",
     doors: { 2: { to: "hoard-chamber", door: 1, mode: "walk", face: 1 } },
-    climbs: [
-      { name: "Side landing, east face", x: 232, side: -1, from: 320, to: 264 },
-      { name: "Strongbox stack, west face", x: 432, side: 1, from: 320, to: 32 },
-      { name: "Strongbox stack, east face", x: 504, side: -1, from: 320, to: 32 },
-    ],
-    // A gold lift on each side of the hoard, for those who will not climb it.
+    climbs: [{ name: "Side landing, east face", x: 232, side: -1, from: 320, to: 264 }],
+    // Thorns belt the hoard: the gold lift on each side is the way over it.
+    pools: [{ x0: 424, x1: 432, line: 134, foot: 214, thorns: true, west: true }, { x0: 504, x1: 512, line: 134, foot: 214, thorns: true }],
     decks: [
       { kind: "lift", id: "lift-west", x: 372, y: 312, w: 36, top: 40, sack: { x: 356, y: 298 } },
       { kind: "lift", id: "lift-east", x: 526, y: 312, w: 36, top: 40, sack: { x: 580, y: 298 } },
@@ -412,7 +409,8 @@ const layouts = {
       1: { to: "undercroft", door: 3, mode: "enter", face: 1 },
       2: { to: "counterweight-stair", door: 1, mode: "walk", face: 1 },
     },
-    climbs: [{ name: "Cloister wall, west face", x: 768, side: 1, from: 288, to: 208 }],
+    // Thorns under the cloister wall: the clockwork is the way to it.
+    climbs: [], pools: [{ x0: 688, x1: 768, line: 274, thorns: true }],
     // The Clockwork Custodian (4.7c) walks the court floor east of the sundial; its weight never
     // reaches the plinth's step, the climb or the door.
     actors: [{ id: "custodian-court", kind: "custodian", x: 560, feet: 288, face: -1, patrol: [452, 652] }],
@@ -457,14 +455,13 @@ const layouts = {
     climbs: [
       { name: "Clock dais, west face", x: 512, side: 1, from: 256, to: 208 },
       { name: "Clock dais, east face", x: 640, side: -1, from: 256, to: 208 },
-      { name: "The fallen floor, west face", x: 240, side: -1, from: 328, to: 256 },
-      { name: "The fallen floor, east face", x: 440, side: 1, from: 328, to: 256 },
     ],
+    pools: [{ x0: 240, x1: 440, line: 314, thorns: true }],
     decks: [
       { kind: "clock", id: "step-west", x: 248, y: 256, tx: 296, w: 40, beats: 2 },
       { kind: "clock", id: "step-east", x: 392, y: 256, tx: 352, w: 40, beats: 2 },
     ],
-    rest: { x: 120, feet: 256 },
+    rest: { x: 476, feet: 256 },                       // past the fallen floor, so a retry never crosses it again
   },
   "keepers-workshop": {
     name: "The Keeper's Workshop", grid: keepersWorkshopGrid, art: "cloister", wing: 3,
@@ -813,7 +810,7 @@ export function doorAt(room, player, upPressed) {
 
 // The pool a body has sunk into: its feet more than 6 px below the surface, centre over the water.
 export function poolAt(room, player) {
-  return room.pools.find(p => player.x > p.x0 && player.x < p.x1 && player.feet > p.line + 6) ?? null;
+  return room.pools.find(p => player.x > p.x0 && player.x < p.x1 && player.feet > p.line + 6 && !(player.feet > p.foot)) ?? null;
 }
 
 // Where a body arrives through a door: just inside a walk door, on an enter door's mark.

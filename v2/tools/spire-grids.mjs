@@ -41,9 +41,9 @@ const out = {};
   r.fill(1, 39, 78, 44);                                            // floor (312)
   r.fill(20, 17, 27, 38);                                           // bell wall (136), face x 160
   // Brackets on the shaft's inner piers (x 232-240 west, 400-408 east), zigzagging up.
-  r.shelf(30, 36, 13).shelf(43, 49, 9).shelf(30, 36, 5).shelf(43, 49, 3); // 104, 72, 40, 24
+  r.shelf(43, 49, 9).shelf(30, 36, 5).shelf(43, 49, 3); // 104, 72, 40, 24
   r.shelf(43, 49, 13);                                              // the bell ladder's way on to the brackets (104)
-  r.fill(70, 35, 73, 38).fill(74, 32, 78, 38);                      // the ringers' steps (280, 256)
+  r.fill(51, 35, 54, 38).fill(55, 32, 58, 38);                      // the ringers' steps (280, 256)
   r.mark(1, 38, "1").mark(8, 38, "S");
   out.bellShaftGrid = r.text();
 }

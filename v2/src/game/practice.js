@@ -633,8 +633,8 @@ export class Practice {
   drown(pool) {
     const player = this.player;
     this.splash = { x: player.x, line: pool.line, tick: this.tick };
-    player.hp = Math.max(pool.gentle ? 1 : 0, player.hp - (pool.free || (pool.slag && player.invul > 0) ? 0 : 1));
-    if (pool.slag) this.cue("slag-burn"); else this.cue("splash");
+    player.hp = Math.max(pool.gentle ? 1 : 0, player.hp - (pool.free || ((pool.slag || pool.thorns) && player.invul > 0) ? 0 : 1));
+    if (pool.slag) this.cue("slag-burn"); else if (pool.thorns) this.cue("thorns"); else this.cue("splash");
     if (player.hp <= 0) return;
     const facing = player.b.facing;
     player.place(this.safe.x, this.safe.feet);

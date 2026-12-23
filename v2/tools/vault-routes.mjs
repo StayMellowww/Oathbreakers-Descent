@@ -12,7 +12,7 @@ import { Practice } from "../src/game/practice.js";
 import { CLAIM, gateBarred } from "../src/game/altar.js";
 import { DOOR_WATCH } from "../src/game/door.js";
 import { Saves, memoryStore, newCampaign, validate } from "../src/engine/storage.js";
-import { machineMoves } from "./machine-moves.mjs";
+import { machineMoves, thornChecks } from "./machine-moves.mjs";
 import { hubDriver } from "./hub-routes.mjs";
 import { teacherMoves } from "./wrath-routes.mjs";
 import { BAILIFF, SCARAB } from "../src/game/vault-actors.js";
@@ -104,7 +104,8 @@ export function vaultRoute({ game = null } = {}) {
   walk(160); leap(184); leap(224); descend(400, 288); mark("Over the tally stack", "counting-hall", 288);
   duels.bailiff = foes.bailiff("bailiff-floor"); mark("The Brass Bailiff felled", "counting-hall", 288);
   walk(500); mark("The counting floor", "counting-hall", 288);
-  named("Auditors' dais, west face");
+  climb(288, 264); leap(224); leap(300); mark("Up the tally stack to the clerks' gallery", "counting-hall", 200);
+  duels.scarabGallery = foes.scarab("scarab-gallery", [320, 548]); walk(546); machineMoves(d).scale("scale", 1, 790); mark("Over the thorns on the scale to the dais", "counting-hall", 208);
   walk(836); mark("The flue's hatch on the dais", "counting-hall", 208, 836);
   // The assay flue both ways: through to the Quarry's Assayer's Loft and straight back.
   door(enter, "assayers-loft");
@@ -113,7 +114,6 @@ export function vaultRoute({ game = null } = {}) {
   mark("Back through the flue to the dais", "counting-hall", 208, 836);
   door(() => walk(958), "balance-bridge");
   mark("Balance Bridge, the west abutment", "balance-bridge", 208, 32);
-  walk(100); rest(); mark("Rested at the shrine", "balance-bridge", 208, 100);
   walk(164); door(enter, "ledger-room");
   mark("The Ledger Room", "ledger-room", 288, 100);
   climb(214, 250); mark("The press shelf", "ledger-room", 256);
@@ -123,25 +123,22 @@ export function vaultRoute({ game = null } = {}) {
   mark("Out of the Ledger Room", "balance-bridge", 208, 164);
   walk(372); machineMoves(d).scale("balance", 1, 598); mark("Over the break on the great balance's pans", "balance-bridge", 208);
   // Down into the chasm on the far side and out up the east abutment, then back across.
-  walk(640); mark("The east span", "balance-bridge", 208);
-  descend(484, 344); mark("Down through the break to the chasm floor", "balance-bridge", 344);
-  named("Chasm, east break pier");
-  walk(600);
+  walk(840); rest(); mark("Rested at the shrine past the crossing", "balance-bridge", 208, 840);
   door(() => walk(958), "hoard-descent");
   mark("Hoard Descent, the west ledge", "hoard-descent", 208, 32);
   walk(184); machineMoves(d).scale("scale", 1, 430); mark("Over the slope on the scale to the assessors' walk", "hoard-descent", 208);
-  walk(404); mark("Off the walk to the shaft's top shelf", "hoard-descent", 288);
+  walk(404); mark("Off the walk to the shelf under it", "hoard-descent", 232);
   descend(530, 320);
   assert.equal(room().id, "hoard-descent-foot", "Down the shaft into the foot");
   mark("Hoard Descent, the foot", "hoard-descent-foot", 320);
   // West over the strongbox stack to the side landing, and back over it.
-  named("Strongbox stack, east face");
+  machineMoves(d).lift("lift-east", 602, 476); mark("Over the thorns on the east lift", "hoard-descent-foot", 32);
   walk(400); descend(300, 320); mark("Over the hoard to the west floor", "hoard-descent-foot", 320);
   named("Side landing, east face");
   duels.scarab = foes.scarab("scarab-landing", [40, 196]); mark("The Coin Scarab felled", "hoard-descent-foot", 264);
   walk(120); mark("The side landing", "hoard-descent-foot", 264);
   walk(220); descend(300, 320);
-  named("Strongbox stack, west face");
+  machineMoves(d).lift("lift-west", 334, 460); mark("And on the west lift", "hoard-descent-foot", 32);
   walk(560); descend(560, 320); mark("Back over the hoard to the east floor", "hoard-descent-foot", 320);
   door(() => walk(638), "hoard-chamber");
   mark("The Hoard Chamber", "hoard-chamber", 312, 56);
@@ -179,23 +176,23 @@ export function vaultRoute({ game = null } = {}) {
   // Back: the chamber to Greed's arch.
   door(() => walk(0), "hoard-descent-foot");
   mark("Hoard Descent foot from the chamber", "hoard-descent-foot", 320, 608);
-  named("Strongbox stack, east face");
+  machineMoves(d).lift("lift-east", 602, 476); mark("Up the hoard by the east lift", "hoard-descent-foot", 32);
   walk(470); leap(424); mark("Up through the mouth to the lowest shelf", "hoard-descent", 352);
   leap(500); mark("The shaft's middle shelf", "hoard-descent", 320);
   leap(410); mark("The shaft's top shelf", "hoard-descent", 288);
-  leap(350); mark("The coin slope", "hoard-descent", 264);
-  named("West ledge, east face");
+  climb(424, 460); mark("The shelf over it", "hoard-descent", 256);
+  climb(446, 402); mark("The shelf under the walk", "hoard-descent", 232);
+  leap(436); mark("The assessors' walk from the shaft", "hoard-descent", 208);
+  walk(422); machineMoves(d).scale("scale", -1, 184); mark("Back over the slope on the scale", "hoard-descent", 208);
   door(() => walk(0), "balance-bridge");
   mark("Balance Bridge from the descent", "balance-bridge", 208, 928);
   walk(598); machineMoves(d).scale("balance", -1, 372); mark("Back over the great balance", "balance-bridge", 208);
-  descend(484, 344); mark("Into the chasm from the west span", "balance-bridge", 344);
-  named("Chasm, west break pier");
   door(() => walk(0), "counting-hall");
   mark("Counting Hall from the bridge", "counting-hall", 208, 928);
   // Rested since, the Bailiff walks its beat again: felled a second time on the way out.
   // The high road home: the scale, the clerks' gallery and its Scarab, then down to the floor.
   walk(786); machineMoves(d).scale("scale", -1, 546); mark("Over the scale to the clerks' gallery", "counting-hall", 200);
-  duels.scarabGallery = foes.scarab("scarab-gallery", [320, 548]); mark("The gallery's Scarab felled", "counting-hall", 200);
+  duels.scarabAgain = foes.scarab("scarab-gallery", [320, 548]); mark("The gallery's Scarab felled", "counting-hall", 200);
   descend(262, 224); descend(320, 288);
   duels.bailiffAgain = foes.bailiff("bailiff-floor"); mark("The Bailiff felled again", "counting-hall", 288);
   climb(288, 264); leap(224); descend(52, 288); mark("Off the dais to the arch door", "counting-hall", 288, 52);
@@ -238,6 +235,7 @@ export function vaultMachines() {
   { const r = run("counting-hall", 150, 288); r.d.leap(184); at(r, 256, "The stack's step"); r.d.leap(224); at(r, 224, "The stack's top"); r.d.leap(300); at(r, 200, "The clerks' gallery"); }
   { const r = run("hoard-descent-foot", 330, 320); r.m.lift("lift-west", 334, 460); at(r, 32, "The hoard's top by the west lift"); }
   { const r = run("hoard-descent-foot", 610, 320); r.m.lift("lift-east", 602, 476); at(r, 32, "The hoard's top by the east lift"); }
+  out.push(...thornChecks(["counting-hall", "balance-bridge", "hoard-descent", "hoard-descent-foot"]));
   return out;
 }
 

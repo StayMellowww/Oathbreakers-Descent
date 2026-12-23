@@ -380,7 +380,7 @@ export const CLOISTER_ROOMS = {
     sky: [0.38, 0.38, 0.52], seed: 83, light: LIGHT,
     lanterns: [{ x: 300, top: 16, at: 120 }, { x: 900, top: 16, at: 110 }], furnaces: [],
     lights(game) {
-      return glow([[400, 110, 150, 1.0], [740, 110, 150, 1.0], [576, 150, 90, 0.7, COLD], [804, 210, 60, 0.6, CANDLE], [240, 200, 70, 0.4, COLD]]).concat(shrineLight(game, 120, 256));
+      return glow([[400, 110, 150, 1.0], [740, 110, 150, 1.0], [576, 150, 90, 0.7, COLD], [804, 210, 60, 0.6, CANDLE], [240, 200, 70, 0.4, COLD]]).concat(shrineLight(game, 476, 256));
     },
     paint({ rect, room, tick, kit }) {
       // Tall tracery windows over the cots, one broken through onto the haze.
@@ -403,11 +403,9 @@ export const CLOISTER_ROOMS = {
       for (const x of [24, 140, 260, 900]) { rect(x, 120, 44, 62, NEAR_DARK, { z: 0.414 }); rect(x - 2, 116, 48, 4, S.lipShade, { z: 0.414 }); cot(rect, x + 2, 150, 40, true, 1, 0.413); cot(rect, x + 2, 176, 40, x !== 140, 1, 0.413); }
       for (let x = 12; x < 952; x += 120) if (x < 340 || (x > 460 && x < 680) || x > 790) { rect(x + 50, 16, 8, 240, NEAR_DARK, { z: 0.416 }); rect(x + 50, 16, 1, 240, S.light, { z: 0.415, e: 0.02 }); ivy(rect, x + 48, x + 60, 20, 130, x, 0.409); }
       cloisterSolids(rect, room, this.lips, this.seed, kit);
-      kit.shrine(rect, 120, 256, tick, room.shrineState);
+      kit.shrine(rect, 476, 256, tick, room.shrineState);
       // The cots: sleepers under dusty sheets, all along the gallery floor.
-      for (const [x, s, f] of [[180, true, 1], [700, true, -1], [880, true, 1]]) cot(rect, x, 256, 54, s, f);
-      cot(rect, 262, 328, 54, false, 1); cot(rect, 362, 328, 54, true, -1);
-      balustrade(rect, 440, 500, 256, 16, 0.31);
+      for (const [x, s, f] of [[120, false, -1], [180, true, 1], [700, true, -1], [880, true, 1]]) cot(rect, x, 256, 54, s, f);
       // The long-case clock on the dais, stopped, with a hanging bell beside it.
       const cm = { z: 0.3 };
       rect(556, 110, 40, 98, TIMBER.base, cm); rect(556, 110, 40, 2, TIMBER.light, cm); rect(552, 104, 48, 8, TIMBER.light, cm);

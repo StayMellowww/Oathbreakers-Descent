@@ -61,6 +61,7 @@ const out = {};
   r.fill(24, 33, 45, 44);                                           // coin slope (264)
   r.fill(70, 34, 78, 44);                                           // east sill (272)
   r.shelf(48, 53, 36).shelf(60, 66, 40).shelf(50, 55, 44);          // 288, 320, 352
+  r.shelf(55, 59, 32).shelf(48, 51, 29);                            // up from the shaft's top shelf (256, 232)
   r.shelf(52, 68, 26);                                              // the assessors' walk (208), to the sill
   r.mark(1, 25, "1").mark(10, 25, "S");
   out.hoardDescentGrid = r.text();
