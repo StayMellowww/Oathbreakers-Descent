@@ -1,6 +1,6 @@
 # The last pass on basics (2026-12-22)
 
-**Awaiting the owner's approval.** Asked for by the owner: volumes and key rebinding, a ladder to Maelis, a boss card for the Archbishop and a better-known demon's name.
+**Approved by the owner (2026-12-23).** Asked for by the owner: volumes and key rebinding, a ladder to Maelis, a boss card for the Archbishop and a better-known demon's name.
 
 ## Settings
 - **Where:** in the pause menu and on the title screen. Pause is now Resume, Settings, Return to title (and Quit game in the app).

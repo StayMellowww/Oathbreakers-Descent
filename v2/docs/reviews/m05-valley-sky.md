@@ -1,6 +1,6 @@
 # The valley and its sky (2026-12-23)
 
-**The sky and valley are approved by the owner (2026-12-23).** The two follow-ups below await approval. Asked for by the owner: the black void over the early backgrounds should be a real sky, or a deep valley that reads as one. It covers every room before the finale.
+**The sky and valley are approved by the owner (2026-12-23).** The follow-ups below are approved too. Asked for by the owner: the black void over the early backgrounds should be a real sky, or a deep valley that reads as one. It covers every room before the finale.
 
 ![Before (left) and after (right): the Choir Gallery, the East Walk and the Undercroft](m05/valley-sky/before-after-hub.jpg)
 ![Before and after: the crossing, the West Walk and the Gardens](m05/valley-sky/before-after-more.jpg)
