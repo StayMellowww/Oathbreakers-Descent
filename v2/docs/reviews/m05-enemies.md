@@ -21,7 +21,7 @@ Pictures, before on the left of each pair: [Warden, Bailiff, Scarab](m05/enemies
 
 ## The other six
 
-**Awaiting the owner's approval.** Same method, no FAL cost, rules unchanged.
+**Approved by the owner and pushed (2026-12-23).** Same method, no FAL cost, rules unchanged.
 
 | Enemy | What changed |
 | --- | --- |
